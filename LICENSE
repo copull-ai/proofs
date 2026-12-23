@@ -1,0 +1,60 @@
+Licences in this tree
+
+  industrial-classic/      MIT
+  pure-math/               See individual .lean.license files and pure-math/README.md
+  physics/                 LicenseRef-NatsukiYamaguchi-Academic-NC-1.0
+  selected/                LicenseRef-NatsukiYamaguchi-Academic-NC-1.0
+  .github/                 MIT
+  CITATION.cff             MIT
+  LICENSE                  MIT
+  PRIORITY_CLAIM.json      MIT
+  README.md                MIT
+  REUSE.toml               MIT
+  SHA256SUMS               MIT
+  lean-toolchain           MIT
+  scripts/                 MIT
+
+The full texts are in LICENSES/ and pure-math/LICENSES/. The 63 edition folders include licence texts in spec/ and list the
+files in spec/license.json. Implementation sources carry an SPDX header, Lean originals a .license
+sidecar. REUSE.toml states the licence of all files without a line of their own.
+
+Lean originals with this older notice, which still applies:
+  Copyright (c) 2026 Natsuki Yamaguchi. Licensed under CC BY-NC 4.0 (https://creativecommons.org/licenses/by-nc/4.0/). No license or right, express, implied, or by estoppel, is granted under any patent or pending patent application.
+
+  selected/@01-lab-m01/proof/R70.lean
+  selected/@02-lab-m02/proof/R71.lean
+  selected/@03-lab-m03/proof/B53.lean
+  selected/@03-lab-m03/proof/B54.lean
+  selected/@04-lab-m04/proof/B51.lean
+  selected/@05-lab-m05/proof/C68.lean
+  selected/@05-lab-m05/proof/C69.lean
+  selected/@06-lab-m06/proof/B56.lean
+  selected/@07-lab-m07/proof/B57.lean
+  selected/@08-lab-m08/proof/B58.lean
+  selected/@08-lab-m08/proof/B59.lean
+  selected/@09-lab-m09/proof/C66.lean
+  selected/@10-lab-m10/proof/B55.lean
+  selected/@11-lab-m11/proof/B52.lean
+  selected/@14-lab-m14/proof/B51.lean
+  selected/@15-lab-m15/proof/R72.lean
+  selected/@20-lab-m20/proof/R65.lean
+  selected/@23-lab-m23/proof/C62.lean
+  selected/@24-lab-m24/proof/B49.lean
+  selected/@24-lab-m24/proof/B50.lean
+  selected/@25-lab-m25/proof/C65.lean
+  selected/@26-lab-m26/proof/C59.lean
+  selected/@26-lab-m26/proof/C60.lean
+  selected/@27-lab-m27/proof/C58.lean
+  selected/@28-lab-m28/proof/C61.lean
+  selected/@29-lab-m29/proof/C63.lean
+  selected/@30-lab-m30/proof/C64.lean
+
+Their sidecars name both licences. You may use these files under either one:
+  CC-BY-NC-4.0 OR LicenseRef-NatsukiYamaguchi-Academic-NC-1.0
+
+Lean originals with this further line, which their sidecars repeat:
+  Copyright (c) 2026 Pure Mathematics Formalization Authors. See the source provenance in the verification report.
+
+  selected/@11-lab-m11/proof/B52.lean
+
+Copyright (c) 2026 Natsuki Yamaguchi
