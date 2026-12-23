@@ -1,0 +1,12 @@
+{
+  "counts": {
+    "crestWord": 1075,
+    "depthWord": 1100,
+    "fluxWord": 1075,
+    "forceWord": 1100,
+    "levelWord": 1075,
+    "sourceWord": 1074
+  },
+  "experiment_sha256": "d722cc71baf24bca59b86c0fa4dfe264e1d168a4174312c48ff10da0c40f6c91",
+  "host": "C99"
+}

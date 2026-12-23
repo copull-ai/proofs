@@ -1,0 +1,30 @@
+{
+  "abi": {
+    "l_Transport_modeWord": "trism_transport_mode",
+    "l_Transport_orderWord": "trism_transport_monotone",
+    "l_Transport_sumWord": "trism_transport_sum"
+  },
+  "author_sha256": "2a2e598ba3b922ae59bc8e56696e80ceabf23dec1eaf68e63cab482e74e0bae7",
+  "closure": 592,
+  "comparisons": 34603008,
+  "constants_with_extra_axioms": 0,
+  "controls": 8,
+  "exclusions": [
+    "The size ratio bound applies only to kernels.c compiled for the reviewed profiles. No hardware time bound.",
+    "Unoptimized generated C is a separate profile. No size bound for this build.",
+    "Generated extraction at -Os on M0 uses 11 versus 7 instructions and 22 versus 14 bytes for orderWord. Disabling branch probability guessing reduced the result to 10 versus 7 and 20 versus 14. Delivery C99 at the original -Os uses 9 versus 7 and 18 versus 14.",
+    "For l_Transport_sumWord, a polynomial check of the 48-bit domain was paired with 1,048,576 executions per profile. Other ports were enumerated. The total counts the executions only."
+  ],
+  "exhaustive_per_entry": false,
+  "implementation_sha256": "2490ecaa1c82beafbe2fc4c2837e65990ca99246f5be4353158f0ccda6397e29",
+  "joint_routes": 2,
+  "module_declarations": 114,
+  "oracle_sha256": "e7c9ac82e8ae2d6c7b110821bd4835feaa8970f1563e9a8a73fb596fb95b530a",
+  "prepared_sha256": "da5ed6e6ad307bbcb5c47abac3c0e983a1c7dfaef903536b43eb62b9e7f11a60",
+  "public_theorems": 55,
+  "rejections": 16,
+  "reviewer_sha256": "028d04989fc16e03e358b31c0b005360e7eebf8f29684493817bbf0ca1d3c84e",
+  "source_sha256": "0564799cdbf2375f1a847c7a2568f492c2746fefce1761b7f11ebaf9e4328d33",
+  "unmodified_c_sha256": "a02c40c1e0b6a8521f1cb461f608aeb95ac17bb3d3036355a6ad54a60c270a8b",
+  "version": "1"
+}

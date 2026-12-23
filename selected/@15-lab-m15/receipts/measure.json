@@ -1,0 +1,143 @@
+{
+  "c_sha256": "cb0c4a3ada3880b187dd444a221d4f250e105d232bcec8bd51531682ef512569",
+  "compiled": {
+    "O0": {
+      "asan_ubsan": true,
+      "disassembly_sha256": "c1b40609b4b5bd39b8f2a21af9b4d911e51c1e471531a9af58c1d20a64d701cd",
+      "elf_sha256": "0ca6e98155ee0144235d6d222edbf302fc7f34f84b4299bc93b88baf887b8d91",
+      "frames": {
+        "lesson_r72_addAlarm": {
+          "bytes": 32,
+          "chain": [
+            "lesson_r72_addAlarm"
+          ]
+        },
+        "lesson_r72_nonzero": {
+          "bytes": 24,
+          "chain": [
+            "lesson_r72_nonzero"
+          ]
+        }
+      },
+      "rom": 68,
+      "sections": {
+        ".comment": 45,
+        ".note.gnu.property": 32,
+        ".text": 68
+      },
+      "stack": 32,
+      "tests": 74285
+    },
+    "O2": {
+      "asan_ubsan": true,
+      "disassembly_sha256": "a6c25ac907f866f8a49d0a1952739d66583ff4f1db4d3f4bcbbb71a9a8df56db",
+      "elf_sha256": "3fd86cfa55bcf564b6d666dfb655829561cfbee01447510db342757d52db26fe",
+      "frames": {
+        "lesson_r72_addAlarm": {
+          "bytes": 8,
+          "chain": [
+            "lesson_r72_addAlarm"
+          ]
+        },
+        "lesson_r72_nonzero": {
+          "bytes": 8,
+          "chain": [
+            "lesson_r72_nonzero"
+          ]
+        }
+      },
+      "rom": 29,
+      "sections": {
+        ".comment": 45,
+        ".note.gnu.property": 32,
+        ".text": 29
+      },
+      "stack": 8,
+      "tests": 74285
+    },
+    "O3": {
+      "asan_ubsan": true,
+      "disassembly_sha256": "a6c25ac907f866f8a49d0a1952739d66583ff4f1db4d3f4bcbbb71a9a8df56db",
+      "elf_sha256": "3fd86cfa55bcf564b6d666dfb655829561cfbee01447510db342757d52db26fe",
+      "frames": {
+        "lesson_r72_addAlarm": {
+          "bytes": 8,
+          "chain": [
+            "lesson_r72_addAlarm"
+          ]
+        },
+        "lesson_r72_nonzero": {
+          "bytes": 8,
+          "chain": [
+            "lesson_r72_nonzero"
+          ]
+        }
+      },
+      "rom": 29,
+      "sections": {
+        ".comment": 45,
+        ".note.gnu.property": 32,
+        ".text": 29
+      },
+      "stack": 8,
+      "tests": 74285
+    },
+    "Os": {
+      "asan_ubsan": true,
+      "disassembly_sha256": "2269f6e74d70f45bc26913e7c96c5ee2d9153f66cf8384bb372d89c0f6f0db2b",
+      "elf_sha256": "d9c4d57e4ace02445c42b948abc268a4b3fd673a626f681c7dc189b2c3d9c14a",
+      "frames": {
+        "lesson_r72_addAlarm": {
+          "bytes": 8,
+          "chain": [
+            "lesson_r72_addAlarm"
+          ]
+        },
+        "lesson_r72_nonzero": {
+          "bytes": 8,
+          "chain": [
+            "lesson_r72_nonzero"
+          ]
+        }
+      },
+      "rom": 26,
+      "sections": {
+        ".comment": 45,
+        ".note.gnu.property": 32,
+        ".text": 26
+      },
+      "stack": 8,
+      "tests": 74285
+    }
+  },
+  "flags": [
+    "-ffreestanding",
+    "-std=c99",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-fno-builtin",
+    "-fno-ipa-icf",
+    "-fno-stack-protector",
+    "-fno-jump-tables",
+    "-fno-asynchronous-unwind-tables",
+    "-fstack-usage",
+    "-mno-red-zone",
+    "-include",
+    "api.h",
+    "-c",
+    "unit.c",
+    "-o",
+    "unit.o"
+  ],
+  "gcc": "13.3.0",
+  "measure": "Whole text and constant storage. Largest call path, including return address. No interrupts or hardware timing.",
+  "reference_sha256": "d453d8df43feefbff1b3512cbb2c68cbef626f05dcdba74c96be33a41dcb5ee8",
+  "samples_sha256": {
+    "R72_addAlarm.dat": "0f43e4bc05a9799d95169d216848613530bc8d42f527876fbb7fdb75d9562b2e",
+    "R72_nonzero.dat": "19f3880eb61291610b52f5992b86222d6ec370769ce2dd35277e300878f6fd64"
+  },
+  "target": "x86_64-linux-gnu",
+  "version": "1",
+  "worksheet": "M15"
+}

@@ -1,0 +1,55 @@
+{
+  "claims": [
+    "compiler",
+    "experiment",
+    "image-readback",
+    "reference"
+  ],
+  "contract": {
+    "de": "Die Längen sind nichtnegativ, die Zeit beginnt bei null.",
+    "en": "Lengths are nonnegative and time starts at zero.",
+    "ja": "長さは非負で時刻0から数えます。"
+  },
+  "domain": "Discrete counting",
+  "editions": {
+    "c99": [
+      "src/api/kernel.h",
+      "src/kernels.c"
+    ],
+    "python": [
+      "src/oracle.py",
+      "src/test.py"
+    ],
+    "wasm": [
+      "src/wasm/demo.wasm",
+      "src/wasm/demo.wgsl"
+    ]
+  },
+  "id": "lab-m24",
+  "license": {
+    "document": "1a0c9d3a57707de67706df10f8e410c0966a1b2c3df75818b6710a235a2b421a",
+    "draft": false,
+    "patent_grant": false
+  },
+  "limits": {
+    "de": "Ein Abschnitt der Länge null enthält keinen Zeitpunkt.",
+    "en": "A zero-length interval has no member.",
+    "ja": "長さ0の区間には所属する時刻がありません。"
+  },
+  "name": {
+    "de": "Sylvester · Münzproblem",
+    "en": "Sylvester · Frobenius coin problem",
+    "ja": "Sylvester · フロベニウスの硬貨問題"
+  },
+  "revision": "1.2.0",
+  "schema": "trism-sheet/1",
+  "scope": "local-only",
+  "status": "tested",
+  "summary": {
+    "de": "Für teilerfremde Nennwerte a, b größer als eins ist ab−a−b die größte Lücke. Genau (a−1)(b−1)/2 positive Beträge sind nicht darstellbar.",
+    "en": "For coprime denominations a, b greater than one the last gap is ab−a−b. Exactly (a−1)(b−1)/2 positive amounts cannot be paid.",
+    "ja": "額面 a, b が1より大きく互いに素なら、払えない最大額は ab−a−b。払えない正の金額は全部で (a−1)(b−1)/2 個です。"
+  },
+  "tier": "research",
+  "units": "Unsigned word widths in bits. Arithmetic experiment with finite checks."
+}

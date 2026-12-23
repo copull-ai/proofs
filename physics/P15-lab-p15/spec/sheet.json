@@ -1,0 +1,56 @@
+{
+  "claims": [
+    "experiment",
+    "hardware",
+    "integer-check",
+    "model",
+    "mutants",
+    "value-proof"
+  ],
+  "contract": {
+    "de": "In jedem Schritt hat die nichtnegative ganzzahlige Matrix A die Zeilensumme q>0. Für feste nichtnegative Gewichte p gilt paarweise pᵢAᵢⱼ=pⱼAⱼᵢ.",
+    "en": "At each step every row of the nonnegative integer matrix A sums to q>0. Fixed nonnegative weights p satisfy pᵢAᵢⱼ=pⱼAⱼᵢ for every pair.",
+    "ja": "各時刻で非負整数行列 A の全行和は q>0。固定の非負重み p に対し、各対で pᵢAᵢⱼ=pⱼAⱼᵢ を課します。"
+  },
+  "domain": "Heat and diffusion",
+  "editions": {
+    "c99": [
+      "src/api/kernel.h",
+      "src/kernels.c"
+    ],
+    "lean": [
+      "src/api.json"
+    ],
+    "python": [
+      "src/oracle.py",
+      "src/test.py"
+    ]
+  },
+  "id": "lab-p15",
+  "license": {
+    "document": "1a0c9d3a57707de67706df10f8e410c0966a1b2c3df75818b6710a235a2b421a",
+    "draft": false,
+    "patent_grant": false
+  },
+  "limits": {
+    "de": "Der Beweis liefert eine ganzzahlige Ungleichung für ∏ fᵢ^(pᵢfᵢ). Für relative Entropie müssen Gesamtgewicht und Anfangsmasse positiv sein. Terme mit Gewicht null entfallen. Eine Konvergenzrate wird nicht zugesichert.",
+    "en": "The proof gives an integer inequality for ∏ fᵢ^(pᵢfᵢ). To read relative entropy use positive total weight and initial mass, omitting zero-weight terms. No convergence rate is claimed.",
+    "ja": "証明は積 ∏ fᵢ^(pᵢfᵢ) の整数不等式です。相対エントロピーとして読むには重みの和と初期総質量を正とし、重み零の項を除きます。一定の収束速度は主張しません。"
+  },
+  "name": {
+    "de": "Detailliertes Gleichgewicht und relative Entropie",
+    "en": "Detailed balance and relative entropy",
+    "ja": "詳細釣り合いと相対エントロピー"
+  },
+  "revision": "1.0.3",
+  "schema": "trism-sheet/1",
+  "scope": "local-only",
+  "status": "sealed",
+  "summary": {
+    "de": "Auch wechselnde Übergangsmatrizen erhalten die Masse und vergrößern die relative Entropie nicht, wenn sie dieselben Gleichgewichtsgewichte besitzen.",
+    "en": "A changing transition matrix can preserve mass and contract relative entropy when each update has the same balancing weights.",
+    "ja": "遷移行列を毎回変えても、同じ重みと釣り合うなら総質量は保たれ、相対エントロピーは増えません。"
+  },
+  "tier": "research",
+  "units": "Unsigned word widths in bits. See the interface for argument order."
+}

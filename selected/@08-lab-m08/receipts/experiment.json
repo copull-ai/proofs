@@ -1,0 +1,10 @@
+{
+  "counts": {
+    "B58_payload64": 1092,
+    "B58_spill64": 1068,
+    "B59_payload64": 1093,
+    "B59_reverse64": 1092
+  },
+  "experiment_sha256": "216ca163145030344a690052fd1e77cb3c3d984f671a0669a6cf3ec87fc5e628",
+  "host": "C99"
+}

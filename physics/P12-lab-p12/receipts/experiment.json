@@ -1,0 +1,11 @@
+{
+  "counts": {
+    "creditWord": 254,
+    "debitWord": 254,
+    "gateWord": 1121,
+    "massWord": 1122,
+    "pairWord": 1075
+  },
+  "experiment_sha256": "3c676868a2be21cde18606ef8f57dc8907fe3655e88fb712808fa03fe505fe47",
+  "host": "C99"
+}

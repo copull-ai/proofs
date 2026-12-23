@@ -1,0 +1,137 @@
+{
+  "all_constants": 80,
+  "assertions": [
+    "Reverse a shock pair. Its three fluxes still match, yet the entropy test distinguishes the directions.",
+    "Use a one-dimensional ideal gas with heat-capacity ratio 2, positive density and inflow speed in a single stationary frame. Store four times the pressure."
+  ],
+  "axioms": [],
+  "criteria": {
+    "M1": [
+      "Shock.pressure",
+      "Shock.work",
+      "Shock.cubic"
+    ],
+    "M2": [
+      "Shock.measure",
+      "Shock.selection",
+      "Shock.opposite",
+      "Shock.reversal"
+    ],
+    "M3": [
+      "Shock.advance",
+      "Shock.exactScan"
+    ],
+    "M4": [
+      "Shock.conserve",
+      "Shock.entropyGain",
+      "Shock.ordered"
+    ],
+    "M5": [
+      "Shock.massWord",
+      "Shock.heatWord",
+      "Shock.thrustWord",
+      "Shock.powerWord",
+      "Shock.entropyWord"
+    ],
+    "M6": [
+      "Shock.massEquation",
+      "Shock.heatEquation",
+      "Shock.thrustEquation",
+      "Shock.powerEquation",
+      "Shock.entropyEquation",
+      "Shock.exactMass",
+      "Shock.exactHeat",
+      "Shock.exactThrust",
+      "Shock.exactPower",
+      "Shock.exactEntropy",
+      "Shock.exactJump"
+    ],
+    "M7": [
+      "Shock.gainRead",
+      "Shock.entropyRead",
+      "Shock.trailRead"
+    ]
+  },
+  "gate_sha256": "b3dbbd51efece5cf29cf8c593416784a82fe914b59ff5edabb4bde987a88befa",
+  "independent_review": true,
+  "lean": "4.36.0",
+  "level": "formal",
+  "limits": "A common positive mass flux is required. This test neither changes frames nor predicts shock formation.",
+  "public_theorems": 48,
+  "roots": [
+    [
+      "Shock.gainRead",
+      {
+        "M1": [
+          "Shock.gainRead",
+          "Shock.entropyGain",
+          "Shock.cubic"
+        ],
+        "M4": [
+          "Shock.gainRead",
+          "Shock.entropyGain"
+        ],
+        "M5": [
+          "Shock.gainRead",
+          "Shock.heatWord"
+        ],
+        "M6": [
+          "Shock.gainRead",
+          "Shock.exactHeat"
+        ]
+      }
+    ],
+    [
+      "Shock.entropyRead",
+      {
+        "M1": [
+          "Shock.entropyRead",
+          "Shock.selection",
+          "Shock.strict",
+          "Shock.cubic"
+        ],
+        "M4": [
+          "Shock.entropyRead",
+          "Shock.conserve"
+        ],
+        "M5": [
+          "Shock.entropyRead",
+          "Shock.entropyWord"
+        ],
+        "M6": [
+          "Shock.entropyRead",
+          "Shock.exactEntropy"
+        ]
+      }
+    ],
+    [
+      "Shock.trailRead",
+      {
+        "M1": [
+          "Shock.trailRead",
+          "Shock.entropyRead",
+          "Shock.selection",
+          "Shock.strict",
+          "Shock.cubic"
+        ],
+        "M4": [
+          "Shock.trailRead",
+          "Shock.ordered"
+        ],
+        "M5": [
+          "Shock.trailRead",
+          "Shock.entropyWord"
+        ],
+        "M6": [
+          "Shock.trailRead",
+          "Shock.exactEntropy"
+        ]
+      }
+    ]
+  ],
+  "source_sha256": "7d58c42213271043a7bb942f5df3eb1306b904831f4b2cdcb79082a037fe3c91",
+  "subjects": {
+    "proof/Shock.lean": "7d58c42213271043a7bb942f5df3eb1306b904831f4b2cdcb79082a037fe3c91"
+  },
+  "version": "1"
+}

@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+type: software
+message: "Please cite the statement, source digest and version used in your work."
+title: "Wilson · Primality · Detecting primes by a factorial remainder"
+version: "1.2.0"
+authors:
+  - family-names: "Yamaguchi"
+    given-names: "Natsuki"
+identifiers:
+  - type: other
+    value: "swh:1:cnt:027de4cb0ef6a0adf6b88bb85cf20f6aa5c8a231"
+    description: "proof/C59.lean content identifier"
+  - type: other
+    value: "swh:1:cnt:e087dc59a2c2239aa6645e7b30da4b121a1c93a4"
+    description: "proof/C60.lean content identifier"
+abstract: "PRIORITY & PROVENANCE SEAL\nElementary number theory · Factorials\nTier IV / Classics and IMO\nFor p at least two, primality is equivalent to the remainder of (p−1)! modulo p being p−1.\nThe shortened test requires the supplied residue to correspond to the claimed factorial prefix.\nTiers describe the mathematics. World priority, current open status and external library coverage have not been established.\nLean 4.36.0 / axioms = [] / 0 imports\nUTC is the local receipt file’s modification time. The old receipt contains no export hash. The digest comes from a separate saved module of the same source, read later. No external timestamp or deposit is asserted.\nproof/C59.lean\nSHA-256 41b900ef5b05821b83933a5ecdceb33e407d923858817951a294acfbd4c5d59f\nswh:1:cnt:027de4cb0ef6a0adf6b88bb85cf20f6aa5c8a231\nReceipt 2026-12-13T12:28:17.129879Z / SHA-256 f1580133646f7e37ebd91a15369a64b6f0d179cb43d0e259a741bef6ccbc0242\nHistoric export.ndjson SHA-256 unavailable\nReference image SHA-256 a4a19d4519e8e8e436fea44c47738d0880a4189e1c82f781e037bec749dffc3f\nReadback image SHA-256 01aaa501d1f48dbc8cb9b81fd0b9ffb330f2301e24bba5b2f5ad742214f85505\nSaved-image readback 2026-12-22T06:32:20.397440Z / export.ndjson SHA-256 dfd6529a03b1a10e7c94a1ac34d24b87a0653a2b2d84d6500c7fa3f9b5a73a97\nWilsonWords.wilson_iff\ntheorem wilson_iff (p : Nat) :\n    Prime p ↔ 2≤p ∧ factorial (p-1)%p=p-1\nproof/C60.lean\nSHA-256 939ce5999addee75ebd353e570e5c0a20a0ed1f945bc566ca628e6ab90ae87ee\nswh:1:cnt:e087dc59a2c2239aa6645e7b30da4b121a1c93a4\nReceipt 2026-12-13T12:57:55.006026Z / SHA-256 c6897d6b670f8adc1422eb2b8009d79775f82d54cb438b91f99991376fc42b78\nHistoric export.ndjson SHA-256 unavailable\nReference image SHA-256 5b544b19b347723a8d2e9e293e39812daab0e3a0d09b27dae714afe3129af9de\nReadback image SHA-256 f35c3e3f324a08a54ee77c1172f79cbad8bd11a83a1aa9e35dadc1fcb7f5267c\nSaved-image readback 2026-12-22T06:32:21.366432Z / export.ndjson SHA-256 48ffce6fc6d730483c7e7c6f9368ef8632303a0131234e3ef9fb7ad0bdb327a9\nShortProduct.certified_iff\ntheorem certified_iff {p k x : UInt64}\n    (provenance : Covers p.toNat k.toNat → x.toNat=factorial k.toNat%p.toNat) :\n    (∃ y, rootSealWord p k x y=1) ↔ Covers p.toNat k.toNat ∧ Prime p.toNat"
+keywords:
+  - "Lean 4.36.0"
+  - "formal proof"
+  - "axioms = []"
+  - "lab-m26"

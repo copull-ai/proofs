@@ -1,0 +1,29 @@
+{
+  "abi": {
+    "l_Snell_capacityWord": "trism_optics_square",
+    "l_Snell_domainWord": "trism_optics_domain",
+    "l_Snell_marginWord": "trism_optics_gap",
+    "l_Snell_modeWord": "trism_optics_mode"
+  },
+  "author_sha256": "56980a2eb06661d63f9b30fb75cb26325d286e719a32f665ddddbfd3926c9278",
+  "closure": 705,
+  "comparisons": 12884967424,
+  "constants_with_extra_axioms": 0,
+  "controls": 11,
+  "exclusions": [
+    "The size ratio bound applies only to kernels.c compiled for the reviewed profiles. No hardware time bound.",
+    "Unoptimized generated C is a separate profile. No size bound for this build."
+  ],
+  "exhaustive_per_entry": true,
+  "implementation_sha256": "ea1762032322e83a92fa7cc7073cc353957663782e6cb616bae06c36921babe2",
+  "joint_routes": 7,
+  "module_declarations": 204,
+  "oracle_sha256": "eb35f6d8655a464702bb63d9ee456641dc420f83699368492ca648c6205ff8c3",
+  "prepared_sha256": "daf259629c2e7e28ea4ff16c225b4d7c7e3952d63613ee42a3586bf00677001d",
+  "public_theorems": 97,
+  "rejections": 22,
+  "reviewer_sha256": "af5cab6a8fe2c51bd3d8c51c8b34004d42478308515268b0ebe216e2c3486b1f",
+  "source_sha256": "3602f294fa793f9cca09b32e439481bae73ab8cc83509fbad5dc5f2fdb86c828",
+  "unmodified_c_sha256": "b80fba962d30250c9bf4d5ae0300c94d75e65309055cb6451cc8b2c77f4f174b",
+  "version": "1"
+}

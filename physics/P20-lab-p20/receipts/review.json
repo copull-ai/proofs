@@ -1,0 +1,28 @@
+{
+  "abi": {
+    "l_Jacobi_sourceWord": "trism_jacobi_source",
+    "l_Jacobi_speedWord": "trism_jacobi_speed",
+    "l_Jacobi_spinWord": "trism_jacobi_spin"
+  },
+  "author_sha256": "359d7893586e4868c6a35a0f47e4f1b81a1cfe8315d102656386db4f7ce16201",
+  "closure": 712,
+  "comparisons": 4295098368,
+  "constants_with_extra_axioms": 0,
+  "controls": 9,
+  "exclusions": [
+    "The size ratio bound applies only to kernels.c compiled for the reviewed profiles. No hardware time bound.",
+    "Unoptimized generated C is a separate profile. No size bound for this build."
+  ],
+  "exhaustive_per_entry": true,
+  "implementation_sha256": "2da630a4a6ac3b62c4538154cb41479d5519d89a281cf4085902d1ca99917953",
+  "joint_routes": 5,
+  "module_declarations": 246,
+  "oracle_sha256": "5a5687cbd8b1f350e9c502614c8f881109895f4b3e5f8e22bd9165ab63a1a297",
+  "prepared_sha256": "961b901ee1ce1000d2e163c813429924ff3ba520f3c72b0e081a65398c283a58",
+  "public_theorems": 84,
+  "rejections": 18,
+  "reviewer_sha256": "65fbb1cdfe6c99bcc37037943fbe50d5d449287b318924544c2300da1cb3970f",
+  "source_sha256": "c2a9189c23b30c3b999b9c8590306c262936961695183549d3b963f30ce3f03f",
+  "unmodified_c_sha256": "7c824bdadc57f36b93af2a78288578fcc0637bedcf3279dd0e7b8ab7cfdb0008",
+  "version": "1"
+}

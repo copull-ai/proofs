@@ -1,0 +1,28 @@
+{
+  "abi": {
+    "l_Verlet_kickWord": "trism_verlet_kick",
+    "l_Verlet_scaleWord": "trism_verlet_scale",
+    "l_Verlet_stableWord": "trism_verlet_stable"
+  },
+  "author_sha256": "4f3d4d91cfff8809921abf25af43895f4db08bf49774c2a47fcb4677a28125cf",
+  "closure": 722,
+  "comparisons": 196608,
+  "constants_with_extra_axioms": 0,
+  "controls": 8,
+  "exclusions": [
+    "The size ratio bound applies only to kernels.c compiled for the reviewed profiles. No hardware time bound.",
+    "Unoptimized generated C is a separate profile. No size bound for this build."
+  ],
+  "exhaustive_per_entry": true,
+  "implementation_sha256": "6465a117e1972d7dacf15627fbef6088c43db221bf155476634b4053ec514591",
+  "joint_routes": 3,
+  "module_declarations": 180,
+  "oracle_sha256": "179781977b0fd541ae59bfd8dc9542faeac51446aa6e76205ed0310e9551ded1",
+  "prepared_sha256": "50fa00dc416438de8fb92930cbfe544804b7ced35874d773e1f4620624ba98cc",
+  "public_theorems": 84,
+  "rejections": 16,
+  "reviewer_sha256": "5a5e4d3f03b3bcb0f1757e4282a300f63f7c7a5439d9d2f00d94ab4182afbb82",
+  "source_sha256": "11352aaa4fab7158b3ee2973e0c80f1112cebc640e7ac4b073ec083808c6fd9b",
+  "unmodified_c_sha256": "d069a27a23513239668a711b0fb3cd9bd71510d908c254b39faa823a2ad67644",
+  "version": "1"
+}

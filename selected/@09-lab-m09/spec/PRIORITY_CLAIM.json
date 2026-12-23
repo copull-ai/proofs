@@ -1,0 +1,155 @@
+{
+  "abstract": {
+    "de": "Die Abbildung prüft eine Operation für alle 65.536 Zwei-Byte-Eingaben. Dieselben Programme liegen im ZIP unter src/wasm. Die C99-Übung ist separat. Der Beweis steht im Lean-Original.",
+    "en": "The figure tests one operation on all 65,536 two-byte inputs. The same programs are under src/wasm in the ZIP. The C99 exercise is separate. The theorem is proved in the Lean source.",
+    "ja": "図では原本から選んだ演算を、2バイトの入力65,536通りで確かめます。ZIPの src/wasm に図と同じ計算が入っています。C99の演習は別の計算です。主定理の証明はLean原本をご覧ください。"
+  },
+  "antecedent": {
+    "archive_id": 461,
+    "constants": 61,
+    "name": "Crystal_W2_Erdos441.lean",
+    "position": 9,
+    "signature": {
+      "declaration": "theorem erdos_441 :\n    ¬ ∀ N : Nat, 1 ≤ N → ∀ s : List Nat, admissible N s → s.length ≤ (construction N).length",
+      "line": 339,
+      "name": "LcmFamilies.erdos_441",
+      "type": "¬∀ (N : Nat),\n    1 ≤ N → ∀ (s : List Nat), LcmFamilies.admissible N s → s.length ≤ (LcmFamilies.construction N).length"
+    },
+    "source_sha256": "388b91ba42bcc831bda54f50383885b676bdfa0541681421e91654a9dbf933a5"
+  },
+  "author": "Natsuki Yamaguchi",
+  "axioms": [],
+  "benchmark_completion": null,
+  "boundary": {
+    "de": "Ein Gegenbeispiel zur allgemeinen Optimalität. Das Optimum für jede Schranke wird nicht bestimmt.",
+    "en": "A counterexample to universal optimality, without an optimum for every ceiling.",
+    "ja": "一般の最大性への反例です。各上限での最適値は求めません。"
+  },
+  "certificates": [],
+  "constants": 693,
+  "context": "Google DeepMind · Formal Conjectures",
+  "demo": {
+    "call": "lcmAfterWord(x,y&1,1)",
+    "contract": {
+      "de": "Übergib 1 für wahr und 0 für falsch.",
+      "en": "Supply 1 for true and 0 for false.",
+      "ja": "演習では二つの数がともに偶数かを調べ、大きい方の数を残します。真は1、偽は0で表します。"
+    },
+    "encoding": "u32le",
+    "entry": "demo",
+    "exercise": {
+      "de": "Paritätsmarken zusammenführen",
+      "en": "Aggregating parity flags",
+      "ja": "二つの状態量から次の値を一意に決める"
+    },
+    "exercise_c99_sha256": "e2466b7a1aa1de83ddaf96cb6afbe5c543b900ec02c93b736e206d5487299b2d",
+    "function_sha256": "640f5496a97cd8463201675c4b76afdfa809ccaab2cd394baa4a0e180467f944",
+    "generated_c_sha256": "0d26710bd066ffd2dfc2149f9acb8fed15afb76e13f453a69d3f3e3fbd2b5f49",
+    "input": "0 <= i < 65536, x = i & 255, y = i >> 8",
+    "inputs": 65536,
+    "operator": "LcmMonitor.lcmAfterWord",
+    "output_table_sha256": "85fc19a3c7d2a9537eb78c620d8df960bc64b67d756e5023fdcab20b6c27ee96",
+    "readout": "s′ = s − δ",
+    "source_sha256": "b8d32c3a9372023e7b80991ac30fe56040d6ee081e9905482f7738d7fa32967b",
+    "tag": "C66",
+    "wasm_sha256": "631020d2fc51bcbdc55f76cdc5800fa8d1c52ac36ae80f20c4196a65cf9a9e99",
+    "wgsl_sha256": "7b71fdbf4a0896a6e06e8695d5b92b77fdf4bfb655ca073b25271a4eaf361153"
+  },
+  "deposit": null,
+  "external_timestamp": null,
+  "first_in_world": null,
+  "headline": {
+    "de": "Zwölf Zahlen unter einer kgV-Schranke",
+    "en": "Twelve integers under one LCM ceiling",
+    "ja": "最小公倍数が60を超えない12個の整数"
+  },
+  "historical_gate_rerun": false,
+  "id": "lab-m09",
+  "imports": 0,
+  "lean": "4.36.0",
+  "library_status": null,
+  "original_export_attested": false,
+  "position": 9,
+  "prepared": "2026-12-22",
+  "result": {
+    "de": "Je zwei der zwölf positiven Teiler von 60 haben ein kgV von höchstens 60. Die Familie ist größer als die vorgeschlagene Konstruktion.",
+    "en": "Every pair among the twelve positive divisors of 60 has least common multiple at most 60. This family beats the proposed construction.",
+    "ja": "60の正の約数をすべて選ぶと、どの二数の最小公倍数も60以下です。この12個の集合は提案された構成より大きくなります。"
+  },
+  "schema": "frontier-proof/1",
+  "series": {
+    "de": "30 ausgewählte Beweise",
+    "en": "Selected 30 Frontier Proofs",
+    "ja": "厳選30特別証明"
+  },
+  "sources": [
+    {
+      "axioms": [],
+      "commit": "c9c810bc226814eab7219e852c24a57571044940",
+      "commit_utc": "2026-12-13T16:40:57.000000Z",
+      "constants": 693,
+      "export_ndjson_sha256": null,
+      "filename": "proof/C66.lean",
+      "imports": 0,
+      "lean": "4.36.0",
+      "public_theorems": 295,
+      "readback": {
+        "bytes": 4253598,
+        "export_ndjson_sha256": "81483151c83c608a61e670887717fe473a01c0e1ccc57ce7baf282c514231080",
+        "image_sha256": "fa583df65f758619ef3b85e02760dcce871d52a1a9aad38c2f8ae30525cb1000",
+        "leanexport_sha256": "8298d4412a1f8986b5dbfd1d9925211778d8d320fc47b72040c8fdfdd5b603d5",
+        "module": "Stock",
+        "public_list_sha256": "627cd09d32285c8eaa622042f9fe555ca4ec44f6daa9a4f9ce32a13014f9840b",
+        "utc": "2026-12-22T06:32:27.337381Z"
+      },
+      "readback_time_basis": "local re-export from Stock.olean (UTC)",
+      "receipt_sha256": "26ce9c7085e5df7ed8fc423bc9b70a4c7f6050601d96c48e03c05dbddf80f2c6",
+      "receipt_time_basis": "local receipt file mtime (UTC)",
+      "receipt_write_utc": "2026-12-13T16:14:17.368854Z",
+      "signatures": [
+        {
+          "declaration": "theorem erdos_441 :\n    ¬ ∀ N : Nat, 1 ≤ N → ∀ s : List Nat, admissible N s → s.length ≤ (construction N).length",
+          "line": 2151,
+          "name": "LcmFamilies.erdos_441",
+          "type": "¬∀ (N : Nat),\n    1 ≤ N → ∀ (s : List Nat), LcmFamilies.admissible N s → s.length ≤ (LcmFamilies.construction N).length"
+        },
+        {
+          "declaration": "theorem sizeAtSixty : (construction 60).length=8 ∧ divisorsOfSixty.length=12 ∧\n    admissible 60 divisorsOfSixty",
+          "line": 2728,
+          "name": "LcmMonitor.sizeAtSixty",
+          "type": "(LcmFamilies.construction 60).length = 8 ∧\n  LcmFamilies.divisorsOfSixty.length = 12 ∧ LcmFamilies.admissible 60 LcmFamilies.divisorsOfSixty"
+        }
+      ],
+      "slots": [
+        9
+      ],
+      "source_measurement_image_sha256": "48c13682c51095dd88c42a0444cd4e33ce10cc502a9dd588e283852e82ff5071",
+      "source_measurement_sha256": "80b50341e33a270388ed2e2fb93dccf0fb220ab157fd95bd2a437f91145c93ee",
+      "source_sha256": "b8d32c3a9372023e7b80991ac30fe56040d6ee081e9905482f7738d7fa32967b",
+      "swhid": "swh:1:cnt:03cd12bc0a31ab4eb57f6bfd4aa1c3716f91a630",
+      "tag": "C66"
+    }
+  ],
+  "tier": "III",
+  "tier_note": {
+    "de": "Die Kategorien ordnen den Inhalt ein. Weltpriorität, aktueller Problemstatus und Aufnahme in externe Bibliotheken sind nicht geprüft.",
+    "en": "Tiers describe the mathematics. World priority, current open status and external library coverage have not been established.",
+    "ja": "区分は研究テーマを表します。世界初かどうか、現在の未解決状況、外部ライブラリへの収録状況は判定していません。"
+  },
+  "tier_title": {
+    "de": "Benchmark-Studien",
+    "en": "Benchmark studies",
+    "ja": "ベンチマークの検証"
+  },
+  "timestamp": {
+    "de": "UTC ist die lokale Änderungszeit der Belegdatei. Der Beleg enthält keinen Exporthash. Der Wert stammt aus einer späteren Auslesung eines separaten Moduls derselben Quelle. Keine externe Beglaubigung oder Hinterlegung.",
+    "en": "UTC is the local receipt file’s modification time. The old receipt contains no export hash. The digest comes from a separate saved module of the same source, read later. No external timestamp or deposit is asserted.",
+    "ja": "UTCは手元の受領書の更新日時です。旧受領書に出力ハッシュの記録はありません。掲載値は同じ原本に由来する別の保存モジュールを再読して得たものです。外部の時刻認証・登録は受けていません。"
+  },
+  "title": {
+    "de": "Erdős #441 · kgV-Familien",
+    "en": "Erdős #441 · LCM families",
+    "ja": "Erdős #441 · 最小公倍数"
+  },
+  "version": "1.2.0"
+}

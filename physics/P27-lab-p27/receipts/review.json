@@ -1,0 +1,28 @@
+{
+  "abi": {
+    "l_Dimer_radiusWord": "trism_dimer_radius",
+    "l_Dimer_squareWord": "trism_dimer_square",
+    "l_Dimer_transferWord": "trism_dimer_transfer"
+  },
+  "author_sha256": "ed1c95ae5c9c74521dc74b1b72965c38a79c6998ac1a8cd0d706c75f9dd13b4d",
+  "closure": 658,
+  "comparisons": 33619968,
+  "constants_with_extra_axioms": 0,
+  "controls": 8,
+  "exclusions": [
+    "The size ratio bound applies only to kernels.c compiled for the reviewed profiles. No hardware time bound.",
+    "Unoptimized generated C is a separate profile. No size bound for this build."
+  ],
+  "exhaustive_per_entry": true,
+  "implementation_sha256": "460134b7462d4e4722232490e5bcf7aa68899843842f8a12c16ced6d49323571",
+  "joint_routes": 4,
+  "module_declarations": 197,
+  "oracle_sha256": "b3c3478649dd25ba2fdaff24f386298bd0152d33104a8eba30cc89a495ffde8b",
+  "prepared_sha256": "3d4e5f8126e3bf8f1fc224386a51df213d6e023129a20ea700aaaea57b34c8a4",
+  "public_theorems": 80,
+  "rejections": 16,
+  "reviewer_sha256": "56409813d287750fdb59b37bb4f0c5bdbbf136d42f2dc48fa313b9f24b5289e8",
+  "source_sha256": "4524b42447245dbce62e3ae265f96f8105db01e0c5ee972e6df1c6226f66327b",
+  "unmodified_c_sha256": "821120fd8a6e97034f1a683d4797c1a707ba07a219095762d6499d4e24c81890",
+  "version": "1"
+}

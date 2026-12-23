@@ -1,0 +1,30 @@
+{
+  "abi": {
+    "l_Shock_entropyWord": "trism_shock_entropy",
+    "l_Shock_heatWord": "trism_shock_weight",
+    "l_Shock_massWord": "trism_shock_mass",
+    "l_Shock_powerWord": "trism_shock_energy",
+    "l_Shock_thrustWord": "trism_shock_momentum"
+  },
+  "author_sha256": "2ae9c4f6ad4703e1ba01e206248f1a732d80000998e621072c8d8bd211abbd1e",
+  "closure": 535,
+  "comparisons": 4328652800,
+  "constants_with_extra_axioms": 0,
+  "controls": 7,
+  "exclusions": [
+    "Optimized generated code and the independent release C99 are different builds.",
+    "Unoptimized generated C can exceed the reference size budget. Its resource limits are not asserted here."
+  ],
+  "exhaustive_per_entry": true,
+  "implementation_sha256": "490415b047ad752ba92c0fee141f5ee3fec7a22eef5330b9c616cd09b836d60e",
+  "joint_routes": 3,
+  "module_declarations": 80,
+  "oracle_sha256": "9bab049e5876e0b1d4acc5da3f500a251c7ec268274f21174e2713718ee02dbc",
+  "prepared_sha256": "e373aa883961e4fa42b8963ab1bbc93d5d334350d027a0f5b8490c360167f5ba",
+  "public_theorems": 48,
+  "rejections": 14,
+  "reviewer_sha256": "45a33a803400a3e17faf59df7d819f4a3389c949704e56722b85e458e1562a43",
+  "source_sha256": "7d58c42213271043a7bb942f5df3eb1306b904831f4b2cdcb79082a037fe3c91",
+  "unmodified_c_sha256": "6d8406a429ec4e034bf8e9f41fac5260b21650a6de02e35476821bc39088ed95",
+  "version": "1"
+}

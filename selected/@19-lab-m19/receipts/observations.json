@@ -1,0 +1,39 @@
+{
+  "archival_formal_runs": 0,
+  "entries": 3,
+  "key": "M19",
+  "mode": "unsigned values only",
+  "oracle": "832d1a95769ed7a296ee414dda68075b50a6ff5e995431cde9b85626f56485f1",
+  "rows": 143933,
+  "source": "d178672d1729cf43f71f837d6edf268d3d3dfd6682b901e5c5b63b89f6cc7bf1",
+  "tests": {
+    "S60_digit": {
+      "bound": "SignalMeter.digit",
+      "count": 69648,
+      "inputs": "6f1b17bfdc0b8297035ec6b899586871b5c85c3410834abff903806451fbe630",
+      "results": "3ea2b8a4ce820a1eb2f32f95673c3fba0f266e890d87cdf5e5f1df1551e4f32d"
+    },
+    "S60_disjoint": {
+      "bound": "SignalMeter.disjoint",
+      "count": 69648,
+      "inputs": "6f1b17bfdc0b8297035ec6b899586871b5c85c3410834abff903806451fbe630",
+      "results": "b07dc9adafe3aa756d3da71138689484f96132f9034553094af27e7c72fd6bf2"
+    },
+    "S60_encode": {
+      "bound": "SignalMeter.encode",
+      "count": 4637,
+      "inputs": "d50018ba0874229ab904d65fde9a7836f5f79991ea16568c77c0b895fe323da5",
+      "results": "cf43f48b2063050369f6c8b52f92cde91474d32e6f3b56a98e306880a585f79e"
+    }
+  },
+  "units": {
+    "S60": {
+      "card": "dafa87ebfbd33375d8e151f8bb50a3f3b261fb89581bbf63526d430861487635",
+      "constants": 682,
+      "origin": "f3970329fd237295a5958beec733249b08d690dd715d5c3a3efb08e5b8f7177b",
+      "receipt": "e6854a931cf68d78c2a830a4949254396c3acb8351d13c4e94e09867b61aa030",
+      "source": "fb855513d3944e837c2a8d13aa824ecfa044e8545890aedd1a3e688671c4eec0",
+      "translation": "ffc5ce1ec18c727bf55259f8a07b16b7326911c0b36a0753f6c324a6a4fcc40f"
+    }
+  }
+}

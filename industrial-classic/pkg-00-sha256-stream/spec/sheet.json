@@ -1,0 +1,83 @@
+{
+  "claims": [
+    "avr8-digest",
+    "m0-digest",
+    "m4-digest",
+    "rv32im-digest",
+    "sm75-digest",
+    "cycle-pairs",
+    "known-bytes",
+    "counter",
+    "large-message",
+    "scan",
+    "physical-time",
+    "sealed-logic",
+    "derived-words"
+  ],
+  "contract": {
+    "de": "Die Bytefolgen a und b werden nacheinander eingelesen. Nach dem Abschluss stimmen alle acht Wörter mit der Rechnung über die gesamte Folge überein.",
+    "en": "Update the initial state with byte strings a and b in order, then finalize once. All eight words agree with hashing their concatenation in one batch.",
+    "ja": "a と b は続けて届く二つのバイト列です。先に a、続いて b を同じ状態に取り込んだ後で末尾を補うと、一括計算と同じ8個の32ビット値が得られます。"
+  },
+  "domain": "SHA-256 stream and static file checks",
+  "editions": {
+    "c99": [
+      "src/c99/sha256.c",
+      "src/c99/sha256.h",
+      "src/avr8/sha256.c"
+    ],
+    "cpp20": [
+      "src/cpp20/sha256.hpp"
+    ],
+    "oracle": [
+      "src/test.py",
+      "src/check/cycles.v",
+      "src/check/cycles_st.c",
+      "src/check/host.c",
+      "src/check/host.mjs",
+      "src/check/host.rs"
+    ],
+    "plc": [
+      "src/plc/sha256.st"
+    ],
+    "rtl": [
+      "src/rtl/sha256.v"
+    ],
+    "rust": [
+      "src/rust/sha256.rs"
+    ],
+    "wasm": [
+      "src/wasm/build.py",
+      "src/wasm/sha256.wasm",
+      "src/wasm/sha256.wgsl",
+      "src/wasm/wasm_bridge.c"
+    ]
+  },
+  "id": "pkg-00-sha256-stream",
+  "license": {
+    "document": "e8f156f00d67f5f206b0581b73b4e31233861811435d90bc54b805f080dd7cd3",
+    "draft": false,
+    "patent_grant": false
+  },
+  "limits": {
+    "de": "Nur ganze Bytes, insgesamt weniger als 2 hoch 61. Bewiesen ist die Gleichheit von acht Wörtern. Bytefolge und Implementierungen wurden getrennt geprüft. Keine Laufzeitmessung am Gerät.",
+    "en": "Whole bytes only, below 2 to the power 61 bytes in total. The proof covers eight numerical words. Byte order and implementation tests are separate. No hardware timing.",
+    "ja": "全長は2の61乗バイト未満。8個の数値の一致を証明し、バイト順と各言語の実装は別に試験しています。実機の所要時間は未測定です。"
+  },
+  "name": {
+    "de": "Ein Hashwert bei jeder Aufteilung.",
+    "en": "One digest, any split.",
+    "ja": "分けて読んでも、同じ SHA-256。"
+  },
+  "revision": "1.0.1",
+  "schema": "trism-sheet/1",
+  "scope": "local-only",
+  "status": "sealed",
+  "summary": {
+    "de": "Dateien schon beim Empfang prüfen. Alle 256 Bits stimmen bei jeder Aufteilung überein.",
+    "en": "Check files as they arrive. The 256-bit result is independent of where the input is split.",
+    "ja": "ファイルを受け取りながら検算。どこで分けても、256ビットの結果は変わりません。"
+  },
+  "tier": "free",
+  "units": "whole byte messages, 32-bit words, 64-byte blocks"
+}

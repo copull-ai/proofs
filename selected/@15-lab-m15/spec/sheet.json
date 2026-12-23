@@ -1,0 +1,55 @@
+{
+  "claims": [
+    "compiler",
+    "experiment",
+    "image-readback",
+    "reference"
+  ],
+  "contract": {
+    "de": "Beide Eingaben sind vorzeichenlose 64-Bit-Zahlen.",
+    "en": "Both inputs are unsigned 64-bit integers.",
+    "ja": "両入力は同じ幅の符号なし64ビット整数です。"
+  },
+  "domain": "Integer arithmetic",
+  "editions": {
+    "c99": [
+      "src/api/kernel.h",
+      "src/kernels.c"
+    ],
+    "python": [
+      "src/oracle.py",
+      "src/test.py"
+    ],
+    "wasm": [
+      "src/wasm/demo.wasm",
+      "src/wasm/demo.wgsl"
+    ]
+  },
+  "id": "lab-m15",
+  "license": {
+    "document": "1a0c9d3a57707de67706df10f8e410c0966a1b2c3df75818b6710a235a2b421a",
+    "draft": false,
+    "patent_grant": false
+  },
+  "limits": {
+    "de": "Vorzeichenbehafteter Überlauf und mehrstufige Überträge sind ausgenommen.",
+    "en": "Signed overflow and propagation through several words are excluded.",
+    "ja": "符号付きオーバーフローや複数語の伝搬は含みません。"
+  },
+  "name": {
+    "de": "MathOverflow #75792 · ‖3ⁿ‖ = 3n",
+    "en": "MathOverflow #75792 · ‖3ⁿ‖ = 3n",
+    "ja": "MathOverflow #75792 · ‖3ⁿ‖ = 3n"
+  },
+  "revision": "1.2.0",
+  "schema": "trism-sheet/1",
+  "scope": "local-only",
+  "status": "tested",
+  "summary": {
+    "de": "Um 3ⁿ durch Addition und Multiplikation aus Einsen zu bilden, braucht man mindestens 3n Einsen. Eine Konstruktion genügt mit genau dieser Zahl.",
+    "en": "Building 3ⁿ from ones by addition and multiplication requires at least 3n ones. An expression attains that count.",
+    "ja": "足し算と掛け算だけで3ⁿを作る式には、少なくとも3n個の1が必要です。3n個で足りる構成も示します。"
+  },
+  "tier": "research",
+  "units": "Unsigned word widths in bits. Arithmetic experiment with finite checks."
+}

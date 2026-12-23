@@ -1,0 +1,155 @@
+{
+  "abstract": {
+    "de": "Die Abbildung prüft eine Operation für alle 65.536 Zwei-Byte-Eingaben. Dieselben Programme liegen im ZIP unter src/wasm. Die C99-Übung ist separat. Der Beweis steht im Lean-Original.",
+    "en": "The figure tests one operation on all 65,536 two-byte inputs. The same programs are under src/wasm in the ZIP. The C99 exercise is separate. The theorem is proved in the Lean source.",
+    "ja": "図では原本から選んだ演算を、2バイトの入力65,536通りで確かめます。ZIPの src/wasm に図と同じ計算が入っています。C99の演習は別の計算です。主定理の証明はLean原本をご覧ください。"
+  },
+  "antecedent": {
+    "archive_id": 466,
+    "constants": 11,
+    "name": "Crystal_W2_Erdos878.lean",
+    "position": 7,
+    "signature": {
+      "declaration": "theorem erdos_878_iii_all : ¬ ∀ x : Nat, ∀ n ≤ x, ∀ s : List Nat,\n    candidate n s → s.sum ≤ maximumTo f x",
+      "line": 31,
+      "name": "PrimePowerMaxima.erdos_878_iii_all",
+      "type": "¬∀ (x n : Nat),\n    n ≤ x →\n      ∀ (s : List Nat),\n        PrimePowerMaxima.candidate n s → s.sum ≤ PrimePowerMaxima.maximumTo PrimePowerMaxima.f x"
+    },
+    "source_sha256": "a674e952246a00b0b9323bda6a46e865c2c54d8ed28509012294f2e00cbb879f"
+  },
+  "author": "Natsuki Yamaguchi",
+  "axioms": [],
+  "benchmark_completion": null,
+  "boundary": {
+    "de": "In Teil (iii) müssen die Kandidaten verschieden und paarweise teilerfremd sein. Jeder ihrer Primteiler teilt n.",
+    "en": "Part (iii) concerns distinct, pairwise coprime candidates whose prime divisors divide n.",
+    "ja": "相異なる互いに素な数の各素因数が n を割る、という第3問の条件を使います。"
+  },
+  "certificates": [],
+  "constants": 762,
+  "context": "Google DeepMind · Formal Conjectures",
+  "demo": {
+    "call": "allow64(7,x,y,144)",
+    "contract": {
+      "de": "Verwende nichtnegative Endpunkte auf derselben Skala.",
+      "en": "Use nonnegative endpoints on one scale.",
+      "ja": "演習では同じ単位で測った非負の累積値を二つ比べ、増分がしきい値を超えた場合だけ通知します。"
+    },
+    "encoding": "u32le",
+    "entry": "demo",
+    "exercise": {
+      "de": "Strikte Schranke für Zuwächse",
+      "en": "A strict threshold on gains",
+      "ja": "移送の許可条件を収支から逆算する"
+    },
+    "exercise_c99_sha256": "58d0e9beeff95e680642233c4e3ec600a0955ff44b0b7bba2a1b856b4357200d",
+    "function_sha256": "af428e9125885d410b2aeee8c35160fefee1c4bdeb4ec4a96bd847e050c2db5b",
+    "generated_c_sha256": "b61aec1eec41a974a0f911b72eb18a843438bdfa5dba4bfccfca39228559fbe9",
+    "input": "0 <= i < 65536, x = i & 255, y = i >> 8",
+    "inputs": 65536,
+    "operator": "PrimeLedger.allow64",
+    "output_table_sha256": "2741fde010dc2a7dbd7ab838ba17eaca9f69d56a6cf4bfcb4b4d5ee6b9f81763",
+    "readout": "s ≥ 7 ∧ d+7 ≤ 144",
+    "source_sha256": "218043106b9722142fd4feaeaa5c738447c71173745f4efbd7d83d57d872d909",
+    "tag": "B57",
+    "wasm_sha256": "1c1313c3aa83fb151eacce2b568b4caa8e1827364bb49bf2907b65ac94afc46f",
+    "wgsl_sha256": "f57cb7af4a03750a4729f26fcd7f4d277d4b594bb05d709a75ad73726539b956"
+  },
+  "deposit": null,
+  "external_timestamp": null,
+  "first_in_world": null,
+  "headline": {
+    "de": "Die erste Überschreitung der Primzahlpotenzschranke",
+    "en": "The first failure of the prime-power bound",
+    "ja": "素数べきの上限を初めて超える210"
+  },
+  "historical_gate_rerun": false,
+  "id": "lab-m07",
+  "imports": 0,
+  "lean": "4.36.0",
+  "library_status": null,
+  "original_export_attested": false,
+  "position": 7,
+  "prepared": "2026-12-22",
+  "result": {
+    "de": "Bei 210 beträgt das Vergleichsmaximum 383, doch 125 + 128 + 189 = 442. Unterhalb von 210 gilt die Schranke.",
+    "en": "At 210 the reference maximum is 383, yet 125 + 128 + 189 = 442. The bound holds below 210.",
+    "ja": "210で比較値は383。条件を満たす125、128、189の和は442です。210より小さい範囲では上限が成り立ちます。"
+  },
+  "schema": "frontier-proof/1",
+  "series": {
+    "de": "30 ausgewählte Beweise",
+    "en": "Selected 30 Frontier Proofs",
+    "ja": "厳選30特別証明"
+  },
+  "sources": [
+    {
+      "axioms": [],
+      "commit": "bc1838399055c1cdd6a63dfed3e6ce0741e4d2ed",
+      "commit_utc": "2026-12-13T17:23:57.000000Z",
+      "constants": 762,
+      "export_ndjson_sha256": null,
+      "filename": "proof/B57.lean",
+      "imports": 0,
+      "lean": "4.36.0",
+      "public_theorems": 264,
+      "readback": {
+        "bytes": 3976247,
+        "export_ndjson_sha256": "7cb0f88e2f9356b8c281af5735e31337680c7d2974526ae269a21a6b40ce129f",
+        "image_sha256": "2a969757a490acf7c1efc125765603e9808337581ff64f3391f25747b4179406",
+        "leanexport_sha256": "8298d4412a1f8986b5dbfd1d9925211778d8d320fc47b72040c8fdfdd5b603d5",
+        "module": "Stock",
+        "public_list_sha256": "6bfe3379c27c97905553949d17279eee724e522a3e2c1705fc5c0f8e7472cbaa",
+        "utc": "2026-12-22T06:32:16.869471Z"
+      },
+      "readback_time_basis": "local re-export from Stock.olean (UTC)",
+      "receipt_sha256": "a98ab293ff6c3787244ea2e42c8ec1c2f1e31689a484ed80383154a47cba2de9",
+      "receipt_time_basis": "local receipt file mtime (UTC)",
+      "receipt_write_utc": "2026-12-13T16:44:51.632666Z",
+      "signatures": [
+        {
+          "declaration": "theorem original_claim : ¬ ∀ x : Nat, ∀ n ≤ x, ∀ s : List Nat,\n    candidate n s → s.sum ≤ maximumTo f x",
+          "line": 2243,
+          "name": "PrimeLedger.original_claim",
+          "type": "¬∀ (x n : Nat),\n    n ≤ x →\n      ∀ (s : List Nat),\n        PrimePowerMaxima.candidate n s → s.sum ≤ PrimePowerMaxima.maximumTo PrimePowerMaxima.f x"
+        },
+        {
+          "declaration": "theorem before_bound (n : Nat) (low : n<210) (x : Nat) (le : n≤x)\n    (xs : List Nat) (ok : candidate n xs) : xs.sum≤maximumTo f x",
+          "line": 2161,
+          "name": "PrimeLedger.before_bound",
+          "type": "∀ (n : Nat),\n  n < 210 →\n    ∀ (x : Nat),\n      n ≤ x →\n        ∀ (xs : List Nat),\n          PrimePowerMaxima.candidate n xs → xs.sum ≤ PrimePowerMaxima.maximumTo PrimePowerMaxima.f x"
+        }
+      ],
+      "slots": [
+        7
+      ],
+      "source_measurement_image_sha256": "8409f272f1d1d4a608cabc785bbd8033dd11c86a7a407b2b5ab473477956d07a",
+      "source_measurement_sha256": "ce134b62fec79df7e80ba16417325b0285323b9e47403b9ce9269a74f892ed72",
+      "source_sha256": "218043106b9722142fd4feaeaa5c738447c71173745f4efbd7d83d57d872d909",
+      "swhid": "swh:1:cnt:8329bf5c67ef1a1c3ebb84d8c3480aaa5ec782d0",
+      "tag": "B57"
+    }
+  ],
+  "tier": "III",
+  "tier_note": {
+    "de": "Die Kategorien ordnen den Inhalt ein. Weltpriorität, aktueller Problemstatus und Aufnahme in externe Bibliotheken sind nicht geprüft.",
+    "en": "Tiers describe the mathematics. World priority, current open status and external library coverage have not been established.",
+    "ja": "区分は研究テーマを表します。世界初かどうか、現在の未解決状況、外部ライブラリへの収録状況は判定していません。"
+  },
+  "tier_title": {
+    "de": "Benchmark-Studien",
+    "en": "Benchmark studies",
+    "ja": "ベンチマークの検証"
+  },
+  "timestamp": {
+    "de": "UTC ist die lokale Änderungszeit der Belegdatei. Der Beleg enthält keinen Exporthash. Der Wert stammt aus einer späteren Auslesung eines separaten Moduls derselben Quelle. Keine externe Beglaubigung oder Hinterlegung.",
+    "en": "UTC is the local receipt file’s modification time. The old receipt contains no export hash. The digest comes from a separate saved module of the same source, read later. No external timestamp or deposit is asserted.",
+    "ja": "UTCは手元の受領書の更新日時です。旧受領書に出力ハッシュの記録はありません。掲載値は同じ原本に由来する別の保存モジュールを再読して得たものです。外部の時刻認証・登録は受けていません。"
+  },
+  "title": {
+    "de": "Erdős #878 (iii) · Primzahlpotenzen",
+    "en": "Erdős #878 (iii) · Prime powers",
+    "ja": "Erdős #878 (iii) · 素数べき"
+  },
+  "version": "1.2.0"
+}

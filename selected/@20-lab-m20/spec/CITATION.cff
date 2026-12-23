@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+type: software
+message: "Please cite the statement, source digest and version used in your work."
+title: "Feigenbaum · Universality · Enclosing a fixed point and its expanding eigenvalue"
+version: "1.2.0"
+authors:
+  - family-names: "Yamaguchi"
+    given-names: "Natsuki"
+identifiers:
+  - type: other
+    value: "swh:1:cnt:443b3f128f1a1e7fdbd877c1e803a640e7503642"
+    description: "proof/R65.lean content identifier"
+abstract: "PRIORITY & PROVENANCE SEAL\nRenormalization · Feigenbaum\nTier II / Major theorem developments\nIn the specified series space the theorem constructs a normalized fixed point, encloses the spatial scale and expanding eigenvalue, and bounds the remaining Schur block.\nEqualities use the source's completion and series equivalence. The live example updates an integer radius.\nTiers describe the mathematics. World priority, current open status and external library coverage have not been established.\nLean 4.36.0 / axioms = [] / 0 imports\nUTC is the local receipt file’s modification time. The old receipt contains no export hash. The digest comes from a separate saved module of the same source, read later. No external timestamp or deposit is asserted.\nproof/R65.lean\nSHA-256 b23b08436f4c82a88eab034fd6acae3be5aa92c675613d4e807ad1642db4ab82\nswh:1:cnt:443b3f128f1a1e7fdbd877c1e803a640e7503642\nReceipt 2026-12-13T12:16:01.117435Z / SHA-256 c2f985dd3df629d7f27bc9903e8750ef78514eebb6abf47a3469ffb3e2ca2d0e\nHistoric export.ndjson SHA-256 unavailable\nReference image SHA-256 efc221924404cf33ec4ddbfd7298a3843111876569943d07a77fe346b1adb54b\nReadback image SHA-256 69a98e4e4b1cc1ccebe507eb9bac85e35c6e3a0db3a353721ba90b0502179eb5\nSaved-image readback 2026-12-22T06:32:32.997332Z / export.ndjson SHA-256 30fa568c1c2e7ef097e05248e72a6c28f0f49b8913f3bfcd0676245040f4dcef\nSpectralCertificate.full_version\ntheorem full_version :\n    ∃ g z : AnalyticSeries, ∃ hg : ∀ i, InCenterBall (g.approx i),\n      (∀ i, NormalizedPolynomial (g.approx i)) ∧ SolvesRenormalization g ∧ SeriesEq (renormalize g hg) g ∧\n      SpatialCut g 2502907875095 2502907875096 1000000000000 ∧ HasRenormalizationDifferential g ∧\n      (∀ i, NormBound (z.approx i) 1 (2^34)) ∧\n      SolvesLinearizedEigenEquation g (expandingParameter z) (expandingVector z) ∧\n      SeriesEq (renormalizationDerivative g hg (expandingVector z)) (seriesProduct (expandingParameter z) (expandingVector z)) ∧\n      SignedParameterCut (expandingParameter z) 4669201609 4669201610 1000000000 ∧\n      CompletedSchurBound (schurQuotient g hg z) ∧\n      (∀ i (x : DyadicPolynomial), let p := g.approx i\n        NormBound (schurImage p (z.approx i) x) ((3*(coefficient p.terms 0).natAbs^2)*listNorm x.terms) ((5*p.den^2)*x.den)) ∧\n      Executed (schurQuotient g hg z)"
+keywords:
+  - "Lean 4.36.0"
+  - "formal proof"
+  - "axioms = []"
+  - "lab-m20"

@@ -1,0 +1,55 @@
+# 二列の連番と逆引き
+
+二つの31項列を一つの番号にまとめ、列と元の添字を復元します。
+
+## 操作
+
+31と32を逆引きし、境界で添字が戻ることを確認します。
+
+展開先で ./verify.sh を実行します。Linux、Python 3.11 以降、C99 コンパイラが必要です。u の後の数字は符号なしのビット幅です。
+
+## 手計算
+
+第2列の先頭は1に31を加えた32です。
+
+## 前提
+
+添字は1から31、列は0または1です。
+
+## 限界
+
+番号0は無効です。列だけで有効性は判定できません。
+
+## 引数の順序と幅
+
+C68_arcBaseWord → lesson_c68_arcBaseWord(k u64) → u64
+
+C68_arcGoalWord → lesson_c68_arcGoalWord(k u64) → u64
+
+C68_arcLeftWord → lesson_c68_arcLeftWord(k u64) → u64
+
+C68_arcRightWord → lesson_c68_arcRightWord(k u64) → u64
+
+C69_pairIndexWord → lesson_c69_pairIndexWord(code u64) → u64
+
+C69_pairKeyWord → lesson_c69_pairKeyWord(index u64, side u64) → u64
+
+C69_pairSwapWord → lesson_c69_pairSwapWord(code u64) → u64
+
+## 照合の範囲
+
+研究用の自作教材です。下の数は保存した原本由来の生成 C とこの実験の C99、任意精度整数を比較した入力組数です。重複は関数ごとに除きました。手元での再実行は後二者を別の有限標本で比べます。proof/ に証明原本、receipts/originals.json に2画像分の Lean 4.36 全定数照合記録を収めました。原本の証明と、この実験用 C99 の標本比較は別の検査です。
+
+C68_arcBaseWord   ·   69648   ·   PowerArc.arcBaseWord
+
+C68_arcGoalWord   ·   69648   ·   PowerArc.arcGoalWord
+
+C68_arcLeftWord   ·   69648   ·   PowerArc.arcLeftWord
+
+C68_arcRightWord   ·   69648   ·   PowerArc.arcRightWord
+
+C69_pairIndexWord   ·   69648   ·   PowerClassification.pairIndexWord
+
+C69_pairKeyWord   ·   4637   ·   PowerClassification.pairKeyWord
+
+C69_pairSwapWord   ·   69648   ·   PowerClassification.pairSwapWord

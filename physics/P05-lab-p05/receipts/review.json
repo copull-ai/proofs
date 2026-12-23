@@ -1,0 +1,28 @@
+{
+  "abi": {
+    "l_StreamTube_crestWord": "trism_bernoulli_crest",
+    "l_StreamTube_fluxWord": "trism_bernoulli_flux",
+    "l_StreamTube_headWord": "trism_bernoulli_head"
+  },
+  "author_sha256": "c844118d82ae6cd3a423941fa071beb561ca8cd3791341c542a23a9dbd15af05",
+  "closure": 499,
+  "comparisons": 16908288,
+  "constants_with_extra_axioms": 0,
+  "controls": 9,
+  "exclusions": [
+    "Optimized generated code and the independent release C99 are different builds.",
+    "Unoptimized generated C can exceed the reference size budget. Its resource limits are not asserted here."
+  ],
+  "exhaustive_per_entry": true,
+  "implementation_sha256": "19f73e20b5e999a2baf682b0b368f0d7ad5b92f92fcac70ea2bec7b11393e294",
+  "joint_routes": 4,
+  "module_declarations": 67,
+  "oracle_sha256": "ffaad20f7bdc89b808f9b58284e9ebbbeb5d449f5ef28e4251b8c3abc4f2c5f0",
+  "prepared_sha256": "b071de0ae71f54d985d54cc7afddab1e5ae23ae66466b21438da77b16741815c",
+  "public_theorems": 44,
+  "rejections": 18,
+  "reviewer_sha256": "94e4ce0c26f0dfcf5f00b8a4909bd41647c6c8da0fd4f96ada75914bcb863dff",
+  "source_sha256": "0cb8a8fb130d7dffbc4d1c8f1d8fab9e1f997c0025ac28148112a89fca674d5a",
+  "unmodified_c_sha256": "8077c47b96922b1d083930cc40fbf747adb4358aeec9b73ccbf1d9a7403b6d41",
+  "version": "1"
+}

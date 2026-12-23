@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+type: software
+message: "Please cite the statement, source digest and version used in your work."
+title: "Erdős #150 · Erdős–Nešetřil · Five minimal cuts of a pentagon"
+version: "1.2.0"
+authors:
+  - family-names: "Yamaguchi"
+    given-names: "Natsuki"
+identifiers:
+  - type: other
+    value: "swh:1:cnt:55de0b5915dbf8fd2b0acad9c22ebb59f38f0b7a"
+    description: "proof/B55.lean content identifier"
+abstract: "PRIORITY & PROVENANCE SEAL\nGoogle DeepMind · Formal Conjectures\nTier III / Benchmark studies\nRemoving two nonadjacent vertices disconnects a pentagon. Its five minimal cuts exceed the proposed three.\nThe case m = 1 refutes the proposed maximum 3ᵐ on 3m+2 vertices.\nTiers describe the mathematics. World priority, current open status and external library coverage have not been established.\nLean 4.36.0 / axioms = [] / 0 imports\nUTC is the local receipt file’s modification time. The old receipt contains no export hash. The digest comes from a separate saved module of the same source, read later. No external timestamp or deposit is asserted.\nproof/B55.lean\nSHA-256 0e15fd2873b2f225c4175a39b2240f8e8102189a27c8eaf102e582e6d775af51\nswh:1:cnt:55de0b5915dbf8fd2b0acad9c22ebb59f38f0b7a\nReceipt 2026-12-13T15:18:25.359389Z / SHA-256 d0237410d787d2e194e01bebc66401139c2e34b316ae8418a6bf7e21001c6015\nHistoric export.ndjson SHA-256 unavailable\nReference image SHA-256 18427e8e6ab7fd0adbd2f59b82d7a94e3db5b8ae5abc1a69c65e8be4a9c9f3c6\nReadback image SHA-256 e5614f78b1f38866970392c6783ba6a95239bd0b017d6f08eb8556c0a23c8146\nSaved-image readback 2026-12-22T06:32:15.098486Z / export.ndjson SHA-256 32cff55e49baab3096865addb0ac852be35b38e31cca592b06a60a3a6586b805\nResilientCuts.original_answer\ntheorem original_answer : ¬ ∀ m, PentagonCuts.IsMaximum (3*m+2) (3^m)\nResilientCuts.five_count\ntheorem five_count : number 5 PentagonCuts.pentagon=5"
+keywords:
+  - "Lean 4.36.0"
+  - "formal proof"
+  - "axioms = []"
+  - "lab-m10"

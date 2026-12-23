@@ -1,0 +1,10 @@
+{
+  "counts": {
+    "growthWord": 1101,
+    "maximumWord": 1073,
+    "observeWord": 1101,
+    "safeWord": 1079
+  },
+  "experiment_sha256": "6a776fbf4879be4d059e582b6e131d1d7dd47b84e20da5eb5a609d735f998e4f",
+  "host": "C99"
+}

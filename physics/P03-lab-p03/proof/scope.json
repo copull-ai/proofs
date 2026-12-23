@@ -1,0 +1,159 @@
+{
+  "all_constants": 83,
+  "assertions": [
+    "Project three edge values using a common numerator. Check the pressure gradient and orthogonality using integers.",
+    "On a directed three-cycle with unit weights, the projection is S/3 on each edge for S=x+y+z. The residual is orthogonal to every divergence-free test flow."
+  ],
+  "axioms": [],
+  "criteria": {
+    "M1": [
+      "CycleHodge.telescope",
+      "CycleHodge.orthogonal"
+    ],
+    "M2": [
+      "CycleHodge.fixed",
+      "CycleHodge.unique",
+      "CycleHodge.active"
+    ],
+    "M3": [
+      "CycleHodge.advance",
+      "CycleHodge.kick"
+    ],
+    "M4": [
+      "CycleHodge.free",
+      "CycleHodge.split",
+      "CycleHodge.residual",
+      "CycleHodge.repeatProjection",
+      "CycleHodge.contraction",
+      "CycleHodge.pressureHistory",
+      "CycleHodge.invariant",
+      "CycleHodge.orthogonalHistory"
+    ],
+    "M5": [
+      "CycleHodge.projectWord",
+      "CycleHodge.pressureWord",
+      "CycleHodge.pickWord"
+    ],
+    "M6": [
+      "CycleHodge.projectEquation",
+      "CycleHodge.pressureEquation",
+      "CycleHodge.pickEquation",
+      "CycleHodge.exactProject",
+      "CycleHodge.exactPressure",
+      "CycleHodge.exactShift",
+      "CycleHodge.exactTrack",
+      "CycleHodge.exactPotential"
+    ],
+    "M7": [
+      "CycleHodge.projectedRead",
+      "CycleHodge.orthogonalRead",
+      "CycleHodge.pressureRead",
+      "CycleHodge.energyRead"
+    ]
+  },
+  "gate_sha256": "3a89e69b171efd2888be1c2f4ba9546f97bec6c2898706d734720b5099d0b308",
+  "independent_review": true,
+  "lean": "4.36.0",
+  "level": "formal",
+  "limits": "Entries return numerators. Pressure is free up to an additive constant. Other domains and boundary conditions are outside the construction.",
+  "public_theorems": 39,
+  "roots": [
+    [
+      "CycleHodge.projectedRead",
+      {
+        "M1": [
+          "CycleHodge.projectedRead",
+          "CycleHodge.invariant",
+          "CycleHodge.pressureHistory",
+          "CycleHodge.telescope"
+        ],
+        "M4": [
+          "CycleHodge.projectedRead",
+          "CycleHodge.invariant"
+        ],
+        "M5": [
+          "CycleHodge.projectedRead",
+          "CycleHodge.projectWord"
+        ],
+        "M6": [
+          "CycleHodge.projectedRead",
+          "CycleHodge.exactProject"
+        ]
+      }
+    ],
+    [
+      "CycleHodge.orthogonalRead",
+      {
+        "M1": [
+          "CycleHodge.orthogonalRead",
+          "CycleHodge.orthogonalHistory",
+          "CycleHodge.residual",
+          "CycleHodge.orthogonal"
+        ],
+        "M4": [
+          "CycleHodge.orthogonalRead",
+          "CycleHodge.orthogonalHistory"
+        ],
+        "M5": [
+          "CycleHodge.orthogonalRead",
+          "CycleHodge.projectWord"
+        ],
+        "M6": [
+          "CycleHodge.orthogonalRead",
+          "CycleHodge.exactProject"
+        ]
+      }
+    ],
+    [
+      "CycleHodge.pressureRead",
+      {
+        "M1": [
+          "CycleHodge.pressureRead",
+          "CycleHodge.invariant",
+          "CycleHodge.pressureHistory",
+          "CycleHodge.telescope"
+        ],
+        "M4": [
+          "CycleHodge.pressureRead",
+          "CycleHodge.invariant"
+        ],
+        "M5": [
+          "CycleHodge.pressureRead",
+          "CycleHodge.projectWord"
+        ],
+        "M6": [
+          "CycleHodge.pressureRead",
+          "CycleHodge.exactPotential"
+        ]
+      }
+    ],
+    [
+      "CycleHodge.energyRead",
+      {
+        "M1": [
+          "CycleHodge.energyRead",
+          "CycleHodge.invariant",
+          "CycleHodge.pressureHistory",
+          "CycleHodge.telescope"
+        ],
+        "M4": [
+          "CycleHodge.energyRead",
+          "CycleHodge.contraction"
+        ],
+        "M5": [
+          "CycleHodge.energyRead",
+          "CycleHodge.projectWord"
+        ],
+        "M6": [
+          "CycleHodge.energyRead",
+          "CycleHodge.exactProject"
+        ]
+      }
+    ]
+  ],
+  "source_sha256": "d3f9127822ebeee7e49aa0aecf18fb4564f5e4b9e15830ac21c3b29aad0f4db5",
+  "subjects": {
+    "proof/CycleHodge.lean": "d3f9127822ebeee7e49aa0aecf18fb4564f5e4b9e15830ac21c3b29aad0f4db5"
+  },
+  "version": "1"
+}

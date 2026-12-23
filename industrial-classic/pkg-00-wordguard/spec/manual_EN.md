@@ -1,0 +1,45 @@
+# WordGuard · 32-bit comparison, selection and clearing
+
+**First run.** Obtain the manifest digest through a separate trusted channel. Run these commands from the package root on Linux with Python 3.11 or later (tested with 3.12.3) and a C99 compiler. The third command also requires C++20, ASan and UBSan. Use synthetic test inputs only.
+
+```sh
+./verify.sh --inventory
+./verify.sh
+python3 -IB src/test.py --suite c99 cpp20 --sanitize
+```
+
+The first command checks the contents. The second runs the C99 example. The last checks the C99 and C++20 versions with sanitizers. Supply `--manifest` with the expected SHA-256 to pin the manifest. See `python3 -IB src/test.py --help` to select other toolchains.
+
+## Contract
+
+The four inputs a, b, x and y are unsigned 32-bit words. If a and b agree, the mask has all bits set and the result is x. Otherwise the mask is zero and the result is y. For 7, 7, 21, 9 the result is 21. For 7, 6, 21, 9 it is 9. When x equals y, the result alone cannot tell you whether the comparison succeeded.
+
+The array interface takes a public length n in 32-bit words. Starting at x, the scan selects x for an equal prefix of length n, including an empty prefix. It selects y after any mismatch. The specification covers the full range even after a mismatch.
+
+```c
+#include "wordguard.h"
+uint32_t demo(void) {
+    uint32_t a[2] = {7u, 2u};
+    const uint32_t b[2] = {7u, 3u};
+    const uint32_t v = wg_scan(21u, 9u, a, b, 2u);
+    wg_wipe(a, 2u);
+    return v;
+}
+```
+
+The result is 9. The wipe writes zero into both words of `a`. The pure function `wg_erase_word` returns zero and leaves caller storage unchanged. For positive n, supply aligned non-null pointers with contiguous space for n readable or writable words as appropriate. At length zero the C99 and C++20 versions accept null pointers. The two read ranges may overlap. Prevent concurrent changes to the underlying data.
+
+## Edition boundaries
+
+| Edition | Integration check |
+|---|---|
+| C99 and C++20 | The wipe uses volatile writes. The optional simulation wrapper has four scalar inputs and three outputs. Build it against your own host headers. |
+| Safe Rust | scan returns None for unequal lengths. An unobservable ordinary wipe can disappear. On targets with 32-bit atomics, wipe_atomic performs a Relaxed store to each AtomicU32. It provides neither a single atomic transaction for the slice nor synchronization with other threads. |
+| Verilog and PLC ST | Assert clear in Verilog or set ClearEn on an enabled PLC call to select zero for the next word. Provide the register enable, timing and mapping to physical I/O. |
+| WebAssembly | The wrapper checks integer ranges and counts. Only the selected words of linear memory are written. |
+
+## Interpreting results
+
+See `proof/scope.json` for value-level assertions and `receipts/checks.json` for measurements. Equal outputs, equal paths through the final program and equal physical duration require separate checks. Any observation of ΔC equal to zero applies only to the named image, counting method, public length and measurement conditions. Changes in lengths, addresses, interrupts, caches, power or compiler versions fall outside that observation.
+
+Check the range, retention of the writes and time of completion separately. Registers, copies, logs, caches and backup media are outside the clearing contract. Reassess the final link, actual device writes, peak stack and interrupt budget before integration. The terms of use are in `spec/LICENSE.txt`.

@@ -1,0 +1,23 @@
+{
+  "all_constants": 332,
+  "assertions": [
+    "The saved image counts cover every constant of the paired original Lean sources.",
+    "Observe the remaining deficit and remember the first hit, including equality.",
+    "Initialize memory to zero and supply a hit bit of 0 or 1."
+  ],
+  "axioms": [],
+  "independent_review": false,
+  "lean": "4.36.0",
+  "level": "archival",
+  "limits": "One bit cannot reconstruct the hit time or count. The Lean result concerns each original module. The separate C99 experiment has finite comparisons only.",
+  "original_count": 1,
+  "originals": "c0dd49ffc4ab3da4fff9aa285258b1f8932af5396635daeac55c92952bac68d2",
+  "subjects": {
+    "proof/Argument.md": "17217c16e44221ce6097bd58b2f393b37cf80651e6e5340522a33acc1f0d43cd",
+    "proof/C65.lean": "f1a96d5753f769702c65d3389e310f40da48172cf13a35badd5cbfae8fc3dc22",
+    "receipts/originals.json": "c0dd49ffc4ab3da4fff9aa285258b1f8932af5396635daeac55c92952bac68d2",
+    "src/kernels.c": "f095cc44dbf696324ce33febd0b8b24f7619326bad88ba13083c3a8071da0b9a",
+    "src/oracle.py": "6fbc11949bf61b0dca99922d2011761d2cd54174bc945755f136570aa92ffac9"
+  },
+  "version": "1"
+}

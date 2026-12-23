@@ -1,0 +1,48 @@
+{
+  "all_constants": 530,
+  "axioms": [],
+  "gate_rerun": false,
+  "images": [
+    {
+      "archive_id": 2037,
+      "constants": 530,
+      "entries": {
+        "active": {
+          "constants": 530,
+          "depending": 0,
+          "image": "732008f3a9be6a06258ffffe23a9ab2a990d55009d7df7fb72219650a9dd7384",
+          "theorems": 237
+        },
+        "priority": {
+          "constants": 530,
+          "depending": 0,
+          "image": "bcfc8bcfc35f00d0607506258a11fcfb183bb7e9ee38a27617989ddd02d9ed34",
+          "theorems": 237
+        }
+      },
+      "name": "proof/B52.lean",
+      "receipt": "f6b7e8e9e82268b55cfe0ae8e966961b67bd60e6266955714b8072180ee77e0c",
+      "roots": [
+        "Rotor.implementation_iff",
+        "Rotor.all_times_iff",
+        "Rotor.rotation_certificate"
+      ],
+      "slots": [
+        11
+      ],
+      "source": "6508d12c5096e3314be572555fa057bdb5f5e19a4e52fdfa199d9734b2f58798",
+      "tag": "B52"
+    }
+  ],
+  "imports": 0,
+  "lean": "4.36.0",
+  "number": 11,
+  "readback": "a753f9c3ba65b2fe49733dfeabb215bc187315514f0db2ce01f7dc8f695ec117",
+  "schema": "trism-originals/1",
+  "signal": {
+    "line": 1173,
+    "tag": "B52",
+    "theorem": "implementation_iff"
+  },
+  "source_table": "039a1b9698b29aaef03e6cc961763bb308e7ed21b6ff99a3a9d26950823c91ad"
+}

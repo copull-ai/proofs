@@ -1,0 +1,268 @@
+{
+  "c_sha256": "c837f6307151cc87d02339d4db5f9c3323a51108cab2b845c75e667842730738",
+  "compiled": {
+    "O0": {
+      "asan_ubsan": true,
+      "disassembly_sha256": "a12287b931e244c99cdae39aebd6796dbd5e31d8b5258891435b9236de163fd4",
+      "elf_sha256": "b200cb34547714ef3782f7884c1f4a681f3d7855b016697888704e019c0a4008",
+      "frames": {
+        "lesson_c68_arcBaseWord": {
+          "bytes": 24,
+          "chain": [
+            "lesson_c68_arcBaseWord"
+          ]
+        },
+        "lesson_c68_arcGoalWord": {
+          "bytes": 40,
+          "chain": [
+            "lesson_c68_arcGoalWord"
+          ]
+        },
+        "lesson_c68_arcLeftWord": {
+          "bytes": 40,
+          "chain": [
+            "lesson_c68_arcLeftWord"
+          ]
+        },
+        "lesson_c68_arcRightWord": {
+          "bytes": 24,
+          "chain": [
+            "lesson_c68_arcRightWord"
+          ]
+        },
+        "lesson_c69_pairIndexWord": {
+          "bytes": 24,
+          "chain": [
+            "lesson_c69_pairIndexWord"
+          ]
+        },
+        "lesson_c69_pairKeyWord": {
+          "bytes": 32,
+          "chain": [
+            "lesson_c69_pairKeyWord"
+          ]
+        },
+        "lesson_c69_pairSwapWord": {
+          "bytes": 24,
+          "chain": [
+            "lesson_c69_pairSwapWord"
+          ]
+        }
+      },
+      "rom": 482,
+      "sections": {
+        ".comment": 45,
+        ".note.gnu.property": 32,
+        ".text": 482
+      },
+      "stack": 40,
+      "tests": 422525
+    },
+    "O2": {
+      "asan_ubsan": true,
+      "disassembly_sha256": "a2f57c1ebe16cbff1b58bc5a283997287b1015a9feee61b935b75eb6a698ddd8",
+      "elf_sha256": "e515c25d94bf796639325c005260891ee2f830d3cbd624b198321574cc8d5249",
+      "frames": {
+        "lesson_c68_arcBaseWord": {
+          "bytes": 8,
+          "chain": [
+            "lesson_c68_arcBaseWord"
+          ]
+        },
+        "lesson_c68_arcGoalWord": {
+          "bytes": 8,
+          "chain": [
+            "lesson_c68_arcGoalWord"
+          ]
+        },
+        "lesson_c68_arcLeftWord": {
+          "bytes": 8,
+          "chain": [
+            "lesson_c68_arcLeftWord"
+          ]
+        },
+        "lesson_c68_arcRightWord": {
+          "bytes": 8,
+          "chain": [
+            "lesson_c68_arcRightWord"
+          ]
+        },
+        "lesson_c69_pairIndexWord": {
+          "bytes": 8,
+          "chain": [
+            "lesson_c69_pairIndexWord"
+          ]
+        },
+        "lesson_c69_pairKeyWord": {
+          "bytes": 8,
+          "chain": [
+            "lesson_c69_pairKeyWord"
+          ]
+        },
+        "lesson_c69_pairSwapWord": {
+          "bytes": 8,
+          "chain": [
+            "lesson_c69_pairSwapWord"
+          ]
+        }
+      },
+      "rom": 281,
+      "sections": {
+        ".comment": 45,
+        ".note.gnu.property": 32,
+        ".text": 281
+      },
+      "stack": 8,
+      "tests": 422525
+    },
+    "O3": {
+      "asan_ubsan": true,
+      "disassembly_sha256": "a2f57c1ebe16cbff1b58bc5a283997287b1015a9feee61b935b75eb6a698ddd8",
+      "elf_sha256": "e515c25d94bf796639325c005260891ee2f830d3cbd624b198321574cc8d5249",
+      "frames": {
+        "lesson_c68_arcBaseWord": {
+          "bytes": 8,
+          "chain": [
+            "lesson_c68_arcBaseWord"
+          ]
+        },
+        "lesson_c68_arcGoalWord": {
+          "bytes": 8,
+          "chain": [
+            "lesson_c68_arcGoalWord"
+          ]
+        },
+        "lesson_c68_arcLeftWord": {
+          "bytes": 8,
+          "chain": [
+            "lesson_c68_arcLeftWord"
+          ]
+        },
+        "lesson_c68_arcRightWord": {
+          "bytes": 8,
+          "chain": [
+            "lesson_c68_arcRightWord"
+          ]
+        },
+        "lesson_c69_pairIndexWord": {
+          "bytes": 8,
+          "chain": [
+            "lesson_c69_pairIndexWord"
+          ]
+        },
+        "lesson_c69_pairKeyWord": {
+          "bytes": 8,
+          "chain": [
+            "lesson_c69_pairKeyWord"
+          ]
+        },
+        "lesson_c69_pairSwapWord": {
+          "bytes": 8,
+          "chain": [
+            "lesson_c69_pairSwapWord"
+          ]
+        }
+      },
+      "rom": 281,
+      "sections": {
+        ".comment": 45,
+        ".note.gnu.property": 32,
+        ".text": 281
+      },
+      "stack": 8,
+      "tests": 422525
+    },
+    "Os": {
+      "asan_ubsan": true,
+      "disassembly_sha256": "3d20b481a9c01b697259c245a1de87440d9864eb06c4ccf79f35794bfb974bd2",
+      "elf_sha256": "61fcb67176d510f4b20ea3ff1ea703a826b7e585c2c913e0744df071bcf1b15f",
+      "frames": {
+        "lesson_c68_arcBaseWord": {
+          "bytes": 8,
+          "chain": [
+            "lesson_c68_arcBaseWord"
+          ]
+        },
+        "lesson_c68_arcGoalWord": {
+          "bytes": 8,
+          "chain": [
+            "lesson_c68_arcGoalWord"
+          ]
+        },
+        "lesson_c68_arcLeftWord": {
+          "bytes": 8,
+          "chain": [
+            "lesson_c68_arcLeftWord"
+          ]
+        },
+        "lesson_c68_arcRightWord": {
+          "bytes": 8,
+          "chain": [
+            "lesson_c68_arcRightWord"
+          ]
+        },
+        "lesson_c69_pairIndexWord": {
+          "bytes": 8,
+          "chain": [
+            "lesson_c69_pairIndexWord"
+          ]
+        },
+        "lesson_c69_pairKeyWord": {
+          "bytes": 8,
+          "chain": [
+            "lesson_c69_pairKeyWord"
+          ]
+        },
+        "lesson_c69_pairSwapWord": {
+          "bytes": 8,
+          "chain": [
+            "lesson_c69_pairSwapWord"
+          ]
+        }
+      },
+      "rom": 224,
+      "sections": {
+        ".comment": 45,
+        ".note.gnu.property": 32,
+        ".text": 224
+      },
+      "stack": 8,
+      "tests": 422525
+    }
+  },
+  "flags": [
+    "-ffreestanding",
+    "-std=c99",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-fno-builtin",
+    "-fno-ipa-icf",
+    "-fno-stack-protector",
+    "-fno-jump-tables",
+    "-fno-asynchronous-unwind-tables",
+    "-fstack-usage",
+    "-mno-red-zone",
+    "-include",
+    "api.h",
+    "-c",
+    "unit.c",
+    "-o",
+    "unit.o"
+  ],
+  "gcc": "13.3.0",
+  "measure": "Whole text and constant storage. Largest call path, including return address. No interrupts or hardware timing.",
+  "reference_sha256": "9ab82314aff1c769d16fc763043f15d80d75360d99c1e06a28425fb19c19af59",
+  "samples_sha256": {
+    "C68_arcBaseWord.dat": "97d9aac45f07eb8e1fbc886cbd79869803d210fd2926537589f7735bd8599211",
+    "C68_arcGoalWord.dat": "59878437b46119c2fbc8643b2c6289358e0cfcc668654ec8bb9f89964d88c480",
+    "C68_arcLeftWord.dat": "7591140fac4f0294487eae9833a8e397d4d45417e85cc04565fc9061a6e61793",
+    "C68_arcRightWord.dat": "2b08dbe861b4e82cac9995d9cbb1590fb969eac39453dad09490a9d12a5cdd22",
+    "C69_pairIndexWord.dat": "cd12c01333cd78a6a1a0f110f0ab520adbbc0db65fbd7714a70060ec49b0c64d",
+    "C69_pairKeyWord.dat": "f425b36c60a9dd4d9c7f9c48f52cbc734de1575c3c311abc052e0b7f81a5de9e",
+    "C69_pairSwapWord.dat": "c15071136377e4f79120d59cf2cee28173fbfd1c1859aa8712c88d08e1dbcccd"
+  },
+  "target": "x86_64-linux-gnu",
+  "version": "1",
+  "worksheet": "M05"
+}

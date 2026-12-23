@@ -1,0 +1,176 @@
+{
+  "all_constants": 238,
+  "assertions": [
+    "Stagger the electric and magnetic fields. Track magnetic divergence and account for work by currents.",
+    "Unit permittivity, permeability and spacing. Take step h/d with d>0. Flux preservation uses commuting shifts. The total balance needs a closed cell list."
+  ],
+  "axioms": [],
+  "criteria": {
+    "M1": [
+      "Yee.divForm",
+      "Yee.solenoidal",
+      "Yee.fluxLaw",
+      "Yee.noLeak",
+      "Yee.energyGain",
+      "Yee.poynting",
+      "Yee.noBoundary"
+    ],
+    "M2": [
+      "Yee.compatible",
+      "Yee.broken"
+    ],
+    "M3": [
+      "Yee.advance"
+    ],
+    "M4": [
+      "Yee.divAt",
+      "Yee.volumeStep",
+      "Yee.balanceAt",
+      "Yee.totalStep"
+    ],
+    "M5": [
+      "Yee.ampWord",
+      "Yee.curlWord"
+    ],
+    "M6": [
+      "Yee.ampRule",
+      "Yee.curlRule",
+      "Yee.ampExact",
+      "Yee.curlExact",
+      "Yee.ampInt",
+      "Yee.coilInt",
+      "Yee.stretchExact",
+      "Yee.twistExact",
+      "Yee.firstExact",
+      "Yee.machineExact",
+      "Yee.wordsExact"
+    ],
+    "M7": [
+      "Yee.readFlux",
+      "Yee.readFree",
+      "Yee.readEnergy",
+      "Yee.readClosed"
+    ]
+  },
+  "gate_sha256": "209ed20805ce873f4960bc03374208536b427af1b515087e5e5aa3c765e454b3",
+  "independent_review": true,
+  "lean": "4.36.0",
+  "level": "formal",
+  "limits": "The stored quantity includes a product of magnetic fields at adjacent half steps. Positivity and step stability are outside the result. C99 processes individual digits.",
+  "public_theorems": 94,
+  "roots": [
+    [
+      "Yee.readFlux",
+      {
+        "M1": [
+          "Yee.readFlux",
+          "Yee.divAt",
+          "Yee.noLeak"
+        ],
+        "M4": [
+          "Yee.readFlux",
+          "Yee.divAt"
+        ],
+        "M5": [
+          "Yee.readFlux",
+          "Yee.words",
+          "Yee.machine",
+          "Yee.stretch",
+          "Yee.amp",
+          "Yee.ampWord"
+        ],
+        "M6": [
+          "Yee.readFlux",
+          "Yee.wordsExact"
+        ]
+      }
+    ],
+    [
+      "Yee.readFree",
+      {
+        "M1": [
+          "Yee.readFree",
+          "Yee.readFlux",
+          "Yee.divAt",
+          "Yee.noLeak"
+        ],
+        "M4": [
+          "Yee.readFree",
+          "Yee.readFlux",
+          "Yee.divAt"
+        ],
+        "M5": [
+          "Yee.readFree",
+          "Yee.words",
+          "Yee.machine",
+          "Yee.stretch",
+          "Yee.amp",
+          "Yee.ampWord"
+        ],
+        "M6": [
+          "Yee.readFree",
+          "Yee.readFlux",
+          "Yee.wordsExact"
+        ]
+      }
+    ],
+    [
+      "Yee.readEnergy",
+      {
+        "M1": [
+          "Yee.readEnergy",
+          "Yee.balanceAt",
+          "Yee.volumeStep",
+          "Yee.poynting"
+        ],
+        "M4": [
+          "Yee.readEnergy",
+          "Yee.balanceAt"
+        ],
+        "M5": [
+          "Yee.readEnergy",
+          "Yee.words",
+          "Yee.machine",
+          "Yee.stretch",
+          "Yee.amp",
+          "Yee.ampWord"
+        ],
+        "M6": [
+          "Yee.readEnergy",
+          "Yee.wordsExact"
+        ]
+      }
+    ],
+    [
+      "Yee.readClosed",
+      {
+        "M1": [
+          "Yee.readClosed",
+          "Yee.totalStep",
+          "Yee.noBoundary"
+        ],
+        "M4": [
+          "Yee.readClosed",
+          "Yee.totalStep"
+        ],
+        "M5": [
+          "Yee.readClosed",
+          "Yee.words",
+          "Yee.machine",
+          "Yee.stretch",
+          "Yee.amp",
+          "Yee.ampWord"
+        ],
+        "M6": [
+          "Yee.readClosed",
+          "Yee.wordsExact"
+        ]
+      }
+    ]
+  ],
+  "source_sha256": "125834cf710208ed3b8c5b43ddbac3693c0bedf3537a155df67d90eefa07fe46",
+  "subjects": {
+    "proof/Yee.lean": "125834cf710208ed3b8c5b43ddbac3693c0bedf3537a155df67d90eefa07fe46"
+  },
+  "version": "1"
+}

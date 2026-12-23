@@ -1,0 +1,774 @@
+{
+  "device_models": [
+    {
+      "calls": 256,
+      "disassembly_sha256": "495863b11ecd6107e9e5c4c3ec489b3ffe5bfaad76677ec477c62692b3510268",
+      "executed_destination_store_instructions": 4096,
+      "histogram_sha256": "ccbe7798f50de6140964b9f62ce82153e7cc6c41394488d11fa2a643761be32b",
+      "language": "c99",
+      "linked_disassembly_sha256": "f1f8e440f2fbbd3d85b97c051ce924de151753afc1f763b90fc524df6a5717d6",
+      "loop_unit_words": 1,
+      "observation": "Four ST Z+ instructions with the ABI zero register per loop iteration.",
+      "observer_response_sha256": "80a489acc222b1ef5120a1b2e1fe309124e0d0148958f34bf91c63b76d5fde56",
+      "operation": "wipe",
+      "record_sha256": "f96a0c42caebe577ba25fa5ed1c9e698cfb29b953707dfc954386c35305e913f",
+      "static_byte_store_sites": 4,
+      "store_pcs": [
+        {
+          "pc": 766,
+          "visits": 1024
+        },
+        {
+          "pc": 768,
+          "visits": 1024
+        },
+        {
+          "pc": 770,
+          "visits": 1024
+        },
+        {
+          "pc": 772,
+          "visits": 1024
+        }
+      ],
+      "store_width_bits": 8,
+      "target": "AVR8"
+    },
+    {
+      "all_source_registers_zero": true,
+      "checked_calls": 256,
+      "destination_trace_le_sha256": "aa91a0b77c858183e1af33ceb1db3d196c5b4dae07bf36d5637fb58cb83b2ab8",
+      "each_call_wrote_four_consecutive_words": true,
+      "executed_zero_stores": 1024,
+      "language": "c99",
+      "operation": "wipe",
+      "record_sha256": "071e0bec364f15477e40d15ba9925493fb8f581389609deb1a0f890a68048943",
+      "store_pcs": [
+        {
+          "op": "stmia r0!, {r2}",
+          "pc": 4214,
+          "visits": 1024
+        }
+      ],
+      "store_width_bits": 32,
+      "target": "M0"
+    },
+    {
+      "all_source_registers_zero": true,
+      "checked_calls": 256,
+      "destination_trace_le_sha256": "9ca4ff01bc74a31ef885adb7c6e6862aa2b40606378a9a5c8c83f1c730a75a7c",
+      "each_call_wrote_four_consecutive_words": true,
+      "executed_zero_stores": 1024,
+      "language": "c99",
+      "operation": "wipe",
+      "record_sha256": "4a8a23e2a9f060c112de1eeaff445f4d79e97feba4e335c89254cd0bfca718f0",
+      "store_pcs": [
+        {
+          "op": "str.w r3, [r0], #4",
+          "pc": 4212,
+          "visits": 1024
+        }
+      ],
+      "store_width_bits": 32,
+      "target": "M4"
+    },
+    {
+      "all_source_registers_zero": true,
+      "checked_calls": 256,
+      "destination_trace_le_sha256": "ded0ebc612874df61c30d79e76fe0bbadca74011ac18e8dd5f0546ca94177494",
+      "each_call_wrote_four_consecutive_words": true,
+      "executed_zero_stores": 1024,
+      "language": "c99",
+      "operation": "wipe",
+      "record_sha256": "7e8e320f3623a38bcd330ad4f170ed29de23a24dc6418357d9052bf5dd7c7add",
+      "store_pcs": [
+        {
+          "op": "sw zero,0(a0)",
+          "pc": 69856,
+          "visits": 1024
+        }
+      ],
+      "store_width_bits": 32,
+      "target": "RV32IM"
+    },
+    {
+      "byte_offsets_from_y": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
+      "calls": 256,
+      "disassembly_sha256": "4cd14f01e99ef79fe2fb1314d196672539120e2ff9cd17f0c96dd93d2ea8ba90",
+      "executed_destination_store_instructions": 4096,
+      "histogram_sha256": "259f27df514ebfbf7dafba3ed99498001ffcc046ecb58778b206f2bca550e596",
+      "language": "cpp20",
+      "linked_disassembly_sha256": "36b4a740f314c68a3381b441e6a966bb42d214545ebb101501914f1133f87df8",
+      "observation": "Sixteen STD instructions use two zero registers.",
+      "observer_response_sha256": "e5c16f3afa57649a59eb6ab72b68a0ec106f00ce9595e970cf4f957cf10fa5f1",
+      "operation": "wipe",
+      "record_sha256": "349a1de1e7008ca9ab1bddc5f8dbaf9f6eb6360056a1d3a527ffa4b67f932870",
+      "static_byte_store_sites": 16,
+      "store_pcs": [
+        {
+          "pc": 108,
+          "visits": 256
+        },
+        {
+          "pc": 110,
+          "visits": 256
+        },
+        {
+          "pc": 112,
+          "visits": 256
+        },
+        {
+          "pc": 114,
+          "visits": 256
+        },
+        {
+          "pc": 116,
+          "visits": 256
+        },
+        {
+          "pc": 118,
+          "visits": 256
+        },
+        {
+          "pc": 120,
+          "visits": 256
+        },
+        {
+          "pc": 122,
+          "visits": 256
+        },
+        {
+          "pc": 124,
+          "visits": 256
+        },
+        {
+          "pc": 126,
+          "visits": 256
+        },
+        {
+          "pc": 128,
+          "visits": 256
+        },
+        {
+          "pc": 130,
+          "visits": 256
+        },
+        {
+          "pc": 132,
+          "visits": 256
+        },
+        {
+          "pc": 134,
+          "visits": 256
+        },
+        {
+          "pc": 136,
+          "visits": 256
+        },
+        {
+          "pc": 138,
+          "visits": 256
+        }
+      ],
+      "store_width_bits": 8,
+      "target": "AVR8"
+    },
+    {
+      "all_source_registers_zero": true,
+      "checked_calls": 256,
+      "destination_trace_le_sha256": "aa91a0b77c858183e1af33ceb1db3d196c5b4dae07bf36d5637fb58cb83b2ab8",
+      "each_call_wrote_four_consecutive_words": true,
+      "executed_zero_stores": 1024,
+      "language": "cpp20",
+      "operation": "wipe",
+      "record_sha256": "2a5bff9aadca187b2904047af82b7d7614be64c1ccec5cd4fcb8c9dec1b30979",
+      "store_pcs": [
+        {
+          "op": "str r2, [sp, #4]",
+          "pc": 4158,
+          "visits": 256
+        },
+        {
+          "op": "str r2, [sp, #8]",
+          "pc": 4160,
+          "visits": 256
+        },
+        {
+          "op": "str r2, [sp, #12]",
+          "pc": 4162,
+          "visits": 256
+        },
+        {
+          "op": "str r2, [sp, #16]",
+          "pc": 4164,
+          "visits": 256
+        }
+      ],
+      "store_width_bits": 32,
+      "target": "M0"
+    },
+    {
+      "all_source_registers_zero": true,
+      "checked_calls": 256,
+      "destination_trace_le_sha256": "ba14b4241daef61240ee823f0a3656acd6c88e333bb32c956b77fd59ecfb2d15",
+      "each_call_wrote_four_consecutive_words": true,
+      "executed_zero_stores": 1024,
+      "language": "cpp20",
+      "operation": "wipe",
+      "record_sha256": "345e841d178e81e4eab7acaa00bb8f7481b7cab1fe57e0d36499d5efa43119d7",
+      "store_pcs": [
+        {
+          "op": "str r0, [sp, #4]",
+          "pc": 4158,
+          "visits": 256
+        },
+        {
+          "op": "str r0, [sp, #8]",
+          "pc": 4160,
+          "visits": 256
+        },
+        {
+          "op": "str r0, [sp, #12]",
+          "pc": 4162,
+          "visits": 256
+        },
+        {
+          "op": "str r0, [sp, #16]",
+          "pc": 4164,
+          "visits": 256
+        }
+      ],
+      "store_width_bits": 32,
+      "target": "M4"
+    },
+    {
+      "all_source_registers_zero": true,
+      "checked_calls": 256,
+      "destination_trace_le_sha256": "4d684863d927f85560885faac73d540a3d215aca0db45263f286163ed4a78ea0",
+      "each_call_wrote_four_consecutive_words": true,
+      "executed_zero_stores": 1024,
+      "language": "cpp20",
+      "operation": "wipe",
+      "record_sha256": "fc988d76344ed0c5f3b55d44bd69a473919b16a82411032900be5695c419b740",
+      "store_pcs": [
+        {
+          "op": "sw zero,12(sp)",
+          "pc": 69744,
+          "visits": 256
+        },
+        {
+          "op": "sw zero,16(sp)",
+          "pc": 69748,
+          "visits": 256
+        },
+        {
+          "op": "sw zero,20(sp)",
+          "pc": 69752,
+          "visits": 256
+        },
+        {
+          "op": "sw zero,24(sp)",
+          "pc": 69756,
+          "visits": 256
+        }
+      ],
+      "store_width_bits": 32,
+      "target": "RV32IM"
+    },
+    {
+      "calls": 256,
+      "disassembly_sha256": "32cfd9bf86c922d828f56828051c0395c1584981be4f54e474e536ac0140f1ec",
+      "executed_destination_store_instructions": 4096,
+      "histogram_sha256": "93fc792ad3627b742bb907acc072ff65a5f017bbe9caff83bc9edb402fd8b98f",
+      "language": "rust",
+      "linked_disassembly_sha256": "3148bbd48ac417369cee0eae06061a968d46304fae057de277ee77f4ec9eacc1",
+      "loop_unit_words": 1,
+      "observation": "Three STD instructions and one ST instruction per loop iteration.",
+      "observer_response_sha256": "0961fb51321b1a5fee50b6b8e2029437e69ffe13de81f82a1937eb10b187a944",
+      "operation": "wipe",
+      "record_sha256": "777792f9a9427c3699a4a3ff33db3279521dad1a65a39ccf9ee35a674158342e",
+      "static_byte_store_sites": 4,
+      "store_pcs": [
+        {
+          "pc": 298,
+          "visits": 1024
+        },
+        {
+          "pc": 300,
+          "visits": 1024
+        },
+        {
+          "pc": 302,
+          "visits": 1024
+        },
+        {
+          "pc": 304,
+          "visits": 1024
+        }
+      ],
+      "store_width_bits": 8,
+      "target": "AVR8"
+    },
+    {
+      "all_source_registers_zero": true,
+      "checked_calls": 256,
+      "destination_trace_le_sha256": "9ca4ff01bc74a31ef885adb7c6e6862aa2b40606378a9a5c8c83f1c730a75a7c",
+      "each_call_wrote_four_consecutive_words": true,
+      "executed_zero_stores": 1024,
+      "language": "rust",
+      "operation": "wipe",
+      "record_sha256": "fc049eb07cf860bccb5fcd2ec6e66fa38e41ecfe054df922d6f816af57a400c0",
+      "store_pcs": [
+        {
+          "op": "stmia r0!, {r2}",
+          "pc": 4222,
+          "visits": 1024
+        }
+      ],
+      "store_width_bits": 32,
+      "target": "M0"
+    },
+    {
+      "all_source_registers_zero": true,
+      "checked_calls": 256,
+      "destination_trace_le_sha256": "9ca4ff01bc74a31ef885adb7c6e6862aa2b40606378a9a5c8c83f1c730a75a7c",
+      "each_call_wrote_four_consecutive_words": true,
+      "executed_zero_stores": 1024,
+      "language": "rust",
+      "operation": "wipe",
+      "record_sha256": "2bc10ea9cdf7350c5e516171ba0add9da55411787ac694d22c5ba5bbc1d89cfb",
+      "store_pcs": [
+        {
+          "op": "str.w r2, [r0], #4",
+          "pc": 4228,
+          "visits": 1024
+        }
+      ],
+      "store_width_bits": 32,
+      "target": "M4"
+    },
+    {
+      "all_source_registers_zero": true,
+      "checked_calls": 256,
+      "destination_trace_le_sha256": "444c3d458697bfc51d21a12c8ed881535bd0c608aa0cf7de8c98110417444cc5",
+      "each_call_wrote_four_consecutive_words": true,
+      "executed_zero_stores": 1024,
+      "language": "rust",
+      "operation": "wipe",
+      "record_sha256": "d2542ae222210eae608af3185e571be38d2808f31e02746d66a9f5be89b2f057",
+      "store_pcs": [
+        {
+          "op": "sw a3,0(a0)",
+          "pc": 69880,
+          "visits": 1024
+        }
+      ],
+      "store_width_bits": 32,
+      "target": "RV32IM"
+    },
+    {
+      "all_source_registers_zero": true,
+      "checked_calls": 256,
+      "destination_trace_le_sha256": "9ca4ff01bc74a31ef885adb7c6e6862aa2b40606378a9a5c8c83f1c730a75a7c",
+      "each_call_wrote_four_consecutive_words": true,
+      "executed_zero_stores": 1024,
+      "language": "rust",
+      "operation": "wipe_atomic",
+      "record_sha256": "01172528cf2558139bd026480fd0cffc7ee9483dbb9c8186796ea235b43b3222",
+      "store_pcs": [
+        {
+          "op": "str r1, [r2, #16]",
+          "pc": 4272,
+          "visits": 256
+        },
+        {
+          "op": "str r1, [r2, #20]",
+          "pc": 4274,
+          "visits": 256
+        },
+        {
+          "op": "str r1, [r2, #24]",
+          "pc": 4276,
+          "visits": 256
+        },
+        {
+          "op": "str r1, [r2, #28]",
+          "pc": 4278,
+          "visits": 256
+        }
+      ],
+      "store_width_bits": 32,
+      "target": "M4",
+      "target_cpu": "default"
+    },
+    {
+      "all_source_registers_zero": true,
+      "checked_calls": 256,
+      "destination_trace_le_sha256": "9ca4ff01bc74a31ef885adb7c6e6862aa2b40606378a9a5c8c83f1c730a75a7c",
+      "each_call_wrote_four_consecutive_words": true,
+      "executed_zero_stores": 1024,
+      "language": "rust",
+      "operation": "wipe_atomic",
+      "record_sha256": "caa1fc7b11109919682c99bbec276172aba9db03fcc5d32940f70b971d8a79f7",
+      "store_pcs": [
+        {
+          "op": "str r1, [r2, #16]",
+          "pc": 4284,
+          "visits": 256
+        },
+        {
+          "op": "str r1, [r2, #20]",
+          "pc": 4286,
+          "visits": 256
+        },
+        {
+          "op": "str r1, [r2, #24]",
+          "pc": 4288,
+          "visits": 256
+        },
+        {
+          "op": "str r1, [r2, #28]",
+          "pc": 4290,
+          "visits": 256
+        }
+      ],
+      "store_width_bits": 32,
+      "target": "M4",
+      "target_cpu": "cortex-m3"
+    }
+  ],
+  "interpretation": [
+    "The C and C++ x86-64 probes wipe a local four-word array without reading it again. The Rust x86-64 caller also makes no subsequent read and is compiled separately from the library.",
+    "Rust atomic counts in x86-64 assembly and LLVM IR refer to static sites in the loop and its unrolled body. The compiler fences apply within a thread. Atomic stores use Relaxed ordering.",
+    "For ARM and RV32IM, inspect every executed destination store in the four-word probe, verify its source register equals zero and check four consecutive addresses per call. Register frames agree with QEMU.",
+    "AVR8 byte store sites come from the disassembly. The observer histogram counts executions at those sites. Simulations verified the outputs and guards.",
+    "The displayed behavior is tied to these images. Ordinary Rust wipe uses a black_box optimization hint with no guaranteed write retention. No test establishes physical erasure, timing, cache clearing or removal of copies."
+  ],
+  "optimized": {
+    "builds": 5,
+    "results": {
+      "c99O2": {
+        "disassembly_sha256": "7129640ffcbdaf837d4b14e79083679c5402ffc28caa509b39ab1b87c4f79ba8",
+        "flags": [
+          "-O2",
+          "-std=c99",
+          "-Wall",
+          "-Wextra",
+          "-Werror",
+          "-pedantic-errors",
+          "-ffreestanding",
+          "-fno-builtin",
+          "-fno-stack-protector",
+          "-ffunction-sections",
+          "-fno-asynchronous-unwind-tables",
+          "-mno-red-zone"
+        ],
+        "object_sha256": "7fc6d48e8089a96658a030061a32e4821a213f65c466f1e90dbf519a5ecf8572",
+        "source_sha256": "88d7e8a41df967f0cda16961cdcd5579a1ddc16469dd822e9d51de140acf9bfb",
+        "stack_offsets_bytes": [
+          0,
+          4,
+          8,
+          12
+        ]
+      },
+      "c99O3": {
+        "disassembly_sha256": "7129640ffcbdaf837d4b14e79083679c5402ffc28caa509b39ab1b87c4f79ba8",
+        "flags": [
+          "-O3",
+          "-std=c99",
+          "-Wall",
+          "-Wextra",
+          "-Werror",
+          "-pedantic-errors",
+          "-ffreestanding",
+          "-fno-builtin",
+          "-fno-stack-protector",
+          "-ffunction-sections",
+          "-fno-asynchronous-unwind-tables",
+          "-mno-red-zone"
+        ],
+        "object_sha256": "7fc6d48e8089a96658a030061a32e4821a213f65c466f1e90dbf519a5ecf8572",
+        "source_sha256": "88d7e8a41df967f0cda16961cdcd5579a1ddc16469dd822e9d51de140acf9bfb",
+        "stack_offsets_bytes": [
+          0,
+          4,
+          8,
+          12
+        ]
+      },
+      "cpp20O2": {
+        "disassembly_sha256": "daca208a8bbf386fb9b2b019bc328f5d7a772a0cd4d4db2d25c43fd93f6014a2",
+        "flags": [
+          "-O2",
+          "-std=c++20",
+          "-fno-rtti",
+          "-fno-exceptions",
+          "-Wall",
+          "-Wextra",
+          "-Werror",
+          "-pedantic-errors",
+          "-ffreestanding",
+          "-fno-builtin",
+          "-fno-stack-protector",
+          "-ffunction-sections",
+          "-fno-asynchronous-unwind-tables",
+          "-mno-red-zone"
+        ],
+        "object_sha256": "f80e2010bf64adbd49f550d158196ceda48aad8cb038cc86a33a72e81ff9140c",
+        "source_sha256": "af4e8948fff86d570befa47e76202c2dc3b7176af8c5d47d6f19369bba81052f",
+        "stack_offsets_bytes": [
+          0,
+          4,
+          8,
+          12
+        ]
+      },
+      "cpp20O3": {
+        "disassembly_sha256": "daca208a8bbf386fb9b2b019bc328f5d7a772a0cd4d4db2d25c43fd93f6014a2",
+        "flags": [
+          "-O3",
+          "-std=c++20",
+          "-fno-rtti",
+          "-fno-exceptions",
+          "-Wall",
+          "-Wextra",
+          "-Werror",
+          "-pedantic-errors",
+          "-ffreestanding",
+          "-fno-builtin",
+          "-fno-stack-protector",
+          "-ffunction-sections",
+          "-fno-asynchronous-unwind-tables",
+          "-mno-red-zone"
+        ],
+        "object_sha256": "f80e2010bf64adbd49f550d158196ceda48aad8cb038cc86a33a72e81ff9140c",
+        "source_sha256": "af4e8948fff86d570befa47e76202c2dc3b7176af8c5d47d6f19369bba81052f",
+        "stack_offsets_bytes": [
+          0,
+          4,
+          8,
+          12
+        ]
+      },
+      "rust": {
+        "atomic_store_sites_in_ir": 9,
+        "caller_references_wipe_atomic": true,
+        "compiler_fences_in_ir": 2,
+        "flags": [
+          "--crate-type=lib",
+          "--edition=2024",
+          "-Dwarnings",
+          "-Copt-level=3",
+          "-Cpanic=abort",
+          "-Ccodegen-units=1"
+        ],
+        "hashes": {
+          "observer.o": "38578dabc9933a0d0356d66c652fe3489f56b764abc37aae87feb5094988b5b3",
+          "observer.out": "596f886f9a37a6b97849d532ea36bfd6a0b003e38caa36f71e584cd76826d20f",
+          "observer.rs": "81c2d3ccad9ef3430ff6b401eaef94aac32a19d018680ab662be8070395f1427",
+          "wordguard.o": "6a2a8cf580420185877f371d665a4fb62bddf0e1ad63d4cc68092cdec9c66b12",
+          "wordguard.out": "4ffd6f0c34d168a7316f8f6a615f60f5df35344525239d9fb7d33059721d0777"
+        },
+        "zero_store_sites_in_assembly": 9
+      }
+    },
+    "status": "pass"
+  },
+  "other_host_observations": {
+    "c99O0": {
+      "disassembly_sha256": "5938299e6585d9e02802a26b00f24b2f2f6f49855fdb680fb9bd33c6e17d1607",
+      "flags": [
+        "-O0",
+        "-std=c99",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-pedantic-errors",
+        "-ffreestanding",
+        "-fno-builtin",
+        "-fno-stack-protector",
+        "-ffunction-sections",
+        "-fno-asynchronous-unwind-tables",
+        "-mno-red-zone"
+      ],
+      "object_sha256": "819603f192453fd6121b122207a11638be3db1a991fee849d77a29a1f7a8cf55",
+      "observation": "The caller retains a call to wipe.",
+      "undefined": [],
+      "witness_source": "88d7e8a41df967f0cda16961cdcd5579a1ddc16469dd822e9d51de140acf9bfb"
+    },
+    "c99O2": {
+      "disassembly_sha256": "7129640ffcbdaf837d4b14e79083679c5402ffc28caa509b39ab1b87c4f79ba8",
+      "flags": [
+        "-O2",
+        "-std=c99",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-pedantic-errors",
+        "-ffreestanding",
+        "-fno-builtin",
+        "-fno-stack-protector",
+        "-ffunction-sections",
+        "-fno-asynchronous-unwind-tables",
+        "-mno-red-zone"
+      ],
+      "object_sha256": "7fc6d48e8089a96658a030061a32e4821a213f65c466f1e90dbf519a5ecf8572",
+      "observation": "Four direct zero-immediate stores.",
+      "undefined": [],
+      "witness_source": "88d7e8a41df967f0cda16961cdcd5579a1ddc16469dd822e9d51de140acf9bfb"
+    },
+    "c99O3": {
+      "disassembly_sha256": "7129640ffcbdaf837d4b14e79083679c5402ffc28caa509b39ab1b87c4f79ba8",
+      "flags": [
+        "-O3",
+        "-std=c99",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-pedantic-errors",
+        "-ffreestanding",
+        "-fno-builtin",
+        "-fno-stack-protector",
+        "-ffunction-sections",
+        "-fno-asynchronous-unwind-tables",
+        "-mno-red-zone"
+      ],
+      "object_sha256": "7fc6d48e8089a96658a030061a32e4821a213f65c466f1e90dbf519a5ecf8572",
+      "observation": "Four direct zero-immediate stores.",
+      "undefined": [],
+      "witness_source": "88d7e8a41df967f0cda16961cdcd5579a1ddc16469dd822e9d51de140acf9bfb"
+    },
+    "c99Os": {
+      "disassembly_sha256": "e44b99843de489b3dde309b783c7716a664b00bb944c820fbbab4ec42a1757c8",
+      "flags": [
+        "-Os",
+        "-std=c99",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-pedantic-errors",
+        "-ffreestanding",
+        "-fno-builtin",
+        "-fno-stack-protector",
+        "-ffunction-sections",
+        "-fno-asynchronous-unwind-tables",
+        "-mno-red-zone"
+      ],
+      "object_sha256": "acdcd53b5112fd012f24169f2caff1147a06b714d167fe05762c847929c79a38",
+      "observation": "The caller retains a call to wipe.",
+      "undefined": [],
+      "witness_source": "88d7e8a41df967f0cda16961cdcd5579a1ddc16469dd822e9d51de140acf9bfb"
+    },
+    "cpp20O0": {
+      "disassembly_sha256": "c235009196924c60b883f26ce591d382ef50fa0bb507f09650cc21ca0b86f877",
+      "flags": [
+        "-O0",
+        "-std=c++20",
+        "-fno-rtti",
+        "-fno-exceptions",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-pedantic-errors",
+        "-ffreestanding",
+        "-fno-builtin",
+        "-fno-stack-protector",
+        "-ffunction-sections",
+        "-fno-asynchronous-unwind-tables",
+        "-mno-red-zone"
+      ],
+      "object_sha256": "7f1db2445f47978c3a42ecd0261e8a8a50fa28cb908a4f8952ca4bbd6339e480",
+      "observation": "The caller retains a call to wipe.",
+      "undefined": [],
+      "witness_source": "af4e8948fff86d570befa47e76202c2dc3b7176af8c5d47d6f19369bba81052f"
+    },
+    "cpp20O2": {
+      "disassembly_sha256": "daca208a8bbf386fb9b2b019bc328f5d7a772a0cd4d4db2d25c43fd93f6014a2",
+      "flags": [
+        "-O2",
+        "-std=c++20",
+        "-fno-rtti",
+        "-fno-exceptions",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-pedantic-errors",
+        "-ffreestanding",
+        "-fno-builtin",
+        "-fno-stack-protector",
+        "-ffunction-sections",
+        "-fno-asynchronous-unwind-tables",
+        "-mno-red-zone"
+      ],
+      "object_sha256": "f80e2010bf64adbd49f550d158196ceda48aad8cb038cc86a33a72e81ff9140c",
+      "observation": "Four direct zero-immediate stores.",
+      "undefined": [],
+      "witness_source": "af4e8948fff86d570befa47e76202c2dc3b7176af8c5d47d6f19369bba81052f"
+    },
+    "cpp20O3": {
+      "disassembly_sha256": "daca208a8bbf386fb9b2b019bc328f5d7a772a0cd4d4db2d25c43fd93f6014a2",
+      "flags": [
+        "-O3",
+        "-std=c++20",
+        "-fno-rtti",
+        "-fno-exceptions",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-pedantic-errors",
+        "-ffreestanding",
+        "-fno-builtin",
+        "-fno-stack-protector",
+        "-ffunction-sections",
+        "-fno-asynchronous-unwind-tables",
+        "-mno-red-zone"
+      ],
+      "object_sha256": "f80e2010bf64adbd49f550d158196ceda48aad8cb038cc86a33a72e81ff9140c",
+      "observation": "Four direct zero-immediate stores.",
+      "undefined": [],
+      "witness_source": "af4e8948fff86d570befa47e76202c2dc3b7176af8c5d47d6f19369bba81052f"
+    },
+    "cpp20Os": {
+      "disassembly_sha256": "e6e504a75200ef50f97ea0a5661472165fe6fc59399e818f76e71deeb762188b",
+      "flags": [
+        "-Os",
+        "-std=c++20",
+        "-fno-rtti",
+        "-fno-exceptions",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-pedantic-errors",
+        "-ffreestanding",
+        "-fno-builtin",
+        "-fno-stack-protector",
+        "-ffunction-sections",
+        "-fno-asynchronous-unwind-tables",
+        "-mno-red-zone"
+      ],
+      "object_sha256": "d2d1e3d269c330d0775acbcb61c84f4b3e68bf0fd08fb39baeebe5bc905321d8",
+      "observation": "Four stores from a zero register.",
+      "undefined": [],
+      "witness_source": "af4e8948fff86d570befa47e76202c2dc3b7176af8c5d47d6f19369bba81052f"
+    }
+  },
+  "record_sha256": "0da9cfc1edcf017d413c3f521d3f556dfbf8a13694743f86ca37febb51592507"
+}

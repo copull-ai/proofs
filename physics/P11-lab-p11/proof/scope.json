@@ -1,0 +1,107 @@
+{
+  "all_constants": 93,
+  "assertions": [
+    "Follow a three-point heat update. Identify when it preserves total heat while keeping temperatures inside their initial range.",
+    "Cells on a ring have equal heat capacities. Use common nonnegative weights k and c and a positive q = 2k + c. The numerator is k(l+r)+cx."
+  ],
+  "axioms": [],
+  "criteria": {
+    "M1": [
+      "Thermal.periodicSum",
+      "Thermal.interval",
+      "Thermal.linear"
+    ],
+    "M2": [
+      "Thermal.boundary",
+      "Thermal.examples"
+    ],
+    "M3": [
+      "Thermal.advance",
+      "Thermal.rotate"
+    ],
+    "M4": [
+      "Thermal.conserve",
+      "Thermal.bounds"
+    ],
+    "M5": [
+      "Thermal.cellWord",
+      "Thermal.massWord",
+      "Thermal.guardWord"
+    ],
+    "M6": [
+      "Thermal.cellEquation",
+      "Thermal.massEquation",
+      "Thermal.guardEquation",
+      "Thermal.exactCell",
+      "Thermal.exactMass",
+      "Thermal.exactGuard",
+      "Thermal.exactWide",
+      "Thermal.exactDenom",
+      "Thermal.exactWords"
+    ],
+    "M7": [
+      "Thermal.readTotal",
+      "Thermal.readBounds"
+    ]
+  },
+  "gate_sha256": "fd5e200dd2ce001ec14e84191709aa3325f70534e868ab2aa715d1d3dd2bc88a",
+  "independent_review": true,
+  "lean": "4.36.0",
+  "level": "formal",
+  "limits": "No heat sources. Index i at step t represents physical site i+t. The 40-bit cell entry was checked by sampling and polynomial comparison.",
+  "public_theorems": 39,
+  "roots": [
+    [
+      "Thermal.readTotal",
+      {
+        "M1": [
+          "Thermal.readTotal",
+          "Thermal.conserve",
+          "Thermal.periodicSum"
+        ],
+        "M4": [
+          "Thermal.readTotal",
+          "Thermal.conserve"
+        ],
+        "M5": [
+          "Thermal.readTotal",
+          "Thermal.exactDenom",
+          "Thermal.massWord"
+        ],
+        "M6": [
+          "Thermal.readTotal",
+          "Thermal.exactDenom"
+        ]
+      }
+    ],
+    [
+      "Thermal.readBounds",
+      {
+        "M1": [
+          "Thermal.readBounds",
+          "Thermal.bounds",
+          "Thermal.inside",
+          "Thermal.interval"
+        ],
+        "M4": [
+          "Thermal.readBounds",
+          "Thermal.bounds"
+        ],
+        "M5": [
+          "Thermal.readBounds",
+          "Thermal.exactDenom",
+          "Thermal.massWord"
+        ],
+        "M6": [
+          "Thermal.readBounds",
+          "Thermal.exactDenom"
+        ]
+      }
+    ]
+  ],
+  "source_sha256": "c0943454312a00416f87b0537038f6f5ae0957947dbc4c984032d12fe771554d",
+  "subjects": {
+    "proof/Thermal.lean": "c0943454312a00416f87b0537038f6f5ae0957947dbc4c984032d12fe771554d"
+  },
+  "version": "1"
+}

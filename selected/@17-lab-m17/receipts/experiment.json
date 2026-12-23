@@ -1,0 +1,12 @@
+{
+  "counts": {
+    "S58_count": 1069,
+    "S58_middle": 1070,
+    "S58_tick": 1042,
+    "S58_top": 1042,
+    "S58_turn": 1042,
+    "S58_undo": 1068
+  },
+  "experiment_sha256": "bd65df79500a7a0bfa13a93e3e77358d124a413edfa29639c93e5cc25271554d",
+  "host": "C99"
+}

@@ -1,0 +1,262 @@
+{
+  "all_constants": 143,
+  "assertions": [
+    "Balance mass, momentum and energy across split fluxes and check positive internal energy.",
+    "Use heat-capacity ratio 3 and step ratio 1/a with a>0. Give both speeds 0≤v<w≤a the same weight r>0 and require a+w<256. The third component is twice the total energy."
+  ],
+  "axioms": [],
+  "criteria": {
+    "M1": [
+      "SplitFlow.telescope",
+      "SplitFlow.combine"
+    ],
+    "M2": [
+      "SplitFlow.sharp",
+      "SplitFlow.collapse",
+      "SplitFlow.exampleStep"
+    ],
+    "M3": [
+      "SplitFlow.advance",
+      "SplitFlow.period"
+    ],
+    "M4": [
+      "SplitFlow.balance",
+      "SplitFlow.internal",
+      "SplitFlow.density",
+      "SplitFlow.positive"
+    ],
+    "M5": [
+      "SplitFlow.rightMass",
+      "SplitFlow.leftMass",
+      "SplitFlow.rightMomentum",
+      "SplitFlow.leftMomentum",
+      "SplitFlow.rightEnergy",
+      "SplitFlow.leftEnergy"
+    ],
+    "M6": [
+      "SplitFlow.rightM",
+      "SplitFlow.leftM",
+      "SplitFlow.rightJ",
+      "SplitFlow.leftJ",
+      "SplitFlow.rightE",
+      "SplitFlow.leftE",
+      "SplitFlow.exactRightM",
+      "SplitFlow.exactLeftM",
+      "SplitFlow.exactRightJ",
+      "SplitFlow.exactLeftJ",
+      "SplitFlow.exactRightE",
+      "SplitFlow.exactLeftE",
+      "SplitFlow.limits",
+      "SplitFlow.exactCells",
+      "SplitFlow.exactPacket"
+    ],
+    "M7": [
+      "SplitFlow.massRead",
+      "SplitFlow.momentumRead",
+      "SplitFlow.energyRead",
+      "SplitFlow.positiveRead",
+      "SplitFlow.massTime",
+      "SplitFlow.momentumTime",
+      "SplitFlow.energyTime"
+    ]
+  },
+  "gate_sha256": "305ce23a75778e4afba05438a6d579b01dd46eab0147b56b9735bfb4f0124fdd",
+  "independent_review": true,
+  "lean": "4.36.0",
+  "level": "formal",
+  "limits": "Time balance requires all three conserved components to agree with the next input. Acoustic stability and requantization are separate.",
+  "public_theorems": 72,
+  "roots": [
+    [
+      "SplitFlow.massRead",
+      {
+        "M1": [
+          "SplitFlow.massRead",
+          "SplitFlow.closeBudget",
+          "SplitFlow.balance",
+          "SplitFlow.telescope"
+        ],
+        "M4": [
+          "SplitFlow.massRead",
+          "SplitFlow.closeBudget",
+          "SplitFlow.balance"
+        ],
+        "M5": [
+          "SplitFlow.massRead",
+          "SplitFlow.ml",
+          "SplitFlow.leftMass"
+        ],
+        "M6": [
+          "SplitFlow.massRead",
+          "SplitFlow.closeBudget",
+          "SplitFlow.exactCells"
+        ]
+      }
+    ],
+    [
+      "SplitFlow.momentumRead",
+      {
+        "M1": [
+          "SplitFlow.momentumRead",
+          "SplitFlow.closeBudget",
+          "SplitFlow.balance",
+          "SplitFlow.telescope"
+        ],
+        "M4": [
+          "SplitFlow.momentumRead",
+          "SplitFlow.closeBudget",
+          "SplitFlow.balance"
+        ],
+        "M5": [
+          "SplitFlow.momentumRead",
+          "SplitFlow.jl",
+          "SplitFlow.leftMomentum"
+        ],
+        "M6": [
+          "SplitFlow.momentumRead",
+          "SplitFlow.closeBudget",
+          "SplitFlow.exactCells"
+        ]
+      }
+    ],
+    [
+      "SplitFlow.energyRead",
+      {
+        "M1": [
+          "SplitFlow.energyRead",
+          "SplitFlow.closeBudget",
+          "SplitFlow.balance",
+          "SplitFlow.telescope"
+        ],
+        "M4": [
+          "SplitFlow.energyRead",
+          "SplitFlow.closeBudget",
+          "SplitFlow.balance"
+        ],
+        "M5": [
+          "SplitFlow.energyRead",
+          "SplitFlow.bl",
+          "SplitFlow.leftEnergy"
+        ],
+        "M6": [
+          "SplitFlow.energyRead",
+          "SplitFlow.closeBudget",
+          "SplitFlow.exactCells"
+        ]
+      }
+    ],
+    [
+      "SplitFlow.positiveRead",
+      {
+        "M1": [
+          "SplitFlow.positiveRead",
+          "SplitFlow.internal",
+          "SplitFlow.positive",
+          "SplitFlow.combine"
+        ],
+        "M4": [
+          "SplitFlow.positiveRead",
+          "SplitFlow.internal"
+        ],
+        "M5": [
+          "SplitFlow.positiveRead",
+          "SplitFlow.bl",
+          "SplitFlow.leftEnergy"
+        ],
+        "M6": [
+          "SplitFlow.positiveRead",
+          "SplitFlow.exactPacket"
+        ]
+      }
+    ],
+    [
+      "SplitFlow.massTime",
+      {
+        "M1": [
+          "SplitFlow.massTime",
+          "SplitFlow.mixedTime",
+          "SplitFlow.closeBudget",
+          "SplitFlow.balance",
+          "SplitFlow.telescope"
+        ],
+        "M4": [
+          "SplitFlow.massTime",
+          "SplitFlow.mixedTime",
+          "SplitFlow.closeBudget",
+          "SplitFlow.balance"
+        ],
+        "M5": [
+          "SplitFlow.massTime",
+          "SplitFlow.ml",
+          "SplitFlow.leftMass"
+        ],
+        "M6": [
+          "SplitFlow.massTime",
+          "SplitFlow.massMatch",
+          "SplitFlow.exactLeftM"
+        ]
+      }
+    ],
+    [
+      "SplitFlow.momentumTime",
+      {
+        "M1": [
+          "SplitFlow.momentumTime",
+          "SplitFlow.mixedTime",
+          "SplitFlow.closeBudget",
+          "SplitFlow.balance",
+          "SplitFlow.telescope"
+        ],
+        "M4": [
+          "SplitFlow.momentumTime",
+          "SplitFlow.mixedTime",
+          "SplitFlow.closeBudget",
+          "SplitFlow.balance"
+        ],
+        "M5": [
+          "SplitFlow.momentumTime",
+          "SplitFlow.jl",
+          "SplitFlow.leftMomentum"
+        ],
+        "M6": [
+          "SplitFlow.momentumTime",
+          "SplitFlow.momentumMatch",
+          "SplitFlow.exactLeftJ"
+        ]
+      }
+    ],
+    [
+      "SplitFlow.energyTime",
+      {
+        "M1": [
+          "SplitFlow.energyTime",
+          "SplitFlow.mixedTime",
+          "SplitFlow.closeBudget",
+          "SplitFlow.balance",
+          "SplitFlow.telescope"
+        ],
+        "M4": [
+          "SplitFlow.energyTime",
+          "SplitFlow.mixedTime",
+          "SplitFlow.closeBudget",
+          "SplitFlow.balance"
+        ],
+        "M5": [
+          "SplitFlow.energyTime",
+          "SplitFlow.bl",
+          "SplitFlow.leftEnergy"
+        ],
+        "M6": [
+          "SplitFlow.energyTime",
+          "SplitFlow.energyMatch",
+          "SplitFlow.exactLeftE"
+        ]
+      }
+    ]
+  ],
+  "source_sha256": "d73b328b15427de074b16efc5d4b1a878b7c77b1ce50f6d8317ef0ad5bc3211d",
+  "subjects": {
+    "proof/SplitFlow.lean": "d73b328b15427de074b16efc5d4b1a878b7c77b1ce50f6d8317ef0ad5bc3211d"
+  },
+  "version": "1"
+}

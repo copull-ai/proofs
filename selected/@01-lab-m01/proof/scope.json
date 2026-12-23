@@ -1,0 +1,23 @@
+{
+  "all_constants": 424,
+  "assertions": [
+    "The saved image counts cover every constant of the paired original Lean sources.",
+    "Detect a change of position and spend exactly the distance to the target.",
+    "Positions are unsigned 64-bit words. A separate bit tests whether doubling fits."
+  ],
+  "axioms": [],
+  "independent_review": false,
+  "lean": "4.36.0",
+  "level": "archival",
+  "limits": "No duration or speed is inferred. The Lean result concerns each original module. The separate C99 experiment has finite comparisons only.",
+  "original_count": 1,
+  "originals": "d40d7549b3129a13c872638a5d34005571e149b83e9af6865f95142ad38c8cee",
+  "subjects": {
+    "proof/Argument.md": "e058939610ba499f348627a5c4343e44944a084ed0fa10e9a23044081b469c89",
+    "proof/R70.lean": "2374998a3e8f06fa29e479d9861e088e318abfe4f2acb6066fb158ae7e72a4a6",
+    "receipts/originals.json": "d40d7549b3129a13c872638a5d34005571e149b83e9af6865f95142ad38c8cee",
+    "src/kernels.c": "532a027d4973983ad67101aaec51ff0980c71748b5a845157535330eb2d5a27c",
+    "src/oracle.py": "b2512d82b4d330d3a659032417575fb3244ff2535c471db256dce82dafe8927b"
+  },
+  "version": "1"
+}

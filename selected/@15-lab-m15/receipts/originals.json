@@ -1,0 +1,50 @@
+{
+  "all_constants": 595,
+  "axioms": [],
+  "gate_rerun": false,
+  "images": [
+    {
+      "archive_id": 2062,
+      "constants": 595,
+      "entries": {
+        "active": {
+          "constants": 595,
+          "depending": 0,
+          "image": "db5a9e4acb04ba9a8408b4dc75d23656309f15aa7a640570e3f337d3e1a474dc",
+          "theorems": 284
+        },
+        "priority": {
+          "constants": 595,
+          "depending": 0,
+          "image": "39c1ee45cf08f4cd6b8cbc50a629f951075469145d1117ce7797bafa0c071343",
+          "theorems": 284
+        }
+      },
+      "name": "proof/R72.lean",
+      "receipt": "c38c5898d04a27895e7b6c7d8ec72e54930c52832678aaf02aedddd990287c13",
+      "roots": [
+        "Crystal.IntegerComplexity.Channels.congruent",
+        "Crystal.IntegerComplexity.Channels.measured",
+        "Crystal.IntegerComplexity.Channels.actual",
+        "Crystal.IntegerComplexity.Channels.ternary",
+        "Crystal.IntegerComplexity.Channels.chain_limit"
+      ],
+      "slots": [
+        15
+      ],
+      "source": "63fd96b047fcb159e76c7bcf6850bd0cd4de1a811200b6cab819e8cff3355dfd",
+      "tag": "R72"
+    }
+  ],
+  "imports": 0,
+  "lean": "4.36.0",
+  "number": 15,
+  "readback": "a753f9c3ba65b2fe49733dfeabb215bc187315514f0db2ce01f7dc8f695ec117",
+  "schema": "trism-originals/1",
+  "signal": {
+    "line": 2247,
+    "tag": "R72",
+    "theorem": "congruent"
+  },
+  "source_table": "039a1b9698b29aaef03e6cc961763bb308e7ed21b6ff99a3a9d26950823c91ad"
+}

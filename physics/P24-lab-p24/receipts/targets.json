@@ -1,0 +1,310 @@
+{
+  "abridgement": "Separate maxima by column across independent word images. No combined link or time bound.",
+  "device_run": false,
+  "entries": [
+    {
+      "abi": [
+        [
+          [
+            0,
+            0,
+            8,
+            0
+          ]
+        ],
+        [
+          [
+            1,
+            0,
+            8,
+            0
+          ]
+        ],
+        [
+          [
+            2,
+            0,
+            8,
+            0
+          ]
+        ]
+      ],
+      "devices": {
+        "AVR8": {
+          "cycles": 81,
+          "elf_sha256": "a2ed84428f9d3ac8ef20f6cb63ab807af6df4f8cee5065d43ddb3ca0e1946649",
+          "output_sha256": "46effa3aad52495dcc4e7b87ba2ca30cee5e827a8db444ecd03926a98fa4118b",
+          "rom": 48,
+          "stack": 10,
+          "steps": 49,
+          "summary_sha256": "39005e13df145505ce167a41a4c1341939a725afe786fe31e6741505ff8190ba"
+        },
+        "M0": {
+          "cycles": null,
+          "elf_sha256": "aef4a343f0c69aeb0f55388258a57737a0f03fac0e8203760d5ab6f34e0113ee",
+          "output_sha256": "46effa3aad52495dcc4e7b87ba2ca30cee5e827a8db444ecd03926a98fa4118b",
+          "rom": 18,
+          "stack": 0,
+          "steps": 9,
+          "summary_sha256": "184594555bd88a85bef52aff6a8b7c73e4f536460c73fb1980656b8f8f1b894c"
+        },
+        "M4": {
+          "cycles": null,
+          "elf_sha256": "576838e8fa3f0b6ea8d8a493e2e14419a0fad6ec0e4d464431802b3a9a474649",
+          "output_sha256": "46effa3aad52495dcc4e7b87ba2ca30cee5e827a8db444ecd03926a98fa4118b",
+          "rom": 16,
+          "stack": 0,
+          "steps": 6,
+          "summary_sha256": "42c3cddb02e5f2073db7ad02b487d8e9bdc0a5333d6e659d32f8e8d1e397e79c"
+        },
+        "RV32IM": {
+          "cycles": null,
+          "elf_sha256": "9522aaf18e1bbd1df055747b4fc36d0074f34f29c15d1fdee59da32db2e779d0",
+          "output_sha256": "46effa3aad52495dcc4e7b87ba2ca30cee5e827a8db444ecd03926a98fa4118b",
+          "rom": 28,
+          "stack": 0,
+          "steps": 7,
+          "summary_sha256": "6298cbd2b165910a7d1ce897feb98786a087e077eaeea3202a991859b3fed08c"
+        },
+        "SM75": {
+          "cycles": null,
+          "elf_sha256": "d88f7a77b54a16cb7419c9cd5d401198f8e8a6a267f9ee88e14d410bb83b6f51",
+          "output_sha256": "46effa3aad52495dcc4e7b87ba2ca30cee5e827a8db444ecd03926a98fa4118b",
+          "rom": 3240,
+          "stack": 0,
+          "steps": 22,
+          "summary_sha256": "e9f4b65f55afe73b7c5ec47bec9a84ad7ed09108a3401b56bca6341328d2c24e"
+        }
+      },
+      "high": 0,
+      "inputs_sha256": "665d5ff73936c1d67c64de874456b4a46ba4dd9d8e2aeed4a2d3d955ac4c8e6c",
+      "port": "l_Tellegen_branchWord",
+      "samples": 32
+    },
+    {
+      "abi": [
+        [
+          [
+            0,
+            0,
+            8,
+            0
+          ]
+        ],
+        [
+          [
+            1,
+            0,
+            8,
+            0
+          ]
+        ]
+      ],
+      "devices": {
+        "AVR8": {
+          "cycles": 13,
+          "elf_sha256": "a825f71c9c10e863554a009b0daf588e72c5018e38456bda159c45739d9aa8a7",
+          "output_sha256": "22baea2d5b7c019b571e1d779cadf00e2965d9d51e497e87467cc4bc2f5aa51e",
+          "rom": 12,
+          "stack": 2,
+          "steps": 7,
+          "summary_sha256": "75df1cabc0818d01c1ce48d9b0225a5a248a2012319d90b3201e511408e84e80"
+        },
+        "M0": {
+          "cycles": null,
+          "elf_sha256": "b1d222f69f0922c55db36e18ccefcc86202066402933ae4d7eb360c0664abae6",
+          "output_sha256": "22baea2d5b7c019b571e1d779cadf00e2965d9d51e497e87467cc4bc2f5aa51e",
+          "rom": 8,
+          "stack": 0,
+          "steps": 4,
+          "summary_sha256": "9ec9403526f454ee5de6d7ff5d8748ecc2463da295e764a8d6fe23846f769a2c"
+        },
+        "M4": {
+          "cycles": null,
+          "elf_sha256": "3a35fc10b33f883faa0ea5e97f8dc8af94c46f05052afa22164dabd9171d2aec",
+          "output_sha256": "22baea2d5b7c019b571e1d779cadf00e2965d9d51e497e87467cc4bc2f5aa51e",
+          "rom": 10,
+          "stack": 0,
+          "steps": 4,
+          "summary_sha256": "568234cdec8e7c7f3cfaa70dd691ace2a370185c51c947849762a6cc63cb0786"
+        },
+        "RV32IM": {
+          "cycles": null,
+          "elf_sha256": "c6ded51e937e15befb23bf3d1a6509aba36d09e93ac5c9daac61a7255371e776",
+          "output_sha256": "22baea2d5b7c019b571e1d779cadf00e2965d9d51e497e87467cc4bc2f5aa51e",
+          "rom": 24,
+          "stack": 0,
+          "steps": 6,
+          "summary_sha256": "9a40e0e5e5c373ae72482eb668b6b9261a57d3131f2b94d566eef96308b32899"
+        },
+        "SM75": {
+          "cycles": null,
+          "elf_sha256": "f067720010ca33d9758f1c2a561a5a6e6e0031da47368846066fbc9daa341ee6",
+          "output_sha256": "22baea2d5b7c019b571e1d779cadf00e2965d9d51e497e87467cc4bc2f5aa51e",
+          "rom": 3112,
+          "stack": 0,
+          "steps": 18,
+          "summary_sha256": "3508d0ea89de86801fa4e612dcab418255f125dcc6b69a0982776aec67027318"
+        }
+      },
+      "high": 0,
+      "inputs_sha256": "f7b4bf1b5e8c248e587f866ac772b16f59ce76cbfcdf58b3271bce6cd144d809",
+      "port": "l_Tellegen_pointWord",
+      "samples": 32
+    },
+    {
+      "abi": [
+        [
+          [
+            0,
+            0,
+            8,
+            0
+          ]
+        ],
+        [
+          [
+            1,
+            0,
+            8,
+            0
+          ]
+        ],
+        [
+          [
+            2,
+            0,
+            8,
+            0
+          ]
+        ]
+      ],
+      "devices": {
+        "AVR8": {
+          "cycles": 31,
+          "elf_sha256": "13aaa38157f32f4c2dcb983d31792e47783e91845ca87de461602d446e9aad5e",
+          "output_sha256": "5306b7428dcaef5de2b7b0e5ec85cbe16ab0072ffaec2e8b62fdc68999d8159a",
+          "rom": 48,
+          "stack": 6,
+          "steps": 17,
+          "summary_sha256": "e1b452507f1cdc69d0631e228c6ae9d436d2446f80ae1a72c948c2f651769132"
+        },
+        "M0": {
+          "cycles": null,
+          "elf_sha256": "0889d703c29b40c1a88fb2dbcfe9a367b2601122a37122d7736beae3cd6bc47c",
+          "output_sha256": "5306b7428dcaef5de2b7b0e5ec85cbe16ab0072ffaec2e8b62fdc68999d8159a",
+          "rom": 16,
+          "stack": 0,
+          "steps": 8,
+          "summary_sha256": "bdb3cd288a71cc9e7c3e74640a75c6b7e9b23c7a08240810135cba91b4b2bfc6"
+        },
+        "M4": {
+          "cycles": null,
+          "elf_sha256": "6aa1abd62ad05bcee00ffc7b0b8550a0a168d9e4ad7570ce54a0bf1bd01bbc92",
+          "output_sha256": "5306b7428dcaef5de2b7b0e5ec85cbe16ab0072ffaec2e8b62fdc68999d8159a",
+          "rom": 14,
+          "stack": 0,
+          "steps": 7,
+          "summary_sha256": "daea5c5e57abcd741c50a666c7bcfeb435782f2bc198f8c1e1bf1c7eabf33e46"
+        },
+        "RV32IM": {
+          "cycles": null,
+          "elf_sha256": "6225874ed0576b858cce77a4c65285e1a9cb56b08e96eeb8a2bbff917c2524a2",
+          "output_sha256": "5306b7428dcaef5de2b7b0e5ec85cbe16ab0072ffaec2e8b62fdc68999d8159a",
+          "rom": 28,
+          "stack": 0,
+          "steps": 5,
+          "summary_sha256": "6b92dda83cdc84bc7b6ad564dcf6e6126f2a26c98a8ce29ff19263b501f02a02"
+        },
+        "SM75": {
+          "cycles": null,
+          "elf_sha256": "96446e45323dacbaf1c8c6b8b188d6328ca3aabb83fd9e319e1d7502b3551e17",
+          "output_sha256": "5306b7428dcaef5de2b7b0e5ec85cbe16ab0072ffaec2e8b62fdc68999d8159a",
+          "rom": 3112,
+          "stack": 0,
+          "steps": 20,
+          "summary_sha256": "13286b3ee04ce05f0ba83f0e1502f7f3121f3ddd5f4e052a713caee06ebd50ae"
+        }
+      },
+      "high": 0,
+      "inputs_sha256": "4a1edd5eb8e4866969a2253255c7b7324b6cf7054ee22d1491e2cca678f540c7",
+      "port": "l_Tellegen_routeWord",
+      "samples": 32
+    }
+  ],
+  "formal_repeated": false,
+  "generated_sha256": "873ba3b9aa0b8f7b9dca97d09ebeb37cc7119a71966512cb15191cb898806533",
+  "image_scope": {
+    "AVR8": "Compiled function size. Step and cycle counts include the entry jump.",
+    "M0": "Function size, executable model and QEMU.",
+    "M4": "Function size, executable model and QEMU.",
+    "RV32IM": "Function size, executable model and QEMU.",
+    "SM75": "Whole cubin size, assembler stack and interpreted PTX steps."
+  },
+  "peak": {
+    "avr8": {
+      "cycles": 81,
+      "rom": 48,
+      "samples": 96,
+      "stack": 10,
+      "steps": 49
+    },
+    "m0": {
+      "cycles": null,
+      "rom": 18,
+      "samples": 96,
+      "stack": 0,
+      "steps": 9
+    },
+    "m4": {
+      "cycles": null,
+      "rom": 16,
+      "samples": 96,
+      "stack": 0,
+      "steps": 7
+    },
+    "rv32im": {
+      "cycles": null,
+      "rom": 28,
+      "samples": 96,
+      "stack": 0,
+      "steps": 7
+    },
+    "sm75": {
+      "cycles": null,
+      "rom": 3240,
+      "samples": 96,
+      "stack": 0,
+      "steps": 22
+    }
+  },
+  "ports": {
+    "l_Tellegen_branchWord": {
+      "args": [
+        8,
+        8,
+        8
+      ],
+      "result": 32
+    },
+    "l_Tellegen_pointWord": {
+      "args": [
+        8,
+        8
+      ],
+      "result": 16
+    },
+    "l_Tellegen_routeWord": {
+      "args": [
+        8,
+        8,
+        8
+      ],
+      "result": 8
+    }
+  },
+  "profile": "sampling",
+  "schema": "trism-scalar-reads/1",
+  "source_sha256": "519e878473b4b4af4e249d58a67b2eecddfe2d950c7c511d118f688f51f79fc1",
+  "subject_sha256": "d260b5ec66041c13ad6e7087552b286b59a35cdea5eebac2505840e852318909"
+}

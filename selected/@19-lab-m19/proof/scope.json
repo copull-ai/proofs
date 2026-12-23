@@ -1,0 +1,23 @@
+{
+  "all_constants": 682,
+  "assertions": [
+    "The saved image counts cover every constant of the paired original Lean sources.",
+    "Check a digit and a distance separately before appending the digit.",
+    "Digits range from 0 to 6. Allowed distances run from 2 to 5."
+  ],
+  "axioms": [],
+  "independent_review": false,
+  "lean": "4.36.0",
+  "level": "archival",
+  "limits": "A wrapped result need not recover the original string uniquely. The Lean result concerns each original module. The separate C99 experiment has finite comparisons only.",
+  "original_count": 1,
+  "originals": "c26ff25384bb8e8077103b741c07ba5c61247a96f197ed7b54765ee57a0530b9",
+  "subjects": {
+    "proof/Argument.md": "16350172bc042f8860987b294c2c29ba9716963ff72c01b1d949d61b46e6dc61",
+    "proof/S60.lean": "fb855513d3944e837c2a8d13aa824ecfa044e8545890aedd1a3e688671c4eec0",
+    "receipts/originals.json": "c26ff25384bb8e8077103b741c07ba5c61247a96f197ed7b54765ee57a0530b9",
+    "src/kernels.c": "d178672d1729cf43f71f837d6edf268d3d3dfd6682b901e5c5b63b89f6cc7bf1",
+    "src/oracle.py": "832d1a95769ed7a296ee414dda68075b50a6ff5e995431cde9b85626f56485f1"
+  },
+  "version": "1"
+}

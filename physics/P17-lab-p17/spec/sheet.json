@@ -1,0 +1,56 @@
+{
+  "claims": [
+    "experiment",
+    "hardware",
+    "integer-check",
+    "model",
+    "mutants",
+    "value-proof"
+  ],
+  "contract": {
+    "de": "Mit positiven Nennern D und d und konstantem Zeitschritt h>0 liefern die Ortszähler a,b die Flächengeschwindigkeit (a×b)/(2hD²).",
+    "en": "Use positive denominators D and d and constant step h>0. The areal velocity for position numerators a,b is (a×b)/(2hD²).",
+    "ja": "正の共通分母 D、正の局所分母 d、一定の刻み h>0 を使います。位置 a,b は分子で、面積速度は (a×b)/(2hD²) です。"
+  },
+  "domain": "Mechanics",
+  "editions": {
+    "c99": [
+      "src/api/kernel.h",
+      "src/kernels.c"
+    ],
+    "lean": [
+      "src/api.json"
+    ],
+    "python": [
+      "src/oracle.py",
+      "src/test.py"
+    ]
+  },
+  "id": "lab-p17",
+  "license": {
+    "document": "1a0c9d3a57707de67706df10f8e410c0966a1b2c3df75818b6710a235a2b421a",
+    "draft": false,
+    "patent_grant": false
+  },
+  "limits": {
+    "de": "Das Abstandsquadratgesetz verlangt r²=b·b, r>0 und kr³=dμh²D³. Der Flächensatz allein bestimmt die Bahn nicht.",
+    "en": "The inverse-square case requires r²=b·b, r>0 and kr³=dμh²D³. Area conservation alone does not determine the orbit.",
+    "ja": "逆二乗則には r²=b·b、r>0、kr³=dμh²D³ が追加で必要です。中心力一般の面積則だけでは軌道形状を決められません。"
+  },
+  "name": {
+    "de": "Zentralkräfte und Flächensatz",
+    "en": "Central forces and swept area",
+    "ja": "中心力とケプラーの面積則"
+  },
+  "revision": "1.0.3",
+  "schema": "trism-sheet/1",
+  "scope": "local-only",
+  "status": "sealed",
+  "summary": {
+    "de": "Zwei aufeinanderfolgende Orte bestimmen die Flächengeschwindigkeit. Welche Impulse lassen sie unverändert?",
+    "en": "Read areal velocity from consecutive positions. Which impulses preserve it?",
+    "ja": "連続する2点の外積から面積速度を読み、追加の力積がどの向きなら保存されるかを示します。"
+  },
+  "tier": "research",
+  "units": "Unsigned word widths in bits. See the interface for argument order."
+}

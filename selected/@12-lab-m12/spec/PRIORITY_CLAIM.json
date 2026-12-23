@@ -1,0 +1,155 @@
+{
+  "abstract": {
+    "de": "Die Abbildung prüft eine Operation für alle 65.536 Zwei-Byte-Eingaben. Dieselben Programme liegen im ZIP unter src/wasm. Die C99-Übung ist separat. Der Beweis steht im Lean-Original.",
+    "en": "The figure tests one operation on all 65,536 two-byte inputs. The same programs are under src/wasm in the ZIP. The C99 exercise is separate. The theorem is proved in the Lean source.",
+    "ja": "図では原本から選んだ演算を、2バイトの入力65,536通りで確かめます。ZIPの src/wasm に図と同じ計算が入っています。C99の演習は別の計算です。主定理の証明はLean原本をご覧ください。"
+  },
+  "antecedent": {
+    "archive_id": 401,
+    "constants": 1338,
+    "name": "Crystal_TaoS6_ContinuumUnbiasedRaysAndNoThirdBasis.lean",
+    "position": 12,
+    "signature": {
+      "declaration": "theorem tao_no_third_basis (M : ComplexModel R) (ζ : R) (hz : IsZeta12 ζ) (hw : M.ev om=npow ζ 4)\n    (hd : ∀ a b:R, a*b=zr → a=zr ∨ b=zr) (inv : ∀ a : R, a≠zr → ∃ t, t*a=one') :\n    ¬ ∃ (v u : Nat → Nat → R), (∀ i, i<6 → (∃ j, j<6 ∧ u i j≠zr) ∧ StdUnbiased (v i) (u i) ∧\n      BasisUnbiased ζ tao (v i) (u i) ∧ ∀ j, j<6 → M.star (u i j)=v i j) ∧\n      ∀ i j, i<6 → j<6 → i≠j → sumR (fun k => v i k*u j k)=zr",
+      "line": 26801,
+      "name": "MUBContinuum.TaoExact.tao_no_third_basis",
+      "type": "∀ {R : Type} [inst : MUBContinuum.CRing R] (M : MUBContinuum.TaoExact.ComplexModel R) (ζ : R),\n  MUBContinuum.IsZeta12 ζ →\n    M.ev MUBContinuum.TaoExact.om = MUBContinuum.npow ζ 4 →\n      (∀ (a b : R), a * b = MUBContinuum.zr → a = MUBContinuum.zr ∨ b = MUBContinuum.zr) →\n        (∀ (a : R), a ≠ MUBContinuum.zr → ∃ t, t * a = MUBContinuum.one') →\n          ¬∃ v u,\n              (∀ (i : Nat),\n                  i < 6 →\n                    (∃ j, j < 6 ∧ u i j ≠ MUBContinuum.zr) ∧\n                      MUBContinuum.StdUnbiased (v i) (u i) ∧\n                        MUBContinuum.BasisUnbiased ζ MUBContinuum.Butson.tao (v i) (u i) ∧\n                          ∀ (j : Nat), j < 6 → M.star (u i j) = v i j) ∧\n                ∀ (i j : Nat),\n                  i < 6 →\n                    j < 6 → i ≠ j → (MUBContinuum.TaoExact.sumR fun k => v i k * u j k) = MUBContinuum.zr"
+    },
+    "source_sha256": "767f973b23eb4d48aed8e43b69502bb9ffe20c17b09abd44bb6d4aca57a827ed"
+  },
+  "author": "Natsuki Yamaguchi",
+  "axioms": [],
+  "benchmark_completion": null,
+  "boundary": {
+    "de": "Die Ausgabe verwendet eine endliche Tabelle modulo fünf. Der frühere Ausschluss einer dritten Basis setzt ein bestimmtes Modell der komplexen Operationen voraus.",
+    "en": "The download uses a finite table modulo five. The earlier third-basis obstruction assumes a particular model of the complex operations.",
+    "ja": "配布版は5を法とする有限の観測表を扱います。第3基底を排除する先行版の定理には別途、複素数モデルなどの仮定があります。"
+  },
+  "certificates": [],
+  "constants": 373,
+  "context": "Terence Tao · Complex Hadamard matrices",
+  "demo": {
+    "call": "transfer(x%5,y%5)",
+    "contract": {
+      "de": "Positionen 0 bis 8 sind vorgesehen. Die Marke steht an 0, 5 und 8.",
+      "en": "Positions run from 0 to 8. Positions 0, 5 and 8 carry the marker.",
+      "ja": "演習では0から8までの9か所を3群に分け、0、5、8の位置でだけ最下位ビットを1にします。"
+    },
+    "encoding": "u32le",
+    "entry": "demo",
+    "exercise": {
+      "de": "Dreiergruppen mit Markierungsbit",
+      "en": "Triples and a marker bit",
+      "ja": "5個ずつまとめた記録から残りを復元する"
+    },
+    "exercise_c99_sha256": "ac42a074093a157fce84d7ee107c5923cb5361cde2d3aa47043bc9282b030698",
+    "function_sha256": "ec3086d8882431bba00e3143b238b8a704410d937f43f873bf81e84d26337c64",
+    "generated_c_sha256": "d2dbbc862d34e67337b0c4a2a1c0f948ef1f922b0bae7bcd161c6423a56a677c",
+    "input": "0 <= i < 65536, x = i & 255, y = i >> 8",
+    "inputs": 65536,
+    "operator": "PhaseWitness.transfer",
+    "output_table_sha256": "153e68a49bf5d57782a42e5609a7443d91339f6e192dc45a7a6285d7aa4ba800",
+    "readout": "s′ = (s+r) mod 5",
+    "source_sha256": "f977731ef8fb55ea699ee0f8973d0270270cd1bc2f950851e9647baff219e665",
+    "tag": "S57",
+    "wasm_sha256": "8a9e56a2490eda1c578fac42038d3b297dd7da27331292c523bf70873df3e24d",
+    "wgsl_sha256": "57f9966e44b6c7c8c6c9cd029b2917e265329a984577c8a30aaa088c2ce1b862"
+  },
+  "deposit": null,
+  "external_timestamp": null,
+  "first_in_world": null,
+  "headline": {
+    "de": "Vier Messungen im sechsdimensionalen Basenproblem",
+    "en": "Four observations in the six-dimensional basis problem",
+    "ja": "6次元の不偏基底と、候補を見分ける4回の観測"
+  },
+  "historical_gate_rerun": false,
+  "id": "lab-m12",
+  "imports": 0,
+  "lean": "4.36.0",
+  "library_status": null,
+  "original_export_attested": false,
+  "position": 12,
+  "prepared": "2026-12-22",
+  "result": {
+    "de": "Vier Messungen bestimmen das Paar unter 45 Kandidatenpaaren. Auch bei adaptiver Wahl genügen drei Messungen nicht immer.",
+    "en": "Four readings identify the pair among 45 pairs of candidates. Even an adaptive strategy with three readings cannot always do so.",
+    "ja": "90個の候補を45組に分け、どの組かを4回で特定します。途中の結果に合わせて次の観測を選んでも3回では足りません。"
+  },
+  "schema": "frontier-proof/1",
+  "series": {
+    "de": "30 ausgewählte Beweise",
+    "en": "Selected 30 Frontier Proofs",
+    "ja": "厳選30特別証明"
+  },
+  "sources": [
+    {
+      "axioms": [],
+      "commit": "e7fea522bdbcc6136a1a5bdd6faabc2807b1461a",
+      "commit_utc": "2026-12-13T14:22:02.000000Z",
+      "constants": 373,
+      "export_ndjson_sha256": null,
+      "filename": "proof/S57.lean",
+      "imports": 0,
+      "lean": "4.36.0",
+      "public_theorems": 171,
+      "readback": {
+        "bytes": 2822196,
+        "export_ndjson_sha256": "3045bf64fb4d65a4fdf6e2d5cb037a620f7b8e1f8c7a5e6efd7c3041b058778d",
+        "image_sha256": "d73876d35e3e5c0a39c1c635b95b9ac77e62a29c371b40aaef0bd8d978ebcf92",
+        "leanexport_sha256": "8298d4412a1f8986b5dbfd1d9925211778d8d320fc47b72040c8fdfdd5b603d5",
+        "module": "Stock",
+        "public_list_sha256": "77fcb8a5d3243dee6ee8536836befe39308ff86d147c8e835882e6a7f2992d29",
+        "utc": "2026-12-22T06:32:38.490284Z"
+      },
+      "readback_time_basis": "local re-export from Stock.olean (UTC)",
+      "receipt_sha256": "08d6e91548c517b9d516ebabfe7e061e993fc4bcbe5783cd18b01d875a5ef879",
+      "receipt_time_basis": "local receipt file mtime (UTC)",
+      "receipt_write_utc": "2026-12-13T13:53:59.520212Z",
+      "signatures": [
+        {
+          "declaration": "theorem sharp_cost (a : Q5) (b : U → Q5) (c : U → U → Q5) (h : LegalPlan a b c) :\n    (∀ z, z∈bank → decodeTag (scanWord z)=readTag z) ∧\n    (∀ decode : U × U × U → U, ¬∀ z, z∈bank → decode (reads a b c z)=readTag z)",
+          "line": 2136,
+          "name": "PhaseWitness.sharp_cost",
+          "type": "∀ (a : CyclotomicTable.Q5) (b : PhaseWitness.U → CyclotomicTable.Q5)\n  (c : PhaseWitness.U → PhaseWitness.U → CyclotomicTable.Q5),\n  PhaseWitness.LegalPlan a b c →\n    (∀ (z : CyclotomicTable.Q5),\n        z ∈ CyclotomicTable.bank →\n          PhaseWitness.decodeTag (PhaseWitness.scanWord z) = PhaseWitness.readTag z) ∧\n      ∀ (decode : PhaseWitness.U × PhaseWitness.U × PhaseWitness.U → PhaseWitness.U),\n        ¬∀ (z : CyclotomicTable.Q5),\n            z ∈ CyclotomicTable.bank → decode (PhaseWitness.reads a b c z) = PhaseWitness.readTag z"
+        },
+        {
+          "declaration": "theorem certifies_both {q r : Q5} (x : q∈bank) (y : r∈bank) :\n    (assign q r).toNat=mark (rawDot q r).1.1 ∧ witness (assign q r)=1 ∧\n    mark (rawDot q r).1.1≠0 ∧ rawDot q r≠integer 0",
+          "line": 1037,
+          "name": "PhaseWitness.certifies_both",
+          "type": "∀ {q r : CyclotomicTable.Q5},\n  q ∈ CyclotomicTable.bank →\n    r ∈ CyclotomicTable.bank →\n      UInt64.toNat (PhaseWitness.assign q r) = PhaseWitness.mark (CyclotomicTable.rawDot q r).fst.fst ∧\n        PhaseWitness.witness (PhaseWitness.assign q r) = 1 ∧\n          PhaseWitness.mark (CyclotomicTable.rawDot q r).fst.fst ≠ 0 ∧\n            CyclotomicTable.rawDot q r ≠ CyclotomicTable.integer 0"
+        }
+      ],
+      "slots": [
+        12
+      ],
+      "source_measurement_image_sha256": "1e5c82989591c3cba40aeeeeea4f0c57f969ee8ab9ef471a713603dc63bd5da6",
+      "source_measurement_sha256": "476bcc70ad9e464c88c0cd682cc0d6883dfa9d93269149d06d876ed43a6819fe",
+      "source_sha256": "f977731ef8fb55ea699ee0f8973d0270270cd1bc2f950851e9647baff219e665",
+      "swhid": "swh:1:cnt:f55deff941e359cf5e84450e8d3ed38f1859faef",
+      "tag": "S57"
+    }
+  ],
+  "tier": "III",
+  "tier_note": {
+    "de": "Die Kategorien ordnen den Inhalt ein. Weltpriorität, aktueller Problemstatus und Aufnahme in externe Bibliotheken sind nicht geprüft.",
+    "en": "Tiers describe the mathematics. World priority, current open status and external library coverage have not been established.",
+    "ja": "区分は研究テーマを表します。世界初かどうか、現在の未解決状況、外部ライブラリへの収録状況は判定していません。"
+  },
+  "tier_title": {
+    "de": "Benchmark-Studien",
+    "en": "Benchmark studies",
+    "ja": "ベンチマークの検証"
+  },
+  "timestamp": {
+    "de": "UTC ist die lokale Änderungszeit der Belegdatei. Der Beleg enthält keinen Exporthash. Der Wert stammt aus einer späteren Auslesung eines separaten Moduls derselben Quelle. Keine externe Beglaubigung oder Hinterlegung.",
+    "en": "UTC is the local receipt file’s modification time. The old receipt contains no export hash. The digest comes from a separate saved module of the same source, read later. No external timestamp or deposit is asserted.",
+    "ja": "UTCは手元の受領書の更新日時です。旧受領書に出力ハッシュの記録はありません。掲載値は同じ原本に由来する別の保存モジュールを再読して得たものです。外部の時刻認証・登録は受けていません。"
+  },
+  "title": {
+    "de": "Tao S₆ · Unverzerrte Basen",
+    "en": "Tao S₆ · Mutually unbiased bases",
+    "ja": "Tao S₆ · 不偏基底"
+  },
+  "version": "1.2.0"
+}

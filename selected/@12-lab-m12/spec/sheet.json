@@ -1,0 +1,55 @@
+{
+  "claims": [
+    "compiler",
+    "experiment",
+    "image-readback",
+    "reference"
+  ],
+  "contract": {
+    "de": "Positionen 0 bis 8 sind vorgesehen. Die Marke steht an 0, 5 und 8.",
+    "en": "Positions run from 0 to 8. Positions 0, 5 and 8 carry the marker.",
+    "ja": "位置は0から8、標識は0、5、8で立ちます。"
+  },
+  "domain": "Coding and recovery",
+  "editions": {
+    "c99": [
+      "src/api/kernel.h",
+      "src/kernels.c"
+    ],
+    "python": [
+      "src/oracle.py",
+      "src/test.py"
+    ],
+    "wasm": [
+      "src/wasm/demo.wasm",
+      "src/wasm/demo.wgsl"
+    ]
+  },
+  "id": "lab-m12",
+  "license": {
+    "document": "1a0c9d3a57707de67706df10f8e410c0966a1b2c3df75818b6710a235a2b421a",
+    "draft": false,
+    "patent_grant": false
+  },
+  "limits": {
+    "de": "Größere Werte landen ebenfalls in der letzten Gruppe. Prüfe den Bereich separat.",
+    "en": "Larger positions also map to the last group. Check the input range separately.",
+    "ja": "9以上も最終群に丸めるので、入力域は別に確認します。"
+  },
+  "name": {
+    "de": "Tao S₆ · Unverzerrte Basen",
+    "en": "Tao S₆ · Mutually unbiased bases",
+    "ja": "Tao S₆ · 不偏基底"
+  },
+  "revision": "1.2.0",
+  "schema": "trism-sheet/1",
+  "scope": "local-only",
+  "status": "tested",
+  "summary": {
+    "de": "Vier Messungen bestimmen das Paar unter 45 Kandidatenpaaren. Auch bei adaptiver Wahl genügen drei Messungen nicht immer.",
+    "en": "Four readings identify the pair among 45 pairs of candidates. Even an adaptive strategy with three readings cannot always do so.",
+    "ja": "90個の候補を45組に分け、どの組かを4回で特定します。途中の結果に合わせて次の観測を選んでも3回では足りません。"
+  },
+  "tier": "research",
+  "units": "Unsigned word widths in bits. Arithmetic experiment with finite checks."
+}

@@ -1,0 +1,9 @@
+{
+  "counts": {
+    "cellWord": 1148,
+    "guardWord": 1081,
+    "massWord": 1072
+  },
+  "experiment_sha256": "355a3b5d3e445160bae9a3f08ef1527b1dda0558354272e0480bd333e238494b",
+  "host": "C99"
+}

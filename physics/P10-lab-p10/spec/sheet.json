@@ -1,0 +1,56 @@
+{
+  "claims": [
+    "experiment",
+    "hardware",
+    "integer-check",
+    "model",
+    "mutants",
+    "value-proof"
+  ],
+  "contract": {
+    "de": "Der Druck ist ein Drittel der dritten Potenz der Dichte. Es gelten t>0, x≥0 und für die Fächerränder 0≤a≤b, 0≤c≤d mit a<c und b<d.",
+    "en": "Pressure is one third of density cubed. Use t>0, x≥0 and fan endpoints 0≤a≤b, 0≤c≤d with a<c and b<d.",
+    "ja": "圧力は密度の三乗の3分の1。t>0 で非負の扇端 a≤b、c≤d に a<c、b<d を課します。標本位置 x も非負です。"
+  },
+  "domain": "Conservation laws",
+  "editions": {
+    "c99": [
+      "src/api/kernel.h",
+      "src/kernels.c"
+    ],
+    "lean": [
+      "src/api.json"
+    ],
+    "python": [
+      "src/oracle.py",
+      "src/test.py"
+    ]
+  },
+  "id": "lab-p10",
+  "license": {
+    "document": "1a0c9d3a57707de67706df10f8e410c0966a1b2c3df75818b6710a235a2b421a",
+    "draft": false,
+    "patent_grant": false
+  },
+  "limits": {
+    "de": "Der Nachweis gilt für Fächerwerte und zulässige Charakteristiken. Existenz und Eindeutigkeit allgemeiner schwacher Lösungen, eindeutige Geschwindigkeit im Vakuum und Ableitungen am Fächerrand bleiben offen.",
+    "en": "The result covers sampled fans and admissible characteristics. Existence and uniqueness of general weak solutions, unique velocity in vacuum and derivatives at fan endpoints are outside its scope.",
+    "ja": "結論は扇の標本と条件を満たす特性に限ります。弱解一般の存在や一意性、真空の速度の一意性、扇端の微分可能性は扱いません。"
+  },
+  "name": {
+    "de": "Verdünnungsfächer und Vakuum",
+    "en": "Expansion fans and vacuum",
+    "ja": "膨張扇と真空の境界"
+  },
+  "revision": "1.0.3",
+  "schema": "trism-sheet/1",
+  "scope": "local-only",
+  "status": "sealed",
+  "summary": {
+    "de": "Lies zwei Charakteristiken am selben Ort und bestimme die Grenze zur Dichte null.",
+    "en": "Read two characteristics at the same point and locate the first zero of the density.",
+    "ja": "等エントロピー流の二つの特性を同じ位置で読み、密度がゼロになる境界を求めます。"
+  },
+  "tier": "research",
+  "units": "Unsigned word widths in bits. See the interface for argument order."
+}

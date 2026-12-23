@@ -1,0 +1,174 @@
+{
+  "all_constants": 83,
+  "assertions": [
+    "Read two characteristics at the same point and locate the first zero of the density.",
+    "Pressure is one third of density cubed. Use t>0, x≥0 and fan endpoints 0≤a≤b, 0≤c≤d with a<c and b<d."
+  ],
+  "axioms": [],
+  "criteria": {
+    "M1": [
+      "Isentrope.ride",
+      "Isentrope.reconstruct"
+    ],
+    "M2": [
+      "Isentrope.positiveIff",
+      "Isentrope.plateau",
+      "Isentrope.vacuum",
+      "Isentrope.touching",
+      "Isentrope.readGap",
+      "Isentrope.exampleStep"
+    ],
+    "M3": [
+      "Isentrope.follow",
+      "Isentrope.advance"
+    ],
+    "M4": [
+      "Isentrope.invariant",
+      "Isentrope.ordered",
+      "Isentrope.burgers",
+      "Isentrope.euler"
+    ],
+    "M5": [
+      "Isentrope.scaleWord",
+      "Isentrope.lowerWord",
+      "Isentrope.upperWord",
+      "Isentrope.slopeWord",
+      "Isentrope.densityWord",
+      "Isentrope.velocityWord"
+    ],
+    "M6": [
+      "Isentrope.scaleEquation",
+      "Isentrope.lowerEquation",
+      "Isentrope.upperEquation",
+      "Isentrope.slopeEquation",
+      "Isentrope.densityEquation",
+      "Isentrope.velocityEquation",
+      "Isentrope.exactScale",
+      "Isentrope.exactLower",
+      "Isentrope.exactUpper",
+      "Isentrope.exactSlope",
+      "Isentrope.exactDensity",
+      "Isentrope.exactVelocity",
+      "Isentrope.exactSample",
+      "Isentrope.exactGradient",
+      "Isentrope.exactSpeed",
+      "Isentrope.exactState"
+    ],
+    "M7": [
+      "Isentrope.readEuler",
+      "Isentrope.readPath",
+      "Isentrope.readFast",
+      "Isentrope.readSlow"
+    ]
+  },
+  "gate_sha256": "547a299b4b052ac8c419a2a24099e9121a27c1dd9c738a107a05b6fe3b051f27",
+  "independent_review": true,
+  "lean": "4.36.0",
+  "level": "formal",
+  "limits": "The result covers sampled fans and admissible characteristics. Existence and uniqueness of general weak solutions, unique velocity in vacuum and derivatives at fan endpoints are outside its scope.",
+  "public_theorems": 56,
+  "roots": [
+    [
+      "Isentrope.readEuler",
+      {
+        "M1": [
+          "Isentrope.readEuler",
+          "Isentrope.euler",
+          "Isentrope.reconstruct"
+        ],
+        "M4": [
+          "Isentrope.readEuler",
+          "Isentrope.euler"
+        ],
+        "M5": [
+          "Isentrope.readEuler",
+          "Isentrope.density",
+          "Isentrope.densityWord"
+        ],
+        "M6": [
+          "Isentrope.readEuler",
+          "Isentrope.exactGradient"
+        ]
+      }
+    ],
+    [
+      "Isentrope.readPath",
+      {
+        "M1": [
+          "Isentrope.readPath",
+          "Isentrope.invariant",
+          "Isentrope.advance",
+          "Isentrope.follow",
+          "Isentrope.ride"
+        ],
+        "M4": [
+          "Isentrope.readPath",
+          "Isentrope.invariant"
+        ],
+        "M5": [
+          "Isentrope.readPath",
+          "Isentrope.lowerWord"
+        ],
+        "M6": [
+          "Isentrope.readPath",
+          "Isentrope.exactSample"
+        ]
+      }
+    ],
+    [
+      "Isentrope.readFast",
+      {
+        "M1": [
+          "Isentrope.readFast",
+          "Isentrope.readPath",
+          "Isentrope.invariant",
+          "Isentrope.advance",
+          "Isentrope.follow",
+          "Isentrope.ride"
+        ],
+        "M4": [
+          "Isentrope.readFast",
+          "Isentrope.ordered"
+        ],
+        "M5": [
+          "Isentrope.readFast",
+          "Isentrope.lowerWord"
+        ],
+        "M6": [
+          "Isentrope.readFast",
+          "Isentrope.exactSample"
+        ]
+      }
+    ],
+    [
+      "Isentrope.readSlow",
+      {
+        "M1": [
+          "Isentrope.readSlow",
+          "Isentrope.readPath",
+          "Isentrope.invariant",
+          "Isentrope.advance",
+          "Isentrope.follow",
+          "Isentrope.ride"
+        ],
+        "M4": [
+          "Isentrope.readSlow",
+          "Isentrope.ordered"
+        ],
+        "M5": [
+          "Isentrope.readSlow",
+          "Isentrope.lowerWord"
+        ],
+        "M6": [
+          "Isentrope.readSlow",
+          "Isentrope.exactSample"
+        ]
+      }
+    ]
+  ],
+  "source_sha256": "89a2321ab3c622ae69891895b9e6c35e28c4992b4cd16088552321581c7446ed",
+  "subjects": {
+    "proof/Isentrope.lean": "89a2321ab3c622ae69891895b9e6c35e28c4992b4cd16088552321581c7446ed"
+  },
+  "version": "1"
+}

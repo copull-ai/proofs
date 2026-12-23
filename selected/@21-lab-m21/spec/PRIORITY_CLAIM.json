@@ -1,0 +1,155 @@
+{
+  "abstract": {
+    "de": "Die Abbildung prüft eine Operation für alle 65.536 Zwei-Byte-Eingaben. Dieselben Programme liegen im ZIP unter src/wasm. Die C99-Übung ist separat. Der Beweis steht im Lean-Original.",
+    "en": "The figure tests one operation on all 65,536 two-byte inputs. The same programs are under src/wasm in the ZIP. The C99 exercise is separate. The theorem is proved in the Lean source.",
+    "ja": "図では原本から選んだ演算を、2バイトの入力65,536通りで確かめます。ZIPの src/wasm に図と同じ計算が入っています。C99の演習は別の計算です。主定理の証明はLean原本をご覧ください。"
+  },
+  "antecedent": {
+    "archive_id": 191,
+    "constants": 696,
+    "name": "Crystal_Lorenz_ChaosAndHyperbolicConeComplete.lean",
+    "position": 21,
+    "signature": {
+      "declaration": "theorem cone_products [Signs R] [Magnitude R] (js : Nat → Matrix R) (g l : R)\n    (ng : Signs.nn g) (nl : Signs.nn l) (bounds : ∀ n, sector (js n) g l)\n    (w : Vector R) (h : horizontal g w) (n : Nat) :\n    horizontal g (orbit js w n) ∧ power l n*mag w.x ≤ mag (orbit js w n).x",
+      "line": 777,
+      "name": "Lorenz.cone_products",
+      "type": "∀ {R : Type u} [inst : Lorenz.Ring R] [inst_1 : Lorenz.Signs R] [inst_2 : Lorenz.Magnitude R]\n  (js : Nat → Lorenz.Matrix R) (g l : R),\n  Lorenz.Signs.nn g →\n    Lorenz.Signs.nn l →\n      (∀ (n : Nat), Lorenz.sector (js n) g l) →\n        ∀ (w : Lorenz.Vector R),\n          Lorenz.horizontal g w →\n            ∀ (n : Nat),\n              Lorenz.horizontal g (Lorenz.orbit js w n) ∧\n                Lorenz.power l n * Lorenz.mag w.x ≤ Lorenz.mag (Lorenz.orbit js w n).x"
+    },
+    "source_sha256": "b37ba250c16b830ec51f5cd5913bc1500d22045d310c913b766af29072e835d3"
+  },
+  "author": "Natsuki Yamaguchi",
+  "axioms": [],
+  "benchmark_completion": null,
+  "boundary": {
+    "de": "Der frühere Kegelsatz verlangt eine Sektorbedingung für jede Matrix. Die diskrete Schwelle beweist kein Chaos in stetiger Zeit.",
+    "en": "The earlier cone theorem assumes a sector condition on each matrix. The discrete threshold does not prove continuous-time chaos.",
+    "ja": "双曲錐の積の評価は先行版で各行列に条件を課します。配布版の境界値から連続時間系のカオスは導きません。"
+  },
+  "certificates": [],
+  "constants": 1156,
+  "context": "Lorenz system · Discrete dynamics",
+  "demo": {
+    "call": "sample16(x,y,0)",
+    "contract": {
+      "de": "Die Koordinaten sind nichtnegativ. Die Gewichte sind 28, 10 und 10, die Grenze ist 33501.",
+      "en": "Coordinates are nonnegative. The weights are 28, 10 and 10. The cap is 33501.",
+      "ja": "演習では非負の3座標の二乗に28、10、10の重みを掛けて足し、上限を33,501とします。単調性を使い、直方体の対角の2頂点から値域を求めます。"
+    },
+    "encoding": "u32le",
+    "entry": "demo",
+    "exercise": {
+      "de": "Quadratische Schranken einer Gitterzelle",
+      "en": "Quadratic bounds on a lattice cell",
+      "ja": "二次式の最大値を有限ビットで追いかける"
+    },
+    "exercise_c99_sha256": "968ec05bcc9ac799e62877fed680cdb59ad1525220247b070971380ae534977e",
+    "function_sha256": "cf580a3c551dfef9a8a264bf46df4d255fc5883bc67aa12f799c6780004e325a",
+    "generated_c_sha256": "0aab0786ff5f33213be35de03a39eab7999cd61b9e03e99ce74c35aafc6f53ae",
+    "input": "0 <= i < 65536, x = i & 255, y = i >> 8",
+    "inputs": 65536,
+    "operator": "Lorenz.Sensor.sample16",
+    "output_table_sha256": "3862271254da080f4c61e107e7d931c6f45142cef99f55daeed1254d31f52b5a",
+    "readout": "2(14x² + 5y²)",
+    "source_sha256": "dfa1519243d73ae06ce5135302f93a464a87cf7859ed66c3a9eb2737bd2e46c3",
+    "tag": "L20",
+    "wasm_sha256": "2f045a330debe6e783f854b7ea2704bc70106894a0c0d78fa28795314e0e15cf",
+    "wgsl_sha256": "9c2a53cd58e6d265ce2f83d18fa97fd360830f0070356985175813bcf4f7d087"
+  },
+  "deposit": null,
+  "external_timestamp": null,
+  "first_in_world": null,
+  "headline": {
+    "de": "Eine scharfe Schrittweite für ein Lorenz-Ellipsoid",
+    "en": "A sharp step size for a Lorenz ellipsoid",
+    "ja": "ローレンツ系で楕円体を保つ時間刻み"
+  },
+  "historical_gate_rerun": false,
+  "id": "lab-m21",
+  "imports": 0,
+  "lean": "4.36.0",
+  "library_status": null,
+  "original_export_attested": false,
+  "position": 21,
+  "prepared": "2026-12-22",
+  "result": {
+    "de": "Im rationalen Modell mit Standardparametern erhält ein expliziter Euler-Schritt der Weite 1/q das Ellipsoid genau für q ≥ 38.472.",
+    "en": "For the rational model at the standard parameters, one explicit Euler step of size 1/q preserves the ellipsoid exactly when q ≥ 38,472.",
+    "ja": "標準パラメーターの有理数モデルで、陽的オイラー法の1ステップ後も楕円体内に留まる条件は q ≥ 38,472。刻み幅は 1/q です。"
+  },
+  "schema": "frontier-proof/1",
+  "series": {
+    "de": "30 ausgewählte Beweise",
+    "en": "Selected 30 Frontier Proofs",
+    "ja": "厳選30特別証明"
+  },
+  "sources": [
+    {
+      "axioms": [],
+      "commit": "d3b07c4e4842950062b491c5f3eaa163ff108de6",
+      "commit_utc": "2026-12-13T13:13:20.000000Z",
+      "constants": 1156,
+      "export_ndjson_sha256": null,
+      "filename": "proof/L20.lean",
+      "imports": 0,
+      "lean": "4.36.0",
+      "public_theorems": 469,
+      "readback": {
+        "bytes": 6454137,
+        "export_ndjson_sha256": "16f4fccc701e6e100df337d7b3cb849cd6d61fdf0bdb6fe9048985100c2baa3c",
+        "image_sha256": "23c55dd1a2e43eb5d5a9436cef421ba49e3a857b7495c8a8a520141f467550df",
+        "leanexport_sha256": "8298d4412a1f8986b5dbfd1d9925211778d8d320fc47b72040c8fdfdd5b603d5",
+        "module": "Stock",
+        "public_list_sha256": "e3b1559beba1acf1c8280c64d83b1a45a64b2da78c03c13beaf2b01e2494ab85",
+        "utc": "2026-12-22T06:32:30.309355Z"
+      },
+      "readback_time_basis": "local re-export from Stock.olean (UTC)",
+      "receipt_sha256": "51279566cdc979cf4a8ed75c56778c1d5eb1e3bf134472cedcd7c0b1938d23d5",
+      "receipt_time_basis": "local receipt file mtime (UTC)",
+      "receipt_write_utc": "2026-12-13T12:49:05.347746Z",
+      "signatures": [
+        {
+          "declaration": "theorem threshold (q : Nat) : Preserves beta q ↔ 38472 ≤ q",
+          "line": 5994,
+          "name": "Lorenz.RationalCase.threshold",
+          "type": "∀ (q : Nat), Lorenz.Sensor.Preserves Lorenz.RationalCase.beta q ↔ 38472 ≤ q"
+        },
+        {
+          "declaration": "theorem sharp : Preserves beta 38472 ∧ ¬ Preserves beta 38471",
+          "line": 5997,
+          "name": "Lorenz.RationalCase.sharp",
+          "type": "Lorenz.Sensor.Preserves Lorenz.RationalCase.beta 38472 ∧\n  ¬Lorenz.Sensor.Preserves Lorenz.RationalCase.beta 38471"
+        }
+      ],
+      "slots": [
+        21
+      ],
+      "source_measurement_image_sha256": "dacf09fbec79c10e6cf1801a2e00253fb5dfa763a0b7b812821568c0b45fb78e",
+      "source_measurement_sha256": "43288ed1e5e19cd45c9d6ecc2883e88bb12e16b7d2a39ded3b0759a8ce51db71",
+      "source_sha256": "dfa1519243d73ae06ce5135302f93a464a87cf7859ed66c3a9eb2737bd2e46c3",
+      "swhid": "swh:1:cnt:f141e09d6ed1194b42daf68b4d2fd4a1ff550048",
+      "tag": "L20"
+    }
+  ],
+  "tier": "II",
+  "tier_note": {
+    "de": "Die Kategorien ordnen den Inhalt ein. Weltpriorität, aktueller Problemstatus und Aufnahme in externe Bibliotheken sind nicht geprüft.",
+    "en": "Tiers describe the mathematics. World priority, current open status and external library coverage have not been established.",
+    "ja": "区分は研究テーマを表します。世界初かどうか、現在の未解決状況、外部ライブラリへの収録状況は判定していません。"
+  },
+  "tier_title": {
+    "de": "Formalisierung zentraler Sätze",
+    "en": "Major theorem developments",
+    "ja": "主要定理とその形式化"
+  },
+  "timestamp": {
+    "de": "UTC ist die lokale Änderungszeit der Belegdatei. Der Beleg enthält keinen Exporthash. Der Wert stammt aus einer späteren Auslesung eines separaten Moduls derselben Quelle. Keine externe Beglaubigung oder Hinterlegung.",
+    "en": "UTC is the local receipt file’s modification time. The old receipt contains no export hash. The digest comes from a separate saved module of the same source, read later. No external timestamp or deposit is asserted.",
+    "ja": "UTCは手元の受領書の更新日時です。旧受領書に出力ハッシュの記録はありません。掲載値は同じ原本に由来する別の保存モジュールを再読して得たものです。外部の時刻認証・登録は受けていません。"
+  },
+  "title": {
+    "de": "Lorenz-System · Hyperbolische Kegel",
+    "en": "Lorenz · Hyperbolic cones",
+    "ja": "ローレンツ系 · 双曲錐"
+  },
+  "version": "1.2.0"
+}

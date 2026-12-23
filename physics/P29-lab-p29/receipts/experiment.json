@@ -1,0 +1,9 @@
+{
+  "counts": {
+    "bondWord": 1073,
+    "edgeWord": 1099,
+    "pivotWord": 1122
+  },
+  "experiment_sha256": "cbcf94cf2065422e8229558d8217bb3c92abf514412f9d581e388fab39f9c395",
+  "host": "C99"
+}

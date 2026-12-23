@@ -1,0 +1,9 @@
+{
+  "counts": {
+    "pickWord": 1099,
+    "pressureWord": 1072,
+    "projectWord": 1099
+  },
+  "experiment_sha256": "e51371c425a4994acaedc8c767f346a0e4841620589ff294a3a79ee1783b9911",
+  "host": "C99"
+}

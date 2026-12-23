@@ -1,0 +1,9 @@
+{
+  "counts": {
+    "carryWord": 1071,
+    "forceWord": 1121,
+    "radialWord": 1071
+  },
+  "experiment_sha256": "b01ae8fcf1604fbe4086f68b54305b325431c1b318bf1a7b890b10dd78d6238e",
+  "host": "C99"
+}

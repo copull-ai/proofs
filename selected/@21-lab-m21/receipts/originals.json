@@ -1,0 +1,49 @@
+{
+  "all_constants": 1156,
+  "axioms": [],
+  "gate_rerun": false,
+  "images": [
+    {
+      "archive_id": 2056,
+      "constants": 1156,
+      "entries": {
+        "active": {
+          "constants": 1156,
+          "depending": 0,
+          "image": "23c55dd1a2e43eb5d5a9436cef421ba49e3a857b7495c8a8a520141f467550df",
+          "theorems": 606
+        },
+        "priority": {
+          "constants": 1156,
+          "depending": 0,
+          "image": "0236d5fbe8b927b0392887667ad9858320c4d4772bef10d23e826cdfa055016e",
+          "theorems": 606
+        }
+      },
+      "name": "proof/L20.lean",
+      "receipt": "51279566cdc979cf4a8ed75c56778c1d5eb1e3bf134472cedcd7c0b1938d23d5",
+      "roots": [
+        "Lorenz.Sensor.exact_iff_certified",
+        "Lorenz.Sensor.combined16",
+        "Lorenz.Sensor.combined32",
+        "Lorenz.Sensor.combined64"
+      ],
+      "slots": [
+        21
+      ],
+      "source": "dfa1519243d73ae06ce5135302f93a464a87cf7859ed66c3a9eb2737bd2e46c3",
+      "tag": "L20"
+    }
+  ],
+  "imports": 0,
+  "lean": "4.36.0",
+  "number": 21,
+  "readback": "a753f9c3ba65b2fe49733dfeabb215bc187315514f0db2ce01f7dc8f695ec117",
+  "schema": "trism-originals/1",
+  "signal": {
+    "line": 1882,
+    "tag": "L20",
+    "theorem": "exact_iff_certified"
+  },
+  "source_table": "039a1b9698b29aaef03e6cc961763bb308e7ed21b6ff99a3a9d26950823c91ad"
+}

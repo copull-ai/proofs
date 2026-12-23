@@ -1,0 +1,24 @@
+{
+  "all_constants": 1196,
+  "assertions": [
+    "The saved image counts cover every constant of the paired original Lean sources.",
+    "Observe a carry separately and recover one summand from the result and two known inputs.",
+    "Addition and reversal are modulo 2 to the power 64."
+  ],
+  "axioms": [],
+  "independent_review": false,
+  "lean": "4.36.0",
+  "level": "archival",
+  "limits": "The carry indicator covers only the first two addends. The Lean result concerns each original module. The separate C99 experiment has finite comparisons only.",
+  "original_count": 2,
+  "originals": "2c7f61005050afeb331ba7f1705579997fee95bf64b7ce226a514c47ac1d90b5",
+  "subjects": {
+    "proof/Argument.md": "3eaf6fffc31e81de78e7a4d9a973f092f8ca1d343f7b19b0e19ccd8221673b0a",
+    "proof/B58.lean": "a7efaf594ca52cea6fe5be6f80333f22b237c083280a670da846563625577b55",
+    "proof/B59.lean": "c0a97bff002dcf2804273b483e0ccf4c7e4b1bfa1ee6f35b4e49c3b002cb53e9",
+    "receipts/originals.json": "2c7f61005050afeb331ba7f1705579997fee95bf64b7ce226a514c47ac1d90b5",
+    "src/kernels.c": "ed3954b669fec50dd8653ffe1dd69cb61dc0958f543677b1a3db91451dc9fdea",
+    "src/oracle.py": "ad24988963f4891c54f6ce10297123034764d7db364e4c99b9a6c7a710ee720f"
+  },
+  "version": "1"
+}

@@ -1,0 +1,56 @@
+{
+  "claims": [
+    "experiment",
+    "hardware",
+    "integer-check",
+    "model",
+    "mutants",
+    "value-proof"
+  ],
+  "contract": {
+    "de": "Es gelten Isentropenexponent 3 und Schrittverhältnis 1/a mit a>0. Beide Geschwindigkeiten 0≤v<w≤a haben dasselbe Gewicht r>0. Es gilt a+w<256. Die dritte Größe ist die doppelte Gesamtenergie.",
+    "en": "Use heat-capacity ratio 3 and step ratio 1/a with a>0. Give both speeds 0≤v<w≤a the same weight r>0 and require a+w<256. The third component is twice the total energy.",
+    "ja": "比熱比3、時間幅と空間幅の比は 1/a。a>0 で二速度 0≤v<w≤a に同じ重み r>0 を使い、a+w<256 とします。第3成分は全エネルギーの2倍です。"
+  },
+  "domain": "Conservation laws",
+  "editions": {
+    "c99": [
+      "src/api/kernel.h",
+      "src/kernels.c"
+    ],
+    "lean": [
+      "src/api.json"
+    ],
+    "python": [
+      "src/oracle.py",
+      "src/test.py"
+    ]
+  },
+  "id": "lab-p07",
+  "license": {
+    "document": "1a0c9d3a57707de67706df10f8e410c0966a1b2c3df75818b6710a235a2b421a",
+    "draft": false,
+    "patent_grant": false
+  },
+  "limits": {
+    "de": "Für die Zeitbilanz müssen alle drei Erhaltungsgrößen zur nächsten Eingabe passen. Akustische Stabilität und erneute Quantisierung sind gesondert zu prüfen.",
+    "en": "Time balance requires all three conserved components to agree with the next input. Acoustic stability and requantization are separate.",
+    "ja": "時刻をまたぐ収支は三成分すべてが次の入力と一致する場合です。一般の音速制約や再量子化は別です。"
+  },
+  "name": {
+    "de": "Erhaltung und Positivität bei zwei Geschwindigkeiten",
+    "en": "Two-speed fluxes and positivity",
+    "ja": "二速度流束の保存と正値性"
+  },
+  "revision": "1.0.3",
+  "schema": "trism-sheet/1",
+  "scope": "local-only",
+  "status": "sealed",
+  "summary": {
+    "de": "Bilanziere Masse, Impuls und Energie aus geteilten Flüssen und prüfe positive innere Energie.",
+    "en": "Balance mass, momentum and energy across split fluxes and check positive internal energy.",
+    "ja": "左右の分配量から密度、運動量、全エネルギーの収支と正の内部エネルギーを検算します。"
+  },
+  "tier": "research",
+  "units": "Unsigned word widths in bits. See the interface for argument order."
+}

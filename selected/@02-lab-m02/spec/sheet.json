@@ -1,0 +1,55 @@
+{
+  "claims": [
+    "compiler",
+    "experiment",
+    "image-readback",
+    "reference"
+  ],
+  "contract": {
+    "de": "Es gelten nichtnegative ganze Zahlen und eine strikte obere Schranke.",
+    "en": "Use nonnegative integers and a strict upper test.",
+    "ja": "すべて非負の整数です。比較は厳密な不等号です。"
+  },
+  "domain": "Order and bounds",
+  "editions": {
+    "c99": [
+      "src/api/kernel.h",
+      "src/kernels.c"
+    ],
+    "python": [
+      "src/oracle.py",
+      "src/test.py"
+    ],
+    "wasm": [
+      "src/wasm/demo.wasm",
+      "src/wasm/demo.wgsl"
+    ]
+  },
+  "id": "lab-m02",
+  "license": {
+    "document": "1a0c9d3a57707de67706df10f8e410c0966a1b2c3df75818b6710a235a2b421a",
+    "draft": false,
+    "patent_grant": false
+  },
+  "limits": {
+    "de": "Das Erreichen der Grenze erfüllt den Test nicht.",
+    "en": "Reaching the ceiling does not pass the strict test.",
+    "ja": "上限への到達は許可に含めません。"
+  },
+  "name": {
+    "de": "Erdős #493 · Produkt minus Summe",
+    "en": "Erdős #493 · Product minus sum",
+    "ja": "Erdős #493 · 積と和の差"
+  },
+  "revision": "1.2.0",
+  "schema": "trism-sheet/1",
+  "scope": "local-only",
+  "status": "tested",
+  "summary": {
+    "de": "Zwei Zahlen genügen. Für 2 und n + 2 ist die Differenz aus Produkt und Summe genau n, auch für n = 0.",
+    "en": "Two integers suffice. Choose 2 and n + 2. Their product exceeds their sum by exactly n, including n = 0.",
+    "ja": "積から和を引いて指定した数を作るのに、2以上の整数が2個あれば十分です。2と n＋2 を選べば差は n になります。"
+  },
+  "tier": "research",
+  "units": "Unsigned word widths in bits. Arithmetic experiment with finite checks."
+}

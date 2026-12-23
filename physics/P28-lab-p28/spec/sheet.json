@@ -1,0 +1,56 @@
+{
+  "claims": [
+    "experiment",
+    "hardware",
+    "integer-check",
+    "model",
+    "mutants",
+    "value-proof"
+  ],
+  "contract": {
+    "de": "Pro Zweiniveaublock gilt d=u²+v²>0. Eingaben sind endliche Summen äußerer Produkte mit beliebigen Hilfsindizes.",
+    "en": "In each two-level block take d=u²+v²>0. Inputs are supplied as finite sums of outer products with arbitrary auxiliary indices.",
+    "ja": "二準位の各ブロックで d=u²+v²>0 とします。任意の補助添字で有限外積和が与えられた入力を扱います。"
+  },
+  "domain": "Elasticity and coupling",
+  "editions": {
+    "c99": [
+      "src/api/kernel.h",
+      "src/kernels.c"
+    ],
+    "lean": [
+      "src/api.json"
+    ],
+    "python": [
+      "src/oracle.py",
+      "src/test.py"
+    ]
+  },
+  "id": "lab-p28",
+  "license": {
+    "document": "1a0c9d3a57707de67706df10f8e410c0966a1b2c3df75818b6710a235a2b421a",
+    "draft": false,
+    "patent_grant": false
+  },
+  "limits": {
+    "de": "Die ganzzahlige Darstellung durch äußere Produkte ist eine Voraussetzung. Bei Restamplitude null gehen die Nebendiagonaleinträge verloren.",
+    "en": "The integral outer-product representation is an assumption. A zero retained amplitude erases off-diagonal information.",
+    "ja": "整数による外積和の存在は仮定です。残留振幅が零なら非対角情報は失われます。"
+  },
+  "name": {
+    "de": "Amplitudendämpfung mit Hilfssystem",
+    "en": "Amplitude damping with an auxiliary system",
+    "ja": "振幅減衰と補助系"
+  },
+  "revision": "1.0.3",
+  "schema": "trism-sheet/1",
+  "scope": "local-only",
+  "status": "sealed",
+  "summary": {
+    "de": "Die verbleibende Amplitude und die übertragene Wahrscheinlichkeit verfolgen. Den Randzustand des Hilfssystems prüfen.",
+    "en": "Track the retained amplitude and the probability moved by the two branches. Check the marginal state of the auxiliary system.",
+    "ja": "二つの分岐が失う振幅と移す確率を追い、補助系の周辺状態を保つ仕組みを確かめます。"
+  },
+  "tier": "research",
+  "units": "Unsigned word widths in bits. See the interface for argument order."
+}

@@ -1,0 +1,49 @@
+{
+  "all_constants": 517,
+  "axioms": [],
+  "gate_rerun": false,
+  "images": [
+    {
+      "archive_id": 2067,
+      "constants": 517,
+      "entries": {
+        "active": {
+          "constants": 517,
+          "depending": 0,
+          "image": "c803ec620655c0ba58a9fd2fbf05ebea37e82aeb388d0189222d074f2ad49fd5",
+          "theorems": 238
+        },
+        "priority": {
+          "constants": 517,
+          "depending": 0,
+          "image": "e549013c36aadb089b507e96648a2b698b100a43f8e195771f5de640b7baa272",
+          "theorems": 238
+        }
+      },
+      "name": "proof/S59.lean",
+      "receipt": "6034a9b2752671b1057d359f64be9686b4ae8a824a740dca964e4240ee8b2a3d",
+      "roots": [
+        "ShellMeter.contract",
+        "ShellMeter.cubic_scale",
+        "ShellMeter.four_scale",
+        "ShellMeter.geometry_iff"
+      ],
+      "slots": [
+        18
+      ],
+      "source": "dfb3f49a6a32a565a1ac85dc423f56e13e27bed75fd660770e2c0ef73df74d60",
+      "tag": "S59"
+    }
+  ],
+  "imports": 0,
+  "lean": "4.36.0",
+  "number": 18,
+  "readback": "a753f9c3ba65b2fe49733dfeabb215bc187315514f0db2ce01f7dc8f695ec117",
+  "schema": "trism-originals/1",
+  "signal": {
+    "line": 2409,
+    "tag": "S59",
+    "theorem": "contract"
+  },
+  "source_table": "039a1b9698b29aaef03e6cc961763bb308e7ed21b6ff99a3a9d26950823c91ad"
+}

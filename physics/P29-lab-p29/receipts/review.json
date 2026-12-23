@@ -1,0 +1,28 @@
+{
+  "abi": {
+    "l_Toda_bondWord": "trism_toda_bond",
+    "l_Toda_edgeWord": "trism_toda_edge",
+    "l_Toda_pivotWord": "trism_toda_pivot"
+  },
+  "author_sha256": "9b16a0fa166b539a67f885509eb63f864e6a1c6bd4cfd76307ca7519c768e537",
+  "closure": 719,
+  "comparisons": 4311810048,
+  "constants_with_extra_axioms": 0,
+  "controls": 8,
+  "exclusions": [
+    "The size ratio bound applies only to kernels.c compiled for the reviewed profiles. No hardware time bound.",
+    "Unoptimized generated C is a separate profile. No size bound for this build."
+  ],
+  "exhaustive_per_entry": true,
+  "implementation_sha256": "a0fadb9a8330d89735660cfebba39e9180c4cef4ab43d68c9beed88175628582",
+  "joint_routes": 6,
+  "module_declarations": 233,
+  "oracle_sha256": "46ba90e4af048db9e56895f94b94932d2c88410857f99b0b1975ad4d75c0a115",
+  "prepared_sha256": "9ebbb4130a6d92062c5a95af5f7c8d3b8e0ba84b59c2a808b226822bf7e2e0f5",
+  "public_theorems": 104,
+  "rejections": 16,
+  "reviewer_sha256": "89f574f490e8a31fa1ba19adfb04d86d2e6dacf7c48813d8d49928c00b2e270b",
+  "source_sha256": "ec76d67bba2aa2478dce51d1a3f485f9cb0c330c9ddaf60d42f8d48319110a07",
+  "unmodified_c_sha256": "3ecaf603b0802639b2ee88726ec165982ddd449e01297de1416b1106e1198f65",
+  "version": "1"
+}

@@ -1,0 +1,53 @@
+{
+  "archival_formal_runs": 0,
+  "entries": 4,
+  "key": "M08",
+  "mode": "unsigned values only",
+  "oracle": "ad24988963f4891c54f6ce10297123034764d7db364e4c99b9a6c7a710ee720f",
+  "rows": 21836,
+  "source": "ed3954b669fec50dd8653ffe1dd69cb61dc0958f543677b1a3db91451dc9fdea",
+  "tests": {
+    "B58_payload64": {
+      "bound": "PowerRegisters.payload64",
+      "count": 5733,
+      "inputs": "6f2a163ae16deb0d3f3224917c97b01522a838b1b2d05b47c223c03471243fdc",
+      "results": "8c54fbd191bd7b2e40b173b987603e5773619e193a96f28b792b1f0bfdb26394"
+    },
+    "B58_spill64": {
+      "bound": "PowerRegisters.spill64",
+      "count": 4637,
+      "inputs": "d50018ba0874229ab904d65fde9a7836f5f79991ea16568c77c0b895fe323da5",
+      "results": "7bd84a6e99083de01a3ea998c6faa36b27044ffcd6ecc462215e1529394a15b8"
+    },
+    "B59_payload64": {
+      "bound": "PowerRegisters.payload64",
+      "count": 5733,
+      "inputs": "6f2a163ae16deb0d3f3224917c97b01522a838b1b2d05b47c223c03471243fdc",
+      "results": "8c54fbd191bd7b2e40b173b987603e5773619e193a96f28b792b1f0bfdb26394"
+    },
+    "B59_reverse64": {
+      "bound": "PowerRegisters.reverse64",
+      "count": 5733,
+      "inputs": "6f2a163ae16deb0d3f3224917c97b01522a838b1b2d05b47c223c03471243fdc",
+      "results": "4801ddd4d9655656d1c54dca80957273dcbd530dc5eb1cd8a8390214db345a34"
+    }
+  },
+  "units": {
+    "B58": {
+      "card": "63a312bb69279a922dd5e25ee1fc786a949772ed9b6c67fb248886c7aa0d2ac6",
+      "constants": 514,
+      "origin": "f9029046d0c8531ade23f2e7a2dbf59a604a751a148436377d990f1927ffebed",
+      "receipt": "ca645e87784a2ac1974ec0f62ec7870c3894ae8edac1cd4cd58a4c1e8c68ff96",
+      "source": "a7efaf594ca52cea6fe5be6f80333f22b237c083280a670da846563625577b55",
+      "translation": "aa8dfa694f5117d29eab6e3715113979859aa424c98d4b6d23c78fd6ba275cf0"
+    },
+    "B59": {
+      "card": "12481966b7c898ddce6b53b798bdb64927d17afd653bfb0c29dd2247e7a2f35f",
+      "constants": 682,
+      "origin": "1d899d70b5ac1eaa95d69d37f1f301188e47ce6ca7c8b77ee5918413044c636d",
+      "receipt": "0a19028612640057cac879e3c7c6ec0a98dcbd8d915ba6300bdd62f12402d076",
+      "source": "c0a97bff002dcf2804273b483e0ccf4c7e4b1bfa1ee6f35b4e49c3b002cb53e9",
+      "translation": "a74885022673a36f32e98bf0dd2b765b2c5776f1bbba2ae7e72846fdf2f4bc2d"
+    }
+  }
+}

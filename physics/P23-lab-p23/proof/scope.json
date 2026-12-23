@@ -1,0 +1,147 @@
+{
+  "all_constants": 204,
+  "assertions": [
+    "Use one interface model to study impedance matching in a transmission line and reflection in an acoustic tube.",
+    "Let l and r be positive real impedances and x,y the incident waves. Both sides share the value 2(rx+ly)/(l+r)."
+  ],
+  "axioms": [],
+  "criteria": {
+    "M1": [
+      "Junction.pressure",
+      "Junction.flux",
+      "Junction.energy",
+      "Junction.conserving",
+      "Junction.reciprocal",
+      "Junction.pass",
+      "Junction.stage"
+    ],
+    "M2": [
+      "Junction.unique",
+      "Junction.matching",
+      "Junction.passive",
+      "Junction.active",
+      "Junction.detect"
+    ],
+    "M3": [
+      "Junction.advance"
+    ],
+    "M4": [
+      "Junction.budget",
+      "Junction.through",
+      "Junction.dissipates",
+      "Junction.envelope"
+    ],
+    "M5": [
+      "Junction.nodeWord",
+      "Junction.spanWord",
+      "Junction.matchWord",
+      "Junction.passiveWord"
+    ],
+    "M6": [
+      "Junction.nodeRule",
+      "Junction.spanRule",
+      "Junction.matchRule",
+      "Junction.passiveRule",
+      "Junction.nodeExact",
+      "Junction.spanExact",
+      "Junction.matchExact",
+      "Junction.passExact",
+      "Junction.spanInt",
+      "Junction.voltageExact",
+      "Junction.outgoingExact",
+      "Junction.echoExact",
+      "Junction.machineExact",
+      "Junction.wordsExact",
+      "Junction.damping"
+    ],
+    "M7": [
+      "Junction.readAccount",
+      "Junction.readPassive",
+      "Junction.readMatched"
+    ]
+  },
+  "gate_sha256": "3fbb573801abae1c60f7b1177d16896d1f41a96a844db3051325f1e8a3864c61",
+  "independent_review": true,
+  "lean": "4.36.0",
+  "level": "formal",
+  "limits": "The junction is linear, lossless and nondispersive, with equal round-trip delays. Passive ends require reflection magnitudes at most one. For acoustics use plane waves and equal cross sections.",
+  "public_theorems": 94,
+  "roots": [
+    [
+      "Junction.readAccount",
+      {
+        "M1": [
+          "Junction.readAccount",
+          "Junction.budget",
+          "Junction.stage"
+        ],
+        "M4": [
+          "Junction.readAccount",
+          "Junction.budget"
+        ],
+        "M5": [
+          "Junction.readAccount",
+          "Junction.wordsExact",
+          "Junction.machineExact",
+          "Junction.outgoing",
+          "Junction.span",
+          "Junction.spanWord"
+        ],
+        "M6": [
+          "Junction.readAccount",
+          "Junction.wordsExact"
+        ]
+      }
+    ],
+    [
+      "Junction.readPassive",
+      {
+        "M1": [
+          "Junction.readPassive",
+          "Junction.envelope",
+          "Junction.budget",
+          "Junction.stage"
+        ],
+        "M4": [
+          "Junction.readPassive",
+          "Junction.envelope"
+        ],
+        "M5": [
+          "Junction.readPassive",
+          "Junction.passiveWord"
+        ],
+        "M6": [
+          "Junction.readPassive",
+          "Junction.damping"
+        ]
+      }
+    ],
+    [
+      "Junction.readMatched",
+      {
+        "M1": [
+          "Junction.readMatched",
+          "Junction.through",
+          "Junction.pass"
+        ],
+        "M4": [
+          "Junction.readMatched",
+          "Junction.through"
+        ],
+        "M5": [
+          "Junction.readMatched",
+          "Junction.matchWord"
+        ],
+        "M6": [
+          "Junction.readMatched",
+          "Junction.matchExact"
+        ]
+      }
+    ]
+  ],
+  "source_sha256": "462db6df966a80b658bdbd8f843d98fab3d00f27c0f2f95a00f8cccd2754ce91",
+  "subjects": {
+    "proof/Junction.lean": "462db6df966a80b658bdbd8f843d98fab3d00f27c0f2f95a00f8cccd2754ce91"
+  },
+  "version": "1"
+}

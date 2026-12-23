@@ -1,0 +1,168 @@
+{
+  "c_sha256": "ac42a074093a157fce84d7ee107c5923cb5361cde2d3aa47043bc9282b030698",
+  "compiled": {
+    "O0": {
+      "asan_ubsan": true,
+      "disassembly_sha256": "1e5087b99fb9b96ff9a2e60170bc4cf33a3f6f7f3e4f9c43eef092edbf462284",
+      "elf_sha256": "0a0ab3ace9397c68827b8dab01d26c07d3c7473c2dcf58c4f24d54c951f3d442",
+      "frames": {
+        "lesson_s57_group": {
+          "bytes": 24,
+          "chain": [
+            "lesson_s57_group"
+          ]
+        },
+        "lesson_s57_label": {
+          "bytes": 24,
+          "chain": [
+            "lesson_s57_label"
+          ]
+        },
+        "lesson_s57_lift": {
+          "bytes": 32,
+          "chain": [
+            "lesson_s57_lift"
+          ]
+        }
+      },
+      "rom": 182,
+      "sections": {
+        ".comment": 45,
+        ".note.gnu.property": 32,
+        ".text": 182
+      },
+      "stack": 32,
+      "tests": 143933
+    },
+    "O2": {
+      "asan_ubsan": true,
+      "disassembly_sha256": "b5164139a00da97493e328ec09b6a3b783e60443dd90b8f31a223352d4f567ec",
+      "elf_sha256": "18eac438cf1044bbdf9d2ba768b64ffe509d948bbac34149421124657d493d6e",
+      "frames": {
+        "lesson_s57_group": {
+          "bytes": 8,
+          "chain": [
+            "lesson_s57_group"
+          ]
+        },
+        "lesson_s57_label": {
+          "bytes": 8,
+          "chain": [
+            "lesson_s57_label"
+          ]
+        },
+        "lesson_s57_lift": {
+          "bytes": 8,
+          "chain": [
+            "lesson_s57_lift"
+          ]
+        }
+      },
+      "rom": 129,
+      "sections": {
+        ".comment": 45,
+        ".note.gnu.property": 32,
+        ".text": 129
+      },
+      "stack": 8,
+      "tests": 143933
+    },
+    "O3": {
+      "asan_ubsan": true,
+      "disassembly_sha256": "d72b8b52eba2691375e89bdf5e7e5fbf361f3469d1106fe74b4a8e0037eff7dd",
+      "elf_sha256": "3af1124ef87277344db1ec4b3373dfd1646a76a06d90292ec3dd9e8dd3c6686b",
+      "frames": {
+        "lesson_s57_group": {
+          "bytes": 8,
+          "chain": [
+            "lesson_s57_group"
+          ]
+        },
+        "lesson_s57_label": {
+          "bytes": 8,
+          "chain": [
+            "lesson_s57_label"
+          ]
+        },
+        "lesson_s57_lift": {
+          "bytes": 8,
+          "chain": [
+            "lesson_s57_lift"
+          ]
+        }
+      },
+      "rom": 145,
+      "sections": {
+        ".comment": 45,
+        ".note.gnu.property": 32,
+        ".text": 145
+      },
+      "stack": 8,
+      "tests": 143933
+    },
+    "Os": {
+      "asan_ubsan": true,
+      "disassembly_sha256": "4e21f0157a2eed8033493b3029e820971d23262900842afc8016f39490264c92",
+      "elf_sha256": "6bcfd062a6151d630fa5ac405998776ca613215a14214c9e746d8bd2e55677dd",
+      "frames": {
+        "lesson_s57_group": {
+          "bytes": 8,
+          "chain": [
+            "lesson_s57_group"
+          ]
+        },
+        "lesson_s57_label": {
+          "bytes": 8,
+          "chain": [
+            "lesson_s57_label"
+          ]
+        },
+        "lesson_s57_lift": {
+          "bytes": 8,
+          "chain": [
+            "lesson_s57_lift"
+          ]
+        }
+      },
+      "rom": 93,
+      "sections": {
+        ".comment": 45,
+        ".note.gnu.property": 32,
+        ".text": 93
+      },
+      "stack": 8,
+      "tests": 143933
+    }
+  },
+  "flags": [
+    "-ffreestanding",
+    "-std=c99",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-fno-builtin",
+    "-fno-ipa-icf",
+    "-fno-stack-protector",
+    "-fno-jump-tables",
+    "-fno-asynchronous-unwind-tables",
+    "-fstack-usage",
+    "-mno-red-zone",
+    "-include",
+    "api.h",
+    "-c",
+    "unit.c",
+    "-o",
+    "unit.o"
+  ],
+  "gcc": "13.3.0",
+  "measure": "Whole text and constant storage. Largest call path, including return address. No interrupts or hardware timing.",
+  "reference_sha256": "7bec8310239ec7fe594665de19eca3b967667f543d4ce148f25d5aa5754c2911",
+  "samples_sha256": {
+    "S57_group.dat": "4a3f95b73de3113e4228e4f78e3e28a9f19e28cc89a0f889b409ed8e92772b69",
+    "S57_label.dat": "f401e775d32976f54efe3bf0616fd80cb8077fcd1c513672294b1bb356fbd962",
+    "S57_lift.dat": "f5cd3ed7df74c5562bf231155b5c4fffe816b9bd7ebb53c417a8f0d81c1f39aa"
+  },
+  "target": "x86_64-linux-gnu",
+  "version": "1",
+  "worksheet": "M12"
+}

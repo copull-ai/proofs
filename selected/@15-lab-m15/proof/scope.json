@@ -1,0 +1,23 @@
+{
+  "all_constants": 595,
+  "assertions": [
+    "The saved image counts cover every constant of the paired original Lean sources.",
+    "Compare remaining headroom with a second word before adding.",
+    "Both inputs are unsigned 64-bit integers."
+  ],
+  "axioms": [],
+  "independent_review": false,
+  "lean": "4.36.0",
+  "level": "archival",
+  "limits": "Signed overflow and propagation through several words are excluded. The Lean result concerns each original module. The separate C99 experiment has finite comparisons only.",
+  "original_count": 1,
+  "originals": "f23ff90455837749aabe1f0414576b26f1bd75db810b66901c5d5bceb2806b05",
+  "subjects": {
+    "proof/Argument.md": "d0e8a789ddfad788549a8893ce80c3b43986acb34a4e4f555364f8125a2ca260",
+    "proof/R72.lean": "63fd96b047fcb159e76c7bcf6850bd0cd4de1a811200b6cab819e8cff3355dfd",
+    "receipts/originals.json": "f23ff90455837749aabe1f0414576b26f1bd75db810b66901c5d5bceb2806b05",
+    "src/kernels.c": "cb0c4a3ada3880b187dd444a221d4f250e105d232bcec8bd51531682ef512569",
+    "src/oracle.py": "67fc17efe0e35dcc59375fc4e31b1dac28ed61971967286e8e0db3e2e9296718"
+  },
+  "version": "1"
+}

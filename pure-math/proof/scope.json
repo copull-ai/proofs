@@ -1,0 +1,40 @@
+{
+  "lean": "4.36.0",
+  "limits": [
+    "Each source is a separate Lean module. Check each one independently.",
+    "The statement and definitions in the cited file specify the result. Shared names across files can have different definitions.",
+    "Counts include repeated declarations across files. The theorem list includes helpers.",
+    "The records summarize earlier checks. The public verification command reads back the listed theorem names."
+  ],
+  "named_theorem_occurrences": 537,
+  "original_count": 26,
+  "recorded_constant_occurrences": 2258,
+  "subjects": {
+    "proof/E1033.lean": "6d9fcd64c8335a873bce4c552235ca89ccbb0f31d1f3998f4e0540c6d64cb210",
+    "proof/E18.lean": "de0bfd911d443938caaa69b3ef5f86950e013b4eecfe2806de4c403c6d1ec35a",
+    "proof/E834.lean": "d7c503cd365f0ceb654900c03b0cf6dc8144b914eb7ad07ed2ad501d05b340bc",
+    "proof/E939.lean": "ef1aaac741327353043e5dcee881beee8ec7f90f793fdf422b5cef8f7a50666b",
+    "proof/Green14Small.lean": "f1e7a11431cc9a5406b77f30b99e8520f94c2d1ed19d04e016b8d2096902de0a",
+    "proof/Green22Formal.lean": "7b6bb5b867dc49cb6dabad3540233b92577de7208fcb1b4799ff7e4d94f929a3",
+    "proof/Green22Three.lean": "87ab07e34501cc997eccf379c8ce92880161ab5edcfa3712d42f74f1375e252e",
+    "proof/Green22Two.lean": "b035281b0739459aad1ba8482d22dd742cdd3e8c9ea50850d52e65a2b495c54b",
+    "proof/Knuth.lean": "1cad77dd9227044e1cfa57bf6f8bf66f5aeb55200f7d0ebc5861d72406248114",
+    "proof/Law17260.lean": "1c1447ffedac9999dd89490da5c0b577ab5228f7006775b14f5048bf16729337",
+    "proof/Law26302.lean": "76c4a9b70a4bf6f9219d84b52fa37d3920071ef16d742e3958162809eb59b204",
+    "proof/Law5206.lean": "11b517e0c84a2fc7a5210991694edc2e2758f59f62087c0b0179be0012257fd3",
+    "proof/Law5359.lean": "7c2ca2771b74358a06e13c7494689a46a49ec0fa1023c2601da0891bf8eb563c",
+    "proof/Law6540.lean": "b0b68f81f48095fa81ad2e746ae6d5311168d1c24c1611bf87810bfb72415fb8",
+    "proof/Law7994.lean": "6922fa03a1bea8ba53a4c38173017be101a13784d014b7a84f19852ae503b67d",
+    "proof/Law9435.lean": "f927dd903f75f71e62cee9ae8abc3304edda9ec56641a00e9ff357bc60b9d2ae",
+    "proof/MixedB.lean": "af901a7aa286fece3630d70cbaa30bb0b518c1bd5d7fd790e8d4265e042d62d1",
+    "proof/MixedC.lean": "9ce1d707f0020a77a3222cd285ef8138b16e90a89d7b5889e737345fbba907ed",
+    "proof/MixedD.lean": "5a1a1311f4d94eae2e2b9dd9688507920f3940e870c5c9651932bdc212c28d2b",
+    "proof/MixedFirst.lean": "b65215ca40dfa550f7eb4134a8695ca77b78e8da241af8cf1d5dee3664de824f",
+    "proof/OpenLaws.lean": "3e54b5f41e134f414d4d4b3b1dd859a5b23a69546b8881e1723196c81f2e8a48",
+    "proof/Spectrum11.lean": "44ebf6f2f5c3ccc10c34489a6b27e765c7c643cde70310c9d924a12b0479ad51",
+    "proof/Spectrum5.lean": "3fe84052b5c95870241667ed73d1c9793b166c5034de6e222606689ef869ef70",
+    "proof/Spectrum5g.lean": "9b9900cec9f5479eb2c09331b0293c04bcec6345efdba60b509ea97aff8b142a",
+    "proof/Spectrum6.lean": "84ad60a2cb1882ebe27ae412216974223afd469e5118f9830fa3c0ed44f5b7b2",
+    "proof/Spectrum8.lean": "ce2c0f9e195d405cff6dd10054636acd672895a1aac30b909b12852c14309b98"
+  }
+}

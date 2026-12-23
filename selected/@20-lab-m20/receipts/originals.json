@@ -1,0 +1,48 @@
+{
+  "all_constants": 4283,
+  "axioms": [],
+  "gate_rerun": false,
+  "images": [
+    {
+      "archive_id": 2057,
+      "constants": 4283,
+      "entries": {
+        "active": {
+          "constants": 4283,
+          "depending": 0,
+          "image": "69a98e4e4b1cc1ccebe507eb9bac85e35c6e3a0db3a353721ba90b0502179eb5",
+          "theorems": 314
+        },
+        "priority": {
+          "constants": 4283,
+          "depending": 0,
+          "image": "6e7a4f4b9141d39eadb40b42d3b5e51c365461db86b95b909751ddfe4451034b",
+          "theorems": 314
+        }
+      },
+      "name": "proof/R65.lean",
+      "receipt": "c2f985dd3df629d7f27bc9903e8750ef78514eebb6abf47a3469ffb3e2ca2d0e",
+      "roots": [
+        "SchurClock.Proof.congruent",
+        "SpectralCertificate.full_version",
+        "SpectralCertificate.extend"
+      ],
+      "slots": [
+        20
+      ],
+      "source": "b23b08436f4c82a88eab034fd6acae3be5aa92c675613d4e807ad1642db4ab82",
+      "tag": "R65"
+    }
+  ],
+  "imports": 0,
+  "lean": "4.36.0",
+  "number": 20,
+  "readback": "a753f9c3ba65b2fe49733dfeabb215bc187315514f0db2ce01f7dc8f695ec117",
+  "schema": "trism-originals/1",
+  "signal": {
+    "line": 22181,
+    "tag": "R65",
+    "theorem": "congruent"
+  },
+  "source_table": "039a1b9698b29aaef03e6cc961763bb308e7ed21b6ff99a3a9d26950823c91ad"
+}

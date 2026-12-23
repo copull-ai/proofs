@@ -1,0 +1,11 @@
+{
+  "counts": {
+    "B53_fits64": 1093,
+    "B53_insert64": 1092,
+    "B53_level64": 1092,
+    "B54_cost64": 1070,
+    "B54_flag64": 1068
+  },
+  "experiment_sha256": "74c4d486d7d4d84a1e37667c54f02b694b9ce46a728acb86925a544ada03951e",
+  "host": "C99"
+}

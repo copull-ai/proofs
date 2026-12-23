@@ -1,0 +1,48 @@
+{
+  "all_constants": 711,
+  "axioms": [],
+  "gate_rerun": false,
+  "images": [
+    {
+      "archive_id": 2049,
+      "constants": 711,
+      "entries": {
+        "active": {
+          "constants": 711,
+          "depending": 0,
+          "image": "650c3c62356eb9f394e154aa2aa00137143e7e3c86df097531f75d6cd41937fb",
+          "theorems": 356
+        },
+        "priority": {
+          "constants": 711,
+          "depending": 0,
+          "image": "31dc1bbdc05b0fcda0d2f56ef5c156fd1d02f9816ac8c57ff74338732e54504c",
+          "theorems": 356
+        }
+      },
+      "name": "proof/C62.lean",
+      "receipt": "86c7409e9d78673d77f8b36e043ed2c816435cd6addc2fe5e6cc9a34dde36de8",
+      "roots": [
+        "TwoSquareEngine.through_balance",
+        "TwoSquareEngine.orbit_iff",
+        "TwoSquareEngine.same_trace"
+      ],
+      "slots": [
+        23
+      ],
+      "source": "d5181491e22ac74db4e66b06b6b497e0476c12525816fa0c43968bd58be2c5ba",
+      "tag": "C62"
+    }
+  ],
+  "imports": 0,
+  "lean": "4.36.0",
+  "number": 23,
+  "readback": "a753f9c3ba65b2fe49733dfeabb215bc187315514f0db2ce01f7dc8f695ec117",
+  "schema": "trism-originals/1",
+  "signal": {
+    "line": 2176,
+    "tag": "C62",
+    "theorem": "through_balance"
+  },
+  "source_table": "039a1b9698b29aaef03e6cc961763bb308e7ed21b6ff99a3a9d26950823c91ad"
+}

@@ -1,0 +1,55 @@
+{
+  "claims": [
+    "compiler",
+    "experiment",
+    "image-readback",
+    "reference"
+  ],
+  "contract": {
+    "de": "Die Grenze ist größer als eins, der Kandidat kleiner als die Grenze.",
+    "en": "The bound exceeds one and the candidate is below it.",
+    "ja": "境界は1より大きく、候補は境界未満とします。"
+  },
+  "domain": "Integer arithmetic",
+  "editions": {
+    "c99": [
+      "src/api/kernel.h",
+      "src/kernels.c"
+    ],
+    "python": [
+      "src/oracle.py",
+      "src/test.py"
+    ],
+    "wasm": [
+      "src/wasm/demo.wasm",
+      "src/wasm/demo.wgsl"
+    ]
+  },
+  "id": "lab-m26",
+  "license": {
+    "document": "1a0c9d3a57707de67706df10f8e410c0966a1b2c3df75818b6710a235a2b421a",
+    "draft": false,
+    "patent_grant": false
+  },
+  "limits": {
+    "de": "Die untere Quadratschätzung ist separat nötig. Diese Prüfung allein legt die ganzzahlige Wurzel nicht fest.",
+    "en": "A lower square test is separate. This test alone does not determine the integer root.",
+    "ja": "下側の平方の条件は別です。この判定だけでは整数平方根は一意になりません。"
+  },
+  "name": {
+    "de": "Satz von Wilson",
+    "en": "Wilson · Primality",
+    "ja": "ウィルソンの定理"
+  },
+  "revision": "1.2.0",
+  "schema": "trism-sheet/1",
+  "scope": "local-only",
+  "status": "tested",
+  "summary": {
+    "de": "Für p ab zwei ist p genau dann prim, wenn die Division von (p−1)! durch p den Rest p−1 liefert.",
+    "en": "For p at least two, primality is equivalent to the remainder of (p−1)! modulo p being p−1.",
+    "ja": "2以上の自然数 p が素数であることと、(p−1)! を p で割った余りが p−1 になることが同値だと示します。"
+  },
+  "tier": "research",
+  "units": "Unsigned word widths in bits. Arithmetic experiment with finite checks."
+}

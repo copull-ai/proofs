@@ -1,0 +1,55 @@
+{
+  "claims": [
+    "compiler",
+    "experiment",
+    "image-readback",
+    "reference"
+  ],
+  "contract": {
+    "de": "Die Moduln sind zwei hoch 64 und eins weniger.",
+    "en": "The moduli are 2 to the power 64 and one less than that.",
+    "ja": "一方の法は2の64乗、他方はその値から1を引いた数です。"
+  },
+  "domain": "Integer arithmetic",
+  "editions": {
+    "c99": [
+      "src/api/kernel.h",
+      "src/kernels.c"
+    ],
+    "python": [
+      "src/oracle.py",
+      "src/test.py"
+    ],
+    "wasm": [
+      "src/wasm/demo.wasm",
+      "src/wasm/demo.wgsl"
+    ]
+  },
+  "id": "lab-m30",
+  "license": {
+    "document": "1a0c9d3a57707de67706df10f8e410c0966a1b2c3df75818b6710a235a2b421a",
+    "draft": false,
+    "patent_grant": false
+  },
+  "limits": {
+    "de": "Nur ein Differenzrest wird beobachtet. Das Eingabepaar ist nicht eindeutig bestimmt.",
+    "en": "Only a residue of a difference is observed. The pair of inputs is not identifiable.",
+    "ja": "観測は差の代表元に限ります。入力の組そのものは特定できません。"
+  },
+  "name": {
+    "de": "IMO 2001 · P6",
+    "en": "IMO 2001 · P6",
+    "ja": "IMO 2001 · P6"
+  },
+  "revision": "1.2.0",
+  "schema": "trism-sheet/1",
+  "scope": "local-only",
+  "status": "tested",
+  "summary": {
+    "de": "Für a > b > c > d > 0 und ac+bd = (b+d)²−(a−c)² hat ab+cd einen Teiler strikt zwischen eins und der Zahl selbst.",
+    "en": "If a > b > c > d > 0 and ac+bd = (b+d)²−(a−c)², then ab+cd has a divisor strictly between one and itself.",
+    "ja": "a > b > c > d > 0 で ac＋bd = (b＋d)²−(a−c)² が成り立つとき、ab＋cd は1と自身の間に約数を持ちます。"
+  },
+  "tier": "research",
+  "units": "Unsigned word widths in bits. Arithmetic experiment with finite checks."
+}

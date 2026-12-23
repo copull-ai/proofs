@@ -1,0 +1,10 @@
+{
+  "counts": {
+    "capacityWord": 1070,
+    "domainWord": 1116,
+    "marginWord": 1116,
+    "modeWord": 1116
+  },
+  "experiment_sha256": "e95986a71c0944125a57808954488a57fe14eed7b692843f79ff205edd0089a9",
+  "host": "C99"
+}

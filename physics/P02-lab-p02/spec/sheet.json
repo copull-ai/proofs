@@ -1,0 +1,56 @@
+{
+  "claims": [
+    "experiment",
+    "hardware",
+    "integer-check",
+    "model",
+    "mutants",
+    "value-proof"
+  ],
+  "contract": {
+    "de": "Die Umlaufsummen sind x+z und y+z. Werden sie vertauscht und auf die Kanten zurückgeführt, ergibt diese diskrete Rotation eine Helizität vom doppelten Produkt.",
+    "en": "The periods are x+z and y+z. With the discrete curl obtained by exchanging the two periods and lifting back to edges, helicity is twice their product.",
+    "ja": "順向きの辺 x,y と戻り辺 z の循環は x+z と y+z。二つを交換して辺へ戻す離散回転では、ヘリシティは二つの循環の積の2倍です。"
+  },
+  "domain": "Incompressible flow",
+  "editions": {
+    "c99": [
+      "src/api/kernel.h",
+      "src/kernels.c"
+    ],
+    "lean": [
+      "src/api.json"
+    ],
+    "python": [
+      "src/oracle.py",
+      "src/test.py"
+    ]
+  },
+  "id": "lab-p02",
+  "license": {
+    "document": "1a0c9d3a57707de67706df10f8e410c0966a1b2c3df75818b6710a235a2b421a",
+    "draft": false,
+    "patent_grant": false
+  },
+  "limits": {
+    "de": "Die Paarung setzt diese beiden festen Schleifen voraus. Aus der Helizität allein lassen sich beide Umlaufsummen nicht bestimmen.",
+    "en": "The pairing is specific to these two fixed loops. Helicity alone does not determine the two periods.",
+    "ja": "固定した二閉路の同定に限ります。ヘリシティだけから循環対は復元できません。"
+  },
+  "name": {
+    "de": "Zirkulation und Helizität auf zwei Schleifen",
+    "en": "Circulation and helicity on two loops",
+    "ja": "二つの閉路で測る循環とヘリシティ"
+  },
+  "revision": "1.0.3",
+  "schema": "trism-sheet/1",
+  "scope": "local-only",
+  "status": "sealed",
+  "summary": {
+    "de": "Zwei Schleifen teilen eine Rückkante. Die Prüfung entscheidet, welche Änderungen beide Umlaufsummen erhalten.",
+    "en": "Follow a pair of cycles that share a return edge. Check which edge updates preserve both periods.",
+    "ja": "一つの戻り辺を共有する二つの閉路で、更新の採否と保存される量を追跡します。"
+  },
+  "tier": "research",
+  "units": "Unsigned word widths in bits. See the interface for argument order."
+}

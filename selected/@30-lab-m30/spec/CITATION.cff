@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+type: software
+message: "Please cite the statement, source digest and version used in your work."
+title: "IMO 2001 · P6 · When a sum of products is composite"
+version: "1.2.0"
+authors:
+  - family-names: "Yamaguchi"
+    given-names: "Natsuki"
+identifiers:
+  - type: other
+    value: "swh:1:cnt:a5d9549b37623c8eff56c17440e1ce864c865682"
+    description: "proof/C64.lean content identifier"
+abstract: "PRIORITY & PROVENANCE SEAL\nInternational Mathematical Olympiad · Factorisation\nTier IV / Classics and IMO\nIf a > b > c > d > 0 and ac+bd = (b+d)²−(a−c)², then ab+cd has a divisor strictly between one and itself.\nThe ordering and the equality are both assumed. Subtraction is interpreted in the integers.\nTiers describe the mathematics. World priority, current open status and external library coverage have not been established.\nLean 4.36.0 / axioms = [] / 0 imports\nUTC is the local receipt file’s modification time. The old receipt contains no export hash. The digest comes from a separate saved module of the same source, read later. No external timestamp or deposit is asserted.\nproof/C64.lean\nSHA-256 d62cdff1ff747f8ab434cff54b07932dc1a260e8c41d629beb002b59792520be\nswh:1:cnt:a5d9549b37623c8eff56c17440e1ce864c865682\nReceipt 2026-12-13T15:16:53.446201Z / SHA-256 3ce0437b4ee7188aafd9260011c38b3c17b08da800789829f97533b7d26275ed\nHistoric export.ndjson SHA-256 unavailable\nReference image SHA-256 60e731cd8db57114cd67e485167cda5c2a44350785270905af7cd4706a961020\nReadback image SHA-256 b0ce62efe967d6270ff0691c25f7c7ac685c3b65c230bb66db4eff29e9c80245\nSaved-image readback 2026-12-22T06:32:25.312398Z / export.ndjson SHA-256 4ce198db2f5e4b10cb9bb747aebe7ae8c2808e2533f9cd8614be756aa3d31aad\nOlympiad2001.imo2001p6\ntheorem imo2001p6 {a b c d : Nat} (hab : b < a) (hbc : c < b) (hcd : d < c) (hd : 0 < d)\n    (eqn : (a : Int)*c + (b : Int)*d =\n      (b+d+(a : Int)-c)*(b+d-(a : Int)+c)) :\n    ∃ g, 1 < g ∧ g < a*b+c*d ∧ g ∣ a*b+c*d"
+keywords:
+  - "Lean 4.36.0"
+  - "formal proof"
+  - "axioms = []"
+  - "lab-m30"

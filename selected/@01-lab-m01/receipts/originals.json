@@ -1,0 +1,49 @@
+{
+  "all_constants": 424,
+  "axioms": [],
+  "gate_rerun": false,
+  "images": [
+    {
+      "archive_id": 2060,
+      "constants": 424,
+      "entries": {
+        "active": {
+          "constants": 424,
+          "depending": 0,
+          "image": "60d1333247d1109629c21c9f2dcdef4b755d47bcad3c5789e0600d523862c3e8",
+          "theorems": 250
+        },
+        "priority": {
+          "constants": 424,
+          "depending": 0,
+          "image": "a737851f3fe0857981a9680381573090c5cad4c3551b67125eb35c20f3ea7113",
+          "theorems": 250
+        }
+      },
+      "name": "proof/R70.lean",
+      "receipt": "4db88885ab317f9f26d12fc8b0cebd09c63353eccfa94ec97955ed0da72ce298",
+      "roots": [
+        "Erdos231.Cube.combined",
+        "Erdos231.Cube.running_clock",
+        "Erdos231.Cube.physical_equivalence",
+        "Erdos231.Cube.wired_statement"
+      ],
+      "slots": [
+        1
+      ],
+      "source": "2374998a3e8f06fa29e479d9861e088e318abfe4f2acb6066fb158ae7e72a4a6",
+      "tag": "R70"
+    }
+  ],
+  "imports": 0,
+  "lean": "4.36.0",
+  "number": 1,
+  "readback": "a753f9c3ba65b2fe49733dfeabb215bc187315514f0db2ce01f7dc8f695ec117",
+  "schema": "trism-originals/1",
+  "signal": {
+    "line": 2140,
+    "tag": "R70",
+    "theorem": "combined"
+  },
+  "source_table": "039a1b9698b29aaef03e6cc961763bb308e7ed21b6ff99a3a9d26950823c91ad"
+}

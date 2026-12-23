@@ -1,0 +1,33 @@
+{
+  "archival_formal_runs": 0,
+  "entries": 2,
+  "key": "M02",
+  "mode": "unsigned values only",
+  "oracle": "13176535d0f2d7a3e82490fff1e2ff8e040bde3d3e91e0bee4aa3d43fe211ea5",
+  "rows": 9274,
+  "source": "f3bce0604f1aca285ede0cec9ce87017766fab1ead87f5e077044afb11918931",
+  "tests": {
+    "R71_clamp": {
+      "bound": "Erdos493.Layout.clamp",
+      "count": 4637,
+      "inputs": "d50018ba0874229ab904d65fde9a7836f5f79991ea16568c77c0b895fe323da5",
+      "results": "b2acd50c20febd7bfe2de89d2913f5dccff8b0acd918166f7a9c991a218078c9"
+    },
+    "R71_direct": {
+      "bound": "Erdos493.Layout.direct",
+      "count": 4637,
+      "inputs": "d50018ba0874229ab904d65fde9a7836f5f79991ea16568c77c0b895fe323da5",
+      "results": "542842722d8e478844dad28db39e921faf0991b21fd75d50508c16581cba5fd3"
+    }
+  },
+  "units": {
+    "R71": {
+      "card": "ab9035bbd71b70eb276c12ea8e79c0a3b4f860d638bd37ccaf52b0623a4ce9fb",
+      "constants": 620,
+      "origin": "bf874859f0e772fecb7f65ed0502ef70e5ddc37e2647d53ad479f6ec85e3f55e",
+      "receipt": "ce8381f2fa9660519c8f748d81a6042af42e79b2a31bc143d3cf7a842bf550b9",
+      "source": "ce2301edf3ddaa6ced108b8fc77a960ae8713c6808e64232a35534f94db8f901",
+      "translation": "444ec4f05b1cd6fa73a34a1ca39365f132dee72f33b1381dac414b128bc1f2c7"
+    }
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "all_constants": 719,
+  "axioms": [],
+  "gate_rerun": false,
+  "images": [
+    {
+      "archive_id": 2040,
+      "constants": 719,
+      "entries": {
+        "active": {
+          "constants": 719,
+          "depending": 0,
+          "image": "e5614f78b1f38866970392c6783ba6a95239bd0b017d6f08eb8556c0a23c8146",
+          "theorems": 407
+        },
+        "priority": {
+          "constants": 719,
+          "depending": 0,
+          "image": "ed96b96688d3e07815c8c2aa1afafc7362687dc28a01931d4f48bc8c4c0be8cf",
+          "theorems": 407
+        }
+      },
+      "name": "proof/B55.lean",
+      "receipt": "d0237410d787d2e194e01bebc66401139c2e34b316ae8418a6bf7e21001c6015",
+      "roots": [
+        "ResilientCuts.physical_word",
+        "ResilientCuts.inspection_certificate",
+        "ResilientCuts.single_pass",
+        "ResilientCuts.any_length"
+      ],
+      "slots": [
+        10
+      ],
+      "source": "0e15fd2873b2f225c4175a39b2240f8e8102189a27c8eaf102e582e6d775af51",
+      "tag": "B55"
+    }
+  ],
+  "imports": 0,
+  "lean": "4.36.0",
+  "number": 10,
+  "readback": "a753f9c3ba65b2fe49733dfeabb215bc187315514f0db2ce01f7dc8f695ec117",
+  "schema": "trism-originals/1",
+  "signal": {
+    "line": 3090,
+    "tag": "B55",
+    "theorem": "physical_word"
+  },
+  "source_table": "039a1b9698b29aaef03e6cc961763bb308e7ed21b6ff99a3a9d26950823c91ad"
+}

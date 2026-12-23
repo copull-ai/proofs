@@ -1,0 +1,9 @@
+{
+  "counts": {
+    "C59_wilsonAdvanceWord": 1042,
+    "C59_wilsonCursorWord": 1068,
+    "C60_rootSpanWord": 1071
+  },
+  "experiment_sha256": "fd3696a380bd9305e1f5f637241973f52007b62493138d2b73227aa13b6e8422",
+  "host": "C99"
+}

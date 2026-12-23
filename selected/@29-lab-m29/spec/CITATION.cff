@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+type: software
+message: "Please cite the statement, source digest and version used in your work."
+title: "IMO 1977 · P6 · An iteration inequality forces the identity"
+version: "1.2.0"
+authors:
+  - family-names: "Yamaguchi"
+    given-names: "Natsuki"
+identifiers:
+  - type: other
+    value: "swh:1:cnt:74c101498efe2ec0e71094e0665a2bda216f9acd"
+    description: "proof/C63.lean content identifier"
+abstract: "PRIORITY & PROVENANCE SEAL\nInternational Mathematical Olympiad · Iterated functions\nTier IV / Classics and IMO\nA positive-valued function on the natural numbers with f(f(n)) < f(n+1) for every positive n must fix every positive integer.\nA finite prefix can pass its local tests without admitting an infinite extension.\nTiers describe the mathematics. World priority, current open status and external library coverage have not been established.\nLean 4.36.0 / axioms = [] / 0 imports\nUTC is the local receipt file’s modification time. The old receipt contains no export hash. The digest comes from a separate saved module of the same source, read later. No external timestamp or deposit is asserted.\nproof/C63.lean\nSHA-256 e5eaba08235bfe7710bf7cb7419ae7659a48cc0b4b36e0bc7ba58ec30d8b8940\nswh:1:cnt:74c101498efe2ec0e71094e0665a2bda216f9acd\nReceipt 2026-12-13T14:34:06.125852Z / SHA-256 2f84d3e6c0281948fdc679531764667f2184dc4a03680cd055d0f8b9ec370e2b\nHistoric export.ndjson SHA-256 unavailable\nReference image SHA-256 198f9f270c45341a4099741f0b12780bc05cc4e633a1c897acf962f89ca6f7d2\nReadback image SHA-256 92c2182d33658c75e6245c5ce50ebd9b57a8fbc0f2c0a760822756d1a75207fc\nSaved-image readback 2026-12-22T06:32:24.319407Z / export.ndjson SHA-256 21ad4de352eb8ccd08773b584bf2f0824639342dacc4e9ffe9775fc83551ff2b\nimo_1977_p6\ntheorem imo_1977_p6 (f : Nat → Nat) (pos : ∀ n, 0 < f n)\n    (step : ∀ n, 0 < n → f (f n) < f (n+1)) :\n    ∀ n, 0 < n → f n = n"
+keywords:
+  - "Lean 4.36.0"
+  - "formal proof"
+  - "axioms = []"
+  - "lab-m29"

@@ -1,0 +1,168 @@
+{
+  "c_sha256": "d178672d1729cf43f71f837d6edf268d3d3dfd6682b901e5c5b63b89f6cc7bf1",
+  "compiled": {
+    "O0": {
+      "asan_ubsan": true,
+      "disassembly_sha256": "16c954bfc5bbde2c15b10fc31dbb5980a6bfff6f5d27c7299a79209e9c90bf46",
+      "elf_sha256": "bb901297dd60f93f14ca4d1280befae129bff48b8b812268c77f7a317321a207",
+      "frames": {
+        "lesson_s60_digit": {
+          "bytes": 24,
+          "chain": [
+            "lesson_s60_digit"
+          ]
+        },
+        "lesson_s60_disjoint": {
+          "bytes": 24,
+          "chain": [
+            "lesson_s60_disjoint"
+          ]
+        },
+        "lesson_s60_encode": {
+          "bytes": 32,
+          "chain": [
+            "lesson_s60_encode"
+          ]
+        }
+      },
+      "rom": 121,
+      "sections": {
+        ".comment": 45,
+        ".note.gnu.property": 32,
+        ".text": 121
+      },
+      "stack": 32,
+      "tests": 143933
+    },
+    "O2": {
+      "asan_ubsan": true,
+      "disassembly_sha256": "008c7a83fd3143e100717927c6d6e95b76482a506604aed912125486aed5de13",
+      "elf_sha256": "dea7f8a4507f09886e2c495624ece01fb576c3deaeeffe9cdc39fe7b02a278e4",
+      "frames": {
+        "lesson_s60_digit": {
+          "bytes": 8,
+          "chain": [
+            "lesson_s60_digit"
+          ]
+        },
+        "lesson_s60_disjoint": {
+          "bytes": 8,
+          "chain": [
+            "lesson_s60_disjoint"
+          ]
+        },
+        "lesson_s60_encode": {
+          "bytes": 8,
+          "chain": [
+            "lesson_s60_encode"
+          ]
+        }
+      },
+      "rom": 67,
+      "sections": {
+        ".comment": 45,
+        ".note.gnu.property": 32,
+        ".text": 67
+      },
+      "stack": 8,
+      "tests": 143933
+    },
+    "O3": {
+      "asan_ubsan": true,
+      "disassembly_sha256": "008c7a83fd3143e100717927c6d6e95b76482a506604aed912125486aed5de13",
+      "elf_sha256": "dea7f8a4507f09886e2c495624ece01fb576c3deaeeffe9cdc39fe7b02a278e4",
+      "frames": {
+        "lesson_s60_digit": {
+          "bytes": 8,
+          "chain": [
+            "lesson_s60_digit"
+          ]
+        },
+        "lesson_s60_disjoint": {
+          "bytes": 8,
+          "chain": [
+            "lesson_s60_disjoint"
+          ]
+        },
+        "lesson_s60_encode": {
+          "bytes": 8,
+          "chain": [
+            "lesson_s60_encode"
+          ]
+        }
+      },
+      "rom": 67,
+      "sections": {
+        ".comment": 45,
+        ".note.gnu.property": 32,
+        ".text": 67
+      },
+      "stack": 8,
+      "tests": 143933
+    },
+    "Os": {
+      "asan_ubsan": true,
+      "disassembly_sha256": "a99913141bc47156ee2067b2f3f0998516e4f8875e8647360365f0e59367bc0f",
+      "elf_sha256": "cd7898eb5062a0acef72197e8780b09f14c65b9263d7f820415d71c69112fbff",
+      "frames": {
+        "lesson_s60_digit": {
+          "bytes": 8,
+          "chain": [
+            "lesson_s60_digit"
+          ]
+        },
+        "lesson_s60_disjoint": {
+          "bytes": 8,
+          "chain": [
+            "lesson_s60_disjoint"
+          ]
+        },
+        "lesson_s60_encode": {
+          "bytes": 8,
+          "chain": [
+            "lesson_s60_encode"
+          ]
+        }
+      },
+      "rom": 45,
+      "sections": {
+        ".comment": 45,
+        ".note.gnu.property": 32,
+        ".text": 45
+      },
+      "stack": 8,
+      "tests": 143933
+    }
+  },
+  "flags": [
+    "-ffreestanding",
+    "-std=c99",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-fno-builtin",
+    "-fno-ipa-icf",
+    "-fno-stack-protector",
+    "-fno-jump-tables",
+    "-fno-asynchronous-unwind-tables",
+    "-fstack-usage",
+    "-mno-red-zone",
+    "-include",
+    "api.h",
+    "-c",
+    "unit.c",
+    "-o",
+    "unit.o"
+  ],
+  "gcc": "13.3.0",
+  "measure": "Whole text and constant storage. Largest call path, including return address. No interrupts or hardware timing.",
+  "reference_sha256": "8608de8005fdc9117377690b8da3dfb6aa87483545506c8e72c087d11030d999",
+  "samples_sha256": {
+    "S60_digit.dat": "bc1cbbe3919baae68b93a71c8f8e1e5a9ab7552de122b1f0b4e4378ced7855c9",
+    "S60_disjoint.dat": "6e9f6bbff04023cc88ac7cc90a89a90ab88356de45a842d1ab51e5b9f729fb0e",
+    "S60_encode.dat": "671d1bfb182885c32de205aea1761e8d906e2b02beabdf2d156034908c0b3438"
+  },
+  "target": "x86_64-linux-gnu",
+  "version": "1",
+  "worksheet": "M19"
+}

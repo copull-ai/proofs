@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+type: software
+message: "Please cite the statement, source digest and version used in your work."
+title: "Shannon capacity · C₇ · Ten distinguishable messages in two uses of C₇"
+version: "1.2.0"
+authors:
+  - family-names: "Yamaguchi"
+    given-names: "Natsuki"
+identifiers:
+  - type: other
+    value: "swh:1:cnt:ce45e4a851e84f612c9b86b172767b6e4be8740a"
+    description: "proof/S60.lean content identifier"
+abstract: "PRIORITY & PROVENANCE SEAL\nTerence Tao · Discrete optimization\nTier III / Benchmark studies\nWhen a symbol is read at its own or the next position of a seven-cycle, the two-use zero-error code has optimum size ten.\nThe optimum concerns two uses. It does not settle the asymptotic Shannon capacity.\nTiers describe the mathematics. World priority, current open status and external library coverage have not been established.\nLean 4.36.0 / axioms = [] / 0 imports\nUTC is the local receipt file’s modification time. The old receipt contains no export hash. The digest comes from a separate saved module of the same source, read later. No external timestamp or deposit is asserted.\nproof/S60.lean\nSHA-256 fb855513d3944e837c2a8d13aa824ecfa044e8545890aedd1a3e688671c4eec0\nswh:1:cnt:ce45e4a851e84f612c9b86b172767b6e4be8740a\nReceipt 2026-12-13T15:54:35.275217Z / SHA-256 e6854a931cf68d78c2a830a4949254396c3acb8351d13c4e94e09867b61aa030\nHistoric export.ndjson SHA-256 unavailable\nReference image SHA-256 0f6e18557270887e5edcb337867e371715960c7d90a08ee30c5c49d4d81e5fde\nReadback image SHA-256 d59ee53bad748b0b84507c45ed780f04cfa896d68879f9867c0e443e006aa1a1\nSaved-image readback 2026-12-22T06:32:40.998262Z / export.ndjson SHA-256 98640d7798d7bf87365659c293171632dfd79caa479e13128ccb1840f9cd4c51\nSignalMeter.square_exact\ntheorem square_exact : independenceNumber 2=10\nSignalMeter.certified_square\ntheorem certified_square :\n    checkBook 2 (pack code2)=1 ∧ (pack code2).length=independenceNumber 2"
+keywords:
+  - "Lean 4.36.0"
+  - "formal proof"
+  - "axioms = []"
+  - "lab-m19"

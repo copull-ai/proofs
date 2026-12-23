@@ -1,0 +1,55 @@
+{
+  "claims": [
+    "compiler",
+    "experiment",
+    "image-readback",
+    "reference"
+  ],
+  "contract": {
+    "de": "Eingaben sind nichtnegativ. Referenz sind exakte ganzzahlige Produkte.",
+    "en": "Inputs are nonnegative. Use exact integer products as the reference.",
+    "ja": "入力は非負で、比較の基準は数学的な整数積です。"
+  },
+  "domain": "Coding and recovery",
+  "editions": {
+    "c99": [
+      "src/api/kernel.h",
+      "src/kernels.c"
+    ],
+    "python": [
+      "src/oracle.py",
+      "src/test.py"
+    ],
+    "wasm": [
+      "src/wasm/demo.wasm",
+      "src/wasm/demo.wgsl"
+    ]
+  },
+  "id": "lab-m20",
+  "license": {
+    "document": "1a0c9d3a57707de67706df10f8e410c0966a1b2c3df75818b6710a235a2b421a",
+    "draft": false,
+    "patent_grant": false
+  },
+  "limits": {
+    "de": "Beliebige Faktoren und reelle Grenzwerte sind ausgenommen.",
+    "en": "Arbitrary scales and real limits are outside the exercise.",
+    "ja": "任意倍率や実数の極限評価は扱いません。"
+  },
+  "name": {
+    "de": "Feigenbaum-Universalität",
+    "en": "Feigenbaum · Universality",
+    "ja": "ファイゲンバウム普遍性"
+  },
+  "revision": "1.2.0",
+  "schema": "trism-sheet/1",
+  "scope": "local-only",
+  "status": "tested",
+  "summary": {
+    "de": "Im angegebenen Reihenraum liefert der Satz einen normierten Fixpunkt, Intervalle für Skalierung und expandierenden Eigenwert sowie eine Schranke für den übrigen Schurblock.",
+    "en": "In the specified series space the theorem constructs a normalized fixed point, encloses the spatial scale and expanding eigenvalue, and bounds the remaining Schur block.",
+    "ja": "正規化した級数の空間で繰り込みの不動点を構成し、空間の倍率と拡大固有値を有理数で挟みます。残るシュールブロックには縮小評価を与えます。"
+  },
+  "tier": "research",
+  "units": "Unsigned word widths in bits. Arithmetic experiment with finite checks."
+}

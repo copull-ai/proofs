@@ -1,0 +1,55 @@
+{
+  "claims": [
+    "compiler",
+    "experiment",
+    "image-readback",
+    "reference"
+  ],
+  "contract": {
+    "de": "Der Divisor liegt zwischen 1 und 2 hoch 32. Die Summe ist nichtnegativ.",
+    "en": "The divisor ranges from 1 through 2 to the power 32. The total is nonnegative.",
+    "ja": "除数は1以上、2の32乗以下です。総量は非負です。"
+  },
+  "domain": "Integer arithmetic",
+  "editions": {
+    "c99": [
+      "src/api/kernel.h",
+      "src/kernels.c"
+    ],
+    "python": [
+      "src/oracle.py",
+      "src/test.py"
+    ],
+    "wasm": [
+      "src/wasm/demo.wasm",
+      "src/wasm/demo.wgsl"
+    ]
+  },
+  "id": "lab-m13",
+  "license": {
+    "document": "1a0c9d3a57707de67706df10f8e410c0966a1b2c3df75818b6710a235a2b421a",
+    "draft": false,
+    "patent_grant": false
+  },
+  "limits": {
+    "de": "Null und zu große Divisoren werden abgewiesen. Das separate Produkt liefert nur das untere Wort.",
+    "en": "Zero and oversized divisors are rejected. The separate product returns only the low word.",
+    "ja": "除数0と上限超過は拒否します。単独の乗算入口は語の下位だけを返します。"
+  },
+  "name": {
+    "de": "Tao · Explizite analytische Zahlentheorie",
+    "en": "Tao · Explicit analytic number theory",
+    "ja": "Tao · 明示解析的整数論"
+  },
+  "revision": "1.2.0",
+  "schema": "trism-sheet/1",
+  "scope": "local-only",
+  "status": "tested",
+  "summary": {
+    "de": "Für jedes n von 0 bis 10.000 sind beide Produkte in der gewählten Darstellung exakt und benötigen höchstens 4.376 Stellen.",
+    "en": "For every n from 0 to 10,000 both product representations are exact and use at most 4,376 digits in the specified encoding.",
+    "ja": "n が0から10,000までの全域で、二つの積の値と桁表現の正しさを証明しました。桁列の長さは4,376以下です。"
+  },
+  "tier": "research",
+  "units": "Unsigned word widths in bits. Arithmetic experiment with finite checks."
+}

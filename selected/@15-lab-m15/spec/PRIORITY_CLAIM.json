@@ -1,0 +1,149 @@
+{
+  "abstract": {
+    "de": "Die Abbildung prüft eine Operation für alle 65.536 Zwei-Byte-Eingaben. Dieselben Programme liegen im ZIP unter src/wasm. Die C99-Übung ist separat. Der Beweis steht im Lean-Original.",
+    "en": "The figure tests one operation on all 65,536 two-byte inputs. The same programs are under src/wasm in the ZIP. The C99 exercise is separate. The theorem is proved in the Lean source.",
+    "ja": "図では原本から選んだ演算を、2バイトの入力65,536通りで確かめます。ZIPの src/wasm に図と同じ計算が入っています。C99の演習は別の計算です。主定理の証明はLean原本をご覧ください。"
+  },
+  "antecedent": {
+    "archive_id": 164,
+    "constants": 30,
+    "name": "Crystal_FormalConj_MO75792_ComplexityOfPowersOfThree.lean",
+    "position": 15,
+    "signature": {
+      "declaration": "theorem complexity_three_pow (n : Nat) (hn : 0 < n) :\n    Reachable (3 ^ n) (3 * n) ∧ ∀ c, Reachable (3 ^ n) c → 3 * n ≤ c",
+      "line": 129,
+      "name": "Crystal.IntegerComplexity.complexity_three_pow",
+      "type": "∀ (n : Nat),\n  0 < n →\n    Crystal.IntegerComplexity.Reachable (3 ^ n) (3 * n) ∧\n      ∀ (c : Nat), Crystal.IntegerComplexity.Reachable (3 ^ n) c → 3 * n ≤ c"
+    },
+    "source_sha256": "f00a3db26d34b44eea961af778efe7ed685f40530476626e4d1079e8e31ad094"
+  },
+  "author": "Natsuki Yamaguchi",
+  "axioms": [],
+  "benchmark_completion": null,
+  "boundary": {
+    "de": "Der Exponent ist positiv und ganzzahlig. Ob die Auswertung in ein Maschinenwort passt, wird gesondert geprüft.",
+    "en": "The exponent is a positive integer. Representability during word-sized evaluation is a separate question.",
+    "ja": "n は正の整数です。式を固定幅で評価したときの桁あふれは別の判定です。"
+  },
+  "certificates": [],
+  "constants": 595,
+  "context": "Google DeepMind · Formal Conjectures",
+  "demo": {
+    "call": "stepLow(x,3,y)",
+    "contract": {
+      "de": "Beide Eingaben sind vorzeichenlose 64-Bit-Zahlen.",
+      "en": "Both inputs are unsigned 64-bit integers.",
+      "ja": "演習では符号なし64ビット整数を二つ足す前に、上限までの余裕と加える量を比べて桁あふれを検出します。"
+    },
+    "encoding": "u32le",
+    "entry": "demo",
+    "exercise": {
+      "de": "Übertrag vor der Addition",
+      "en": "Detecting carry before addition",
+      "ja": "状態の個数を二つの値で追跡する"
+    },
+    "exercise_c99_sha256": "cb0c4a3ada3880b187dd444a221d4f250e105d232bcec8bd51531682ef512569",
+    "function_sha256": "2cee8b48003239bddd2b343ea77ee608efda56001cbf953e50a1c3921685f5b1",
+    "generated_c_sha256": "692e25da726acf3c9eef8f8a83beb96e6f38518fe6954366d138b0d55adde9ff",
+    "input": "0 <= i < 65536, x = i & 255, y = i >> 8",
+    "inputs": 65536,
+    "operator": "Crystal.IntegerComplexity.Channels.stepLow",
+    "output_table_sha256": "841458a136de2e6cc032ff92a141c4202142333fdc69fac456333e7d30ebbedd",
+    "readout": "w′ = 3w + d",
+    "source_sha256": "63fd96b047fcb159e76c7bcf6850bd0cd4de1a811200b6cab819e8cff3355dfd",
+    "tag": "R72",
+    "wasm_sha256": "71c0bf841aa3d9b9ce6778e8858fbbe0f4b20ef5daa9fe54a5c021fe7bccaa4b",
+    "wgsl_sha256": "b3d51b7226d522229ffdda8a4d9933a0a29fc59bb4d5a3e0e84ecaabfa916b98"
+  },
+  "deposit": null,
+  "external_timestamp": null,
+  "first_in_world": null,
+  "headline": {
+    "de": "Wie viele Einsen braucht 3ⁿ?",
+    "en": "The exact number of ones needed for 3ⁿ",
+    "ja": "3のべき乗を作るのに必要な1の個数"
+  },
+  "historical_gate_rerun": false,
+  "id": "lab-m15",
+  "imports": 0,
+  "lean": "4.36.0",
+  "library_status": null,
+  "original_export_attested": false,
+  "position": 15,
+  "prepared": "2026-12-22",
+  "result": {
+    "de": "Um 3ⁿ durch Addition und Multiplikation aus Einsen zu bilden, braucht man mindestens 3n Einsen. Eine Konstruktion genügt mit genau dieser Zahl.",
+    "en": "Building 3ⁿ from ones by addition and multiplication requires at least 3n ones. An expression attains that count.",
+    "ja": "足し算と掛け算だけで3ⁿを作る式には、少なくとも3n個の1が必要です。3n個で足りる構成も示します。"
+  },
+  "schema": "frontier-proof/1",
+  "series": {
+    "de": "30 ausgewählte Beweise",
+    "en": "Selected 30 Frontier Proofs",
+    "ja": "厳選30特別証明"
+  },
+  "sources": [
+    {
+      "axioms": [],
+      "commit": "aafa79b16c2e4517d15adcb551897ee419712a13",
+      "commit_utc": "2026-12-13T18:18:06.000000Z",
+      "constants": 595,
+      "export_ndjson_sha256": null,
+      "filename": "proof/R72.lean",
+      "imports": 0,
+      "lean": "4.36.0",
+      "public_theorems": 231,
+      "readback": {
+        "bytes": 3901400,
+        "export_ndjson_sha256": "d9b399d87f8b400f9300488200ad673b90d9692a5a5c82c9f83c2198899280cf",
+        "image_sha256": "db5a9e4acb04ba9a8408b4dc75d23656309f15aa7a640570e3f337d3e1a474dc",
+        "leanexport_sha256": "8298d4412a1f8986b5dbfd1d9925211778d8d320fc47b72040c8fdfdd5b603d5",
+        "module": "Stock",
+        "public_list_sha256": "5bdbe8d15df82d521b6625af2c17ecb4255271f680a157e9216a51d6055a91c6",
+        "utc": "2026-12-22T06:32:36.735299Z"
+      },
+      "readback_time_basis": "local re-export from Stock.olean (UTC)",
+      "receipt_sha256": "c38c5898d04a27895e7b6c7d8ec72e54930c52832678aaf02aedddd990287c13",
+      "receipt_time_basis": "local receipt file mtime (UTC)",
+      "receipt_write_utc": "2026-12-13T17:59:54.172821Z",
+      "signatures": [
+        {
+          "declaration": "theorem complexity_three_pow (n : Nat) (hn : 0 < n) :\n    Reachable (3 ^ n) (3 * n) ∧ ∀ c, Reachable (3 ^ n) c → 3 * n ≤ c",
+          "line": 706,
+          "name": "Crystal.IntegerComplexity.complexity_three_pow",
+          "type": "∀ (n : Nat),\n  0 < n →\n    Crystal.IntegerComplexity.Reachable (3 ^ n) (3 * n) ∧\n      ∀ (c : Nat), Crystal.IntegerComplexity.Reachable (3 ^ n) c → 3 * n ≤ c"
+        }
+      ],
+      "slots": [
+        15
+      ],
+      "source_measurement_image_sha256": "2e77ae8202a7dbfbabb5aa12955bef9ae0a49822b0a2ab6b510b33583178552f",
+      "source_measurement_sha256": "91e275de7688f6aa99280552e65f70a2c45543862c562d501da682f17f62c047",
+      "source_sha256": "63fd96b047fcb159e76c7bcf6850bd0cd4de1a811200b6cab819e8cff3355dfd",
+      "swhid": "swh:1:cnt:ffec105ab3c41e380f06db6fdb6b9cda4a7ada2b",
+      "tag": "R72"
+    }
+  ],
+  "tier": "III",
+  "tier_note": {
+    "de": "Die Kategorien ordnen den Inhalt ein. Weltpriorität, aktueller Problemstatus und Aufnahme in externe Bibliotheken sind nicht geprüft.",
+    "en": "Tiers describe the mathematics. World priority, current open status and external library coverage have not been established.",
+    "ja": "区分は研究テーマを表します。世界初かどうか、現在の未解決状況、外部ライブラリへの収録状況は判定していません。"
+  },
+  "tier_title": {
+    "de": "Benchmark-Studien",
+    "en": "Benchmark studies",
+    "ja": "ベンチマークの検証"
+  },
+  "timestamp": {
+    "de": "UTC ist die lokale Änderungszeit der Belegdatei. Der Beleg enthält keinen Exporthash. Der Wert stammt aus einer späteren Auslesung eines separaten Moduls derselben Quelle. Keine externe Beglaubigung oder Hinterlegung.",
+    "en": "UTC is the local receipt file’s modification time. The old receipt contains no export hash. The digest comes from a separate saved module of the same source, read later. No external timestamp or deposit is asserted.",
+    "ja": "UTCは手元の受領書の更新日時です。旧受領書に出力ハッシュの記録はありません。掲載値は同じ原本に由来する別の保存モジュールを再読して得たものです。外部の時刻認証・登録は受けていません。"
+  },
+  "title": {
+    "de": "MathOverflow #75792 · ‖3ⁿ‖ = 3n",
+    "en": "MathOverflow #75792 · ‖3ⁿ‖ = 3n",
+    "ja": "MathOverflow #75792 · ‖3ⁿ‖ = 3n"
+  },
+  "version": "1.2.0"
+}

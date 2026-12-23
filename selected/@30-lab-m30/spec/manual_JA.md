@@ -1,0 +1,39 @@
+# 隣り合う二つの法
+
+一語の差を二つの異なる法で観測し、最大語に対応する0を見分けます。
+
+## 操作
+
+引く数を0、もう一方を最大語にし、法を変えて比較します。
+
+展開先で ./verify.sh を実行します。Linux、Python 3.11 以降、C99 コンパイラが必要です。u の後の数字は符号なしのビット幅です。
+
+## 手計算
+
+最大語から0を引くと、一語の減算では最大語のままです。小さい法では0です。
+
+## 前提
+
+一方の法は2の64乗、他方はその値から1を引いた数です。
+
+## 限界
+
+観測は差の代表元に限ります。入力の組そのものは特定できません。
+
+## 引数の順序と幅
+
+C64_duoMinusWord → lesson_c64_duoMinusWord(y u64, value u64) → u64
+
+C64_duoPlusWord → lesson_c64_duoPlusWord(y u64, value u64) → u64
+
+C64_duoUpperWord → lesson_c64_duoUpperWord(low u64, second u64) → u64
+
+## 照合の範囲
+
+研究用の自作教材です。下の数は保存した原本由来の生成 C とこの実験の C99、任意精度整数を比較した入力組数です。重複は関数ごとに除きました。手元での再実行は後二者を別の有限標本で比べます。proof/ に証明原本、receipts/originals.json に2画像分の Lean 4.36 全定数照合記録を収めました。原本の証明と、この実験用 C99 の標本比較は別の検査です。
+
+C64_duoMinusWord   ·   4637   ·   CoupledFactor.duoMinusWord
+
+C64_duoPlusWord   ·   4637   ·   CoupledFactor.duoPlusWord
+
+C64_duoUpperWord   ·   4637   ·   CoupledFactor.duoUpperWord

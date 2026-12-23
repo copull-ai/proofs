@@ -1,0 +1,23 @@
+{
+  "all_constants": 821,
+  "assertions": [
+    "The saved image counts cover every constant of the paired original Lean sources.",
+    "Compare a proposed high half with a word split into two 32-bit halves.",
+    "The high-half interpretation requires the candidate sum to fit 32 bits."
+  ],
+  "axioms": [],
+  "independent_review": false,
+  "lean": "4.36.0",
+  "level": "archival",
+  "limits": "The caller supplies the order of the candidate increments. The Lean result concerns each original module. The separate C99 experiment has finite comparisons only.",
+  "original_count": 1,
+  "originals": "fb5f092e7add8273fb3b292197af793d4126c90220e92af8412efd40fcecd20e",
+  "subjects": {
+    "proof/Argument.md": "f6f5360db45efabaeb423d3a19d3a52c0972e83e07091569bf1a0739f3d0c9c7",
+    "proof/C58.lean": "098d78c3ed67eb326061649bc2879fa21de0b424dd99ca41c5a0794090c637f4",
+    "receipts/originals.json": "fb5f092e7add8273fb3b292197af793d4126c90220e92af8412efd40fcecd20e",
+    "src/kernels.c": "bd6901be2278af93452f0fa49972e9922c6bacefd8a498640d61ba88eb8b7767",
+    "src/oracle.py": "fafec89dae299ec3115d0a47f615d928107f2100e703950f52f822fc10bd1203"
+  },
+  "version": "1"
+}

@@ -1,0 +1,160 @@
+{
+  "all_constants": 67,
+  "assertions": [
+    "Trace which local conditions keep head and the magnitude of flux constant across changing sections.",
+    "Sections are one unit apart with positive areas. With pressure per density p and speed v, require 2p+v(v+w)=2q+w(v+w) between neighbors."
+  ],
+  "axioms": [],
+  "criteria": {
+    "M1": [
+      "StreamTube.bernoulli",
+      "StreamTube.slope"
+    ],
+    "M2": [
+      "StreamTube.headBoundary",
+      "StreamTube.flat",
+      "StreamTube.active",
+      "StreamTube.independent"
+    ],
+    "M3": [
+      "StreamTube.advance",
+      "StreamTube.chain",
+      "StreamTube.peakLimit"
+    ],
+    "M4": [
+      "StreamTube.streamline",
+      "StreamTube.discharge",
+      "StreamTube.extrema",
+      "StreamTube.maximum",
+      "StreamTube.coupled"
+    ],
+    "M5": [
+      "StreamTube.headWord",
+      "StreamTube.fluxWord",
+      "StreamTube.crestWord"
+    ],
+    "M6": [
+      "StreamTube.headEquation",
+      "StreamTube.fluxEquation",
+      "StreamTube.crestEquation",
+      "StreamTube.exactHead",
+      "StreamTube.exactFlux",
+      "StreamTube.exactCrest",
+      "StreamTube.exactTrack"
+    ],
+    "M7": [
+      "StreamTube.headRead",
+      "StreamTube.dischargeRead",
+      "StreamTube.maximumRead",
+      "StreamTube.coupledRead"
+    ]
+  },
+  "gate_sha256": "417dbc0284d7a7d6ade56d7e4a13f7002af849b334b1a93fa30487346dcd9bd7",
+  "independent_review": true,
+  "lean": "4.36.0",
+  "level": "formal",
+  "limits": "Interior potentials must be area-weighted harmonic. Speed equals the absolute adjacent potential difference. Gravity and friction losses are excluded.",
+  "public_theorems": 44,
+  "roots": [
+    [
+      "StreamTube.headRead",
+      {
+        "M1": [
+          "StreamTube.headRead",
+          "StreamTube.streamline",
+          "StreamTube.move",
+          "StreamTube.bernoulli"
+        ],
+        "M4": [
+          "StreamTube.headRead",
+          "StreamTube.streamline"
+        ],
+        "M5": [
+          "StreamTube.headRead",
+          "StreamTube.headWord"
+        ],
+        "M6": [
+          "StreamTube.headRead",
+          "StreamTube.exactHead"
+        ]
+      }
+    ],
+    [
+      "StreamTube.dischargeRead",
+      {
+        "M1": [
+          "StreamTube.dischargeRead",
+          "StreamTube.discharge",
+          "StreamTube.flow",
+          "StreamTube.rising",
+          "StreamTube.slope"
+        ],
+        "M4": [
+          "StreamTube.dischargeRead",
+          "StreamTube.discharge"
+        ],
+        "M5": [
+          "StreamTube.dischargeRead",
+          "StreamTube.fluxWord"
+        ],
+        "M6": [
+          "StreamTube.dischargeRead",
+          "StreamTube.exactFlux"
+        ]
+      }
+    ],
+    [
+      "StreamTube.maximumRead",
+      {
+        "M1": [
+          "StreamTube.maximumRead",
+          "StreamTube.maximum",
+          "StreamTube.extrema",
+          "StreamTube.rising",
+          "StreamTube.slope"
+        ],
+        "M4": [
+          "StreamTube.maximumRead",
+          "StreamTube.maximum"
+        ],
+        "M5": [
+          "StreamTube.maximumRead",
+          "StreamTube.crestWord"
+        ],
+        "M6": [
+          "StreamTube.maximumRead",
+          "StreamTube.exactCrest"
+        ]
+      }
+    ],
+    [
+      "StreamTube.coupledRead",
+      {
+        "M1": [
+          "StreamTube.coupledRead",
+          "StreamTube.coupled",
+          "StreamTube.streamline",
+          "StreamTube.move",
+          "StreamTube.bernoulli"
+        ],
+        "M4": [
+          "StreamTube.coupledRead",
+          "StreamTube.coupled"
+        ],
+        "M5": [
+          "StreamTube.coupledRead",
+          "StreamTube.fluxWord"
+        ],
+        "M6": [
+          "StreamTube.coupledRead",
+          "StreamTube.exactFlux"
+        ]
+      }
+    ]
+  ],
+  "source_sha256": "0cb8a8fb130d7dffbc4d1c8f1d8fab9e1f997c0025ac28148112a89fca674d5a",
+  "subjects": {
+    "proof/StreamTube.lean": "0cb8a8fb130d7dffbc4d1c8f1d8fab9e1f997c0025ac28148112a89fca674d5a"
+  },
+  "version": "1"
+}

@@ -1,0 +1,81 @@
+{
+  "all_constants": 1196,
+  "axioms": [],
+  "gate_rerun": false,
+  "images": [
+    {
+      "archive_id": 2043,
+      "constants": 514,
+      "entries": {
+        "active": {
+          "constants": 514,
+          "depending": 0,
+          "image": "dbf0df075053ce5beeea193f5e9d79c7271a7069d1a36620331546cd1e468e19",
+          "theorems": 262
+        },
+        "priority": {
+          "constants": 514,
+          "depending": 0,
+          "image": "4dd9b87673301dc91f173cfeccfe51f45116c3a3bea4cdeb7d12773f6fbe1d0a",
+          "theorems": 262
+        }
+      },
+      "name": "proof/B58.lean",
+      "receipt": "ca645e87784a2ac1974ec0f62ec7870c3894ae8edac1cd4cd58a4c1e8c68ff96",
+      "roots": [
+        "PowerRegisters.cell_certificate",
+        "PowerRegisters.replay_law",
+        "PowerRegisters.physical_solution",
+        "PowerRegisters.minimal_records"
+      ],
+      "slots": [
+        8
+      ],
+      "source": "a7efaf594ca52cea6fe5be6f80333f22b237c083280a670da846563625577b55",
+      "tag": "B58"
+    },
+    {
+      "archive_id": 2044,
+      "constants": 682,
+      "entries": {
+        "active": {
+          "constants": 682,
+          "depending": 0,
+          "image": "bd74dac938c9ed69047a440e6c71643645c1d1de2a145c7adb162731e723c8b8",
+          "theorems": 267
+        },
+        "priority": {
+          "constants": 682,
+          "depending": 0,
+          "image": "49b14454e20b040cfdc8108482c4945c096343e9fc4f106d91ff9669501c431f",
+          "theorems": 267
+        }
+      },
+      "name": "proof/B59.lean",
+      "receipt": "0a19028612640057cac879e3c7c6ec0a98dcbd8d915ba6300bdd62f12402d076",
+      "roots": [
+        "BitRegister.identity_from_difference",
+        "BitRegister.endpoints_only",
+        "BitRegister.solution_recovered",
+        "BitRegister.confirm_iff",
+        "BitRegister.all_and_only"
+      ],
+      "slots": [
+        8
+      ],
+      "source": "c0a97bff002dcf2804273b483e0ccf4c7e4b1bfa1ee6f35b4e49c3b002cb53e9",
+      "tag": "B59"
+    }
+  ],
+  "imports": 0,
+  "lean": "4.36.0",
+  "number": 8,
+  "readback": "a753f9c3ba65b2fe49733dfeabb215bc187315514f0db2ce01f7dc8f695ec117",
+  "schema": "trism-originals/1",
+  "signal": {
+    "line": 1962,
+    "tag": "B58",
+    "theorem": "cell_certificate"
+  },
+  "source_table": "039a1b9698b29aaef03e6cc961763bb308e7ed21b6ff99a3a9d26950823c91ad"
+}

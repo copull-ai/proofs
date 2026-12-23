@@ -1,0 +1,161 @@
+{
+  "abstract": {
+    "de": "Die Abbildung prüft eine Operation für alle 65.536 Zwei-Byte-Eingaben. Dieselben Programme liegen im ZIP unter src/wasm. Die C99-Übung ist separat. Der Beweis steht im Lean-Original.",
+    "en": "The figure tests one operation on all 65,536 two-byte inputs. The same programs are under src/wasm in the ZIP. The C99 exercise is separate. The theorem is proved in the Lean source.",
+    "ja": "図では原本から選んだ演算を、2バイトの入力65,536通りで確かめます。ZIPの src/wasm に図と同じ計算が入っています。C99の演習は別の計算です。主定理の証明はLean原本をご覧ください。"
+  },
+  "antecedent": {
+    "archive_id": 846,
+    "constants": 91,
+    "name": "FormalConjectures_Other_EquationalTheories_677_255.lean",
+    "position": 11,
+    "signature": {
+      "declaration": "theorem Equation677_not_implies_Equation255 :\n    ∃ (G : Type) (_ : Magma G), Equation677 G ∧ ¬ Equation255 G",
+      "line": 411,
+      "name": "FormalConjectures.EquationalTheories_677_255.Equation677_not_implies_Equation255",
+      "type": "∃ G x,\n  FormalConjectures.EquationalTheories_677_255.Equation677 G ∧\n    ¬FormalConjectures.EquationalTheories_677_255.Equation255 G"
+    },
+    "source_sha256": "44b296de9a504f2368df9f93b80cab922920149c0cd147675a373c5567a40067"
+  },
+  "author": "Natsuki Yamaguchi",
+  "axioms": [],
+  "benchmark_completion": null,
+  "boundary": {
+    "de": "Das Gegenmodell verwendet freie Bäume. Die Implementierung mit sieben Elementen erfüllt beide Gesetze.",
+    "en": "The countermodel uses free trees. The seven-element implementation satisfies both laws.",
+    "ja": "反例は自由木です。実行例に使う7要素の演算では両方の等式が成り立ちます。"
+  },
+  "certificates": [],
+  "constants": 530,
+  "context": "Terence Tao · Equational Theories",
+  "demo": {
+    "call": "op64(y,x)",
+    "contract": {
+      "de": "Die Vertreter liegen zwischen 0 und 6. Eingaben sind vorzeichenlose 64-Bit-Wörter.",
+      "en": "Representatives run from 0 to 6. Inputs are unsigned 64-bit words.",
+      "ja": "演習では符号なし64ビット整数を二つ使います。一方を4倍して他方を足し、7で割った余りを0から6で表します。"
+    },
+    "encoding": "u32le",
+    "entry": "demo",
+    "exercise": {
+      "de": "Verkettung in sieben Restklassen",
+      "en": "Composition in seven classes",
+      "ja": "流入量の上限から整数計算の正しさを判定する"
+    },
+    "exercise_c99_sha256": "9c0a83b7cfc53d9d91e1de2507e39aee2a1b5801d0e4b05c566cd9b4f52523a4",
+    "function_sha256": "0b9c0083f3ea1ed329e2bdd729651ea68b0c0900aed463b6a08db7e2a1e99eb2",
+    "generated_c_sha256": "cc0c5dcfbbb2549d46a5f5cbe209ac90e9ada910d0af137546c2f92e9cc73b8f",
+    "input": "0 <= i < 65536, x = i & 255, y = i >> 8",
+    "inputs": 65536,
+    "operator": "Rotor.op64",
+    "output_table_sha256": "a6fa3cdffaa27054a5d307e3be6ed6c6dd8dd754ee2e8a959443026b4d12656d",
+    "readout": "(4y+x) mod 7",
+    "source_sha256": "6508d12c5096e3314be572555fa057bdb5f5e19a4e52fdfa199d9734b2f58798",
+    "tag": "B52",
+    "wasm_sha256": "ca6d92b18414302eb97999b1e5969d23c8ee79c77a3a83fee76bc3a22eeb345b",
+    "wgsl_sha256": "539d1c08a03d34cef47a0004a6322877bf3ab259d2b84174f76ccb43f6bf0706"
+  },
+  "deposit": null,
+  "external_timestamp": null,
+  "first_in_world": null,
+  "headline": {
+    "de": "Warum Gesetz 677 nicht Gesetz 255 erzwingt",
+    "en": "Why law 677 does not imply law 255",
+    "ja": "等式677から等式255が導けない理由"
+  },
+  "historical_gate_rerun": false,
+  "id": "lab-m11",
+  "imports": 0,
+  "lean": "4.36.0",
+  "library_status": null,
+  "original_export_attested": false,
+  "position": 11,
+  "prepared": "2026-12-22",
+  "result": {
+    "de": "Eine Verknüpfung auf Binärbäumen erfüllt Gesetz 677 allgemein und verletzt Gesetz 255.",
+    "en": "An operation on binary trees satisfies law 677 universally while violating law 255.",
+    "ja": "二分木の上に演算を定め、等式677が常に成立しても等式255が破れる例を構成しました。"
+  },
+  "schema": "frontier-proof/1",
+  "series": {
+    "de": "30 ausgewählte Beweise",
+    "en": "Selected 30 Frontier Proofs",
+    "ja": "厳選30特別証明"
+  },
+  "sources": [
+    {
+      "axioms": [],
+      "commit": "e7fea522bdbcc6136a1a5bdd6faabc2807b1461a",
+      "commit_utc": "2026-12-13T14:22:02.000000Z",
+      "constants": 530,
+      "export_ndjson_sha256": null,
+      "filename": "proof/B52.lean",
+      "imports": 0,
+      "lean": "4.36.0",
+      "public_theorems": 184,
+      "readback": {
+        "bytes": 3522729,
+        "export_ndjson_sha256": "3eccc95ee4fd5125ec117a879c7e77b416bf7af531badfa09cee721208ad6820",
+        "image_sha256": "732008f3a9be6a06258ffffe23a9ab2a990d55009d7df7fb72219650a9dd7384",
+        "leanexport_sha256": "8298d4412a1f8986b5dbfd1d9925211778d8d320fc47b72040c8fdfdd5b603d5",
+        "module": "Stock",
+        "public_list_sha256": "c3214f2edefb50d84d7cf8f10c79840caf1371d2222f8d3293c376c2fdf233c8",
+        "utc": "2026-12-22T06:32:12.255511Z"
+      },
+      "readback_time_basis": "local re-export from Stock.olean (UTC)",
+      "receipt_sha256": "f6b7e8e9e82268b55cfe0ae8e966961b67bd60e6266955714b8072180ee77e0c",
+      "receipt_time_basis": "local receipt file mtime (UTC)",
+      "receipt_write_utc": "2026-12-13T13:33:58.305849Z",
+      "signatures": [
+        {
+          "declaration": "theorem Equation677_not_implies_Equation255 :\n    ∃ (G : Type) (_ : Magma G), Equation677 G ∧ ¬ Equation255 G",
+          "line": 416,
+          "name": "FormalConjectures.EquationalTheories_677_255.Equation677_not_implies_Equation255",
+          "type": "∃ G x,\n  FormalConjectures.EquationalTheories_677_255.Equation677 G ∧\n    ¬FormalConjectures.EquationalTheories_677_255.Equation255 G"
+        },
+        {
+          "declaration": "theorem pin677 : Equation677 Pin",
+          "line": 1467,
+          "name": "Rotor.pin677",
+          "type": "FormalConjectures.EquationalTheories_677_255.Equation677 Rotor.Pin"
+        },
+        {
+          "declaration": "theorem pin255 : Equation255 Pin",
+          "line": 1471,
+          "name": "Rotor.pin255",
+          "type": "FormalConjectures.EquationalTheories_677_255.Equation255 Rotor.Pin"
+        }
+      ],
+      "slots": [
+        11
+      ],
+      "source_measurement_image_sha256": "5332749b2b97c292e87c5f75b8ad4e67fd6865070e5497fcb375c1e18e66101e",
+      "source_measurement_sha256": "08c53488f3aeda2f07154d2505e7795716c63e15270259eb196eb310606ef920",
+      "source_sha256": "6508d12c5096e3314be572555fa057bdb5f5e19a4e52fdfa199d9734b2f58798",
+      "swhid": "swh:1:cnt:9d0f2c1ab2b599d4983ea2c5473f0fe36470a45f",
+      "tag": "B52"
+    }
+  ],
+  "tier": "III",
+  "tier_note": {
+    "de": "Die Kategorien ordnen den Inhalt ein. Weltpriorität, aktueller Problemstatus und Aufnahme in externe Bibliotheken sind nicht geprüft.",
+    "en": "Tiers describe the mathematics. World priority, current open status and external library coverage have not been established.",
+    "ja": "区分は研究テーマを表します。世界初かどうか、現在の未解決状況、外部ライブラリへの収録状況は判定していません。"
+  },
+  "tier_title": {
+    "de": "Benchmark-Studien",
+    "en": "Benchmark studies",
+    "ja": "ベンチマークの検証"
+  },
+  "timestamp": {
+    "de": "UTC ist die lokale Änderungszeit der Belegdatei. Der Beleg enthält keinen Exporthash. Der Wert stammt aus einer späteren Auslesung eines separaten Moduls derselben Quelle. Keine externe Beglaubigung oder Hinterlegung.",
+    "en": "UTC is the local receipt file’s modification time. The old receipt contains no export hash. The digest comes from a separate saved module of the same source, read later. No external timestamp or deposit is asserted.",
+    "ja": "UTCは手元の受領書の更新日時です。旧受領書に出力ハッシュの記録はありません。掲載値は同じ原本に由来する別の保存モジュールを再読して得たものです。外部の時刻認証・登録は受けていません。"
+  },
+  "title": {
+    "de": "Equational Theories · #677 ⇏ #255",
+    "en": "Equational Theories · #677 ⇏ #255",
+    "ja": "Equational Theories · #677 ⇏ #255"
+  },
+  "version": "1.2.0"
+}

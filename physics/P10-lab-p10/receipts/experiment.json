@@ -1,0 +1,12 @@
+{
+  "counts": {
+    "densityWord": 1082,
+    "lowerWord": 1081,
+    "scaleWord": 1075,
+    "slopeWord": 1081,
+    "upperWord": 1081,
+    "velocityWord": 1082
+  },
+  "experiment_sha256": "3c9aa01e569eab4f4648416ecbe56a14a50eb7b33a0fb458e4a84a4d3cddf8ff",
+  "host": "C99"
+}

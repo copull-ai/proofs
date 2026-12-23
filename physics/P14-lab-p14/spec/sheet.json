@@ -1,0 +1,56 @@
+{
+  "claims": [
+    "experiment",
+    "hardware",
+    "integer-check",
+    "model",
+    "mutants",
+    "value-proof"
+  ],
+  "contract": {
+    "de": "Für ein gleichmäßiges Gitter seien q>0 und d,v nichtnegativ. Monotonie verlangt q≥2d und d≥v. Die Verstärkung aller rational parametrisierten Moden beträgt höchstens eins genau dann, wenn q≥2d und qd≥2v².",
+    "en": "On a uniform grid take q>0 and nonnegative diffusion d and transport v. Monotonicity requires q≥2d and d≥v. Gain is at most one for every rationally parametrized mode exactly when q≥2d and qd≥2v².",
+    "ja": "一様格子で q>0、拡散 d と移流強度 v は非負。単調性の条件は q≥2d かつ d≥v。有理パラメータで表した全モードの増幅率が1以下となる条件は q≥2d かつ qd≥2v² です。"
+  },
+  "domain": "Heat and diffusion",
+  "editions": {
+    "c99": [
+      "src/api/kernel.h",
+      "src/kernels.c"
+    ],
+    "lean": [
+      "src/api.json"
+    ],
+    "python": [
+      "src/oracle.py",
+      "src/test.py"
+    ]
+  },
+  "id": "lab-p14",
+  "license": {
+    "document": "1a0c9d3a57707de67706df10f8e410c0966a1b2c3df75818b6710a235a2b421a",
+    "draft": false,
+    "patent_grant": false
+  },
+  "limits": {
+    "de": "Ein expliziter Schritt. sumWord nutzt insgesamt 48 Eingabebits und 32 Ausgabebits. Geprüft wurde mit Stichproben und Polynomvergleich. Die Modengrenze allein garantiert kein Maximumprinzip.",
+    "en": "One explicit step. The sumWord inputs total 48 bits and the result is 32 bits. Checks used sampled executions and polynomial comparison. The mode bound alone gives no maximum principle.",
+    "ja": "陽的な1段の規格化です。sumWord は入力計48ビット、出力32ビット。実行標本と多項式で検算しました。波の判定だけでは最大値原理を保証できません。"
+  },
+  "name": {
+    "de": "Péclet-Grenze und Verstärkung",
+    "en": "Péclet threshold and amplification",
+    "ja": "ペクレ境界と増幅率"
+  },
+  "revision": "1.0.3",
+  "schema": "trism-sheet/1",
+  "scope": "local-only",
+  "status": "sealed",
+  "summary": {
+    "de": "Bei zentralen Differenzen unterscheiden sich die Grenzen für beschränkte Fouriermoden und für den Erhalt der Nichtnegativität.",
+    "en": "Compare the condition for bounded Fourier modes with the condition that nonnegative data stay nonnegative.",
+    "ja": "中心差分で波の振幅が増えない条件と、非負入力から負の値を作らない条件を比べます。"
+  },
+  "tier": "research",
+  "units": "Unsigned word widths in bits. See the interface for argument order."
+}

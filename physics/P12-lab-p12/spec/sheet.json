@@ -1,0 +1,56 @@
+{
+  "claims": [
+    "experiment",
+    "hardware",
+    "integer-check",
+    "model",
+    "mutants",
+    "value-proof"
+  ],
+  "contract": {
+    "de": "Die vier Bytewerte zählen gleiche Massen. Nur wenn a,b ≥ 2 und c,d < 255 und (a−1)(b−1) ≥ (c+1)(d+1), wechselt das Paar.",
+    "en": "The four byte counts describe equal masses. Transfer only if both donors hold at least 2, both recipients are below 255 and (a−1)(b−1) ≥ (c+1)(d+1).",
+    "ja": "等質量の粒子数 a,b,c,d は各8ビット。a,b は各2以上、c,d は各255未満、かつ (a−1)(b−1) ≥ (c+1)(d+1) のときだけ移します。"
+  },
+  "domain": "Heat and diffusion",
+  "editions": {
+    "c99": [
+      "src/api/kernel.h",
+      "src/kernels.c"
+    ],
+    "lean": [
+      "src/api.json"
+    ],
+    "python": [
+      "src/oracle.py",
+      "src/test.py"
+    ]
+  },
+  "id": "lab-p12",
+  "license": {
+    "document": "1a0c9d3a57707de67706df10f8e410c0966a1b2c3df75818b6710a235a2b421a",
+    "draft": false,
+    "patent_grant": false
+  },
+  "limits": {
+    "de": "Lokale Kollision bei gleichen Gewichten. Das Produktkriterium ist hinreichend. Transport zwischen Zellen und allgemeine Relaxation bleiben offen.",
+    "en": "A local collision with equal weights. The product test is sufficient. Streaming and general relaxation dynamics are outside the claim.",
+    "ja": "同一重みの局所衝突則です。積条件は十分条件です。格子間移流や一般の緩和過程は扱いません。"
+  },
+  "name": {
+    "de": "Diskreter H-Satz für vier Richtungen",
+    "en": "A discrete H theorem for four directions",
+    "ja": "4方向衝突の離散 H 定理"
+  },
+  "revision": "1.0.1",
+  "schema": "trism-sheet/1",
+  "scope": "local-only",
+  "status": "sealed",
+  "summary": {
+    "de": "Ein gegenläufiges Paar wechselt an einem Gitterpunkt die Achse. Masse und Impuls bleiben erhalten, H wächst nicht.",
+    "en": "Turn an opposite pair at one site. Check that mass and momentum stay fixed and discrete H cannot increase.",
+    "ja": "1つの格子点で2粒子を直交方向へ移し、質量と運動量を保ったまま H が増えないことを確かめます。"
+  },
+  "tier": "research",
+  "units": "Unsigned word widths in bits. See the interface for argument order."
+}

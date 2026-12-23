@@ -1,0 +1,57 @@
+{
+  "archival_formal_runs": 0,
+  "entries": 6,
+  "key": "M17",
+  "mode": "unsigned values only",
+  "oracle": "516eefaf8eb65a0fbdb41131da09edef681f71637fe1d222962887d102e7320b",
+  "rows": 222855,
+  "source": "0d13f0b233a85431a7fb33bfd681f23ca3c58fff23294f5a1c1c07da20a66494",
+  "tests": {
+    "S58_count": {
+      "bound": "RaceClock.count",
+      "count": 4637,
+      "inputs": "d50018ba0874229ab904d65fde9a7836f5f79991ea16568c77c0b895fe323da5",
+      "results": "4c6efe7cfb3288c893a646a1eb8b53adce18b6e9487008ebae6b091513ae0bcb"
+    },
+    "S58_middle": {
+      "bound": "RaceClock.middle",
+      "count": 4637,
+      "inputs": "d50018ba0874229ab904d65fde9a7836f5f79991ea16568c77c0b895fe323da5",
+      "results": "4db69171b0bc3f36cd6bf1d0cf585f7722badc669dabbb1278ef857fd985e0fb"
+    },
+    "S58_tick": {
+      "bound": "RaceClock.tick",
+      "count": 69648,
+      "inputs": "6f1b17bfdc0b8297035ec6b899586871b5c85c3410834abff903806451fbe630",
+      "results": "58226f54ca1876d017207a143728d143de7ac247a5cf7984f858fa9d529d441d"
+    },
+    "S58_top": {
+      "bound": "RaceClock.top",
+      "count": 69648,
+      "inputs": "6f1b17bfdc0b8297035ec6b899586871b5c85c3410834abff903806451fbe630",
+      "results": "a99ecbddbb56eddb1120fafae2169f94d8b352abe5602989ca64e7e4b854a575"
+    },
+    "S58_turn": {
+      "bound": "RaceClock.turn",
+      "count": 69648,
+      "inputs": "6f1b17bfdc0b8297035ec6b899586871b5c85c3410834abff903806451fbe630",
+      "results": "1b5f8485ae9fff3690d0f72442dce4010ceb3272accbabbd7f421de14cfdb279"
+    },
+    "S58_undo": {
+      "bound": "RaceClock.undo",
+      "count": 4637,
+      "inputs": "d50018ba0874229ab904d65fde9a7836f5f79991ea16568c77c0b895fe323da5",
+      "results": "d1828c7bdb34f29307c79f5f0ccbe967c9b9bd9e4b005de404b63746d91450f4"
+    }
+  },
+  "units": {
+    "S58": {
+      "card": "41bb953def6d5cde8bb35d7ccab94c13793fe4518277a98842d94ae2e7189e74",
+      "constants": 511,
+      "origin": "b944ffedb357cd5556e16bc765627609a3c016d176ab759aa15400490a2c2c36",
+      "receipt": "7798686f883e7e73b8f92160b0a0a17d46689a2b66fae1865d5a0dcfa52fb412",
+      "source": "c6ea5fccf8a0a2ca4848bbe2e23cabc4b0bd17ffd1119a3141761d1b48b62f58",
+      "translation": "0b9df06f573676954f0612355b384fca101cfe52e0ef76b4a749adaf903b0565"
+    }
+  }
+}

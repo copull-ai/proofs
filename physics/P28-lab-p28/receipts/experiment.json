@@ -1,0 +1,9 @@
+{
+  "counts": {
+    "armWord": 1072,
+    "decayWord": 1099,
+    "scaleWord": 1099
+  },
+  "experiment_sha256": "f9693482dd40c183255f19730a7efd0f2de86b453424835b7ef656559d2ab5e9",
+  "host": "C99"
+}

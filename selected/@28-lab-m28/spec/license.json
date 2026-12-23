@@ -1,0 +1,81 @@
+{
+  "attribution": "cite-title-version-and-archive-digest",
+  "box": {
+    "de": [
+      "Unentgeltlich für nichtgewerbliche private und wissenschaftliche Forschung, Lehre, Reproduktion und betriebsinterne Erprobung an Prototypen.",
+      "Bei Weitergabe Lizenz und Urheberrechtsvermerke beilegen. Änderungen kennzeichnen und geänderte Fassungen nur für die erlaubten Zwecke weitergeben. Bei Veröffentlichungen Titel, Version, SHA-256 der ZIP-Datei und Änderungen angeben. Für Exponate siehe Lizenztext.",
+      "Für gewerbliche Nutzung über die Erprobung hinaus, auch im internen Produktivbetrieb, in Produkten und in Diensten für Dritte, ist eine gesonderte Lizenz erforderlich.",
+      "Patente: nur eine urheberrechtliche Lizenz. Eine ausdrückliche oder stillschweigende Patentlizenz ist nicht enthalten. Eine Copyleft-Pflicht besteht nicht.",
+      "Gewähr: keine. Außerhalb der genannten Voraussetzungen und Zahlenbereiche wird nichts zugesagt; es bleibt nur die gesetzlich nicht ausschließbare Haftung."
+    ],
+    "en": [
+      "Free for non-commercial personal and academic research, teaching, replication and internal prototype evaluation by companies.",
+      "Keep the licence and copyright notices on redistribution. Identify changes and share modified versions only for the permitted purposes. Cite title, version, ZIP digest and changes. See the licence for exhibits.",
+      "Commercial use beyond evaluation, including internal production use, products and services for others, requires a separate licence.",
+      "Patents: a copyright licence only. No express or implied patent licence is included. There is no copyleft obligation.",
+      "Warranty: none. Nothing is stated outside the listed hypotheses and number ranges; only liability that cannot be excluded by law remains."
+    ],
+    "ja": [
+      "個人の非営利研究、学術研究、教育、再現検証、企業内の試作評価には無償で利用できます。",
+      "再配布時には許諾文と著作権表示を残し、改変版は同じ目的に限り変更点を明記してください。成果発表時は名称・版・ZIP の SHA-256 と変更点を明記します。展示の引用方法は許諾文に記載しています。",
+      "社内での本番運用、製品への組込み、顧客向けサービスなど、評価を超える商用利用には別途許諾が必要です。",
+      "特許：著作権だけの許諾です。明示または黙示の特許許諾は含みません。コピーレフトの義務もありません。",
+      "保証：無保証です。記載した仮定と数値範囲の外は対象外で、法律上排除できない責任だけが残ります。"
+    ]
+  },
+  "copyleft": false,
+  "grants": {
+    "academic_use": "free",
+    "commercial_embedding": "separate-commercial-licence",
+    "internal_evaluation": "free",
+    "modification": "free-for-permitted-purposes",
+    "redistribution": "complete-copies-and-identified-changes-with-licence"
+  },
+  "header": [
+    "SPDX-License-Identifier: LicenseRef-NatsukiYamaguchi-Academic-NC-1.0",
+    "Copyright (c) 2026 Natsuki Yamaguchi"
+  ],
+  "holder": "Natsuki Yamaguchi",
+  "id": "lab-m28",
+  "licence_class": "academic",
+  "originals": [
+    {
+      "copyright": [
+        "Copyright (c) 2026 Natsuki Yamaguchi"
+      ],
+      "path": "proof/C61.lean",
+      "spdx": "CC-BY-NC-4.0 OR LicenseRef-NatsukiYamaguchi-Academic-NC-1.0"
+    }
+  ],
+  "patent": {
+    "basis": "copyright-only",
+    "grant": "none"
+  },
+  "release": "final",
+  "royalty": "none",
+  "schema": "trism-license/1",
+  "shelves": [
+    "selected",
+    "math",
+    "physics",
+    "education"
+  ],
+  "sidecars": [
+    "proof/C61.lean.license"
+  ],
+  "source_disclosure_obligation": false,
+  "spdx": "LicenseRef-NatsukiYamaguchi-Academic-NC-1.0",
+  "stamped": [
+    "src/api/kernel.h",
+    "src/kernels.c",
+    "src/oracle.py",
+    "src/test.py",
+    "src/wasm/demo.wgsl"
+  ],
+  "text": {
+    "path": "spec/LICENSE.txt",
+    "sha256": "39f8bb1240cf62cd82d678d2e43382e59609933dddad2d5f59e035ab056328df"
+  },
+  "warranty": "as-is-within-stated-hypotheses",
+  "year": 2026
+}

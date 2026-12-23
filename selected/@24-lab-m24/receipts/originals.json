@@ -1,0 +1,79 @@
+{
+  "all_constants": 1087,
+  "axioms": [],
+  "gate_rerun": false,
+  "images": [
+    {
+      "archive_id": 2034,
+      "constants": 507,
+      "entries": {
+        "active": {
+          "constants": 507,
+          "depending": 0,
+          "image": "81fbbb5c0f1cec640c026b8afe89baba863ec52a2378bbe2bed8caacdfdf128e",
+          "theorems": 225
+        },
+        "priority": {
+          "constants": 507,
+          "depending": 0,
+          "image": "37b5435c6ef77b611353d9fb64e3c58e46d706fccbd93653eedd869c9337103c",
+          "theorems": 225
+        }
+      },
+      "name": "proof/B49.lean",
+      "receipt": "5852ab1398e869ed855f16590aed1d8bafba019f5ea8e2ba4ee82da18a422b9d",
+      "roots": [
+        "Frobenius.Transfer.law_execution",
+        "Frobenius.Transfer.step_truth",
+        "Frobenius.Transfer.one_transition"
+      ],
+      "slots": [
+        24
+      ],
+      "source": "e8f37ab1d7462f633f8a01181dca632dcc6e4b3e276079d5ecbf1c0b95b52091",
+      "tag": "B49"
+    },
+    {
+      "archive_id": 2035,
+      "constants": 580,
+      "entries": {
+        "active": {
+          "constants": 580,
+          "depending": 0,
+          "image": "0a03f0bc527a4caf649302ef5e45759c45957a7423bbda749c56a2f177ac1e76",
+          "theorems": 276
+        },
+        "priority": {
+          "constants": 580,
+          "depending": 0,
+          "image": "6f39f3310bc61869b18ae17734e9009fc07b02b7379c5438bcb8f6802a9fac6f",
+          "theorems": 276
+        }
+      },
+      "name": "proof/B50.lean",
+      "receipt": "d9797ddfdd2a33b5ba3b3e41a9f5993cfe13e03fad3db8deb94d33750f4c0968",
+      "roots": [
+        "Frobenius.Transfer.law_execution",
+        "Frobenius.Transfer.Gaps.fast_certificate",
+        "Frobenius.Transfer.Gaps.certify_forward",
+        "Frobenius.Transfer.Gaps.certify_reverse"
+      ],
+      "slots": [
+        24
+      ],
+      "source": "d60cae2c29468917f0875e3c28973822200922c28483c05757d0b92b3b9259fa",
+      "tag": "B50"
+    }
+  ],
+  "imports": 0,
+  "lean": "4.36.0",
+  "number": 24,
+  "readback": "a753f9c3ba65b2fe49733dfeabb215bc187315514f0db2ce01f7dc8f695ec117",
+  "schema": "trism-originals/1",
+  "signal": {
+    "line": 1359,
+    "tag": "B49",
+    "theorem": "law_execution"
+  },
+  "source_table": "039a1b9698b29aaef03e6cc961763bb308e7ed21b6ff99a3a9d26950823c91ad"
+}

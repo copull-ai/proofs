@@ -1,0 +1,169 @@
+{
+  "all_constants": 192,
+  "assertions": [
+    "Project the trial point onto a line. Account separately for the work of the applied impulse and the removed normal component.",
+    "Take unit mass and step, fixed normal n and line n·p=c with d=n·n>0. Project position using c and velocity using zero."
+  ],
+  "axioms": [],
+  "criteria": {
+    "M1": [
+      "Guide.resolve",
+      "Guide.feasible",
+      "Guide.fixes",
+      "Guide.shifted",
+      "Guide.pythagoras",
+      "Guide.closest",
+      "Guide.supply"
+    ],
+    "M2": [
+      "Guide.criterion",
+      "Guide.unique",
+      "Guide.repeated",
+      "Guide.sliding"
+    ],
+    "M3": [
+      "Guide.go"
+    ],
+    "M4": [
+      "Guide.allValid",
+      "Guide.consistent",
+      "Guide.nearestAt",
+      "Guide.transfer",
+      "Guide.account"
+    ],
+    "M5": [
+      "Guide.blendWord",
+      "Guide.mixedWord",
+      "Guide.weightWord"
+    ],
+    "M6": [
+      "Guide.blendRule",
+      "Guide.mixedRule",
+      "Guide.weightRule",
+      "Guide.blendExact",
+      "Guide.mixedExact",
+      "Guide.weightExact",
+      "Guide.pairExact",
+      "Guide.machineExact",
+      "Guide.wordsExact"
+    ],
+    "M7": [
+      "Guide.readValid",
+      "Guide.readDrift",
+      "Guide.readClosest",
+      "Guide.readBalance"
+    ]
+  },
+  "gate_sha256": "99eaad52e787b2b91f5e3fb047ee38f202678ecfe421e1d08e094dd7c4252e13",
+  "independent_review": true,
+  "lean": "4.36.0",
+  "level": "formal",
+  "limits": "Express velocity increments with the current denominator. Multiply that denominator and the numerator of the line constant by d each step. The constraint holds after step one, even from an infeasible start. Curved or moving constraints and general collisions are excluded.",
+  "public_theorems": 85,
+  "roots": [
+    [
+      "Guide.readValid",
+      {
+        "M1": [
+          "Guide.readValid",
+          "Guide.allValid",
+          "Guide.settle",
+          "Guide.feasible"
+        ],
+        "M4": [
+          "Guide.readValid",
+          "Guide.allValid"
+        ],
+        "M5": [
+          "Guide.readValid",
+          "Guide.wordsExact",
+          "Guide.machine",
+          "Guide.weightWord"
+        ],
+        "M6": [
+          "Guide.readValid",
+          "Guide.wordsExact"
+        ]
+      }
+    ],
+    [
+      "Guide.readDrift",
+      {
+        "M1": [
+          "Guide.readDrift",
+          "Guide.consistent",
+          "Guide.drift",
+          "Guide.fixes"
+        ],
+        "M4": [
+          "Guide.readDrift",
+          "Guide.consistent"
+        ],
+        "M5": [
+          "Guide.readDrift",
+          "Guide.wordsExact",
+          "Guide.machine",
+          "Guide.weightWord"
+        ],
+        "M6": [
+          "Guide.readDrift",
+          "Guide.wordsExact"
+        ]
+      }
+    ],
+    [
+      "Guide.readClosest",
+      {
+        "M1": [
+          "Guide.readClosest",
+          "Guide.nearestAt",
+          "Guide.closest"
+        ],
+        "M4": [
+          "Guide.readClosest",
+          "Guide.nearestAt"
+        ],
+        "M5": [
+          "Guide.readClosest",
+          "Guide.wordsExact",
+          "Guide.machine",
+          "Guide.weightWord"
+        ],
+        "M6": [
+          "Guide.readClosest",
+          "Guide.wordsExact"
+        ]
+      }
+    ],
+    [
+      "Guide.readBalance",
+      {
+        "M1": [
+          "Guide.readBalance",
+          "Guide.account",
+          "Guide.transfer",
+          "Guide.pythagoras"
+        ],
+        "M4": [
+          "Guide.readBalance",
+          "Guide.account"
+        ],
+        "M5": [
+          "Guide.readBalance",
+          "Guide.wordsExact",
+          "Guide.machine",
+          "Guide.weightWord"
+        ],
+        "M6": [
+          "Guide.readBalance",
+          "Guide.wordsExact"
+        ]
+      }
+    ]
+  ],
+  "source_sha256": "48fed5ad8d0e41b9622b28092d03a95a5a8fa51a80a7e6aa8a14a22852246fe4",
+  "subjects": {
+    "proof/Guide.lean": "48fed5ad8d0e41b9622b28092d03a95a5a8fa51a80a7e6aa8a14a22852246fe4"
+  },
+  "version": "1"
+}

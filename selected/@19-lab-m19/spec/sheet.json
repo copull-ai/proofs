@@ -1,0 +1,55 @@
+{
+  "claims": [
+    "compiler",
+    "experiment",
+    "image-readback",
+    "reference"
+  ],
+  "contract": {
+    "de": "Ziffern reichen von 0 bis 6. Zulässige Abstände liegen zwischen 2 und 5.",
+    "en": "Digits range from 0 to 6. Allowed distances run from 2 to 5.",
+    "ja": "桁は0から6です。距離の許容域は2から5です。"
+  },
+  "domain": "Coding and recovery",
+  "editions": {
+    "c99": [
+      "src/api/kernel.h",
+      "src/kernels.c"
+    ],
+    "python": [
+      "src/oracle.py",
+      "src/test.py"
+    ],
+    "wasm": [
+      "src/wasm/demo.wasm",
+      "src/wasm/demo.wgsl"
+    ]
+  },
+  "id": "lab-m19",
+  "license": {
+    "document": "1a0c9d3a57707de67706df10f8e410c0966a1b2c3df75818b6710a235a2b421a",
+    "draft": false,
+    "patent_grant": false
+  },
+  "limits": {
+    "de": "Nach einem Überlauf ist die ursprüngliche Ziffernfolge nicht eindeutig rekonstruierbar.",
+    "en": "A wrapped result need not recover the original string uniquely.",
+    "ja": "積和が語幅を超えた後に元の桁列を一意に戻すことはできません。"
+  },
+  "name": {
+    "de": "Shannon-Kapazität · C₇",
+    "en": "Shannon capacity · C₇",
+    "ja": "シャノン容量 · 七角形 C₇"
+  },
+  "revision": "1.2.0",
+  "schema": "trism-sheet/1",
+  "scope": "local-only",
+  "status": "tested",
+  "summary": {
+    "de": "Wird ein Zeichen am eigenen oder nächsten Ort des Siebenerkreises gelesen, fasst ein optimaler fehlerfreier Code bei zwei Nutzungen zehn Nachrichten.",
+    "en": "When a symbol is read at its own or the next position of a seven-cycle, the two-use zero-error code has optimum size ten.",
+    "ja": "各記号が元の位置か次の位置で読まれる通信路で、2回の送信で混同せずに伝えられるメッセージ数は最大10です。"
+  },
+  "tier": "research",
+  "units": "Unsigned word widths in bits. Arithmetic experiment with finite checks."
+}

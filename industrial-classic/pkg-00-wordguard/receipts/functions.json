@@ -1,0 +1,251 @@
+{
+  "checks": {
+    "default": {
+      "cases_per_suite": 6561,
+      "inputs_sha256": "35d0ca555a0018cb5dcf7cbe90f901da25f5d4c8b41be44002e23d0858f590f6",
+      "sanitized": [],
+      "status": "pass",
+      "suites": {
+        "c99": {
+          "output_sha256": "4870f703cca83ab518e6af80640cc6d4d4ee6e5d09e60b486cce41e5f283c63e",
+          "rows": 6561,
+          "scan_checks": 65610,
+          "status": "pass",
+          "wipe_ranges": 32805
+        }
+      }
+    },
+    "sanitizers": {
+      "cases_per_suite": 6561,
+      "inputs_sha256": "35d0ca555a0018cb5dcf7cbe90f901da25f5d4c8b41be44002e23d0858f590f6",
+      "sanitized": [
+        "c99",
+        "cpp20"
+      ],
+      "status": "pass",
+      "suites": {
+        "c99": {
+          "output_sha256": "4870f703cca83ab518e6af80640cc6d4d4ee6e5d09e60b486cce41e5f283c63e",
+          "rows": 6561,
+          "scan_checks": 65610,
+          "status": "pass",
+          "wipe_ranges": 32805
+        },
+        "cpp20": {
+          "output_sha256": "4870f703cca83ab518e6af80640cc6d4d4ee6e5d09e60b486cce41e5f283c63e",
+          "rows": 6561,
+          "scan_checks": 65610,
+          "status": "pass",
+          "wipe_ranges": 32805
+        }
+      }
+    },
+    "stderr_bytes": 0
+  },
+  "environment": {
+    "cc": "GCC 13.3.0",
+    "cpp": "G++ 13.3.0",
+    "hdl": "Icarus Verilog 12.0",
+    "host": "x86-64 Linux",
+    "iec": "MatIEC 0.1 dd35fae5004b5c678a8e31d0afe96fd504f7166b",
+    "node": "24.20.0",
+    "python": "3.12.3",
+    "rust": "rustc 1.98.0 edition 2024"
+  },
+  "limits": [
+    "The hosted drivers use a mathematical oracle. The cases form a finite sample.",
+    "PLC tests compile the translator output on a host. No physical controller or synthesis is involved.",
+    "The optional S-function ran against a local API stand-in for both include modes. Vendor SDK integration is untested.",
+    "The Wasm module uses a private linear memory. Clearing it has no effect on values copied elsewhere."
+  ],
+  "method": {
+    "cartesian_rows": 2401,
+    "control": "Both clear states for each PLC and RTL row.",
+    "encoding": "Eight hexadecimal digits per unsigned word, lowercase, single spaces and a line feed.",
+    "equal_alternative_rows": 855,
+    "equal_input_rows": 1367,
+    "generated_rows": 4096,
+    "generator": "The test program seeds a 32-bit recurrence with 17. It forces regular equality and equal alternatives.",
+    "grid": [
+      0,
+      1,
+      65535,
+      65536,
+      2147483647,
+      2147483648,
+      4294967295
+    ],
+    "guard_words": [
+      "13579bdf",
+      "2468ace0"
+    ],
+    "per_length": "One alias and one directed comparison, one guarded wipe and an additional atomic wipe in Rust.",
+    "prefix_lengths": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "sanitizer": "AddressSanitizer and UndefinedBehaviorSanitizer at -O1 on both C and C++ drivers.",
+    "scalar_input_words": [
+      "a",
+      "b",
+      "x",
+      "y"
+    ],
+    "scalar_output_words": [
+      "mask",
+      "selected",
+      "erased"
+    ],
+    "single_bit_rows": 64
+  },
+  "plc_generated_sha256": {
+    "GLOBALS.h": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "LOCATED_VARIABLES.h": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "POUS.c": "b3b5e3ae91c68dd57f4ce50a4e227e1f425f027df7efd4cdf90b3c681f671cd5",
+    "POUS.h": "4cd24e864c317a392a1f3f58f22ecffa42b284c785740d811a48c2703ee04d88"
+  },
+  "records_sha256": {
+    "all": "2ff9bf99103fc90da7d5175fdf03e241a7af8b048e666fe23f95d1a2d3d0608b",
+    "default": "16f579a9597ccd57e697f4996b58f013735ac175c3bb6a46ae87b464a104946e",
+    "sanitized": "25f89a64fcf6d8704a82c97102fe6e14d32b8b2f2744a8160bbde2d680ba59a4",
+    "stand_in": "3a08c70a21d3a44d6b1372a53ddb20f881f5d44cc6ab8c6fe07e1b3aef6703dc"
+  },
+  "simulator_wrapper": {
+    "api": "local stand-in",
+    "real_runtime": false,
+    "source": "5d51edaeee79ccdc134b8428cbc9a5dc06bd91ef8ee4123681983d70ed9fc34e",
+    "tests": {
+      "host": {
+        "image": "7e52a2c7ad49d87745738d1b75ce7c894c6eb02acad16b6ed46e68cf6ba66b52",
+        "output": "4870f703cca83ab518e6af80640cc6d4d4ee6e5d09e60b486cce41e5f283c63e",
+        "rows": 6561
+      },
+      "other": {
+        "image": "7e52a2c7ad49d87745738d1b75ce7c894c6eb02acad16b6ed46e68cf6ba66b52",
+        "output": "4870f703cca83ab518e6af80640cc6d4d4ee6e5d09e60b486cce41e5f283c63e",
+        "rows": 6561
+      }
+    }
+  },
+  "source_sha256": {
+    "c99/wordguard.c": "e5e8dfdfb6b50b092c2722f3008b63c798ca97fffae008f3cceff5e6775df48f",
+    "c99/wordguard.h": "801eaf1e519c65f98c862518016e51c02327441f4491331fc6865d6dc1dbaa4e",
+    "check.c": "d919c6913e5b6403693d30b88d5fa61d8f05740a4b548e032b6fd5eb7624a53e",
+    "cpp20/wordguard.hpp": "ef641e5b799af6bbd40d9eb86de5498de880a2534e28681435a0a876d3f165d4",
+    "cpp20/wordguardblock.cpp": "5d51edaeee79ccdc134b8428cbc9a5dc06bd91ef8ee4123681983d70ed9fc34e",
+    "plc/check.c": "aa713b7c6f8e7dee156ed26052971349e78ba47ec77652052f7a977d686697ae",
+    "plc/wordguard.st": "95948868004fedcebe896bed306d55513a709f7371e5a93cdcad0044db9acd00",
+    "recheck.py": "405f0fb70ec2946f1438c0d9b3f2803f4723035d9ab8fec171d44e4a41954201",
+    "rtl/check.v": "af5ae321cb8e05567c8485dcf2df3f62f50c4ba2fe14225b5d020a067c8f8280",
+    "rtl/miter.v": "49b0a195afb2fdaf50e7595ae92b7dc8633798078b8995788f196342af2442a7",
+    "rtl/wordguard.v": "7b80b9dc5edfd0b5558738348991082c8d2f1ed5638de5f03ec4fd3c60a13b39",
+    "rust/check.rs": "3517d681abb6e8a33c0d38a18451af87de17c82714fa2b70d4b2fa43086a1208",
+    "rust/wordguard.rs": "d0aef04ed8cb86c7de025348afcc9c0a13451a7577dc5a496dce723b9ec9c415",
+    "stores.py": "696d65d97b85123cd86ceef103b799e96a54a1e9423373676719d01589c8c9e6",
+    "test.py": "aa30c383f8d5dce1f1a95335143124cd472e5bd3fb64ac0a6960ea6a6f9d728a",
+    "wasm/build.py": "01c4092d75c12f8c4b14091aed63d7ff79f6a29d0c05428be0d190b390c81f88",
+    "wasm/check.mjs": "606026ceb2b41a00beb4bf0208165b9cd1782148fb207a07b5cb77480a2ebe49",
+    "wasm/wordguard.mjs": "fbf0b08ace93c1ffbca098f4e392abb27e57f64969736e8360fb42e8a91075a5",
+    "wasm/wordguard.wasm": "ccc64089fbf20b3f778c847323f9027532289316ebf5189f9720478b28f69555"
+  },
+  "values": {
+    "cases_per_suite": 6561,
+    "inputs_sha256": "35d0ca555a0018cb5dcf7cbe90f901da25f5d4c8b41be44002e23d0858f590f6",
+    "sanitized": [],
+    "status": "pass",
+    "suites": {
+      "c99": {
+        "output_sha256": "4870f703cca83ab518e6af80640cc6d4d4ee6e5d09e60b486cce41e5f283c63e",
+        "rows": 6561,
+        "scan_checks": 65610,
+        "status": "pass",
+        "wipe_ranges": 32805
+      },
+      "cpp20": {
+        "output_sha256": "4870f703cca83ab518e6af80640cc6d4d4ee6e5d09e60b486cce41e5f283c63e",
+        "rows": 6561,
+        "scan_checks": 65610,
+        "status": "pass",
+        "wipe_ranges": 32805
+      },
+      "plc": {
+        "clear_checks": 13122,
+        "output_sha256": "4870f703cca83ab518e6af80640cc6d4d4ee6e5d09e60b486cce41e5f283c63e",
+        "rows": 6561,
+        "status": "pass"
+      },
+      "rtl": {
+        "clear_checks": 13122,
+        "output_sha256": "4870f703cca83ab518e6af80640cc6d4d4ee6e5d09e60b486cce41e5f283c63e",
+        "rows": 6561,
+        "status": "pass"
+      },
+      "rust": {
+        "atomic_wipe_ranges": 32805,
+        "output_sha256": "4870f703cca83ab518e6af80640cc6d4d4ee6e5d09e60b486cce41e5f283c63e",
+        "rows": 6561,
+        "scan_checks": 65610,
+        "status": "pass",
+        "wipe_ranges": 32805
+      },
+      "wasm": {
+        "output_sha256": "4870f703cca83ab518e6af80640cc6d4d4ee6e5d09e60b486cce41e5f283c63e",
+        "rows": 6561,
+        "scan_checks": 65610,
+        "status": "pass",
+        "wipe_ranges": 32805
+      }
+    }
+  },
+  "wasm": {
+    "build_source_sha256": "01c4092d75c12f8c4b14091aed63d7ff79f6a29d0c05428be0d190b390c81f88",
+    "builds": 2,
+    "bytes": 695,
+    "compiler": "Clang 23.1.1 and LLD 23.1.1",
+    "exports": [
+      {
+        "kind": "memory",
+        "name": "memory"
+      },
+      {
+        "kind": "function",
+        "name": "wg_equal_mask"
+      },
+      {
+        "kind": "function",
+        "name": "wg_choose"
+      },
+      {
+        "kind": "function",
+        "name": "wg_erase_word"
+      },
+      {
+        "kind": "function",
+        "name": "wg_scan"
+      },
+      {
+        "kind": "function",
+        "name": "wg_wipe"
+      },
+      {
+        "kind": "global",
+        "name": "__heap_base"
+      }
+    ],
+    "extra_test_sha256": "c87b2712b463d4267fc331aebe3a44affb005c123df7b7924f415449b6d6abaa",
+    "fixed_linear_memory_bytes": 131072,
+    "full_wipe_readbacks": 16384,
+    "heap_base": 65536,
+    "imports": 0,
+    "long_scans": 20,
+    "module_sha256": "ccc64089fbf20b3f778c847323f9027532289316ebf5189f9720478b28f69555",
+    "opt": "-O2",
+    "record_sha256": "b1379956ef7cd8d074c4dca4721383c518ddde86e6cc25e2403f6b653c97795c",
+    "source_sha256": "e5e8dfdfb6b50b092c2722f3008b63c798ca97fffae008f3cceff5e6775df48f",
+    "status": "pass",
+    "workspace_words": 16384
+  }
+}

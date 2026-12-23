@@ -1,0 +1,78 @@
+{
+  "all_constants": 1090,
+  "axioms": [],
+  "gate_rerun": false,
+  "images": [
+    {
+      "archive_id": 2038,
+      "constants": 451,
+      "entries": {
+        "active": {
+          "constants": 451,
+          "depending": 0,
+          "image": "ce7472c4b9e45b8bf22a01032b394c9fe8559adcb98fe622d12f77849a47adb0",
+          "theorems": 211
+        },
+        "priority": {
+          "constants": 451,
+          "depending": 0,
+          "image": "38e159e50851f5c14ef79c99918b915bc16f0dc1a924ed951bc249e9da6361ab",
+          "theorems": 211
+        }
+      },
+      "name": "proof/B53.lean",
+      "receipt": "13b77754205a52c94809011240fb0154814695c104b967f82e8ab69df186cbae",
+      "roots": [
+        "TwinLink.motion_law",
+        "TwinLink.board_actuation",
+        "TwinLink.network_certificate"
+      ],
+      "slots": [
+        3
+      ],
+      "source": "f3083931083c7b2b5456766b88d0c8ec860c748f135fa0d72faa393a87ea041f",
+      "tag": "B53"
+    },
+    {
+      "archive_id": 2039,
+      "constants": 639,
+      "entries": {
+        "active": {
+          "constants": 639,
+          "depending": 0,
+          "image": "7e6f4fb136187265f75b17ac697ae1d959060d34e6bdf65b069b296d99d05662",
+          "theorems": 313
+        },
+        "priority": {
+          "constants": 639,
+          "depending": 0,
+          "image": "daad21fe23b4ab1563ea6d4f70cb2a7c298d2de1e842fa5cda9e5686806b0499",
+          "theorems": 313
+        }
+      },
+      "name": "proof/B54.lean",
+      "receipt": "b924596c213e749c34f451d9b818827772f865477785f31933926e46daf977d8",
+      "roots": [
+        "SingleMeter.sweep_certificate",
+        "SingleMeter.plan_iff",
+        "SingleMeter.exchanged_network"
+      ],
+      "slots": [
+        3
+      ],
+      "source": "702135ea1cc0678e0dde0cb86bba305b54b848d9bc5c6de6c14091a782cdea62",
+      "tag": "B54"
+    }
+  ],
+  "imports": 0,
+  "lean": "4.36.0",
+  "number": 3,
+  "readback": "a753f9c3ba65b2fe49733dfeabb215bc187315514f0db2ce01f7dc8f695ec117",
+  "schema": "trism-originals/1",
+  "signal": {
+    "line": 1281,
+    "tag": "B53",
+    "theorem": "board_actuation"
+  },
+  "source_table": "039a1b9698b29aaef03e6cc961763bb308e7ed21b6ff99a3a9d26950823c91ad"
+}

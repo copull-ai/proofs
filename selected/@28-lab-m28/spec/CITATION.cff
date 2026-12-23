@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+type: software
+message: "Please cite the statement, source digest and version used in your work."
+title: "IMO 1988 · P6 · Why the quotient is a square"
+version: "1.2.0"
+authors:
+  - family-names: "Yamaguchi"
+    given-names: "Natsuki"
+identifiers:
+  - type: other
+    value: "swh:1:cnt:d007f770e8513fe25ec806e086004e421782ffc5"
+    description: "proof/C61.lean content identifier"
+abstract: "PRIORITY & PROVENANCE SEAL\nInternational Mathematical Olympiad · Vieta jumping\nTier IV / Classics and IMO\nIf ab+1 divides a²+b² for positive integers a and b, the quotient is a square. Vieta jumping replaces a solution by a smaller one.\nThe characterization of inputs halting at 33 steps applies to the 64-bit machine only.\nTiers describe the mathematics. World priority, current open status and external library coverage have not been established.\nLean 4.36.0 / axioms = [] / 0 imports\nUTC is the local receipt file’s modification time. The old receipt contains no export hash. The digest comes from a separate saved module of the same source, read later. No external timestamp or deposit is asserted.\nproof/C61.lean\nSHA-256 14347ac52507a5af875397577e820e3255f5f42441fa18a1825ef508047393e6\nswh:1:cnt:d007f770e8513fe25ec806e086004e421782ffc5\nReceipt 2026-12-13T13:20:38.787931Z / SHA-256 a09223a57536ebdad2d0128293ae69d264b01cb3c8890f0ee1e0cb61ecaf979f\nHistoric export.ndjson SHA-256 unavailable\nReference image SHA-256 558e289c5d584745bf0682dc6a248a3200746f2059e55ec9f4e2d107f4e541ad\nReadback image SHA-256 85e909444a5b69ed9df7f8d5161bb2614cae0f57313f3203f98f963c0da92e7d\nSaved-image readback 2026-12-22T06:32:22.320424Z / export.ndjson SHA-256 1c9ff03b43f16910be8aca820ec27cf57daa96186bf8429a04a75deea90ada2a\nVietaJumping.imo1988p6\ntheorem imo1988p6 (a b : Nat) (_ha : 0<a) (_hb : 0<b)\n    (divides : a*b+1 ∣ a^2+b^2) : ∃ t, (a^2+b^2)/(a*b+1)=t^2\nVietaEngine.word_maximum\ntheorem word_maximum (k a b : UInt64) :\n    (∃ t, Halt k (a,b) 33 t) ↔\n      k.toNat=4 ∧ decodePair (a,b)=(4322235651404355330,16130803053326616712)"
+keywords:
+  - "Lean 4.36.0"
+  - "formal proof"
+  - "axioms = []"
+  - "lab-m28"

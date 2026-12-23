@@ -1,0 +1,78 @@
+{
+  "all_constants": 35,
+  "assertions": [
+    "One call moves at most one count in the direction of the target when permitted.",
+    "With fixed target and both directions enabled the first arrival occurs at the initial distance.",
+    "Every finite feedback trace agrees with the natural number model for all word inputs."
+  ],
+  "axioms": [],
+  "criteria": {
+    "M1": [
+      "Ramp.preserve"
+    ],
+    "M2": [
+      "Ramp.arrival",
+      "Ramp.settled",
+      "Ramp.distinguish"
+    ],
+    "M3": [
+      "Ramp.advance"
+    ],
+    "M4": [
+      "Ramp.envelope",
+      "Ramp.travel",
+      "Ramp.unitBound",
+      "Ramp.bracket"
+    ],
+    "M5": [
+      "Ramp.word"
+    ],
+    "M6": [
+      "Ramp.wordValue"
+    ],
+    "M7": [
+      "Ramp.exactTrace"
+    ]
+  },
+  "gate_sha256": "2d86fdfa8782f2b01a420d76ca5a5ddaca14c205aac606bb2e538cc288a566ba",
+  "independent_review": true,
+  "lean": "4.36.0",
+  "level": "formal",
+  "limits": "The theorem addresses values at update indices. Timing, execution on a board, and the controlled system require separate assessment.",
+  "public_theorems": 14,
+  "roots": [
+    [
+      "Ramp.exactTrace",
+      {
+        "M1": [
+          "Ramp.exactTrace",
+          "Ramp.coded",
+          "Ramp.envelope",
+          "Ramp.bracket",
+          "Ramp.preserve"
+        ],
+        "M4": [
+          "Ramp.exactTrace",
+          "Ramp.coded",
+          "Ramp.envelope"
+        ],
+        "M5": [
+          "Ramp.exactTrace",
+          "Ramp.feed",
+          "Ramp.feed._f",
+          "Ramp.word"
+        ],
+        "M6": [
+          "Ramp.exactTrace",
+          "Ramp.encodedTrace",
+          "Ramp.wordValue"
+        ]
+      }
+    ]
+  ],
+  "source_sha256": "4378115e6bfc01a863bc59a45f45f5e8068cb0a7bb694414b9af80bde0e1dd89",
+  "subjects": {
+    "proof/Ramp.lean": "4378115e6bfc01a863bc59a45f45f5e8068cb0a7bb694414b9af80bde0e1dd89"
+  },
+  "version": "1"
+}

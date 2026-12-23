@@ -1,0 +1,9 @@
+{
+  "counts": {
+    "C66_lcmBothWord": 1068,
+    "C66_lcmEvenWord": 1044,
+    "C66_lcmUpperWord": 1069
+  },
+  "experiment_sha256": "500df57f4f4b93bafb9aa145ff346d2602cefe5ab7158e3a4888658d62f54ffd",
+  "host": "C99"
+}

@@ -1,0 +1,56 @@
+{
+  "claims": [
+    "experiment",
+    "hardware",
+    "integer-check",
+    "model",
+    "mutants",
+    "value-proof"
+  ],
+  "contract": {
+    "de": "Eindimensionales ideales Gas mit Isentropenexponent 2. Positive Dichte und Anströmgeschwindigkeit im selben Ruhesystem. Speichere den vierfachen Druck.",
+    "en": "Use a one-dimensional ideal gas with heat-capacity ratio 2, positive density and inflow speed in a single stationary frame. Store four times the pressure.",
+    "ja": "比熱比2の一次元理想気体。同じ静止座標で正の密度と流入速度を使い、圧力を4倍して格納します。"
+  },
+  "domain": "Conservation laws",
+  "editions": {
+    "c99": [
+      "src/api/kernel.h",
+      "src/kernels.c"
+    ],
+    "lean": [
+      "src/api.json"
+    ],
+    "python": [
+      "src/oracle.py",
+      "src/test.py"
+    ]
+  },
+  "id": "lab-p06",
+  "license": {
+    "document": "1a0c9d3a57707de67706df10f8e410c0966a1b2c3df75818b6710a235a2b421a",
+    "draft": false,
+    "patent_grant": false
+  },
+  "limits": {
+    "de": "Ein positiver gemeinsamer Massenfluss ist nötig. Ein Bezugssystemwechsel oder die Entstehung eines Stoßes wird nicht geprüft.",
+    "en": "A common positive mass flux is required. This test neither changes frames nor predicts shock formation.",
+    "ja": "正の共通質量流束が必要です。異なる座標系を継いだり衝撃波の発生を予測したりはしません。"
+  },
+  "name": {
+    "de": "Richtung einer stationären Stoßwelle",
+    "en": "Direction of a stationary shock",
+    "ja": "静止衝撃波の向き"
+  },
+  "revision": "1.0.3",
+  "schema": "trism-sheet/1",
+  "scope": "local-only",
+  "status": "sealed",
+  "summary": {
+    "de": "Kehre ein Stoßpaar um. Die drei Flüsse bleiben gleich, die Entropiebedingung trennt beide Richtungen.",
+    "en": "Reverse a shock pair. Its three fluxes still match, yet the entropy test distinguishes the directions.",
+    "ja": "三つの流束が等しくても逆向きの対はエントロピー条件で棄却できます。"
+  },
+  "tier": "research",
+  "units": "Unsigned word widths in bits. See the interface for argument order."
+}

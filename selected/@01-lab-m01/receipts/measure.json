@@ -1,0 +1,193 @@
+{
+  "c_sha256": "532a027d4973983ad67101aaec51ff0980c71748b5a845157535330eb2d5a27c",
+  "compiled": {
+    "O0": {
+      "asan_ubsan": true,
+      "disassembly_sha256": "7f8e37e94150507135b2304b85a9b31d75d124a317782505edc87791c2a8a77e",
+      "elf_sha256": "4a8a3b64fdd12a0e72cdca67c78ffb9775c6debdb82e0e08fa400878b623ffce",
+      "frames": {
+        "lesson_r70_changes": {
+          "bytes": 32,
+          "chain": [
+            "lesson_r70_changes"
+          ]
+        },
+        "lesson_r70_gap": {
+          "bytes": 32,
+          "chain": [
+            "lesson_r70_gap"
+          ]
+        },
+        "lesson_r70_ready": {
+          "bytes": 24,
+          "chain": [
+            "lesson_r70_ready"
+          ]
+        },
+        "lesson_r70_spend": {
+          "bytes": 32,
+          "chain": [
+            "lesson_r70_spend"
+          ]
+        }
+      },
+      "rom": 144,
+      "sections": {
+        ".comment": 45,
+        ".note.gnu.property": 32,
+        ".text": 144
+      },
+      "stack": 32,
+      "tests": 83559
+    },
+    "O2": {
+      "asan_ubsan": true,
+      "disassembly_sha256": "49c934b5541ac415eef285a21cc34a1bbd66834037ead5649122c0be45a68e29",
+      "elf_sha256": "8513c1d1a9e0002e292c4acaedb5ffea3a9ab5733542acfb6afd83a9d1ce59fa",
+      "frames": {
+        "lesson_r70_changes": {
+          "bytes": 8,
+          "chain": [
+            "lesson_r70_changes"
+          ]
+        },
+        "lesson_r70_gap": {
+          "bytes": 8,
+          "chain": [
+            "lesson_r70_gap"
+          ]
+        },
+        "lesson_r70_ready": {
+          "bytes": 8,
+          "chain": [
+            "lesson_r70_ready"
+          ]
+        },
+        "lesson_r70_spend": {
+          "bytes": 8,
+          "chain": [
+            "lesson_r70_spend"
+          ]
+        }
+      },
+      "rom": 72,
+      "sections": {
+        ".comment": 45,
+        ".note.gnu.property": 32,
+        ".text": 72
+      },
+      "stack": 8,
+      "tests": 83559
+    },
+    "O3": {
+      "asan_ubsan": true,
+      "disassembly_sha256": "49c934b5541ac415eef285a21cc34a1bbd66834037ead5649122c0be45a68e29",
+      "elf_sha256": "8513c1d1a9e0002e292c4acaedb5ffea3a9ab5733542acfb6afd83a9d1ce59fa",
+      "frames": {
+        "lesson_r70_changes": {
+          "bytes": 8,
+          "chain": [
+            "lesson_r70_changes"
+          ]
+        },
+        "lesson_r70_gap": {
+          "bytes": 8,
+          "chain": [
+            "lesson_r70_gap"
+          ]
+        },
+        "lesson_r70_ready": {
+          "bytes": 8,
+          "chain": [
+            "lesson_r70_ready"
+          ]
+        },
+        "lesson_r70_spend": {
+          "bytes": 8,
+          "chain": [
+            "lesson_r70_spend"
+          ]
+        }
+      },
+      "rom": 72,
+      "sections": {
+        ".comment": 45,
+        ".note.gnu.property": 32,
+        ".text": 72
+      },
+      "stack": 8,
+      "tests": 83559
+    },
+    "Os": {
+      "asan_ubsan": true,
+      "disassembly_sha256": "aa5b173cedc4fec92b596b37666e2b13d0471f1733df872939b34055eef7ef69",
+      "elf_sha256": "d411012fa595e6e56b3c416537fc7f1e91b07a740c799102fa7c115577d7342d",
+      "frames": {
+        "lesson_r70_changes": {
+          "bytes": 8,
+          "chain": [
+            "lesson_r70_changes"
+          ]
+        },
+        "lesson_r70_gap": {
+          "bytes": 8,
+          "chain": [
+            "lesson_r70_gap"
+          ]
+        },
+        "lesson_r70_ready": {
+          "bytes": 8,
+          "chain": [
+            "lesson_r70_ready"
+          ]
+        },
+        "lesson_r70_spend": {
+          "bytes": 8,
+          "chain": [
+            "lesson_r70_spend"
+          ]
+        }
+      },
+      "rom": 58,
+      "sections": {
+        ".comment": 45,
+        ".note.gnu.property": 32,
+        ".text": 58
+      },
+      "stack": 8,
+      "tests": 83559
+    }
+  },
+  "flags": [
+    "-ffreestanding",
+    "-std=c99",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-fno-builtin",
+    "-fno-ipa-icf",
+    "-fno-stack-protector",
+    "-fno-jump-tables",
+    "-fno-asynchronous-unwind-tables",
+    "-fstack-usage",
+    "-mno-red-zone",
+    "-include",
+    "api.h",
+    "-c",
+    "unit.c",
+    "-o",
+    "unit.o"
+  ],
+  "gcc": "13.3.0",
+  "measure": "Whole text and constant storage. Largest call path, including return address. No interrupts or hardware timing.",
+  "reference_sha256": "d03136f7622f77ef11899cdaa4934e2cfdf1b711ed1d2a45eea25918665be8ae",
+  "samples_sha256": {
+    "R70_changes.dat": "a81008f0cd14f5dbca3ebaed50fca355936002595e9064612f934d5bba5e6ecc",
+    "R70_gap.dat": "353a2840644c8e90d7690c7e1395199c41968b77f2bf31f8c9e016cd417268c7",
+    "R70_ready.dat": "b3b0fad901c1a06ad0c78271ef9e8fadfa1602502484df4862b039c3dba017fa",
+    "R70_spend.dat": "8a07588bd762fcc4c3c99c2625350782ae0c10d333a6fed47be670dc7e5c622c"
+  },
+  "target": "x86_64-linux-gnu",
+  "version": "1",
+  "worksheet": "M01"
+}

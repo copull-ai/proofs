@@ -1,0 +1,47 @@
+{
+  "all_constants": 373,
+  "axioms": [],
+  "gate_rerun": false,
+  "images": [
+    {
+      "archive_id": 2065,
+      "constants": 373,
+      "entries": {
+        "active": {
+          "constants": 373,
+          "depending": 0,
+          "image": "d73876d35e3e5c0a39c1c635b95b9ac77e62a29c371b40aaef0bd8d978ebcf92",
+          "theorems": 209
+        },
+        "priority": {
+          "constants": 373,
+          "depending": 0,
+          "image": "c86dd53d3bff9211ba257edf6957d6e857ba0b350bbe8e65cae5e5217acbf3be",
+          "theorems": 209
+        }
+      },
+      "name": "proof/S57.lean",
+      "receipt": "08d6e91548c517b9d516ebabfe7e061e993fc4bcbe5783cd18b01d875a5ef879",
+      "roots": [
+        "PhaseWitness.restore_all",
+        "PhaseWitness.integrated_machine"
+      ],
+      "slots": [
+        12
+      ],
+      "source": "f977731ef8fb55ea699ee0f8973d0270270cd1bc2f950851e9647baff219e665",
+      "tag": "S57"
+    }
+  ],
+  "imports": 0,
+  "lean": "4.36.0",
+  "number": 12,
+  "readback": "a753f9c3ba65b2fe49733dfeabb215bc187315514f0db2ce01f7dc8f695ec117",
+  "schema": "trism-originals/1",
+  "signal": {
+    "line": 627,
+    "tag": "S57",
+    "theorem": "restore_all"
+  },
+  "source_table": "039a1b9698b29aaef03e6cc961763bb308e7ed21b6ff99a3a9d26950823c91ad"
+}

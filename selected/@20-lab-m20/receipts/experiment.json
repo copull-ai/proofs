@@ -1,0 +1,8 @@
+{
+  "counts": {
+    "R65_cut": 1069,
+    "R65_recover": 1043
+  },
+  "experiment_sha256": "4ee0055c618b12b080ea9d6361489f62ca20c22dc8bf68282b01de9100f43e52",
+  "host": "C99"
+}

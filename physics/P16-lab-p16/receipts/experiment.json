@@ -1,0 +1,9 @@
+{
+  "counts": {
+    "kickWord": 1072,
+    "scaleWord": 1072,
+    "stableWord": 1071
+  },
+  "experiment_sha256": "5d18c60d2b46729a465323c68b4261471d72f4ec0ce8fd04ecf7e1328e145f8c",
+  "host": "C99"
+}

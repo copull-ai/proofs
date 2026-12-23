@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+type: software
+message: "Please cite the statement, source digest and version used in your work."
+title: "Pell · Brahmagupta · An infinite orbit in a finite register"
+version: "1.2.0"
+authors:
+  - family-names: "Yamaguchi"
+    given-names: "Natsuki"
+identifiers:
+  - type: other
+    value: "swh:1:cnt:fe89a8a679979a707474761b2ecd057cf8b5940a"
+    description: "proof/C58.lean content identifier"
+abstract: "PRIORITY & PROVENANCE SEAL\nPell equation · Integral orbits\nTier IV / Classics and IMO\nFor a nonsquare natural number D, the equation x²−Dy² = 1 admits solutions with positive y and arbitrarily large x.\nFor the given update with D = 2 the machine is halted after 25 steps have been exceeded, although solutions still exist.\nTiers describe the mathematics. World priority, current open status and external library coverage have not been established.\nLean 4.36.0 / axioms = [] / 0 imports\nUTC is the local receipt file’s modification time. The old receipt contains no export hash. The digest comes from a separate saved module of the same source, read later. No external timestamp or deposit is asserted.\nproof/C58.lean\nSHA-256 098d78c3ed67eb326061649bc2879fa21de0b424dd99ca41c5a0794090c637f4\nswh:1:cnt:fe89a8a679979a707474761b2ecd057cf8b5940a\nReceipt 2026-12-13T11:55:04.991646Z / SHA-256 7d8c0ec46c263c2fcd356de897a397c6ec2c093992c49c343989f526ceb56e82\nHistoric export.ndjson SHA-256 unavailable\nReference image SHA-256 d599d6c147ffa50daba1cf7b26ef5881dd7ad152ab7764bc8884dec47adeccc5\nReadback image SHA-256 05b45b2b9bbdb081c0c015f3bebb5321a0e5a4a6ada22ff95bed9c2e43b5ffd5\nSaved-image readback 2026-12-22T06:32:19.466449Z / export.ndjson SHA-256 24625ee7004615ff109d54e656d76af55fc7dae8b31ff8b51255fafea0017506\nPell.infinitude\ntheorem infinitude {D : Nat} (ns : ∀ k : Nat,D≠k^2) (N : Nat) :\n    ∃ x y : Nat, N<x ∧ 0<y ∧ x^2=D*y^2+1\nPellReserve.infinite_but_stopped\ntheorem infinite_but_stopped (n : Nat) (h : 25<n) :\n    (∃ x y : Int, n<x ∧ 0<y ∧ Pell.norm 2 x y=1) ∧\n    (run 2 two start n).1=0 ∧ readPoint (run 2 two start n).2 ≠ orbit n ∧\n    energy 2 (readPoint (run 2 two start n).2)=1"
+keywords:
+  - "Lean 4.36.0"
+  - "formal proof"
+  - "axioms = []"
+  - "lab-m27"

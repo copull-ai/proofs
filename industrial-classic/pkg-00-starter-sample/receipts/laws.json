@@ -1,0 +1,118 @@
+{
+  "dependency_check": {
+    "components": 1,
+    "joint": [
+      "M4",
+      "M6"
+    ],
+    "measurement_sha256": "fa6639db99227d9acbcaf791ed7c8514622af43b629e4832a22cdec2fbe2efd6",
+    "root": "Ramp.exactTrace"
+  },
+  "negative_tests": {
+    "cases": [
+      "low_equal",
+      "high_equal",
+      "low_arrive",
+      "high_arrive",
+      "unsigned_rise",
+      "unsigned_fall",
+      "signed_rise",
+      "signed_fall",
+      "veto_rise",
+      "veto_fall",
+      "early",
+      "settle",
+      "initial",
+      "turn"
+    ],
+    "control_equalities": 14,
+    "measurement_sha256": "ea9b0649de9544372bcc91a77b0735816a18cdc622fc3778750576703ee1509e",
+    "method": "Each control was checked against the prepared image. Changing its expected natural value by either one-count offset failed reflexivity. Ten single-step comparisons add a common unit to allow both changes at the rails. Four trajectory checks use positive interior values.",
+    "offsets": [
+      -1,
+      1
+    ],
+    "rejected_shifts": 28
+  },
+  "operating_limits": {
+    "arithmetic": "A rise is selected only below a larger representable target. A fall is selected only above a smaller representable target. Truncation of an unselected RTL candidate cannot affect the two-state result.",
+    "carried_bits": 32,
+    "environment": "No actuator, real-time clock, physical safety or plant stability model is assumed.",
+    "input_bits_per_word": 32,
+    "input_words": 4,
+    "minimum_states": 4294967296,
+    "output_bits": 32,
+    "reserved_codes": 0,
+    "reverse": "The prior state and command sequence generally cannot be recovered. With target 1 and both permissions enabled, states 0, 1 and 2 all produce 1.",
+    "signed": "The tested signed adapter uses a bias of 2147483648. The proved state and inputs are unsigned. The Python oracle uses unbounded integers for the projection.",
+    "state": "Arbitrary initial words are permitted. With both directions disabled the next result returns the previous word. Thus every pair of starting words must be distinguishable. Carrying the result is sufficient for all future calls.",
+    "time": "The target and permissions are available at the update. The caller supplies the order of updates. No time register or elapsed-time estimate is used.",
+    "unallocated_codes": 0
+  },
+  "preflight": {
+    "constants_with_axioms": 0,
+    "image_sha256": "7ef4ef898b0f092ec673925fc6521d5a4c135f6dd60e1023903239b2aa7942d1",
+    "lean": "4.36.0",
+    "ledger_sha256": "7c92dc6be24252202867af1d1ec72b2fb6aa397bebd458af47e204942642e966",
+    "module_constants": 35,
+    "private_theorems": 6,
+    "public_closure_declarations": 457,
+    "public_closure_permitted_axioms": [],
+    "public_closure_smoke_test": "pass",
+    "public_theorems": 14,
+    "scope": "The all-constant ledger includes definitions and generated declarations. A separate external kernel checked the public theorem dependency closure. This preparation summary does not certify the final gate."
+  },
+  "proof_source_sha256": "4378115e6bfc01a863bc59a45f45f5e8068cb0a7bb694414b9af80bde0e1dd89",
+  "properties": {
+    "M1": {
+      "declarations": [
+        "Ramp.preserve"
+      ],
+      "statement": "For an arbitrary type, a step stays inside any interval containing both the state and target. The proof assumes a transitive non-strict relation, decidable strict comparison and explicit upper and lower step bounds."
+    },
+    "M2": {
+      "declarations": [
+        "Ramp.arrival",
+        "Ramp.settled",
+        "Ramp.distinguish"
+      ],
+      "statement": "One-step arrival is characterized exactly. For a fixed target and both permits enabled, arrival by call n is equivalent to an initial distance of at most n. The all-zero command distinguishes every pair of distinct states."
+    },
+    "M3": {
+      "declarations": [
+        "Ramp.advance"
+      ],
+      "statement": "The recurrence accepts any initial natural number and any sequences of natural targets and Boolean permissions, including time zero."
+    },
+    "M4": {
+      "declarations": [
+        "Ramp.envelope",
+        "Ramp.travel",
+        "Ramp.unitBound",
+        "Ramp.bracket"
+      ],
+      "statement": "Each step moves by at most one. Across n calls starting at any index, the absolute displacement is at most n. Any interval containing the start and all targets used so far also contains the current value."
+    },
+    "M5": {
+      "declarations": [
+        "Ramp.word",
+        "Ramp.wordBody"
+      ],
+      "statement": "Four scalar UInt32 inputs give one UInt32 result. Strict comparisons guard addition and subtraction. The branch definition is checked by reflexivity."
+    },
+    "M6": {
+      "declarations": [
+        "Ramp.wordValue"
+      ],
+      "statement": "For every four-word input the decoded result equals the natural-number step. Equal-to-zero permissions are disabled."
+    },
+    "M7": {
+      "declarations": [
+        "Ramp.exactTrace",
+        "Ramp.encodedTrace"
+      ],
+      "statement": "The prefix interval bound keeps every natural state between 0 and 4294967295. This permits exact re-encoding throughout the induction that connects the word update with the natural recurrence for every call count."
+    }
+  },
+  "schema": "ramp-laws/1"
+}

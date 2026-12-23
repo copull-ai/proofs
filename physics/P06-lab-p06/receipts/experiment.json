@@ -1,0 +1,11 @@
+{
+  "counts": {
+    "entropyWord": 1122,
+    "heatWord": 1074,
+    "massWord": 1073,
+    "powerWord": 1100,
+    "thrustWord": 1100
+  },
+  "experiment_sha256": "d210a5ce92b9fcd44e221e6804f2c0715ce1fe24c8128be1d651b93d22571727",
+  "host": "C99"
+}

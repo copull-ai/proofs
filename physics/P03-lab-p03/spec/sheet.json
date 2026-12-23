@@ -1,0 +1,56 @@
+{
+  "claims": [
+    "experiment",
+    "hardware",
+    "integer-check",
+    "model",
+    "mutants",
+    "value-proof"
+  ],
+  "contract": {
+    "de": "Auf dem gerichteten Dreieck mit Einheitsgewichten beträgt die Projektion je Kante S/3 mit S=x+y+z. Der Rest steht senkrecht zu jedem divergenzfreien Testfluss.",
+    "en": "On a directed three-cycle with unit weights, the projection is S/3 on each edge for S=x+y+z. The residual is orthogonal to every divergence-free test flow.",
+    "ja": "単位重みの有向三閉路を使います。S=x+y+z とすると射影は各辺で S/3。残差は無発散のどの試験流とも直交します。"
+  },
+  "domain": "Incompressible flow",
+  "editions": {
+    "c99": [
+      "src/api/kernel.h",
+      "src/kernels.c"
+    ],
+    "lean": [
+      "src/api.json"
+    ],
+    "python": [
+      "src/oracle.py",
+      "src/test.py"
+    ]
+  },
+  "id": "lab-p03",
+  "license": {
+    "document": "1a0c9d3a57707de67706df10f8e410c0966a1b2c3df75818b6710a235a2b421a",
+    "draft": false,
+    "patent_grant": false
+  },
+  "limits": {
+    "de": "Ausgegeben wird der Zähler. Der Druck ist bis auf eine additive Konstante bestimmt. Andere Gebiete und Randbedingungen sind nicht abgedeckt.",
+    "en": "Entries return numerators. Pressure is free up to an additive constant. Other domains and boundary conditions are outside the construction.",
+    "ja": "返すのは分子です。圧力には定数の自由度があり、一般領域や別の境界条件への解法は含まれません。"
+  },
+  "name": {
+    "de": "Divergenzfreie Projektion auf einem Dreieck",
+    "en": "A divergence-free projection on a triangle",
+    "ja": "三辺の無発散射影"
+  },
+  "revision": "1.0.3",
+  "schema": "trism-sheet/1",
+  "scope": "local-only",
+  "status": "sealed",
+  "summary": {
+    "de": "Drei Kantenwerte erhalten einen gemeinsamen Zähler. Druckgradient und Orthogonalität werden ganzzahlig geprüft.",
+    "en": "Project three edge values using a common numerator. Check the pressure gradient and orthogonality using integers.",
+    "ja": "三つの辺の値を同じ和に写し、圧力勾配と直交性を整数のまま検算します。"
+  },
+  "tier": "research",
+  "units": "Unsigned word widths in bits. See the interface for argument order."
+}

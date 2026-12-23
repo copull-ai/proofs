@@ -1,0 +1,139 @@
+{
+  "all_constants": 180,
+  "assertions": [
+    "Step an oscillator in either direction and find a time step where area is preserved but the position can grow without bound.",
+    "Unit mass and natural frequency. Use s>0, v=2sp and a fixed step magnitude t/s. The invariant form (4s²−t²)q²+v² is positive definite for t<2s."
+  ],
+  "axioms": [],
+  "criteria": {
+    "M1": [
+      "Verlet.factor",
+      "Verlet.determinant",
+      "Verlet.phaseArea",
+      "Verlet.shadow",
+      "Verlet.back"
+    ],
+    "M2": [
+      "Verlet.coercive",
+      "Verlet.threshold",
+      "Verlet.critical",
+      "Verlet.motion"
+    ],
+    "M3": [
+      "Verlet.advance"
+    ],
+    "M4": [
+      "Verlet.areaAt",
+      "Verlet.shadowAt",
+      "Verlet.noDrift"
+    ],
+    "M5": [
+      "Verlet.scaleWord",
+      "Verlet.kickWord",
+      "Verlet.stableWord"
+    ],
+    "M6": [
+      "Verlet.scaleRule",
+      "Verlet.kickRule",
+      "Verlet.stableRule",
+      "Verlet.scaleExact",
+      "Verlet.kickExact",
+      "Verlet.stableExact",
+      "Verlet.stretchExact",
+      "Verlet.impulseExact",
+      "Verlet.machineExact",
+      "Verlet.wordsExact"
+    ],
+    "M7": [
+      "Verlet.readArea",
+      "Verlet.readShadow",
+      "Verlet.readBounds"
+    ]
+  },
+  "gate_sha256": "39412d540769e75c943849475b4af30ef9a0cf9b9fffa550a82a97c340b31ac8",
+  "independent_review": true,
+  "lean": "4.36.0",
+  "level": "formal",
+  "limits": "The physical energy has time-independent bounds in the positive definite range. It may oscillate within them.",
+  "public_theorems": 84,
+  "roots": [
+    [
+      "Verlet.readArea",
+      {
+        "M1": [
+          "Verlet.readArea",
+          "Verlet.areaAt",
+          "Verlet.phaseArea"
+        ],
+        "M4": [
+          "Verlet.readArea",
+          "Verlet.areaAt"
+        ],
+        "M5": [
+          "Verlet.readArea",
+          "Verlet.wordsExact",
+          "Verlet.machine",
+          "Verlet.impulse",
+          "Verlet.kickWord"
+        ],
+        "M6": [
+          "Verlet.readArea",
+          "Verlet.wordsExact"
+        ]
+      }
+    ],
+    [
+      "Verlet.readShadow",
+      {
+        "M1": [
+          "Verlet.readShadow",
+          "Verlet.shadowAt",
+          "Verlet.shadow"
+        ],
+        "M4": [
+          "Verlet.readShadow",
+          "Verlet.shadowAt"
+        ],
+        "M5": [
+          "Verlet.readShadow",
+          "Verlet.wordsExact",
+          "Verlet.machine",
+          "Verlet.impulse",
+          "Verlet.kickWord"
+        ],
+        "M6": [
+          "Verlet.readShadow",
+          "Verlet.wordsExact"
+        ]
+      }
+    ],
+    [
+      "Verlet.readBounds",
+      {
+        "M1": [
+          "Verlet.readBounds",
+          "Verlet.noDrift",
+          "Verlet.shadowAt",
+          "Verlet.shadow"
+        ],
+        "M4": [
+          "Verlet.readBounds",
+          "Verlet.noDrift"
+        ],
+        "M5": [
+          "Verlet.readBounds",
+          "Verlet.stableWord"
+        ],
+        "M6": [
+          "Verlet.readBounds",
+          "Verlet.wordsExact"
+        ]
+      }
+    ]
+  ],
+  "source_sha256": "11352aaa4fab7158b3ee2973e0c80f1112cebc640e7ac4b073ec083808c6fd9b",
+  "subjects": {
+    "proof/Verlet.lean": "11352aaa4fab7158b3ee2973e0c80f1112cebc640e7ac4b073ec083808c6fd9b"
+  },
+  "version": "1"
+}

@@ -1,0 +1,164 @@
+{
+  "all_constants": 180,
+  "assertions": [
+    "Sum the work by element and find a displacement that attains the stiffness bound.",
+    "Three linear axial elements and two free nodes. Use equal outer stiffness k>0, central stiffness c≥0 and quasistatic loads."
+  ],
+  "axioms": [],
+  "criteria": {
+    "M1": [
+      "Bar.assembly",
+      "Bar.weakStrong",
+      "Bar.solve",
+      "Bar.recover",
+      "Bar.linearity",
+      "Bar.variations",
+      "Bar.sharp"
+    ],
+    "M2": [
+      "Bar.definite",
+      "Bar.casesAt"
+    ],
+    "M3": [
+      "Bar.advance",
+      "Bar.linearAt"
+    ],
+    "M4": [
+      "Bar.nodalAt",
+      "Bar.virtualAt",
+      "Bar.budgetAt",
+      "Bar.lowerAt"
+    ],
+    "M5": [
+      "Bar.diagonalWord",
+      "Bar.bondWord",
+      "Bar.divisorWord"
+    ],
+    "M6": [
+      "Bar.diagonalRule",
+      "Bar.bondRule",
+      "Bar.divisorRule",
+      "Bar.diagonalExact",
+      "Bar.bondExact",
+      "Bar.divisorExact",
+      "Bar.divisorLaw",
+      "Bar.divisorPositive",
+      "Bar.inverseExact",
+      "Bar.directExact",
+      "Bar.wordsExact",
+      "Bar.workExact"
+    ],
+    "M7": [
+      "Bar.readNodal",
+      "Bar.readVirtual",
+      "Bar.readBudget",
+      "Bar.readLower"
+    ]
+  },
+  "gate_sha256": "f3e09b97c8ade719460f357c7cc23d1fd570ec87a2df92a185e2d5388a1c36ba",
+  "independent_review": true,
+  "lean": "4.36.0",
+  "level": "formal",
+  "limits": "A zero determinant prevents unique recovery. Carry enough digits for the accumulated load.",
+  "public_theorems": 80,
+  "roots": [
+    [
+      "Bar.readNodal",
+      {
+        "M1": [
+          "Bar.readNodal",
+          "Bar.nodalAt",
+          "Bar.solve"
+        ],
+        "M4": [
+          "Bar.readNodal",
+          "Bar.nodalAt"
+        ],
+        "M5": [
+          "Bar.readNodal",
+          "Bar.direct",
+          "Bar.bondWord"
+        ],
+        "M6": [
+          "Bar.readNodal",
+          "Bar.directExact"
+        ]
+      }
+    ],
+    [
+      "Bar.readVirtual",
+      {
+        "M1": [
+          "Bar.readVirtual",
+          "Bar.virtualAt",
+          "Bar.weakStrong"
+        ],
+        "M4": [
+          "Bar.readVirtual",
+          "Bar.virtualAt"
+        ],
+        "M5": [
+          "Bar.readVirtual",
+          "Bar.divisor",
+          "Bar.divisorWord"
+        ],
+        "M6": [
+          "Bar.readVirtual",
+          "Bar.divisorLaw"
+        ]
+      }
+    ],
+    [
+      "Bar.readBudget",
+      {
+        "M1": [
+          "Bar.readBudget",
+          "Bar.budgetAt",
+          "Bar.variations"
+        ],
+        "M4": [
+          "Bar.readBudget",
+          "Bar.budgetAt"
+        ],
+        "M5": [
+          "Bar.readBudget",
+          "Bar.divisor",
+          "Bar.divisorWord"
+        ],
+        "M6": [
+          "Bar.readBudget",
+          "Bar.divisorLaw"
+        ]
+      }
+    ],
+    [
+      "Bar.readLower",
+      {
+        "M1": [
+          "Bar.readLower",
+          "Bar.lowerAt",
+          "Bar.virtualAt",
+          "Bar.weakStrong"
+        ],
+        "M4": [
+          "Bar.readLower",
+          "Bar.lowerAt"
+        ],
+        "M5": [
+          "Bar.readLower",
+          "Bar.divisor",
+          "Bar.divisorWord"
+        ],
+        "M6": [
+          "Bar.readLower",
+          "Bar.divisorLaw"
+        ]
+      }
+    ]
+  ],
+  "source_sha256": "95176b8afed910d0ccbad843ad2c235763c18ca499f5d9015be4b51e61a050ac",
+  "subjects": {
+    "proof/Bar.lean": "95176b8afed910d0ccbad843ad2c235763c18ca499f5d9015be4b51e61a050ac"
+  },
+  "version": "1"
+}

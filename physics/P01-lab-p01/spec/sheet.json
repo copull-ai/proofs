@@ -1,0 +1,56 @@
+{
+  "claims": [
+    "experiment",
+    "hardware",
+    "integer-check",
+    "model",
+    "mutants",
+    "value-proof"
+  ],
+  "contract": {
+    "de": "Für nichtnegative Amplituden gilt x² + k y². Bei normierten Moden der Wellenzahlen eins und zwei ergibt Gewicht 1 die doppelte Energie, Gewicht 4 die doppelte Enstrophie.",
+    "en": "Read x² + k y² on nonnegative modes. For normalized wave numbers one and two, weights 1 and 4 give twice the energy and twice the enstrophy respectively.",
+    "ja": "非負の振幅 x, y と重み k で x² + k y² を読む。波数1と2を規格化した場合、k が1ならエネルギーの2倍、4ならエンストロフィーの2倍。"
+  },
+  "domain": "Incompressible flow",
+  "editions": {
+    "c99": [
+      "src/api/kernel.h",
+      "src/kernels.c"
+    ],
+    "lean": [
+      "src/api.json"
+    ],
+    "python": [
+      "src/oracle.py",
+      "src/test.py"
+    ]
+  },
+  "id": "lab-p01",
+  "license": {
+    "document": "1a0c9d3a57707de67706df10f8e410c0966a1b2c3df75818b6710a235a2b421a",
+    "draft": false,
+    "patent_grant": false
+  },
+  "limits": {
+    "de": "Die explizite Diffusionsdeutung verlangt denselben Schritt s/q mit positivem q, q(x−a)=sx und q(y−b)=4sy. Vorzeichenwechsel und Modenkopplung bleiben außen vor.",
+    "en": "The heat interpretation requires one step s/q with q positive, q(x−a)=sx and q(y−b)=4sy. Sign reversals and mode coupling are excluded.",
+    "ja": "陽的な粘性更新として読むには、同一の刻み s/q と正の q で q(x−a)=sx、q(y−b)=4sy が必要です。符号反転や他モードとの結合は対象外です。"
+  },
+  "name": {
+    "de": "Energiebilanz zweier Schermoden",
+    "en": "Energy loss in a two-mode shear",
+    "ja": "二つのせん断モードの収支"
+  },
+  "revision": "1.0.3",
+  "schema": "trism-sheet/1",
+  "scope": "local-only",
+  "status": "sealed",
+  "summary": {
+    "de": "Energie und Enstrophie werden entlang derselben Folge begrenzter Amplituden bilanziert.",
+    "en": "Track the changes in energy and enstrophy along a single sequence of capped amplitudes.",
+    "ja": "振幅を上限で切ったとき、エネルギーとエンストロフィーの減少を同じ軌道で数えます。"
+  },
+  "tier": "research",
+  "units": "Unsigned word widths in bits. See the interface for argument order."
+}

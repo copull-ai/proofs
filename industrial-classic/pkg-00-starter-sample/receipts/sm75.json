@@ -1,0 +1,111 @@
+{
+  "builds": [
+    {
+      "barriers": 0,
+      "constant_bank_zero_bytes": 368,
+      "cubin_bytes": 4136,
+      "cubin_sha256": "b66fb1144574bd28e954ee2f0c0cb7b10616c79bdb6e0a6f8321494d3289c069",
+      "measurement_sha256": "c9f4a89cbd10bf7e1d24fbf3eebc06c0c5ad1686b9949953b5107b58caebb61c",
+      "optimization": "O0",
+      "ptx_lanes": {
+        "distinct_executed_paths": 1,
+        "executed_lanes": 704,
+        "launch_width": 32,
+        "logical_rows": 680,
+        "longest": 28,
+        "padded_lanes": 24,
+        "shortest": 28,
+        "words_sha256": "b2372715a6347467a7f4fdb8c36f44c0337c7a9784882d1ac11e196f024e88fe"
+      },
+      "ptx_sha256": "8575d36d2b0c7b0383b797ea9f73b14de37f23533c9845ebdfacf4f329092e45",
+      "registers": 13,
+      "repetitions": 2,
+      "sass_instructions": 80,
+      "sass_sha256": "70969e177d7ee634f447628c09131ea9babf011d4d3620ff1f1a3e4617618896",
+      "spill_load_bytes": 0,
+      "spill_store_bytes": 0,
+      "stack_frame_bytes": 0,
+      "status": "pass",
+      "translation_unit_sha256": "9896f3d9ec0f89689d3242c3abb6ae75baf6bb97f7e8409afbb22f647986099d"
+    },
+    {
+      "barriers": 0,
+      "constant_bank_zero_bytes": 368,
+      "cubin_bytes": 3240,
+      "cubin_sha256": "4f2ce327fb180cb1e50cc83f20ebfa18db06b9f7f238ff04f7ee65e43979bc1e",
+      "measurement_sha256": "fecdfea7e5f5eb549f9c334ff976a6cdf173ff6e6a1e94c6dc4c06744809121f",
+      "optimization": "O2",
+      "ptx_lanes": {
+        "distinct_executed_paths": 1,
+        "executed_lanes": 704,
+        "launch_width": 32,
+        "logical_rows": 680,
+        "longest": 28,
+        "padded_lanes": 24,
+        "shortest": 28,
+        "words_sha256": "b2372715a6347467a7f4fdb8c36f44c0337c7a9784882d1ac11e196f024e88fe"
+      },
+      "ptx_sha256": "8575d36d2b0c7b0383b797ea9f73b14de37f23533c9845ebdfacf4f329092e45",
+      "registers": 12,
+      "repetitions": 2,
+      "sass_instructions": 24,
+      "sass_sha256": "b224ef8c0cba0bec2d417a5006cf717820acde14b5748c9105a091ec4a26325c",
+      "spill_load_bytes": 0,
+      "spill_store_bytes": 0,
+      "stack_frame_bytes": 0,
+      "status": "pass",
+      "translation_unit_sha256": "9896f3d9ec0f89689d3242c3abb6ae75baf6bb97f7e8409afbb22f647986099d"
+    },
+    {
+      "barriers": 0,
+      "constant_bank_zero_bytes": 368,
+      "cubin_bytes": 3240,
+      "cubin_sha256": "26547a99ab8d3f53f8ddc2d9da92fdd8da7b5a59dfb8f29d59beff702509ae4c",
+      "measurement_sha256": "58186bda72a97cd2b53f51d41bcd48a2de65e123b2ead085905ce3b764e3d92c",
+      "optimization": "O3",
+      "ptx_lanes": {
+        "distinct_executed_paths": 1,
+        "executed_lanes": 704,
+        "launch_width": 32,
+        "logical_rows": 680,
+        "longest": 28,
+        "padded_lanes": 24,
+        "shortest": 28,
+        "words_sha256": "b2372715a6347467a7f4fdb8c36f44c0337c7a9784882d1ac11e196f024e88fe"
+      },
+      "ptx_sha256": "8575d36d2b0c7b0383b797ea9f73b14de37f23533c9845ebdfacf4f329092e45",
+      "registers": 12,
+      "repetitions": 2,
+      "sass_instructions": 24,
+      "sass_sha256": "b224ef8c0cba0bec2d417a5006cf717820acde14b5748c9105a091ec4a26325c",
+      "spill_load_bytes": 0,
+      "spill_store_bytes": 0,
+      "stack_frame_bytes": 0,
+      "status": "pass",
+      "translation_unit_sha256": "9896f3d9ec0f89689d3242c3abb6ae75baf6bb97f7e8409afbb22f647986099d"
+    }
+  ],
+  "cycles": null,
+  "device_runs": 0,
+  "fixtures": {
+    "distinct_inputs": 678,
+    "generator": "boundary_rows in src/oracle.py",
+    "inputs_sha256": "f703087911cff43e5c4a40d4f4508dcae6115d82e2c38480a02095b8ec892aa1",
+    "order": "Four input words per row in argument order, one result word per row, unsigned little endian.",
+    "outputs_sha256": "b2372715a6347467a7f4fdb8c36f44c0337c7a9784882d1ac11e196f024e88fe",
+    "rows": 680,
+    "source": {
+      "src/oracle.py": "6a69dd6b0c7d82611ea5cf30bc44d5ece8762867a47b744246c13ba27edd2d16"
+    }
+  },
+  "hardware": false,
+  "interpretation": "An integer PTX interpreter checked 680 result words. The final group includes 24 padding lanes. Shortest and longest refer to PTX instructions per interpreted lane. All three builds share one PTX digest. SASS instructions count static disassembly entries.",
+  "method": "The public C function body was compiled with a device qualifier and a one-thread-per-row test kernel. Each compiler and assembler setting produced identical PTX, cubin and disassembly digests on two offline builds.",
+  "schema": "ramp-sm75/1",
+  "scope": "No SASS execution, device launch, physical timing, occupancy or throughput measurement was performed.",
+  "sources": {
+    "src/c99/word.c": "e2994f716c0e8426dffc83a782c08123c2d29fcf0fe7e4995c62582cc7627fc8"
+  },
+  "target": "sm_75",
+  "toolkit": "CUDA 13.0.88"
+}

@@ -1,0 +1,45 @@
+# WordGuard · Vergleich, Auswahl und Löschen von 32-Bit-Wörtern
+
+**Erster Test.** Beschaffen Sie den SHA-256-Wert der Manifestdatei auf einem getrennten, vertrauenswürdigen Weg. Die folgenden Befehle setzen Linux, Python ab 3.11 (getestet mit 3.12.3) und einen C99-Compiler voraus. Der dritte Befehl erfordert zusätzlich C++20, ASan und UBSan. Starten Sie im Paketverzeichnis und verwenden Sie ausschließlich synthetische Testdaten.
+
+```sh
+./verify.sh --inventory
+./verify.sh
+python3 -IB src/test.py --suite c99 cpp20 --sanitize
+```
+
+Der erste Befehl prüft die Dateien. Der zweite führt das C99-Beispiel aus. Der dritte prüft C99 und C++20 mit Sanitizern. Mit `--manifest` legen Sie den erwarteten SHA-256-Wert der Manifestdatei fest. Weitere Übersetzer sind unter `python3 -IB src/test.py --help` aufgeführt.
+
+## Schnittstelle
+
+Die Eingaben a, b, x und y sind vorzeichenlose 32-Bit-Wörter. Stimmen a und b überein, sind alle Maskenbits gesetzt und das Ergebnis ist x. Andernfalls ist die Maske null und das Ergebnis y. Aus 7, 7, 21, 9 folgt 21. Aus 7, 6, 21, 9 folgt 9. Sind x und y gleich, lässt sich die Übereinstimmung aus dem Ergebnis allein nicht ablesen.
+
+Die öffentliche Länge n bezeichnet die Anzahl der 32-Bit-Wörter. Der Vergleich beginnt mit x. Bei vollständiger Übereinstimmung der ersten n Paare wird x gewählt, auch bei leerer Folge. Nach einer Abweichung bleibt y gewählt. Die Spezifikation erfasst den gesamten Bereich.
+
+```c
+#include "wordguard.h"
+uint32_t demo(void) {
+    uint32_t a[2] = {7u, 2u};
+    const uint32_t b[2] = {7u, 3u};
+    const uint32_t v = wg_scan(21u, 9u, a, b, 2u);
+    wg_wipe(a, 2u);
+    return v;
+}
+```
+
+Das Ergebnis ist 9. Die Löschfunktion schreibt null in beide Wörter von `a`. Die reine Funktion `wg_erase_word` liefert null und lässt den Speicher des Aufrufers unverändert. Bei positivem n müssen ausgerichtete, gültige Zeiger auf n zusammenhängende lesbare bzw. beschreibbare Wörter vorliegen. Bei einer Länge von null erlauben C99 und C++20 hier Nullzeiger. Die Lesebereiche dürfen sich überlappen. Verhindern Sie gleichzeitige Änderungen.
+
+## Grenzen der Ausführungen
+
+| Fassung | Prüfung beim Einbau |
+|---|---|
+| C99 und C++20 | Die Löschfunktion verwendet volatile Schreibzugriffe. Der optionale Simulationsbaustein besitzt vier skalare Eingänge und drei Ausgänge. Übersetzen Sie ihn mit den Headern des Zielsystems. |
+| Safe Rust | Bei ungleichen Längen liefert scan den Wert None. Unbeobachtbare gewöhnliche Schreibzugriffe können entfallen. Für Ziele mit 32-Bit-Atomoperationen erwartet wipe_atomic Einträge vom Typ AtomicU32. Die einzelnen Zugriffe erfolgen mit Relaxed. Sie bieten weder eine atomare Gesamtoperation noch eine Synchronisation zwischen Threads. |
+| Verilog und PLC ST | In Verilog setzt clear den Folgewert auf null. In der SPS wirkt ClearEn bei aktiviertem Aufruf. Registerfreigabe, Takt und Zuordnung der physischen Ein- und Ausgänge liegen beim Anwender. |
+| WebAssembly | Die Schnittstelle prüft Ganzzahlbereiche und Längen. Sie schreibt nur in den gewählten Bereich des linearen Speichers. |
+
+## Prüfnachweise
+
+`proof/scope.json` beschreibt die Wertaussagen. `receipts/checks.json` weist Messungen aus. Wertgleichheit, gleicher Befehlspfad im gebundenen Programm und gleiche physische Dauer sind gesondert nachzuweisen. Ein beobachtetes ΔC von null gilt nur für das angegebene Programm, die Zählweise, die öffentliche Länge und die Messbedingungen. Andere Adressen, Unterbrechungen, Zwischenspeicher, Leistungsaufnahme und Übersetzerversionen liegen außerhalb dieser Aussage.
+
+Prüfen Sie Löschbereich, Erhalt der Schreibzugriffe und Abschlusszeit einzeln. Register, Kopien, Protokolle, Caches und Sicherungsmedien sind ausgenommen. Prüfen Sie vor der Integration das endgültig gebundene Programm, tatsächliche Schreibzugriffe, maximale Stapelbelegung und das Zeitbudget für Unterbrechungen erneut. Die Nutzungsbedingungen stehen in `spec/LICENSE.txt`.

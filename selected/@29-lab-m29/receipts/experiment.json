@@ -1,0 +1,8 @@
+{
+  "counts": {
+    "C63_echoReadWord": 1068,
+    "C63_echoShareWord": 1068
+  },
+  "experiment_sha256": "c7c4a243b2a59a238e2c3243690c9e45bd7d7b1b1efd19d1958bced922ec3017",
+  "host": "C99"
+}

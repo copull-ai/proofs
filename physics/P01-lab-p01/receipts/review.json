@@ -1,0 +1,27 @@
+{
+  "abi": {
+    "l_ModalHeat_capWord": "trism_modal_cap",
+    "l_ModalHeat_measureWord": "trism_modal_measure"
+  },
+  "author_sha256": "cc2396d3c31654bec59840d3454427a663a659496bacfc2bdf0377974cc56aab",
+  "closure": 450,
+  "comparisons": 16842752,
+  "constants_with_extra_axioms": 0,
+  "controls": 8,
+  "exclusions": [
+    "Optimized generated code and the independent release C99 are different builds.",
+    "Unoptimized generated C can exceed the reference size budget. Its resource limits are not asserted here."
+  ],
+  "exhaustive_per_entry": true,
+  "implementation_sha256": "21121f7c4336aefbc502b18de84bb890db55ba5d45a54fd820d3acf17f558789",
+  "joint_routes": 4,
+  "module_declarations": 50,
+  "oracle_sha256": "939281f00b87a63c15d2f84c3c06de14b44b89a1ead8ac5ef2aff3c2c5c48800",
+  "prepared_sha256": "087a5c2f53bb4d51c5548426a51cdbadc37eab28dc0095673bced03ecc4e0fa6",
+  "public_theorems": 30,
+  "rejections": 16,
+  "reviewer_sha256": "3e774a8e66ffae4c9d8dfbdf7f984bc2614496ea8dbe55696cbd4ad4216fb96c",
+  "source_sha256": "ef29fe29e1b5dab680686f504edbb00e0bc5f12835f42407da07108e51b2b33e",
+  "unmodified_c_sha256": "47d109ccbc6f5aef55b72d4741a9f047ee724ab5baee7046cc55d2ce3d09bfbc",
+  "version": "1"
+}

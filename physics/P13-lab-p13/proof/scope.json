@@ -1,0 +1,110 @@
+{
+  "all_constants": 99,
+  "assertions": [
+    "Balance heat exchanges against a reference bath. Read the two-bath efficiency limit as an integer comparison.",
+    "Let c and c+d be the absolute temperatures, x the work and y the rejected heat. For c>0 and x+y>0, cx ≤ dy is equivalent to the efficiency bound."
+  ],
+  "axioms": [],
+  "criteria": {
+    "M1": [
+      "Engine.close",
+      "Engine.engineLaw"
+    ],
+    "M2": [
+      "Engine.sharp",
+      "Engine.noWork",
+      "Engine.attainable",
+      "Engine.examples"
+    ],
+    "M3": [
+      "Engine.advance"
+    ],
+    "M4": [
+      "Engine.accumulated",
+      "Engine.windows"
+    ],
+    "M5": [
+      "Engine.heatWord",
+      "Engine.pairWord",
+      "Engine.scaleWord",
+      "Engine.checkWord"
+    ],
+    "M6": [
+      "Engine.heatEquation",
+      "Engine.pairEquation",
+      "Engine.scaleEquation",
+      "Engine.checkEquation",
+      "Engine.exactHeat",
+      "Engine.exactPair",
+      "Engine.exactScale",
+      "Engine.exactCheck",
+      "Engine.exactMonitor",
+      "Engine.exactLedger"
+    ],
+    "M7": [
+      "Engine.readLimits",
+      "Engine.readPhysical"
+    ]
+  },
+  "gate_sha256": "d0cb31450ae7446b0d2860c70ea50609678ce164e6ddb11b5e6f97671b92b77d",
+  "independent_review": true,
+  "lean": "4.36.0",
+  "level": "formal",
+  "limits": "The proof assumes reversible reference engines, scaling, composition and the Kelvin–Planck principle. These premises must be justified for any apparatus.",
+  "public_theorems": 40,
+  "roots": [
+    [
+      "Engine.readLimits",
+      {
+        "M1": [
+          "Engine.readLimits",
+          "Engine.windows",
+          "Engine.equivalence",
+          "Engine.engineLaw"
+        ],
+        "M4": [
+          "Engine.readLimits",
+          "Engine.windows"
+        ],
+        "M5": [
+          "Engine.readLimits",
+          "Engine.Ledger",
+          "Engine.scaleWord"
+        ],
+        "M6": [
+          "Engine.readLimits",
+          "Engine.exactLedger"
+        ]
+      }
+    ],
+    [
+      "Engine.readPhysical",
+      {
+        "M1": [
+          "Engine.readPhysical",
+          "Engine.equivalence",
+          "Engine.engineLaw"
+        ],
+        "M4": [
+          "Engine.readPhysical",
+          "Engine.readLimits",
+          "Engine.windows"
+        ],
+        "M5": [
+          "Engine.readPhysical",
+          "Engine.Ledger",
+          "Engine.scaleWord"
+        ],
+        "M6": [
+          "Engine.readPhysical",
+          "Engine.exactMonitor"
+        ]
+      }
+    ]
+  ],
+  "source_sha256": "9ba553ae5a2930da82afebe2ac826af14f6278a5d10179a3c7b078fef5ccfdff",
+  "subjects": {
+    "proof/Engine.lean": "9ba553ae5a2930da82afebe2ac826af14f6278a5d10179a3c7b078fef5ccfdff"
+  },
+  "version": "1"
+}

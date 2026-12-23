@@ -1,0 +1,100 @@
+{
+  "all_constants": 34,
+  "assertions": [
+    "The relation holds throughout a prefix exactly in the branch that retains x, with indistinguishable results if x equals y.",
+    "For every prefix length, scalar selection propagates equality of all pairs. A mismatch keeps y for every longer prefix.",
+    "Erasure sets every position i < n to zero and preserves all positions i ≥ n."
+  ],
+  "axioms": [],
+  "criteria": {
+    "M1": [
+      "WordGuard.propagate"
+    ],
+    "M2": [
+      "WordGuard.readBoundary",
+      "WordGuard.scanBoundary"
+    ],
+    "M3": [
+      "WordGuard.advance"
+    ],
+    "M4": [
+      "WordGuard.invariant"
+    ],
+    "M5": [
+      "WordGuard.equalMaskWord",
+      "WordGuard.chooseWord",
+      "WordGuard.eraseWord"
+    ],
+    "M6": [
+      "WordGuard.maskEquation",
+      "WordGuard.choiceEquation",
+      "WordGuard.choiceExact",
+      "WordGuard.erased",
+      "WordGuard.scanModel",
+      "WordGuard.wipeModel"
+    ],
+    "M7": [
+      "WordGuard.scanExact",
+      "WordGuard.wipeExact"
+    ]
+  },
+  "gate_sha256": "221f3baeca03f4182f2b302e1f8637b591d3bb017b9838b7b1ec109801394c46",
+  "independent_review": true,
+  "lean": "4.36.0",
+  "level": "formal",
+  "limits": "The proof concerns scalar values and logical indices. It does not certify compiler transformations, cache activity, device writes or timing.",
+  "roots": [
+    [
+      "WordGuard.scanExact",
+      {
+        "M1": [
+          "WordGuard.scanExact",
+          "WordGuard.invariant",
+          "WordGuard.propagate"
+        ],
+        "M4": [
+          "WordGuard.scanExact",
+          "WordGuard.invariant"
+        ],
+        "M5": [
+          "WordGuard.scanExact",
+          "WordGuard.scan",
+          "WordGuard.scan._f",
+          "WordGuard.chooseWord"
+        ],
+        "M6": [
+          "WordGuard.scanExact",
+          "WordGuard.scanModel"
+        ]
+      }
+    ],
+    [
+      "WordGuard.wipeExact",
+      {
+        "M1": [
+          "WordGuard.wipeExact",
+          "WordGuard.invariant",
+          "WordGuard.propagate"
+        ],
+        "M4": [
+          "WordGuard.wipeExact",
+          "WordGuard.invariant"
+        ],
+        "M5": [
+          "WordGuard.wipeExact",
+          "WordGuard.wipeModel",
+          "WordGuard.eraseWord"
+        ],
+        "M6": [
+          "WordGuard.wipeExact",
+          "WordGuard.wipeModel"
+        ]
+      }
+    ]
+  ],
+  "source_sha256": "e50fba2bcf1b572c1488679bddc34ef48c088e7a8cf899f2392d69f26fc454b5",
+  "subjects": {
+    "proof/WordGuard.lean": "e50fba2bcf1b572c1488679bddc34ef48c088e7a8cf899f2392d69f26fc454b5"
+  },
+  "version": "1"
+}

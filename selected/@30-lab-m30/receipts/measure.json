@@ -1,0 +1,168 @@
+{
+  "c_sha256": "3fc8691ab690faf37c2e6e49ed75598f86f1c28bba0490b61a415dcf9bc1853a",
+  "compiled": {
+    "O0": {
+      "asan_ubsan": true,
+      "disassembly_sha256": "6f3d3c0fee49709844dd084c8756fbccbc79f2dc1646d0a1e8b626b3d2498bcc",
+      "elf_sha256": "f5926e1bb5c97a18acbffb3d997ae5997e0dceae3d86073141dc89f03a6e8ddc",
+      "frames": {
+        "lesson_c64_duoMinusWord": {
+          "bytes": 32,
+          "chain": [
+            "lesson_c64_duoMinusWord"
+          ]
+        },
+        "lesson_c64_duoPlusWord": {
+          "bytes": 32,
+          "chain": [
+            "lesson_c64_duoPlusWord"
+          ]
+        },
+        "lesson_c64_duoUpperWord": {
+          "bytes": 32,
+          "chain": [
+            "lesson_c64_duoUpperWord"
+          ]
+        }
+      },
+      "rom": 138,
+      "sections": {
+        ".comment": 45,
+        ".note.gnu.property": 32,
+        ".text": 138
+      },
+      "stack": 32,
+      "tests": 13911
+    },
+    "O2": {
+      "asan_ubsan": true,
+      "disassembly_sha256": "c45030867b97b6113713ea6d079f3d538fe87b2eee7b41b64b1ebf5ed74ef284",
+      "elf_sha256": "7a6d8b5df7844e65c2b2e2c366529adfc7cce3c080a81b431fb245df8defb355",
+      "frames": {
+        "lesson_c64_duoMinusWord": {
+          "bytes": 8,
+          "chain": [
+            "lesson_c64_duoMinusWord"
+          ]
+        },
+        "lesson_c64_duoPlusWord": {
+          "bytes": 8,
+          "chain": [
+            "lesson_c64_duoPlusWord"
+          ]
+        },
+        "lesson_c64_duoUpperWord": {
+          "bytes": 8,
+          "chain": [
+            "lesson_c64_duoUpperWord"
+          ]
+        }
+      },
+      "rom": 69,
+      "sections": {
+        ".comment": 45,
+        ".note.gnu.property": 32,
+        ".text": 69
+      },
+      "stack": 8,
+      "tests": 13911
+    },
+    "O3": {
+      "asan_ubsan": true,
+      "disassembly_sha256": "c45030867b97b6113713ea6d079f3d538fe87b2eee7b41b64b1ebf5ed74ef284",
+      "elf_sha256": "7a6d8b5df7844e65c2b2e2c366529adfc7cce3c080a81b431fb245df8defb355",
+      "frames": {
+        "lesson_c64_duoMinusWord": {
+          "bytes": 8,
+          "chain": [
+            "lesson_c64_duoMinusWord"
+          ]
+        },
+        "lesson_c64_duoPlusWord": {
+          "bytes": 8,
+          "chain": [
+            "lesson_c64_duoPlusWord"
+          ]
+        },
+        "lesson_c64_duoUpperWord": {
+          "bytes": 8,
+          "chain": [
+            "lesson_c64_duoUpperWord"
+          ]
+        }
+      },
+      "rom": 69,
+      "sections": {
+        ".comment": 45,
+        ".note.gnu.property": 32,
+        ".text": 69
+      },
+      "stack": 8,
+      "tests": 13911
+    },
+    "Os": {
+      "asan_ubsan": true,
+      "disassembly_sha256": "25f665c28fcf121c81f7c770b84c3aba74b9328e524baa1f089dd690861ad59f",
+      "elf_sha256": "64d026e12591c28b0391a881c967a40610cd4716419dbbf63210b91a66c5dcbf",
+      "frames": {
+        "lesson_c64_duoMinusWord": {
+          "bytes": 8,
+          "chain": [
+            "lesson_c64_duoMinusWord"
+          ]
+        },
+        "lesson_c64_duoPlusWord": {
+          "bytes": 8,
+          "chain": [
+            "lesson_c64_duoPlusWord"
+          ]
+        },
+        "lesson_c64_duoUpperWord": {
+          "bytes": 8,
+          "chain": [
+            "lesson_c64_duoUpperWord"
+          ]
+        }
+      },
+      "rom": 48,
+      "sections": {
+        ".comment": 45,
+        ".note.gnu.property": 32,
+        ".text": 48
+      },
+      "stack": 8,
+      "tests": 13911
+    }
+  },
+  "flags": [
+    "-ffreestanding",
+    "-std=c99",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-fno-builtin",
+    "-fno-ipa-icf",
+    "-fno-stack-protector",
+    "-fno-jump-tables",
+    "-fno-asynchronous-unwind-tables",
+    "-fstack-usage",
+    "-mno-red-zone",
+    "-include",
+    "api.h",
+    "-c",
+    "unit.c",
+    "-o",
+    "unit.o"
+  ],
+  "gcc": "13.3.0",
+  "measure": "Whole text and constant storage. Largest call path, including return address. No interrupts or hardware timing.",
+  "reference_sha256": "747b2b8bc454dbf7ff3579fb7feacd95339edb9817e3553f57794bdb0460d84e",
+  "samples_sha256": {
+    "C64_duoMinusWord.dat": "433a1f12300fc1793fc26efc35ff7c038b00001711f49a2b949db9fbad8882ef",
+    "C64_duoPlusWord.dat": "6d8115119c253a95605eb1d53584a64c02d8c0e38b8423c0642869e4914a03ca",
+    "C64_duoUpperWord.dat": "c447dac34166aac10a63ff9479b44d4a6e322d7f05d622fb0c74c994109fc43a"
+  },
+  "target": "x86_64-linux-gnu",
+  "version": "1",
+  "worksheet": "M30"
+}

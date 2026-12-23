@@ -1,0 +1,83 @@
+{
+  "claims": [
+    "avr-path",
+    "boundary",
+    "cpu-images",
+    "equivalence",
+    "footprint",
+    "physical-latency",
+    "ptx",
+    "rtl-control",
+    "rust-links",
+    "rust-o0-atomic",
+    "store-sites",
+    "store-traces",
+    "value-proof"
+  ],
+  "contract": {
+    "de": "Stimmen alle n Paare überein, auch bei leerer Folge, wird x gewählt. Sonst wird y gewählt. Der skalare Löschwert ist null.",
+    "en": "Select x if all n pairs agree, including an empty prefix. Select y otherwise. Scalar clear returns zero.",
+    "ja": "先頭 n 対がすべて一致すれば x、他は y。空列では x。スカラー消去は値0を返す。"
+  },
+  "domain": "fixed-word selection",
+  "editions": {
+    "c99": [
+      "src/c99/wordguard.c",
+      "src/c99/wordguard.h"
+    ],
+    "cpp20": [
+      "src/cpp20/wordguard.hpp"
+    ],
+    "oracle": [
+      "src/test.py",
+      "src/recheck.py",
+      "src/stores.py"
+    ],
+    "plc": [
+      "src/plc/wordguard.st"
+    ],
+    "rtl": [
+      "src/rtl/wordguard.v"
+    ],
+    "rust": [
+      "src/rust/wordguard.rs"
+    ],
+    "simulation": [
+      "src/cpp20/wordguardblock.cpp",
+      "src/simulation/HOWTO.md",
+      "src/simulation/sf_wg_choose.c"
+    ],
+    "wasm": [
+      "src/wasm/wordguard.wasm",
+      "src/wasm/wordguard.mjs",
+      "src/wasm/build.py"
+    ]
+  },
+  "id": "pkg-00-wordguard",
+  "license": {
+    "document": "e8f156f00d67f5f206b0581b73b4e31233861811435d90bc54b805f080dd7cd3",
+    "draft": false,
+    "patent_grant": false
+  },
+  "limits": {
+    "de": "Gültige Bereiche und öffentliche Längen erforderlich. Schreibzugriffe sind versionsabhängig. Taktangaben gelten nur im genannten Modell. Physische Zeiten und Kopien sind ausgenommen.",
+    "en": "Valid ranges and public lengths required. Stores depend on the edition. Cycle counts cover the stated model only. Physical timing and copies are out of scope.",
+    "ja": "有効領域と公開長が必要。ストアは実装別。ΔC は固定条件の命令模型に限定。実機の物理時間、全複製の消去は対象外。"
+  },
+  "name": {
+    "de": "Vergleich, Auswahl und Löschen von 32-Bit-Wörtern",
+    "en": "32-bit match, select and clear",
+    "ja": "32ビット語の一致判定・選択・消去"
+  },
+  "revision": "1.0.2",
+  "schema": "trism-sheet/1",
+  "scope": "local-only",
+  "status": "sealed",
+  "summary": {
+    "de": "Gleichheit steuert die Auswahl eines von zwei Wörtern. Ein eigener Aufruf löscht den gewählten Bereich.",
+    "en": "Turn equality into a mask and select one of two words. Clear a specified range separately.",
+    "ja": "語の一致をマスクに変換し、二つの候補から一語を選びます。指定範囲の消去は別の操作です。"
+  },
+  "tier": "free",
+  "units": "uint32 | public count in 32-bit words"
+}

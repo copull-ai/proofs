@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+type: software
+message: "Please cite the statement, source digest and version used in your work."
+title: "Barrington · Razborov–Smolensky · Width-five programs and a parity error bound"
+version: "1.2.0"
+authors:
+  - family-names: "Yamaguchi"
+    given-names: "Natsuki"
+identifiers:
+  - type: other
+    value: "swh:1:cnt:2f5639baf2701dead96277c1417f2932e3aa2ec9"
+    description: "proof/S61.lean content identifier"
+  - type: other
+    value: "swh:1:cnt:710210f1314b689dcd810ecafb10ddd88ed885c0"
+    description: "proof/S62.lean content identifier"
+abstract: "PRIORITY & PROVENANCE SEAL\nCircuit complexity · Width five / parity\nTier II / Major theorem developments\nOne source compiles Boolean circuits to width-five programs of length at most four to the power of their height. Another bounds the errors of ternary polynomials on parity.\nThe bound in this edition assumes a polynomial degree limit. The earlier circuit-family statement has a different scope.\nTiers describe the mathematics. World priority, current open status and external library coverage have not been established.\nLean 4.36.0 / axioms = [] / 0 imports\nUTC is the local receipt file’s modification time. The old receipt contains no export hash. The digest comes from a separate saved module of the same source, read later. No external timestamp or deposit is asserted.\nproof/S61.lean\nSHA-256 342ba2af5bb6c370cd0e3788e965d37f0078c56e040f8bce12b577e47e88f021\nswh:1:cnt:2f5639baf2701dead96277c1417f2932e3aa2ec9\nReceipt 2026-12-13T16:22:56.275295Z / SHA-256 a64420f4a46a25f7f28658accc0010bab9dd21998613081384dd2b38945ef817\nHistoric export.ndjson SHA-256 unavailable\nReference image SHA-256 dcd1c71feecc755da7bddd87e5c320858c62436da32d24d37e8694bc3134c506\nReadback image SHA-256 7378377b217c62b03c2be77d708fe6b506fd7d6743a52d7951fdb469bdfadfe4\nSaved-image readback 2026-12-22T06:32:41.867255Z / export.ndjson SHA-256 b17a11c364214e9e36365c0b44529493de19604fe99a9b5127baa7a9cb379211\nCircuitMeter.compile_exact\ntheorem compile_exact {I : Type} (x : I → Bool) (c : Circuit I) (r : Switch) :\n    run x (build c r)=select (evaluate x c) (label r) noop\nCircuitMeter.cost_bound\ntheorem cost_bound {I : Type} (c : Circuit I) : cost c≤4^height c\nproof/S62.lean\nSHA-256 c9675ad47ce005349916b161eacad48bda9b9fc3d006b98095df3ac13699f547\nswh:1:cnt:710210f1314b689dcd810ecafb10ddd88ed885c0\nReceipt 2026-12-13T17:29:51.879763Z / SHA-256 a0bb6acd7d7c24f62f67e507c57de618ef747e848ef86079a903e50d0399570c\nHistoric export.ndjson SHA-256 unavailable\nReference image SHA-256 1d95e0e18f2615ad1f38aad45ba2d5001da90d7e777601b6a08193ed5470f806\nReadback image SHA-256 ee0c9f0128683fa3698e097d605f8b3495a40fbe396c6b81d92b6493e3fbd2ab\nSaved-image readback 2026-12-22T06:32:42.820247Z / export.ndjson SHA-256 5b85aab0ee1a385fa16473872ddd27094e82372482589c562a9c1acf278725f8\nCubeFacts.Smolensky.error_tail_all\ntheorem error_tail_all {n : Nat} (d : Nat) (p : Polynomial n) (hp : DegreeLE d p) :\n    (agreement p).length+lowerTail n d≤2^n"
+keywords:
+  - "Lean 4.36.0"
+  - "formal proof"
+  - "axioms = []"
+  - "lab-m22"

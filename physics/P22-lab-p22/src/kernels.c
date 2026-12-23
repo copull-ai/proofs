@@ -1,0 +1,12 @@
+/* SPDX-License-Identifier: LicenseRef-NatsukiYamaguchi-Academic-NC-1.0 */
+/* Copyright (c) 2026 Natsuki Yamaguchi */
+#include <stdint.h>
+
+/* Two products for cofactor minors. Choose signs in the external radix lanes. */
+uint32_t trism_mhd_minor(uint8_t a, uint8_t b, uint8_t x, uint8_t y) {
+    return (uint32_t)a * x + (uint32_t)b * y;
+}
+/* Third contribution to the Cartesian contraction. */
+uint16_t trism_mhd_axial(uint8_t z, uint8_t w) {
+    return (uint16_t)((uint16_t)z * w);
+}

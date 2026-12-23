@@ -1,0 +1,9 @@
+{
+  "counts": {
+    "radiusWord": 1099,
+    "squareWord": 1074,
+    "transferWord": 1099
+  },
+  "experiment_sha256": "d371fb89865924236d194f3a86ceaf43806771da18967276b22a604de7ef14d3",
+  "host": "C99"
+}

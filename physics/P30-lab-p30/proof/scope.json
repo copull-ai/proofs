@@ -1,0 +1,214 @@
+{
+  "all_constants": 256,
+  "assertions": [
+    "Split a fluid impulse between two nodes. Check momentum cancellation and energy loss at contact separately.",
+    "Model a fluid plug and two nodes of unit mass with a unit spring. Use the normal direction and nonnegative weights a,b with d=a+b>0."
+  ],
+  "axioms": [],
+  "criteria": {
+    "M1": [
+      "Coupling.work",
+      "Coupling.balance",
+      "Coupling.compatible",
+      "Coupling.transmitted",
+      "Coupling.impact",
+      "Coupling.projection",
+      "Coupling.midpoint",
+      "Coupling.freeMomentum",
+      "Coupling.freeEnergy",
+      "Coupling.totalStep",
+      "Coupling.budget",
+      "Coupling.ledger"
+    ],
+    "M2": [
+      "Coupling.netIff",
+      "Coupling.workIff",
+      "Coupling.response"
+    ],
+    "M3": [
+      "Coupling.advance"
+    ],
+    "M4": [
+      "Coupling.freeAt",
+      "Coupling.fluxAt",
+      "Coupling.momentumAt",
+      "Coupling.energyAt",
+      "Coupling.upperAt"
+    ],
+    "M5": [
+      "Coupling.springWord",
+      "Coupling.loadWord",
+      "Coupling.resultantWord",
+      "Coupling.inertiaWord"
+    ],
+    "M6": [
+      "Coupling.springRule",
+      "Coupling.loadRule",
+      "Coupling.resultantRule",
+      "Coupling.inertiaRule",
+      "Coupling.springExact",
+      "Coupling.loadExact",
+      "Coupling.resultantExact",
+      "Coupling.inertiaExact",
+      "Coupling.springLift",
+      "Coupling.loadLift",
+      "Coupling.resultantLift",
+      "Coupling.inertiaLift",
+      "Coupling.pressureLift",
+      "Coupling.trialExact",
+      "Coupling.multiplierExact",
+      "Coupling.impulsesExact",
+      "Coupling.exchangeExact",
+      "Coupling.machineExact",
+      "Coupling.wordsExact",
+      "Coupling.creditExact",
+      "Coupling.debtExact",
+      "Coupling.posFactor",
+      "Coupling.denominator"
+    ],
+    "M7": [
+      "Coupling.readFree",
+      "Coupling.readFlux",
+      "Coupling.readMomentum",
+      "Coupling.readEnergy",
+      "Coupling.readUpper"
+    ]
+  },
+  "gate_sha256": "e5f0f9b27bb3d5c5d9e773c6991534f4f3e7ee45ba32c0dab626fb3bb2ad0501",
+  "independent_review": true,
+  "lean": "4.36.0",
+  "level": "formal",
+  "limits": "Virtual work after matching can vanish despite energy lost during matching. Tangential motion and moving geometry are excluded.",
+  "public_theorems": 106,
+  "roots": [
+    [
+      "Coupling.readFree",
+      {
+        "M1": [
+          "Coupling.readFree",
+          "Coupling.freeAt",
+          "Coupling.midpoint"
+        ],
+        "M4": [
+          "Coupling.readFree",
+          "Coupling.freeAt"
+        ],
+        "M5": [
+          "Coupling.readFree",
+          "Coupling.pressure",
+          "Coupling.push",
+          "Coupling.loadWord"
+        ],
+        "M6": [
+          "Coupling.readFree",
+          "Coupling.pressureLift"
+        ]
+      }
+    ],
+    [
+      "Coupling.readFlux",
+      {
+        "M1": [
+          "Coupling.readFlux",
+          "Coupling.fluxAt",
+          "Coupling.balance"
+        ],
+        "M4": [
+          "Coupling.readFlux",
+          "Coupling.fluxAt"
+        ],
+        "M5": [
+          "Coupling.readFlux",
+          "Coupling.multiplier",
+          "Coupling.mix",
+          "Coupling.resultantWord"
+        ],
+        "M6": [
+          "Coupling.readFlux",
+          "Coupling.impulsesExact"
+        ]
+      }
+    ],
+    [
+      "Coupling.readMomentum",
+      {
+        "M1": [
+          "Coupling.readMomentum",
+          "Coupling.momentumAt",
+          "Coupling.totalStep"
+        ],
+        "M4": [
+          "Coupling.readMomentum",
+          "Coupling.momentumAt"
+        ],
+        "M5": [
+          "Coupling.readMomentum",
+          "Coupling.wordsExact",
+          "Coupling.machine",
+          "Coupling.inertia",
+          "Coupling.inertiaWord"
+        ],
+        "M6": [
+          "Coupling.readMomentum",
+          "Coupling.wordsExact"
+        ]
+      }
+    ],
+    [
+      "Coupling.readEnergy",
+      {
+        "M1": [
+          "Coupling.readEnergy",
+          "Coupling.energyAt",
+          "Coupling.budget"
+        ],
+        "M4": [
+          "Coupling.readEnergy",
+          "Coupling.energyAt"
+        ],
+        "M5": [
+          "Coupling.readEnergy",
+          "Coupling.wordsExact",
+          "Coupling.machine",
+          "Coupling.inertia",
+          "Coupling.inertiaWord"
+        ],
+        "M6": [
+          "Coupling.readEnergy",
+          "Coupling.creditExact"
+        ]
+      }
+    ],
+    [
+      "Coupling.readUpper",
+      {
+        "M1": [
+          "Coupling.readUpper",
+          "Coupling.upperAt",
+          "Coupling.energyAt",
+          "Coupling.budget"
+        ],
+        "M4": [
+          "Coupling.readUpper",
+          "Coupling.upperAt"
+        ],
+        "M5": [
+          "Coupling.readUpper",
+          "Coupling.wordsExact",
+          "Coupling.machine",
+          "Coupling.inertia",
+          "Coupling.inertiaWord"
+        ],
+        "M6": [
+          "Coupling.readUpper",
+          "Coupling.creditExact"
+        ]
+      }
+    ]
+  ],
+  "source_sha256": "3046577cb2fa94da420d5adceb49a77dbf134a76778df2bda0f9a28cc0d5e3c3",
+  "subjects": {
+    "proof/Coupling.lean": "3046577cb2fa94da420d5adceb49a77dbf134a76778df2bda0f9a28cc0d5e3c3"
+  },
+  "version": "1"
+}

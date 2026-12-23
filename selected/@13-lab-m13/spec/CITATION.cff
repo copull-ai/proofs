@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+type: software
+message: "Please cite the statement, source digest and version used in your work."
+title: "Tao · Explicit analytic number theory · Checking prime and prime-power products digit by digit"
+version: "1.2.0"
+authors:
+  - family-names: "Yamaguchi"
+    given-names: "Natsuki"
+identifiers:
+  - type: other
+    value: "swh:1:cnt:01f4ba4fcd2973e3a7ffdd16945009718199fc7a"
+    description: "proof/S56.lean content identifier"
+abstract: "PRIORITY & PROVENANCE SEAL\nTerence Tao · Chebyshev ψ, θ\nTier III / Benchmark studies\nFor every n from 0 to 10,000 both product representations are exact and use at most 4,376 digits in the specified encoding.\nThe logarithmic estimate assumes the scale laws and bounds on log 2. It gives no general asymptotic estimate.\nTiers describe the mathematics. World priority, current open status and external library coverage have not been established.\nLean 4.36.0 / axioms = [] / 0 imports\nUTC is the local receipt file’s modification time. The old receipt contains no export hash. The digest comes from a separate saved module of the same source, read later. No external timestamp or deposit is asserted.\nproof/S56.lean\nSHA-256 1610a8f7dcb6d94721eeea8670c4d6ae9ca61770c4f834994ab13e9304105927\nswh:1:cnt:01f4ba4fcd2973e3a7ffdd16945009718199fc7a\nReceipt 2026-12-13T13:11:35.316722Z / SHA-256 64d9b1e9ed096a9e099a154ea929e5071e24fc364fe6413d2838911c74d54bfe\nHistoric export.ndjson SHA-256 unavailable\nReference image SHA-256 7bad2eeb0c531b843eb77a3edf8abd7e8c5fd12b0a4a8e380c609aa9c5bf4c5f\nReadback image SHA-256 1a39a765fa8d4a0507808ffd07be4ace6d00d61688f15b3d8369e5b39bb0c645\nSaved-image readback 2026-12-22T06:32:37.670291Z / export.ndjson SHA-256 f7d0bc714969c69252e0fce3b07c152eb3c0b25629ba0caf22e12b13ca61c4c2\nPrimeReadout.exact_plain\ntheorem exact_plain (m : Bool) {n : Nat} (cap : n≤10000) :\n    ExactProduct m n (plain m n)\nExplicitANT.natural_log_bracket\ntheorem natural_log_bracket {R : Type} (L : LogScale R) (P : Nat) (pos : 0<P)\n    (lowTwo : L.le (L.scale 693147180559 L.unit) (L.scale (10^12) (L.log 2)))\n    (highTwo : L.lt (L.scale (10^12) (L.log 2)) (L.scale 693147180560 L.unit)) :\n    L.le (L.scale (lowerNumerator P) L.unit) (L.scale 8000000000000 (L.log P)) ∧\n    L.lt (L.scale 8000000000000 (L.log P)) (L.scale (upperNumerator P) L.unit)"
+keywords:
+  - "Lean 4.36.0"
+  - "formal proof"
+  - "axioms = []"
+  - "lab-m13"

@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+type: software
+message: "Please cite the statement, source digest and version used in your work."
+title: "Equational Theories · #677 ⇏ #255 · Why law 677 does not imply law 255"
+version: "1.2.0"
+authors:
+  - family-names: "Yamaguchi"
+    given-names: "Natsuki"
+identifiers:
+  - type: other
+    value: "swh:1:cnt:9d0f2c1ab2b599d4983ea2c5473f0fe36470a45f"
+    description: "proof/B52.lean content identifier"
+abstract: "PRIORITY & PROVENANCE SEAL\nTerence Tao · Equational Theories\nTier III / Benchmark studies\nAn operation on binary trees satisfies law 677 universally while violating law 255.\nThe countermodel uses free trees. The seven-element implementation satisfies both laws.\nTiers describe the mathematics. World priority, current open status and external library coverage have not been established.\nLean 4.36.0 / axioms = [] / 0 imports\nUTC is the local receipt file’s modification time. The old receipt contains no export hash. The digest comes from a separate saved module of the same source, read later. No external timestamp or deposit is asserted.\nproof/B52.lean\nSHA-256 6508d12c5096e3314be572555fa057bdb5f5e19a4e52fdfa199d9734b2f58798\nswh:1:cnt:9d0f2c1ab2b599d4983ea2c5473f0fe36470a45f\nReceipt 2026-12-13T13:33:58.305849Z / SHA-256 f6b7e8e9e82268b55cfe0ae8e966961b67bd60e6266955714b8072180ee77e0c\nHistoric export.ndjson SHA-256 unavailable\nReference image SHA-256 5332749b2b97c292e87c5f75b8ad4e67fd6865070e5497fcb375c1e18e66101e\nReadback image SHA-256 732008f3a9be6a06258ffffe23a9ab2a990d55009d7df7fb72219650a9dd7384\nSaved-image readback 2026-12-22T06:32:12.255511Z / export.ndjson SHA-256 3eccc95ee4fd5125ec117a879c7e77b416bf7af531badfa09cee721208ad6820\nFormalConjectures.EquationalTheories_677_255.Equation677_not_implies_Equation255\ntheorem Equation677_not_implies_Equation255 :\n    ∃ (G : Type) (_ : Magma G), Equation677 G ∧ ¬ Equation255 G\nRotor.pin677\ntheorem pin677 : Equation677 Pin\nRotor.pin255\ntheorem pin255 : Equation255 Pin"
+keywords:
+  - "Lean 4.36.0"
+  - "formal proof"
+  - "axioms = []"
+  - "lab-m11"

@@ -1,0 +1,112 @@
+{
+  "all_constants": 196,
+  "assertions": [
+    "Read areal velocity from consecutive positions. Which impulses preserve it?",
+    "Use positive denominators D and d and constant step h>0. The areal velocity for position numerators a,b is (a×b)/(2hD²)."
+  ],
+  "axioms": [],
+  "criteria": {
+    "M1": [
+      "Kepler.noether",
+      "Kepler.rotation",
+      "Kepler.variational",
+      "Kepler.angular",
+      "Kepler.torqueBalance",
+      "Kepler.clear"
+    ],
+    "M2": [
+      "Kepler.sharp",
+      "Kepler.orbitWitness"
+    ],
+    "M3": [
+      "Kepler.advance"
+    ],
+    "M4": [
+      "Kepler.areaLaw",
+      "Kepler.forceAt",
+      "Kepler.squareKepler"
+    ],
+    "M5": [
+      "Kepler.carryWord",
+      "Kepler.forceWord",
+      "Kepler.radialWord"
+    ],
+    "M6": [
+      "Kepler.carryRule",
+      "Kepler.forceRule",
+      "Kepler.radialRule",
+      "Kepler.carryExact",
+      "Kepler.forceExact",
+      "Kepler.radialExact",
+      "Kepler.exactCarry",
+      "Kepler.exactUpdate",
+      "Kepler.exactMachine",
+      "Kepler.exactWords",
+      "Kepler.exactDivisor",
+      "Kepler.readSquare"
+    ],
+    "M7": [
+      "Kepler.readArea",
+      "Kepler.readKepler"
+    ]
+  },
+  "gate_sha256": "d704ed4f7b564e74629db3bbf90d111f20c392d2bad32cb066401621e25ec641",
+  "independent_review": true,
+  "lean": "4.36.0",
+  "level": "formal",
+  "limits": "The inverse-square case requires r²=b·b, r>0 and kr³=dμh²D³. Area conservation alone does not determine the orbit.",
+  "public_theorems": 80,
+  "roots": [
+    [
+      "Kepler.readArea",
+      {
+        "M1": [
+          "Kepler.readArea",
+          "Kepler.areaLaw",
+          "Kepler.torqueBalance"
+        ],
+        "M4": [
+          "Kepler.readArea",
+          "Kepler.areaLaw"
+        ],
+        "M5": [
+          "Kepler.readArea",
+          "Kepler.exactDivisor",
+          "Kepler.carry",
+          "Kepler.carryWord"
+        ],
+        "M6": [
+          "Kepler.readArea",
+          "Kepler.exactDivisor"
+        ]
+      }
+    ],
+    [
+      "Kepler.readKepler",
+      {
+        "M1": [
+          "Kepler.readKepler",
+          "Kepler.forceAt",
+          "Kepler.clear"
+        ],
+        "M4": [
+          "Kepler.readKepler",
+          "Kepler.forceAt"
+        ],
+        "M5": [
+          "Kepler.readKepler",
+          "Kepler.radialWord"
+        ],
+        "M6": [
+          "Kepler.readKepler",
+          "Kepler.exactWords"
+        ]
+      }
+    ]
+  ],
+  "source_sha256": "15a89fa010bd75597c7e5195758ae5a05457c7d0e690f3a5c61f75b40d3cf13d",
+  "subjects": {
+    "proof/Kepler.lean": "15a89fa010bd75597c7e5195758ae5a05457c7d0e690f3a5c61f75b40d3cf13d"
+  },
+  "version": "1"
+}

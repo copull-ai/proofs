@@ -1,0 +1,168 @@
+{
+  "c_sha256": "3241a9a7e8039273930c23126d4e50551d96a7ed7c15ecaa0302614709064582",
+  "compiled": {
+    "O0": {
+      "asan_ubsan": true,
+      "disassembly_sha256": "cd0dffa488c40d2f12f4c00fd280ae70d7bc75cf28e599e8cf9c7b676dace1ca",
+      "elf_sha256": "a6bb1cb21b7fcd62986d52c9072b29b136e1e80c26f54ea89c93f574655a87ed",
+      "frames": {
+        "lesson_s59_area": {
+          "bytes": 32,
+          "chain": [
+            "lesson_s59_area"
+          ]
+        },
+        "lesson_s59_contact": {
+          "bytes": 24,
+          "chain": [
+            "lesson_s59_contact"
+          ]
+        },
+        "lesson_s59_radius": {
+          "bytes": 32,
+          "chain": [
+            "lesson_s59_radius"
+          ]
+        }
+      },
+      "rom": 113,
+      "sections": {
+        ".comment": 45,
+        ".note.gnu.property": 32,
+        ".text": 113
+      },
+      "stack": 32,
+      "tests": 78922
+    },
+    "O2": {
+      "asan_ubsan": true,
+      "disassembly_sha256": "97bd10b20d431325e608dd11463d06f2dabf965e9dc2381edc948969afbc0422",
+      "elf_sha256": "87a6e583aaec31f650f05686a040b29adb0bb3c4f5df96099e9f77efa823cfe5",
+      "frames": {
+        "lesson_s59_area": {
+          "bytes": 8,
+          "chain": [
+            "lesson_s59_area"
+          ]
+        },
+        "lesson_s59_contact": {
+          "bytes": 8,
+          "chain": [
+            "lesson_s59_contact"
+          ]
+        },
+        "lesson_s59_radius": {
+          "bytes": 8,
+          "chain": [
+            "lesson_s59_radius"
+          ]
+        }
+      },
+      "rom": 60,
+      "sections": {
+        ".comment": 45,
+        ".note.gnu.property": 32,
+        ".text": 60
+      },
+      "stack": 8,
+      "tests": 78922
+    },
+    "O3": {
+      "asan_ubsan": true,
+      "disassembly_sha256": "97bd10b20d431325e608dd11463d06f2dabf965e9dc2381edc948969afbc0422",
+      "elf_sha256": "87a6e583aaec31f650f05686a040b29adb0bb3c4f5df96099e9f77efa823cfe5",
+      "frames": {
+        "lesson_s59_area": {
+          "bytes": 8,
+          "chain": [
+            "lesson_s59_area"
+          ]
+        },
+        "lesson_s59_contact": {
+          "bytes": 8,
+          "chain": [
+            "lesson_s59_contact"
+          ]
+        },
+        "lesson_s59_radius": {
+          "bytes": 8,
+          "chain": [
+            "lesson_s59_radius"
+          ]
+        }
+      },
+      "rom": 60,
+      "sections": {
+        ".comment": 45,
+        ".note.gnu.property": 32,
+        ".text": 60
+      },
+      "stack": 8,
+      "tests": 78922
+    },
+    "Os": {
+      "asan_ubsan": true,
+      "disassembly_sha256": "99693c973702400470f0781d06566fa0af1a7997092193b2c60146b28cbd796b",
+      "elf_sha256": "92f3444b2a84a43a276efc215ffb1c5757cf6065f60c0611a45052a2dd3aa4af",
+      "frames": {
+        "lesson_s59_area": {
+          "bytes": 8,
+          "chain": [
+            "lesson_s59_area"
+          ]
+        },
+        "lesson_s59_contact": {
+          "bytes": 8,
+          "chain": [
+            "lesson_s59_contact"
+          ]
+        },
+        "lesson_s59_radius": {
+          "bytes": 8,
+          "chain": [
+            "lesson_s59_radius"
+          ]
+        }
+      },
+      "rom": 47,
+      "sections": {
+        ".comment": 45,
+        ".note.gnu.property": 32,
+        ".text": 47
+      },
+      "stack": 8,
+      "tests": 78922
+    }
+  },
+  "flags": [
+    "-ffreestanding",
+    "-std=c99",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-fno-builtin",
+    "-fno-ipa-icf",
+    "-fno-stack-protector",
+    "-fno-jump-tables",
+    "-fno-asynchronous-unwind-tables",
+    "-fstack-usage",
+    "-mno-red-zone",
+    "-include",
+    "api.h",
+    "-c",
+    "unit.c",
+    "-o",
+    "unit.o"
+  ],
+  "gcc": "13.3.0",
+  "measure": "Whole text and constant storage. Largest call path, including return address. No interrupts or hardware timing.",
+  "reference_sha256": "16ca43158964c148517c70d2fb93b53ab525fc654754edec20c67ef1ec3741ad",
+  "samples_sha256": {
+    "S59_area.dat": "f1ce6850c308e877d523d5a6ee025c0e11060d1c7e671547061ebd86cc606450",
+    "S59_contact.dat": "8e77f69add443e800c7f78adbaecc6812b63d8bfc5f7c54de0050b168949f97e",
+    "S59_radius.dat": "e82b53aa9bfe6a851d14dd954351506611af8ce469b79a16b18402122bd89999"
+  },
+  "target": "x86_64-linux-gnu",
+  "version": "1",
+  "worksheet": "M18"
+}

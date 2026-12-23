@@ -1,0 +1,140 @@
+{
+  "id": "pkg-00-starter-sample",
+  "observations": [
+    {
+      "accepted": true,
+      "basis": {
+        "receipts/models.json": "c28010adde00d995b36a6d5bd70e512f5e057e20eb68a3136dae1738fd41e64b",
+        "receipts/portable.json": "66792d8011908859df53a3bc6a155b5c1a82db632bb423120453bc9f270efd6b",
+        "src/c99/word.c": "e2994f716c0e8426dffc83a782c08123c2d29fcf0fe7e4995c62582cc7627fc8",
+        "src/cpp20/ramp.hpp": "63d052e70cb65d3455ac0b88cf02a8785ba95204a1b07ce1fa8e492e939670ec",
+        "src/rust/ramp.rs": "7e13f565312e8db6ecaccfcaf44db8734109fc70a776ca71e07c7e0e8354f175"
+      },
+      "cases": 48,
+      "id": "cpu-images",
+      "kind": "model",
+      "scope": "Four CPU profiles, C99, C++20 and Rust, each at four optimization levels. 680 test rows per image, 678 distinct inputs. Observed SP bounds."
+    },
+    {
+      "accepted": true,
+      "basis": {
+        "receipts/sm75.json": "6fcd4a748fef638d992e673efb3177e82a811b95e9d46b96cf1b95a1287621c9",
+        "src/c99/word.c": "e2994f716c0e8426dffc83a782c08123c2d29fcf0fe7e4995c62582cc7627fc8"
+      },
+      "cases": 3,
+      "id": "sm-device",
+      "kind": "compiled",
+      "scope": "Three offline SM75 profiles built twice. Physical execution was not measured."
+    },
+    {
+      "accepted": true,
+      "basis": {
+        "receipts/sm75.json": "6fcd4a748fef638d992e673efb3177e82a811b95e9d46b96cf1b95a1287621c9",
+        "src/c99/word.c": "e2994f716c0e8426dffc83a782c08123c2d29fcf0fe7e4995c62582cc7627fc8",
+        "src/oracle.py": "6a69dd6b0c7d82611ea5cf30bc44d5ece8762867a47b744246c13ba27edd2d16"
+      },
+      "cases": 680,
+      "id": "ptx",
+      "kind": "model",
+      "scope": "PTX interpreter values for the shared program."
+    },
+    {
+      "accepted": true,
+      "basis": {
+        "receipts/functions.json": "18e7caeab6d93c98fcfcd67f22fb1d33e8b620969cd5048164e2779ac4f7eaa6",
+        "receipts/generated.json": "aa2ef602433e1478f9c0c1c81da2811925f5dc009bff5f766383ec5acbc84e05",
+        "receipts/laws.json": "081c132f026f2266a37be6d29c92453c2fc5bfb0ab247f50782e26ee130dc91f",
+        "receipts/logic.json": "d10b207de8c17c57bebf53e7752d098d61e6cb08e141fcdccb3bce0f60e4ebff"
+      },
+      "cases": 4,
+      "id": "associated",
+      "kind": "finite",
+      "scope": "Source and test manifests, as scoped separately in the enclosed records."
+    },
+    {
+      "accepted": true,
+      "basis": {
+        "receipts/vectors.json": "f0a6bba25eb261a9c559ef7fb63e6b3fa50f89722cbf4dd3458fc947e352a287",
+        "src/c99/word.c": "e2994f716c0e8426dffc83a782c08123c2d29fcf0fe7e4995c62582cc7627fc8",
+        "src/c99/word.h": "8226c35f60a540796f4de7aee6139273887ce8f8ffee8a2d0f634a515826a734",
+        "src/check.c": "7e9a837cb039f654fcceff443a7f9ab7aa730054bb03b0a1138f99b0aefc7664",
+        "src/cpp20/ramp.hpp": "63d052e70cb65d3455ac0b88cf02a8785ba95204a1b07ce1fa8e492e939670ec",
+        "src/cpp20/rampstep.cpp": "4b1f0aa653f756398183cb9411b07fdad0297674816a57092601fc8460b56c32",
+        "src/driver.h": "9ec1c1055125876eea4c44079487dbcad296a8aa48de67d8f63941406d2e8ab4",
+        "src/oracle.py": "6a69dd6b0c7d82611ea5cf30bc44d5ece8762867a47b744246c13ba27edd2d16",
+        "src/plc/check.c": "5173fd609578f31e4b325af3c8c631703b6965082369dec30f58743349d85dca",
+        "src/plc/ramp.st": "5b6d2111445e1c0cb3595a04cf844867db098b19285949ae9d36abdbdce2a39b",
+        "src/rtl/check.v": "880a56e9384bbbebfb5eaaf20da92edcb3f66e88ef11fe9d8ed564680001731b",
+        "src/rtl/word.v": "39c5e8a5abb37cb69c1689619d505accd7dcbbba7b5d5c6df9f5a1973a4ff2d4",
+        "src/rust/check.rs": "7a5283437c4090ad60d7982a5bf752be51bebca0f5f70e3e93411f240c274df8",
+        "src/rust/ramp.rs": "7e13f565312e8db6ecaccfcaf44db8734109fc70a776ca71e07c7e0e8354f175",
+        "src/test.py": "1d8a0ad69507889c4bf02ceca6c61c66bb856a528da4fbce70701f0e0ddf853c",
+        "src/wasm/build.py": "94c7f3676030fc4d090f5ce8fd3dd7c9064a7bbe818fa3ff0b402e2ebf015c7f",
+        "src/wasm/check.mjs": "c28038715af9c6b9f108b1ab5481057eab90482f6c6db1abb3b57963fd7aeebe",
+        "src/wasm/ramp.mjs": "fc9aafd97e2807be591255e4272822c99cfd5413a1183f0be9be837ce09f9bad",
+        "src/wasm/ramp.wasm": "15a03912a2143de26ac1c055e7e558c9ee25769df77f58d97a32460a9af1d426"
+      },
+      "cases": 85592,
+      "id": "boundary",
+      "kind": "finite",
+      "scope": "Per edition, same inputs on all six paths. Additional C99 and C++20 sanitizer runs."
+    },
+    {
+      "accepted": true,
+      "basis": {
+        "proof/Ramp.lean": "4378115e6bfc01a863bc59a45f45f5e8068cb0a7bb694414b9af80bde0e1dd89",
+        "proof/scope.json": "f6be42c8f1c724f3f9c0b27d41c1ef1582326661207ed28a5214012e890f7f2e"
+      },
+      "cases": 35,
+      "id": "value-proof",
+      "kind": "formal",
+      "scope": "Lean 4.36.0 checks every module declaration including generated ones."
+    },
+    {
+      "accepted": true,
+      "basis": {
+        "receipts/circuit.json": "df7dfd96a1d3ce46aab0f0767c4d22a73371b7716930db88ff32af8d76850565",
+        "src/c99/word.c": "e2994f716c0e8426dffc83a782c08123c2d29fcf0fe7e4995c62582cc7627fc8",
+        "src/rtl/word.v": "39c5e8a5abb37cb69c1689619d505accd7dcbbba7b5d5c6df9f5a1973a4ff2d4"
+      },
+      "cases": 1,
+      "id": "rtl-miter",
+      "kind": "exhaustive",
+      "scope": "A 128-bit combinational miter compares the C expressions and the synthesized RTL. No clocks or plant assumptions."
+    },
+    {
+      "accepted": true,
+      "basis": {
+        "receipts/footprint.json": "b720f9f1558ff5af0e38a6b2249100092ffd515abe3908d82c08ea0a4285267d",
+        "src/c99/word.c": "e2994f716c0e8426dffc83a782c08123c2d29fcf0fe7e4995c62582cc7627fc8"
+      },
+      "cases": 8,
+      "id": "footprint",
+      "kind": "compiled",
+      "scope": "Instruction and text size ratios at the listed flags for the product and unedited generated slice."
+    },
+    {
+      "accepted": true,
+      "basis": {
+        "receipts/avr.json": "7b164cb92842182ae806da333fea8cf5e205a1d0256f89f4b62a22f4651fffc7",
+        "src/c99/word.c": "e2994f716c0e8426dffc83a782c08123c2d29fcf0fe7e4995c62582cc7627fc8"
+      },
+      "cases": 161832,
+      "id": "avr-path",
+      "kind": "model",
+      "scope": "Calls per linked C99 procedure. The instruction path and cycle count vary with the inputs."
+    },
+    {
+      "accepted": false,
+      "basis": {
+        "spec/manual_EN.md": "ea1a0b2dc760d9af59ad34827426b36ddd624d85efccd974db04d17f56e66a51",
+        "src/c99/word.c": "e2994f716c0e8426dffc83a782c08123c2d29fcf0fe7e4995c62582cc7627fc8"
+      },
+      "cases": 0,
+      "id": "hardware",
+      "kind": "blocked",
+      "scope": "No hardware time, closed-loop stability or certification claim."
+    }
+  ],
+  "schema": "trism-checks/1"
+}

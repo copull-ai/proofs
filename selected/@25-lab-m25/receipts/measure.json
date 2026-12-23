@@ -1,0 +1,168 @@
+{
+  "c_sha256": "f095cc44dbf696324ce33febd0b8b24f7619326bad88ba13083c3a8071da0b9a",
+  "compiled": {
+    "O0": {
+      "asan_ubsan": true,
+      "disassembly_sha256": "ca52373247f4c36e0be25c27cd76045bd0d57680a53137cc294ec09bca0575a1",
+      "elf_sha256": "6b1d6fcf129879a1b80e0a417898b093a1a3a8ac550fa965c177f3f59884f4ef",
+      "frames": {
+        "lesson_c65_chainFreeWord": {
+          "bytes": 32,
+          "chain": [
+            "lesson_c65_chainFreeWord"
+          ]
+        },
+        "lesson_c65_chainHitWord": {
+          "bytes": 32,
+          "chain": [
+            "lesson_c65_chainHitWord"
+          ]
+        },
+        "lesson_c65_chainJoinWord": {
+          "bytes": 32,
+          "chain": [
+            "lesson_c65_chainJoinWord"
+          ]
+        }
+      },
+      "rom": 123,
+      "sections": {
+        ".comment": 45,
+        ".note.gnu.property": 32,
+        ".text": 123
+      },
+      "stack": 32,
+      "tests": 13911
+    },
+    "O2": {
+      "asan_ubsan": true,
+      "disassembly_sha256": "2137f02fafeb4cf4acc22285033df8fb100a16d76eca5b8121ae2f6fd2ff58d5",
+      "elf_sha256": "6a590ecd19ef909b8e270c41df2966f3d765766884a29af1bdc268a85ad7ca2a",
+      "frames": {
+        "lesson_c65_chainFreeWord": {
+          "bytes": 8,
+          "chain": [
+            "lesson_c65_chainFreeWord"
+          ]
+        },
+        "lesson_c65_chainHitWord": {
+          "bytes": 8,
+          "chain": [
+            "lesson_c65_chainHitWord"
+          ]
+        },
+        "lesson_c65_chainJoinWord": {
+          "bytes": 8,
+          "chain": [
+            "lesson_c65_chainJoinWord"
+          ]
+        }
+      },
+      "rom": 65,
+      "sections": {
+        ".comment": 45,
+        ".note.gnu.property": 32,
+        ".text": 65
+      },
+      "stack": 8,
+      "tests": 13911
+    },
+    "O3": {
+      "asan_ubsan": true,
+      "disassembly_sha256": "2137f02fafeb4cf4acc22285033df8fb100a16d76eca5b8121ae2f6fd2ff58d5",
+      "elf_sha256": "6a590ecd19ef909b8e270c41df2966f3d765766884a29af1bdc268a85ad7ca2a",
+      "frames": {
+        "lesson_c65_chainFreeWord": {
+          "bytes": 8,
+          "chain": [
+            "lesson_c65_chainFreeWord"
+          ]
+        },
+        "lesson_c65_chainHitWord": {
+          "bytes": 8,
+          "chain": [
+            "lesson_c65_chainHitWord"
+          ]
+        },
+        "lesson_c65_chainJoinWord": {
+          "bytes": 8,
+          "chain": [
+            "lesson_c65_chainJoinWord"
+          ]
+        }
+      },
+      "rom": 65,
+      "sections": {
+        ".comment": 45,
+        ".note.gnu.property": 32,
+        ".text": 65
+      },
+      "stack": 8,
+      "tests": 13911
+    },
+    "Os": {
+      "asan_ubsan": true,
+      "disassembly_sha256": "99c5b8f4ff77594896e54ed57d737b57b71fa0842b9a1ad52d43f87ce1269250",
+      "elf_sha256": "427d39d8764d8a4344fc65da7c47aa42f35c76123bd08cf204fd199037f8cc3f",
+      "frames": {
+        "lesson_c65_chainFreeWord": {
+          "bytes": 8,
+          "chain": [
+            "lesson_c65_chainFreeWord"
+          ]
+        },
+        "lesson_c65_chainHitWord": {
+          "bytes": 8,
+          "chain": [
+            "lesson_c65_chainHitWord"
+          ]
+        },
+        "lesson_c65_chainJoinWord": {
+          "bytes": 8,
+          "chain": [
+            "lesson_c65_chainJoinWord"
+          ]
+        }
+      },
+      "rom": 48,
+      "sections": {
+        ".comment": 45,
+        ".note.gnu.property": 32,
+        ".text": 48
+      },
+      "stack": 8,
+      "tests": 13911
+    }
+  },
+  "flags": [
+    "-ffreestanding",
+    "-std=c99",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-fno-builtin",
+    "-fno-ipa-icf",
+    "-fno-stack-protector",
+    "-fno-jump-tables",
+    "-fno-asynchronous-unwind-tables",
+    "-fstack-usage",
+    "-mno-red-zone",
+    "-include",
+    "api.h",
+    "-c",
+    "unit.c",
+    "-o",
+    "unit.o"
+  ],
+  "gcc": "13.3.0",
+  "measure": "Whole text and constant storage. Largest call path, including return address. No interrupts or hardware timing.",
+  "reference_sha256": "646ff963770c20e5bd550fb29ade618304dd4b6557cbba8ef6659f90be3be524",
+  "samples_sha256": {
+    "C65_chainFreeWord.dat": "327a35b0c550630a5d6373fcd5b88f6de5dc124e082b293d9712d3cdfae755c1",
+    "C65_chainHitWord.dat": "f2cdd6fbe30ea49a033a1f412fba88d0264605242ddd5c35567be3cab5c4ebaa",
+    "C65_chainJoinWord.dat": "5707384dc8f17abba1351ab01cce22d836b83090c206ba1e9b226620caa00f0a"
+  },
+  "target": "x86_64-linux-gnu",
+  "version": "1",
+  "worksheet": "M25"
+}

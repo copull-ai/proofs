@@ -1,0 +1,73 @@
+{
+  "frontend": "Yosys 0.33 2584903a060",
+  "input_bits": 129,
+  "kernel": {
+    "axioms": [],
+    "canonical_sha256": "c546f36381518d3706ae3aa8b28013d86c944326a7e03f5469887264d94f4a7e",
+    "certificate_sha256": "336e0ed7a7070c775b6013f47827bb718d116b5fde1a7a7c898fb8c12bed4670",
+    "declarations": 5262,
+    "full_cnf": true,
+    "image_sha256": "3d7a16b6d7f27ebd507feb6dd5beabdd5541483cbb4ef4e609f4cdbe9a6372b0",
+    "independent_checker_declarations": 5371,
+    "kernel_record_sha256": "a07fe59d25d460e22ac0e9156b44e7c270c447da72f1775db4d485b1ae06c6b8",
+    "lean": "4.36.0",
+    "leanchecker": true,
+    "source_sha256": "56fc6bc12363b7f6f912e6bdb93f3954f38d2bec28b3f046390ee1ed568702c1"
+  },
+  "kernel_record_sha256": "2609260bcde4935717f4256bfc4b58dbfd9b7f838a6b6c49c3cbed94b36d2200",
+  "limits": [
+    "The kernel checks the resulting Boolean formula. Translation of Verilog to that formula remains a trusted step.",
+    "Inputs are two-state bits. This check covers the combinational specification. External storage and physical implementation are outside its scope."
+  ],
+  "negative": {
+    "canonical_sha256": "ec999b77d02d2856e26dfb4996aab21651b014efa2602e7dcc482c3b579f2f1c",
+    "certificate_kind": "Boolean assignment checked against all clauses",
+    "certificate_sha256": "2bbae700efc216fa192645af2fb5004200a7999913e9d4bf07c9ea16fd09df09",
+    "checked_record_sha256": "4f67b672799928fcca4b9648ca834d0f8eee76d8ac3db7746cc3aa023d8beb13",
+    "checkers": [
+      "C99",
+      "Python"
+    ],
+    "clauses": 5623,
+    "control": "Reverse the specification alternatives using NEGATIVE_TEST.",
+    "input_sha256": "6ffcd876c03e01571503a2e7d0fa11ce8c3bbeef548a0813355368ba527a60de",
+    "status": "SAT",
+    "variables": 2131,
+    "verified": true,
+    "yosys_example_hex": {
+      "a": "ffffffff",
+      "b": "0",
+      "clear": "0",
+      "x": "0",
+      "y": "ffffffff"
+    },
+    "yosys_reversed_hex": "00000000",
+    "yosys_selected_hex": "ffffffff"
+  },
+  "output_bits": 128,
+  "proof": {
+    "canonical_sha256": "c546f36381518d3706ae3aa8b28013d86c944326a7e03f5469887264d94f4a7e",
+    "certificate_kind": "LRAT positive RUP recomputed by independent C99 and Python checkers",
+    "certificate_sha256": "336e0ed7a7070c775b6013f47827bb718d116b5fde1a7a7c898fb8c12bed4670",
+    "checked_record_sha256": "9efab71cc3a2decaf130703bd7b719d440596d3e5327ed85a3274a7ca5b79fbf",
+    "checkers": [
+      "C99",
+      "Python"
+    ],
+    "clauses": 5623,
+    "deleted": 0,
+    "empty_clause_id": 6572,
+    "hints": 10223,
+    "input_sha256": "74bf5cb42887607eb24172e467833c74013d4d25f4dad0ce4d949b5e446bdd32",
+    "learned": 949,
+    "status": "UNSAT",
+    "variables": 2131,
+    "verified": true
+  },
+  "question": "Can any bit of the mask, selection, erased word or clear-controlled output differ from the equality and selection specification?",
+  "solver_record_sha256": "3cf735c49a4adeafba740bb35430e31da565730e67463db9e3ca196eb0c382de",
+  "subjects_sha256": {
+    "rtl/miter.v": "49b0a195afb2fdaf50e7595ae92b7dc8633798078b8995788f196342af2442a7",
+    "rtl/wordguard.v": "7b80b9dc5edfd0b5558738348991082c8d2f1ed5638de5f03ec4fd3c60a13b39"
+  }
+}

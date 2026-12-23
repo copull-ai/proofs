@@ -1,0 +1,55 @@
+{
+  "claims": [
+    "compiler",
+    "experiment",
+    "image-readback",
+    "reference"
+  ],
+  "contract": {
+    "de": "Die Vertreter liegen zwischen 0 und 6. Eingaben sind vorzeichenlose 64-Bit-Wörter.",
+    "en": "Representatives run from 0 to 6. Inputs are unsigned 64-bit words.",
+    "ja": "代表元は0から6です。入力は符号なし64ビット語です。"
+  },
+  "domain": "Integer arithmetic",
+  "editions": {
+    "c99": [
+      "src/api/kernel.h",
+      "src/kernels.c"
+    ],
+    "python": [
+      "src/oracle.py",
+      "src/test.py"
+    ],
+    "wasm": [
+      "src/wasm/demo.wasm",
+      "src/wasm/demo.wgsl"
+    ]
+  },
+  "id": "lab-m11",
+  "license": {
+    "document": "1a0c9d3a57707de67706df10f8e410c0966a1b2c3df75818b6710a235a2b421a",
+    "draft": false,
+    "patent_grant": false
+  },
+  "limits": {
+    "de": "Ein vorheriger Wortüberlauf kann den Rest verändern.",
+    "en": "Wrapping an intermediate to one word first can change the result.",
+    "ja": "中間値を先に一語で丸めると別の結果になり得ます。"
+  },
+  "name": {
+    "de": "Equational Theories · #677 ⇏ #255",
+    "en": "Equational Theories · #677 ⇏ #255",
+    "ja": "Equational Theories · #677 ⇏ #255"
+  },
+  "revision": "1.2.0",
+  "schema": "trism-sheet/1",
+  "scope": "local-only",
+  "status": "tested",
+  "summary": {
+    "de": "Eine Verknüpfung auf Binärbäumen erfüllt Gesetz 677 allgemein und verletzt Gesetz 255.",
+    "en": "An operation on binary trees satisfies law 677 universally while violating law 255.",
+    "ja": "二分木の上に演算を定め、等式677が常に成立しても等式255が破れる例を構成しました。"
+  },
+  "tier": "research",
+  "units": "Unsigned word widths in bits. Arithmetic experiment with finite checks."
+}

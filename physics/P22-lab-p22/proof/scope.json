@@ -1,0 +1,192 @@
+{
+  "all_constants": 286,
+  "assertions": [
+    "Track magnetic flux and cross helicity as a material surface stretches. Compare the maps for the area vector and the field.",
+    "For deformation gradient A and J=det A>0, carry the area vector a to (cof A)a and the magnetic field b to Ab/J."
+  ],
+  "axioms": [],
+  "criteria": {
+    "M1": [
+      "Frozen.transport",
+      "Frozen.areaLaw",
+      "Frozen.fluxLaw",
+      "Frozen.detMul",
+      "Frozen.actMul",
+      "Frozen.kickLaw",
+      "Frozen.green"
+    ],
+    "M2": [
+      "Frozen.fluxCriterion",
+      "Frozen.criterion",
+      "Frozen.characterize"
+    ],
+    "M3": [
+      "Frozen.advance"
+    ],
+    "M4": [
+      "Frozen.carryAt",
+      "Frozen.determinantAt",
+      "Frozen.frozenAt",
+      "Frozen.pullAt",
+      "Frozen.crossAt",
+      "Frozen.totalWork",
+      "Frozen.globalLaw"
+    ],
+    "M5": [
+      "Frozen.minorWord",
+      "Frozen.axialWord"
+    ],
+    "M6": [
+      "Frozen.minorRule",
+      "Frozen.axialRule",
+      "Frozen.minorExact",
+      "Frozen.axialExact",
+      "Frozen.innerExact",
+      "Frozen.minorInt",
+      "Frozen.wedgeExact",
+      "Frozen.carryExact",
+      "Frozen.volumeExact",
+      "Frozen.facesExact",
+      "Frozen.productExact",
+      "Frozen.machineExact",
+      "Frozen.wordsExact",
+      "Frozen.helicityExact"
+    ],
+    "M7": [
+      "Frozen.readStep",
+      "Frozen.readArea",
+      "Frozen.readLocal",
+      "Frozen.readTotal",
+      "Frozen.readUnique"
+    ]
+  },
+  "gate_sha256": "bc1e3ed9953c096716678acde5993bdb354fd2ce37aa55324996c1a4b6465ea2",
+  "independent_review": true,
+  "lean": "4.36.0",
+  "level": "formal",
+  "limits": "Assume deformations consistent with ideal induction and equal reference cell volumes. For total cross helicity the proof uses a pulled-back impulse K×b+grad φ, a divergence-free reference field b and a closed grid.",
+  "public_theorems": 114,
+  "roots": [
+    [
+      "Frozen.readStep",
+      {
+        "M1": [
+          "Frozen.readStep",
+          "Frozen.carryAt",
+          "Frozen.actMul"
+        ],
+        "M4": [
+          "Frozen.readStep",
+          "Frozen.carryAt"
+        ],
+        "M5": [
+          "Frozen.readStep",
+          "Frozen.carry",
+          "Frozen.inner",
+          "Frozen.axialWord"
+        ],
+        "M6": [
+          "Frozen.readStep",
+          "Frozen.carryExact"
+        ]
+      }
+    ],
+    [
+      "Frozen.readArea",
+      {
+        "M1": [
+          "Frozen.readArea",
+          "Frozen.determinantAt",
+          "Frozen.detMul"
+        ],
+        "M4": [
+          "Frozen.readArea",
+          "Frozen.determinantAt"
+        ],
+        "M5": [
+          "Frozen.readArea",
+          "Frozen.inner",
+          "Frozen.axialWord"
+        ],
+        "M6": [
+          "Frozen.readArea",
+          "Frozen.carryExact"
+        ]
+      }
+    ],
+    [
+      "Frozen.readLocal",
+      {
+        "M1": [
+          "Frozen.readLocal",
+          "Frozen.crossAt",
+          "Frozen.transport"
+        ],
+        "M4": [
+          "Frozen.readLocal",
+          "Frozen.crossAt"
+        ],
+        "M5": [
+          "Frozen.readLocal",
+          "Frozen.inner",
+          "Frozen.axialWord"
+        ],
+        "M6": [
+          "Frozen.readLocal",
+          "Frozen.helicityExact"
+        ]
+      }
+    ],
+    [
+      "Frozen.readTotal",
+      {
+        "M1": [
+          "Frozen.readTotal",
+          "Frozen.determinantAt",
+          "Frozen.detMul"
+        ],
+        "M4": [
+          "Frozen.readTotal",
+          "Frozen.determinantAt"
+        ],
+        "M5": [
+          "Frozen.readTotal",
+          "Frozen.inner",
+          "Frozen.axialWord"
+        ],
+        "M6": [
+          "Frozen.readTotal",
+          "Frozen.helicityExact"
+        ]
+      }
+    ],
+    [
+      "Frozen.readUnique",
+      {
+        "M1": [
+          "Frozen.readUnique",
+          "Frozen.characterize",
+          "Frozen.transport"
+        ],
+        "M4": [
+          "Frozen.readUnique",
+          "Frozen.determinantAt"
+        ],
+        "M5": [
+          "Frozen.readUnique",
+          "Frozen.inner",
+          "Frozen.axialWord"
+        ],
+        "M6": [
+          "Frozen.readUnique",
+          "Frozen.carryExact"
+        ]
+      }
+    ]
+  ],
+  "source_sha256": "1fd57c3c69ebd47f01178d76e06e1f4f3dedd2861e52d00c83450e7c04ac51c9",
+  "subjects": {
+    "proof/Frozen.lean": "1fd57c3c69ebd47f01178d76e06e1f4f3dedd2861e52d00c83450e7c04ac51c9"
+  },
+  "version": "1"
+}

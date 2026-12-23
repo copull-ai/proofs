@@ -1,0 +1,33 @@
+{
+  "archival_formal_runs": 0,
+  "entries": 2,
+  "key": "M23",
+  "mode": "unsigned values only",
+  "oracle": "9c24e5e01ef21abc86e455a2ab333355d9ddb9458fa3ef690beaee37da55b09c",
+  "rows": 74285,
+  "source": "db6b6c3a81ec753dd2634848fbf47e0ed037e0b23bc39bed3da964cf7947c338",
+  "tests": {
+    "C62_areaRowWord": {
+      "bound": "TwoSquareEngine.areaRowWord",
+      "count": 4637,
+      "inputs": "d50018ba0874229ab904d65fde9a7836f5f79991ea16568c77c0b895fe323da5",
+      "results": "2888fae66f9cca9b666df4bd3368fbaf43a91e0f2f836641bb1c452fcc3dcdf6"
+    },
+    "C62_areaTipWord": {
+      "bound": "TwoSquareEngine.areaTipWord",
+      "count": 69648,
+      "inputs": "6f1b17bfdc0b8297035ec6b899586871b5c85c3410834abff903806451fbe630",
+      "results": "4b3cc27c796609b946e44937cef6c7997476c6caec37d810b1a9c96e370ceb29"
+    }
+  },
+  "units": {
+    "C62": {
+      "card": "473d84a394fe3ef37d06612474ed831e867b60a9f6334b9dcc90af833bc73902",
+      "constants": 711,
+      "origin": "e35e4a793eb53fa126c9bb717817713060f304e45dda737c25e9f66c68420eec",
+      "receipt": "86c7409e9d78673d77f8b36e043ed2c816435cd6addc2fe5e6cc9a34dde36de8",
+      "source": "d5181491e22ac74db4e66b06b6b497e0476c12525816fa0c43968bd58be2c5ba",
+      "translation": "839bde17483ad98b16eab6c8588a7f711970c18eff06aa7b5eb955cf805adebf"
+    }
+  }
+}

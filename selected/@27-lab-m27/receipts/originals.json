@@ -1,0 +1,50 @@
+{
+  "all_constants": 821,
+  "axioms": [],
+  "gate_rerun": false,
+  "images": [
+    {
+      "archive_id": 2045,
+      "constants": 821,
+      "entries": {
+        "active": {
+          "constants": 821,
+          "depending": 0,
+          "image": "05b45b2b9bbdb081c0c015f3bebb5321a0e5a4a6ada22ff95bed9c2e43b5ffd5",
+          "theorems": 298
+        },
+        "priority": {
+          "constants": 821,
+          "depending": 0,
+          "image": "f788b5ddc80847f71342da66a638f588d212d3246a99f1a716f733f1cd3c4ca2",
+          "theorems": 298
+        }
+      },
+      "name": "proof/C58.lean",
+      "receipt": "7d8c0ec46c263c2fcd356de897a397c6ec2c093992c49c343989f526ceb56e82",
+      "roots": [
+        "PellReserve.tick_mask",
+        "PellReserve.transfer",
+        "PellReserve.masked_iff",
+        "PellReserve.through_iff",
+        "PellReserve.nonsquare_family"
+      ],
+      "slots": [
+        27
+      ],
+      "source": "098d78c3ed67eb326061649bc2879fa21de0b424dd99ca41c5a0794090c637f4",
+      "tag": "C58"
+    }
+  ],
+  "imports": 0,
+  "lean": "4.36.0",
+  "number": 27,
+  "readback": "a753f9c3ba65b2fe49733dfeabb215bc187315514f0db2ce01f7dc8f695ec117",
+  "schema": "trism-originals/1",
+  "signal": {
+    "line": 2626,
+    "tag": "C58",
+    "theorem": "tick_mask"
+  },
+  "source_table": "039a1b9698b29aaef03e6cc961763bb308e7ed21b6ff99a3a9d26950823c91ad"
+}

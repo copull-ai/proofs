@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+type: software
+message: "Please cite the statement, source digest and version used in your work."
+title: "Erdős #231 · Abelian squares · Fifteen letters without an abelian square"
+version: "1.2.0"
+authors:
+  - family-names: "Yamaguchi"
+    given-names: "Natsuki"
+identifiers:
+  - type: other
+    value: "swh:1:cnt:75e0c392827eec3c29271897da9adc73dc2c6198"
+    description: "proof/R70.lean content identifier"
+abstract: "PRIORITY & PROVENANCE SEAL\nGoogle DeepMind · Formal Conjectures\nTier III / Benchmark studies\nA four-letter word of length 15 has no adjacent, equally long nonempty blocks with identical letter counts.\nA counterexample at k = 4 refutes the proposed universal length 2ᵏ−1. It does not determine all extremal lengths.\nTiers describe the mathematics. World priority, current open status and external library coverage have not been established.\nLean 4.36.0 / axioms = [] / 0 imports\nUTC is the local receipt file’s modification time. The old receipt contains no export hash. The digest comes from a separate saved module of the same source, read later. No external timestamp or deposit is asserted.\nproof/R70.lean\nSHA-256 2374998a3e8f06fa29e479d9861e088e318abfe4f2acb6066fb158ae7e72a4a6\nswh:1:cnt:75e0c392827eec3c29271897da9adc73dc2c6198\nReceipt 2026-12-13T16:07:27.441435Z / SHA-256 4db88885ab317f9f26d12fc8b0cebd09c63353eccfa94ec97955ed0da72ce298\nHistoric export.ndjson SHA-256 unavailable\nReference image SHA-256 c4a6bdd87261ecb795eb9099e4ef64c6c5f7702a08feb44af7fbb44a89b649d7\nReadback image SHA-256 60d1333247d1109629c21c9f2dcdef4b755d47bcad3c5789e0600d523862c3e8\nSaved-image readback 2026-12-22T06:32:34.809316Z / export.ndjson SHA-256 7d8453e3d8124374db65d810ee4ed964973664a68ae7ed670ab594c89c59c97a\nErdos231.Cube.wired_statement\ntheorem wired_statement :\n    ¬ ∀ k : Nat, 2 ≤ k → ∀ w : List (Fin k), w.length = 2^k-1 → ContainsAbelianSquare w\nErdos231.Cube.old_instrument\ntheorem old_instrument :\n    let p:=simple 4\n    let a:=tagAt (by decide : 4≤64)\n    let w:=initial (Nat.le_refl 4)\n    Readable (reports a p) (fun _ => True) w ∧\n      w.length=2^4-1 ∧ ¬ContainsAbelianSquare w"
+keywords:
+  - "Lean 4.36.0"
+  - "formal proof"
+  - "axioms = []"
+  - "lab-m01"

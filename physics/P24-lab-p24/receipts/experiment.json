@@ -1,0 +1,9 @@
+{
+  "counts": {
+    "branchWord": 1099,
+    "pointWord": 1070,
+    "routeWord": 1101
+  },
+  "experiment_sha256": "feebf3c50d445fe52159610b32c1df2bd08ce7e9b955107ec5b9bffb1ad8024a",
+  "host": "C99"
+}

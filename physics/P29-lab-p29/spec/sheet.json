@@ -1,0 +1,56 @@
+{
+  "claims": [
+    "experiment",
+    "hardware",
+    "integer-check",
+    "model",
+    "mutants",
+    "value-proof"
+  ],
+  "contract": {
+    "de": "Die offene Quotienten-Differenzen-Rekursion startet mit fünf positiven Werten x,y,z,u,v. Die Richtung ist je Schritt wählbar.",
+    "en": "Use the open quotient-difference update with five positive initial values x,y,z,u,v. Choose the orientation at each step.",
+    "ja": "開放端の商差法で五つの初期値 x,y,z,u,v を正とします。各段で方向を選びます。"
+  },
+  "domain": "Elasticity and coupling",
+  "editions": {
+    "c99": [
+      "src/api/kernel.h",
+      "src/kernels.c"
+    ],
+    "lean": [
+      "src/api.json"
+    ],
+    "python": [
+      "src/oracle.py",
+      "src/test.py"
+    ]
+  },
+  "id": "lab-p29",
+  "license": {
+    "document": "1a0c9d3a57707de67706df10f8e410c0966a1b2c3df75818b6710a235a2b421a",
+    "draft": false,
+    "patent_grant": false
+  },
+  "limits": {
+    "de": "Die Richtung ist aus dem Spektrum allein nicht bestimmbar. Singuläre Pivots und allgemeine zeitkontinuierliche Systeme sind ausgenommen.",
+    "en": "The spectrum alone cannot distinguish orientations. Singular pivots and general continuous-time systems are excluded.",
+    "ja": "左右の向きはスペクトルから決まりません。特異なピボットや一般の連続時間系を除きます。"
+  },
+  "name": {
+    "de": "Offenes Toda-Gitter mit drei Plätzen",
+    "en": "An open three-site Toda lattice",
+    "ja": "開放三サイトの離散戸田格子"
+  },
+  "revision": "1.0.3",
+  "schema": "trism-sheet/1",
+  "scope": "local-only",
+  "status": "sealed",
+  "summary": {
+    "de": "Zwei Matrixfaktoren vertauschen und das charakteristische Polynom durch die neue Zerlegung verfolgen.",
+    "en": "Exchange the order of two factors and track the characteristic polynomial through refactorization.",
+    "ja": "二つの行列の積の順を入れ替え、因子を組み直しても特性多項式が保たれることを調べます。"
+  },
+  "tier": "research",
+  "units": "Unsigned word widths in bits. See the interface for argument order."
+}

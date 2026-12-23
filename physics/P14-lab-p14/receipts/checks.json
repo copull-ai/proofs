@@ -1,0 +1,76 @@
+{
+  "id": "lab-p14",
+  "observations": [
+    {
+      "accepted": true,
+      "basis": {
+        "receipts/experiment.json": "8db5b7b58b26b59fb296cf1d4365166e1eb64c423269d8140912d333a7cef44d",
+        "src/api.json": "05fdd416c69cd56c469699d02afe8293098c08137ea3b5f4a7f9bdd3548464bd",
+        "src/kernels.c": "2490ecaa1c82beafbe2fc4c2837e65990ca99246f5be4353158f0ccda6397e29",
+        "src/oracle.py": "e7c9ac82e8ae2d6c7b110821bd4835feaa8970f1563e9a8a73fb596fb95b530a",
+        "src/test.py": "e96eb814044cf7763662199d4b70b5776d522348dc68f5833f1a102e876d821c"
+      },
+      "cases": 3397,
+      "id": "experiment",
+      "kind": "finite",
+      "scope": "Distinct input rows per entry, checked against Python integers on the host."
+    },
+    {
+      "accepted": true,
+      "basis": {
+        "proof/Transport.lean": "0564799cdbf2375f1a847c7a2568f492c2746fefce1761b7f11ebaf9e4328d33",
+        "proof/scope.json": "151c58b2d62aa2f1e641a839face9100ee63b5c0e0f4821b3a7ea5006376cf34"
+      },
+      "cases": 114,
+      "id": "value-proof",
+      "kind": "formal",
+      "scope": "Lean 4.36.0 checks every module declaration including generated ones."
+    },
+    {
+      "accepted": true,
+      "basis": {
+        "proof/Transport.lean": "0564799cdbf2375f1a847c7a2568f492c2746fefce1761b7f11ebaf9e4328d33",
+        "receipts/targets.json": "c927bc60643c3007a43d8b1d5c9ae95a6045f9d4fb7aeeea2aa287e81823de93"
+      },
+      "cases": 96,
+      "id": "model",
+      "kind": "model",
+      "scope": "Calls per instruction model. SM75 uses an offline build and interpreted PTX. No physical target was used."
+    },
+    {
+      "accepted": true,
+      "basis": {
+        "receipts/review.json": "2c034fd724cfa7284975067ab848f56c666bde11363dc3207b0d0be033c7264d",
+        "src/api.json": "05fdd416c69cd56c469699d02afe8293098c08137ea3b5f4a7f9bdd3548464bd",
+        "src/kernels.c": "2490ecaa1c82beafbe2fc4c2837e65990ca99246f5be4353158f0ccda6397e29"
+      },
+      "cases": 34603008,
+      "id": "integer-check",
+      "kind": "finite",
+      "scope": "Inputs checked per entry, including boundary values. See review scope for coverage. Generated and release C, independent integer checks."
+    },
+    {
+      "accepted": true,
+      "basis": {
+        "proof/scope.json": "151c58b2d62aa2f1e641a839face9100ee63b5c0e0f4821b3a7ea5006376cf34",
+        "receipts/review.json": "2c034fd724cfa7284975067ab848f56c666bde11363dc3207b0d0be033c7264d"
+      },
+      "cases": 16,
+      "id": "mutants",
+      "kind": "finite",
+      "scope": "Perturbation checks on the preparation image."
+    },
+    {
+      "accepted": false,
+      "basis": {
+        "receipts/targets.json": "c927bc60643c3007a43d8b1d5c9ae95a6045f9d4fb7aeeea2aa287e81823de93",
+        "spec/manual_EN.md": "364a9435a084e8d9298d3a91ab830f75f341c596090a196adf6d6c62c50bd726"
+      },
+      "cases": 0,
+      "id": "hardware",
+      "kind": "blocked",
+      "scope": "No hardware timing or continuous model claim."
+    }
+  ],
+  "schema": "trism-checks/1"
+}

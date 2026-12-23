@@ -1,0 +1,9 @@
+{
+  "counts": {
+    "checkWord": 1120,
+    "helicityWord": 1101,
+    "periodWord": 1073
+  },
+  "experiment_sha256": "fceb6d9b6236b5b749c0a257e88e43ec9ccafbc023c22e4232807941f4a6c10c",
+  "host": "C99"
+}

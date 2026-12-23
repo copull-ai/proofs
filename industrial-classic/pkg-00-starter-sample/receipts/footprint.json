@@ -1,0 +1,187 @@
+{
+  "scope": "Selected linked entry point, reachable code only. Separate comparisons against a handwritten implementation. No time ratio.",
+  "source": "e2994f716c0e8426dffc83a782c08123c2d29fcf0fe7e4995c62582cc7627fc8",
+  "targets": {
+    "avr": {
+      "image": {
+        "generated": {
+          "elf_sha256": "4499b53e90f0ed283dd7229f76a018371d26023e8518b1a79c77920299e0a6f8",
+          "instructions": 44,
+          "text_bytes": 88
+        },
+        "product": {
+          "elf_sha256": "da836d5d07bcd3bd8cf524b9ad75974680fecad6e5e524af1ae4f6cdcad32ea9",
+          "instructions": 44,
+          "text_bytes": 88
+        },
+        "reference": {
+          "elf_sha256": "91838beb7ca681001743d4d478fcd3bb96967ded50db051c15ca6475906928f7",
+          "instructions": 44,
+          "text_bytes": 88
+        }
+      },
+      "options": [
+        "-Os"
+      ],
+      "ratios": {
+        "generated": {
+          "instructions": [
+            44,
+            44
+          ],
+          "text_bytes": [
+            88,
+            88
+          ]
+        },
+        "product": {
+          "instructions": [
+            44,
+            44
+          ],
+          "text_bytes": [
+            88,
+            88
+          ]
+        }
+      },
+      "tool": "avr-gcc (GCC) 7.3.0"
+    },
+    "host": {
+      "image": {
+        "generated": {
+          "elf_sha256": "b70142356a52191f30d1daa273ac01557800556307785b27e3a216f3ab8a73e7",
+          "instructions": 13,
+          "text_bytes": 31
+        },
+        "product": {
+          "elf_sha256": "3e0354be47d2c2595d78a190b5b12cae60f4d8244c97743a7f40fe6c262d519b",
+          "instructions": 13,
+          "text_bytes": 34
+        },
+        "reference": {
+          "elf_sha256": "547e9f4fb0f0228b46d74abe9faacc1ceee4fb76bc810a02ccb55736978a9f69",
+          "instructions": 16,
+          "text_bytes": 35
+        }
+      },
+      "options": [
+        "-O2"
+      ],
+      "ratios": {
+        "generated": {
+          "instructions": [
+            13,
+            16
+          ],
+          "text_bytes": [
+            31,
+            35
+          ]
+        },
+        "product": {
+          "instructions": [
+            13,
+            16
+          ],
+          "text_bytes": [
+            34,
+            35
+          ]
+        }
+      },
+      "tool": "gcc (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0"
+    },
+    "m0": {
+      "image": {
+        "generated": {
+          "elf_sha256": "202f32a37ddc8ae2c8ba6adfcd6b55a459b6c63ba9a7a19ef22be339a775008f",
+          "instructions": 11,
+          "text_bytes": 22
+        },
+        "product": {
+          "elf_sha256": "21816defa0a001883da48c123f47f385b7cdcab83e03533870145931421bdafd",
+          "instructions": 12,
+          "text_bytes": 24
+        },
+        "reference": {
+          "elf_sha256": "d3e5e2f6dde47a366a59a4000a8aff7a722518b5bdad1e1e612c62221f82909b",
+          "instructions": 12,
+          "text_bytes": 24
+        }
+      },
+      "options": [
+        "-Os"
+      ],
+      "ratios": {
+        "generated": {
+          "instructions": [
+            11,
+            12
+          ],
+          "text_bytes": [
+            22,
+            24
+          ]
+        },
+        "product": {
+          "instructions": [
+            12,
+            12
+          ],
+          "text_bytes": [
+            24,
+            24
+          ]
+        }
+      },
+      "tool": "arm-none-eabi-gcc (15:13.2.rel1-2) 13.2.1 20231009"
+    },
+    "m4": {
+      "image": {
+        "generated": {
+          "elf_sha256": "d68dce062868ad0562ce703b358994a2aaa6fb11cb91ff3babb48b899a4a1407",
+          "instructions": 10,
+          "text_bytes": 20
+        },
+        "product": {
+          "elf_sha256": "7ad205d98b5f63c8bbc482688f8b75ebf70a4a17b57e343eb8ebd7cc6b6a27db",
+          "instructions": 11,
+          "text_bytes": 24
+        },
+        "reference": {
+          "elf_sha256": "971a59e93866af7633ad453a48a7bad123b31d42010b434e251b219583aae872",
+          "instructions": 11,
+          "text_bytes": 24
+        }
+      },
+      "options": [
+        "-O2"
+      ],
+      "ratios": {
+        "generated": {
+          "instructions": [
+            10,
+            11
+          ],
+          "text_bytes": [
+            20,
+            24
+          ]
+        },
+        "product": {
+          "instructions": [
+            11,
+            11
+          ],
+          "text_bytes": [
+            24,
+            24
+          ]
+        }
+      },
+      "tool": "arm-none-eabi-gcc (15:13.2.rel1-2) 13.2.1 20231009"
+    }
+  },
+  "version": "1"
+}

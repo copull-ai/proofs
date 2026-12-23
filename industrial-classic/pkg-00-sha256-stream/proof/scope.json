@@ -1,0 +1,37 @@
+{
+  "all_constants": 374,
+  "assertions": [
+    "Choice, majority, rotations and modular round addition agree with the bit model.",
+    "Complete source blocks agree across word and bit computations after 64 rounds.",
+    "The final block count and the ordered results agree for every split of the byte sequence."
+  ],
+  "axioms": [],
+  "gate_sha256": "4aa6e689c4efabc8ffcba3425b84dc137fbeaf427b4ff8303f3b0b3f0c850023",
+  "independent_review": true,
+  "lean": "4.36.0",
+  "level": "formal",
+  "limits": "Equality ends at eight numeric output words with the constants in the file. The interface accepts whole bytes below 2^61 bytes total. Constant derivation, serialization, language implementations, timing and physical devices are separate checks.",
+  "public_theorems": 149,
+  "roots": [
+    [
+      "ShaStream.roundsAgree"
+    ],
+    [
+      "ShaStream.blocksAgree"
+    ],
+    [
+      "ShaStream.nextLedger"
+    ],
+    [
+      "ShaStream.hashExact"
+    ],
+    [
+      "ShaStream.splitBatch"
+    ]
+  ],
+  "source_sha256": "4e1bc2b10ff78020632b3c2244e104035a64aedb02c739ea1dd712d2dbe7e4f0",
+  "subjects": {
+    "proof/ShaStream.lean": "4e1bc2b10ff78020632b3c2244e104035a64aedb02c739ea1dd712d2dbe7e4f0"
+  },
+  "version": "1"
+}

@@ -1,0 +1,56 @@
+{
+  "claims": [
+    "experiment",
+    "hardware",
+    "integer-check",
+    "model",
+    "mutants",
+    "value-proof"
+  ],
+  "contract": {
+    "de": "Permittivität, Permeabilität und Gitterweite eins. Beim Schritt h/d mit d>0 erfordert der Flusserhalt vertauschbare Verschiebungen. Die Gesamtbilanz braucht eine geschlossene Zellliste.",
+    "en": "Unit permittivity, permeability and spacing. Take step h/d with d>0. Flux preservation uses commuting shifts. The total balance needs a closed cell list.",
+    "ja": "誘電率、透磁率、格子幅は1。時間刻みは h/d、d>0 です。磁束制約の保存には3方向の移動の可換性、全収支には閉じたセル列が必要です。"
+  },
+  "domain": "Fields and waves",
+  "editions": {
+    "c99": [
+      "src/api/kernel.h",
+      "src/kernels.c"
+    ],
+    "lean": [
+      "src/api.json"
+    ],
+    "python": [
+      "src/oracle.py",
+      "src/test.py"
+    ]
+  },
+  "id": "lab-p21",
+  "license": {
+    "document": "1a0c9d3a57707de67706df10f8e410c0966a1b2c3df75818b6710a235a2b421a",
+    "draft": false,
+    "patent_grant": false
+  },
+  "limits": {
+    "de": "Die Bilanz enthält ein Produkt der Magnetfelder benachbarter Halbschritte. Positivität und Stabilität sind gesondert zu prüfen. C99 verarbeitet einzelne Ziffern.",
+    "en": "The stored quantity includes a product of magnetic fields at adjacent half steps. Positivity and step stability are outside the result. C99 processes individual digits.",
+    "ja": "蓄積量に半段ずれた磁場の内積が含まれます。正値性や安定な時間刻みは別問題です。C99 は桁ごとの計算を担います。"
+  },
+  "name": {
+    "de": "Fluss und Leistung im Yee-Gitter",
+    "en": "Flux and power on a Yee mesh",
+    "ja": "Yee 格子と離散ポインティング収支"
+  },
+  "revision": "1.0.1",
+  "schema": "trism-sheet/1",
+  "scope": "local-only",
+  "status": "sealed",
+  "summary": {
+    "de": "Elektrisches und magnetisches Feld versetzt fortschreiben. Divergenz und die Arbeit der Ströme getrennt verfolgen.",
+    "en": "Stagger the electric and magnetic fields. Track magnetic divergence and account for work by currents.",
+    "ja": "電場と磁場を交互に進め、磁束の発散と、電流が行う仕事を含む収支を別々に調べます。"
+  },
+  "tier": "research",
+  "units": "Unsigned word widths in bits. See the interface for argument order."
+}

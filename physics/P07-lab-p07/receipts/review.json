@@ -1,0 +1,31 @@
+{
+  "abi": {
+    "l_SplitFlow_leftEnergy": "trism_flux_west_energy",
+    "l_SplitFlow_leftMass": "trism_flux_west_mass",
+    "l_SplitFlow_leftMomentum": "trism_flux_west_momentum",
+    "l_SplitFlow_rightEnergy": "trism_flux_east_energy",
+    "l_SplitFlow_rightMass": "trism_flux_east_mass",
+    "l_SplitFlow_rightMomentum": "trism_flux_east_momentum"
+  },
+  "author_sha256": "f3debecbd8d7a02e212597fccc6cecae8bc4bbdfea798e783a9907099c176b4c",
+  "closure": 582,
+  "comparisons": 100663296,
+  "constants_with_extra_axioms": 0,
+  "controls": 9,
+  "exclusions": [
+    "Optimized generated code and the independent release C99 are different builds.",
+    "Unoptimized generated C can exceed the reference size budget. Its resource limits are not asserted here."
+  ],
+  "exhaustive_per_entry": true,
+  "implementation_sha256": "a854a538132635e859110a884866167fa57c5ea664e75c1067f74973fbdb6fcd",
+  "joint_routes": 7,
+  "module_declarations": 143,
+  "oracle_sha256": "584e4f9bed863f793edfd569b263598a3862365cc5faee55e322edcfd164e682",
+  "prepared_sha256": "007619126f220d7493a635ebb3005482c5447f6235b81c0baefea56645635cd4",
+  "public_theorems": 72,
+  "rejections": 18,
+  "reviewer_sha256": "058bf20a1b3f126ded993fed4447cf348447d3d98bfe6f6bfa979d323c1e061a",
+  "source_sha256": "d73b328b15427de074b16efc5d4b1a878b7c77b1ce50f6d8317ef0ad5bc3211d",
+  "unmodified_c_sha256": "c565f085ca22433e45229102afc121d0d656ba3eea46e762aac1500e181658b3",
+  "version": "1"
+}

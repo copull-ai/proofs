@@ -1,0 +1,56 @@
+{
+  "claims": [
+    "experiment",
+    "hardware",
+    "integer-check",
+    "model",
+    "mutants",
+    "value-proof"
+  ],
+  "contract": {
+    "de": "Ein Fluidpfropfen und zwei Knoten mit Einheitsmassen und Einheitsfeder. Es gilt nur die Normalrichtung mit a,b≥0 und d=a+b>0.",
+    "en": "Model a fluid plug and two nodes of unit mass with a unit spring. Use the normal direction and nonnegative weights a,b with d=a+b>0.",
+    "ja": "単位質量の流体と二節点、単位ばねを用います。法線方向だけを取り、重み a,b は非負で d=a+b>0 とします。"
+  },
+  "domain": "Elasticity and coupling",
+  "editions": {
+    "c99": [
+      "src/api/kernel.h",
+      "src/kernels.c"
+    ],
+    "lean": [
+      "src/api.json"
+    ],
+    "python": [
+      "src/oracle.py",
+      "src/test.py"
+    ]
+  },
+  "id": "lab-p30",
+  "license": {
+    "document": "1a0c9d3a57707de67706df10f8e410c0966a1b2c3df75818b6710a235a2b421a",
+    "draft": false,
+    "patent_grant": false
+  },
+  "limits": {
+    "de": "Trotz verschwindender virtueller Arbeit nach dem Abgleich kann dabei Energie verloren gehen. Tangentialbewegung und bewegte Geometrie bleiben außen vor.",
+    "en": "Virtual work after matching can vanish despite energy lost during matching. Tangential motion and moving geometry are excluded.",
+    "ja": "接合後の仮想仕事は零でも接合時に散逸し得ます。接線運動や移動境界の幾何は扱いません。"
+  },
+  "name": {
+    "de": "Impuls an einer Fluid-Struktur-Grenze",
+    "en": "Impulse at a fluid–structure interface",
+    "ja": "流体と構造を結ぶ力積"
+  },
+  "revision": "1.0.3",
+  "schema": "trism-sheet/1",
+  "scope": "local-only",
+  "status": "sealed",
+  "summary": {
+    "de": "Einen Fluidimpuls auf zwei Knoten verteilen. Impulsausgleich und Energieverlust beim Kontakt getrennt prüfen.",
+    "en": "Split a fluid impulse between two nodes. Check momentum cancellation and energy loss at contact separately.",
+    "ja": "流体が失う力積を二つの節点に分け、運動量の相殺と接触時のエネルギー損失を別々に確かめます。"
+  },
+  "tier": "research",
+  "units": "Unsigned word widths in bits. See the interface for argument order."
+}

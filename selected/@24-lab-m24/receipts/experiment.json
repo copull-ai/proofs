@@ -1,0 +1,10 @@
+{
+  "counts": {
+    "B49_order64": 1095,
+    "B49_requested64": 1092,
+    "B50_count64": 1068,
+    "B50_mirror64": 1069
+  },
+  "experiment_sha256": "1d64e48e9b02ef59879b99c18b289961efea8cd3d45783e268c530500d942fca",
+  "host": "C99"
+}

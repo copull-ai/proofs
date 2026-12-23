@@ -1,0 +1,55 @@
+{
+  "claims": [
+    "compiler",
+    "experiment",
+    "image-readback",
+    "reference"
+  ],
+  "contract": {
+    "de": "Starte mit Speicherwert null und übergib ein Trefferbit von 0 oder 1.",
+    "en": "Initialize memory to zero and supply a hit bit of 0 or 1.",
+    "ja": "履歴は0で初期化し、更新には0か1の到達印を使います。"
+  },
+  "domain": "Finite observations",
+  "editions": {
+    "c99": [
+      "src/api/kernel.h",
+      "src/kernels.c"
+    ],
+    "python": [
+      "src/oracle.py",
+      "src/test.py"
+    ],
+    "wasm": [
+      "src/wasm/demo.wasm",
+      "src/wasm/demo.wgsl"
+    ]
+  },
+  "id": "lab-m25",
+  "license": {
+    "document": "1a0c9d3a57707de67706df10f8e410c0966a1b2c3df75818b6710a235a2b421a",
+    "draft": false,
+    "patent_grant": false
+  },
+  "limits": {
+    "de": "Aus einem Bit lassen sich Zeitpunkt und Anzahl nicht rekonstruieren.",
+    "en": "One bit cannot reconstruct the hit time or count.",
+    "ja": "時刻や到達回数は一ビットから復元できません。"
+  },
+  "name": {
+    "de": "Erdős–Szekeres · Monotone Teilfolgen",
+    "en": "Erdős–Szekeres · Monotone subsequences",
+    "ja": "Erdős–Szekeres · 単調部分列"
+  },
+  "revision": "1.2.0",
+  "schema": "trism-sheet/1",
+  "scope": "local-only",
+  "status": "tested",
+  "summary": {
+    "de": "Jede Folge mit mehr als rs Gliedern enthält eine streng steigende Teilfolge mit mehr als r oder eine nicht steigende mit mehr als s Gliedern.",
+    "en": "A sequence longer than rs contains a strictly increasing subsequence longer than r or a nonincreasing one longer than s.",
+    "ja": "長さが rs を超える列には、長さ r＋1 以上の狭義増加部分列か、長さ s＋1 以上の広義減少部分列があります。"
+  },
+  "tier": "research",
+  "units": "Unsigned word widths in bits. Arithmetic experiment with finite checks."
+}

@@ -1,0 +1,65 @@
+{
+  "archival_formal_runs": 0,
+  "entries": 6,
+  "key": "M22",
+  "mode": "unsigned values only",
+  "oracle": "708ad2b93f47bc5ea7885d8d37c41e6f6f852ae8af5873dfae620ca66c56b3a4",
+  "rows": 222855,
+  "source": "8058730df46a5d541ac3bb2153c44c698ce0f3bc8579c8a471d9eb3254f85ea1",
+  "tests": {
+    "S61_flip": {
+      "bound": "CircuitMeter.flip",
+      "count": 69648,
+      "inputs": "6f1b17bfdc0b8297035ec6b899586871b5c85c3410834abff903806451fbe630",
+      "results": "3e71fd4f2943e127d2d64c602b78b1d580250cf8dccd30f9f279bfda308e155a"
+    },
+    "S61_same": {
+      "bound": "CircuitMeter.same",
+      "count": 4637,
+      "inputs": "d50018ba0874229ab904d65fde9a7836f5f79991ea16568c77c0b895fe323da5",
+      "results": "2059cd7e2877f0592f2ecce4f4aab7b429a4e4e85af59bb5e99188c84fa306d7"
+    },
+    "S61_sum": {
+      "bound": "CircuitMeter.sum",
+      "count": 4637,
+      "inputs": "d50018ba0874229ab904d65fde9a7836f5f79991ea16568c77c0b895fe323da5",
+      "results": "da55566480ce8884ae47aa7bc9955f28cfcaf4cf018fb1b12676f1acc966ce57"
+    },
+    "S62_equal": {
+      "bound": "CubeMeter.equal",
+      "count": 4637,
+      "inputs": "d50018ba0874229ab904d65fde9a7836f5f79991ea16568c77c0b895fe323da5",
+      "results": "2059cd7e2877f0592f2ecce4f4aab7b429a4e4e85af59bb5e99188c84fa306d7"
+    },
+    "S62_opp": {
+      "bound": "CubeMeter.opp",
+      "count": 69648,
+      "inputs": "6f1b17bfdc0b8297035ec6b899586871b5c85c3410834abff903806451fbe630",
+      "results": "33abab0a36acf41318005500905b5ade7e62e76ba5697504046147cd5f7721ad"
+    },
+    "S62_trit": {
+      "bound": "CubeMeter.trit",
+      "count": 69648,
+      "inputs": "6f1b17bfdc0b8297035ec6b899586871b5c85c3410834abff903806451fbe630",
+      "results": "c0bfdd2db547f9faac9510a9ddbfb84a842c15450d3ead1b94f59324ca351e84"
+    }
+  },
+  "units": {
+    "S61": {
+      "card": "890d4c406f461a1d09ea028e793ccdc8aba2e6a48bfefb0cf75e0d1ff64f997e",
+      "constants": 719,
+      "origin": "a16c1ab95a676a6d6d3a3962ec9744f202b36fc3ee39c466441097e367972813",
+      "receipt": "a64420f4a46a25f7f28658accc0010bab9dd21998613081384dd2b38945ef817",
+      "source": "342ba2af5bb6c370cd0e3788e965d37f0078c56e040f8bce12b577e47e88f021",
+      "translation": "bf3ead50c5bcf39e53b646dcdc37fe3a60652add8786f98adfb6bd30ca4e615f"
+    },
+    "S62": {
+      "card": "d44154395bacf31cdcdfb957aca44e5e6ca572c1aecc46c9c01b45604e58fc5f",
+      "constants": 1156,
+      "origin": "9a0d51f941db10485e0774dfe69925337d06db1f9a582c2fc41955accd445957",
+      "receipt": "a0bb6acd7d7c24f62f67e507c57de618ef747e848ef86079a903e50d0399570c",
+      "source": "c9675ad47ce005349916b161eacad48bda9b9fc3d006b98095df3ac13699f547",
+      "translation": "edc04574c768fea37ba69f5e59dcfb8848d3ce40bda4f1989b06708102ec8027"
+    }
+  }
+}

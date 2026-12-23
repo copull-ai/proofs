@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+type: software
+message: "Please cite the statement, source digest and version used in your work."
+title: "Erdős #939 · r = 7, 8 · Two explicit sums with high prime multiplicities"
+version: "1.2.0"
+authors:
+  - family-names: "Yamaguchi"
+    given-names: "Natsuki"
+identifiers:
+  - type: other
+    value: "swh:1:cnt:4de6ec062f5e6c2cb407ce78c7bee3fbdf07b483"
+    description: "proof/B58.lean content identifier"
+  - type: other
+    value: "swh:1:cnt:554fd9718e0ecbe9ac348134c53d883ed9de2832"
+    description: "proof/B59.lean content identifier"
+abstract: "PRIORITY & PROVENANCE SEAL\nGoogle DeepMind · Formal Conjectures\nTier I / Explicit variant solutions\nFive terms give a 116-digit sum for r = 7. Six give 107 digits for r = 8. In every term and the sum, each prime divisor occurs at least r times.\nThe positive terms are distinct with collective gcd 1. No general solution for arbitrary r or priority claim is implied.\nTiers describe the mathematics. World priority, current open status and external library coverage have not been established.\nLean 4.36.0 / axioms = [] / 0 imports\nUTC is the local receipt file’s modification time. The old receipt contains no export hash. The digest comes from a separate saved module of the same source, read later. No external timestamp or deposit is asserted.\nproof/B58.lean\nSHA-256 a7efaf594ca52cea6fe5be6f80333f22b237c083280a670da846563625577b55\nswh:1:cnt:4de6ec062f5e6c2cb407ce78c7bee3fbdf07b483\nReceipt 2026-12-13T17:20:00.610997Z / SHA-256 ca645e87784a2ac1974ec0f62ec7870c3894ae8edac1cd4cd58a4c1e8c68ff96\nHistoric export.ndjson SHA-256 unavailable\nReference image SHA-256 eb9493f2083d96c245c7324a880c4300d3aec2c4fa2a44c89b51a8aee809416a\nReadback image SHA-256 dbf0df075053ce5beeea193f5e9d79c7271a7069d1a36620331546cd1e468e19\nSaved-image readback 2026-12-22T06:32:17.733464Z / export.ndjson SHA-256 9435225482abd1dcd41b062ff4576050d497b291d3f38ef41f59c668323c3de4\nCrystal.Erdos939.solution_seven\ntheorem solution_seven : IsSolution 7 (values 7 terms7)\nproof/B59.lean\nSHA-256 c0a97bff002dcf2804273b483e0ccf4c7e4b1bfa1ee6f35b4e49c3b002cb53e9\nswh:1:cnt:554fd9718e0ecbe9ac348134c53d883ed9de2832\nReceipt 2026-12-13T17:52:09.801929Z / SHA-256 0a19028612640057cac879e3c7c6ec0a98dcbd8d915ba6300bdd62f12402d076\nHistoric export.ndjson SHA-256 unavailable\nReference image SHA-256 6f2d34f670289a55c343013b2213d596c2e83d02810e4f793aa607761c2343ae\nReadback image SHA-256 bd74dac938c9ed69047a440e6c71643645c1d1de2a145c7adb162731e723c8b8\nSaved-image readback 2026-12-22T06:32:18.565456Z / export.ndjson SHA-256 c40b63e929e76eb7039dcf1aa99c777cbcb09681672b167059245b6e186a209b\nCrystal.Erdos939.solution_eight\ntheorem solution_eight : IsSolution 8 (values 8 terms8)"
+keywords:
+  - "Lean 4.36.0"
+  - "formal proof"
+  - "axioms = []"
+  - "lab-m08"

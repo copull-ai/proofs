@@ -1,0 +1,33 @@
+{
+  "archival_formal_runs": 0,
+  "entries": 2,
+  "key": "M20",
+  "mode": "unsigned values only",
+  "oracle": "d602cf62dc74e5d5430724da8eb3ace35a85e7d22fe169fe6cfa86db1de11b96",
+  "rows": 74285,
+  "source": "f5060ff2ecaa01102f9e66d8dfb03a3607746519a640aef24a0c713161414d31",
+  "tests": {
+    "R65_cut": {
+      "bound": "SchurClock.cut",
+      "count": 4637,
+      "inputs": "d50018ba0874229ab904d65fde9a7836f5f79991ea16568c77c0b895fe323da5",
+      "results": "272bd3911ffc6e821426fb2ed72e673352dcb54b2d523acb2d59dadce72e213f"
+    },
+    "R65_recover": {
+      "bound": "SchurClock.recover",
+      "count": 69648,
+      "inputs": "6f1b17bfdc0b8297035ec6b899586871b5c85c3410834abff903806451fbe630",
+      "results": "bd183968e53e241e43f82f0526831f2616f6f26320280eee1ebae92eb93b0f8a"
+    }
+  },
+  "units": {
+    "R65": {
+      "card": "75798466bb2d0f861b20eb1305a421d2b52a1bb52a8d917f759a885c1871a235",
+      "constants": 4283,
+      "origin": "400e1ce2fed602b5242e169c00fc0cabbcaca9f65e94912d5ce6854e25461d8e",
+      "receipt": "c2f985dd3df629d7f27bc9903e8750ef78514eebb6abf47a3469ffb3e2ca2d0e",
+      "source": "b23b08436f4c82a88eab034fd6acae3be5aa92c675613d4e807ad1642db4ab82",
+      "translation": "c76aa4f6d835d2185ab149ad7e7a7ab8475c49fe621e2559ec1f421ca548ec1b"
+    }
+  }
+}

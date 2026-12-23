@@ -1,0 +1,49 @@
+{
+  "all_constants": 693,
+  "axioms": [],
+  "gate_rerun": false,
+  "images": [
+    {
+      "archive_id": 2053,
+      "constants": 693,
+      "entries": {
+        "active": {
+          "constants": 693,
+          "depending": 0,
+          "image": "fa583df65f758619ef3b85e02760dcce871d52a1a9aad38c2f8ae30525cb1000",
+          "theorems": 323
+        },
+        "priority": {
+          "constants": 693,
+          "depending": 0,
+          "image": "be13a9a299625f9c46238a31b8e87b1798b80b20369c1f40cc47d88ff676410a",
+          "theorems": 323
+        }
+      },
+      "name": "proof/C66.lean",
+      "receipt": "26ce9c7085e5df7ed8fc423bc9b70a4c7f6050601d96c48e03c05dbddf80f2c6",
+      "roots": [
+        "LcmMonitor.actualIff",
+        "LcmMonitor.coupled",
+        "LcmMonitor.monitorIff",
+        "LcmMonitor.streamIff"
+      ],
+      "slots": [
+        9
+      ],
+      "source": "b8d32c3a9372023e7b80991ac30fe56040d6ee081e9905482f7738d7fa32967b",
+      "tag": "C66"
+    }
+  ],
+  "imports": 0,
+  "lean": "4.36.0",
+  "number": 9,
+  "readback": "a753f9c3ba65b2fe49733dfeabb215bc187315514f0db2ce01f7dc8f695ec117",
+  "schema": "trism-originals/1",
+  "signal": {
+    "line": 2791,
+    "tag": "C66",
+    "theorem": "actualIff"
+  },
+  "source_table": "039a1b9698b29aaef03e6cc961763bb308e7ed21b6ff99a3a9d26950823c91ad"
+}

@@ -1,0 +1,9 @@
+{
+  "counts": {
+    "C65_chainFreeWord": 1069,
+    "C65_chainHitWord": 1070,
+    "C65_chainJoinWord": 1068
+  },
+  "experiment_sha256": "37baa39afb8b6c42b127b60223037133d414ac9826f6e38a2b14673f0bef093d",
+  "host": "C99"
+}

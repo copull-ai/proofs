@@ -1,0 +1,79 @@
+{
+  "all_constants": 1052,
+  "axioms": [],
+  "gate_rerun": false,
+  "images": [
+    {
+      "archive_id": 2046,
+      "constants": 501,
+      "entries": {
+        "active": {
+          "constants": 501,
+          "depending": 0,
+          "image": "01aaa501d1f48dbc8cb9b81fd0b9ffb330f2301e24bba5b2f5ad742214f85505",
+          "theorems": 197
+        },
+        "priority": {
+          "constants": 501,
+          "depending": 0,
+          "image": "e79c7a2f223e18c4a368b53e1ad8fc3f6db4b73796093b0f81490b0776a61462",
+          "theorems": 197
+        }
+      },
+      "name": "proof/C59.lean",
+      "receipt": "f1580133646f7e37ebd91a15369a64b6f0d179cb43d0e259a741bef6ccbc0242",
+      "roots": [
+        "WilsonWords.next_exact_iff",
+        "WilsonWords.conservation_iff",
+        "WilsonWords.all_times_iff"
+      ],
+      "slots": [
+        26
+      ],
+      "source": "41b900ef5b05821b83933a5ecdceb33e407d923858817951a294acfbd4c5d59f",
+      "tag": "C59"
+    },
+    {
+      "archive_id": 2047,
+      "constants": 551,
+      "entries": {
+        "active": {
+          "constants": 551,
+          "depending": 0,
+          "image": "f35c3e3f324a08a54ee77c1172f79cbad8bd11a83a1aa9e35dadc1fcb7f5267c",
+          "theorems": 225
+        },
+        "priority": {
+          "constants": 551,
+          "depending": 0,
+          "image": "19179bb4fa19fb9ced16ae979781297df444f776f4fe759b5e214ec64ee5b79e",
+          "theorems": 225
+        }
+      },
+      "name": "proof/C60.lean",
+      "receipt": "c6897d6b670f8adc1422eb2b8009d79775f82d54cb438b91f99991376fc42b78",
+      "roots": [
+        "ShortProduct.trace_iff",
+        "ShortProduct.batch_iff",
+        "ShortProduct.partner_unique",
+        "ShortProduct.reverse_iff"
+      ],
+      "slots": [
+        26
+      ],
+      "source": "939ce5999addee75ebd353e570e5c0a20a0ed1f945bc566ca628e6ab90ae87ee",
+      "tag": "C60"
+    }
+  ],
+  "imports": 0,
+  "lean": "4.36.0",
+  "number": 26,
+  "readback": "a753f9c3ba65b2fe49733dfeabb215bc187315514f0db2ce01f7dc8f695ec117",
+  "schema": "trism-originals/1",
+  "signal": {
+    "line": 1319,
+    "tag": "C59",
+    "theorem": "next_exact_iff"
+  },
+  "source_table": "039a1b9698b29aaef03e6cc961763bb308e7ed21b6ff99a3a9d26950823c91ad"
+}

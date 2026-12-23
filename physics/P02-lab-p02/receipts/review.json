@@ -1,0 +1,28 @@
+{
+  "abi": {
+    "l_LinkedLoops_checkWord": "trism_kelvin_check",
+    "l_LinkedLoops_helicityWord": "trism_kelvin_helicity",
+    "l_LinkedLoops_periodWord": "trism_kelvin_period"
+  },
+  "author_sha256": "ee1d07c5b6ee710d35adb6ae6dc41400d84ddd5ad7f4c452810ef7b4bfee8705",
+  "closure": 511,
+  "comparisons": 4311810048,
+  "constants_with_extra_axioms": 0,
+  "controls": 9,
+  "exclusions": [
+    "Optimized generated code and the independent release C99 are different builds.",
+    "Unoptimized generated C can exceed the reference size budget. Its resource limits are not asserted here."
+  ],
+  "exhaustive_per_entry": true,
+  "implementation_sha256": "6129ea58ddbff5912d76f39b6e780f2dc73a7c1e70e78d91c7602d35f3babd14",
+  "joint_routes": 2,
+  "module_declarations": 67,
+  "oracle_sha256": "c04953a6763095ab0938e1a2625ad384690c4a8f9a603914cda8bfe6106b62e4",
+  "prepared_sha256": "a6a0d847929252ffd3dd90fdbf8c621e90d31221ae1f3af5395deda1907fe387",
+  "public_theorems": 30,
+  "rejections": 18,
+  "reviewer_sha256": "df4ff7ca6f62ab97e781f8241ffb0e5cd95a103259447a9cd64d6f72440af974",
+  "source_sha256": "cd2ab64619f5f092e09c57b82fcc3e03f3481ac503a63b617fa335d52a97d768",
+  "unmodified_c_sha256": "2dd90ef64be8cea221ac6f21cd32ce4e85af77f7a5f1985327dc950000301a59",
+  "version": "1"
+}

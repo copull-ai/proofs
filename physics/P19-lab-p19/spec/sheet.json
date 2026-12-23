@@ -1,0 +1,56 @@
+{
+  "claims": [
+    "experiment",
+    "hardware",
+    "integer-check",
+    "model",
+    "mutants",
+    "value-proof"
+  ],
+  "contract": {
+    "de": "Masse und Schrittweite eins, feste Normale n und Gerade n·p=c mit d=n·n>0. Für die Ortsprojektion gilt c, für die Geschwindigkeit null.",
+    "en": "Take unit mass and step, fixed normal n and line n·p=c with d=n·n>0. Project position using c and velocity using zero.",
+    "ja": "単位質量と単位刻みで、固定法線 n、固定直線 n·p=c、d=n·n>0 を使います。位置と速度の射影にはそれぞれ c と0を使います。"
+  },
+  "domain": "Mechanics",
+  "editions": {
+    "c99": [
+      "src/api/kernel.h",
+      "src/kernels.c"
+    ],
+    "lean": [
+      "src/api.json"
+    ],
+    "python": [
+      "src/oracle.py",
+      "src/test.py"
+    ]
+  },
+  "id": "lab-p19",
+  "license": {
+    "document": "1a0c9d3a57707de67706df10f8e410c0966a1b2c3df75818b6710a235a2b421a",
+    "draft": false,
+    "patent_grant": false
+  },
+  "limits": {
+    "de": "Verwende für Geschwindigkeitsänderungen den aktuellen Nenner. Multipliziere ihn und den Zähler der Geradenkonstante je Schritt mit d. Ab Schritt eins gilt die Bindung auch bei unzulässigem Start. Gekrümmte oder bewegte Bindungen und allgemeine Stöße sind ausgeschlossen.",
+    "en": "Express velocity increments with the current denominator. Multiply that denominator and the numerator of the line constant by d each step. The constraint holds after step one, even from an infeasible start. Curved or moving constraints and general collisions are excluded.",
+    "ja": "速度増分は現在の分母に合わせます。各段で分母と直線の定数項の分子を d 倍します。初期値が外れていても第1段で拘束が成立します。曲面、時変拘束、一般の衝突は範囲外です。"
+  },
+  "name": {
+    "de": "Geradenbindung und Arbeit",
+    "en": "Straight-line constraint and work",
+    "ja": "直線拘束と仕事の収支"
+  },
+  "revision": "1.0.3",
+  "schema": "trism-sheet/1",
+  "scope": "local-only",
+  "status": "sealed",
+  "summary": {
+    "de": "Den Versuchspunkt auf eine Gerade projizieren. Die Arbeit des äußeren Impulses und der entfernte Normalanteil werden getrennt bilanziert.",
+    "en": "Project the trial point onto a line. Account separately for the work of the applied impulse and the removed normal component.",
+    "ja": "試行位置を直線上の最近点へ戻し、外力が加えた仕事と法線方向に取り除いた量を別々に積算します。"
+  },
+  "tier": "research",
+  "units": "Unsigned word widths in bits. See the interface for argument order."
+}

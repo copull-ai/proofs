@@ -1,0 +1,9 @@
+{
+  "counts": {
+    "C61_vietaFirstWord": 1117,
+    "C61_vietaReverseWord": 1093,
+    "C61_vietaSecondWord": 1093
+  },
+  "experiment_sha256": "55f80ed628ec0c33a99b12fd14adf9d9db7383412329beff11652686f03b6b17",
+  "host": "C99"
+}

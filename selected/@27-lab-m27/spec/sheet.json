@@ -1,0 +1,55 @@
+{
+  "claims": [
+    "compiler",
+    "experiment",
+    "image-readback",
+    "reference"
+  ],
+  "contract": {
+    "de": "Die Deutung als obere Hälfte setzt eine in 32 Bit darstellbare Kandidatensumme voraus.",
+    "en": "The high-half interpretation requires the candidate sum to fit 32 bits.",
+    "ja": "候補和は32ビットに入るとき、上位半分の大小と解釈できます。"
+  },
+  "domain": "Integer arithmetic",
+  "editions": {
+    "c99": [
+      "src/api/kernel.h",
+      "src/kernels.c"
+    ],
+    "python": [
+      "src/oracle.py",
+      "src/test.py"
+    ],
+    "wasm": [
+      "src/wasm/demo.wasm",
+      "src/wasm/demo.wgsl"
+    ]
+  },
+  "id": "lab-m27",
+  "license": {
+    "document": "1a0c9d3a57707de67706df10f8e410c0966a1b2c3df75818b6710a235a2b421a",
+    "draft": false,
+    "patent_grant": false
+  },
+  "limits": {
+    "de": "Der Aufrufer bestimmt die Reihenfolge der Kandidatenschritte.",
+    "en": "The caller supplies the order of the candidate increments.",
+    "ja": "候補を順序どおり作る責務は呼出し側にあります。"
+  },
+  "name": {
+    "de": "Pell-Gleichung und Brahmagupta",
+    "en": "Pell · Brahmagupta",
+    "ja": "ペル方程式とブラーマグプタの恒等式"
+  },
+  "revision": "1.2.0",
+  "schema": "trism-sheet/1",
+  "scope": "local-only",
+  "status": "tested",
+  "summary": {
+    "de": "Für eine natürliche Nichtquadratzahl D besitzt x²−Dy² = 1 Lösungen mit positivem y und beliebig großem x.",
+    "en": "For a nonsquare natural number D, the equation x²−Dy² = 1 admits solutions with positive y and arbitrarily large x.",
+    "ja": "平方数でない自然数 D に対して、x²−Dy² = 1 には、正の y を保ちながら x をいくらでも大きくできる整数解があります。"
+  },
+  "tier": "research",
+  "units": "Unsigned word widths in bits. Arithmetic experiment with finite checks."
+}

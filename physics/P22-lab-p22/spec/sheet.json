@@ -1,0 +1,56 @@
+{
+  "claims": [
+    "experiment",
+    "hardware",
+    "integer-check",
+    "model",
+    "mutants",
+    "value-proof"
+  ],
+  "contract": {
+    "de": "Bei Deformationsgradient A und J=det A>0 wird a zu (cof A)a und das Magnetfeld b zu Ab/J.",
+    "en": "For deformation gradient A and J=det A>0, carry the area vector a to (cof A)a and the magnetic field b to Ab/J.",
+    "ja": "変形勾配 A と J=det A>0 に対し、面積ベクトル a は (cof A)a、磁場 b は Ab/J に移ります。"
+  },
+  "domain": "Fields and waves",
+  "editions": {
+    "c99": [
+      "src/api/kernel.h",
+      "src/kernels.c"
+    ],
+    "lean": [
+      "src/api.json"
+    ],
+    "python": [
+      "src/oracle.py",
+      "src/test.py"
+    ]
+  },
+  "id": "lab-p22",
+  "license": {
+    "document": "1a0c9d3a57707de67706df10f8e410c0966a1b2c3df75818b6710a235a2b421a",
+    "draft": false,
+    "patent_grant": false
+  },
+  "limits": {
+    "de": "Die Verformung entspreche idealer Induktion, die Referenzzellen seien gleich groß. Für die gesamte Kreuzhelizität nutzt der Beweis den zurückgezogenen Impuls K×b+grad φ, ein divergenzfreies Referenzfeld b und ein geschlossenes Gitter.",
+    "en": "Assume deformations consistent with ideal induction and equal reference cell volumes. For total cross helicity the proof uses a pulled-back impulse K×b+grad φ, a divergence-free reference field b and a closed grid.",
+    "ja": "理想誘導と整合する変形と等体積の基準セルを仮定します。全クロスヘリシティの保存には引戻し力積 K×b+grad φ、発散零の基準磁場 b、閉じた格子を使います。"
+  },
+  "name": {
+    "de": "Magnetischer Fluss durch bewegte Flächen",
+    "en": "Magnetic flux through a moving surface",
+    "ja": "変形する材料面の磁束"
+  },
+  "revision": "1.0.3",
+  "schema": "trism-sheet/1",
+  "scope": "local-only",
+  "status": "sealed",
+  "summary": {
+    "de": "Fluss und Kreuzhelizität einer verformten Materialfläche zeigen, warum Flächenvektor und Magnetfeld verschieden transformiert werden.",
+    "en": "Track magnetic flux and cross helicity as a material surface stretches. Compare the maps for the area vector and the field.",
+    "ja": "材料面が伸びるとき、面積ベクトルと磁場を異なる行列で運ぶ理由を、磁束とクロスヘリシティの収支から読みます。"
+  },
+  "tier": "research",
+  "units": "Unsigned word widths in bits. See the interface for argument order."
+}

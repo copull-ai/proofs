@@ -1,0 +1,76 @@
+{
+  "id": "lab-p17",
+  "observations": [
+    {
+      "accepted": true,
+      "basis": {
+        "receipts/experiment.json": "4fab95dbbc5d047df97f6809dcd12d1d172c664407de6df739ea6c28c5902497",
+        "src/api.json": "d476b5c0114dd986c246bf08d8fdcca7211849f3d5ac84b2ee3c9ff2e26971d6",
+        "src/kernels.c": "f8b9b31786ca2578eb0f2efa27f19839d0d9e225d75abb99b8b67fb39c639d17",
+        "src/oracle.py": "582ef8cced8dbbd1a73ad5f6d840460e61e037423e0d7028b04e74443685e336",
+        "src/test.py": "e96eb814044cf7763662199d4b70b5776d522348dc68f5833f1a102e876d821c"
+      },
+      "cases": 3263,
+      "id": "experiment",
+      "kind": "finite",
+      "scope": "Distinct input rows per entry, checked against Python integers on the host."
+    },
+    {
+      "accepted": true,
+      "basis": {
+        "proof/Kepler.lean": "15a89fa010bd75597c7e5195758ae5a05457c7d0e690f3a5c61f75b40d3cf13d",
+        "proof/scope.json": "8423fe72bdb02480014dbfdd97306c139fd276cba707c70355b670e210c57d0f"
+      },
+      "cases": 196,
+      "id": "value-proof",
+      "kind": "formal",
+      "scope": "Lean 4.36.0 checks every module declaration including generated ones."
+    },
+    {
+      "accepted": true,
+      "basis": {
+        "proof/Kepler.lean": "15a89fa010bd75597c7e5195758ae5a05457c7d0e690f3a5c61f75b40d3cf13d",
+        "receipts/targets.json": "c715c0961e1d3d00248c79840effa17f6d0fda433d9b53ebde1ef49ee742e507"
+      },
+      "cases": 96,
+      "id": "model",
+      "kind": "model",
+      "scope": "Calls per instruction model. SM75 uses an offline build and interpreted PTX. No physical target was used."
+    },
+    {
+      "accepted": true,
+      "basis": {
+        "receipts/review.json": "33f6227338e8a69150d0da7353cb42222347ee9a401e2ab2f59c2a14823f3634",
+        "src/api.json": "d476b5c0114dd986c246bf08d8fdcca7211849f3d5ac84b2ee3c9ff2e26971d6",
+        "src/kernels.c": "f8b9b31786ca2578eb0f2efa27f19839d0d9e225d75abb99b8b67fb39c639d17"
+      },
+      "cases": 4295098368,
+      "id": "integer-check",
+      "kind": "exhaustive",
+      "scope": "All input tuples of each word entry, counted separately. Generated and release C, independent integer checks."
+    },
+    {
+      "accepted": true,
+      "basis": {
+        "proof/scope.json": "8423fe72bdb02480014dbfdd97306c139fd276cba707c70355b670e210c57d0f",
+        "receipts/review.json": "33f6227338e8a69150d0da7353cb42222347ee9a401e2ab2f59c2a14823f3634"
+      },
+      "cases": 14,
+      "id": "mutants",
+      "kind": "finite",
+      "scope": "Perturbation checks on the preparation image."
+    },
+    {
+      "accepted": false,
+      "basis": {
+        "receipts/targets.json": "c715c0961e1d3d00248c79840effa17f6d0fda433d9b53ebde1ef49ee742e507",
+        "spec/manual_EN.md": "a256c53ddbd2821508211fcbc64732de8420a47b8edae79060156b0772a9327c"
+      },
+      "cases": 0,
+      "id": "hardware",
+      "kind": "blocked",
+      "scope": "No hardware timing or continuous model claim."
+    }
+  ],
+  "schema": "trism-checks/1"
+}

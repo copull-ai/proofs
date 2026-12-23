@@ -1,0 +1,59 @@
+{
+  "archival_formal_runs": 0,
+  "entries": 5,
+  "key": "M03",
+  "mode": "unsigned values only",
+  "oracle": "94a97af3cc8a2eada20754078c573c4348d1a6c4a406e5a031845cb2be4dfe2f",
+  "rows": 26473,
+  "source": "00cde71335e797732ed6019948b9ed8c2996b61aa68a81c36cc0dc47525d6d8d",
+  "tests": {
+    "B53_fits64": {
+      "bound": "TwinLink.fits64",
+      "count": 5733,
+      "inputs": "6f2a163ae16deb0d3f3224917c97b01522a838b1b2d05b47c223c03471243fdc",
+      "results": "47bc02eb08a9e5452e5a469a06352e5472d891fe0b1650d8952d84b2125d8d46"
+    },
+    "B53_insert64": {
+      "bound": "TwinLink.insert64",
+      "count": 5733,
+      "inputs": "6f2a163ae16deb0d3f3224917c97b01522a838b1b2d05b47c223c03471243fdc",
+      "results": "d1997086cee0ed7966d31815b5f2d2f3a8bd46a9fbed623a30e087182d24a076"
+    },
+    "B53_level64": {
+      "bound": "TwinLink.level64",
+      "count": 5733,
+      "inputs": "6f2a163ae16deb0d3f3224917c97b01522a838b1b2d05b47c223c03471243fdc",
+      "results": "2532584b368ac9c70a1fb632b0a58b505ffca058f8b94ee70ad0dbb6ec823b53"
+    },
+    "B54_cost64": {
+      "bound": "SingleMeter.cost64",
+      "count": 4637,
+      "inputs": "d50018ba0874229ab904d65fde9a7836f5f79991ea16568c77c0b895fe323da5",
+      "results": "cbaca76e3610890ca961bae5ff6659ebf1e24cd22f7ef95ceafe82400b72dbdf"
+    },
+    "B54_flag64": {
+      "bound": "SingleMeter.flag64",
+      "count": 4637,
+      "inputs": "d50018ba0874229ab904d65fde9a7836f5f79991ea16568c77c0b895fe323da5",
+      "results": "5bf7c72104375f888d8ffe8b7f3f62c1c13d43a92c9c0d19900fb304614ffa45"
+    }
+  },
+  "units": {
+    "B53": {
+      "card": "39776466dd60902a54ce76e812a66d002990b00f400f491c49e4aa1bf7ceeefa",
+      "constants": 451,
+      "origin": "4e927b96daf0087f9db69b0aa1712ce3c6bd0b12dbba55a8a00a89f56d277b19",
+      "receipt": "13b77754205a52c94809011240fb0154814695c104b967f82e8ab69df186cbae",
+      "source": "f3083931083c7b2b5456766b88d0c8ec860c748f135fa0d72faa393a87ea041f",
+      "translation": "e0c37943e0dff3c40a6075407ae19a8d7109aeefb55b4e0d0304f23687ae505e"
+    },
+    "B54": {
+      "card": "c0c1f7408afed1745b20092ccc7db2c3a083292da9c90841aa29b337e75e3fb5",
+      "constants": 639,
+      "origin": "804044ed49a64690a9b75b0a8a151d3b7077f2c6cda97bd2225f0e6aeeed7064",
+      "receipt": "b924596c213e749c34f451d9b818827772f865477785f31933926e46daf977d8",
+      "source": "702135ea1cc0678e0dde0cb86bba305b54b848d9bc5c6de6c14091a782cdea62",
+      "translation": "6a003edd020d201e3ded82aa0c863a7996f1cc3a83cac6b1fa54a7580daf9180"
+    }
+  }
+}

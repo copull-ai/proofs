@@ -1,0 +1,29 @@
+{
+  "blocks": {
+    "wg_choose": {
+      "checks": {
+        "O0": "4319dbade71d116bc884ec6f411f1dbd636a598997db4bc5d5452419b839f21d",
+        "O2": "a5432ad95561b5cb4670fc0354baf86e1d3a6e93c0288cc230a4801cd337ad18",
+        "O3": "51daf3b4439c4be3986f7765e6d14456cd3936f90a0901bfa2ffc420476fdd30",
+        "Os": "f4d6e185fca05c9eccc334a14d11de6018e954e47d688532425a3bb119fef154",
+        "san": "10700ae5a04d17f3e37c4b53059cc2b6f21927f8060bbf0a7d52e5e5b063af03"
+      },
+      "per_mode": 8192,
+      "ports": [
+        4,
+        1
+      ],
+      "sha256": "2d37714d9c3c93ac0f5b2789faa398a6c1b6b689d01eaff767425d184ac3f147",
+      "shape": "scalar",
+      "wrapper": "sf_wg_choose.c"
+    }
+  },
+  "dependencies": {
+    "c99/wordguard.c": "e5e8dfdfb6b50b092c2722f3008b63c798ca97fffae008f3cceff5e6775df48f"
+  },
+  "files": {
+    "HOWTO.md": "c6fca4794ecd1bbc447bec71c117d9b9b707cacb9227201bcf62a423915e1ceb",
+    "sf_wg_choose.c": "2d37714d9c3c93ac0f5b2789faa398a6c1b6b689d01eaff767425d184ac3f147"
+  },
+  "kind": "C99 simulated callbacks, no proprietary runtime"
+}

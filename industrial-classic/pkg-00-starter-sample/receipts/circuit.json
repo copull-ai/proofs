@@ -1,0 +1,21 @@
+{
+  "certificate_sha256": "a86cf380ece468f29859264d2fcf6ea2301429e450da05ecdc6279234e01ef00",
+  "checkers": [
+    "C99",
+    "Python"
+  ],
+  "clauses": 3847,
+  "cnf_sha256": "e06de84fec2c42d840a2f1c0878f4c7bc5c8478427e94bea3d5cb799c00dbcb6",
+  "encoding": {
+    "compared_bits": 32,
+    "gates": 1091,
+    "internal_variable_sharing": false,
+    "truth_tables": "exhaustive"
+  },
+  "inputs": 4,
+  "outputs": 1,
+  "schema": "trism-ramp-combinational/1",
+  "status": "UNSAT",
+  "variables": 1220,
+  "width": 32
+}

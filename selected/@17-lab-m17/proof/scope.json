@@ -1,0 +1,23 @@
+{
+  "all_constants": 511,
+  "assertions": [
+    "The saved image counts cover every constant of the paired original Lean sources.",
+    "Test a doubled step by subtraction and comparison without storing the doubled value.",
+    "Speed and step are nonnegative. The midpoint itself is excluded."
+  ],
+  "axioms": [],
+  "independent_review": false,
+  "lean": "4.36.0",
+  "level": "archival",
+  "limits": "This discrete comparison gives no continuous turnaround time. The Lean result concerns each original module. The separate C99 experiment has finite comparisons only.",
+  "original_count": 1,
+  "originals": "972201b7776e88adec2a088817d2d832a1f2a2ed956170bd2ff415c77b595593",
+  "subjects": {
+    "proof/Argument.md": "edba4d34739acb4dcd4c6d409c55eebddf47f297b44f4458c8811a0d42e0534c",
+    "proof/S58.lean": "c6ea5fccf8a0a2ca4848bbe2e23cabc4b0bd17ffd1119a3141761d1b48b62f58",
+    "receipts/originals.json": "972201b7776e88adec2a088817d2d832a1f2a2ed956170bd2ff415c77b595593",
+    "src/kernels.c": "0d13f0b233a85431a7fb33bfd681f23ca3c58fff23294f5a1c1c07da20a66494",
+    "src/oracle.py": "516eefaf8eb65a0fbdb41131da09edef681f71637fe1d222962887d102e7320b"
+  },
+  "version": "1"
+}

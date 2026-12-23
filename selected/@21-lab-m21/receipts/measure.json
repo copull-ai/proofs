@@ -1,0 +1,145 @@
+{
+  "c_sha256": "968ec05bcc9ac799e62877fed680cdb59ad1525220247b070971380ae534977e",
+  "compiled": {
+    "O0": {
+      "asan_ubsan": true,
+      "disassembly_sha256": "7d14d7f4764bec83cfa650b92ee61b5ed578a66d9cfa1a1d1d83371cabd34917",
+      "elf_sha256": "7639e43019cd8a93f4953d8e958a87a742770753f555a4943039181f22f6f46f",
+      "frames": {
+        "lesson_l20_sample16": {
+          "bytes": 48,
+          "chain": [
+            "lesson_l20_sample16"
+          ]
+        },
+        "lesson_l20_upperSample16": {
+          "bytes": 80,
+          "chain": [
+            "lesson_l20_upperSample16",
+            "lesson_l20_sample16"
+          ]
+        }
+      },
+      "rom": 237,
+      "sections": {
+        ".comment": 45,
+        ".note.gnu.property": 32,
+        ".text": 237
+      },
+      "stack": 80,
+      "tests": 11102
+    },
+    "O2": {
+      "asan_ubsan": true,
+      "disassembly_sha256": "fefa8c77b855b1d2801258a89a83a3e7cc252e213f6bd9197e5f6cbd887eaaff",
+      "elf_sha256": "fc2250bf6134e2d52fed2a8b713533f71f2dabeb1461927a2f984b5c64c2e327",
+      "frames": {
+        "lesson_l20_sample16": {
+          "bytes": 8,
+          "chain": [
+            "lesson_l20_sample16"
+          ]
+        },
+        "lesson_l20_upperSample16": {
+          "bytes": 8,
+          "chain": [
+            "lesson_l20_upperSample16"
+          ]
+        }
+      },
+      "rom": 190,
+      "sections": {
+        ".comment": 45,
+        ".note.gnu.property": 32,
+        ".text": 190
+      },
+      "stack": 8,
+      "tests": 11102
+    },
+    "O3": {
+      "asan_ubsan": true,
+      "disassembly_sha256": "7993def86bd0aa0f9d538320651b3bb02f46f42d50eb08208933d1d213cb66e0",
+      "elf_sha256": "5d36da60d294883d426b0d2fc344b18ff4b4f6224d1f6a16f0d2a4ad260745dd",
+      "frames": {
+        "lesson_l20_sample16": {
+          "bytes": 8,
+          "chain": [
+            "lesson_l20_sample16"
+          ]
+        },
+        "lesson_l20_upperSample16": {
+          "bytes": 8,
+          "chain": [
+            "lesson_l20_upperSample16"
+          ]
+        }
+      },
+      "rom": 190,
+      "sections": {
+        ".comment": 45,
+        ".note.gnu.property": 32,
+        ".text": 190
+      },
+      "stack": 8,
+      "tests": 11102
+    },
+    "Os": {
+      "asan_ubsan": true,
+      "disassembly_sha256": "7d61daeb3517e628a46951cea6968979df6ad94ce834653173b6b925d5b63959",
+      "elf_sha256": "83a02bf30eb3864f1ef60334eb4fd35d0259e8d5684a2109c519e1c18ff2688c",
+      "frames": {
+        "lesson_l20_sample16": {
+          "bytes": 8,
+          "chain": [
+            "lesson_l20_sample16"
+          ]
+        },
+        "lesson_l20_upperSample16": {
+          "bytes": 16,
+          "chain": [
+            "lesson_l20_upperSample16",
+            "lesson_l20_sample16"
+          ]
+        }
+      },
+      "rom": 132,
+      "sections": {
+        ".comment": 45,
+        ".note.gnu.property": 32,
+        ".text": 132
+      },
+      "stack": 16,
+      "tests": 11102
+    }
+  },
+  "flags": [
+    "-ffreestanding",
+    "-std=c99",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-fno-builtin",
+    "-fno-ipa-icf",
+    "-fno-stack-protector",
+    "-fno-jump-tables",
+    "-fno-asynchronous-unwind-tables",
+    "-fstack-usage",
+    "-mno-red-zone",
+    "-include",
+    "api.h",
+    "-c",
+    "unit.c",
+    "-o",
+    "unit.o"
+  ],
+  "gcc": "13.3.0",
+  "measure": "Whole text and constant storage. Largest call path, including return address. No interrupts or hardware timing.",
+  "reference_sha256": "45eb3ff6a8e28b4609fd76f69cf55ce2f0d23bb265a01ec79e5c4f73623571a1",
+  "samples_sha256": {
+    "L20_sample16.dat": "89ffb57598123092ef0983383ad0ae5be67942b66dfe749b383246f0cd2a598d",
+    "L20_upperSample16.dat": "7190eeef2454da249ad160a9fcf191f8a8afbce1779cd2c11aaa37802aaf55ff"
+  },
+  "target": "x86_64-linux-gnu",
+  "version": "1",
+  "worksheet": "M21"
+}

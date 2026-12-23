@@ -1,0 +1,33 @@
+{
+  "archival_formal_runs": 0,
+  "entries": 2,
+  "key": "M21",
+  "mode": "unsigned values only",
+  "oracle": "1ddfc9c430cf906c091dc4972498530fb97659a42f33c037b1801d5a194e2bda",
+  "rows": 11102,
+  "source": "968ec05bcc9ac799e62877fed680cdb59ad1525220247b070971380ae534977e",
+  "tests": {
+    "L20_sample16": {
+      "bound": "Lorenz.Sensor.sample16",
+      "count": 5551,
+      "inputs": "571af6fc4b578353cad548280f495228d03e5a78ade4c6f4145c448234e667d2",
+      "results": "604fabefe3bb75dc51aa6ace49eb927b82dc8434ccf083337e95c56eb31f407e"
+    },
+    "L20_upperSample16": {
+      "bound": "Lorenz.Sensor.upperSample16",
+      "count": 5551,
+      "inputs": "571af6fc4b578353cad548280f495228d03e5a78ade4c6f4145c448234e667d2",
+      "results": "ee5dab9254f40a200bfdcf13fe037d5e5028070960b0d6e58a8468e28877a8d1"
+    }
+  },
+  "units": {
+    "L20": {
+      "card": "6023b6bcee09b158b5dd98c3fe7b5ca55ab6d51e74f2c0eb7b6b3b586ded4906",
+      "constants": 1156,
+      "origin": "0aab0786ff5f33213be35de03a39eab7999cd61b9e03e99ce74c35aafc6f53ae",
+      "receipt": "51279566cdc979cf4a8ed75c56778c1d5eb1e3bf134472cedcd7c0b1938d23d5",
+      "source": "dfa1519243d73ae06ce5135302f93a464a87cf7859ed66c3a9eb2737bd2e46c3",
+      "translation": "9efdaa2922a728c99262dc0055c2c5b31e03a0b06af614eec884529356f8ae65"
+    }
+  }
+}

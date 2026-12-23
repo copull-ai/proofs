@@ -1,0 +1,149 @@
+{
+  "abstract": {
+    "de": "Die Abbildung prüft eine Operation für alle 65.536 Zwei-Byte-Eingaben. Dieselben Programme liegen im ZIP unter src/wasm. Die C99-Übung ist separat. Der Beweis steht im Lean-Original.",
+    "en": "The figure tests one operation on all 65,536 two-byte inputs. The same programs are under src/wasm in the ZIP. The C99 exercise is separate. The theorem is proved in the Lean source.",
+    "ja": "図では原本から選んだ演算を、2バイトの入力65,536通りで確かめます。ZIPの src/wasm に図と同じ計算が入っています。C99の演習は別の計算です。主定理の証明はLean原本をご覧ください。"
+  },
+  "antecedent": {
+    "archive_id": 482,
+    "constants": 205,
+    "name": "Crystal_W3_IMO1977P6.lean",
+    "position": 29,
+    "signature": {
+      "declaration": "theorem imo_1977_p6 (f : Nat → Nat) (pos : ∀ n, 0 < f n)\n    (step : ∀ n, 0 < n → f (f n) < f (n+1)) :\n    ∀ n, 0 < n → f n = n",
+      "line": 744,
+      "name": "imo_1977_p6",
+      "type": "∀ (f : Nat → Nat),\n  (∀ (n : Nat), 0 < f n) → (∀ (n : Nat), 0 < n → f (f n) < f (n + 1)) → ∀ (n : Nat), 0 < n → f n = n"
+    },
+    "source_sha256": "559562bfee29d5ca608dcf44983f8ac336810d8aaa85fffd7472b45b3e5c974e"
+  },
+  "author": "Natsuki Yamaguchi",
+  "axioms": [],
+  "benchmark_completion": null,
+  "boundary": {
+    "de": "Ein endlicher Anfang kann die lokalen Prüfungen bestehen, ohne unendlich fortsetzbar zu sein.",
+    "en": "A finite prefix can pass its local tests without admitting an infinite extension.",
+    "ja": "有限個の値だけを検査しても、同じ条件を保ったまま無限に延長できるとは限りません。"
+  },
+  "certificates": [],
+  "constants": 432,
+  "context": "International Mathematical Olympiad · Iterated functions",
+  "demo": {
+    "call": "echoCellWord(128,x,y,96)",
+    "contract": {
+      "de": "Halte die Reihenfolge fest und verwende die Ausgaben 0, 1 und 2.",
+      "en": "Fix observation order and use output symbols 0, 1 and 2.",
+      "ja": "演習では二つの観測を決まった順に調べます。最初が0なら結果は0、それ以外なら次が0かどうかで1と2に分けます。"
+    },
+    "encoding": "u32le",
+    "entry": "demo",
+    "exercise": {
+      "de": "Drei Ausgänge aus zwei Beobachtungen",
+      "en": "Three outcomes from two observations",
+      "ja": "隣同士の状態を調べて履歴全体を検証する"
+    },
+    "exercise_c99_sha256": "86db2f3a44189c1a582959b188fe9ae45d83efb391bd9149d9a769bd8fcc91c3",
+    "function_sha256": "9edf8ad8a44075866ee01c9585da0917d6496d0afa5289182b0af8d13f062c16",
+    "generated_c_sha256": "c848aa1bd7ba12ede9b4671d220abf113d2f0a32353d6100aee8432638869cb3",
+    "input": "0 <= i < 65536, x = i & 255, y = i >> 8",
+    "inputs": 65536,
+    "operator": "OrderedMonitor.echoCellWord",
+    "output_table_sha256": "63a6a57a91272a8cfb33e7aaa195e657e34b57cd7dc0e262b46129e3bbc800af",
+    "readout": "1 ≤ x ≤ 128 ∧ y < 96",
+    "source_sha256": "e5eaba08235bfe7710bf7cb7419ae7659a48cc0b4b36e0bc7ba58ec30d8b8940",
+    "tag": "C63",
+    "wasm_sha256": "6b1f04aa0b29b197b50884a94d78e470181e2fdb0a85109b106194d4becb7b43",
+    "wgsl_sha256": "4909d8f605715608b30d1116925e9b02bd9a2fde8db2a74cb58baa5cd0df1372"
+  },
+  "deposit": null,
+  "external_timestamp": null,
+  "first_in_world": null,
+  "headline": {
+    "de": "Eine Iterationsungleichung erzwingt die Identität",
+    "en": "An iteration inequality forces the identity",
+    "ja": "関数を2回適用する条件から恒等写像を導く"
+  },
+  "historical_gate_rerun": false,
+  "id": "lab-m29",
+  "imports": 0,
+  "lean": "4.36.0",
+  "library_status": null,
+  "original_export_attested": false,
+  "position": 29,
+  "prepared": "2026-12-22",
+  "result": {
+    "de": "Erfüllt eine positivwertige Funktion auf den natürlichen Zahlen für alle positiven n die Bedingung f(f(n)) < f(n+1), so gilt dort f(n) = n.",
+    "en": "A positive-valued function on the natural numbers with f(f(n)) < f(n+1) for every positive n must fix every positive integer.",
+    "ja": "自然数上の正の値を取る関数が、すべての正の n で f(f(n)) < f(n＋1) を満たすとき、正の入力では f(n) = n です。"
+  },
+  "schema": "frontier-proof/1",
+  "series": {
+    "de": "30 ausgewählte Beweise",
+    "en": "Selected 30 Frontier Proofs",
+    "ja": "厳選30特別証明"
+  },
+  "sources": [
+    {
+      "axioms": [],
+      "commit": "ecd225389f0d9028a018311a5a9c7c2c93ec868d",
+      "commit_utc": "2026-12-13T14:55:33.000000Z",
+      "constants": 432,
+      "export_ndjson_sha256": null,
+      "filename": "proof/C63.lean",
+      "imports": 0,
+      "lean": "4.36.0",
+      "public_theorems": 128,
+      "readback": {
+        "bytes": 2823788,
+        "export_ndjson_sha256": "21ad4de352eb8ccd08773b584bf2f0824639342dacc4e9ffe9775fc83551ff2b",
+        "image_sha256": "92c2182d33658c75e6245c5ce50ebd9b57a8fbc0f2c0a760822756d1a75207fc",
+        "leanexport_sha256": "8298d4412a1f8986b5dbfd1d9925211778d8d320fc47b72040c8fdfdd5b603d5",
+        "module": "Stock",
+        "public_list_sha256": "7c628b9905424bc68b9bd0bde8b9d27411d61f8c2016ab3eb5556371cf9e8384",
+        "utc": "2026-12-22T06:32:24.319407Z"
+      },
+      "readback_time_basis": "local re-export from Stock.olean (UTC)",
+      "receipt_sha256": "2f84d3e6c0281948fdc679531764667f2184dc4a03680cd055d0f8b9ec370e2b",
+      "receipt_time_basis": "local receipt file mtime (UTC)",
+      "receipt_write_utc": "2026-12-13T14:34:06.125852Z",
+      "signatures": [
+        {
+          "declaration": "theorem imo_1977_p6 (f : Nat → Nat) (pos : ∀ n, 0 < f n)\n    (step : ∀ n, 0 < n → f (f n) < f (n+1)) :\n    ∀ n, 0 < n → f n = n",
+          "line": 613,
+          "name": "imo_1977_p6",
+          "type": "∀ (f : Nat → Nat),\n  (∀ (n : Nat), 0 < f n) → (∀ (n : Nat), 0 < n → f (f n) < f (n + 1)) → ∀ (n : Nat), 0 < n → f n = n"
+        }
+      ],
+      "slots": [
+        29
+      ],
+      "source_measurement_image_sha256": "198f9f270c45341a4099741f0b12780bc05cc4e633a1c897acf962f89ca6f7d2",
+      "source_measurement_sha256": "3e8f1878140698a8f17063a63b6efdb5b9be56f4e8f606b7b8fb4a4acca72e0c",
+      "source_sha256": "e5eaba08235bfe7710bf7cb7419ae7659a48cc0b4b36e0bc7ba58ec30d8b8940",
+      "swhid": "swh:1:cnt:74c101498efe2ec0e71094e0665a2bda216f9acd",
+      "tag": "C63"
+    }
+  ],
+  "tier": "IV",
+  "tier_note": {
+    "de": "Die Kategorien ordnen den Inhalt ein. Weltpriorität, aktueller Problemstatus und Aufnahme in externe Bibliotheken sind nicht geprüft.",
+    "en": "Tiers describe the mathematics. World priority, current open status and external library coverage have not been established.",
+    "ja": "区分は研究テーマを表します。世界初かどうか、現在の未解決状況、外部ライブラリへの収録状況は判定していません。"
+  },
+  "tier_title": {
+    "de": "Klassiker und IMO",
+    "en": "Classics and IMO",
+    "ja": "古典・国際数学オリンピック"
+  },
+  "timestamp": {
+    "de": "UTC ist die lokale Änderungszeit der Belegdatei. Der Beleg enthält keinen Exporthash. Der Wert stammt aus einer späteren Auslesung eines separaten Moduls derselben Quelle. Keine externe Beglaubigung oder Hinterlegung.",
+    "en": "UTC is the local receipt file’s modification time. The old receipt contains no export hash. The digest comes from a separate saved module of the same source, read later. No external timestamp or deposit is asserted.",
+    "ja": "UTCは手元の受領書の更新日時です。旧受領書に出力ハッシュの記録はありません。掲載値は同じ原本に由来する別の保存モジュールを再読して得たものです。外部の時刻認証・登録は受けていません。"
+  },
+  "title": {
+    "de": "IMO 1977 · P6",
+    "en": "IMO 1977 · P6",
+    "ja": "IMO 1977 · P6"
+  },
+  "version": "1.2.0"
+}

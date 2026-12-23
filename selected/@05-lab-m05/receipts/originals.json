@@ -1,0 +1,79 @@
+{
+  "all_constants": 1247,
+  "axioms": [],
+  "gate_rerun": false,
+  "images": [
+    {
+      "archive_id": 2054,
+      "constants": 562,
+      "entries": {
+        "active": {
+          "constants": 562,
+          "depending": 0,
+          "image": "ce48d3e728ea927492f3e3b2803b9a73731c8b7cacdcfb4f6c55baabf5e9e63c",
+          "theorems": 210
+        },
+        "priority": {
+          "constants": 562,
+          "depending": 0,
+          "image": "d4063b4cf4197d8c322fa4be1bd2579176cae35400ed50ab0732d09e8025faea",
+          "theorems": 210
+        }
+      },
+      "name": "proof/C68.lean",
+      "receipt": "9bf3581209cd22e316427632c73de1ad4cd3f7504233791383decd9710a660f0",
+      "roots": [
+        "PowerArc.conservation",
+        "PowerArc.machineLaw",
+        "PowerArc.stableTrajectory",
+        "PowerArc.agreementThrough"
+      ],
+      "slots": [
+        5
+      ],
+      "source": "fbc1565b6123280bfbdaf52a17b1629acc88fc5b7d0edd8ec15261ef4928707e",
+      "tag": "C68"
+    },
+    {
+      "archive_id": 2055,
+      "constants": 685,
+      "entries": {
+        "active": {
+          "constants": 685,
+          "depending": 0,
+          "image": "703493b9ba94e3bad0d8d241fbfe6a35e4a1f5f979ca9e977c64b417d441bf44",
+          "theorems": 296
+        },
+        "priority": {
+          "constants": 685,
+          "depending": 0,
+          "image": "7274b8fabcb66c477613d25f7621812b6f569c5009ab20c329b90f6de0ac2092",
+          "theorems": 296
+        }
+      },
+      "name": "proof/C69.lean",
+      "receipt": "238f7b7bd6fb6465c57fac1b4c46901ebdc32d075f0afaee810796aa63a28e1d",
+      "roots": [
+        "PowerClassification.travelSum",
+        "PowerClassification.travelCost",
+        "PowerClassification.travelSolution"
+      ],
+      "slots": [
+        5
+      ],
+      "source": "669fa7b217da8a8669c4c3d949cb0b490283801434945e4f1bb30f0b2bcb3439",
+      "tag": "C69"
+    }
+  ],
+  "imports": 0,
+  "lean": "4.36.0",
+  "number": 5,
+  "readback": "a753f9c3ba65b2fe49733dfeabb215bc187315514f0db2ce01f7dc8f695ec117",
+  "schema": "trism-originals/1",
+  "signal": {
+    "line": 2129,
+    "tag": "C68",
+    "theorem": "conservation"
+  },
+  "source_table": "039a1b9698b29aaef03e6cc961763bb308e7ed21b6ff99a3a9d26950823c91ad"
+}

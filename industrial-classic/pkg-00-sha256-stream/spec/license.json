@@ -1,0 +1,89 @@
+{
+  "attribution": "keep-copyright-and-permission-notice",
+  "box": {
+    "de": [
+      "Erlaubt: Einbau in kommerzielle Produkte, Serienauslieferung, Änderung, Weitergabe und wissenschaftliche Nutzung, unentgeltlich.",
+      "Bedingung: Urheberrechtsvermerk und Erlaubnistext bleiben bei jeder Kopie erhalten.",
+      "Keine Pflicht: keine Offenlegung eigenen Quelltexts (kein Copyleft). Es ist kein Code der GPL-Familie enthalten.",
+      "MIT gilt für dieses Beispiel. Es werden weder Rechte an anderen Produkten noch gesonderte Patentlizenzen erteilt, auch nicht für angemeldete Erfindungen. Rechte Dritter können bestehen.",
+      "Gewähr: keine (AS IS). Eignungsprüfung und Zulassung für das Zielgerät liegen beim Nutzer."
+    ],
+    "en": [
+      "Permitted: embedding in commercial products, series shipment, modification, redistribution and academic use, free of charge.",
+      "Condition: keep the copyright notice and this permission notice with every copy.",
+      "No obligation: no duty to publish source code (no copyleft). No GPL-family code is included.",
+      "MIT covers this sample only. No rights to other products or separate patent licences, including for pending applications, are granted. Third-party rights have not been cleared.",
+      "Warranty: none (AS IS). Assessing fitness and certification for the target device is the user's responsibility."
+    ],
+    "ja": [
+      "許可：商用製品への組込み、量産出荷、改変、再配布、学術利用を無償で許可します。",
+      "条件：著作権表示とこの許諾文を複製物に残してください。",
+      "義務なし：ソース公開の義務（コピーレフト）はありません。GPL 系のコードを含みません。",
+      "MIT の対象はこのサンプルです。他製品には及びません。出願中の発明を含め、別途の特許実施許諾は行いません。第三者の権利に関する保証はありません。",
+      "保証：無保証（AS IS）です。対象機器での適合性の評価と認証は利用者の責任です。"
+    ]
+  },
+  "copyleft": false,
+  "grants": {
+    "academic_use": "free",
+    "commercial_embedding": "free",
+    "internal_evaluation": "free",
+    "modification": "free",
+    "redistribution": "free-with-notice"
+  },
+  "header": [
+    "SPDX-License-Identifier: MIT",
+    "Copyright (c) 2026 Natsuki Yamaguchi"
+  ],
+  "holder": "Natsuki Yamaguchi",
+  "id": "pkg-00-sha256-stream",
+  "licence_class": "classic",
+  "originals": [
+    {
+      "copyright": [
+        "Copyright (c) 2026 Natsuki Yamaguchi"
+      ],
+      "path": "proof/ShaStream.lean",
+      "spdx": "MIT"
+    }
+  ],
+  "patent": {
+    "basis": "classical-methods",
+    "grant": "no-patent-clause"
+  },
+  "release": "final",
+  "royalty": "none",
+  "schema": "trism-license/1",
+  "shelves": [
+    "industrial_classic"
+  ],
+  "sidecars": [
+    "proof/ShaStream.lean.license"
+  ],
+  "source_disclosure_obligation": false,
+  "spdx": "MIT",
+  "stamped": [
+    "src/avr8/sha256.c",
+    "src/c99/sha256.c",
+    "src/c99/sha256.h",
+    "src/check/cycles.v",
+    "src/check/cycles_st.c",
+    "src/check/host.c",
+    "src/check/host.mjs",
+    "src/check/host.rs",
+    "src/cpp20/sha256.hpp",
+    "src/plc/sha256.st",
+    "src/rtl/sha256.v",
+    "src/rust/sha256.rs",
+    "src/test.py",
+    "src/wasm/build.py",
+    "src/wasm/sha256.wgsl",
+    "src/wasm/wasm_bridge.c"
+  ],
+  "text": {
+    "path": "spec/LICENSE.txt",
+    "sha256": "2c8943308009791819ba59ff96aab58425f2095eee91d8c13ba31d301ce05245"
+  },
+  "warranty": "as-is",
+  "year": 2026
+}

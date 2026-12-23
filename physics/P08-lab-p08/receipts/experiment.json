@@ -1,0 +1,9 @@
+{
+  "counts": {
+    "centerWord": 1122,
+    "guardWord": 1101,
+    "sumWord": 1100
+  },
+  "experiment_sha256": "09748a46e702481b4af0356d251981c91a8b0b2cdd532d07998bd1de1585d108",
+  "host": "C99"
+}

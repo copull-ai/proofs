@@ -1,0 +1,79 @@
+{
+  "all_constants": 1875,
+  "axioms": [],
+  "gate_rerun": false,
+  "images": [
+    {
+      "archive_id": 2069,
+      "constants": 719,
+      "entries": {
+        "active": {
+          "constants": 719,
+          "depending": 0,
+          "image": "7378377b217c62b03c2be77d708fe6b506fd7d6743a52d7951fdb469bdfadfe4",
+          "theorems": 339
+        },
+        "priority": {
+          "constants": 719,
+          "depending": 0,
+          "image": "43636c472a552cb89702332449173d39e6de661b20b5c9fe27ebde347da54aea",
+          "theorems": 339
+        }
+      },
+      "name": "proof/S61.lean",
+      "receipt": "a64420f4a46a25f7f28658accc0010bab9dd21998613081384dd2b38945ef817",
+      "roots": [
+        "CircuitMeter.plan_true",
+        "CircuitMeter.final_covers_all",
+        "CircuitMeter.volume_iff",
+        "CircuitMeter.state_recovery"
+      ],
+      "slots": [
+        22
+      ],
+      "source": "342ba2af5bb6c370cd0e3788e965d37f0078c56e040f8bce12b577e47e88f021",
+      "tag": "S61"
+    },
+    {
+      "archive_id": 2070,
+      "constants": 1156,
+      "entries": {
+        "active": {
+          "constants": 1156,
+          "depending": 0,
+          "image": "ee0c9f0128683fa3698e097d605f8b3495a40fbe396c6b81d92b6493e3fbd2ab",
+          "theorems": 474
+        },
+        "priority": {
+          "constants": 1156,
+          "depending": 0,
+          "image": "d50f6a5de0478e2a145b090f7ac68582681ee176fa7b367cc81bb954ac04a660",
+          "theorems": 474
+        }
+      },
+      "name": "proof/S62.lean",
+      "receipt": "a0bb6acd7d7c24f62f67e507c57de618ef747e848ef86079a903e50d0399570c",
+      "roots": [
+        "CubeMeter.period_exact",
+        "CubeMeter.full_statement",
+        "CubeMeter.error_comparison"
+      ],
+      "slots": [
+        22
+      ],
+      "source": "c9675ad47ce005349916b161eacad48bda9b9fc3d006b98095df3ac13699f547",
+      "tag": "S62"
+    }
+  ],
+  "imports": 0,
+  "lean": "4.36.0",
+  "number": 22,
+  "readback": "a753f9c3ba65b2fe49733dfeabb215bc187315514f0db2ce01f7dc8f695ec117",
+  "schema": "trism-originals/1",
+  "signal": {
+    "line": 1983,
+    "tag": "S61",
+    "theorem": "plan_true"
+  },
+  "source_table": "039a1b9698b29aaef03e6cc961763bb308e7ed21b6ff99a3a9d26950823c91ad"
+}

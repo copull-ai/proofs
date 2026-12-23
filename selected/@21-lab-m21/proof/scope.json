@@ -1,0 +1,23 @@
+{
+  "all_constants": 1156,
+  "assertions": [
+    "The saved image counts cover every constant of the paired original Lean sources.",
+    "Bound a monotone quadratic on a cell by evaluating opposite corners and applying a cap.",
+    "Coordinates are nonnegative. The weights are 28, 10 and 10. The cap is 33501."
+  ],
+  "axioms": [],
+  "independent_review": false,
+  "lean": "4.36.0",
+  "level": "archival",
+  "limits": "This comparison gives no trajectory enclosure for a continuous Lorenz flow. The Lean result concerns each original module. The separate C99 experiment has finite comparisons only.",
+  "original_count": 1,
+  "originals": "d25f45bf13b2711f7c8c1114f9de06ea7828a9550c8cae25db2d059ceb35a868",
+  "subjects": {
+    "proof/Argument.md": "6c1ac8723ff03905920d376bfc00b1b3c9bfaee355087a8fa53ec6794a0248a6",
+    "proof/L20.lean": "dfa1519243d73ae06ce5135302f93a464a87cf7859ed66c3a9eb2737bd2e46c3",
+    "receipts/originals.json": "d25f45bf13b2711f7c8c1114f9de06ea7828a9550c8cae25db2d059ceb35a868",
+    "src/kernels.c": "968ec05bcc9ac799e62877fed680cdb59ad1525220247b070971380ae534977e",
+    "src/oracle.py": "1ddfc9c430cf906c091dc4972498530fb97659a42f33c037b1801d5a194e2bda"
+  },
+  "version": "1"
+}

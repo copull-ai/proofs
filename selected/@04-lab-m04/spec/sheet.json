@@ -1,0 +1,55 @@
+{
+  "claims": [
+    "compiler",
+    "experiment",
+    "image-readback",
+    "reference"
+  ],
+  "contract": {
+    "de": "Übertrage die volle Menge nur, wenn sie höchstens dem Abstand entspricht.",
+    "en": "Move the whole requested amount only if it fits within the gap.",
+    "ja": "移送量は差以下のときだけ全量を移します。"
+  },
+  "domain": "Discrete dynamics",
+  "editions": {
+    "c99": [
+      "src/api/kernel.h",
+      "src/kernels.c"
+    ],
+    "python": [
+      "src/oracle.py",
+      "src/test.py"
+    ],
+    "wasm": [
+      "src/wasm/demo.wasm",
+      "src/wasm/demo.wgsl"
+    ]
+  },
+  "id": "lab-m04",
+  "license": {
+    "document": "1a0c9d3a57707de67706df10f8e410c0966a1b2c3df75818b6710a235a2b421a",
+    "draft": false,
+    "patent_grant": false
+  },
+  "limits": {
+    "de": "Eine zu große Anforderung lässt beide Mengen unverändert.",
+    "en": "A request above the gap leaves both bins unchanged.",
+    "ja": "差を超える要求は移しません。部分移送は扱いません。"
+  },
+  "name": {
+    "de": "Erdős #645 · Arithmetische Folgen",
+    "en": "Erdős #645 · Sparse progressions",
+    "ja": "Erdős #645 · 等差数列"
+  },
+  "revision": "1.2.0",
+  "schema": "trism-sheet/1",
+  "scope": "local-only",
+  "status": "tested",
+  "summary": {
+    "de": "Bei jeder Zweifärbung gibt es ein einfarbiges Tripel x, x+d, x+2d mit 0 < x < d und letztem Glied höchstens 46.",
+    "en": "Every two-colouring admits a monochromatic triple x, x+d, x+2d with 0 < x < d and last term at most 46.",
+    "ja": "二色で塗ると、0 < x < d を満たす同色の x, x+d, x+2d が46までに現れます。"
+  },
+  "tier": "research",
+  "units": "Unsigned word widths in bits. Arithmetic experiment with finite checks."
+}

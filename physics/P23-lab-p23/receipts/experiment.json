@@ -1,0 +1,10 @@
+{
+  "counts": {
+    "matchWord": 1072,
+    "nodeWord": 1119,
+    "passiveWord": 1072,
+    "spanWord": 1098
+  },
+  "experiment_sha256": "a147322036c649bd089689ed11d380aef4baafd741dc2d1fbe4a4c4dbb7fcc0b",
+  "host": "C99"
+}

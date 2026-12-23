@@ -1,0 +1,55 @@
+{
+  "claims": [
+    "compiler",
+    "experiment",
+    "image-readback",
+    "reference"
+  ],
+  "contract": {
+    "de": "Halte die Reihenfolge fest und verwende die Ausgaben 0, 1 und 2.",
+    "en": "Fix observation order and use output symbols 0, 1 and 2.",
+    "ja": "観測の順序を固定し、出力には0、1、2を使います。"
+  },
+  "domain": "Finite observations",
+  "editions": {
+    "c99": [
+      "src/api/kernel.h",
+      "src/kernels.c"
+    ],
+    "python": [
+      "src/oracle.py",
+      "src/test.py"
+    ],
+    "wasm": [
+      "src/wasm/demo.wasm",
+      "src/wasm/demo.wgsl"
+    ]
+  },
+  "id": "lab-m29",
+  "license": {
+    "document": "1a0c9d3a57707de67706df10f8e410c0966a1b2c3df75818b6710a235a2b421a",
+    "draft": false,
+    "patent_grant": false
+  },
+  "limits": {
+    "de": "Beträge und vollständige Historie sind nicht rekonstruierbar.",
+    "en": "Actual magnitudes and history cannot be recovered.",
+    "ja": "各観測の大きさや履歴全体は復元できません。"
+  },
+  "name": {
+    "de": "IMO 1977 · P6",
+    "en": "IMO 1977 · P6",
+    "ja": "IMO 1977 · P6"
+  },
+  "revision": "1.2.0",
+  "schema": "trism-sheet/1",
+  "scope": "local-only",
+  "status": "tested",
+  "summary": {
+    "de": "Erfüllt eine positivwertige Funktion auf den natürlichen Zahlen für alle positiven n die Bedingung f(f(n)) < f(n+1), so gilt dort f(n) = n.",
+    "en": "A positive-valued function on the natural numbers with f(f(n)) < f(n+1) for every positive n must fix every positive integer.",
+    "ja": "自然数上の正の値を取る関数が、すべての正の n で f(f(n)) < f(n＋1) を満たすとき、正の入力では f(n) = n です。"
+  },
+  "tier": "research",
+  "units": "Unsigned word widths in bits. Arithmetic experiment with finite checks."
+}

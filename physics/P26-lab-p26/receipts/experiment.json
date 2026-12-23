@@ -1,0 +1,9 @@
+{
+  "counts": {
+    "bondWord": 1074,
+    "diagonalWord": 1100,
+    "divisorWord": 1072
+  },
+  "experiment_sha256": "02a8bb929e6135f6f2373411e60dac8731ee6a3d6e9c633a1e2bf49f45a5112d",
+  "host": "C99"
+}

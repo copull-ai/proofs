@@ -1,0 +1,39 @@
+{
+  "archival_formal_runs": 0,
+  "entries": 3,
+  "key": "M14",
+  "mode": "unsigned values only",
+  "oracle": "fbaa48c0745c1c89ffd201dad66132e0f9cfd082d652cf6cbd62c72300e4fc4d",
+  "rows": 16103,
+  "source": "a687ef727ed87c7058515fa28ecc2317e00c8b287825cd2e182d0ba8fbc61472",
+  "tests": {
+    "B51_aim64": {
+      "bound": "PulseWindow.aim64",
+      "count": 5733,
+      "inputs": "6f2a163ae16deb0d3f3224917c97b01522a838b1b2d05b47c223c03471243fdc",
+      "results": "352144abd5d4566a5f1b4a10af2bf01d9998210382d9a193c208ad84e90eda02"
+    },
+    "B51_bit64": {
+      "bound": "PulseWindow.bit64",
+      "count": 4637,
+      "inputs": "d50018ba0874229ab904d65fde9a7836f5f79991ea16568c77c0b895fe323da5",
+      "results": "d1828c7bdb34f29307c79f5f0ccbe967c9b9bd9e4b005de404b63746d91450f4"
+    },
+    "B51_emit64": {
+      "bound": "PulseWindow.emit64",
+      "count": 5733,
+      "inputs": "6f2a163ae16deb0d3f3224917c97b01522a838b1b2d05b47c223c03471243fdc",
+      "results": "ae650785130a8e9b7a68b74edfd97a97462c8433bbd82fd08ff9c29201c1accd"
+    }
+  },
+  "units": {
+    "B51": {
+      "card": "cb19d9b3a2b7b6d36d3cb7ae6914668ecbe212e7497a5670f2c7f28f4ac70c5b",
+      "constants": 392,
+      "origin": "db52232f018eb787d2b131a02869ca4889ae73281e1cd82e96c8d2919de504a0",
+      "receipt": "051b4a20f0b42b75441924a75262e3f7d4f5b03c5955d99e0071f857dd2059e1",
+      "source": "c387832c6ba123f5d070d0bd9826e773e217ac79c23827f6527c275b3667d4a9",
+      "translation": "b4e644fa636bf191fce6700269e6f8e957c1c1b02e8b37128f2bdc918055435a"
+    }
+  }
+}

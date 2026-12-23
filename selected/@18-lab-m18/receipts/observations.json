@@ -1,0 +1,39 @@
+{
+  "archival_formal_runs": 0,
+  "entries": 3,
+  "key": "M18",
+  "mode": "unsigned values only",
+  "oracle": "f9544cfd635525777b47ebbbfbeb8f2f01c318c632ce9675a4da3b1e67d0ffee",
+  "rows": 78922,
+  "source": "3241a9a7e8039273930c23126d4e50551d96a7ed7c15ecaa0302614709064582",
+  "tests": {
+    "S59_area": {
+      "bound": "ShellMeter.area",
+      "count": 4637,
+      "inputs": "d50018ba0874229ab904d65fde9a7836f5f79991ea16568c77c0b895fe323da5",
+      "results": "1a377dbb4c6e89d6368a945174f348ac758cf4e6e65b80406d6fc7e631f29378"
+    },
+    "S59_contact": {
+      "bound": "ShellMeter.contact",
+      "count": 69648,
+      "inputs": "6f1b17bfdc0b8297035ec6b899586871b5c85c3410834abff903806451fbe630",
+      "results": "0b9d5dc98e9b2f4275386a58f6c149f6b53a088ec87a426fc69ad8e808ae5099"
+    },
+    "S59_radius": {
+      "bound": "ShellMeter.radius",
+      "count": 4637,
+      "inputs": "d50018ba0874229ab904d65fde9a7836f5f79991ea16568c77c0b895fe323da5",
+      "results": "3c8deb4c4bb5371ee54569ef168029d56f14881c5a8c89328856ee52a6ec4ee5"
+    }
+  },
+  "units": {
+    "S59": {
+      "card": "a33d482086f83a5a8eb9fdc6f1edf1faf6e10a7996453029929939a8963a68ff",
+      "constants": 517,
+      "origin": "a9effa5f3963c2d7aa962fea848698502488bfda2a254e7a86c4646d2805e266",
+      "receipt": "6034a9b2752671b1057d359f64be9686b4ae8a824a740dca964e4240ee8b2a3d",
+      "source": "dfb3f49a6a32a565a1ac85dc423f56e13e27bed75fd660770e2c0ef73df74d60",
+      "translation": "2179ce923f66ca4f5d9a030f252518627c75eee3915c63586f82d152a60bab95"
+    }
+  }
+}

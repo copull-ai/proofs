@@ -1,0 +1,55 @@
+{
+  "claims": [
+    "compiler",
+    "experiment",
+    "image-readback",
+    "reference"
+  ],
+  "contract": {
+    "de": "Addition und Umkehr arbeiten modulo 2 hoch 64.",
+    "en": "Addition and reversal are modulo 2 to the power 64.",
+    "ja": "和と逆演算は2の64乗を法とします。"
+  },
+  "domain": "Integer arithmetic",
+  "editions": {
+    "c99": [
+      "src/api/kernel.h",
+      "src/kernels.c"
+    ],
+    "python": [
+      "src/oracle.py",
+      "src/test.py"
+    ],
+    "wasm": [
+      "src/wasm/demo.wasm",
+      "src/wasm/demo.wgsl"
+    ]
+  },
+  "id": "lab-m08",
+  "license": {
+    "document": "1a0c9d3a57707de67706df10f8e410c0966a1b2c3df75818b6710a235a2b421a",
+    "draft": false,
+    "patent_grant": false
+  },
+  "limits": {
+    "de": "Das Übertragsbit betrifft nur die ersten beiden Summanden.",
+    "en": "The carry indicator covers only the first two addends.",
+    "ja": "桁あふれの観測は最初の二語だけを対象にします。"
+  },
+  "name": {
+    "de": "Erdős #939 · r = 7, 8",
+    "en": "Erdős #939 · r = 7, 8",
+    "ja": "Erdős #939 · r = 7, 8"
+  },
+  "revision": "1.2.0",
+  "schema": "trism-sheet/1",
+  "scope": "local-only",
+  "status": "tested",
+  "summary": {
+    "de": "Fünf Summanden liefern bei r = 7 eine 116-stellige Summe, sechs bei r = 8 eine 107-stellige. Jeder Primteiler tritt in jedem durch ihn teilbaren Wert mindestens r-mal auf.",
+    "en": "Five terms give a 116-digit sum for r = 7. Six give 107 digits for r = 8. In every term and the sum, each prime divisor occurs at least r times.",
+    "ja": "7乗の場合は5項で116桁、8乗の場合は6項で107桁の和を構成。各項と和は、素因数 p を持てば pʳ でも割り切れます。"
+  },
+  "tier": "research",
+  "units": "Unsigned word widths in bits. Arithmetic experiment with finite checks."
+}

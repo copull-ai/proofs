@@ -1,0 +1,55 @@
+{
+  "claims": [
+    "compiler",
+    "experiment",
+    "image-readback",
+    "reference"
+  ],
+  "contract": {
+    "de": "Verwende nichtnegative Endpunkte auf derselben Skala.",
+    "en": "Use nonnegative endpoints on one scale.",
+    "ja": "始値と終値は同じ尺度の非負数です。"
+  },
+  "domain": "Order and bounds",
+  "editions": {
+    "c99": [
+      "src/api/kernel.h",
+      "src/kernels.c"
+    ],
+    "python": [
+      "src/oracle.py",
+      "src/test.py"
+    ],
+    "wasm": [
+      "src/wasm/demo.wasm",
+      "src/wasm/demo.wgsl"
+    ]
+  },
+  "id": "lab-m07",
+  "license": {
+    "document": "1a0c9d3a57707de67706df10f8e410c0966a1b2c3df75818b6710a235a2b421a",
+    "draft": false,
+    "patent_grant": false
+  },
+  "limits": {
+    "de": "Überläufe und Zwischenstände werden nicht erfasst.",
+    "en": "Rollover and intermediate changes are outside the observation.",
+    "ja": "カウンタの周回や途中の変化は記録しません。"
+  },
+  "name": {
+    "de": "Erdős #878 (iii) · Primzahlpotenzen",
+    "en": "Erdős #878 (iii) · Prime powers",
+    "ja": "Erdős #878 (iii) · 素数べき"
+  },
+  "revision": "1.2.0",
+  "schema": "trism-sheet/1",
+  "scope": "local-only",
+  "status": "tested",
+  "summary": {
+    "de": "Bei 210 beträgt das Vergleichsmaximum 383, doch 125 + 128 + 189 = 442. Unterhalb von 210 gilt die Schranke.",
+    "en": "At 210 the reference maximum is 383, yet 125 + 128 + 189 = 442. The bound holds below 210.",
+    "ja": "210で比較値は383。条件を満たす125、128、189の和は442です。210より小さい範囲では上限が成り立ちます。"
+  },
+  "tier": "research",
+  "units": "Unsigned word widths in bits. Arithmetic experiment with finite checks."
+}

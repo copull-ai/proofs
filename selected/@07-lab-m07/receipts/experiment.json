@@ -1,0 +1,8 @@
+{
+  "counts": {
+    "B57_received64": 1069,
+    "B57_surpass64": 1094
+  },
+  "experiment_sha256": "c89888051d3b9d6d8d892a1a2ccc1aa5704d78001ef312da26783f5913c21b10",
+  "host": "C99"
+}

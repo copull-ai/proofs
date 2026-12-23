@@ -1,0 +1,56 @@
+{
+  "claims": [
+    "experiment",
+    "hardware",
+    "integer-check",
+    "model",
+    "mutants",
+    "value-proof"
+  ],
+  "contract": {
+    "de": "Zellen im Ring haben die gleiche Wärmekapazität. Für einheitliche nichtnegative Gewichte k und c gilt q = 2k + c > 0. Der Zähler ist k(l+r)+cx.",
+    "en": "Cells on a ring have equal heat capacities. Use common nonnegative weights k and c and a positive q = 2k + c. The numerator is k(l+r)+cx.",
+    "ja": "同じ熱容量のセルを輪に並べ、共通の重み k, c を非負、q = 2k + c を正とします。更新分子は k(l+r)+cx です。"
+  },
+  "domain": "Heat and diffusion",
+  "editions": {
+    "c99": [
+      "src/api/kernel.h",
+      "src/kernels.c"
+    ],
+    "lean": [
+      "src/api.json"
+    ],
+    "python": [
+      "src/oracle.py",
+      "src/test.py"
+    ]
+  },
+  "id": "lab-p11",
+  "license": {
+    "document": "1a0c9d3a57707de67706df10f8e410c0966a1b2c3df75818b6710a235a2b421a",
+    "draft": false,
+    "patent_grant": false
+  },
+  "limits": {
+    "de": "Keine Wärmequellen. Index i bezeichnet zum Schritt t die Stelle i+t. Der 40-Bit-Zelleingang wurde mit Stichproben und durch Polynomvergleich geprüft.",
+    "en": "No heat sources. Index i at step t represents physical site i+t. The 40-bit cell entry was checked by sampling and polynomial comparison.",
+    "ja": "熱源はなく、添字 i は時刻 t に物理位置 i+t を表します。40ビットのセル入口は標本と多項式で照合しました。"
+  },
+  "name": {
+    "de": "Wärme auf einem periodischen Gitter",
+    "en": "Heat on a periodic grid",
+    "ja": "周期格子の熱収支"
+  },
+  "revision": "1.0.1",
+  "schema": "trism-sheet/1",
+  "scope": "local-only",
+  "status": "sealed",
+  "summary": {
+    "de": "Eine Dreipunktformel erhält die Wärmesumme. Unter welchen Bedingungen bleiben alle Werte im anfänglichen Temperaturbereich?",
+    "en": "Follow a three-point heat update. Identify when it preserves total heat while keeping temperatures inside their initial range.",
+    "ja": "隣り合う3点の温度から次の値を計算し、最高温度が上がらず全体の熱量も変わらない条件を示します。"
+  },
+  "tier": "research",
+  "units": "Unsigned word widths in bits. See the interface for argument order."
+}

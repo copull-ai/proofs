@@ -1,0 +1,89 @@
+{
+  "certificate": {
+    "certificate_sha256": "a86cf380ece468f29859264d2fcf6ea2301429e450da05ecdc6279234e01ef00",
+    "checkers": [
+      "C99",
+      "Python"
+    ],
+    "core_clauses": 3659,
+    "format": "LRAT with positive RUP hints",
+    "full_replay": true,
+    "hints": 100928,
+    "learned": 2512
+  },
+  "control": {
+    "c99": 4127195135,
+    "change": "Replace b > a with b >= a in the Verilog selector.",
+    "changed_rtl": 4127195136,
+    "changed_source_sha256": "887d6191bbd14ea3c7aac97d54ec4ffa2b57bb3db5d85360d17c6efda43c0bc1",
+    "differences": 280,
+    "inputs": [
+      4127195135,
+      4127195135,
+      2147483648,
+      2147483648
+    ],
+    "result": "SAT",
+    "vectors": 1833
+  },
+  "extra_target_layouts": [
+    {
+      "int_bits": 16,
+      "target": "ATmega328P",
+      "typed_expression_sha256": "814319bb80ca9b40e228acf85d58e7f47518f2f07dc90d62851497411c3a9a25",
+      "uint32_t": "long unsigned int"
+    },
+    {
+      "int_bits": 32,
+      "target": "Cortex-M0",
+      "typed_expression_sha256": "3612ef2ee9438a4d713ecbc4c5887692bdba11639e92b655e879740fe44422c4",
+      "uint32_t": "unsigned int"
+    },
+    {
+      "int_bits": 32,
+      "target": "Cortex-M4",
+      "typed_expression_sha256": "3612ef2ee9438a4d713ecbc4c5887692bdba11639e92b655e879740fe44422c4",
+      "uint32_t": "unsigned int"
+    },
+    {
+      "int_bits": 32,
+      "target": "RV32IM",
+      "typed_expression_sha256": "3612ef2ee9438a4d713ecbc4c5887692bdba11639e92b655e879740fe44422c4",
+      "uint32_t": "unsigned int"
+    }
+  ],
+  "formula": {
+    "clauses": 3847,
+    "cnf_sha256": "e06de84fec2c42d840a2f1c0878f4c7bc5c8478427e94bea3d5cb799c00dbcb6",
+    "variables": 1220
+  },
+  "gates": 1091,
+  "input_bits": 128,
+  "layout_rule": "Each additional data layout produced the same Boolean formula. The narrow expression 65535u + 1u was rejected in a separate control. It evaluates to 0 with 16-bit unsigned int and to 65536 with 32-bit unsigned int.",
+  "method": "Clang typed C expressions and the Yosys netlist were independently encoded as Boolean gates. Input bits are shared. Each gate encoding was checked on its local truth table. A disjunction of the 32 output differences was required.",
+  "output_bits": 32,
+  "primary_measurement_sha256": "117df63189349123cf95dea22cf3699d03bb34685e8ff0091bb2b86df27c8dfe",
+  "query": "Can any bit of the C99 result differ from the synthesized combinational Verilog result on the same four unsigned 32-bit words?",
+  "replay": "A fresh translation reproduced the same formula and both checkers accepted the original proof.",
+  "replay_measurement_sha256": "4e875dfeca9246abe2a8de6a40f948377c537e718a6d29b69b3b38c7d541acf6",
+  "result": "UNSAT",
+  "rtl_frontend": "Yosys 0.33 (git sha1 2584903a060)",
+  "schema": "ramp-logic/1",
+  "scope": "Two-state single-call equivalence depends on the typed source translation, synthesis and Boolean encoding. The certificate checks the encoded formula. It does not check the compiler, clocked feedback, unknown logic values or physical timing.",
+  "simulation": {
+    "differences": 0,
+    "implementations": [
+      "GCC",
+      "Clang",
+      "Icarus Verilog",
+      "integer oracle"
+    ],
+    "rows": 1832
+  },
+  "solver": "S23",
+  "sources": {
+    "src/c99/word.c": "e2994f716c0e8426dffc83a782c08123c2d29fcf0fe7e4995c62582cc7627fc8",
+    "src/rtl/word.v": "39c5e8a5abb37cb69c1689619d505accd7dcbbba7b5d5c6df9f5a1973a4ff2d4"
+  },
+  "unconstrained_binary_inputs": "2^128"
+}

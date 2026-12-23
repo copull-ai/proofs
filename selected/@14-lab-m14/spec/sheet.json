@@ -1,0 +1,55 @@
+{
+  "claims": [
+    "compiler",
+    "experiment",
+    "image-readback",
+    "reference"
+  ],
+  "contract": {
+    "de": "Richtung null verwendet die positive Differenz von rechts nach links. Sonst gilt die Gegenrichtung.",
+    "en": "Direction zero uses the positive right-to-left difference. Other values select the reverse.",
+    "ja": "方向0では右から左、非ゼロでは左から右の正の差を使います。"
+  },
+  "domain": "Discrete dynamics",
+  "editions": {
+    "c99": [
+      "src/api/kernel.h",
+      "src/kernels.c"
+    ],
+    "python": [
+      "src/oracle.py",
+      "src/test.py"
+    ],
+    "wasm": [
+      "src/wasm/demo.wasm",
+      "src/wasm/demo.wgsl"
+    ]
+  },
+  "id": "lab-m14",
+  "license": {
+    "document": "1a0c9d3a57707de67706df10f8e410c0966a1b2c3df75818b6710a235a2b421a",
+    "draft": false,
+    "patent_grant": false
+  },
+  "limits": {
+    "de": "Bei Gleichstand sind beide Abstände null. Dann kann das Ordnungsbit nicht einfach negiert werden.",
+    "en": "A tie has zero gap in both directions. The order bit is not complemented there.",
+    "ja": "同量のとき両方向の差は0であり、比較ビットを単に反転できません。"
+  },
+  "name": {
+    "de": "Ben Green #14 · W(3,6) = 32",
+    "en": "Ben Green #14 · W(3,6) = 32",
+    "ja": "Ben Green #14 · W(3,6) = 32"
+  },
+  "revision": "1.2.0",
+  "schema": "trism-sheet/1",
+  "scope": "local-only",
+  "status": "tested",
+  "summary": {
+    "de": "Bei Länge 32 enthält eine Farbe eine Dreier- oder die andere eine Sechserprogression. Bei Länge 31 lassen sich beide vermeiden.",
+    "en": "One colour must contain a three-term progression or the other a six-term progression at length 32. A colouring of length 31 avoids both.",
+    "ja": "一方の色で3項、もう一方で6項の等差数列を考えます。どちらも避けられるのは31までで、32では必ず一方が現れます。"
+  },
+  "tier": "research",
+  "units": "Unsigned word widths in bits. Arithmetic experiment with finite checks."
+}

@@ -1,0 +1,55 @@
+{
+  "claims": [
+    "compiler",
+    "experiment",
+    "image-readback",
+    "reference"
+  ],
+  "contract": {
+    "de": "Der Radius ist nichtnegativ. Zeilenpositionen beginnen bei 1.",
+    "en": "The radius is nonnegative. Row positions start at 1.",
+    "ja": "半径は非負、行位置は1始まりです。"
+  },
+  "domain": "Discrete counting",
+  "editions": {
+    "c99": [
+      "src/api/kernel.h",
+      "src/kernels.c"
+    ],
+    "python": [
+      "src/oracle.py",
+      "src/test.py"
+    ],
+    "wasm": [
+      "src/wasm/demo.wasm",
+      "src/wasm/demo.wgsl"
+    ]
+  },
+  "id": "lab-m23",
+  "license": {
+    "document": "1a0c9d3a57707de67706df10f8e410c0966a1b2c3df75818b6710a235a2b421a",
+    "draft": false,
+    "patent_grant": false
+  },
+  "limits": {
+    "de": "Bei mehr als 64 Bit steht nur das untere Wort zur Verfügung.",
+    "en": "Counts above 64 bits give only the low word.",
+    "ja": "数学上の個数が64ビットを超えると出力は下位語です。"
+  },
+  "name": {
+    "de": "Fermats Zwei-Quadrate-Satz",
+    "en": "Fermat’s two-square theorem",
+    "ja": "フェルマーの二平方和定理"
+  },
+  "revision": "1.2.0",
+  "schema": "trism-sheet/1",
+  "scope": "local-only",
+  "status": "tested",
+  "summary": {
+    "de": "Jede Primzahl p mit Rest eins modulo vier hat die Form a² + b² für natürliche Zahlen a und b.",
+    "en": "Every prime p congruent to one modulo four can be written as a² + b² with natural numbers a and b.",
+    "ja": "素数 p が4で割って1余るとき、p = a²＋b² を満たす自然数 a, b が存在します。"
+  },
+  "tier": "research",
+  "units": "Unsigned word widths in bits. Arithmetic experiment with finite checks."
+}

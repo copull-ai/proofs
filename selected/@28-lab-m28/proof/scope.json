@@ -1,0 +1,23 @@
+{
+  "all_constants": 503,
+  "assertions": [
+    "The saved image counts cover every constant of the paired original Lean sources.",
+    "Advance a pair with a product and a difference. Keeping one component makes reversal possible.",
+    "Phase 2 advances the pair. Products and differences are taken modulo 2 to the power 64."
+  ],
+  "axioms": [],
+  "independent_review": false,
+  "lean": "4.36.0",
+  "level": "archival",
+  "limits": "Positivity and monotone growth over the integers are not assumed. The Lean result concerns each original module. The separate C99 experiment has finite comparisons only.",
+  "original_count": 1,
+  "originals": "21ffb7d9b2ea280ec6ae7687613a47cf96ad9ee5b3ae5ef532fa62735d7a255d",
+  "subjects": {
+    "proof/Argument.md": "3f70908fbf21c434cd270417e74fab9a9a43fc2a849bb860eb375e946853cd32",
+    "proof/C61.lean": "14347ac52507a5af875397577e820e3255f5f42441fa18a1825ef508047393e6",
+    "receipts/originals.json": "21ffb7d9b2ea280ec6ae7687613a47cf96ad9ee5b3ae5ef532fa62735d7a255d",
+    "src/kernels.c": "e8e46121f4d6d5034db2718bd4542effe403cf6febbb3da860f3de9ce4eac60d",
+    "src/oracle.py": "e281510a58e7ee84ca848d0116bc000659946bea860cfaac0b895c268c4f5487"
+  },
+  "version": "1"
+}

@@ -1,0 +1,9 @@
+{
+  "counts": {
+    "axisWord": 1099,
+    "couplingWord": 1099,
+    "diagonalWord": 1073
+  },
+  "experiment_sha256": "5747e68d1956deffb28e21cc42bca8ca7bca827d1070c06e2cdc632f8afc3002",
+  "host": "C99"
+}

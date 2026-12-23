@@ -1,0 +1,8 @@
+{
+  "counts": {
+    "R71_clamp": 1069,
+    "R71_direct": 1070
+  },
+  "experiment_sha256": "78b39deaa4c6ea4454bbdd836bf263b3685329d9b93f2a8ee523968b0205dc5c",
+  "host": "C99"
+}

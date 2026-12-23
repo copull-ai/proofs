@@ -1,0 +1,10 @@
+{
+  "counts": {
+    "inertiaWord": 1099,
+    "loadWord": 1073,
+    "resultantWord": 1099,
+    "springWord": 1073
+  },
+  "experiment_sha256": "0427e9d31d35948f9ff809ae8c6f8758a85d753b191af26908ba0e84cd355aea",
+  "host": "C99"
+}

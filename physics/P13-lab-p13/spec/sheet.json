@@ -1,0 +1,56 @@
+{
+  "claims": [
+    "experiment",
+    "hardware",
+    "integer-check",
+    "model",
+    "mutants",
+    "value-proof"
+  ],
+  "contract": {
+    "de": "Die absoluten Temperaturen sind c und c+d, die Arbeit x, die abgegebene Wärme y. Für c>0 und x+y>0 ist cx ≤ dy gleichwertig mit der Wirkungsgradgrenze.",
+    "en": "Let c and c+d be the absolute temperatures, x the work and y the rejected heat. For c>0 and x+y>0, cx ≤ dy is equivalent to the efficiency bound.",
+    "ja": "絶対温度 c と c+d、仕事 x、放熱 y に対し、c>0、x+y>0 のもとで cx ≤ dy と効率上限が同値です。"
+  },
+  "domain": "Heat and diffusion",
+  "editions": {
+    "c99": [
+      "src/api/kernel.h",
+      "src/kernels.c"
+    ],
+    "lean": [
+      "src/api.json"
+    ],
+    "python": [
+      "src/oracle.py",
+      "src/test.py"
+    ]
+  },
+  "id": "lab-p13",
+  "license": {
+    "document": "1a0c9d3a57707de67706df10f8e410c0966a1b2c3df75818b6710a235a2b421a",
+    "draft": false,
+    "patent_grant": false
+  },
+  "limits": {
+    "de": "Vorausgesetzt sind reversible Vergleichsmaschinen, Skalierung, Zusammensetzung und der Kelvin-Planck-Grundsatz. Die Voraussetzungen sind an der Anlage zu klären.",
+    "en": "The proof assumes reversible reference engines, scaling, composition and the Kelvin–Planck principle. These premises must be justified for any apparatus.",
+    "ja": "可逆比較機、過程の複製と並列合成、ケルビン・プランクの原理を仮定します。物質や装置がこれらを満たすかは別に確認します。"
+  },
+  "name": {
+    "de": "Wärmeaustausch und Carnot-Grenze",
+    "en": "Heat exchange and the Carnot bound",
+    "ja": "熱交換とカルノー上限"
+  },
+  "revision": "1.0.1",
+  "schema": "trism-sheet/1",
+  "scope": "local-only",
+  "status": "sealed",
+  "summary": {
+    "de": "Wärmeaustausch mit einem Referenzbad ausgleichen und die Wirkungsgradgrenze zweier Bäder mit ganzen Zahlen prüfen.",
+    "en": "Balance heat exchanges against a reference bath. Read the two-bath efficiency limit as an integer comparison.",
+    "ja": "基準熱源で交換を相殺し、クラウジウス不等式から二熱源の効率の上限を整数で読みます。"
+  },
+  "tier": "research",
+  "units": "Unsigned word widths in bits. See the interface for argument order."
+}

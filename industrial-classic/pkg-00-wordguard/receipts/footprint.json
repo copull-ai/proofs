@@ -1,0 +1,159 @@
+{
+  "cases": {
+    "avr": {
+      "comparison_elf": "da9b24b7bafb86d432583b0357384257afe07cc48acf42ed1808383260cfde83",
+      "flags": [
+        "-Os"
+      ],
+      "initial_reference": {
+        "instructions": [
+          70,
+          79
+        ],
+        "text_bytes": [
+          140,
+          158
+        ]
+      },
+      "plain_conditional_reference": {
+        "instructions": [
+          70,
+          26
+        ],
+        "text_bytes": [
+          140,
+          52
+        ]
+      },
+      "reference_substitution": true,
+      "selected_elf": "7dfdc7f3896c5e376ab482a7aee63562085afb12490c38701b6565825cff1ec5",
+      "selector_reference": {
+        "instructions": [
+          70,
+          74
+        ],
+        "text_bytes": [
+          140,
+          148
+        ]
+      }
+    },
+    "host": {
+      "comparison_elf": "478fae2e9e348fc8d0957e84285eb2f3f5d3cce3b01dc5dc8a6be57ced114243",
+      "flags": [
+        "-O2"
+      ],
+      "initial_reference": {
+        "instructions": [
+          16,
+          15
+        ],
+        "text_bytes": [
+          38,
+          34
+        ]
+      },
+      "plain_conditional_reference": {
+        "instructions": [
+          16,
+          5
+        ],
+        "text_bytes": [
+          38,
+          12
+        ]
+      },
+      "reference_substitution": false,
+      "selected_elf": "4c09eb7c9ff243edf60bac48f18e0f2c1d732e2f4616e80fb2cc54cc01530549",
+      "selector_reference": {
+        "instructions": [
+          16,
+          15
+        ],
+        "text_bytes": [
+          38,
+          34
+        ]
+      }
+    },
+    "m0": {
+      "comparison_elf": "ca06d472ed1df5718c60f871bdfd709b4b17c9a65ddeb9f80a547a03bdc29b6a",
+      "flags": [
+        "-Os"
+      ],
+      "initial_reference": {
+        "instructions": [
+          13,
+          10
+        ],
+        "text_bytes": [
+          26,
+          20
+        ]
+      },
+      "plain_conditional_reference": {
+        "instructions": [
+          13,
+          5
+        ],
+        "text_bytes": [
+          26,
+          10
+        ]
+      },
+      "reference_substitution": false,
+      "selected_elf": "bb61ae509f75d21e1f02c4a769649c2aeef8db088fc29cb9beb83b9f09840fc4",
+      "selector_reference": {
+        "instructions": [
+          13,
+          10
+        ],
+        "text_bytes": [
+          26,
+          20
+        ]
+      }
+    },
+    "m4": {
+      "comparison_elf": "4a9986edc7085a1d7dbad21d8b5336baa3bd7d83c8d182dca7b3ce60719316bf",
+      "flags": [
+        "-O2"
+      ],
+      "initial_reference": {
+        "instructions": [
+          11,
+          9
+        ],
+        "text_bytes": [
+          32,
+          28
+        ]
+      },
+      "plain_conditional_reference": {
+        "instructions": [
+          11,
+          5
+        ],
+        "text_bytes": [
+          32,
+          12
+        ]
+      },
+      "reference_substitution": false,
+      "selected_elf": "406fb8edc99aa608eb76c9e6a0779fe0e4b90384f9b94bd80c97b53ed7782a26",
+      "selector_reference": {
+        "instructions": [
+          11,
+          9
+        ],
+        "text_bytes": [
+          32,
+          28
+        ]
+      }
+    }
+  },
+  "schema": "word-footprint/1",
+  "scope": "Linked C selector and reachable callees. Numerators are measured. Denominators use an independent selection with a fixed control path. AVR second reference avoids a conditional skip. The plain conditional differs in control requirements and exceeds 1.5 in at least one ratio on every target.",
+  "source_c": "e5e8dfdfb6b50b092c2722f3008b63c798ca97fffae008f3cceff5e6775df48f"
+}

@@ -1,0 +1,152 @@
+{
+  "all_constants": 107,
+  "assertions": [
+    "Turn an opposite pair at one site. Check that mass and momentum stay fixed and discrete H cannot increase.",
+    "The four byte counts describe equal masses. Transfer only if both donors hold at least 2, both recipients are below 255 and (a−1)(b−1) ≥ (c+1)(d+1)."
+  ],
+  "axioms": [],
+  "criteria": {
+    "M1": [
+      "GasLattice.collision",
+      "GasLattice.mesh",
+      "GasLattice.moveMass",
+      "GasLattice.moveDirection"
+    ],
+    "M2": [
+      "GasLattice.boundary",
+      "GasLattice.witness",
+      "GasLattice.endpoints"
+    ],
+    "M3": [
+      "GasLattice.advance"
+    ],
+    "M4": [
+      "GasLattice.history",
+      "GasLattice.transfer"
+    ],
+    "M5": [
+      "GasLattice.debitWord",
+      "GasLattice.creditWord",
+      "GasLattice.pairWord",
+      "GasLattice.massWord",
+      "GasLattice.gateWord"
+    ],
+    "M6": [
+      "GasLattice.debitEquation",
+      "GasLattice.creditEquation",
+      "GasLattice.pairEquation",
+      "GasLattice.massEquation",
+      "GasLattice.gateEquation",
+      "GasLattice.exactDebit",
+      "GasLattice.exactCredit",
+      "GasLattice.exactPair",
+      "GasLattice.exactMass",
+      "GasLattice.exactGate",
+      "GasLattice.exactCollision",
+      "GasLattice.exactRun"
+    ],
+    "M7": [
+      "GasLattice.output",
+      "GasLattice.massRead",
+      "GasLattice.entropyRead"
+    ]
+  },
+  "gate_sha256": "1fdc6b7281a45e83aecda88e7e66d8f96c56ada2af3c7135265cf9e95e69b92a",
+  "independent_review": true,
+  "lean": "4.36.0",
+  "level": "formal",
+  "limits": "A local collision with equal weights. The product test is sufficient. Streaming and general relaxation dynamics are outside the claim.",
+  "public_theorems": 58,
+  "roots": [
+    [
+      "GasLattice.output",
+      {
+        "M1": [
+          "GasLattice.output",
+          "GasLattice.history",
+          "GasLattice.advance",
+          "GasLattice.preserves",
+          "GasLattice.transfer",
+          "GasLattice.moveDirection"
+        ],
+        "M4": [
+          "GasLattice.output",
+          "GasLattice.history"
+        ],
+        "M5": [
+          "GasLattice.output",
+          "GasLattice.exactRun",
+          "GasLattice.collide",
+          "GasLattice.creditWord"
+        ],
+        "M6": [
+          "GasLattice.output",
+          "GasLattice.exactRun"
+        ]
+      }
+    ],
+    [
+      "GasLattice.massRead",
+      {
+        "M1": [
+          "GasLattice.massRead",
+          "GasLattice.output",
+          "GasLattice.history",
+          "GasLattice.advance",
+          "GasLattice.preserves",
+          "GasLattice.transfer",
+          "GasLattice.moveDirection"
+        ],
+        "M4": [
+          "GasLattice.massRead",
+          "GasLattice.output",
+          "GasLattice.history"
+        ],
+        "M5": [
+          "GasLattice.massRead",
+          "GasLattice.massWord"
+        ],
+        "M6": [
+          "GasLattice.massRead",
+          "GasLattice.exactMass"
+        ]
+      }
+    ],
+    [
+      "GasLattice.entropyRead",
+      {
+        "M1": [
+          "GasLattice.entropyRead",
+          "GasLattice.output",
+          "GasLattice.history",
+          "GasLattice.advance",
+          "GasLattice.preserves",
+          "GasLattice.transfer",
+          "GasLattice.moveDirection"
+        ],
+        "M4": [
+          "GasLattice.entropyRead",
+          "GasLattice.output",
+          "GasLattice.history"
+        ],
+        "M5": [
+          "GasLattice.entropyRead",
+          "GasLattice.run",
+          "GasLattice.run._f",
+          "GasLattice.collide",
+          "GasLattice.creditWord"
+        ],
+        "M6": [
+          "GasLattice.entropyRead",
+          "GasLattice.output",
+          "GasLattice.exactRun"
+        ]
+      }
+    ]
+  ],
+  "source_sha256": "a05ec4cff801af5967a4948072a466bd7141cc48eac30825cfc4a8e19693fd7a",
+  "subjects": {
+    "proof/GasLattice.lean": "a05ec4cff801af5967a4948072a466bd7141cc48eac30825cfc4a8e19693fd7a"
+  },
+  "version": "1"
+}

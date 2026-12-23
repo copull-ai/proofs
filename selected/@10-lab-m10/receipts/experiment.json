@@ -1,0 +1,8 @@
+{
+  "counts": {
+    "B55_critical64": 1068,
+    "B55_permit64": 1092
+  },
+  "experiment_sha256": "44ddc89fed3b3490e5a11145b416d619f9e2505107d3a003fc0539523ac80704",
+  "host": "C99"
+}

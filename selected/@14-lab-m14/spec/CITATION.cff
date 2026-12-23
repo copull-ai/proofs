@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+type: software
+message: "Please cite the statement, source digest and version used in your work."
+title: "Ben Green #14 · W(3,6) = 32 · The sharp two-colour threshold of 32"
+version: "1.2.0"
+authors:
+  - family-names: "Yamaguchi"
+    given-names: "Natsuki"
+identifiers:
+  - type: other
+    value: "swh:1:cnt:f1b50d30d3b2f0c7ded02de7817e5973c96b4e5d"
+    description: "proof/B51.lean content identifier"
+abstract: "PRIORITY & PROVENANCE SEAL\nGoogle DeepMind · Formal Conjectures\nTier III / Benchmark studies\nOne colour must contain a three-term progression or the other a six-term progression at length 32. A colouring of length 31 avoids both.\nThis uses the same source as @04, without its condition on the start and gap.\nTiers describe the mathematics. World priority, current open status and external library coverage have not been established.\nLean 4.36.0 / axioms = [] / 0 imports\nUTC is the local receipt file’s modification time. The old receipt contains no export hash. The digest comes from a separate saved module of the same source, read later. No external timestamp or deposit is asserted.\nproof/B51.lean\nSHA-256 c387832c6ba123f5d070d0bd9826e773e217ac79c23827f6527c275b3667d4a9\nswh:1:cnt:f1b50d30d3b2f0c7ded02de7817e5973c96b4e5d\nReceipt 2026-12-13T12:55:38.450242Z / SHA-256 051b4a20f0b42b75441924a75262e3f7d4f5b03c5955d99e0071f857dd2059e1\nHistoric export.ndjson SHA-256 unavailable\nReference image SHA-256 26b04b66724e69fa45deff445dcd224b1cb4985af9ab3cfde0332152d0585d52\nReadback image SHA-256 db20bd04d293bd4653c10a920608b4299e3063b8153e1d4ddfcd483c903b795c\nSaved-image readback 2026-12-22T06:32:11.389518Z / export.ndjson SHA-256 373069067a5dba57e00b1b2ce90f485b7aed23ff518d5cba7ea3987bac0f6852\nFormalConjectures.Green14W36.exact_W_3_6\ntheorem exact_W_3_6 : IsExactVdW3 6 32\nPulseWindow.sharp_32\ntheorem sharp_32 (z : UInt64 × UInt64) (ne : z.1 ≠ z.2) (s n : Nat) :\n    (∀ u, Pattern 6 n (sample z u s)) ↔ 32≤n"
+keywords:
+  - "Lean 4.36.0"
+  - "formal proof"
+  - "axioms = []"
+  - "lab-m14"

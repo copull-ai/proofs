@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+type: software
+message: "Please cite the statement, source digest and version used in your work."
+title: "Erdős–Szekeres · Monotone subsequences · How ties change a monotone subsequence guarantee"
+version: "1.2.0"
+authors:
+  - family-names: "Yamaguchi"
+    given-names: "Natsuki"
+identifiers:
+  - type: other
+    value: "swh:1:cnt:95e9241880acf1d2c5cb8f2a47a146101045b08b"
+    description: "proof/C65.lean content identifier"
+abstract: "PRIORITY & PROVENANCE SEAL\nOrder theory · Pigeonhole principle\nTier IV / Classics and IMO\nA sequence longer than rs contains a strictly increasing subsequence longer than r or a nonincreasing one longer than s.\nWith distinct entries both alternatives are strict. Ties preclude that stronger guarantee in general.\nTiers describe the mathematics. World priority, current open status and external library coverage have not been established.\nLean 4.36.0 / axioms = [] / 0 imports\nUTC is the local receipt file’s modification time. The old receipt contains no export hash. The digest comes from a separate saved module of the same source, read later. No external timestamp or deposit is asserted.\nproof/C65.lean\nSHA-256 f1a96d5753f769702c65d3389e310f40da48172cf13a35badd5cbfae8fc3dc22\nswh:1:cnt:95e9241880acf1d2c5cb8f2a47a146101045b08b\nReceipt 2026-12-13T15:44:04.215796Z / SHA-256 fa863610edf3628f75056a02f5bb4ca3c58e04cdbe28866ccd9f9a6ddc5b63ed\nHistoric export.ndjson SHA-256 unavailable\nReference image SHA-256 05efaa5579510f32eb42b692156787d038318410c5bedc72f4b46df71ba4c1a0\nReadback image SHA-256 35a60156e7bc317fc35cfec2053075a8316887de87b3c7d5acb70e91e916689c\nSaved-image readback 2026-12-22T06:32:26.377389Z / export.ndjson SHA-256 a552432906a33e22df1f644be9086d1c82753ef2dfa58a5b78fd5a4be05c7bf1\nMonotoneSubsequence.erdosSzekeres\ntheorem erdosSzekeres (xs : List α) (r s : Nat) (long : r*s < xs.length) :\n    ∃ l : List α, l.Sublist xs ∧ ((l.Pairwise (· < ·) ∧ r < l.length) ∨ (l.Pairwise (· ≥ ·) ∧ s < l.length))\nMonotoneSubsequence.strict\ntheorem strict (xs : List α) (nd : xs.Nodup) (r s : Nat) (long : r*s < xs.length) :\n    ∃ l : List α, l.Sublist xs ∧ ((l.Pairwise (· < ·) ∧ r < l.length) ∨ (l.Pairwise (· > ·) ∧ s < l.length))"
+keywords:
+  - "Lean 4.36.0"
+  - "formal proof"
+  - "axioms = []"
+  - "lab-m25"

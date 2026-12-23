@@ -1,0 +1,55 @@
+{
+  "claims": [
+    "compiler",
+    "experiment",
+    "image-readback",
+    "reference"
+  ],
+  "contract": {
+    "de": "Phase 2 schaltet das Paar weiter. Produkte und Differenzen gelten modulo 2 hoch 64.",
+    "en": "Phase 2 advances the pair. Products and differences are taken modulo 2 to the power 64.",
+    "ja": "更新するのは位相2です。積と差は2の64乗を法とします。"
+  },
+  "domain": "Discrete dynamics",
+  "editions": {
+    "c99": [
+      "src/api/kernel.h",
+      "src/kernels.c"
+    ],
+    "python": [
+      "src/oracle.py",
+      "src/test.py"
+    ],
+    "wasm": [
+      "src/wasm/demo.wasm",
+      "src/wasm/demo.wgsl"
+    ]
+  },
+  "id": "lab-m28",
+  "license": {
+    "document": "1a0c9d3a57707de67706df10f8e410c0966a1b2c3df75818b6710a235a2b421a",
+    "draft": false,
+    "patent_grant": false
+  },
+  "limits": {
+    "de": "Positivität und monotones Wachstum in den ganzen Zahlen sind nicht vorausgesetzt.",
+    "en": "Positivity and monotone growth over the integers are not assumed.",
+    "ja": "整数上の正値性や単調増加は主張しません。"
+  },
+  "name": {
+    "de": "IMO 1988 · P6",
+    "en": "IMO 1988 · P6",
+    "ja": "IMO 1988 · P6"
+  },
+  "revision": "1.2.0",
+  "schema": "trism-sheet/1",
+  "scope": "local-only",
+  "status": "tested",
+  "summary": {
+    "de": "Teilt ab+1 die Summe a²+b² für positive ganze a und b, ist der Quotient eine Quadratzahl. Der Vieta-Abstieg verkleinert die Lösung.",
+    "en": "If ab+1 divides a²+b² for positive integers a and b, the quotient is a square. Vieta jumping replaces a solution by a smaller one.",
+    "ja": "正の整数 a, b に対して ab＋1 が a²＋b² を割り切れば、商は平方数です。別の解に移るたびに値を小さくする降下法で示します。"
+  },
+  "tier": "research",
+  "units": "Unsigned word widths in bits. Arithmetic experiment with finite checks."
+}

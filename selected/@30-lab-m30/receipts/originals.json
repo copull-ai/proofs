@@ -1,0 +1,48 @@
+{
+  "all_constants": 573,
+  "axioms": [],
+  "gate_rerun": false,
+  "images": [
+    {
+      "archive_id": 2051,
+      "constants": 573,
+      "entries": {
+        "active": {
+          "constants": 573,
+          "depending": 0,
+          "image": "b0ce62efe967d6270ff0691c25f7c7ac685c3b65c230bb66db4eff29e9c80245",
+          "theorems": 279
+        },
+        "priority": {
+          "constants": 573,
+          "depending": 0,
+          "image": "fbc3458bf796f77aa7ed2fdb448a77604a79628bbd09a6f76f74498088bfe63a",
+          "theorems": 279
+        }
+      },
+      "name": "proof/C64.lean",
+      "receipt": "3ce0437b4ee7188aafd9260011c38b3c17b08da800789829f97533b7d26275ed",
+      "roots": [
+        "CoupledFactor.coupled_motion",
+        "CoupledFactor.conservation_test",
+        "CoupledFactor.physical"
+      ],
+      "slots": [
+        30
+      ],
+      "source": "d62cdff1ff747f8ab434cff54b07932dc1a260e8c41d629beb002b59792520be",
+      "tag": "C64"
+    }
+  ],
+  "imports": 0,
+  "lean": "4.36.0",
+  "number": 30,
+  "readback": "a753f9c3ba65b2fe49733dfeabb215bc187315514f0db2ce01f7dc8f695ec117",
+  "schema": "trism-originals/1",
+  "signal": {
+    "line": 2690,
+    "tag": "C64",
+    "theorem": "coupled_motion"
+  },
+  "source_table": "039a1b9698b29aaef03e6cc961763bb308e7ed21b6ff99a3a9d26950823c91ad"
+}

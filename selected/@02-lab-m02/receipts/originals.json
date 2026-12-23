@@ -1,0 +1,50 @@
+{
+  "all_constants": 620,
+  "axioms": [],
+  "gate_rerun": false,
+  "images": [
+    {
+      "archive_id": 2061,
+      "constants": 620,
+      "entries": {
+        "active": {
+          "constants": 620,
+          "depending": 0,
+          "image": "dc9a3a18d8d1e3591ead5a32cc37bd8df03e898af379d2c5ef68919a59818edb",
+          "theorems": 348
+        },
+        "priority": {
+          "constants": 620,
+          "depending": 0,
+          "image": "27a5614a394e22915e0a5d6f8217e693b1515a4edb43110eb4c100d4d1119b51",
+          "theorems": 348
+        }
+      },
+      "name": "proof/R71.lean",
+      "receipt": "ce8381f2fa9660519c8f748d81a6042af42e79b2a31bc143d3cf7a842bf550b9",
+      "roots": [
+        "Erdos493.Layout.rectangle_meter",
+        "Erdos493.Layout.congruence",
+        "Erdos493.Layout.all_unsigned",
+        "Erdos493.Layout.delivered",
+        "Erdos493.Layout.charge_meter"
+      ],
+      "slots": [
+        2
+      ],
+      "source": "ce2301edf3ddaa6ced108b8fc77a960ae8713c6808e64232a35534f94db8f901",
+      "tag": "R71"
+    }
+  ],
+  "imports": 0,
+  "lean": "4.36.0",
+  "number": 2,
+  "readback": "a753f9c3ba65b2fe49733dfeabb215bc187315514f0db2ce01f7dc8f695ec117",
+  "schema": "trism-originals/1",
+  "signal": {
+    "line": 2884,
+    "tag": "R71",
+    "theorem": "rectangle_meter"
+  },
+  "source_table": "039a1b9698b29aaef03e6cc961763bb308e7ed21b6ff99a3a9d26950823c91ad"
+}

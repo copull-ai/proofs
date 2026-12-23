@@ -1,0 +1,109 @@
+{
+  "all_constants": 67,
+  "assertions": [
+    "Follow a pair of cycles that share a return edge. Check which edge updates preserve both periods.",
+    "The periods are x+z and y+z. With the discrete curl obtained by exchanging the two periods and lifting back to edges, helicity is twice their product."
+  ],
+  "axioms": [],
+  "criteria": {
+    "M1": [
+      "LinkedLoops.kelvin",
+      "LinkedLoops.splitFlux"
+    ],
+    "M2": [
+      "LinkedLoops.exactGradient",
+      "LinkedLoops.admissible",
+      "LinkedLoops.active",
+      "LinkedLoops.lossOfDirection"
+    ],
+    "M3": [
+      "LinkedLoops.advance",
+      "LinkedLoops.localPeriods"
+    ],
+    "M4": [
+      "LinkedLoops.circulation",
+      "LinkedLoops.frozenCurl",
+      "LinkedLoops.conserved"
+    ],
+    "M5": [
+      "LinkedLoops.periodWord",
+      "LinkedLoops.checkWord",
+      "LinkedLoops.helicityWord"
+    ],
+    "M6": [
+      "LinkedLoops.periodEquation",
+      "LinkedLoops.checkEquation",
+      "LinkedLoops.helicityEquation",
+      "LinkedLoops.exactPeriod",
+      "LinkedLoops.exactCheck",
+      "LinkedLoops.exactHelicity",
+      "LinkedLoops.exactPass",
+      "LinkedLoops.exactPush",
+      "LinkedLoops.exactTrack",
+      "LinkedLoops.pairSmall"
+    ],
+    "M7": [
+      "LinkedLoops.kelvinWordRead",
+      "LinkedLoops.helicityWordRead"
+    ]
+  },
+  "gate_sha256": "b23a687648cc315fc18aa958bf1a42fbc18c08c7252bdd2a3412345c9f204395",
+  "independent_review": true,
+  "lean": "4.36.0",
+  "level": "formal",
+  "limits": "The pairing is specific to these two fixed loops. Helicity alone does not determine the two periods.",
+  "public_theorems": 30,
+  "roots": [
+    [
+      "LinkedLoops.kelvinWordRead",
+      {
+        "M1": [
+          "LinkedLoops.kelvinWordRead",
+          "LinkedLoops.circulation",
+          "LinkedLoops.localPeriods",
+          "LinkedLoops.kelvin"
+        ],
+        "M4": [
+          "LinkedLoops.kelvinWordRead",
+          "LinkedLoops.circulation"
+        ],
+        "M5": [
+          "LinkedLoops.kelvinWordRead",
+          "LinkedLoops.periodWord"
+        ],
+        "M6": [
+          "LinkedLoops.kelvinWordRead",
+          "LinkedLoops.exactPeriod"
+        ]
+      }
+    ],
+    [
+      "LinkedLoops.helicityWordRead",
+      {
+        "M1": [
+          "LinkedLoops.helicityWordRead",
+          "LinkedLoops.conserved",
+          "LinkedLoops.factor",
+          "LinkedLoops.splitFlux"
+        ],
+        "M4": [
+          "LinkedLoops.helicityWordRead",
+          "LinkedLoops.conserved"
+        ],
+        "M5": [
+          "LinkedLoops.helicityWordRead",
+          "LinkedLoops.helicityWord"
+        ],
+        "M6": [
+          "LinkedLoops.helicityWordRead",
+          "LinkedLoops.exactHelicity"
+        ]
+      }
+    ]
+  ],
+  "source_sha256": "cd2ab64619f5f092e09c57b82fcc3e03f3481ac503a63b617fa335d52a97d768",
+  "subjects": {
+    "proof/LinkedLoops.lean": "cd2ab64619f5f092e09c57b82fcc3e03f3481ac503a63b617fa335d52a97d768"
+  },
+  "version": "1"
+}

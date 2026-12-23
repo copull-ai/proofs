@@ -1,0 +1,76 @@
+{
+  "languages": {
+    "cases_per_suite": 6561,
+    "inputs_sha256": "35d0ca555a0018cb5dcf7cbe90f901da25f5d4c8b41be44002e23d0858f590f6",
+    "sanitized": [],
+    "status": "pass",
+    "suites": {
+      "c99": {
+        "output_sha256": "4870f703cca83ab518e6af80640cc6d4d4ee6e5d09e60b486cce41e5f283c63e",
+        "rows": 6561,
+        "scan_checks": 65610,
+        "status": "pass",
+        "wipe_ranges": 32805
+      },
+      "cpp20": {
+        "output_sha256": "4870f703cca83ab518e6af80640cc6d4d4ee6e5d09e60b486cce41e5f283c63e",
+        "rows": 6561,
+        "scan_checks": 65610,
+        "status": "pass",
+        "wipe_ranges": 32805
+      },
+      "plc": {
+        "clear_checks": 13122,
+        "output_sha256": "4870f703cca83ab518e6af80640cc6d4d4ee6e5d09e60b486cce41e5f283c63e",
+        "rows": 6561,
+        "status": "pass"
+      },
+      "rtl": {
+        "clear_checks": 13122,
+        "output_sha256": "4870f703cca83ab518e6af80640cc6d4d4ee6e5d09e60b486cce41e5f283c63e",
+        "rows": 6561,
+        "status": "pass"
+      },
+      "rust": {
+        "atomic_wipe_ranges": 32805,
+        "output_sha256": "4870f703cca83ab518e6af80640cc6d4d4ee6e5d09e60b486cce41e5f283c63e",
+        "rows": 6561,
+        "scan_checks": 65610,
+        "status": "pass",
+        "wipe_ranges": 32805
+      },
+      "wasm": {
+        "output_sha256": "4870f703cca83ab518e6af80640cc6d4d4ee6e5d09e60b486cce41e5f283c63e",
+        "rows": 6561,
+        "scan_checks": 65610,
+        "status": "pass",
+        "wipe_ranges": 32805
+      }
+    }
+  },
+  "sanitized": {
+    "cases_per_suite": 6561,
+    "inputs_sha256": "35d0ca555a0018cb5dcf7cbe90f901da25f5d4c8b41be44002e23d0858f590f6",
+    "sanitized": [
+      "c99",
+      "cpp20"
+    ],
+    "status": "pass",
+    "suites": {
+      "c99": {
+        "output_sha256": "4870f703cca83ab518e6af80640cc6d4d4ee6e5d09e60b486cce41e5f283c63e",
+        "rows": 6561,
+        "scan_checks": 65610,
+        "status": "pass",
+        "wipe_ranges": 32805
+      },
+      "cpp20": {
+        "output_sha256": "4870f703cca83ab518e6af80640cc6d4d4ee6e5d09e60b486cce41e5f283c63e",
+        "rows": 6561,
+        "scan_checks": 65610,
+        "status": "pass",
+        "wipe_ranges": 32805
+      }
+    }
+  }
+}

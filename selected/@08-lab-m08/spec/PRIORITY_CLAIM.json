@@ -1,0 +1,221 @@
+{
+  "abstract": {
+    "de": "Die Abbildung prüft eine Operation für alle 65.536 Zwei-Byte-Eingaben. Dieselben Programme liegen im ZIP unter src/wasm. Die C99-Übung ist separat. Der Beweis steht im Lean-Original.",
+    "en": "The figure tests one operation on all 65,536 two-byte inputs. The same programs are under src/wasm in the ZIP. The C99 exercise is separate. The theorem is proved in the Lean source.",
+    "ja": "図では原本から選んだ演算を、2バイトの入力65,536通りで確かめます。ZIPの src/wasm に図と同じ計算が入っています。C99の演習は別の計算です。主定理の証明はLean原本をご覧ください。"
+  },
+  "antecedent": {
+    "archive_id": 153,
+    "constants": 78,
+    "name": "Crystal_FormalConj_Erdos939_PowerfulSums.lean",
+    "position": 8,
+    "signature": {
+      "declaration": "theorem solution_seven : IsSolution 7 (values 7 terms7)",
+      "line": 269,
+      "name": "Crystal.Erdos939.solution_seven",
+      "type": "Crystal.Erdos939.IsSolution 7 (Crystal.Erdos939.values 7 Crystal.Erdos939.terms7)"
+    },
+    "source_sha256": "10155be692caacc85020e01baf62a9a8d844728805c83e9562b76a125cd5b64e"
+  },
+  "author": "Natsuki Yamaguchi",
+  "axioms": [],
+  "benchmark_completion": null,
+  "boundary": {
+    "de": "Die positiven Summanden sind verschieden und haben gemeinsam den ggT 1. Für allgemeines r und zur Priorität wird keine Aussage getroffen.",
+    "en": "The positive terms are distinct with collective gcd 1. No general solution for arbitrary r or priority claim is implied.",
+    "ja": "各項は正で相異なり、全項の最大公約数が1です。任意の r に対する解や発見の先取権は主張しません。"
+  },
+  "certificates": [
+    {
+      "base": [
+        211,
+        210
+      ],
+      "exponent": 7,
+      "summands": [
+        "31071358871653028293254677524720340157023390759621223693487420969929598117815624687418134511089874495891",
+        "10508148978098191020242334413021994877942153970732436515466312969158944810998904490711122813487531457831396540000000",
+        "49160011721073755120475339401718171745211264284519831726501027885414114882157954380077026819070000000000000000000000",
+        "27598087055520540233921936367665634491916256147295135845834897408619701520422312200000000000000000000000000000000000",
+        "1229632795286399072749006167282503491956275450391606975708416467620000000000000000000000000000000000000000000000000"
+      ],
+      "total": "88495880550009956806260269377981559284550670193096034454270275954506248634549100668905965257244949592342486414495891"
+    },
+    {
+      "base": [
+        43,
+        42
+      ],
+      "exponent": 8,
+      "summands": [
+        "261736910957939701487504103411789762497828277090143919524433507128862481745566372761595207312890625",
+        "4616871831303860647794640490988455399372838462245965593036180221592565272997595863973571683316267886841856",
+        "9505225624155865325326380632099238420941096509150388978433790056030857307087295563110416764996520884830208",
+        "12673634165541153767101840842798984561254795345533851971245053408041143076116394084147222353328694513106944",
+        "15220628027704459688969624898736155231992710441923847741780891496957341950556608376389282520207623677018112",
+        "1492202934006563176990391103037193300904828388566048959148688366623213575745079412731229762603757072285696"
+      ],
+      "total": "43508562844448813564122579455164130326256031645248380333788523073678628311365455045918095846048071346973441"
+    }
+  ],
+  "constants": 1196,
+  "context": "Google DeepMind · Formal Conjectures",
+  "demo": {
+    "call": "overflow64(~(uint64_t)x,y,1)",
+    "contract": {
+      "de": "Addition und Umkehr arbeiten modulo 2 hoch 64.",
+      "en": "Addition and reversal are modulo 2 to the power 64.",
+      "ja": "演習では2の64乗を法として、和と既知の2項から残りの1項を復元します。"
+    },
+    "encoding": "u32le",
+    "entry": "demo",
+    "exercise": {
+      "de": "Rückweg einer Wortsummation",
+      "en": "Reversing a word sum",
+      "ja": "64ビット加算で桁上がりを取りこぼさない"
+    },
+    "exercise_c99_sha256": "ed3954b669fec50dd8653ffe1dd69cb61dc0958f543677b1a3db91451dc9fdea",
+    "function_sha256": "94236c6352fb1bef28a0aeba50f59408a50620ba1c80b7982e74b674dac99767",
+    "generated_c_sha256": "f9029046d0c8531ade23f2e7a2dbf59a604a751a148436377d990f1927ffebed",
+    "input": "0 <= i < 65536, x = i & 255, y = i >> 8",
+    "inputs": 65536,
+    "operator": "PowerRegisters.overflow64",
+    "output_table_sha256": "d688a8958c7e356dc799e919ce686631e6f7815470619c1955b627183257212d",
+    "readout": "2⁶⁴ − 1 − x + y + 1",
+    "source_sha256": "a7efaf594ca52cea6fe5be6f80333f22b237c083280a670da846563625577b55",
+    "tag": "B58",
+    "wasm_sha256": "9d704daa5ec69eef0e342556a6188c0a2f1fde002e2e116de17f852dfcac25ca",
+    "wgsl_sha256": "c34a0cfdbd0b526bcacdf61042adac13b6f1cc9f751786f3aadbfa4056d75e7c"
+  },
+  "deposit": null,
+  "external_timestamp": null,
+  "first_in_world": null,
+  "headline": {
+    "de": "Zwei explizite Summen mit hohen Primvielfachheiten",
+    "en": "Two explicit sums with high prime multiplicities",
+    "ja": "7乗と8乗の条件を満たす二つの巨大な和"
+  },
+  "historical_gate_rerun": false,
+  "id": "lab-m08",
+  "imports": 0,
+  "lean": "4.36.0",
+  "library_status": null,
+  "original_export_attested": false,
+  "position": 8,
+  "prepared": "2026-12-22",
+  "result": {
+    "de": "Fünf Summanden liefern bei r = 7 eine 116-stellige Summe, sechs bei r = 8 eine 107-stellige. Jeder Primteiler tritt in jedem durch ihn teilbaren Wert mindestens r-mal auf.",
+    "en": "Five terms give a 116-digit sum for r = 7. Six give 107 digits for r = 8. In every term and the sum, each prime divisor occurs at least r times.",
+    "ja": "7乗の場合は5項で116桁、8乗の場合は6項で107桁の和を構成。各項と和は、素因数 p を持てば pʳ でも割り切れます。"
+  },
+  "schema": "frontier-proof/1",
+  "series": {
+    "de": "30 ausgewählte Beweise",
+    "en": "Selected 30 Frontier Proofs",
+    "ja": "厳選30特別証明"
+  },
+  "sources": [
+    {
+      "axioms": [],
+      "commit": "024c617912b31acd801e8f3e687ebf534d63b011",
+      "commit_utc": "2026-12-13T17:53:20.000000Z",
+      "constants": 514,
+      "export_ndjson_sha256": null,
+      "filename": "proof/B58.lean",
+      "imports": 0,
+      "lean": "4.36.0",
+      "public_theorems": 182,
+      "readback": {
+        "bytes": 3196662,
+        "export_ndjson_sha256": "9435225482abd1dcd41b062ff4576050d497b291d3f38ef41f59c668323c3de4",
+        "image_sha256": "dbf0df075053ce5beeea193f5e9d79c7271a7069d1a36620331546cd1e468e19",
+        "leanexport_sha256": "8298d4412a1f8986b5dbfd1d9925211778d8d320fc47b72040c8fdfdd5b603d5",
+        "module": "Stock",
+        "public_list_sha256": "30c7f60b4b10f32fd7539af564dcc3de59c44c5fdef1daf6b0f7e7b2a06d66ae",
+        "utc": "2026-12-22T06:32:17.733464Z"
+      },
+      "readback_time_basis": "local re-export from Stock.olean (UTC)",
+      "receipt_sha256": "ca645e87784a2ac1974ec0f62ec7870c3894ae8edac1cd4cd58a4c1e8c68ff96",
+      "receipt_time_basis": "local receipt file mtime (UTC)",
+      "receipt_write_utc": "2026-12-13T17:20:00.610997Z",
+      "signatures": [
+        {
+          "declaration": "theorem solution_seven : IsSolution 7 (values 7 terms7)",
+          "line": 670,
+          "name": "Crystal.Erdos939.solution_seven",
+          "type": "Crystal.Erdos939.IsSolution 7 (Crystal.Erdos939.values 7 Crystal.Erdos939.terms7)"
+        }
+      ],
+      "slots": [
+        8
+      ],
+      "source_measurement_image_sha256": "eb9493f2083d96c245c7324a880c4300d3aec2c4fa2a44c89b51a8aee809416a",
+      "source_measurement_sha256": "f5ce258a7302d838e541730083222f2a1daac5be871ea66679a8b5209f0752a6",
+      "source_sha256": "a7efaf594ca52cea6fe5be6f80333f22b237c083280a670da846563625577b55",
+      "swhid": "swh:1:cnt:4de6ec062f5e6c2cb407ce78c7bee3fbdf07b483",
+      "tag": "B58"
+    },
+    {
+      "axioms": [],
+      "commit": "aafa79b16c2e4517d15adcb551897ee419712a13",
+      "commit_utc": "2026-12-13T18:18:06.000000Z",
+      "constants": 682,
+      "export_ndjson_sha256": null,
+      "filename": "proof/B59.lean",
+      "imports": 0,
+      "lean": "4.36.0",
+      "public_theorems": 178,
+      "readback": {
+        "bytes": 3072685,
+        "export_ndjson_sha256": "c40b63e929e76eb7039dcf1aa99c777cbcb09681672b167059245b6e186a209b",
+        "image_sha256": "bd74dac938c9ed69047a440e6c71643645c1d1de2a145c7adb162731e723c8b8",
+        "leanexport_sha256": "8298d4412a1f8986b5dbfd1d9925211778d8d320fc47b72040c8fdfdd5b603d5",
+        "module": "Stock",
+        "public_list_sha256": "11458c08c3fd5ffc340807ede3bb97473e7bc388ab8250743f7a6e6455f8d427",
+        "utc": "2026-12-22T06:32:18.565456Z"
+      },
+      "readback_time_basis": "local re-export from Stock.olean (UTC)",
+      "receipt_sha256": "0a19028612640057cac879e3c7c6ec0a98dcbd8d915ba6300bdd62f12402d076",
+      "receipt_time_basis": "local receipt file mtime (UTC)",
+      "receipt_write_utc": "2026-12-13T17:52:09.801929Z",
+      "signatures": [
+        {
+          "declaration": "theorem solution_eight : IsSolution 8 (values 8 terms8)",
+          "line": 674,
+          "name": "Crystal.Erdos939.solution_eight",
+          "type": "Crystal.Erdos939.IsSolution 8 (Crystal.Erdos939.values 8 Crystal.Erdos939.terms8)"
+        }
+      ],
+      "slots": [
+        8
+      ],
+      "source_measurement_image_sha256": "6f2d34f670289a55c343013b2213d596c2e83d02810e4f793aa607761c2343ae",
+      "source_measurement_sha256": "a1531f3c20d8b18dede984f31d1cb2ff038ba5b406fa0d7c4edc3e38ea6a9d88",
+      "source_sha256": "c0a97bff002dcf2804273b483e0ccf4c7e4b1bfa1ee6f35b4e49c3b002cb53e9",
+      "swhid": "swh:1:cnt:554fd9718e0ecbe9ac348134c53d883ed9de2832",
+      "tag": "B59"
+    }
+  ],
+  "tier": "I",
+  "tier_note": {
+    "de": "Die Kategorien ordnen den Inhalt ein. Weltpriorität, aktueller Problemstatus und Aufnahme in externe Bibliotheken sind nicht geprüft.",
+    "en": "Tiers describe the mathematics. World priority, current open status and external library coverage have not been established.",
+    "ja": "区分は研究テーマを表します。世界初かどうか、現在の未解決状況、外部ライブラリへの収録状況は判定していません。"
+  },
+  "tier_title": {
+    "de": "Explizite Variantenlösungen",
+    "en": "Explicit variant solutions",
+    "ja": "個別問題の明示解"
+  },
+  "timestamp": {
+    "de": "UTC ist die lokale Änderungszeit der Belegdatei. Der Beleg enthält keinen Exporthash. Der Wert stammt aus einer späteren Auslesung eines separaten Moduls derselben Quelle. Keine externe Beglaubigung oder Hinterlegung.",
+    "en": "UTC is the local receipt file’s modification time. The old receipt contains no export hash. The digest comes from a separate saved module of the same source, read later. No external timestamp or deposit is asserted.",
+    "ja": "UTCは手元の受領書の更新日時です。旧受領書に出力ハッシュの記録はありません。掲載値は同じ原本に由来する別の保存モジュールを再読して得たものです。外部の時刻認証・登録は受けていません。"
+  },
+  "title": {
+    "de": "Erdős #939 · r = 7, 8",
+    "en": "Erdős #939 · r = 7, 8",
+    "ja": "Erdős #939 · r = 7, 8"
+  },
+  "version": "1.2.0"
+}

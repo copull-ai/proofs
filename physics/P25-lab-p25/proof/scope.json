@@ -1,0 +1,247 @@
+{
+  "all_constants": 204,
+  "assertions": [
+    "Distinguish transmission, grazing and total reflection across parallel interfaces without taking a square root.",
+    "Use positive indices n,m in a common unit for isotropic media. The angle θ to the normal has sin²θ=p/d with 0≤p≤d and d>0."
+  ],
+  "axioms": [],
+  "criteria": {
+    "M1": [
+      "Snell.transverse",
+      "Snell.full",
+      "Snell.refracted",
+      "Snell.rootTest",
+      "Snell.realTest",
+      "Snell.shift",
+      "Snell.sameTicket",
+      "Snell.flipLaw",
+      "Snell.halted",
+      "Snell.allowedStep"
+    ],
+    "M2": [
+      "Snell.existsIff",
+      "Snell.impossible",
+      "Snell.reflecting",
+      "Snell.critical",
+      "Snell.transmitting",
+      "Snell.boundary"
+    ],
+    "M3": [
+      "Snell.advance"
+    ],
+    "M4": [
+      "Snell.conserve",
+      "Snell.candidate",
+      "Snell.marginAt",
+      "Snell.direction",
+      "Snell.trapped",
+      "Snell.allowedAt"
+    ],
+    "M5": [
+      "Snell.capacityWord",
+      "Snell.modeWord",
+      "Snell.marginWord",
+      "Snell.domainWord"
+    ],
+    "M6": [
+      "Snell.capacityRule",
+      "Snell.modeRule",
+      "Snell.marginRule",
+      "Snell.domainRule",
+      "Snell.capacityBound",
+      "Snell.capacityExact",
+      "Snell.modeExact",
+      "Snell.marginExact",
+      "Snell.domainExact",
+      "Snell.decodeExact",
+      "Snell.branch",
+      "Snell.marginInt",
+      "Snell.exactReading",
+      "Snell.machineExact",
+      "Snell.wordsExact"
+    ],
+    "M7": [
+      "Snell.readInvariant",
+      "Snell.readProposal",
+      "Snell.readReflect",
+      "Snell.readDirection",
+      "Snell.readStopped",
+      "Snell.readAllowed",
+      "Snell.readPhysical"
+    ]
+  },
+  "gate_sha256": "d65c15463cd92ae32c8a20a6357a82800b4a3c67a5abed47fffda7fd532f3ef3",
+  "independent_review": true,
+  "lean": "4.36.0",
+  "level": "formal",
+  "limits": "The initial case p=d is already grazing and stops. Amplitudes, transmission factors, travel time and which boundary is reached next are separate questions.",
+  "public_theorems": 97,
+  "roots": [
+    [
+      "Snell.readInvariant",
+      {
+        "M1": [
+          "Snell.readInvariant",
+          "Snell.marginAt",
+          "Snell.conserve",
+          "Snell.sameTicket"
+        ],
+        "M4": [
+          "Snell.readInvariant",
+          "Snell.marginAt"
+        ],
+        "M5": [
+          "Snell.readInvariant",
+          "Snell.wordsExact",
+          "Snell.machine",
+          "Snell.modeWord"
+        ],
+        "M6": [
+          "Snell.readInvariant",
+          "Snell.wordsExact"
+        ]
+      }
+    ],
+    [
+      "Snell.readProposal",
+      {
+        "M1": [
+          "Snell.readProposal",
+          "Snell.candidate",
+          "Snell.shift"
+        ],
+        "M4": [
+          "Snell.readProposal",
+          "Snell.candidate"
+        ],
+        "M5": [
+          "Snell.readProposal",
+          "Snell.modeWord"
+        ],
+        "M6": [
+          "Snell.readProposal",
+          "Snell.branch"
+        ]
+      }
+    ],
+    [
+      "Snell.readReflect",
+      {
+        "M1": [
+          "Snell.readReflect",
+          "Snell.readProposal",
+          "Snell.candidate",
+          "Snell.shift"
+        ],
+        "M4": [
+          "Snell.readReflect",
+          "Snell.readProposal",
+          "Snell.candidate"
+        ],
+        "M5": [
+          "Snell.readReflect",
+          "Snell.modeWord"
+        ],
+        "M6": [
+          "Snell.readReflect",
+          "Snell.decodeExact"
+        ]
+      }
+    ],
+    [
+      "Snell.readDirection",
+      {
+        "M1": [
+          "Snell.readDirection",
+          "Snell.direction",
+          "Snell.flipLaw"
+        ],
+        "M4": [
+          "Snell.readDirection",
+          "Snell.direction"
+        ],
+        "M5": [
+          "Snell.readDirection",
+          "Snell.wordsExact",
+          "Snell.machine",
+          "Snell.modeWord"
+        ],
+        "M6": [
+          "Snell.readDirection",
+          "Snell.wordsExact"
+        ]
+      }
+    ],
+    [
+      "Snell.readStopped",
+      {
+        "M1": [
+          "Snell.readStopped",
+          "Snell.trapped",
+          "Snell.halted"
+        ],
+        "M4": [
+          "Snell.readStopped",
+          "Snell.trapped"
+        ],
+        "M5": [
+          "Snell.readStopped",
+          "Snell.modeWord"
+        ],
+        "M6": [
+          "Snell.readStopped",
+          "Snell.branch"
+        ]
+      }
+    ],
+    [
+      "Snell.readAllowed",
+      {
+        "M1": [
+          "Snell.readAllowed",
+          "Snell.allowedAt",
+          "Snell.allowedStep"
+        ],
+        "M4": [
+          "Snell.readAllowed",
+          "Snell.allowedAt"
+        ],
+        "M5": [
+          "Snell.readAllowed",
+          "Snell.domainWord"
+        ],
+        "M6": [
+          "Snell.readAllowed",
+          "Snell.branch"
+        ]
+      }
+    ],
+    [
+      "Snell.readPhysical",
+      {
+        "M1": [
+          "Snell.readPhysical",
+          "Snell.realTest"
+        ],
+        "M4": [
+          "Snell.readPhysical",
+          "Snell.readProposal",
+          "Snell.candidate"
+        ],
+        "M5": [
+          "Snell.readPhysical",
+          "Snell.modeWord"
+        ],
+        "M6": [
+          "Snell.readPhysical",
+          "Snell.decodeExact"
+        ]
+      }
+    ]
+  ],
+  "source_sha256": "3602f294fa793f9cca09b32e439481bae73ab8cc83509fbad5dc5f2fdb86c828",
+  "subjects": {
+    "proof/Snell.lean": "3602f294fa793f9cca09b32e439481bae73ab8cc83509fbad5dc5f2fdb86c828"
+  },
+  "version": "1"
+}

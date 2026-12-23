@@ -1,0 +1,222 @@
+{
+  "all_constants": 197,
+  "assertions": [
+    "A pair of integers defines both a midpoint step and a quaternion rotation. Track squared angular momentum and oriented volume.",
+    "With d=u²+v², a=u²−v² and b=2uv, normalize (ax−by, ay+bx, dz) by d>0."
+  ],
+  "axioms": [],
+  "criteria": {
+    "M1": [
+      "Top.quaternion",
+      "Top.conjugate",
+      "Top.euler",
+      "Top.pythagoras",
+      "Top.proper",
+      "Top.planar",
+      "Top.inner",
+      "Top.energy"
+    ],
+    "M2": [
+      "Top.sharp",
+      "Top.nontrivial"
+    ],
+    "M3": [
+      "Top.advance"
+    ],
+    "M4": [
+      "Top.eulerAt",
+      "Top.orthogonalAt",
+      "Top.orientationAt",
+      "Top.casimirAt",
+      "Top.energyAt",
+      "Top.quaternionAt"
+    ],
+    "M5": [
+      "Top.diagonalWord",
+      "Top.couplingWord",
+      "Top.axisWord"
+    ],
+    "M6": [
+      "Top.diagonalRule",
+      "Top.couplingRule",
+      "Top.axisRule",
+      "Top.diagonalExact",
+      "Top.couplingExact",
+      "Top.axisExact",
+      "Top.exactDiag",
+      "Top.exactTilt",
+      "Top.exactAxis",
+      "Top.machineExact",
+      "Top.wordsExact",
+      "Top.weightExact"
+    ],
+    "M7": [
+      "Top.readEuler",
+      "Top.readInner",
+      "Top.readVolume",
+      "Top.readCasimir",
+      "Top.readEnergy",
+      "Top.readQuaternion"
+    ]
+  },
+  "gate_sha256": "7ea43de2245f4686df58dfec515734cfc955c128115f2eec61137e8d3080ba5d",
+  "independent_review": true,
+  "lean": "4.36.0",
+  "level": "formal",
+  "limits": "The mechanical interpretation assumes zero torque, two equal principal moments, u>0 and v/u=hω/2. Volume comparisons use the same rotations on all vectors.",
+  "public_theorems": 85,
+  "roots": [
+    [
+      "Top.readEuler",
+      {
+        "M1": [
+          "Top.readEuler",
+          "Top.eulerAt",
+          "Top.euler"
+        ],
+        "M4": [
+          "Top.readEuler",
+          "Top.eulerAt"
+        ],
+        "M5": [
+          "Top.readEuler",
+          "Top.wordsExact",
+          "Top.machine",
+          "Top.axial",
+          "Top.axisWord"
+        ],
+        "M6": [
+          "Top.readEuler",
+          "Top.wordsExact"
+        ]
+      }
+    ],
+    [
+      "Top.readInner",
+      {
+        "M1": [
+          "Top.readInner",
+          "Top.orthogonalAt",
+          "Top.inner"
+        ],
+        "M4": [
+          "Top.readInner",
+          "Top.orthogonalAt"
+        ],
+        "M5": [
+          "Top.readInner",
+          "Top.weightExact",
+          "Top.axial",
+          "Top.axisWord"
+        ],
+        "M6": [
+          "Top.readInner",
+          "Top.weightExact"
+        ]
+      }
+    ],
+    [
+      "Top.readVolume",
+      {
+        "M1": [
+          "Top.readVolume",
+          "Top.orientationAt",
+          "Top.proper"
+        ],
+        "M4": [
+          "Top.readVolume",
+          "Top.orientationAt"
+        ],
+        "M5": [
+          "Top.readVolume",
+          "Top.weightExact",
+          "Top.axial",
+          "Top.axisWord"
+        ],
+        "M6": [
+          "Top.readVolume",
+          "Top.weightExact"
+        ]
+      }
+    ],
+    [
+      "Top.readCasimir",
+      {
+        "M1": [
+          "Top.readCasimir",
+          "Top.casimirAt",
+          "Top.orthogonalAt",
+          "Top.inner"
+        ],
+        "M4": [
+          "Top.readCasimir",
+          "Top.casimirAt"
+        ],
+        "M5": [
+          "Top.readCasimir",
+          "Top.weightExact",
+          "Top.axial",
+          "Top.axisWord"
+        ],
+        "M6": [
+          "Top.readCasimir",
+          "Top.weightExact"
+        ]
+      }
+    ],
+    [
+      "Top.readEnergy",
+      {
+        "M1": [
+          "Top.readEnergy",
+          "Top.energyAt",
+          "Top.energy"
+        ],
+        "M4": [
+          "Top.readEnergy",
+          "Top.energyAt"
+        ],
+        "M5": [
+          "Top.readEnergy",
+          "Top.weightExact",
+          "Top.axial",
+          "Top.axisWord"
+        ],
+        "M6": [
+          "Top.readEnergy",
+          "Top.weightExact"
+        ]
+      }
+    ],
+    [
+      "Top.readQuaternion",
+      {
+        "M1": [
+          "Top.readQuaternion",
+          "Top.quaternionAt",
+          "Top.quaternion"
+        ],
+        "M4": [
+          "Top.readQuaternion",
+          "Top.quaternionAt"
+        ],
+        "M5": [
+          "Top.readQuaternion",
+          "Top.wordsExact",
+          "Top.machine",
+          "Top.axial",
+          "Top.axisWord"
+        ],
+        "M6": [
+          "Top.readQuaternion",
+          "Top.wordsExact"
+        ]
+      }
+    ]
+  ],
+  "source_sha256": "d94e432f2ec3cedb9622b1b5d6076cf1a22e4b41f6fe780b215becc7e5802a86",
+  "subjects": {
+    "proof/Top.lean": "d94e432f2ec3cedb9622b1b5d6076cf1a22e4b41f6fe780b215becc7e5802a86"
+  },
+  "version": "1"
+}

@@ -1,0 +1,524 @@
+{
+  "author": "Natsuki Yamaguchi",
+  "claims": [
+    {
+      "external_timestamp": null,
+      "first_in_world": null,
+      "folder": "selected/@01-lab-m01",
+      "id": "lab-m01",
+      "sources": [
+        {
+          "axioms": [],
+          "constants": 424,
+          "filename": "proof/R70.lean",
+          "source_sha256": "2374998a3e8f06fa29e479d9861e088e318abfe4f2acb6066fb158ae7e72a4a6"
+        }
+      ],
+      "tier": "III",
+      "title": "Erdős #231 · Abelian squares"
+    },
+    {
+      "external_timestamp": null,
+      "first_in_world": null,
+      "folder": "selected/@02-lab-m02",
+      "id": "lab-m02",
+      "sources": [
+        {
+          "axioms": [],
+          "constants": 620,
+          "filename": "proof/R71.lean",
+          "source_sha256": "ce2301edf3ddaa6ced108b8fc77a960ae8713c6808e64232a35534f94db8f901"
+        }
+      ],
+      "tier": "III",
+      "title": "Erdős #493 · Product minus sum"
+    },
+    {
+      "external_timestamp": null,
+      "first_in_world": null,
+      "folder": "selected/@03-lab-m03",
+      "id": "lab-m03",
+      "sources": [
+        {
+          "axioms": [],
+          "constants": 451,
+          "filename": "proof/B53.lean",
+          "source_sha256": "f3083931083c7b2b5456766b88d0c8ec860c748f135fa0d72faa393a87ea041f"
+        },
+        {
+          "axioms": [],
+          "constants": 639,
+          "filename": "proof/B54.lean",
+          "source_sha256": "702135ea1cc0678e0dde0cb86bba305b54b848d9bc5c6de6c14091a782cdea62"
+        }
+      ],
+      "tier": "III",
+      "title": "Erdős #619 · Diameter two"
+    },
+    {
+      "external_timestamp": null,
+      "first_in_world": null,
+      "folder": "selected/@04-lab-m04",
+      "id": "lab-m04",
+      "sources": [
+        {
+          "axioms": [],
+          "constants": 392,
+          "filename": "proof/B51.lean",
+          "source_sha256": "c387832c6ba123f5d070d0bd9826e773e217ac79c23827f6527c275b3667d4a9"
+        }
+      ],
+      "tier": "III",
+      "title": "Erdős #645 · Sparse progressions"
+    },
+    {
+      "external_timestamp": null,
+      "first_in_world": null,
+      "folder": "selected/@05-lab-m05",
+      "id": "lab-m05",
+      "sources": [
+        {
+          "axioms": [],
+          "constants": 562,
+          "filename": "proof/C68.lean",
+          "source_sha256": "fbc1565b6123280bfbdaf52a17b1629acc88fc5b7d0edd8ec15261ef4928707e"
+        },
+        {
+          "axioms": [],
+          "constants": 685,
+          "filename": "proof/C69.lean",
+          "source_sha256": "669fa7b217da8a8669c4c3d949cb0b490283801434945e4f1bb30f0b2bcb3439"
+        }
+      ],
+      "tier": "III",
+      "title": "Erdős #674 · xˣ yʸ = zᶻ"
+    },
+    {
+      "external_timestamp": null,
+      "first_in_world": null,
+      "folder": "selected/@06-lab-m06",
+      "id": "lab-m06",
+      "sources": [
+        {
+          "axioms": [],
+          "constants": 562,
+          "filename": "proof/B56.lean",
+          "source_sha256": "52783303422c35e1dba1cfd81b7549a0279f0942ad4bcdd9f0066c6ee5422980"
+        }
+      ],
+      "tier": "III",
+      "title": "Erdős #794 · Harris hypergraph"
+    },
+    {
+      "external_timestamp": null,
+      "first_in_world": null,
+      "folder": "selected/@07-lab-m07",
+      "id": "lab-m07",
+      "sources": [
+        {
+          "axioms": [],
+          "constants": 762,
+          "filename": "proof/B57.lean",
+          "source_sha256": "218043106b9722142fd4feaeaa5c738447c71173745f4efbd7d83d57d872d909"
+        }
+      ],
+      "tier": "III",
+      "title": "Erdős #878 (iii) · Prime powers"
+    },
+    {
+      "external_timestamp": null,
+      "first_in_world": null,
+      "folder": "selected/@08-lab-m08",
+      "id": "lab-m08",
+      "sources": [
+        {
+          "axioms": [],
+          "constants": 514,
+          "filename": "proof/B58.lean",
+          "source_sha256": "a7efaf594ca52cea6fe5be6f80333f22b237c083280a670da846563625577b55"
+        },
+        {
+          "axioms": [],
+          "constants": 682,
+          "filename": "proof/B59.lean",
+          "source_sha256": "c0a97bff002dcf2804273b483e0ccf4c7e4b1bfa1ee6f35b4e49c3b002cb53e9"
+        }
+      ],
+      "tier": "I",
+      "title": "Erdős #939 · r = 7, 8"
+    },
+    {
+      "external_timestamp": null,
+      "first_in_world": null,
+      "folder": "selected/@09-lab-m09",
+      "id": "lab-m09",
+      "sources": [
+        {
+          "axioms": [],
+          "constants": 693,
+          "filename": "proof/C66.lean",
+          "source_sha256": "b8d32c3a9372023e7b80991ac30fe56040d6ee081e9905482f7738d7fa32967b"
+        }
+      ],
+      "tier": "III",
+      "title": "Erdős #441 · LCM families"
+    },
+    {
+      "external_timestamp": null,
+      "first_in_world": null,
+      "folder": "selected/@10-lab-m10",
+      "id": "lab-m10",
+      "sources": [
+        {
+          "axioms": [],
+          "constants": 719,
+          "filename": "proof/B55.lean",
+          "source_sha256": "0e15fd2873b2f225c4175a39b2240f8e8102189a27c8eaf102e582e6d775af51"
+        }
+      ],
+      "tier": "III",
+      "title": "Erdős #150 · Erdős–Nešetřil"
+    },
+    {
+      "external_timestamp": null,
+      "first_in_world": null,
+      "folder": "selected/@11-lab-m11",
+      "id": "lab-m11",
+      "sources": [
+        {
+          "axioms": [],
+          "constants": 530,
+          "filename": "proof/B52.lean",
+          "source_sha256": "6508d12c5096e3314be572555fa057bdb5f5e19a4e52fdfa199d9734b2f58798"
+        }
+      ],
+      "tier": "III",
+      "title": "Equational Theories · #677 ⇏ #255"
+    },
+    {
+      "external_timestamp": null,
+      "first_in_world": null,
+      "folder": "selected/@12-lab-m12",
+      "id": "lab-m12",
+      "sources": [
+        {
+          "axioms": [],
+          "constants": 373,
+          "filename": "proof/S57.lean",
+          "source_sha256": "f977731ef8fb55ea699ee0f8973d0270270cd1bc2f950851e9647baff219e665"
+        }
+      ],
+      "tier": "III",
+      "title": "Tao S₆ · Mutually unbiased bases"
+    },
+    {
+      "external_timestamp": null,
+      "first_in_world": null,
+      "folder": "selected/@13-lab-m13",
+      "id": "lab-m13",
+      "sources": [
+        {
+          "axioms": [],
+          "constants": 656,
+          "filename": "proof/S56.lean",
+          "source_sha256": "1610a8f7dcb6d94721eeea8670c4d6ae9ca61770c4f834994ab13e9304105927"
+        }
+      ],
+      "tier": "III",
+      "title": "Tao · Explicit analytic number theory"
+    },
+    {
+      "external_timestamp": null,
+      "first_in_world": null,
+      "folder": "selected/@14-lab-m14",
+      "id": "lab-m14",
+      "sources": [
+        {
+          "axioms": [],
+          "constants": 392,
+          "filename": "proof/B51.lean",
+          "source_sha256": "c387832c6ba123f5d070d0bd9826e773e217ac79c23827f6527c275b3667d4a9"
+        }
+      ],
+      "tier": "III",
+      "title": "Ben Green #14 · W(3,6) = 32"
+    },
+    {
+      "external_timestamp": null,
+      "first_in_world": null,
+      "folder": "selected/@15-lab-m15",
+      "id": "lab-m15",
+      "sources": [
+        {
+          "axioms": [],
+          "constants": 595,
+          "filename": "proof/R72.lean",
+          "source_sha256": "63fd96b047fcb159e76c7bcf6850bd0cd4de1a811200b6cab819e8cff3355dfd"
+        }
+      ],
+      "tier": "III",
+      "title": "MathOverflow #75792 · ‖3ⁿ‖ = 3n"
+    },
+    {
+      "external_timestamp": null,
+      "first_in_world": null,
+      "folder": "selected/@16-lab-m16",
+      "id": "lab-m16",
+      "sources": [
+        {
+          "axioms": [],
+          "constants": 511,
+          "filename": "proof/S58.lean",
+          "source_sha256": "c6ea5fccf8a0a2ca4848bbe2e23cabc4b0bd17ffd1119a3141761d1b48b62f58"
+        }
+      ],
+      "tier": "II",
+      "title": "Lonely Runner · k = 6"
+    },
+    {
+      "external_timestamp": null,
+      "first_in_world": null,
+      "folder": "selected/@17-lab-m17",
+      "id": "lab-m17",
+      "sources": [
+        {
+          "axioms": [],
+          "constants": 511,
+          "filename": "proof/S58.lean",
+          "source_sha256": "c6ea5fccf8a0a2ca4848bbe2e23cabc4b0bd17ffd1119a3141761d1b48b62f58"
+        }
+      ],
+      "tier": "II",
+      "title": "Hadwiger–Nelson · χ ≥ 5  /  Lonely Runner · k = 5"
+    },
+    {
+      "external_timestamp": null,
+      "first_in_world": null,
+      "folder": "selected/@18-lab-m18",
+      "id": "lab-m18",
+      "sources": [
+        {
+          "axioms": [],
+          "constants": 517,
+          "filename": "proof/S59.lean",
+          "source_sha256": "dfb3f49a6a32a565a1ac85dc423f56e13e27bed75fd660770e2c0ef73df74d60"
+        }
+      ],
+      "tier": "II",
+      "title": "Musin · Kissing numbers 12, 24"
+    },
+    {
+      "external_timestamp": null,
+      "first_in_world": null,
+      "folder": "selected/@19-lab-m19",
+      "id": "lab-m19",
+      "sources": [
+        {
+          "axioms": [],
+          "constants": 682,
+          "filename": "proof/S60.lean",
+          "source_sha256": "fb855513d3944e837c2a8d13aa824ecfa044e8545890aedd1a3e688671c4eec0"
+        }
+      ],
+      "tier": "III",
+      "title": "Shannon capacity · C₇"
+    },
+    {
+      "external_timestamp": null,
+      "first_in_world": null,
+      "folder": "selected/@20-lab-m20",
+      "id": "lab-m20",
+      "sources": [
+        {
+          "axioms": [],
+          "constants": 4283,
+          "filename": "proof/R65.lean",
+          "source_sha256": "b23b08436f4c82a88eab034fd6acae3be5aa92c675613d4e807ad1642db4ab82"
+        }
+      ],
+      "tier": "II",
+      "title": "Feigenbaum · Universality"
+    },
+    {
+      "external_timestamp": null,
+      "first_in_world": null,
+      "folder": "selected/@21-lab-m21",
+      "id": "lab-m21",
+      "sources": [
+        {
+          "axioms": [],
+          "constants": 1156,
+          "filename": "proof/L20.lean",
+          "source_sha256": "dfa1519243d73ae06ce5135302f93a464a87cf7859ed66c3a9eb2737bd2e46c3"
+        }
+      ],
+      "tier": "II",
+      "title": "Lorenz · Hyperbolic cones"
+    },
+    {
+      "external_timestamp": null,
+      "first_in_world": null,
+      "folder": "selected/@22-lab-m22",
+      "id": "lab-m22",
+      "sources": [
+        {
+          "axioms": [],
+          "constants": 719,
+          "filename": "proof/S61.lean",
+          "source_sha256": "342ba2af5bb6c370cd0e3788e965d37f0078c56e040f8bce12b577e47e88f021"
+        },
+        {
+          "axioms": [],
+          "constants": 1156,
+          "filename": "proof/S62.lean",
+          "source_sha256": "c9675ad47ce005349916b161eacad48bda9b9fc3d006b98095df3ac13699f547"
+        }
+      ],
+      "tier": "II",
+      "title": "Barrington · Razborov–Smolensky"
+    },
+    {
+      "external_timestamp": null,
+      "first_in_world": null,
+      "folder": "selected/@23-lab-m23",
+      "id": "lab-m23",
+      "sources": [
+        {
+          "axioms": [],
+          "constants": 711,
+          "filename": "proof/C62.lean",
+          "source_sha256": "d5181491e22ac74db4e66b06b6b497e0476c12525816fa0c43968bd58be2c5ba"
+        }
+      ],
+      "tier": "IV",
+      "title": "Fermat’s two-square theorem"
+    },
+    {
+      "external_timestamp": null,
+      "first_in_world": null,
+      "folder": "selected/@24-lab-m24",
+      "id": "lab-m24",
+      "sources": [
+        {
+          "axioms": [],
+          "constants": 507,
+          "filename": "proof/B49.lean",
+          "source_sha256": "e8f37ab1d7462f633f8a01181dca632dcc6e4b3e276079d5ecbf1c0b95b52091"
+        },
+        {
+          "axioms": [],
+          "constants": 580,
+          "filename": "proof/B50.lean",
+          "source_sha256": "d60cae2c29468917f0875e3c28973822200922c28483c05757d0b92b3b9259fa"
+        }
+      ],
+      "tier": "IV",
+      "title": "Sylvester · Frobenius coin problem"
+    },
+    {
+      "external_timestamp": null,
+      "first_in_world": null,
+      "folder": "selected/@25-lab-m25",
+      "id": "lab-m25",
+      "sources": [
+        {
+          "axioms": [],
+          "constants": 332,
+          "filename": "proof/C65.lean",
+          "source_sha256": "f1a96d5753f769702c65d3389e310f40da48172cf13a35badd5cbfae8fc3dc22"
+        }
+      ],
+      "tier": "IV",
+      "title": "Erdős–Szekeres · Monotone subsequences"
+    },
+    {
+      "external_timestamp": null,
+      "first_in_world": null,
+      "folder": "selected/@26-lab-m26",
+      "id": "lab-m26",
+      "sources": [
+        {
+          "axioms": [],
+          "constants": 501,
+          "filename": "proof/C59.lean",
+          "source_sha256": "41b900ef5b05821b83933a5ecdceb33e407d923858817951a294acfbd4c5d59f"
+        },
+        {
+          "axioms": [],
+          "constants": 551,
+          "filename": "proof/C60.lean",
+          "source_sha256": "939ce5999addee75ebd353e570e5c0a20a0ed1f945bc566ca628e6ab90ae87ee"
+        }
+      ],
+      "tier": "IV",
+      "title": "Wilson · Primality"
+    },
+    {
+      "external_timestamp": null,
+      "first_in_world": null,
+      "folder": "selected/@27-lab-m27",
+      "id": "lab-m27",
+      "sources": [
+        {
+          "axioms": [],
+          "constants": 821,
+          "filename": "proof/C58.lean",
+          "source_sha256": "098d78c3ed67eb326061649bc2879fa21de0b424dd99ca41c5a0794090c637f4"
+        }
+      ],
+      "tier": "IV",
+      "title": "Pell · Brahmagupta"
+    },
+    {
+      "external_timestamp": null,
+      "first_in_world": null,
+      "folder": "selected/@28-lab-m28",
+      "id": "lab-m28",
+      "sources": [
+        {
+          "axioms": [],
+          "constants": 503,
+          "filename": "proof/C61.lean",
+          "source_sha256": "14347ac52507a5af875397577e820e3255f5f42441fa18a1825ef508047393e6"
+        }
+      ],
+      "tier": "IV",
+      "title": "IMO 1988 · P6"
+    },
+    {
+      "external_timestamp": null,
+      "first_in_world": null,
+      "folder": "selected/@29-lab-m29",
+      "id": "lab-m29",
+      "sources": [
+        {
+          "axioms": [],
+          "constants": 432,
+          "filename": "proof/C63.lean",
+          "source_sha256": "e5eaba08235bfe7710bf7cb7419ae7659a48cc0b4b36e0bc7ba58ec30d8b8940"
+        }
+      ],
+      "tier": "IV",
+      "title": "IMO 1977 · P6"
+    },
+    {
+      "external_timestamp": null,
+      "first_in_world": null,
+      "folder": "selected/@30-lab-m30",
+      "id": "lab-m30",
+      "sources": [
+        {
+          "axioms": [],
+          "constants": 573,
+          "filename": "proof/C64.lean",
+          "source_sha256": "d62cdff1ff747f8ab434cff54b07932dc1a260e8c41d629beb002b59792520be"
+        }
+      ],
+      "tier": "IV",
+      "title": "IMO 2001 · P6"
+    }
+  ],
+  "lean": "4.36.0",
+  "note": "Local receipts only. No external time stamp, deposit or priority finding is recorded before release.",
+  "schema": "trism-priority-index/1"
+}

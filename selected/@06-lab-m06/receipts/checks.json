@@ -1,0 +1,56 @@
+{
+  "id": "lab-m06",
+  "observations": [
+    {
+      "accepted": true,
+      "basis": {
+        "receipts/experiment.json": "b204797ac611d67164e1661bdb263b7c58adfda24cfb596243e99a59e1444fa8",
+        "src/api.json": "c63d1440ca07dbec0230d0dd45e501c4118bc24b610024faf125aac77c9cbdc3",
+        "src/kernels.c": "1dcfd926d1dd116acab7ed8709e407975bf64e37f46869729df3bd499d8325e2",
+        "src/oracle.py": "5481ae06b36bdc0b5dd1da0a67e8e34639cc3dc141d32e6255efc3c2ce5dd567",
+        "src/test.py": "e96eb814044cf7763662199d4b70b5776d522348dc68f5833f1a102e876d821c"
+      },
+      "cases": 2164,
+      "id": "experiment",
+      "kind": "finite",
+      "scope": "Distinct input rows per entry, checked against Python integers on the host."
+    },
+    {
+      "accepted": true,
+      "basis": {
+        "proof/B56.lean": "52783303422c35e1dba1cfd81b7549a0279f0942ad4bcdd9f0066c6ee5422980",
+        "receipts/originals.json": "edd00772cdf647b40f77a8f6a6e612e47e5969cd68802f6c3a82030c963ad676"
+      },
+      "cases": 562,
+      "id": "image-readback",
+      "kind": "formal",
+      "scope": "Lean 4.36.0 Readback of both saved images per original source. No declaration depends on an axiom. Counted once per source. No renewed gate or universal C equivalence."
+    },
+    {
+      "accepted": true,
+      "basis": {
+        "proof/scope.json": "7c17580865239d9dbb0599b9f4fef93cf0f43b0b485275557a9a01fe6d147b1f",
+        "receipts/observations.json": "65ac7c76f8e3d137c3e8967242b85f0af884884a48f5fed8eaad482bde94667f",
+        "src/kernels.c": "1dcfd926d1dd116acab7ed8709e407975bf64e37f46869729df3bd499d8325e2",
+        "src/oracle.py": "5481ae06b36bdc0b5dd1da0a67e8e34639cc3dc141d32e6255efc3c2ce5dd567"
+      },
+      "cases": 10370,
+      "id": "reference",
+      "kind": "finite",
+      "scope": "Reference C from a prior proof, C99 exercise and integer oracle. Unique test rows per function."
+    },
+    {
+      "accepted": true,
+      "basis": {
+        "receipts/measure.json": "3a9262d640f53857f59e08353b01335c74d40c6d6f35fa69bbc20d18b063f0fe",
+        "receipts/observations.json": "65ac7c76f8e3d137c3e8967242b85f0af884884a48f5fed8eaad482bde94667f",
+        "src/kernels.c": "1dcfd926d1dd116acab7ed8709e407975bf64e37f46869729df3bd499d8325e2"
+      },
+      "cases": 4,
+      "id": "compiler",
+      "kind": "compiled",
+      "scope": "Freestanding links on x86-64 at -O0, -Os, -O2 and -O3. The host tests also use ASan and UBSan."
+    }
+  ],
+  "schema": "trism-checks/1"
+}

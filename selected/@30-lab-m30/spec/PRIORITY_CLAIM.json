@@ -1,0 +1,149 @@
+{
+  "abstract": {
+    "de": "Die Abbildung prüft eine Operation für alle 65.536 Zwei-Byte-Eingaben. Dieselben Programme liegen im ZIP unter src/wasm. Die C99-Übung ist separat. Der Beweis steht im Lean-Original.",
+    "en": "The figure tests one operation on all 65,536 two-byte inputs. The same programs are under src/wasm in the ZIP. The C99 exercise is separate. The theorem is proved in the Lean source.",
+    "ja": "図では原本から選んだ演算を、2バイトの入力65,536通りで確かめます。ZIPの src/wasm に図と同じ計算が入っています。C99の演習は別の計算です。主定理の証明はLean原本をご覧ください。"
+  },
+  "antecedent": {
+    "archive_id": 31,
+    "constants": 280,
+    "name": "Book10_IMO2001_P6_Factorization.lean",
+    "position": 30,
+    "signature": {
+      "declaration": "theorem imo2001p6 {a b c d : Nat} (hab : b < a) (hbc : c < b) (hcd : d < c) (hd : 0 < d)\n    (eqn : (a : Int)*c + (b : Int)*d =\n      (b+d+(a : Int)-c)*(b+d-(a : Int)+c)) :\n    ∃ g, 1 < g ∧ g < a*b+c*d ∧ g ∣ a*b+c*d",
+      "line": 783,
+      "name": "Olympiad2001.imo2001p6",
+      "type": "∀ {a b c d : Nat},\n  b < a →\n    c < b →\n      d < c →\n        0 < d →\n          ↑a * ↑c + ↑b * ↑d = (↑b + ↑d + ↑a - ↑c) * (↑b + ↑d - ↑a + ↑c) →\n            ∃ g, 1 < g ∧ g < a * b + c * d ∧ g ∣ a * b + c * d"
+    },
+    "source_sha256": "acb75727b8d3e67687219a2cbc3baaad936388efa834d15bcd4f3aadea0d0a7a"
+  },
+  "author": "Natsuki Yamaguchi",
+  "axioms": [],
+  "benchmark_completion": null,
+  "boundary": {
+    "de": "Der Satz setzt die Ordnung und die Gleichung gemeinsam voraus. Die Differenzen werden ganzzahlig gebildet.",
+    "en": "The ordering and the equality are both assumed. Subtraction is interpreted in the integers.",
+    "ja": "大小関係と等式を同時に仮定します。中間の差は整数として計算します。"
+  },
+  "certificates": [],
+  "constants": 573,
+  "context": "International Mathematical Olympiad · Factorisation",
+  "demo": {
+    "call": "duoFirstWord(x&3,y,96,144)",
+    "contract": {
+      "de": "Die Moduln sind zwei hoch 64 und eins weniger.",
+      "en": "The moduli are 2 to the power 64 and one less than that.",
+      "ja": "演習では二つの値の差を、2の64乗と、それより1小さい数を法として比較します。"
+    },
+    "encoding": "u32le",
+    "entry": "demo",
+    "exercise": {
+      "de": "Benachbarte Moduln",
+      "en": "Neighboring moduli",
+      "ja": "装置と数式を同じ回数だけ進めた結果を比べる"
+    },
+    "exercise_c99_sha256": "3fc8691ab690faf37c2e6e49ed75598f86f1c28bba0490b61a415dcf9bc1853a",
+    "function_sha256": "275355306dab366848129686fda06c4283b05b5753636032c90890b484266c94",
+    "generated_c_sha256": "a8a91d8dab59e154599afa5450c9f7bada44d74f4ebf922edeff95cadb829810",
+    "input": "0 <= i < 65536, x = i & 255, y = i >> 8",
+    "inputs": 65536,
+    "operator": "CoupledFactor.duoFirstWord",
+    "output_table_sha256": "eac0cdd3ec98d16ddf050b2e3c88c67d33148ffdd3703258997eced70a22d45e",
+    "readout": "c = 0, 1, 2, 3",
+    "source_sha256": "d62cdff1ff747f8ab434cff54b07932dc1a260e8c41d629beb002b59792520be",
+    "tag": "C64",
+    "wasm_sha256": "c022c429afb6b6ebe4e4d609df824fb7e239aba301efaba5fc79add817bd14e2",
+    "wgsl_sha256": "74c8ed80e0a5aae7fce8332d75b6944f5ef417e824dc5222e55b37e7f8d1f110"
+  },
+  "deposit": null,
+  "external_timestamp": null,
+  "first_in_world": null,
+  "headline": {
+    "de": "Wann eine Summe von Produkten zusammengesetzt ist",
+    "en": "When a sum of products is composite",
+    "ja": "二つの積の和が合成数になる条件"
+  },
+  "historical_gate_rerun": false,
+  "id": "lab-m30",
+  "imports": 0,
+  "lean": "4.36.0",
+  "library_status": null,
+  "original_export_attested": false,
+  "position": 30,
+  "prepared": "2026-12-22",
+  "result": {
+    "de": "Für a > b > c > d > 0 und ac+bd = (b+d)²−(a−c)² hat ab+cd einen Teiler strikt zwischen eins und der Zahl selbst.",
+    "en": "If a > b > c > d > 0 and ac+bd = (b+d)²−(a−c)², then ab+cd has a divisor strictly between one and itself.",
+    "ja": "a > b > c > d > 0 で ac＋bd = (b＋d)²−(a−c)² が成り立つとき、ab＋cd は1と自身の間に約数を持ちます。"
+  },
+  "schema": "frontier-proof/1",
+  "series": {
+    "de": "30 ausgewählte Beweise",
+    "en": "Selected 30 Frontier Proofs",
+    "ja": "厳選30特別証明"
+  },
+  "sources": [
+    {
+      "axioms": [],
+      "commit": "0a884c5cdd892b4f00d39f1b65fbb5139027fd17",
+      "commit_utc": "2026-12-13T15:38:22.000000Z",
+      "constants": 573,
+      "export_ndjson_sha256": null,
+      "filename": "proof/C64.lean",
+      "imports": 0,
+      "lean": "4.36.0",
+      "public_theorems": 266,
+      "readback": {
+        "bytes": 3992004,
+        "export_ndjson_sha256": "4ce198db2f5e4b10cb9bb747aebe7ae8c2808e2533f9cd8614be756aa3d31aad",
+        "image_sha256": "b0ce62efe967d6270ff0691c25f7c7ac685c3b65c230bb66db4eff29e9c80245",
+        "leanexport_sha256": "8298d4412a1f8986b5dbfd1d9925211778d8d320fc47b72040c8fdfdd5b603d5",
+        "module": "Stock",
+        "public_list_sha256": "f35ce3b0456d935f3008df43f2fb24431a3e7d8382fce95e371d35bf3d9b8625",
+        "utc": "2026-12-22T06:32:25.312398Z"
+      },
+      "readback_time_basis": "local re-export from Stock.olean (UTC)",
+      "receipt_sha256": "3ce0437b4ee7188aafd9260011c38b3c17b08da800789829f97533b7d26275ed",
+      "receipt_time_basis": "local receipt file mtime (UTC)",
+      "receipt_write_utc": "2026-12-13T15:16:53.446201Z",
+      "signatures": [
+        {
+          "declaration": "theorem imo2001p6 {a b c d : Nat} (hab : b < a) (hbc : c < b) (hcd : d < c) (hd : 0 < d)\n    (eqn : (a : Int)*c + (b : Int)*d =\n      (b+d+(a : Int)-c)*(b+d-(a : Int)+c)) :\n    ∃ g, 1 < g ∧ g < a*b+c*d ∧ g ∣ a*b+c*d",
+          "line": 635,
+          "name": "Olympiad2001.imo2001p6",
+          "type": "∀ {a b c d : Nat},\n  b < a →\n    c < b →\n      d < c →\n        0 < d →\n          ↑a * ↑c + ↑b * ↑d = (↑b + ↑d + ↑a - ↑c) * (↑b + ↑d - ↑a + ↑c) →\n            ∃ g, 1 < g ∧ g < a * b + c * d ∧ g ∣ a * b + c * d"
+        }
+      ],
+      "slots": [
+        30
+      ],
+      "source_measurement_image_sha256": "60e731cd8db57114cd67e485167cda5c2a44350785270905af7cd4706a961020",
+      "source_measurement_sha256": "1e3ff918c7edf80cd0174a23ee4765981e2c7e4f5ef11a990e52fa5c11ad9313",
+      "source_sha256": "d62cdff1ff747f8ab434cff54b07932dc1a260e8c41d629beb002b59792520be",
+      "swhid": "swh:1:cnt:a5d9549b37623c8eff56c17440e1ce864c865682",
+      "tag": "C64"
+    }
+  ],
+  "tier": "IV",
+  "tier_note": {
+    "de": "Die Kategorien ordnen den Inhalt ein. Weltpriorität, aktueller Problemstatus und Aufnahme in externe Bibliotheken sind nicht geprüft.",
+    "en": "Tiers describe the mathematics. World priority, current open status and external library coverage have not been established.",
+    "ja": "区分は研究テーマを表します。世界初かどうか、現在の未解決状況、外部ライブラリへの収録状況は判定していません。"
+  },
+  "tier_title": {
+    "de": "Klassiker und IMO",
+    "en": "Classics and IMO",
+    "ja": "古典・国際数学オリンピック"
+  },
+  "timestamp": {
+    "de": "UTC ist die lokale Änderungszeit der Belegdatei. Der Beleg enthält keinen Exporthash. Der Wert stammt aus einer späteren Auslesung eines separaten Moduls derselben Quelle. Keine externe Beglaubigung oder Hinterlegung.",
+    "en": "UTC is the local receipt file’s modification time. The old receipt contains no export hash. The digest comes from a separate saved module of the same source, read later. No external timestamp or deposit is asserted.",
+    "ja": "UTCは手元の受領書の更新日時です。旧受領書に出力ハッシュの記録はありません。掲載値は同じ原本に由来する別の保存モジュールを再読して得たものです。外部の時刻認証・登録は受けていません。"
+  },
+  "title": {
+    "de": "IMO 2001 · P6",
+    "en": "IMO 2001 · P6",
+    "ja": "IMO 2001 · P6"
+  },
+  "version": "1.2.0"
+}

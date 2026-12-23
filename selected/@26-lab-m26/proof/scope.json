@@ -1,0 +1,24 @@
+{
+  "all_constants": 1052,
+  "assertions": [
+    "The saved image counts cover every constant of the paired original Lean sources.",
+    "Test whether the next square exceeds a limit, even if the square is too wide for a word.",
+    "The bound exceeds one and the candidate is below it."
+  ],
+  "axioms": [],
+  "independent_review": false,
+  "lean": "4.36.0",
+  "level": "archival",
+  "limits": "A lower square test is separate. This test alone does not determine the integer root. The Lean result concerns each original module. The separate C99 experiment has finite comparisons only.",
+  "original_count": 2,
+  "originals": "c7a29e412c5762037af25d022a7c0604cf9012f136cc6d7ef45576e087b2e146",
+  "subjects": {
+    "proof/Argument.md": "0bb98b76348c83812f352a0184e14d6eb5a5423ac90b6cd11a806ccd2bc46d78",
+    "proof/C59.lean": "41b900ef5b05821b83933a5ecdceb33e407d923858817951a294acfbd4c5d59f",
+    "proof/C60.lean": "939ce5999addee75ebd353e570e5c0a20a0ed1f945bc566ca628e6ab90ae87ee",
+    "receipts/originals.json": "c7a29e412c5762037af25d022a7c0604cf9012f136cc6d7ef45576e087b2e146",
+    "src/kernels.c": "c8e42f789b65a8205b9d53ff4f1fda6dca12f29cb6a29f2995cbe00c7e80a844",
+    "src/oracle.py": "4dd642f18aea89263e87dbe8fe05bb4db3cedf913f8633c7509a54e6d4c73243"
+  },
+  "version": "1"
+}

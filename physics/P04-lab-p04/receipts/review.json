@@ -1,0 +1,29 @@
+{
+  "abi": {
+    "l_VortexClock_growthWord": "trism_vortex_growth",
+    "l_VortexClock_maximumWord": "trism_vortex_maximum",
+    "l_VortexClock_observeWord": "trism_vortex_observe",
+    "l_VortexClock_safeWord": "trism_vortex_safe"
+  },
+  "author_sha256": "86a8d9e26d3ff65d04f3f3ffaa1ae3272c2ef9bcba1990b4fa8d81814a6aeda3",
+  "closure": 527,
+  "comparisons": 12884967424,
+  "constants_with_extra_axioms": 0,
+  "controls": 13,
+  "exclusions": [
+    "Optimized generated code and the independent release C99 are different builds.",
+    "Unoptimized generated C can exceed the reference size budget. Its resource limits are not asserted here."
+  ],
+  "exhaustive_per_entry": true,
+  "implementation_sha256": "b8628050c5d805b014f989b75a97eb0ed21ed821e1b1bc7dd11dcaceb862404e",
+  "joint_routes": 2,
+  "module_declarations": 51,
+  "oracle_sha256": "e47e01469b80f210b697d533be2ea0b802290036e9b2937923a687800fa097d2",
+  "prepared_sha256": "35686bb42eee6e51cde9ed239ff596872a81557d6a6d58441db657c5293ce014",
+  "public_theorems": 29,
+  "rejections": 26,
+  "reviewer_sha256": "48d574a93857845f199bc02ef4043b2c76baeba1a0ac41eb7e0be31c8d122a8f",
+  "source_sha256": "b27f1b8c8bf6194123048340c300c40d9d7208f48c6730c1b68096117012c306",
+  "unmodified_c_sha256": "134af92612b1316bcd892fc5fde53309c823f4f1b15fb1d8c7c0106b42cacf63",
+  "version": "1"
+}

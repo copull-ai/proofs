@@ -1,0 +1,157 @@
+{
+  "all_constants": 50,
+  "assertions": [
+    "Track the changes in energy and enstrophy along a single sequence of capped amplitudes.",
+    "Read x² + k y² on nonnegative modes. For normalized wave numbers one and two, weights 1 and 4 give twice the energy and twice the enstrophy respectively."
+  ],
+  "axioms": [],
+  "criteria": {
+    "M1": [
+      "ModalHeat.squareBalance"
+    ],
+    "M2": [
+      "ModalHeat.unchanged",
+      "ModalHeat.energyBoundary",
+      "ModalHeat.activeHeat"
+    ],
+    "M3": [
+      "ModalHeat.advance",
+      "ModalHeat.below"
+    ],
+    "M4": [
+      "ModalHeat.modeBalance",
+      "ModalHeat.balance",
+      "ModalHeat.monotone",
+      "ModalHeat.heatStep"
+    ],
+    "M5": [
+      "ModalHeat.capWord",
+      "ModalHeat.measureWord"
+    ],
+    "M6": [
+      "ModalHeat.capEquation",
+      "ModalHeat.measureEquation",
+      "ModalHeat.exactCap",
+      "ModalHeat.exactMeasure",
+      "ModalHeat.exactTrack"
+    ],
+    "M7": [
+      "ModalHeat.accounted",
+      "ModalHeat.energy",
+      "ModalHeat.enstrophy",
+      "ModalHeat.heatRead"
+    ]
+  },
+  "gate_sha256": "c3cd38e0c35916ae69feb2287a4cc1351c58d4dfe665f7e5866759f438eb51d4",
+  "independent_review": true,
+  "lean": "4.36.0",
+  "level": "formal",
+  "limits": "The heat interpretation requires one step s/q with q positive, q(x−a)=sx and q(y−b)=4sy. Sign reversals and mode coupling are excluded.",
+  "public_theorems": 30,
+  "roots": [
+    [
+      "ModalHeat.accounted",
+      {
+        "M1": [
+          "ModalHeat.accounted",
+          "ModalHeat.balance",
+          "ModalHeat.modeBalance",
+          "ModalHeat.squareBalance"
+        ],
+        "M4": [
+          "ModalHeat.accounted",
+          "ModalHeat.balance"
+        ],
+        "M5": [
+          "ModalHeat.accounted",
+          "ModalHeat.measureWord"
+        ],
+        "M6": [
+          "ModalHeat.accounted",
+          "ModalHeat.exactMeasure"
+        ]
+      }
+    ],
+    [
+      "ModalHeat.energy",
+      {
+        "M1": [
+          "ModalHeat.energy",
+          "ModalHeat.accounted",
+          "ModalHeat.balance",
+          "ModalHeat.modeBalance",
+          "ModalHeat.squareBalance"
+        ],
+        "M4": [
+          "ModalHeat.energy",
+          "ModalHeat.accounted",
+          "ModalHeat.balance"
+        ],
+        "M5": [
+          "ModalHeat.energy",
+          "ModalHeat.measureWord"
+        ],
+        "M6": [
+          "ModalHeat.energy",
+          "ModalHeat.accounted",
+          "ModalHeat.exactMeasure"
+        ]
+      }
+    ],
+    [
+      "ModalHeat.enstrophy",
+      {
+        "M1": [
+          "ModalHeat.enstrophy",
+          "ModalHeat.accounted",
+          "ModalHeat.balance",
+          "ModalHeat.modeBalance",
+          "ModalHeat.squareBalance"
+        ],
+        "M4": [
+          "ModalHeat.enstrophy",
+          "ModalHeat.accounted",
+          "ModalHeat.balance"
+        ],
+        "M5": [
+          "ModalHeat.enstrophy",
+          "ModalHeat.accounted",
+          "ModalHeat.measureWord"
+        ],
+        "M6": [
+          "ModalHeat.enstrophy",
+          "ModalHeat.accounted",
+          "ModalHeat.exactMeasure"
+        ]
+      }
+    ],
+    [
+      "ModalHeat.heatRead",
+      {
+        "M1": [
+          "ModalHeat.heatRead",
+          "ModalHeat.heatStep",
+          "ModalHeat.heatMode",
+          "ModalHeat.squareBalance"
+        ],
+        "M4": [
+          "ModalHeat.heatRead",
+          "ModalHeat.heatStep"
+        ],
+        "M5": [
+          "ModalHeat.heatRead",
+          "ModalHeat.capWord"
+        ],
+        "M6": [
+          "ModalHeat.heatRead",
+          "ModalHeat.exactCap"
+        ]
+      }
+    ]
+  ],
+  "source_sha256": "ef29fe29e1b5dab680686f504edbb00e0bc5f12835f42407da07108e51b2b33e",
+  "subjects": {
+    "proof/ModalHeat.lean": "ef29fe29e1b5dab680686f504edbb00e0bc5f12835f42407da07108e51b2b33e"
+  },
+  "version": "1"
+}

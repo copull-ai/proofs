@@ -1,0 +1,9 @@
+{
+  "counts": {
+    "flowWord": 1100,
+    "termWord": 1073,
+    "testWord": 1120
+  },
+  "experiment_sha256": "3518ba2010bf8e8ba7d8e591496eff73277c592adb7d51d55d16d015417a0dae",
+  "host": "C99"
+}

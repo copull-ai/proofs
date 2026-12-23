@@ -1,0 +1,28 @@
+{
+  "abi": {
+    "l_Tellegen_branchWord": "trism_circuit_branch",
+    "l_Tellegen_pointWord": "trism_circuit_node",
+    "l_Tellegen_routeWord": "trism_circuit_route"
+  },
+  "author_sha256": "9c5031ca1669b2cff84690400334079e00c4d68e4b11e658c58147226d63566d",
+  "closure": 738,
+  "comparisons": 33619968,
+  "constants_with_extra_axioms": 0,
+  "controls": 10,
+  "exclusions": [
+    "The size ratio bound applies only to kernels.c compiled for the reviewed profiles. No hardware time bound.",
+    "Unoptimized generated C is a separate profile. No size bound for this build."
+  ],
+  "exhaustive_per_entry": true,
+  "implementation_sha256": "2c760ba4851f1680e2c20fcd9bb2e0173dfede3f7748590847243989de0c246b",
+  "joint_routes": 3,
+  "module_declarations": 236,
+  "oracle_sha256": "ef616571db6f98d051c189bb46dbdf440c0a078e6f8eb99930c24beb948a2535",
+  "prepared_sha256": "7470fa6cdd49002c9c2dc7c935b63162b1b582eb129332d8b5be3552f2c981de",
+  "public_theorems": 99,
+  "rejections": 20,
+  "reviewer_sha256": "fc8ab9fc91800051b76da3c6f7888a3bc57e76a2a97337910797adb7f2592ea0",
+  "source_sha256": "519e878473b4b4af4e249d58a67b2eecddfe2d950c7c511d118f688f51f79fc1",
+  "unmodified_c_sha256": "873ba3b9aa0b8f7b9dca97d09ebeb37cc7119a71966512cb15191cb898806533",
+  "version": "1"
+}

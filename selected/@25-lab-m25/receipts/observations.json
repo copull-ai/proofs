@@ -1,0 +1,39 @@
+{
+  "archival_formal_runs": 0,
+  "entries": 3,
+  "key": "M25",
+  "mode": "unsigned values only",
+  "oracle": "6fbc11949bf61b0dca99922d2011761d2cd54174bc945755f136570aa92ffac9",
+  "rows": 13911,
+  "source": "f095cc44dbf696324ce33febd0b8b24f7619326bad88ba13083c3a8071da0b9a",
+  "tests": {
+    "C65_chainFreeWord": {
+      "bound": "ChainTable.chainFreeWord",
+      "count": 4637,
+      "inputs": "d50018ba0874229ab904d65fde9a7836f5f79991ea16568c77c0b895fe323da5",
+      "results": "a3608a6a2d2473698e500948b7138783626009fd8f2e3e68bdda6399ec4285f7"
+    },
+    "C65_chainHitWord": {
+      "bound": "ChainTable.chainHitWord",
+      "count": 4637,
+      "inputs": "d50018ba0874229ab904d65fde9a7836f5f79991ea16568c77c0b895fe323da5",
+      "results": "6db9b250c3e68a23ccc587ee27ed4287fff1a22cf3afe2e2fd417804c9894c3c"
+    },
+    "C65_chainJoinWord": {
+      "bound": "ChainTable.chainJoinWord",
+      "count": 4637,
+      "inputs": "d50018ba0874229ab904d65fde9a7836f5f79991ea16568c77c0b895fe323da5",
+      "results": "34e6fd894c0ad2ee144b69b82c8a2837fc89a28bd1a5684504c8c8318d59bc62"
+    }
+  },
+  "units": {
+    "C65": {
+      "card": "dcba55fce6863d9efb124af18ead979ee88612985a547fa897c4326fb0f904cb",
+      "constants": 332,
+      "origin": "60a1a3a540fea2b5dd7a0a9124ec17a7bf6c2c8b6281dc7295d870744ba38ba7",
+      "receipt": "fa863610edf3628f75056a02f5bb4ca3c58e04cdbe28866ccd9f9a6ddc5b63ed",
+      "source": "f1a96d5753f769702c65d3389e310f40da48172cf13a35badd5cbfae8fc3dc22",
+      "translation": "f69714551936fb69bce150621a0e61f8aafa2aaff7541cd97f8bcf2fa90775bd"
+    }
+  }
+}

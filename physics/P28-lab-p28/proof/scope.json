@@ -1,0 +1,142 @@
+{
+  "all_constants": 227,
+  "assertions": [
+    "Track the retained amplitude and the probability moved by the two branches. Check the marginal state of the auxiliary system.",
+    "In each two-level block take d=u²+v²>0. Inputs are supplied as finite sums of outer products with arbitrary auxiliary indices."
+  ],
+  "axioms": [],
+  "criteria": {
+    "M1": [
+      "Relax.kraus",
+      "Relax.linear",
+      "Relax.partialTrace",
+      "Relax.branches",
+      "Relax.completelyPositive",
+      "Relax.complete"
+    ],
+    "M2": [
+      "Relax.criterion",
+      "Relax.entangledInput",
+      "Relax.nontrivial"
+    ],
+    "M3": [
+      "Relax.advance"
+    ],
+    "M4": [
+      "Relax.positiveAt",
+      "Relax.traceAt",
+      "Relax.totalAt"
+    ],
+    "M5": [
+      "Relax.armWord",
+      "Relax.decayWord",
+      "Relax.scaleWord"
+    ],
+    "M6": [
+      "Relax.armRule",
+      "Relax.decayRule",
+      "Relax.scaleRule",
+      "Relax.armExact",
+      "Relax.decayExact",
+      "Relax.scaleExact",
+      "Relax.diagonalExact",
+      "Relax.jumpExact",
+      "Relax.baseExact",
+      "Relax.machineExact",
+      "Relax.wordsExact",
+      "Relax.divisorExact",
+      "Relax.positiveScale",
+      "Relax.totalExact"
+    ],
+    "M7": [
+      "Relax.readPositive",
+      "Relax.readMarginal",
+      "Relax.readTotal"
+    ]
+  },
+  "gate_sha256": "edf9b6cac61b594b01088e4173d8a32928545a0c5b541dc7f35be58998a2d16e",
+  "independent_review": true,
+  "lean": "4.36.0",
+  "level": "formal",
+  "limits": "The integral outer-product representation is an assumption. A zero retained amplitude erases off-diagonal information.",
+  "public_theorems": 87,
+  "roots": [
+    [
+      "Relax.readPositive",
+      {
+        "M1": [
+          "Relax.readPositive",
+          "Relax.positiveAt",
+          "Relax.completelyPositive"
+        ],
+        "M4": [
+          "Relax.readPositive",
+          "Relax.positiveAt"
+        ],
+        "M5": [
+          "Relax.readPositive",
+          "Relax.wordsExact",
+          "Relax.machine",
+          "Relax.base",
+          "Relax.scaleWord"
+        ],
+        "M6": [
+          "Relax.readPositive",
+          "Relax.wordsExact"
+        ]
+      }
+    ],
+    [
+      "Relax.readMarginal",
+      {
+        "M1": [
+          "Relax.readMarginal",
+          "Relax.traceAt",
+          "Relax.complete"
+        ],
+        "M4": [
+          "Relax.readMarginal",
+          "Relax.traceAt"
+        ],
+        "M5": [
+          "Relax.readMarginal",
+          "Relax.divisorExact",
+          "Relax.scaleWord"
+        ],
+        "M6": [
+          "Relax.readMarginal",
+          "Relax.divisorExact"
+        ]
+      }
+    ],
+    [
+      "Relax.readTotal",
+      {
+        "M1": [
+          "Relax.readTotal",
+          "Relax.totalAt",
+          "Relax.traceAt",
+          "Relax.complete"
+        ],
+        "M4": [
+          "Relax.readTotal",
+          "Relax.totalAt"
+        ],
+        "M5": [
+          "Relax.readTotal",
+          "Relax.divisorExact",
+          "Relax.scaleWord"
+        ],
+        "M6": [
+          "Relax.readTotal",
+          "Relax.divisorExact"
+        ]
+      }
+    ]
+  ],
+  "source_sha256": "a8389784f2ecb070f5393681493d78bba7e8bf8d6b2e549d88c3ef0cc3ed2f62",
+  "subjects": {
+    "proof/Relax.lean": "a8389784f2ecb070f5393681493d78bba7e8bf8d6b2e549d88c3ef0cc3ed2f62"
+  },
+  "version": "1"
+}

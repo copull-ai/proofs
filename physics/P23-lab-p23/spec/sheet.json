@@ -1,0 +1,56 @@
+{
+  "claims": [
+    "experiment",
+    "hardware",
+    "integer-check",
+    "model",
+    "mutants",
+    "value-proof"
+  ],
+  "contract": {
+    "de": "Für positive reelle Impedanzen l,r und einfallende Wellen x,y gilt auf beiden Seiten der Wert 2(rx+ly)/(l+r).",
+    "en": "Let l and r be positive real impedances and x,y the incident waves. Both sides share the value 2(rx+ly)/(l+r).",
+    "ja": "正の実インピーダンス l,r、左右の入射 x,y とします。両側で共有する値は 2(rx+ly)/(l+r)。"
+  },
+  "domain": "Fields and waves",
+  "editions": {
+    "c99": [
+      "src/api/kernel.h",
+      "src/kernels.c"
+    ],
+    "lean": [
+      "src/api.json"
+    ],
+    "python": [
+      "src/oracle.py",
+      "src/test.py"
+    ]
+  },
+  "id": "lab-p23",
+  "license": {
+    "document": "1a0c9d3a57707de67706df10f8e410c0966a1b2c3df75818b6710a235a2b421a",
+    "draft": false,
+    "patent_grant": false
+  },
+  "limits": {
+    "de": "Der Übergang ist linear, verlustfrei und dispersionsfrei bei gleichen Umlaufzeiten. Passive Abschlüsse erfordern Reflexionsbeträge bis eins. Für die Akustik gelten ebene Wellen und gleiche Querschnitte.",
+    "en": "The junction is linear, lossless and nondispersive, with equal round-trip delays. Passive ends require reflection magnitudes at most one. For acoustics use plane waves and equal cross sections.",
+    "ja": "線形・無分散・無損失の接合と等しい往復遅延を仮定します。終端の受動性には反射係数の絶対値が1以下、音響の対応には等断面と平面波が必要です。"
+  },
+  "name": {
+    "de": "Streuung in zwei Richtungen",
+    "en": "Two-way scattering and power",
+    "ja": "二方向散乱と電力"
+  },
+  "revision": "1.0.1",
+  "schema": "trism-sheet/1",
+  "scope": "local-only",
+  "status": "sealed",
+  "summary": {
+    "de": "Dasselbe Modell erklärt die Anpassung von Leitungen und die Reflexion in Schallrohren.",
+    "en": "Use one interface model to study impedance matching in a transmission line and reflection in an acoustic tube.",
+    "ja": "同じ接合点モデルから、伝送線路のインピーダンス整合と音響管の反射を調べます。"
+  },
+  "tier": "research",
+  "units": "Unsigned word widths in bits. See the interface for argument order."
+}

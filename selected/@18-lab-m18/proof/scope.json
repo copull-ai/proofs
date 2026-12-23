@@ -1,0 +1,23 @@
+{
+  "all_constants": 517,
+  "assertions": [
+    "The saved image counts cover every constant of the paired original Lean sources.",
+    "Check a positive equality and separate the zero-radius case.",
+    "Equal radii must be positive. Only code 1 denotes contact."
+  ],
+  "axioms": [],
+  "independent_review": false,
+  "lean": "4.36.0",
+  "level": "archival",
+  "limits": "A geometric derivation of the contact code is outside the exercise. The Lean result concerns each original module. The separate C99 experiment has finite comparisons only.",
+  "original_count": 1,
+  "originals": "ae53a9689b2d933371373cbd0008b618f091f66e92738bb8b0c01c4c9fb5eb59",
+  "subjects": {
+    "proof/Argument.md": "8563240a6efe8e6dadbf1558db349ba95713554be40a4a6f916fd4030f40b8b1",
+    "proof/S59.lean": "dfb3f49a6a32a565a1ac85dc423f56e13e27bed75fd660770e2c0ef73df74d60",
+    "receipts/originals.json": "ae53a9689b2d933371373cbd0008b618f091f66e92738bb8b0c01c4c9fb5eb59",
+    "src/kernels.c": "3241a9a7e8039273930c23126d4e50551d96a7ed7c15ecaa0302614709064582",
+    "src/oracle.py": "f9544cfd635525777b47ebbbfbeb8f2f01c318c632ce9675a4da3b1e67d0ffee"
+  },
+  "version": "1"
+}

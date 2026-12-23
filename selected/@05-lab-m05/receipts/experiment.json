@@ -1,0 +1,13 @@
+{
+  "counts": {
+    "C68_arcBaseWord": 1042,
+    "C68_arcGoalWord": 1042,
+    "C68_arcLeftWord": 1042,
+    "C68_arcRightWord": 1042,
+    "C69_pairIndexWord": 1044,
+    "C69_pairKeyWord": 1068,
+    "C69_pairSwapWord": 1043
+  },
+  "experiment_sha256": "7c449a2b0ca52d8e838f805509d033ce3c9b2f98bcf19f88827f29332dcc108a",
+  "host": "C99"
+}

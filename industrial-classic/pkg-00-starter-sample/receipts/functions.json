@@ -1,0 +1,147 @@
+{
+  "default": {
+    "files_left_in_work_directory": 0,
+    "forms": [
+      "c99"
+    ],
+    "isolated": true,
+    "result_sha256": "f39ff5348eea14b04201ee13d94363c0b05b9f453f6102a7cd7b24de1972bca5",
+    "stderr_bytes": 0
+  },
+  "fixtures": {
+    "breakdown": {
+      "boundary": 680,
+      "deterministic_generated": 8192,
+      "edge_grid": 8100,
+      "four_inputs_from_zero_through_fifteen": 65536,
+      "sequence_rows": 3084
+    },
+    "counts": "The rows include repetitions. The 65536-row grid supplies small integers to full-width ports.",
+    "encoding": "ASCII rows with LF. Inputs contain a restart bit and four space-separated words. Outputs contain one word. Words use eight lower-case hexadecimal digits.",
+    "feedback_calls_per_form": 3072,
+    "inputs_sha256": "d33cfad96c691f6e1ba762ebb357b934dd2d2c52fa5522ae5948fd8c872b52d2",
+    "outputs_sha256": "55683af8def77638c3c7c5c576a93a5914278d5f7edee128b385e6a5e41d1739",
+    "rows_per_form": 85592,
+    "trajectories": 12
+  },
+  "forms": {
+    "c99": {
+      "output_sha256": "55683af8def77638c3c7c5c576a93a5914278d5f7edee128b385e6a5e41d1739",
+      "rows": 85592,
+      "status": "pass"
+    },
+    "cpp20": {
+      "output_sha256": "55683af8def77638c3c7c5c576a93a5914278d5f7edee128b385e6a5e41d1739",
+      "rows": 85592,
+      "status": "pass"
+    },
+    "plc": {
+      "output_sha256": "55683af8def77638c3c7c5c576a93a5914278d5f7edee128b385e6a5e41d1739",
+      "rows": 85592,
+      "status": "pass"
+    },
+    "rtl": {
+      "output_sha256": "55683af8def77638c3c7c5c576a93a5914278d5f7edee128b385e6a5e41d1739",
+      "rows": 85592,
+      "status": "pass"
+    },
+    "rust": {
+      "output_sha256": "55683af8def77638c3c7c5c576a93a5914278d5f7edee128b385e6a5e41d1739",
+      "rows": 85592,
+      "status": "pass"
+    },
+    "wasm": {
+      "output_sha256": "55683af8def77638c3c7c5c576a93a5914278d5f7edee128b385e6a5e41d1739",
+      "rows": 85592,
+      "status": "pass"
+    }
+  },
+  "host_tools": {
+    "gcc": "13.3.0",
+    "gxx": "13.3.0",
+    "icarus": "12.0",
+    "matiec": "0.1 dd35fae5004b5c678a8e31d0afe96fd504f7166b",
+    "node": "24.20.0",
+    "python": "3.12.3",
+    "rustc": "1.98.0"
+  },
+  "manual_examples": {
+    "built_outside_package": true,
+    "exit_code": 0,
+    "languages": [
+      "EN",
+      "DE",
+      "JA"
+    ],
+    "tool": "C99"
+  },
+  "optional_wrapper": {
+    "rows_per_configuration": 85592,
+    "simulink_runtime_tested": false,
+    "source": "src/cpp20/rampstep.cpp",
+    "test": "Host stand-ins for scalar ports, sizing and sample-time callbacks. Both include configurations produced the expected result in a sanitized host build."
+  },
+  "oracle": "Integer projection of the target onto the permitted one-step interval. An independent event count and interval bounds are checked on each row.",
+  "plc": {
+    "method": "MatIEC Structured Text translation followed by execution of the generated C. Each row also checks ENO for both enabled and disabled calls.",
+    "udint_bits": 32
+  },
+  "result_sha256": "4addd495d58e176ecd345ce2f79430cf8b81e7ef140c9a20059e9e5dc2fc1e55",
+  "rtl": {
+    "method": "Combinational Icarus simulation. The driver rejects unknown output bits and feeds prior results into the next call."
+  },
+  "runs": 2,
+  "rust": {
+    "driver": "Rust host standard library",
+    "no_std": true,
+    "overflow_checks": true,
+    "unsafe_code": "forbid"
+  },
+  "sanitizer_run": {
+    "checks": [
+      "address",
+      "undefined behavior"
+    ],
+    "forms": [
+      "c99",
+      "cpp20"
+    ],
+    "result_sha256": "1d2a126bc477c97e2479e584b615981a51bc0e5fa7c1bbf2ffcd7dc80614a34c"
+  },
+  "schema": "ramp-functions/1",
+  "scope": "These are software tests. PLC hardware, Simulink integration, FPGA placement, external timing and physical plant behavior were outside the checks.",
+  "sources": {
+    "src/c99/word.c": "e2994f716c0e8426dffc83a782c08123c2d29fcf0fe7e4995c62582cc7627fc8",
+    "src/c99/word.h": "8226c35f60a540796f4de7aee6139273887ce8f8ffee8a2d0f634a515826a734",
+    "src/check.c": "7e9a837cb039f654fcceff443a7f9ab7aa730054bb03b0a1138f99b0aefc7664",
+    "src/cpp20/ramp.hpp": "63d052e70cb65d3455ac0b88cf02a8785ba95204a1b07ce1fa8e492e939670ec",
+    "src/cpp20/rampstep.cpp": "4b1f0aa653f756398183cb9411b07fdad0297674816a57092601fc8460b56c32",
+    "src/driver.h": "9ec1c1055125876eea4c44079487dbcad296a8aa48de67d8f63941406d2e8ab4",
+    "src/oracle.py": "6a69dd6b0c7d82611ea5cf30bc44d5ece8762867a47b744246c13ba27edd2d16",
+    "src/plc/check.c": "5173fd609578f31e4b325af3c8c631703b6965082369dec30f58743349d85dca",
+    "src/plc/ramp.st": "5b6d2111445e1c0cb3595a04cf844867db098b19285949ae9d36abdbdce2a39b",
+    "src/rtl/check.v": "880a56e9384bbbebfb5eaaf20da92edcb3f66e88ef11fe9d8ed564680001731b",
+    "src/rtl/word.v": "39c5e8a5abb37cb69c1689619d505accd7dcbbba7b5d5c6df9f5a1973a4ff2d4",
+    "src/rust/check.rs": "7a5283437c4090ad60d7982a5bf752be51bebca0f5f70e3e93411f240c274df8",
+    "src/rust/ramp.rs": "7e13f565312e8db6ecaccfcaf44db8734109fc70a776ca71e07c7e0e8354f175",
+    "src/test.py": "1d8a0ad69507889c4bf02ceca6c61c66bb856a528da4fbce70701f0e0ddf853c",
+    "src/wasm/build.py": "94c7f3676030fc4d090f5ce8fd3dd7c9064a7bbe818fa3ff0b402e2ebf015c7f",
+    "src/wasm/check.mjs": "c28038715af9c6b9f108b1ab5481057eab90482f6c6db1abb3b57963fd7aeebe",
+    "src/wasm/ramp.mjs": "fc9aafd97e2807be591255e4272822c99cfd5413a1183f0be9be837ce09f9bad",
+    "src/wasm/ramp.wasm": "15a03912a2143de26ac1c055e7e558c9ee25769df77f58d97a32460a9af1d426"
+  },
+  "status": "pass",
+  "wasm": {
+    "byte_identical_builds": 2,
+    "bytes": 101,
+    "compiler": "Clang and LLD 23.1.1",
+    "exports": [
+      "memory",
+      "trism_word"
+    ],
+    "host": "Node.js",
+    "imports": [],
+    "invalid_arguments_rejected": 32,
+    "memory_bytes": 65536
+  }
+}

@@ -1,0 +1,189 @@
+{
+  "abstract": {
+    "de": "Die Abbildung prüft eine Operation für alle 65.536 Zwei-Byte-Eingaben. Dieselben Programme liegen im ZIP unter src/wasm. Die C99-Übung ist separat. Der Beweis steht im Lean-Original.",
+    "en": "The figure tests one operation on all 65,536 two-byte inputs. The same programs are under src/wasm in the ZIP. The C99 exercise is separate. The theorem is proved in the Lean source.",
+    "ja": "図では原本から選んだ演算を、2バイトの入力65,536通りで確かめます。ZIPの src/wasm に図と同じ計算が入っています。C99の演習は別の計算です。主定理の証明はLean原本をご覧ください。"
+  },
+  "antecedent": {
+    "archive_id": 478,
+    "constants": 120,
+    "name": "Crystal_W3_Erdos619.lean",
+    "position": 3,
+    "signature": {
+      "declaration": "theorem erdos_619_diameter {n} (g : Graph n) (s : Simple g) (f : Free g) :\n    ∃ h, Simple h ∧ Free h ∧ Extends g h ∧ ∀ x y, Near h x y",
+      "line": 355,
+      "name": "TriangleFreeExtension.erdos_619_diameter",
+      "type": "∀ {n : Nat} (g : TriangleFreeExtension.Graph n),\n  TriangleFreeExtension.Simple g →\n    TriangleFreeExtension.Free g →\n      ∃ h,\n        TriangleFreeExtension.Simple h ∧\n          TriangleFreeExtension.Free h ∧\n            TriangleFreeExtension.Extends g h ∧ ∀ (x y : Fin n), TriangleFreeExtension.Near h x y"
+    },
+    "source_sha256": "8877ba39dfbec1548b7c3e188c2b777e72c171e75ac85e8c94ff1fb732a1a892"
+  },
+  "author": "Natsuki Yamaguchi",
+  "axioms": [],
+  "benchmark_completion": null,
+  "boundary": {
+    "de": "Die Kostenoptimierung setzt zusätzlich nachgewiesene Distanzen bei gegebenen Kantenkosten und festem Messpunkt voraus.",
+    "en": "The meter-cost optimum separately assumes certified distances to the chosen observer under the given edge tariffs.",
+    "ja": "計測費用の最小値には、観測点と辺の費用に対する距離の証明が別に必要です。"
+  },
+  "certificates": [],
+  "constants": 1090,
+  "context": "Google DeepMind · Formal Conjectures",
+  "demo": {
+    "call": "level64(1,x,y)",
+    "contract": {
+      "de": "Ein von null verschiedener Wert gilt als wahr. Nur der erste Besuch liefert die Länge.",
+      "en": "Nonzero flags are true. Only the first traversal contributes its length.",
+      "ja": "演習では初めて通る区間の長さだけを加算します。訪問済みの印は0以外を真とし、空きと差額は別に判定します。"
+    },
+    "encoding": "u32le",
+    "entry": "demo",
+    "exercise": {
+      "de": "Ein Abschnitt, eine Buchung",
+      "en": "Charging a segment once",
+      "ja": "グラフの辺を1本だけ更新したときの各頂点の値"
+    },
+    "exercise_c99_sha256": "00cde71335e797732ed6019948b9ed8c2996b61aa68a81c36cc0dc47525d6d8d",
+    "function_sha256": "fce23c341b5728eba0d9ace2f46e548b89e31cd4d900013627279adb0cb38e85",
+    "generated_c_sha256": "4e927b96daf0087f9db69b0aa1712ce3c6bd0b12dbba55a8a00a89f56d277b19",
+    "input": "0 <= i < 65536, x = i & 255, y = i >> 8",
+    "inputs": 65536,
+    "operator": "TwinLink.level64",
+    "output_table_sha256": "3d9887a04bab16aff7e12f22be22682cfd69ff29680c01225f20858145396f41",
+    "readout": "x′ = y",
+    "source_sha256": "f3083931083c7b2b5456766b88d0c8ec860c748f135fa0d72faa393a87ea041f",
+    "tag": "B53",
+    "wasm_sha256": "f559d68cc5279ce1202a6c1dcf5e39db818261214787cabcd5ba3ff1f410d7fd",
+    "wgsl_sha256": "88a4b41c038d960316886dd1384b64961750e974b9324ee8507746e80008d4be"
+  },
+  "deposit": null,
+  "external_timestamp": null,
+  "first_in_world": null,
+  "headline": {
+    "de": "In höchstens zwei Schritten ohne Dreiecke",
+    "en": "At most two hops without triangles",
+    "ja": "三角形を作らずに任意の二点を2歩で結ぶ"
+  },
+  "historical_gate_rerun": false,
+  "id": "lab-m03",
+  "imports": 0,
+  "lean": "4.36.0",
+  "library_status": null,
+  "original_export_attested": false,
+  "position": 3,
+  "prepared": "2026-12-22",
+  "result": {
+    "de": "Jeder endliche einfache dreiecksfreie Graph lässt sich auf denselben Knoten dreiecksfrei erweitern, bis jeder Abstand höchstens zwei beträgt.",
+    "en": "Every finite simple triangle-free graph extends on the same vertices to a triangle-free graph in which any two vertices are at most two edges apart.",
+    "ja": "三角形を含まない有限単純グラフに辺を足し、三角形を避けたまま、どの二頂点も高々2辺で結べることを示しました。"
+  },
+  "schema": "frontier-proof/1",
+  "series": {
+    "de": "30 ausgewählte Beweise",
+    "en": "Selected 30 Frontier Proofs",
+    "ja": "厳選30特別証明"
+  },
+  "sources": [
+    {
+      "axioms": [],
+      "commit": "e7fea522bdbcc6136a1a5bdd6faabc2807b1461a",
+      "commit_utc": "2026-12-13T14:22:02.000000Z",
+      "constants": 451,
+      "export_ndjson_sha256": null,
+      "filename": "proof/B53.lean",
+      "imports": 0,
+      "lean": "4.36.0",
+      "public_theorems": 166,
+      "readback": {
+        "bytes": 3165700,
+        "export_ndjson_sha256": "c77bbf4cddb4570b6c875b73fa723318ef9ff093800e14c558f9019b2e5c72af",
+        "image_sha256": "ce7472c4b9e45b8bf22a01032b394c9fe8559adcb98fe622d12f77849a47adb0",
+        "leanexport_sha256": "8298d4412a1f8986b5dbfd1d9925211778d8d320fc47b72040c8fdfdd5b603d5",
+        "module": "Stock",
+        "public_list_sha256": "052b54ceefa0575e45df0c00f78c56344e06f8ed4307cdcbc91fca4f5a7dcf50",
+        "utc": "2026-12-22T06:32:13.279502Z"
+      },
+      "readback_time_basis": "local re-export from Stock.olean (UTC)",
+      "receipt_sha256": "13b77754205a52c94809011240fb0154814695c104b967f82e8ab69df186cbae",
+      "receipt_time_basis": "local receipt file mtime (UTC)",
+      "receipt_write_utc": "2026-12-13T14:06:37.825497Z",
+      "signatures": [
+        {
+          "declaration": "theorem erdos_619_diameter {n} (g : Graph n) (s : Simple g) (f : Free g) :\n    ∃ h, Simple h ∧ Free h ∧ Extends g h ∧ ∀ x y, Near h x y",
+          "line": 217,
+          "name": "TriangleFreeExtension.erdos_619_diameter",
+          "type": "∀ {n : Nat} (g : TriangleFreeExtension.Graph n),\n  TriangleFreeExtension.Simple g →\n    TriangleFreeExtension.Free g →\n      ∃ h,\n        TriangleFreeExtension.Simple h ∧\n          TriangleFreeExtension.Free h ∧\n            TriangleFreeExtension.Extends g h ∧ ∀ (x y : Fin n), TriangleFreeExtension.Near h x y"
+        }
+      ],
+      "slots": [
+        3
+      ],
+      "source_measurement_image_sha256": "c7c18bcd4554ce570b7dadc9bd4b068af9d91331362a4ff083e837ef92946157",
+      "source_measurement_sha256": "88280f864f7efb8262700c70263a2418ae11434748a055c6af162ea9a103b71f",
+      "source_sha256": "f3083931083c7b2b5456766b88d0c8ec860c748f135fa0d72faa393a87ea041f",
+      "swhid": "swh:1:cnt:71b0d78101b085195a4f855f1a8ae78bc5518729",
+      "tag": "B53"
+    },
+    {
+      "axioms": [],
+      "commit": "ecd225389f0d9028a018311a5a9c7c2c93ec868d",
+      "commit_utc": "2026-12-13T14:55:33.000000Z",
+      "constants": 639,
+      "export_ndjson_sha256": null,
+      "filename": "proof/B54.lean",
+      "imports": 0,
+      "lean": "4.36.0",
+      "public_theorems": 249,
+      "readback": {
+        "bytes": 4382192,
+        "export_ndjson_sha256": "6063228cb0d47b1933167d689a94e6fcdcda24e5ce0cd3c338885ba21282cb14",
+        "image_sha256": "7e6f4fb136187265f75b17ac697ae1d959060d34e6bdf65b069b296d99d05662",
+        "leanexport_sha256": "8298d4412a1f8986b5dbfd1d9925211778d8d320fc47b72040c8fdfdd5b603d5",
+        "module": "Stock",
+        "public_list_sha256": "e7bde9f2e6b543ad318520d93b6efd6c80db5db16c8ecf2a8e684f39d212e80f",
+        "utc": "2026-12-22T06:32:14.207494Z"
+      },
+      "readback_time_basis": "local re-export from Stock.olean (UTC)",
+      "receipt_sha256": "b924596c213e749c34f451d9b818827772f865477785f31933926e46daf977d8",
+      "receipt_time_basis": "local receipt file mtime (UTC)",
+      "receipt_write_utc": "2026-12-13T14:40:25.762479Z",
+      "signatures": [
+        {
+          "declaration": "theorem adaptive_optimum (dist : Distance g r w d) (budget : Nat) :\n    (∃ P, Solves g r P ∧ Within g r w P budget) ↔ cost d≤budget",
+          "line": 2327,
+          "name": "SingleMeter.adaptive_optimum",
+          "type": "∀ {n : Nat} {g : TriangleFreeExtension.Graph n} {r : Fin n} {w : SingleMeter.Tariff n}\n  {d : SingleMeter.Label n},\n  SingleMeter.Distance g r w d →\n    ∀ (budget : Nat),\n      (∃ P, SingleMeter.Solves g r P ∧ SingleMeter.Within g r w P budget) ↔ SingleMeter.cost d ≤ budget"
+        }
+      ],
+      "slots": [
+        3
+      ],
+      "source_measurement_image_sha256": "ffb34079456b7168ae1fa9f2a2d289732e7db8a81c7c10ceee66e81bb666071c",
+      "source_measurement_sha256": "d4583a636c70588c765b7185b68e41b7c849df2549c9f11635567e18b45ceafe",
+      "source_sha256": "702135ea1cc0678e0dde0cb86bba305b54b848d9bc5c6de6c14091a782cdea62",
+      "swhid": "swh:1:cnt:13eaec70511b9c5624e81536bed04a5da5e65d26",
+      "tag": "B54"
+    }
+  ],
+  "tier": "III",
+  "tier_note": {
+    "de": "Die Kategorien ordnen den Inhalt ein. Weltpriorität, aktueller Problemstatus und Aufnahme in externe Bibliotheken sind nicht geprüft.",
+    "en": "Tiers describe the mathematics. World priority, current open status and external library coverage have not been established.",
+    "ja": "区分は研究テーマを表します。世界初かどうか、現在の未解決状況、外部ライブラリへの収録状況は判定していません。"
+  },
+  "tier_title": {
+    "de": "Benchmark-Studien",
+    "en": "Benchmark studies",
+    "ja": "ベンチマークの検証"
+  },
+  "timestamp": {
+    "de": "UTC ist die lokale Änderungszeit der Belegdatei. Der Beleg enthält keinen Exporthash. Der Wert stammt aus einer späteren Auslesung eines separaten Moduls derselben Quelle. Keine externe Beglaubigung oder Hinterlegung.",
+    "en": "UTC is the local receipt file’s modification time. The old receipt contains no export hash. The digest comes from a separate saved module of the same source, read later. No external timestamp or deposit is asserted.",
+    "ja": "UTCは手元の受領書の更新日時です。旧受領書に出力ハッシュの記録はありません。掲載値は同じ原本に由来する別の保存モジュールを再読して得たものです。外部の時刻認証・登録は受けていません。"
+  },
+  "title": {
+    "de": "Erdős #619 · Graphendurchmesser",
+    "en": "Erdős #619 · Diameter two",
+    "ja": "Erdős #619 · グラフの直径"
+  },
+  "version": "1.2.0"
+}

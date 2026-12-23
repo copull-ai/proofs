@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+type: software
+message: "Please cite the statement, source digest and version used in your work."
+title: "Hadwiger–Nelson · χ ≥ 5  /  Lonely Runner · k = 5 · Two results behind the number five"
+version: "1.2.0"
+authors:
+  - family-names: "Yamaguchi"
+    given-names: "Natsuki"
+identifiers:
+  - type: other
+    value: "swh:1:cnt:044f34207005c18485dfb12f967a077e5fdf7bec"
+    description: "proof/S58.lean content identifier"
+abstract: "PRIORITY & PROVENANCE SEAL\nHadwiger–Nelson · Unit-distance colouring\nTier II / Major theorem developments\nIn the earlier coordinate model every four-colouring has a monochromatic pair at distance one. The download develops the runner problem from the same predecessor.\nS58 tests times for one fixed and four moving runners. It contains no proof of the plane-colouring result.\nTiers describe the mathematics. World priority, current open status and external library coverage have not been established.\nLean 4.36.0 / axioms = [] / 0 imports\nUTC is the local receipt file’s modification time. The old receipt contains no export hash. The digest comes from a separate saved module of the same source, read later. No external timestamp or deposit is asserted.\nproof/S58.lean\nSHA-256 c6ea5fccf8a0a2ca4848bbe2e23cabc4b0bd17ffd1119a3141761d1b48b62f58\nswh:1:cnt:044f34207005c18485dfb12f967a077e5fdf7bec\nReceipt 2026-12-13T14:30:15.982898Z / SHA-256 7798686f883e7e73b8f92160b0a0a17d46689a2b66fae1865d5a0dcfa52fb412\nHistoric export.ndjson SHA-256 unavailable\nReference image SHA-256 77f34c0d6d79005001562448e1c52ea9979fc7eb08d02b9113651fe35af7822d\nReadback image SHA-256 f1f1b9a3a96116e7e497e48f3be51513f312b20f3e52e6965d9cafaf0b8162a7\nSaved-image readback 2026-12-22T06:32:39.293277Z / export.ndjson SHA-256 554bf319c6de727a0c1524be409ab846d8cd068f3b4cb16a07b6fe7fb05af0e7\nRaceClock.race_five\ntheorem race_five (u x y z : U) :\n    lonely 5 [u.toNat,x.toNat,y.toNat,z.toNat] ↔ Found 5 [u,x,y,z]"
+keywords:
+  - "Lean 4.36.0"
+  - "formal proof"
+  - "axioms = []"
+  - "lab-m17"

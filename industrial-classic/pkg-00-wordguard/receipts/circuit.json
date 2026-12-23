@@ -1,0 +1,103 @@
+{
+  "cases": {
+    "equal_mask-0": {
+      "certificate_sha256": "fbe7454880ccf8c2bb90a4ad3ecc0d7dbc58f98bc369a18272b0b9f2a04a550e",
+      "checkers": [
+        "C99",
+        "Python"
+      ],
+      "clauses": 677,
+      "cnf_sha256": "bd16ef7b8848138009ba4bc7020cb2d7188477332cf4e2450616b279fdcf4ddd",
+      "status": "UNSAT",
+      "target": "wg_equal_mask",
+      "variables": 317
+    },
+    "equal_mask-1": {
+      "certificate_sha256": "fbe7454880ccf8c2bb90a4ad3ecc0d7dbc58f98bc369a18272b0b9f2a04a550e",
+      "checkers": [
+        "C99",
+        "Python"
+      ],
+      "clauses": 677,
+      "cnf_sha256": "bd16ef7b8848138009ba4bc7020cb2d7188477332cf4e2450616b279fdcf4ddd",
+      "status": "UNSAT",
+      "target": "wg_equal_mask",
+      "variables": 317
+    },
+    "erased-0": {
+      "certificate_sha256": "3ac6799048466d7b26de1e58aba4d4c0cb750fa430a4b0ec058927b3e2015f88",
+      "checkers": [
+        "C99",
+        "Python"
+      ],
+      "clauses": 66,
+      "cnf_sha256": "04f1cb2105e72cc37add4a63762e2c56572e215f4fba271e70bae2b812877f73",
+      "status": "UNSAT",
+      "target": "wg_erase_word",
+      "variables": 161
+    },
+    "erased-1": {
+      "certificate_sha256": "3ac6799048466d7b26de1e58aba4d4c0cb750fa430a4b0ec058927b3e2015f88",
+      "checkers": [
+        "C99",
+        "Python"
+      ],
+      "clauses": 66,
+      "cnf_sha256": "04f1cb2105e72cc37add4a63762e2c56572e215f4fba271e70bae2b812877f73",
+      "status": "UNSAT",
+      "target": "wg_erase_word",
+      "variables": 161
+    },
+    "next_word-0": {
+      "certificate_sha256": "44d36530a827259e9efbfc7306472ee2a925a5ceeedddfe3855be5a0bd6c32fe",
+      "checkers": [
+        "C99",
+        "Python"
+      ],
+      "clauses": 1381,
+      "cnf_sha256": "a566af3837290be725996067680f5bbb1d829b94188cb272ec63b701efb1400c",
+      "status": "UNSAT",
+      "target": "wg_choose",
+      "variables": 509
+    },
+    "next_word-1": {
+      "certificate_sha256": "3ac6799048466d7b26de1e58aba4d4c0cb750fa430a4b0ec058927b3e2015f88",
+      "checkers": [
+        "C99",
+        "Python"
+      ],
+      "clauses": 66,
+      "cnf_sha256": "04f1cb2105e72cc37add4a63762e2c56572e215f4fba271e70bae2b812877f73",
+      "status": "UNSAT",
+      "target": "wg_erase_word",
+      "variables": 161
+    },
+    "selected-0": {
+      "certificate_sha256": "44d36530a827259e9efbfc7306472ee2a925a5ceeedddfe3855be5a0bd6c32fe",
+      "checkers": [
+        "C99",
+        "Python"
+      ],
+      "clauses": 1381,
+      "cnf_sha256": "a566af3837290be725996067680f5bbb1d829b94188cb272ec63b701efb1400c",
+      "status": "UNSAT",
+      "target": "wg_choose",
+      "variables": 509
+    },
+    "selected-1": {
+      "certificate_sha256": "44d36530a827259e9efbfc7306472ee2a925a5ceeedddfe3855be5a0bd6c32fe",
+      "checkers": [
+        "C99",
+        "Python"
+      ],
+      "clauses": 1381,
+      "cnf_sha256": "a566af3837290be725996067680f5bbb1d829b94188cb272ec63b701efb1400c",
+      "status": "UNSAT",
+      "target": "wg_choose",
+      "variables": 509
+    }
+  },
+  "distinct_cnf": 3,
+  "schema": "word-combinational/1",
+  "scope": "No bit differs in the combinational outputs over four 32-bit inputs, for both clear values. The encoder reads the typed C99 scalar expressions and the synthesized Verilog combinational logic. No timing, toolchain or memory claim."
+}

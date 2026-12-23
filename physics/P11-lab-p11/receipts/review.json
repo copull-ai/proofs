@@ -1,0 +1,29 @@
+{
+  "abi": {
+    "l_Thermal_cellWord": "trism_thermal_cell",
+    "l_Thermal_guardWord": "trism_thermal_bound",
+    "l_Thermal_massWord": "trism_thermal_weight"
+  },
+  "author_sha256": "ef5a1c6712b952cd049916f6f568d4a52daf8f83b48926a3fd36d2a1c2be9f4f",
+  "closure": 554,
+  "comparisons": 17891328,
+  "constants_with_extra_axioms": 0,
+  "controls": 8,
+  "exclusions": [
+    "The size ratio bound applies only to kernels.c compiled for the reviewed profiles. No hardware time bound.",
+    "Unoptimized generated C is a separate profile. No size bound for this build.",
+    "For l_Thermal_cellWord, a polynomial check of the 40-bit domain was paired with 1,048,576 executions per profile. Other ports were enumerated. The total counts the executions only."
+  ],
+  "exhaustive_per_entry": false,
+  "implementation_sha256": "a0b3d48d3126d6114abc02b4e51ee3818029e5531b78b18004eed0a1433b9eb1",
+  "joint_routes": 2,
+  "module_declarations": 93,
+  "oracle_sha256": "4a5be0d6604c9734466e2b9ace919b504cd9bf44108fee9d6327650eed104484",
+  "prepared_sha256": "05ff42cf6c90ab5d36932d0a5eab00473e87e4d4b4c0b2a579011990a9d1919b",
+  "public_theorems": 39,
+  "rejections": 16,
+  "reviewer_sha256": "d6a85cf0304cc364610ab0e1e7adca33220a9a9b4834f80cb3c7d797b51ade28",
+  "source_sha256": "c0943454312a00416f87b0537038f6f5ae0957947dbc4c984032d12fe771554d",
+  "unmodified_c_sha256": "2307ba89f3b66b196c6dff88ceace6f2fb2d9cd5b8b70d0759b22b5d79de39c4",
+  "version": "1"
+}

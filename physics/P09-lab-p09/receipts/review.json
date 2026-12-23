@@ -1,0 +1,32 @@
+{
+  "abi": {
+    "l_Lake_crestWord": "trism_lake_crest",
+    "l_Lake_depthWord": "trism_lake_depth",
+    "l_Lake_fluxWord": "trism_lake_flux",
+    "l_Lake_forceWord": "trism_lake_force",
+    "l_Lake_levelWord": "trism_lake_level",
+    "l_Lake_sourceWord": "trism_lake_source"
+  },
+  "author_sha256": "53c5781aa76bd93ef75a9b0114016c5e41c7d1168c04e817d7e6f3a75dfc1f1e",
+  "closure": 549,
+  "comparisons": 33816576,
+  "constants_with_extra_axioms": 0,
+  "controls": 10,
+  "exclusions": [
+    "The size ratio bound applies only to kernels.c compiled for the reviewed profiles. No hardware time bound.",
+    "Unoptimized generated C is a separate profile. No size bound for this build.",
+    "Reference extraction at x86-64 -Os exceeds the ratio target for forceWord (30 versus 14 instructions, 78 versus 41 bytes). Explicit inlining gave 18 versus 14 instructions and 47 versus 41 bytes. Release C99 at -Os uses 17 versus 14 instructions and 42 versus 41 bytes."
+  ],
+  "exhaustive_per_entry": true,
+  "implementation_sha256": "3e81d1e8d3c186b1e2b626a21dfff5f96fd22091caf91d92d87345c17e476a7c",
+  "joint_routes": 6,
+  "module_declarations": 89,
+  "oracle_sha256": "7b01905b3d5dec7678f25c4ca3f34ab9ba17606291bcdf979a4accb161a6e7cd",
+  "prepared_sha256": "c8563c53b9c3eadcb2b981087c521275aa29ca9275f40ee7f2cfe54bebe211bd",
+  "public_theorems": 61,
+  "rejections": 20,
+  "reviewer_sha256": "48b99851944c61c855c74e3163558b67f643e4cceba9a1d3685cf2f56b83965c",
+  "source_sha256": "3626f9024c6e5cdd8c4a46603e107a46a78df4eb9cef2e8fc3cccfd22f4a93e8",
+  "unmodified_c_sha256": "a0031bbd71fc420bed19a4f36cbe93ee68575e15eaea45e6f6fb5789bc67e87b",
+  "version": "1"
+}

@@ -1,0 +1,23 @@
+{
+  "all_constants": 620,
+  "assertions": [
+    "The saved image counts cover every constant of the paired original Lean sources.",
+    "Clamp a value and test whether a unit advance would stay strictly below a ceiling.",
+    "Use nonnegative integers and a strict upper test."
+  ],
+  "axioms": [],
+  "independent_review": false,
+  "lean": "4.36.0",
+  "level": "archival",
+  "limits": "Reaching the ceiling does not pass the strict test. The Lean result concerns each original module. The separate C99 experiment has finite comparisons only.",
+  "original_count": 1,
+  "originals": "4472b789eadba68f78066961e6827e7386a6df1e2ac2ed07d2590f9246ed696c",
+  "subjects": {
+    "proof/Argument.md": "9056e23018c146f2e3dec6cf0a2bf00ca8a27b866e3c045679b9b8589615231b",
+    "proof/R71.lean": "ce2301edf3ddaa6ced108b8fc77a960ae8713c6808e64232a35534f94db8f901",
+    "receipts/originals.json": "4472b789eadba68f78066961e6827e7386a6df1e2ac2ed07d2590f9246ed696c",
+    "src/kernels.c": "f3bce0604f1aca285ede0cec9ce87017766fab1ead87f5e077044afb11918931",
+    "src/oracle.py": "13176535d0f2d7a3e82490fff1e2ff8e040bde3d3e91e0bee4aa3d43fe211ea5"
+  },
+  "version": "1"
+}

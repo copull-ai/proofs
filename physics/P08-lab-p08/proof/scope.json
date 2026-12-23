@@ -1,0 +1,141 @@
+{
+  "all_constants": 94,
+  "assertions": [
+    "Vary the upwind coefficient by one step and test when every admissible input stays in range.",
+    "The one-dimensional direction is uniform at each step. Use a positive denominator q, a nonnegative numerator k and an initially valid flag."
+  ],
+  "axioms": [],
+  "criteria": {
+    "M1": [
+      "Reach.envelope",
+      "Reach.eigen"
+    ],
+    "M2": [
+      "Reach.criterion",
+      "Reach.reach",
+      "Reach.geometry",
+      "Reach.larger",
+      "Reach.endpoints"
+    ],
+    "M3": [
+      "Reach.advance",
+      "Reach.support"
+    ],
+    "M4": [
+      "Reach.iffGuard",
+      "Reach.bound",
+      "Reach.alternating",
+      "Reach.unstable"
+    ],
+    "M5": [
+      "Reach.guardWord",
+      "Reach.centerWord",
+      "Reach.sumWord"
+    ],
+    "M6": [
+      "Reach.guardEquation",
+      "Reach.centerEquation",
+      "Reach.sumEquation",
+      "Reach.exactGuard",
+      "Reach.exactCenter",
+      "Reach.exactSum",
+      "Reach.exactSample",
+      "Reach.exactExtend",
+      "Reach.exactWire",
+      "Reach.exactTrack"
+    ],
+    "M7": [
+      "Reach.readStability",
+      "Reach.readBound",
+      "Reach.readLoss"
+    ]
+  },
+  "gate_sha256": "314468e4990bcd376a18444d58d495c4424ac107abf814022b66bde5b11aaed9",
+  "independent_review": true,
+  "lean": "4.36.0",
+  "level": "formal",
+  "limits": "The test does not predict divergence of every individual input. Multistep denominators are mathematical integers.",
+  "public_theorems": 47,
+  "roots": [
+    [
+      "Reach.readStability",
+      {
+        "M1": [
+          "Reach.readStability",
+          "Reach.iffGuard",
+          "Reach.criterion",
+          "Reach.envelope"
+        ],
+        "M4": [
+          "Reach.readStability",
+          "Reach.iffGuard"
+        ],
+        "M5": [
+          "Reach.readStability",
+          "Reach.exactTrack",
+          "Reach.guardWord"
+        ],
+        "M6": [
+          "Reach.readStability",
+          "Reach.exactExtend"
+        ]
+      }
+    ],
+    [
+      "Reach.readBound",
+      {
+        "M1": [
+          "Reach.readBound",
+          "Reach.bound",
+          "Reach.iffGuard",
+          "Reach.criterion",
+          "Reach.envelope"
+        ],
+        "M4": [
+          "Reach.readBound",
+          "Reach.bound"
+        ],
+        "M5": [
+          "Reach.readBound",
+          "Reach.exactTrack",
+          "Reach.guardWord"
+        ],
+        "M6": [
+          "Reach.readBound",
+          "Reach.exactTrack"
+        ]
+      }
+    ],
+    [
+      "Reach.readLoss",
+      {
+        "M1": [
+          "Reach.readLoss",
+          "Reach.unstable",
+          "Reach.alternating",
+          "Reach.eigen"
+        ],
+        "M4": [
+          "Reach.readLoss",
+          "Reach.unstable"
+        ],
+        "M5": [
+          "Reach.readLoss",
+          "Reach.exactWire",
+          "Reach.extend",
+          "Reach.sample",
+          "Reach.centerWord"
+        ],
+        "M6": [
+          "Reach.readLoss",
+          "Reach.exactWire"
+        ]
+      }
+    ]
+  ],
+  "source_sha256": "c14bcc3a08e0cc89a68a4152ed76b0b109b16618df943fd4a8abbfd7d471fa8a",
+  "subjects": {
+    "proof/Reach.lean": "c14bcc3a08e0cc89a68a4152ed76b0b109b16618df943fd4a8abbfd7d471fa8a"
+  },
+  "version": "1"
+}

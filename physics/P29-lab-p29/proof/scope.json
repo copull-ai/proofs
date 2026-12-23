@@ -1,0 +1,230 @@
+{
+  "all_constants": 233,
+  "assertions": [
+    "Exchange the order of two factors and track the characteristic polynomial through refactorization.",
+    "Use the open quotient-difference update with five positive initial values x,y,z,u,v. Choose the orientation at each step."
+  ],
+  "axioms": [],
+  "criteria": {
+    "M1": [
+      "Toda.pivots",
+      "Toda.backward",
+      "Toda.factored",
+      "Toda.exchanged",
+      "Toda.covariance",
+      "Toda.refactor",
+      "Toda.lax",
+      "Toda.shiftPoly",
+      "Toda.exchangePoly",
+      "Toda.reversal",
+      "Toda.conservation",
+      "Toda.oneStep",
+      "Toda.expand",
+      "Toda.homogeneous"
+    ],
+    "M2": [
+      "Toda.unique",
+      "Toda.singular",
+      "Toda.mixed",
+      "Toda.regular",
+      "Toda.returnStep"
+    ],
+    "M3": [
+      "Toda.advance"
+    ],
+    "M4": [
+      "Toda.qdAt",
+      "Toda.laxAt",
+      "Toda.conservedAt",
+      "Toda.interiorAt",
+      "Toda.polynomialAt",
+      "Toda.reverseAt"
+    ],
+    "M5": [
+      "Toda.pivotWord",
+      "Toda.edgeWord",
+      "Toda.bondWord"
+    ],
+    "M6": [
+      "Toda.pivotRule",
+      "Toda.edgeRule",
+      "Toda.bondRule",
+      "Toda.pivotExact",
+      "Toda.edgeExact",
+      "Toda.bondExact",
+      "Toda.gatherLaw",
+      "Toda.pairLaw",
+      "Toda.pivotLift",
+      "Toda.edgeLift",
+      "Toda.bondLift",
+      "Toda.sweepExact",
+      "Toda.wordsExact"
+    ],
+    "M7": [
+      "Toda.readQD",
+      "Toda.readLax",
+      "Toda.readSpectrum",
+      "Toda.readPhysical",
+      "Toda.readPolynomial",
+      "Toda.readReverse"
+    ]
+  },
+  "gate_sha256": "2cfabd3cde42f406cdd2f2fe50861451228059834106862427531f00fb14a53a",
+  "independent_review": true,
+  "lean": "4.36.0",
+  "level": "formal",
+  "limits": "The spectrum alone cannot distinguish orientations. Singular pivots and general continuous-time systems are excluded.",
+  "public_theorems": 104,
+  "roots": [
+    [
+      "Toda.readQD",
+      {
+        "M1": [
+          "Toda.readQD",
+          "Toda.qdAt",
+          "Toda.pivots"
+        ],
+        "M4": [
+          "Toda.readQD",
+          "Toda.qdAt"
+        ],
+        "M5": [
+          "Toda.readQD",
+          "Toda.wordsExact",
+          "Toda.bond",
+          "Toda.bondWord"
+        ],
+        "M6": [
+          "Toda.readQD",
+          "Toda.wordsExact"
+        ]
+      }
+    ],
+    [
+      "Toda.readLax",
+      {
+        "M1": [
+          "Toda.readLax",
+          "Toda.laxAt",
+          "Toda.lax"
+        ],
+        "M4": [
+          "Toda.readLax",
+          "Toda.laxAt"
+        ],
+        "M5": [
+          "Toda.readLax",
+          "Toda.wordsExact",
+          "Toda.bond",
+          "Toda.bondWord"
+        ],
+        "M6": [
+          "Toda.readLax",
+          "Toda.wordsExact"
+        ]
+      }
+    ],
+    [
+      "Toda.readSpectrum",
+      {
+        "M1": [
+          "Toda.readSpectrum",
+          "Toda.conservedAt",
+          "Toda.oneStep"
+        ],
+        "M4": [
+          "Toda.readSpectrum",
+          "Toda.conservedAt"
+        ],
+        "M5": [
+          "Toda.readSpectrum",
+          "Toda.wordsExact",
+          "Toda.bond",
+          "Toda.bondWord"
+        ],
+        "M6": [
+          "Toda.readSpectrum",
+          "Toda.wordsExact"
+        ]
+      }
+    ],
+    [
+      "Toda.readPhysical",
+      {
+        "M1": [
+          "Toda.readPhysical",
+          "Toda.conservedAt",
+          "Toda.oneStep"
+        ],
+        "M4": [
+          "Toda.readPhysical",
+          "Toda.conservedAt"
+        ],
+        "M5": [
+          "Toda.readPhysical",
+          "Toda.wordsExact",
+          "Toda.bond",
+          "Toda.bondWord"
+        ],
+        "M6": [
+          "Toda.readPhysical",
+          "Toda.wordsExact"
+        ]
+      }
+    ],
+    [
+      "Toda.readPolynomial",
+      {
+        "M1": [
+          "Toda.readPolynomial",
+          "Toda.polynomialAt",
+          "Toda.expand"
+        ],
+        "M4": [
+          "Toda.readPolynomial",
+          "Toda.polynomialAt"
+        ],
+        "M5": [
+          "Toda.readPolynomial",
+          "Toda.wordsExact",
+          "Toda.bond",
+          "Toda.bondWord"
+        ],
+        "M6": [
+          "Toda.readPolynomial",
+          "Toda.wordsExact"
+        ]
+      }
+    ],
+    [
+      "Toda.readReverse",
+      {
+        "M1": [
+          "Toda.readReverse",
+          "Toda.reverseAt",
+          "Toda.returnStep",
+          "Toda.backward"
+        ],
+        "M4": [
+          "Toda.readReverse",
+          "Toda.reverseAt"
+        ],
+        "M5": [
+          "Toda.readReverse",
+          "Toda.sweep",
+          "Toda.bond",
+          "Toda.bondWord"
+        ],
+        "M6": [
+          "Toda.readReverse",
+          "Toda.sweepExact"
+        ]
+      }
+    ]
+  ],
+  "source_sha256": "ec76d67bba2aa2478dce51d1a3f485f9cb0c330c9ddaf60d42f8d48319110a07",
+  "subjects": {
+    "proof/Toda.lean": "ec76d67bba2aa2478dce51d1a3f485f9cb0c330c9ddaf60d42f8d48319110a07"
+  },
+  "version": "1"
+}

@@ -1,0 +1,168 @@
+{
+  "c_sha256": "e8e46121f4d6d5034db2718bd4542effe403cf6febbb3da860f3de9ce4eac60d",
+  "compiled": {
+    "O0": {
+      "asan_ubsan": true,
+      "disassembly_sha256": "050e861146c44bbe668afec1a11968583276035f8be904e8c6927a7af34ff875",
+      "elf_sha256": "8a7fe854e79270c08bbc087a23ef8d437c89aca729bb5c2af1b97fa6fcee9994",
+      "frames": {
+        "lesson_c61_vietaFirstWord": {
+          "bytes": 48,
+          "chain": [
+            "lesson_c61_vietaFirstWord"
+          ]
+        },
+        "lesson_c61_vietaReverseWord": {
+          "bytes": 40,
+          "chain": [
+            "lesson_c61_vietaReverseWord"
+          ]
+        },
+        "lesson_c61_vietaSecondWord": {
+          "bytes": 40,
+          "chain": [
+            "lesson_c61_vietaSecondWord"
+          ]
+        }
+      },
+      "rom": 138,
+      "sections": {
+        ".comment": 45,
+        ".note.gnu.property": 32,
+        ".text": 138
+      },
+      "stack": 48,
+      "tests": 26395
+    },
+    "O2": {
+      "asan_ubsan": true,
+      "disassembly_sha256": "f5c7c4c54e963eff6f7cb3d4bbc5ce44e065ee4e61cbfc05ef3e1c6d17ac7cfd",
+      "elf_sha256": "6a53160d3947dd262915eb37f290f924d723119712b524dd607d3eb5acc286e5",
+      "frames": {
+        "lesson_c61_vietaFirstWord": {
+          "bytes": 8,
+          "chain": [
+            "lesson_c61_vietaFirstWord"
+          ]
+        },
+        "lesson_c61_vietaReverseWord": {
+          "bytes": 8,
+          "chain": [
+            "lesson_c61_vietaReverseWord"
+          ]
+        },
+        "lesson_c61_vietaSecondWord": {
+          "bytes": 8,
+          "chain": [
+            "lesson_c61_vietaSecondWord"
+          ]
+        }
+      },
+      "rom": 63,
+      "sections": {
+        ".comment": 45,
+        ".note.gnu.property": 32,
+        ".text": 63
+      },
+      "stack": 8,
+      "tests": 26395
+    },
+    "O3": {
+      "asan_ubsan": true,
+      "disassembly_sha256": "f5c7c4c54e963eff6f7cb3d4bbc5ce44e065ee4e61cbfc05ef3e1c6d17ac7cfd",
+      "elf_sha256": "6a53160d3947dd262915eb37f290f924d723119712b524dd607d3eb5acc286e5",
+      "frames": {
+        "lesson_c61_vietaFirstWord": {
+          "bytes": 8,
+          "chain": [
+            "lesson_c61_vietaFirstWord"
+          ]
+        },
+        "lesson_c61_vietaReverseWord": {
+          "bytes": 8,
+          "chain": [
+            "lesson_c61_vietaReverseWord"
+          ]
+        },
+        "lesson_c61_vietaSecondWord": {
+          "bytes": 8,
+          "chain": [
+            "lesson_c61_vietaSecondWord"
+          ]
+        }
+      },
+      "rom": 63,
+      "sections": {
+        ".comment": 45,
+        ".note.gnu.property": 32,
+        ".text": 63
+      },
+      "stack": 8,
+      "tests": 26395
+    },
+    "Os": {
+      "asan_ubsan": true,
+      "disassembly_sha256": "519cd8604e0420d5413e37360717041901bd0b8bfd61c1f3d0a8c4a131b6075b",
+      "elf_sha256": "b80d40ae1de19c79cef2d5f50204ec0e5ccc0b0e56d3b43234c083e8c29d9966",
+      "frames": {
+        "lesson_c61_vietaFirstWord": {
+          "bytes": 8,
+          "chain": [
+            "lesson_c61_vietaFirstWord"
+          ]
+        },
+        "lesson_c61_vietaReverseWord": {
+          "bytes": 8,
+          "chain": [
+            "lesson_c61_vietaReverseWord"
+          ]
+        },
+        "lesson_c61_vietaSecondWord": {
+          "bytes": 8,
+          "chain": [
+            "lesson_c61_vietaSecondWord"
+          ]
+        }
+      },
+      "rom": 52,
+      "sections": {
+        ".comment": 45,
+        ".note.gnu.property": 32,
+        ".text": 52
+      },
+      "stack": 8,
+      "tests": 26395
+    }
+  },
+  "flags": [
+    "-ffreestanding",
+    "-std=c99",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-fno-builtin",
+    "-fno-ipa-icf",
+    "-fno-stack-protector",
+    "-fno-jump-tables",
+    "-fno-asynchronous-unwind-tables",
+    "-fstack-usage",
+    "-mno-red-zone",
+    "-include",
+    "api.h",
+    "-c",
+    "unit.c",
+    "-o",
+    "unit.o"
+  ],
+  "gcc": "13.3.0",
+  "measure": "Whole text and constant storage. Largest call path, including return address. No interrupts or hardware timing.",
+  "reference_sha256": "c6cf62c9aa63184577c5270e7f688293981b37cff86bcd5e5f7ed61601fc668b",
+  "samples_sha256": {
+    "C61_vietaFirstWord.dat": "73eeb9fd3918f1b6cf3ebb28b29271c897f5307f26eab916ec73f94d25df5c12",
+    "C61_vietaReverseWord.dat": "d4237928e2e5f69bb47d6be905d8153983d343d3dbdfb6d73dfc6a3dde1e3e62",
+    "C61_vietaSecondWord.dat": "051c00f8297325ea00405507fd6638656daf0c9061a207294f720c022a219f10"
+  },
+  "target": "x86_64-linux-gnu",
+  "version": "1",
+  "worksheet": "M28"
+}

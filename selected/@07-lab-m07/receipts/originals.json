@@ -1,0 +1,49 @@
+{
+  "all_constants": 762,
+  "axioms": [],
+  "gate_rerun": false,
+  "images": [
+    {
+      "archive_id": 2042,
+      "constants": 762,
+      "entries": {
+        "active": {
+          "constants": 762,
+          "depending": 0,
+          "image": "2a969757a490acf7c1efc125765603e9808337581ff64f3391f25747b4179406",
+          "theorems": 360
+        },
+        "priority": {
+          "constants": 762,
+          "depending": 0,
+          "image": "cb43d259087bb136176a8000344a2c506567a177915a6f2e55ba70fd9193ab99",
+          "theorems": 360
+        }
+      },
+      "name": "proof/B57.lean",
+      "receipt": "a98ab293ff6c3787244ea2e42c8ec1c2f1e31689a484ed80383154a47cba2de9",
+      "roots": [
+        "PrimeLedger.two_way",
+        "PrimeLedger.recovery_certificate",
+        "PrimeLedger.allocation_frontier",
+        "PrimeLedger.exact_at_time"
+      ],
+      "slots": [
+        7
+      ],
+      "source": "218043106b9722142fd4feaeaa5c738447c71173745f4efbd7d83d57d872d909",
+      "tag": "B57"
+    }
+  ],
+  "imports": 0,
+  "lean": "4.36.0",
+  "number": 7,
+  "readback": "a753f9c3ba65b2fe49733dfeabb215bc187315514f0db2ce01f7dc8f695ec117",
+  "schema": "trism-originals/1",
+  "signal": {
+    "line": 2950,
+    "tag": "B57",
+    "theorem": "two_way"
+  },
+  "source_table": "039a1b9698b29aaef03e6cc961763bb308e7ed21b6ff99a3a9d26950823c91ad"
+}

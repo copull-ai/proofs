@@ -1,0 +1,29 @@
+{
+  "abi": {
+    "l_Coupling_inertiaWord": "trism_fsi_inertia",
+    "l_Coupling_loadWord": "trism_fsi_load",
+    "l_Coupling_resultantWord": "trism_fsi_resultant",
+    "l_Coupling_springWord": "trism_fsi_spring"
+  },
+  "author_sha256": "420573187fcdeb86e94e20490b173dbafafdb8d1588c834099b12704477c7ce7",
+  "closure": 716,
+  "comparisons": 33685504,
+  "constants_with_extra_axioms": 0,
+  "controls": 9,
+  "exclusions": [
+    "The size ratio bound applies only to kernels.c compiled for the reviewed profiles. No hardware time bound.",
+    "Unoptimized generated C is a separate profile. No size bound for this build."
+  ],
+  "exhaustive_per_entry": true,
+  "implementation_sha256": "c299364b6d2c7555af72bf791a901fbaac6905c0a5def560d9ab8975e814196e",
+  "joint_routes": 5,
+  "module_declarations": 256,
+  "oracle_sha256": "c155f406eca8d67f8d37a7e6bef391c1b313089c524c88685b8e1607de51c517",
+  "prepared_sha256": "eef37e5be0a8c073255839ff98c4ef2e1be6fd6df45497f6a2a5e0ebb167df8f",
+  "public_theorems": 106,
+  "rejections": 18,
+  "reviewer_sha256": "493cc562c290c2636870f73083dea5c3eab18ff708f7084d0896c656e2f354f7",
+  "source_sha256": "3046577cb2fa94da420d5adceb49a77dbf134a76778df2bda0f9a28cc0d5e3c3",
+  "unmodified_c_sha256": "d8747c6ab350eaa80a79b6771cf6864279cf2aad786ccee10a227c9bc9b1ed2c",
+  "version": "1"
+}

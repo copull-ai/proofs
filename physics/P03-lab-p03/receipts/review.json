@@ -1,0 +1,28 @@
+{
+  "abi": {
+    "l_CycleHodge_pickWord": "trism_hodge_pick",
+    "l_CycleHodge_pressureWord": "trism_hodge_pressure",
+    "l_CycleHodge_projectWord": "trism_hodge_project"
+  },
+  "author_sha256": "08e3ef43e386d941614213ce35e02e89af63024a4938c1141faa4d847e50fe10",
+  "closure": 496,
+  "comparisons": 33619968,
+  "constants_with_extra_axioms": 0,
+  "controls": 8,
+  "exclusions": [
+    "Optimized generated code and the independent release C99 are different builds.",
+    "Unoptimized generated C can exceed the reference size budget. Its resource limits are not asserted here."
+  ],
+  "exhaustive_per_entry": true,
+  "implementation_sha256": "b6fcbd260bba7250e89fcc741cfc08c032f4936328b2f44f1aa009a97725fbc9",
+  "joint_routes": 4,
+  "module_declarations": 83,
+  "oracle_sha256": "0a23e9532440e511c6fd5c56b067b7a504e1e5d9f0a7bc60a457f99f7fa052f3",
+  "prepared_sha256": "da1a48b38f8f36318894d50bda05f6ef0ca47f34fc4b10a6b88131feaf0634ae",
+  "public_theorems": 39,
+  "rejections": 16,
+  "reviewer_sha256": "351f544b16750e8d9545a305bcdc937f013a598f34bcf42bcc55aeefdf9d0b06",
+  "source_sha256": "d3f9127822ebeee7e49aa0aecf18fb4564f5e4b9e15830ac21c3b29aad0f4db5",
+  "unmodified_c_sha256": "b36d013a18470e489aff9d26f037b0d91bf63f8c513c3de67ad299491a64b008",
+  "version": "1"
+}

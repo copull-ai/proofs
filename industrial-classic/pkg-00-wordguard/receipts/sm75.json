@@ -1,0 +1,101 @@
+{
+  "builds_per_case": 2,
+  "checks": {
+    "choose": {
+      "adapter_sha256": "19458ec22bc52761c00a9ef48de4ddc5a3b11e5b14741c0c24c09810a37063cc",
+      "artifact_sha256": {
+        "kernel.cu": "dfad73cc0d116b978951bc69b60c25d2cf5112c00ef31f062bc7f91e8dd1865e",
+        "kernel.cubin": "7850a41238e526c978ccc0f17335d749c0c39ed98c72e2bfbfb05926105de10a",
+        "kernel.ptx": "063131cafa6ce99469ed43cc508fe73f067215d6c14814e8fac3cf2bc5b47a2c",
+        "kernel.sass": "02f033b1ef9aebed11040bc0c023460968e02610e7463f7b5befdf11623f361d"
+      },
+      "image_bytes": 3240,
+      "machine_instruction_sites": 24,
+      "ptx_execution": {
+        "distinct_executed_paths": 1,
+        "executed_lanes": 2432,
+        "launch_width": 32,
+        "logical_rows": 2401,
+        "longest": 30,
+        "padded_lanes": 31,
+        "shortest": 30,
+        "vectors_sha256": "82a627f83bfb0933afec4619cd3347811e11be2da00d7a4d690a6e9aa6a7bd66",
+        "words_sha256": "347a7fccf37f441f1b9941b11e8387e617897825acb27e504bebd4e5c2a2424d"
+      },
+      "record_sha256": "e449d82a969b70b333467c3c7bbdeb6dbebd5fee4a56f9409474c54a3a8ac5c2",
+      "registers": 12,
+      "spill_load_bytes": 0,
+      "spill_store_bytes": 0,
+      "stack_frame_bytes": 0
+    },
+    "erase": {
+      "adapter_sha256": "fba75b5258820e3bb73eaec146c46e5f29296d1e5521ae65c2471b5a454f0aeb",
+      "artifact_sha256": {
+        "kernel.cu": "d59492ea3685b15463cbf4e6e55e9ef6f93ec698830adfa0403a6a5175b85067",
+        "kernel.cubin": "acd56fce487b23e529ab3fa425cad08432f198248b9a44068aa62d0c9731607d",
+        "kernel.ptx": "e2f549074d0dfdfe00d8b53afcc716636803fcd34705c60ff85eb87aa3f46fc1",
+        "kernel.sass": "692b06925b9987b20758905bb31c7d8087576e2e6b0246c9dfe6bfce7a8a1809"
+      },
+      "image_bytes": 3112,
+      "machine_instruction_sites": 16,
+      "ptx_execution": {
+        "distinct_executed_paths": 1,
+        "executed_lanes": 2432,
+        "launch_width": 32,
+        "logical_rows": 2401,
+        "longest": 11,
+        "padded_lanes": 31,
+        "shortest": 11,
+        "vectors_sha256": "f045fe8ac0d26174e20be7f822c65af5dd7685ac4e3c9ebadf78db73096eddac",
+        "words_sha256": "857d4c00c5bc7ad54d965ea4db4707de902aa4afcb00f5e22351a45b1b02457d"
+      },
+      "record_sha256": "4938252f8c12bed4e599478b9e1ad5a8ad4df16d746ff71df5d90007f5c9ecc3",
+      "registers": 8,
+      "spill_load_bytes": 0,
+      "spill_store_bytes": 0,
+      "stack_frame_bytes": 0
+    },
+    "mask": {
+      "adapter_sha256": "e571c5c5c8e48fbc475f9ef3bd9e1c3cf8f33e82c1e2dac8c4e6dfc1c577d40b",
+      "artifact_sha256": {
+        "kernel.cu": "9ec9a48ac802b7279998e5eefb98191c0cc3bf5d3e322077cedd28ca5ddb4a5c",
+        "kernel.cubin": "b43dcc6ca794f45f01bb0307460a17f2df73df4a1acdcba6f6599c3cb77aca7a",
+        "kernel.ptx": "466d40994b1b8bbc8bc9acdc79ec3ae434da035c8d0a0cdbc1422297f3440ab0",
+        "kernel.sass": "d53928c4245f71fef2da7a000c181a19c1dcc799ff5f792470ff1b1c97cf743a"
+      },
+      "image_bytes": 3240,
+      "machine_instruction_sites": 24,
+      "ptx_execution": {
+        "distinct_executed_paths": 1,
+        "executed_lanes": 2432,
+        "launch_width": 32,
+        "logical_rows": 2401,
+        "longest": 25,
+        "padded_lanes": 31,
+        "shortest": 25,
+        "vectors_sha256": "e64b1bdbc343f7ec45772431ba49a1fe86b22fbf5b1cf6ef318d04e783a479ef",
+        "words_sha256": "c2135953e36f79605b01317683d96511a5c990afc601cbdeceb469bec553d77b"
+      },
+      "record_sha256": "0e0a9184da5c0d2f5374948326cc53ccf9a09c4b08a08fedd20bacd16dee861b",
+      "registers": 12,
+      "spill_load_bytes": 0,
+      "spill_store_bytes": 0,
+      "stack_frame_bytes": 0
+    }
+  },
+  "compiler": "NVCC 13.0.88 -O3",
+  "grid": [
+    0,
+    1,
+    65535,
+    65536,
+    2147483647,
+    2147483648,
+    4294967295
+  ],
+  "hardware_runs": 0,
+  "limits": "An integer PTX interpreter checks the sample lanes. The machine image is inspected statically. Device execution and timing are outside the test.",
+  "method": "The three scalar C99 definitions receive device annotations and a four-argument caller. Source bodies are identical. Each caller is built twice and the PTX, cubin and disassembly are compared byte for byte.",
+  "source_sha256": "e5e8dfdfb6b50b092c2722f3008b63c798ca97fffae008f3cceff5e6775df48f",
+  "target": "sm_75"
+}

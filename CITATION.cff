@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+type: software
+message: "Please cite the edition you used with its version and archive digest."
+title: "Zero-axiom proof crystals"
+authors:
+  - family-names: "Yamaguchi"
+    given-names: "Natsuki"
+url: "https://copull.ai"
+keywords:
+  - "Lean 4.36.0"
+  - "formal proof"
+  - "axioms = []"

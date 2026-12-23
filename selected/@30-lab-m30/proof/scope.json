@@ -1,0 +1,23 @@
+{
+  "all_constants": 573,
+  "assertions": [
+    "The saved image counts cover every constant of the paired original Lean sources.",
+    "Read a difference with two moduli and distinguish the zero represented by the largest word.",
+    "The moduli are 2 to the power 64 and one less than that."
+  ],
+  "axioms": [],
+  "independent_review": false,
+  "lean": "4.36.0",
+  "level": "archival",
+  "limits": "Only a residue of a difference is observed. The pair of inputs is not identifiable. The Lean result concerns each original module. The separate C99 experiment has finite comparisons only.",
+  "original_count": 1,
+  "originals": "d344dff99343e1d9dc9ea9cfd07736587e2d5e73c95fec798c81f126e8090ed6",
+  "subjects": {
+    "proof/Argument.md": "607b08bdb94739d54e598ac0f49e3cf0782060b34781b572d3a500e972d070d8",
+    "proof/C64.lean": "d62cdff1ff747f8ab434cff54b07932dc1a260e8c41d629beb002b59792520be",
+    "receipts/originals.json": "d344dff99343e1d9dc9ea9cfd07736587e2d5e73c95fec798c81f126e8090ed6",
+    "src/kernels.c": "3fc8691ab690faf37c2e6e49ed75598f86f1c28bba0490b61a415dcf9bc1853a",
+    "src/oracle.py": "7c329464e3fb08934a1d1bc83397c6097a3c302a4c29510f727d555a6e1e5362"
+  },
+  "version": "1"
+}

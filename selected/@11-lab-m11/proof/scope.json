@@ -1,0 +1,23 @@
+{
+  "all_constants": 530,
+  "assertions": [
+    "The saved image counts cover every constant of the paired original Lean sources.",
+    "Reduce two words to seven classes and trace a weighted sum with coefficient four.",
+    "Representatives run from 0 to 6. Inputs are unsigned 64-bit words."
+  ],
+  "axioms": [],
+  "independent_review": false,
+  "lean": "4.36.0",
+  "level": "archival",
+  "limits": "Wrapping an intermediate to one word first can change the result. The Lean result concerns each original module. The separate C99 experiment has finite comparisons only.",
+  "original_count": 1,
+  "originals": "ba2997140166d72ace893dd5d711dcd3205f02f7979529927e6043585528e990",
+  "subjects": {
+    "proof/Argument.md": "b2de327087980d8ed4c153a1e7db1e8fdf51ee8c39ed634c8f37098ad20fc1d4",
+    "proof/B52.lean": "6508d12c5096e3314be572555fa057bdb5f5e19a4e52fdfa199d9734b2f58798",
+    "receipts/originals.json": "ba2997140166d72ace893dd5d711dcd3205f02f7979529927e6043585528e990",
+    "src/kernels.c": "9c0a83b7cfc53d9d91e1de2507e39aee2a1b5801d0e4b05c566cd9b4f52523a4",
+    "src/oracle.py": "e928b9a09140788647d896cb52ae4e747a18b7f7626b6c0237b9e356451790cf"
+  },
+  "version": "1"
+}

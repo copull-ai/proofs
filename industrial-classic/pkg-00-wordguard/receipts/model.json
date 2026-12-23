@@ -1,0 +1,26 @@
+{
+  "generated_c_sha256": "6bf69ff9c4931b74263cc9417f65b61d141f65fd4388e9ba6f9e5101c752ba11",
+  "image_sha256": "5d0fc8edb5e0c4d8eb536c79d22093dbb3d8477567905bea98f9258473ea6ee7",
+  "lean": "4.36.0",
+  "limits": "This is an author preflight record. The independently written language implementations have separate evidence. The model describes values and makes no claim about physical storage, timing or the compiler.",
+  "preflight_sha256": "04bf5c1f90d16ae46c5a23a39dc1949ae3f49fd289b9ce9d5496260288852e6f",
+  "preliminary_checks": {
+    "closure_declarations": 358,
+    "constants_with_axioms": 0,
+    "module_constants": 34,
+    "mutation_record_sha256": "5110708c67d966ccbd913bd16d5d32a90e63098366068eada8447664a64beadb",
+    "permitted_axioms": [],
+    "positive_controls": 9,
+    "public_theorems": 16,
+    "rejected_unit_perturbations": 18
+  },
+  "preparation_sha256": "e0797029c19fcd7e802232d66551812a4c462b3edebc59774a022eb9a81b89ec",
+  "scope": "Preparation of a separate mathematical model of return values and finite prefixes.",
+  "source_sha256": "e50fba2bcf1b572c1488679bddc34ef48c088e7a8cf899f2392d69f26fc454b5",
+  "statements": [
+    "Equal words yield 0xffffffff as a mask. Other pairs yield zero. Equality selects x and inequality selects y. The erase value is zero.",
+    "For each natural prefix length, every matched pair preserves x. The first mismatch selects y for all later prefixes.",
+    "The observed result equals x exactly when all compared pairs match or x equals y.",
+    "For each index i and prefix length n, the value model replaces the original word by zero when i is less than n. Other indices retain their original value."
+  ]
+}

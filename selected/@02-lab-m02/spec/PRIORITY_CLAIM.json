@@ -1,0 +1,155 @@
+{
+  "abstract": {
+    "de": "Die Abbildung prüft eine Operation für alle 65.536 Zwei-Byte-Eingaben. Dieselben Programme liegen im ZIP unter src/wasm. Die C99-Übung ist separat. Der Beweis steht im Lean-Original.",
+    "en": "The figure tests one operation on all 65,536 two-byte inputs. The same programs are under src/wasm in the ZIP. The C99 exercise is separate. The theorem is proved in the Lean source.",
+    "ja": "図では原本から選んだ演算を、2バイトの入力65,536通りで確かめます。ZIPの src/wasm に図と同じ計算が入っています。C99の演習は別の計算です。主定理の証明はLean原本をご覧ください。"
+  },
+  "antecedent": {
+    "archive_id": 148,
+    "constants": 6,
+    "name": "Crystal_FormalConj_Erdos493.lean",
+    "position": 2,
+    "signature": {
+      "declaration": "theorem erdos_493 :\n    ∃ k : Nat, ∃ N : Int, ∀ n : Int, N ≤ n → ∃ a : Fin k → Int,\n      (∀ i, 2 ≤ a i) ∧ ((List.ofFn a).foldr (· * ·) 1) - (List.ofFn a).sum = n",
+      "line": 21,
+      "name": "Erdos493.erdos_493",
+      "type": "∃ k N,\n  ∀ (n : Int),\n    N ≤ n →\n      ∃ a,\n        (∀ (i : Fin k), 2 ≤ a i) ∧ List.foldr (fun x1 x2 => x1 * x2) 1 (List.ofFn a) - (List.ofFn a).sum = n"
+    },
+    "source_sha256": "f3d57e4569870fcb196e56daf24778e36ec652f69bb2472ec680eef3f67fdc90"
+  },
+  "author": "Natsuki Yamaguchi",
+  "axioms": [],
+  "benchmark_completion": null,
+  "boundary": {
+    "de": "Der Existenzsatz gilt über ganzen Zahlen. Für Maschinenwörter gelten zusätzliche Schranken.",
+    "en": "The existence theorem uses integers. Machine representations have additional bounds.",
+    "ja": "整数上の存在証明です。固定幅の演算で同じ構成を使える範囲には別の条件があります。"
+  },
+  "certificates": [],
+  "constants": 620,
+  "context": "Google DeepMind · Formal Conjectures",
+  "demo": {
+    "call": "direct(x,y)",
+    "contract": {
+      "de": "Es gelten nichtnegative ganze Zahlen und eine strikte obere Schranke.",
+      "en": "Use nonnegative integers and a strict upper test.",
+      "ja": "演習では非負整数の値を上限で打ち切り、さらに1増やしても上限に届かないかを判定します。"
+    },
+    "encoding": "u32le",
+    "entry": "demo",
+    "exercise": {
+      "de": "Ein Schritt unter der Obergrenze",
+      "en": "One step below a ceiling",
+      "ja": "長方形の二辺から整数を組み立てる"
+    },
+    "exercise_c99_sha256": "f3bce0604f1aca285ede0cec9ce87017766fab1ead87f5e077044afb11918931",
+    "function_sha256": "791e119bced6436614bdc348f60f3d9dce34be006110d04129e6c4f11595507b",
+    "generated_c_sha256": "bf874859f0e772fecb7f65ed0502ef70e5ddc37e2647d53ad479f6ec85e3f55e",
+    "input": "0 <= i < 65536, x = i & 255, y = i >> 8",
+    "inputs": 65536,
+    "operator": "Erdos493.Layout.direct",
+    "output_table_sha256": "3d80aa8407c683ae639f77f3b1039928cddc42527098e9d69098984af26f011e",
+    "readout": "x + 1 < y",
+    "source_sha256": "ce2301edf3ddaa6ced108b8fc77a960ae8713c6808e64232a35534f94db8f901",
+    "tag": "R71",
+    "wasm_sha256": "626b4ac9f7825a9148aef25cb823068d8b3f93950d192e371410b15a44c7b5ae",
+    "wgsl_sha256": "ac6bdc8b2725ba27d57ecf859affec5135627be0fec83c2d342808e99a7725f4"
+  },
+  "deposit": null,
+  "external_timestamp": null,
+  "first_in_world": null,
+  "headline": {
+    "de": "Jede nichtnegative ganze Zahl als Produkt minus Summe",
+    "en": "Every nonnegative integer as product minus sum",
+    "ja": "積と和の差で、すべての非負整数を作る"
+  },
+  "historical_gate_rerun": false,
+  "id": "lab-m02",
+  "imports": 0,
+  "lean": "4.36.0",
+  "library_status": null,
+  "original_export_attested": false,
+  "position": 2,
+  "prepared": "2026-12-22",
+  "result": {
+    "de": "Zwei Zahlen genügen. Für 2 und n + 2 ist die Differenz aus Produkt und Summe genau n, auch für n = 0.",
+    "en": "Two integers suffice. Choose 2 and n + 2. Their product exceeds their sum by exactly n, including n = 0.",
+    "ja": "積から和を引いて指定した数を作るのに、2以上の整数が2個あれば十分です。2と n＋2 を選べば差は n になります。"
+  },
+  "schema": "frontier-proof/1",
+  "series": {
+    "de": "30 ausgewählte Beweise",
+    "en": "Selected 30 Frontier Proofs",
+    "ja": "厳選30特別証明"
+  },
+  "sources": [
+    {
+      "axioms": [],
+      "commit": "bc1838399055c1cdd6a63dfed3e6ce0741e4d2ed",
+      "commit_utc": "2026-12-13T17:23:57.000000Z",
+      "constants": 620,
+      "export_ndjson_sha256": null,
+      "filename": "proof/R71.lean",
+      "imports": 0,
+      "lean": "4.36.0",
+      "public_theorems": 313,
+      "readback": {
+        "bytes": 4775277,
+        "export_ndjson_sha256": "aa1d1ce4e3ed9b54cb09b33261a191197d60633c7ae5fb945da5da91d29bda32",
+        "image_sha256": "dc9a3a18d8d1e3591ead5a32cc37bd8df03e898af379d2c5ef68919a59818edb",
+        "leanexport_sha256": "8298d4412a1f8986b5dbfd1d9925211778d8d320fc47b72040c8fdfdd5b603d5",
+        "module": "Stock",
+        "public_list_sha256": "b0cb5107b3566e36b0cffa5524a617173acaf3fd247b11f7fb5c9a5ad25a1e85",
+        "utc": "2026-12-22T06:32:35.812307Z"
+      },
+      "readback_time_basis": "local re-export from Stock.olean (UTC)",
+      "receipt_sha256": "ce8381f2fa9660519c8f748d81a6042af42e79b2a31bc143d3cf7a842bf550b9",
+      "receipt_time_basis": "local receipt file mtime (UTC)",
+      "receipt_write_utc": "2026-12-13T17:05:03.989938Z",
+      "signatures": [
+        {
+          "declaration": "theorem original_goal :\n    ∃ k : Nat, ∃ N : Int, ∀ n : Int, N ≤ n → ∃ a : Fin k → Int,\n      (∀ i, 2 ≤ a i) ∧ ((List.ofFn a).foldr (· * ·) 1) - (List.ofFn a).sum = n",
+          "line": 1193,
+          "name": "Erdos493.Layout.original_goal",
+          "type": "∃ k N,\n  ∀ (n : Int),\n    N ≤ n →\n      ∃ a,\n        (∀ (i : Fin k), 2 ≤ a i) ∧ List.foldr (fun x1 x2 => x1 * x2) 1 (List.ofFn a) - (List.ofFn a).sum = n"
+        },
+        {
+          "declaration": "theorem two_ports_suffice (n : Int) (hn : 0 ≤ n) : ∃ f, Evaluates f n",
+          "line": 1188,
+          "name": "Erdos493.Layout.two_ports_suffice",
+          "type": "∀ (n : Int), 0 ≤ n → ∃ f, Erdos493.Layout.Evaluates f n"
+        }
+      ],
+      "slots": [
+        2
+      ],
+      "source_measurement_image_sha256": "affe6a0b3c8f3386cc87a06e8e5054f0efdb02aede832cec224c5f13b9f71b4d",
+      "source_measurement_sha256": "c6eae5c291fbcbce7943bf6fada7f03729c01b279c043924867d3efb265040b0",
+      "source_sha256": "ce2301edf3ddaa6ced108b8fc77a960ae8713c6808e64232a35534f94db8f901",
+      "swhid": "swh:1:cnt:9c48f719177722ea05f66b07c58c5e4e82d99dfb",
+      "tag": "R71"
+    }
+  ],
+  "tier": "III",
+  "tier_note": {
+    "de": "Die Kategorien ordnen den Inhalt ein. Weltpriorität, aktueller Problemstatus und Aufnahme in externe Bibliotheken sind nicht geprüft.",
+    "en": "Tiers describe the mathematics. World priority, current open status and external library coverage have not been established.",
+    "ja": "区分は研究テーマを表します。世界初かどうか、現在の未解決状況、外部ライブラリへの収録状況は判定していません。"
+  },
+  "tier_title": {
+    "de": "Benchmark-Studien",
+    "en": "Benchmark studies",
+    "ja": "ベンチマークの検証"
+  },
+  "timestamp": {
+    "de": "UTC ist die lokale Änderungszeit der Belegdatei. Der Beleg enthält keinen Exporthash. Der Wert stammt aus einer späteren Auslesung eines separaten Moduls derselben Quelle. Keine externe Beglaubigung oder Hinterlegung.",
+    "en": "UTC is the local receipt file’s modification time. The old receipt contains no export hash. The digest comes from a separate saved module of the same source, read later. No external timestamp or deposit is asserted.",
+    "ja": "UTCは手元の受領書の更新日時です。旧受領書に出力ハッシュの記録はありません。掲載値は同じ原本に由来する別の保存モジュールを再読して得たものです。外部の時刻認証・登録は受けていません。"
+  },
+  "title": {
+    "de": "Erdős #493 · Produkt minus Summe",
+    "en": "Erdős #493 · Product minus sum",
+    "ja": "Erdős #493 · 積と和の差"
+  },
+  "version": "1.2.0"
+}

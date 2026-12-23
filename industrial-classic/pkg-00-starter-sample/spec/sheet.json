@@ -1,0 +1,79 @@
+{
+  "claims": [
+    "associated",
+    "avr-path",
+    "boundary",
+    "cpu-images",
+    "footprint",
+    "hardware",
+    "ptx",
+    "rtl-miter",
+    "sm-device",
+    "value-proof"
+  ],
+  "contract": {
+    "de": "Vorwert, Ziel, Anstiegs- und Abfallfreigabe in dieser Reihenfolge. Null sperrt. Bei beiden Freigaben entspricht die erste Ankunft am festen Ziel genau der anfänglichen absoluten Differenz in Aufrufen.",
+    "en": "Supply previous code, target, rise and fall permission in that order. Zero disables. With both directions enabled, a fixed target is first reached after exactly the initial absolute difference in calls.",
+    "ja": "前値、目標、上昇許可、下降許可の順。0は不許可。一定目標と両許可の下で到達に要する更新回数は初期差の絶対値。"
+  },
+  "domain": "setpoint tracking",
+  "editions": {
+    "c99": [
+      "src/c99/word.c",
+      "src/c99/word.h"
+    ],
+    "cpp20": [
+      "src/cpp20/ramp.hpp"
+    ],
+    "oracle": [
+      "src/test.py",
+      "src/oracle.py"
+    ],
+    "plc": [
+      "src/plc/ramp.st"
+    ],
+    "rtl": [
+      "src/rtl/word.v"
+    ],
+    "rust": [
+      "src/rust/ramp.rs"
+    ],
+    "simulation": [
+      "src/cpp20/rampstep.cpp",
+      "src/simulation/HOWTO.md",
+      "src/simulation/sf_trism_word.c"
+    ],
+    "wasm": [
+      "src/wasm/ramp.wasm",
+      "src/wasm/ramp.mjs",
+      "src/wasm/build.py"
+    ]
+  },
+  "id": "pkg-00-starter-sample",
+  "license": {
+    "document": "e8f156f00d67f5f206b0581b73b4e31233861811435d90bc54b805f080dd7cd3",
+    "draft": false,
+    "patent_grant": false
+  },
+  "limits": {
+    "de": "Zustand und Takt liegen beim Aufrufer. Regelstrecke, zeitliche Verzögerungen und Simulink-Host sind nicht geprüft.",
+    "en": "The caller holds the state and clock. The physical plant, scheduling delays and Simulink host are outside the checks.",
+    "ja": "前値と更新時刻は呼出し側で保持します。物理プラント、周期の遅れ、Simulinkホスト上の動作は検査対象外です。"
+  },
+  "name": {
+    "de": "Schrittbegrenzer für einen Zählschritt",
+    "en": "One-count rate limiter",
+    "ja": "1カウント刻みの変化率制限"
+  },
+  "revision": "1.0.2",
+  "schema": "trism-sheet/1",
+  "scope": "local-only",
+  "status": "sealed",
+  "summary": {
+    "de": "Ein Sollwert nähert sich dem Ziel je Aufruf um höchstens einen Zählschritt. Jede Richtung hat eine eigene Freigabe.",
+    "en": "Move a setpoint toward a target by at most one count per update. Each direction has its own enable.",
+    "ja": "目標の方向へ、更新ごとに最大1カウント進みます。上げ下げは個別に止められます。"
+  },
+  "tier": "free",
+  "units": "4 × uint32 → uint32, counts per update"
+}

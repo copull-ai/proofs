@@ -1,0 +1,229 @@
+{
+  "all_constants": 89,
+  "assertions": [
+    "Reconstruct the depth at a bed step and restore the missing pressure on each side.",
+    "Use a fixed bed, nonnegative depths from a common water level and initial rest. At each step take q>0 and impose the balances at rest. Inflow and outflow use the same coefficient on each face. Both sides use the same gravity factor."
+  ],
+  "axioms": [],
+  "criteria": {
+    "M1": [
+      "Lake.erode",
+      "Lake.restore"
+    ],
+    "M2": [
+      "Lake.wetIff",
+      "Lake.separated",
+      "Lake.missing",
+      "Lake.exampleStep"
+    ],
+    "M3": [
+      "Lake.advance",
+      "Lake.next"
+    ],
+    "M4": [
+      "Lake.standing",
+      "Lake.equilibrium",
+      "Lake.still",
+      "Lake.pool"
+    ],
+    "M5": [
+      "Lake.levelWord",
+      "Lake.crestWord",
+      "Lake.depthWord",
+      "Lake.fluxWord",
+      "Lake.sourceWord",
+      "Lake.forceWord"
+    ],
+    "M6": [
+      "Lake.levelEquation",
+      "Lake.crestEquation",
+      "Lake.depthEquation",
+      "Lake.fluxEquation",
+      "Lake.sourceEquation",
+      "Lake.forceEquation",
+      "Lake.exactLevel",
+      "Lake.exactCrest",
+      "Lake.exactDepth",
+      "Lake.exactFlux",
+      "Lake.exactSource",
+      "Lake.exactForce",
+      "Lake.exactPort",
+      "Lake.exactRouted"
+    ],
+    "M7": [
+      "Lake.levelRead",
+      "Lake.depthRead",
+      "Lake.fluxRead",
+      "Lake.sourceRead",
+      "Lake.forceRead",
+      "Lake.faceBalance"
+    ]
+  },
+  "gate_sha256": "df01a1d20b1b44035cb96a1782e8cbf8d300e979e2e889ef7482184de0471b37",
+  "independent_review": true,
+  "lean": "4.36.0",
+  "level": "formal",
+  "limits": "A dry peak can isolate two pools. Balanced faces alone do not imply one common water level.",
+  "public_theorems": 61,
+  "roots": [
+    [
+      "Lake.levelRead",
+      {
+        "M1": [
+          "Lake.levelRead",
+          "Lake.profileRead",
+          "Lake.still",
+          "Lake.flat",
+          "Lake.fill",
+          "Lake.shared",
+          "Lake.erode"
+        ],
+        "M4": [
+          "Lake.levelRead",
+          "Lake.profileRead",
+          "Lake.still"
+        ],
+        "M5": [
+          "Lake.levelRead",
+          "Lake.levelWord"
+        ],
+        "M6": [
+          "Lake.levelRead",
+          "Lake.exactLevel"
+        ]
+      }
+    ],
+    [
+      "Lake.depthRead",
+      {
+        "M1": [
+          "Lake.depthRead",
+          "Lake.fill",
+          "Lake.shared",
+          "Lake.erode"
+        ],
+        "M4": [
+          "Lake.depthRead",
+          "Lake.profileRead",
+          "Lake.still"
+        ],
+        "M5": [
+          "Lake.depthRead",
+          "Lake.crestWord"
+        ],
+        "M6": [
+          "Lake.depthRead",
+          "Lake.exactCrest"
+        ]
+      }
+    ],
+    [
+      "Lake.fluxRead",
+      {
+        "M1": [
+          "Lake.fluxRead",
+          "Lake.flat",
+          "Lake.fill",
+          "Lake.shared",
+          "Lake.erode"
+        ],
+        "M4": [
+          "Lake.fluxRead",
+          "Lake.profileRead",
+          "Lake.still"
+        ],
+        "M5": [
+          "Lake.fluxRead",
+          "Lake.depthWord"
+        ],
+        "M6": [
+          "Lake.fluxRead",
+          "Lake.exactDepth"
+        ]
+      }
+    ],
+    [
+      "Lake.sourceRead",
+      {
+        "M1": [
+          "Lake.sourceRead",
+          "Lake.profileRead",
+          "Lake.still",
+          "Lake.flat",
+          "Lake.fill",
+          "Lake.shared",
+          "Lake.erode"
+        ],
+        "M4": [
+          "Lake.sourceRead",
+          "Lake.profileRead",
+          "Lake.still"
+        ],
+        "M5": [
+          "Lake.sourceRead",
+          "Lake.depthWord"
+        ],
+        "M6": [
+          "Lake.sourceRead",
+          "Lake.exactDepth"
+        ]
+      }
+    ],
+    [
+      "Lake.forceRead",
+      {
+        "M1": [
+          "Lake.forceRead",
+          "Lake.standing",
+          "Lake.corrected",
+          "Lake.restore"
+        ],
+        "M4": [
+          "Lake.forceRead",
+          "Lake.standing"
+        ],
+        "M5": [
+          "Lake.forceRead",
+          "Lake.routed",
+          "Lake.depthWord"
+        ],
+        "M6": [
+          "Lake.forceRead",
+          "Lake.exactRouted"
+        ]
+      }
+    ],
+    [
+      "Lake.faceBalance",
+      {
+        "M1": [
+          "Lake.faceBalance",
+          "Lake.forceRead",
+          "Lake.standing",
+          "Lake.corrected",
+          "Lake.restore"
+        ],
+        "M4": [
+          "Lake.faceBalance",
+          "Lake.forceRead",
+          "Lake.standing"
+        ],
+        "M5": [
+          "Lake.faceBalance",
+          "Lake.routed",
+          "Lake.depthWord"
+        ],
+        "M6": [
+          "Lake.faceBalance",
+          "Lake.forceRead",
+          "Lake.exactRouted"
+        ]
+      }
+    ]
+  ],
+  "source_sha256": "3626f9024c6e5cdd8c4a46603e107a46a78df4eb9cef2e8fc3cccfd22f4a93e8",
+  "subjects": {
+    "proof/Lake.lean": "3626f9024c6e5cdd8c4a46603e107a46a78df4eb9cef2e8fc3cccfd22f4a93e8"
+  },
+  "version": "1"
+}

@@ -1,0 +1,12 @@
+{
+  "counts": {
+    "S61_flip": 1042,
+    "S61_same": 1068,
+    "S61_sum": 1068,
+    "S62_equal": 1068,
+    "S62_opp": 1042,
+    "S62_trit": 1042
+  },
+  "experiment_sha256": "c8d249723c34978df2de2a42632e0dca535c36d6b83730d7d3afe2888575844a",
+  "host": "C99"
+}

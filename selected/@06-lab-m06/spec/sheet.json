@@ -1,0 +1,55 @@
+{
+  "claims": [
+    "compiler",
+    "experiment",
+    "image-readback",
+    "reference"
+  ],
+  "contract": {
+    "de": "Vergleiche vor der Subtraktion. Beobachtungen sind nichtnegativ.",
+    "en": "Compare before subtracting. Observations must be nonnegative.",
+    "ja": "差は比較してから引きます。観測値は非負です。"
+  },
+  "domain": "Order and bounds",
+  "editions": {
+    "c99": [
+      "src/api/kernel.h",
+      "src/kernels.c"
+    ],
+    "python": [
+      "src/oracle.py",
+      "src/test.py"
+    ],
+    "wasm": [
+      "src/wasm/demo.wasm",
+      "src/wasm/demo.wgsl"
+    ]
+  },
+  "id": "lab-m06",
+  "license": {
+    "document": "1a0c9d3a57707de67706df10f8e410c0966a1b2c3df75818b6710a235a2b421a",
+    "draft": false,
+    "patent_grant": false
+  },
+  "limits": {
+    "de": "Die Folge und die Höhe eines Rückgangs sind so nicht rekonstruierbar.",
+    "en": "The aggregate does not recover the series or the loss.",
+    "ja": "集計から元の系列や下降量は復元できません。"
+  },
+  "name": {
+    "de": "Erdős #794 · Hypergraphen",
+    "en": "Erdős #794 · Harris hypergraph",
+    "ja": "Erdős #794 · ハイパーグラフ"
+  },
+  "revision": "1.2.0",
+  "schema": "trism-sheet/1",
+  "scope": "local-only",
+  "status": "tested",
+  "summary": {
+    "de": "28 verschiedene Tripel auf neun Knoten vermeiden sowohl drei Kanten auf vier als auch sieben Kanten auf fünf Knoten.",
+    "en": "Twenty-eight distinct triples on nine vertices avoid both three edges on four vertices and seven edges on five.",
+    "ja": "9頂点に28本の三つ組を配置しました。どの4頂点を選んでも内部の辺は高々2本、どの5頂点でも高々6本です。"
+  },
+  "tier": "research",
+  "units": "Unsigned word widths in bits. Arithmetic experiment with finite checks."
+}

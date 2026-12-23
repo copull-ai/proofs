@@ -1,0 +1,193 @@
+{
+  "c_sha256": "ed3954b669fec50dd8653ffe1dd69cb61dc0958f543677b1a3db91451dc9fdea",
+  "compiled": {
+    "O0": {
+      "asan_ubsan": true,
+      "disassembly_sha256": "93633bbfd4b1a27e0ab15479683b593b1d2ed7df2df8ef7f39a73af199ef672e",
+      "elf_sha256": "8b4b82f07012641b541136a741c298df451a2e9677b62dd5cd5625091906ceb9",
+      "frames": {
+        "lesson_b58_payload64": {
+          "bytes": 40,
+          "chain": [
+            "lesson_b58_payload64"
+          ]
+        },
+        "lesson_b58_spill64": {
+          "bytes": 32,
+          "chain": [
+            "lesson_b58_spill64"
+          ]
+        },
+        "lesson_b59_payload64": {
+          "bytes": 40,
+          "chain": [
+            "lesson_b59_payload64"
+          ]
+        },
+        "lesson_b59_reverse64": {
+          "bytes": 40,
+          "chain": [
+            "lesson_b59_reverse64"
+          ]
+        }
+      },
+      "rom": 165,
+      "sections": {
+        ".comment": 45,
+        ".note.gnu.property": 32,
+        ".text": 165
+      },
+      "stack": 40,
+      "tests": 21836
+    },
+    "O2": {
+      "asan_ubsan": true,
+      "disassembly_sha256": "2fa4fdaa659939b959dfcb27cf0714df337a75920993dcf61903364e0bafdab9",
+      "elf_sha256": "deff1b7376cfebd9a1b70ae2ae961f048f8dad10454130f60f081dd98d0f3c99",
+      "frames": {
+        "lesson_b58_payload64": {
+          "bytes": 8,
+          "chain": [
+            "lesson_b58_payload64"
+          ]
+        },
+        "lesson_b58_spill64": {
+          "bytes": 8,
+          "chain": [
+            "lesson_b58_spill64"
+          ]
+        },
+        "lesson_b59_payload64": {
+          "bytes": 8,
+          "chain": [
+            "lesson_b59_payload64"
+          ]
+        },
+        "lesson_b59_reverse64": {
+          "bytes": 8,
+          "chain": [
+            "lesson_b59_reverse64"
+          ]
+        }
+      },
+      "rom": 62,
+      "sections": {
+        ".comment": 45,
+        ".note.gnu.property": 32,
+        ".text": 62
+      },
+      "stack": 8,
+      "tests": 21836
+    },
+    "O3": {
+      "asan_ubsan": true,
+      "disassembly_sha256": "2fa4fdaa659939b959dfcb27cf0714df337a75920993dcf61903364e0bafdab9",
+      "elf_sha256": "deff1b7376cfebd9a1b70ae2ae961f048f8dad10454130f60f081dd98d0f3c99",
+      "frames": {
+        "lesson_b58_payload64": {
+          "bytes": 8,
+          "chain": [
+            "lesson_b58_payload64"
+          ]
+        },
+        "lesson_b58_spill64": {
+          "bytes": 8,
+          "chain": [
+            "lesson_b58_spill64"
+          ]
+        },
+        "lesson_b59_payload64": {
+          "bytes": 8,
+          "chain": [
+            "lesson_b59_payload64"
+          ]
+        },
+        "lesson_b59_reverse64": {
+          "bytes": 8,
+          "chain": [
+            "lesson_b59_reverse64"
+          ]
+        }
+      },
+      "rom": 62,
+      "sections": {
+        ".comment": 45,
+        ".note.gnu.property": 32,
+        ".text": 62
+      },
+      "stack": 8,
+      "tests": 21836
+    },
+    "Os": {
+      "asan_ubsan": true,
+      "disassembly_sha256": "d67c1f44acfecbf89966d23323aa861e473166f7008d6c1985779d8da7418963",
+      "elf_sha256": "0a2563f4021c6824cba777e578c60b76a944aaf060f5f55ace87c4c36d1f4978",
+      "frames": {
+        "lesson_b58_payload64": {
+          "bytes": 8,
+          "chain": [
+            "lesson_b58_payload64"
+          ]
+        },
+        "lesson_b58_spill64": {
+          "bytes": 8,
+          "chain": [
+            "lesson_b58_spill64"
+          ]
+        },
+        "lesson_b59_payload64": {
+          "bytes": 8,
+          "chain": [
+            "lesson_b59_payload64"
+          ]
+        },
+        "lesson_b59_reverse64": {
+          "bytes": 8,
+          "chain": [
+            "lesson_b59_reverse64"
+          ]
+        }
+      },
+      "rom": 51,
+      "sections": {
+        ".comment": 45,
+        ".note.gnu.property": 32,
+        ".text": 51
+      },
+      "stack": 8,
+      "tests": 21836
+    }
+  },
+  "flags": [
+    "-ffreestanding",
+    "-std=c99",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-fno-builtin",
+    "-fno-ipa-icf",
+    "-fno-stack-protector",
+    "-fno-jump-tables",
+    "-fno-asynchronous-unwind-tables",
+    "-fstack-usage",
+    "-mno-red-zone",
+    "-include",
+    "api.h",
+    "-c",
+    "unit.c",
+    "-o",
+    "unit.o"
+  ],
+  "gcc": "13.3.0",
+  "measure": "Whole text and constant storage. Largest call path, including return address. No interrupts or hardware timing.",
+  "reference_sha256": "518764aa52a9077fbe44574bd8757635d702c6fa39906705a5d76fe2044007d6",
+  "samples_sha256": {
+    "B58_payload64.dat": "0adb3350fe99e162c0b81e95c655f526c777427505030c447db5c3a12f1af15c",
+    "B58_spill64.dat": "0f43e4bc05a9799d95169d216848613530bc8d42f527876fbb7fdb75d9562b2e",
+    "B59_payload64.dat": "0adb3350fe99e162c0b81e95c655f526c777427505030c447db5c3a12f1af15c",
+    "B59_reverse64.dat": "234f503c7a3f44719b9511356a079f3de82582a2301a41c84d705e65b07173b8"
+  },
+  "target": "x86_64-linux-gnu",
+  "version": "1",
+  "worksheet": "M08"
+}

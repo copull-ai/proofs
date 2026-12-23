@@ -1,0 +1,168 @@
+{
+  "c_sha256": "e2466b7a1aa1de83ddaf96cb6afbe5c543b900ec02c93b736e206d5487299b2d",
+  "compiled": {
+    "O0": {
+      "asan_ubsan": true,
+      "disassembly_sha256": "064cf090da52a0dfd57d9fa82638ed649f3d50db0143dd14129cb6e49d86ea35",
+      "elf_sha256": "fc4f960065fc564052892e0602f5e4a3d143cd43aa09672ae5f7367a4c89efef",
+      "frames": {
+        "lesson_c66_lcmBothWord": {
+          "bytes": 32,
+          "chain": [
+            "lesson_c66_lcmBothWord"
+          ]
+        },
+        "lesson_c66_lcmEvenWord": {
+          "bytes": 24,
+          "chain": [
+            "lesson_c66_lcmEvenWord"
+          ]
+        },
+        "lesson_c66_lcmUpperWord": {
+          "bytes": 32,
+          "chain": [
+            "lesson_c66_lcmUpperWord"
+          ]
+        }
+      },
+      "rom": 121,
+      "sections": {
+        ".comment": 45,
+        ".note.gnu.property": 32,
+        ".text": 121
+      },
+      "stack": 32,
+      "tests": 78922
+    },
+    "O2": {
+      "asan_ubsan": true,
+      "disassembly_sha256": "c132cc19eb29d3e8672cb207a43005c2adce3fc8769fa6486de00627d4f0bffe",
+      "elf_sha256": "6afe731cb761e5594130bba7ec24f7b6fff4a662c742f687ccd7f9712d3da33b",
+      "frames": {
+        "lesson_c66_lcmBothWord": {
+          "bytes": 8,
+          "chain": [
+            "lesson_c66_lcmBothWord"
+          ]
+        },
+        "lesson_c66_lcmEvenWord": {
+          "bytes": 8,
+          "chain": [
+            "lesson_c66_lcmEvenWord"
+          ]
+        },
+        "lesson_c66_lcmUpperWord": {
+          "bytes": 8,
+          "chain": [
+            "lesson_c66_lcmUpperWord"
+          ]
+        }
+      },
+      "rom": 63,
+      "sections": {
+        ".comment": 45,
+        ".note.gnu.property": 32,
+        ".text": 63
+      },
+      "stack": 8,
+      "tests": 78922
+    },
+    "O3": {
+      "asan_ubsan": true,
+      "disassembly_sha256": "c132cc19eb29d3e8672cb207a43005c2adce3fc8769fa6486de00627d4f0bffe",
+      "elf_sha256": "6afe731cb761e5594130bba7ec24f7b6fff4a662c742f687ccd7f9712d3da33b",
+      "frames": {
+        "lesson_c66_lcmBothWord": {
+          "bytes": 8,
+          "chain": [
+            "lesson_c66_lcmBothWord"
+          ]
+        },
+        "lesson_c66_lcmEvenWord": {
+          "bytes": 8,
+          "chain": [
+            "lesson_c66_lcmEvenWord"
+          ]
+        },
+        "lesson_c66_lcmUpperWord": {
+          "bytes": 8,
+          "chain": [
+            "lesson_c66_lcmUpperWord"
+          ]
+        }
+      },
+      "rom": 63,
+      "sections": {
+        ".comment": 45,
+        ".note.gnu.property": 32,
+        ".text": 63
+      },
+      "stack": 8,
+      "tests": 78922
+    },
+    "Os": {
+      "asan_ubsan": true,
+      "disassembly_sha256": "a98a93bd2f54c9e3369d0f581d2f672c1fed611fb6488fbcf7cd1bd9ff73dd3d",
+      "elf_sha256": "aa3322215329b3d802d83680a481bdd7ca69e9d572a454c3f640c24e0bf6a6ea",
+      "frames": {
+        "lesson_c66_lcmBothWord": {
+          "bytes": 8,
+          "chain": [
+            "lesson_c66_lcmBothWord"
+          ]
+        },
+        "lesson_c66_lcmEvenWord": {
+          "bytes": 8,
+          "chain": [
+            "lesson_c66_lcmEvenWord"
+          ]
+        },
+        "lesson_c66_lcmUpperWord": {
+          "bytes": 8,
+          "chain": [
+            "lesson_c66_lcmUpperWord"
+          ]
+        }
+      },
+      "rom": 51,
+      "sections": {
+        ".comment": 45,
+        ".note.gnu.property": 32,
+        ".text": 51
+      },
+      "stack": 8,
+      "tests": 78922
+    }
+  },
+  "flags": [
+    "-ffreestanding",
+    "-std=c99",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-fno-builtin",
+    "-fno-ipa-icf",
+    "-fno-stack-protector",
+    "-fno-jump-tables",
+    "-fno-asynchronous-unwind-tables",
+    "-fstack-usage",
+    "-mno-red-zone",
+    "-include",
+    "api.h",
+    "-c",
+    "unit.c",
+    "-o",
+    "unit.o"
+  ],
+  "gcc": "13.3.0",
+  "measure": "Whole text and constant storage. Largest call path, including return address. No interrupts or hardware timing.",
+  "reference_sha256": "26c2f65d60f0baa0c898141243b88f9f8e5b8b2466d988b77f9fe1b70dc29201",
+  "samples_sha256": {
+    "C66_lcmBothWord.dat": "5326d8a11261a34141525ac037d234afe53c792cd9805366bd6e1f2150ac9ffc",
+    "C66_lcmEvenWord.dat": "38dc0858e892470c89dcad2273ea2827feb8bd3f5fa6408b34c4fe027fd74691",
+    "C66_lcmUpperWord.dat": "33a29af3e342fd13ffd1e8d0daa18b794ce88d683af44468eddf792a63912012"
+  },
+  "target": "x86_64-linux-gnu",
+  "version": "1",
+  "worksheet": "M09"
+}

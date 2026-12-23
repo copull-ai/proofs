@@ -1,0 +1,39 @@
+{
+  "archival_formal_runs": 0,
+  "entries": 3,
+  "key": "M12",
+  "mode": "unsigned values only",
+  "oracle": "f6b1ee4cbeb207b67a75769a00c844b1175d5b8bd21ac040d4dcc4b07ce7681a",
+  "rows": 143933,
+  "source": "ac42a074093a157fce84d7ee107c5923cb5361cde2d3aa47043bc9282b030698",
+  "tests": {
+    "S57_group": {
+      "bound": "PhaseWitness.group",
+      "count": 69648,
+      "inputs": "6f1b17bfdc0b8297035ec6b899586871b5c85c3410834abff903806451fbe630",
+      "results": "c94fee33d591307433c2c80a87c07465d642b614934642ceb648c54eb7dbefa7"
+    },
+    "S57_label": {
+      "bound": "PhaseWitness.label",
+      "count": 69648,
+      "inputs": "6f1b17bfdc0b8297035ec6b899586871b5c85c3410834abff903806451fbe630",
+      "results": "8a4b1a6686510b9610b5d5fb47c9614b9c3bea608631394f4b1d8f503b225434"
+    },
+    "S57_lift": {
+      "bound": "PhaseWitness.lift",
+      "count": 4637,
+      "inputs": "d50018ba0874229ab904d65fde9a7836f5f79991ea16568c77c0b895fe323da5",
+      "results": "ec3e833b905dc1aed1e8b4667328d597340a82a938c14c48de26177b882025e4"
+    }
+  },
+  "units": {
+    "S57": {
+      "card": "e650eed337851c3f587f19957b428de1ee7b69a7e6027cf87c130e73f351f653",
+      "constants": 373,
+      "origin": "d2dbbc862d34e67337b0c4a2a1c0f948ef1f922b0bae7bcd161c6423a56a677c",
+      "receipt": "08d6e91548c517b9d516ebabfe7e061e993fc4bcbe5783cd18b01d875a5ef879",
+      "source": "f977731ef8fb55ea699ee0f8973d0270270cd1bc2f950851e9647baff219e665",
+      "translation": "3b51b680586dd06b9fdb9f87da45ceb2f8a9b261eb5fd8e135e95de5861feef3"
+    }
+  }
+}

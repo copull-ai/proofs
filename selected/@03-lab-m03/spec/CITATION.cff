@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+type: software
+message: "Please cite the statement, source digest and version used in your work."
+title: "Erdős #619 · Diameter two · At most two hops without triangles"
+version: "1.2.0"
+authors:
+  - family-names: "Yamaguchi"
+    given-names: "Natsuki"
+identifiers:
+  - type: other
+    value: "swh:1:cnt:71b0d78101b085195a4f855f1a8ae78bc5518729"
+    description: "proof/B53.lean content identifier"
+  - type: other
+    value: "swh:1:cnt:13eaec70511b9c5624e81536bed04a5da5e65d26"
+    description: "proof/B54.lean content identifier"
+abstract: "PRIORITY & PROVENANCE SEAL\nGoogle DeepMind · Formal Conjectures\nTier III / Benchmark studies\nEvery finite simple triangle-free graph extends on the same vertices to a triangle-free graph in which any two vertices are at most two edges apart.\nThe meter-cost optimum separately assumes certified distances to the chosen observer under the given edge tariffs.\nTiers describe the mathematics. World priority, current open status and external library coverage have not been established.\nLean 4.36.0 / axioms = [] / 0 imports\nUTC is the local receipt file’s modification time. The old receipt contains no export hash. The digest comes from a separate saved module of the same source, read later. No external timestamp or deposit is asserted.\nproof/B53.lean\nSHA-256 f3083931083c7b2b5456766b88d0c8ec860c748f135fa0d72faa393a87ea041f\nswh:1:cnt:71b0d78101b085195a4f855f1a8ae78bc5518729\nReceipt 2026-12-13T14:06:37.825497Z / SHA-256 13b77754205a52c94809011240fb0154814695c104b967f82e8ab69df186cbae\nHistoric export.ndjson SHA-256 unavailable\nReference image SHA-256 c7c18bcd4554ce570b7dadc9bd4b068af9d91331362a4ff083e837ef92946157\nReadback image SHA-256 ce7472c4b9e45b8bf22a01032b394c9fe8559adcb98fe622d12f77849a47adb0\nSaved-image readback 2026-12-22T06:32:13.279502Z / export.ndjson SHA-256 c77bbf4cddb4570b6c875b73fa723318ef9ff093800e14c558f9019b2e5c72af\nTriangleFreeExtension.erdos_619_diameter\ntheorem erdos_619_diameter {n} (g : Graph n) (s : Simple g) (f : Free g) :\n    ∃ h, Simple h ∧ Free h ∧ Extends g h ∧ ∀ x y, Near h x y\nproof/B54.lean\nSHA-256 702135ea1cc0678e0dde0cb86bba305b54b848d9bc5c6de6c14091a782cdea62\nswh:1:cnt:13eaec70511b9c5624e81536bed04a5da5e65d26\nReceipt 2026-12-13T14:40:25.762479Z / SHA-256 b924596c213e749c34f451d9b818827772f865477785f31933926e46daf977d8\nHistoric export.ndjson SHA-256 unavailable\nReference image SHA-256 ffb34079456b7168ae1fa9f2a2d289732e7db8a81c7c10ceee66e81bb666071c\nReadback image SHA-256 7e6f4fb136187265f75b17ac697ae1d959060d34e6bdf65b069b296d99d05662\nSaved-image readback 2026-12-22T06:32:14.207494Z / export.ndjson SHA-256 6063228cb0d47b1933167d689a94e6fcdcda24e5ce0cd3c338885ba21282cb14\nSingleMeter.adaptive_optimum\ntheorem adaptive_optimum (dist : Distance g r w d) (budget : Nat) :\n    (∃ P, Solves g r P ∧ Within g r w P budget) ↔ cost d≤budget"
+keywords:
+  - "Lean 4.36.0"
+  - "formal proof"
+  - "axioms = []"
+  - "lab-m03"

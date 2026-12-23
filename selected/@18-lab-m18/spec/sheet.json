@@ -1,0 +1,55 @@
+{
+  "claims": [
+    "compiler",
+    "experiment",
+    "image-readback",
+    "reference"
+  ],
+  "contract": {
+    "de": "Gleiche Radien müssen positiv sein. Nur Code 1 bedeutet Kontakt.",
+    "en": "Equal radii must be positive. Only code 1 denotes contact.",
+    "ja": "半径の一致には両値が正であることを要求します。接触符号は1だけが真です。"
+  },
+  "domain": "Finite observations",
+  "editions": {
+    "c99": [
+      "src/api/kernel.h",
+      "src/kernels.c"
+    ],
+    "python": [
+      "src/oracle.py",
+      "src/test.py"
+    ],
+    "wasm": [
+      "src/wasm/demo.wasm",
+      "src/wasm/demo.wgsl"
+    ]
+  },
+  "id": "lab-m18",
+  "license": {
+    "document": "1a0c9d3a57707de67706df10f8e410c0966a1b2c3df75818b6710a235a2b421a",
+    "draft": false,
+    "patent_grant": false
+  },
+  "limits": {
+    "de": "Die geometrische Herleitung des Kontaktcodes gehört nicht zur Übung.",
+    "en": "A geometric derivation of the contact code is outside the exercise.",
+    "ja": "接触符号の幾何学的な導出は入力側の責任です。"
+  },
+  "name": {
+    "de": "Musin · Kusszahlen 12 und 24",
+    "en": "Musin · Kissing numbers 12, 24",
+    "ja": "Musin · 3次元と4次元の接吻数"
+  },
+  "revision": "1.2.0",
+  "schema": "trism-sheet/1",
+  "scope": "local-only",
+  "status": "tested",
+  "summary": {
+    "de": "Ganzzahlige Koordinaten bestätigen 12 Nachbarn in drei und 24 in vier Dimensionen. Innerhalb der Schalen berühren sich 24 beziehungsweise 96 Paare.",
+    "en": "Integer coordinates certify shells of 12 neighbours in three dimensions and 24 in four. Contacts within the shells number 24 and 96 respectively.",
+    "ja": "同じ半径で中心に接する球を、3次元で12個、4次元で24個置けることを整数座標で検査。周りの球どうしが接する組はそれぞれ24組、96組です。"
+  },
+  "tier": "research",
+  "units": "Unsigned word widths in bits. Arithmetic experiment with finite checks."
+}

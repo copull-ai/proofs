@@ -1,0 +1,56 @@
+{
+  "claims": [
+    "experiment",
+    "hardware",
+    "integer-check",
+    "model",
+    "mutants",
+    "value-proof"
+  ],
+  "contract": {
+    "de": "Starte in Ruhe mit festem Boden und nichtnegativen Tiefen aus einem gemeinsamen Wasserspiegel. Je Schritt gelten q>0 und die Ruhebilanzen. Zu- und Abfluss nutzen an jeder Fläche denselben Koeffizienten, beide Seiten denselben Schwerkraftfaktor.",
+    "en": "Use a fixed bed, nonnegative depths from a common water level and initial rest. At each step take q>0 and impose the balances at rest. Inflow and outflow use the same coefficient on each face. Both sides use the same gravity factor.",
+    "ja": "固定した底と共通水位から非負の水深を作り、静止状態から始めます。各段で q>0 とし、静止時の質量収支では各面の流入と流出に同じ係数を、運動量収支では左右に同じ重力係数を使います。"
+  },
+  "domain": "Conservation laws",
+  "editions": {
+    "c99": [
+      "src/api/kernel.h",
+      "src/kernels.c"
+    ],
+    "lean": [
+      "src/api.json"
+    ],
+    "python": [
+      "src/oracle.py",
+      "src/test.py"
+    ]
+  },
+  "id": "lab-p09",
+  "license": {
+    "document": "1a0c9d3a57707de67706df10f8e410c0966a1b2c3df75818b6710a235a2b421a",
+    "draft": false,
+    "patent_grant": false
+  },
+  "limits": {
+    "de": "Ein trockener Scheitel kann zwei Becken trennen. Aus dem Gleichgewicht aller Kanten folgt dann kein gemeinsamer Pegel.",
+    "en": "A dry peak can isolate two pools. Balanced faces alone do not imply one common water level.",
+    "ja": "乾いた頂点が二つの池を隔てる場合、全界面の釣り合いから共通水位は推定できません。"
+  },
+  "name": {
+    "de": "Ruhendes Wasser über einer Stufe",
+    "en": "A lake at rest over a step",
+    "ja": "段差を越える静水のつり合い"
+  },
+  "revision": "1.0.3",
+  "schema": "trism-sheet/1",
+  "scope": "local-only",
+  "status": "sealed",
+  "summary": {
+    "de": "Rekonstruiere die Tiefe an einer Stufe und ergänze den fehlenden Druck je Seite.",
+    "en": "Reconstruct the depth at a bed step and restore the missing pressure on each side.",
+    "ja": "底の高さで水深を切り下げ、失った静水圧を各セル側に戻します。"
+  },
+  "tier": "research",
+  "units": "Unsigned word widths in bits. See the interface for argument order."
+}

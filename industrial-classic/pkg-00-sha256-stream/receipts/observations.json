@@ -1,0 +1,538 @@
+{
+  "author_sha256": {
+    "cycles": "0298d576e40d993796386722ac2db6e023ceee07630b7ce1f287a0e4e99e2059",
+    "implementation": "c6c13f722d4af35e5c82eb7be08676b0bea08feb52b7745ac4be11232c92f904",
+    "proof": "ded3cd4163a48b85100873a28bdad4bcbdff0470590967eaf805ac1abd80df92",
+    "targets": "fd2dae512b59abbd8293e70b0bcd248d1202f3090bbd8107c5b33b27f202c476"
+  },
+  "avr8": {
+    "matched_pairs": 24,
+    "max_abs_delta_cycles": 0,
+    "metric": "For each matched input pair, subtract the simavr cycle count for seed 97 from that for seed 194. The byte at index i is (seed+i) mod 256. Length and split position are fixed within each pair.",
+    "records": [
+      {
+        "cut": 1,
+        "cycles_seed_194": 188470,
+        "cycles_seed_97": 188470,
+        "delta_cycles": 0,
+        "instruction_count_difference": 0,
+        "length": 3,
+        "optimization": "-Os",
+        "pc_trace_equal": true,
+        "sp_trace_equal": true
+      },
+      {
+        "cut": 32,
+        "cycles_seed_194": 189614,
+        "cycles_seed_97": 189614,
+        "delta_cycles": 0,
+        "instruction_count_difference": 0,
+        "length": 55,
+        "optimization": "-Os",
+        "pc_trace_equal": true,
+        "sp_trace_equal": true
+      },
+      {
+        "cut": 55,
+        "cycles_seed_194": 376355,
+        "cycles_seed_97": 376355,
+        "delta_cycles": 0,
+        "instruction_count_difference": 0,
+        "length": 56,
+        "optimization": "-Os",
+        "pc_trace_equal": true,
+        "sp_trace_equal": true
+      },
+      {
+        "cut": 31,
+        "cycles_seed_194": 376509,
+        "cycles_seed_97": 376509,
+        "delta_cycles": 0,
+        "instruction_count_difference": 0,
+        "length": 63,
+        "optimization": "-Os",
+        "pc_trace_equal": true,
+        "sp_trace_equal": true
+      },
+      {
+        "cut": 63,
+        "cycles_seed_194": 376520,
+        "cycles_seed_97": 376520,
+        "delta_cycles": 0,
+        "instruction_count_difference": 0,
+        "length": 64,
+        "optimization": "-Os",
+        "pc_trace_equal": true,
+        "sp_trace_equal": true
+      },
+      {
+        "cut": 64,
+        "cycles_seed_194": 376542,
+        "cycles_seed_97": 376542,
+        "delta_cycles": 0,
+        "instruction_count_difference": 0,
+        "length": 65,
+        "optimization": "-Os",
+        "pc_trace_equal": true,
+        "sp_trace_equal": true
+      },
+      {
+        "cut": 1,
+        "cycles_seed_194": 237170,
+        "cycles_seed_97": 237170,
+        "delta_cycles": 0,
+        "instruction_count_difference": 0,
+        "length": 3,
+        "optimization": "-O0",
+        "pc_trace_equal": true,
+        "sp_trace_equal": true
+      },
+      {
+        "cut": 32,
+        "cycles_seed_194": 241746,
+        "cycles_seed_97": 241746,
+        "delta_cycles": 0,
+        "instruction_count_difference": 0,
+        "length": 55,
+        "optimization": "-O0",
+        "pc_trace_equal": true,
+        "sp_trace_equal": true
+      },
+      {
+        "cut": 55,
+        "cycles_seed_194": 473835,
+        "cycles_seed_97": 473835,
+        "delta_cycles": 0,
+        "instruction_count_difference": 0,
+        "length": 56,
+        "optimization": "-O0",
+        "pc_trace_equal": true,
+        "sp_trace_equal": true
+      },
+      {
+        "cut": 31,
+        "cycles_seed_194": 474451,
+        "cycles_seed_97": 474451,
+        "delta_cycles": 0,
+        "instruction_count_difference": 0,
+        "length": 63,
+        "optimization": "-O0",
+        "pc_trace_equal": true,
+        "sp_trace_equal": true
+      },
+      {
+        "cut": 63,
+        "cycles_seed_194": 474528,
+        "cycles_seed_97": 474528,
+        "delta_cycles": 0,
+        "instruction_count_difference": 0,
+        "length": 64,
+        "optimization": "-O0",
+        "pc_trace_equal": true,
+        "sp_trace_equal": true
+      },
+      {
+        "cut": 64,
+        "cycles_seed_194": 474616,
+        "cycles_seed_97": 474616,
+        "delta_cycles": 0,
+        "instruction_count_difference": 0,
+        "length": 65,
+        "optimization": "-O0",
+        "pc_trace_equal": true,
+        "sp_trace_equal": true
+      },
+      {
+        "cut": 1,
+        "cycles_seed_194": 181222,
+        "cycles_seed_97": 181222,
+        "delta_cycles": 0,
+        "instruction_count_difference": 0,
+        "length": 3,
+        "optimization": "-O2",
+        "pc_trace_equal": true,
+        "sp_trace_equal": true
+      },
+      {
+        "cut": 32,
+        "cycles_seed_194": 182205,
+        "cycles_seed_97": 182205,
+        "delta_cycles": 0,
+        "instruction_count_difference": 0,
+        "length": 55,
+        "optimization": "-O2",
+        "pc_trace_equal": true,
+        "sp_trace_equal": true
+      },
+      {
+        "cut": 55,
+        "cycles_seed_194": 361780,
+        "cycles_seed_97": 361780,
+        "delta_cycles": 0,
+        "instruction_count_difference": 0,
+        "length": 56,
+        "optimization": "-O2",
+        "pc_trace_equal": true,
+        "sp_trace_equal": true
+      },
+      {
+        "cut": 31,
+        "cycles_seed_194": 361908,
+        "cycles_seed_97": 361908,
+        "delta_cycles": 0,
+        "instruction_count_difference": 0,
+        "length": 63,
+        "optimization": "-O2",
+        "pc_trace_equal": true,
+        "sp_trace_equal": true
+      },
+      {
+        "cut": 63,
+        "cycles_seed_194": 361906,
+        "cycles_seed_97": 361906,
+        "delta_cycles": 0,
+        "instruction_count_difference": 0,
+        "length": 64,
+        "optimization": "-O2",
+        "pc_trace_equal": true,
+        "sp_trace_equal": true
+      },
+      {
+        "cut": 64,
+        "cycles_seed_194": 361925,
+        "cycles_seed_97": 361925,
+        "delta_cycles": 0,
+        "instruction_count_difference": 0,
+        "length": 65,
+        "optimization": "-O2",
+        "pc_trace_equal": true,
+        "sp_trace_equal": true
+      },
+      {
+        "cut": 1,
+        "cycles_seed_194": 181256,
+        "cycles_seed_97": 181256,
+        "delta_cycles": 0,
+        "instruction_count_difference": 0,
+        "length": 3,
+        "optimization": "-O3",
+        "pc_trace_equal": true,
+        "sp_trace_equal": true
+      },
+      {
+        "cut": 32,
+        "cycles_seed_194": 182290,
+        "cycles_seed_97": 182290,
+        "delta_cycles": 0,
+        "instruction_count_difference": 0,
+        "length": 55,
+        "optimization": "-O3",
+        "pc_trace_equal": true,
+        "sp_trace_equal": true
+      },
+      {
+        "cut": 55,
+        "cycles_seed_194": 361898,
+        "cycles_seed_97": 361898,
+        "delta_cycles": 0,
+        "instruction_count_difference": 0,
+        "length": 56,
+        "optimization": "-O3",
+        "pc_trace_equal": true,
+        "sp_trace_equal": true
+      },
+      {
+        "cut": 31,
+        "cycles_seed_194": 362009,
+        "cycles_seed_97": 362009,
+        "delta_cycles": 0,
+        "instruction_count_difference": 0,
+        "length": 63,
+        "optimization": "-O3",
+        "pc_trace_equal": true,
+        "sp_trace_equal": true
+      },
+      {
+        "cut": 63,
+        "cycles_seed_194": 362002,
+        "cycles_seed_97": 362002,
+        "delta_cycles": 0,
+        "instruction_count_difference": 0,
+        "length": 64,
+        "optimization": "-O3",
+        "pc_trace_equal": true,
+        "sp_trace_equal": true
+      },
+      {
+        "cut": 64,
+        "cycles_seed_194": 362022,
+        "cycles_seed_97": 362022,
+        "delta_cycles": 0,
+        "instruction_count_difference": 0,
+        "length": 65,
+        "optimization": "-O3",
+        "pc_trace_equal": true,
+        "sp_trace_equal": true
+      }
+    ],
+    "review": {
+      "calls": 640,
+      "comparison": "Each flag used 132 standard calls with n=0..65 and seeds 97/194, plus 28 extended calls through 128 bytes with complementary inputs. Includes all 14 original standard length/cut/seed cases per flag. Each 32-byte result matched hashlib. LPM address, byte, multiplicity and three simulated cycles checked for every read.",
+      "constant_flash_bytes": 288,
+      "evidence_sha256": "92fb3f557c473f3e5b1e30def11f6d17d8960c66a639c321f76245eee1fb8acf",
+      "hardware_scope": "Direct ABI test images. Program address 0 contains data. Production firmware must supply its own reset vector and startup. Context 104 bytes. The test caller supplies a separate 32-byte destination. No bootloader, application, interrupt or hardware timing claim.",
+      "header_sha256": "09bab82d75a63483e091014d3fd557e44837be99940e4a1c46616feaccca99c5",
+      "linked": "All four standard ELF images independently reproduced byte-for-byte. SDK-only images linked without CRT or libgcc. Zero SDK imports, helpers, startup copies or static SRAM. Flash use includes 32 IV bytes and 256 round-table bytes.",
+      "matching_pc_sp_pairs": 316,
+      "nonempty_pairs": 316,
+      "original_cases": 56,
+      "probe_sha256": "fb883ad3653617130f9cc3f9df744a0da10b3be57457debd3b7e6d5778a74cdf",
+      "profiles": {
+        "-O0": {
+          "extended_sp_raw_bytes": 476,
+          "extended_sp_settled_bytes": 476,
+          "generic_static_sram_bytes": 288,
+          "probe_cycle_difference_vs_generic_min_max": [
+            2320,
+            4368
+          ],
+          "probe_flash_minus_generic_bytes": 50,
+          "sdk_cycles_65_cut64": 469199,
+          "sdk_flash_bytes": 3832,
+          "standard_cycles_65_cut64": 474616,
+          "standard_elf_sha256": "e2658e735a52a202a8ae2eef8e41720b124610c94e4949fc8cfa990bc4877aa3",
+          "standard_probe_total_flash_bytes": 4392,
+          "standard_sp_raw_bytes": 499,
+          "standard_sp_settled_bytes": 413
+        },
+        "-O2": {
+          "extended_sp_raw_bytes": 458,
+          "extended_sp_settled_bytes": 458,
+          "generic_static_sram_bytes": 288,
+          "probe_cycle_difference_vs_generic_min_max": [
+            -1374,
+            -658
+          ],
+          "probe_flash_minus_generic_bytes": -76,
+          "sdk_cycles_65_cut64": 360932,
+          "sdk_flash_bytes": 3266,
+          "standard_cycles_65_cut64": 361925,
+          "standard_elf_sha256": "711bc2042403285d45c91ae676e722caba73c0abf5c1c70dda12ddc0c2253aaa",
+          "standard_probe_total_flash_bytes": 3580,
+          "standard_sp_raw_bytes": 509,
+          "standard_sp_settled_bytes": 393
+        },
+        "-O3": {
+          "extended_sp_raw_bytes": 458,
+          "extended_sp_settled_bytes": 458,
+          "generic_static_sram_bytes": 256,
+          "probe_cycle_difference_vs_generic_min_max": [
+            6728,
+            13338
+          ],
+          "probe_flash_minus_generic_bytes": 182,
+          "sdk_cycles_65_cut64": 361029,
+          "sdk_flash_bytes": 3758,
+          "standard_cycles_65_cut64": 362022,
+          "standard_elf_sha256": "10e7835fe519fbd2e8136e63d0ebe612fbbe2aad153c38a090cddb9881abdd68",
+          "standard_probe_total_flash_bytes": 4072,
+          "standard_sp_raw_bytes": 507,
+          "standard_sp_settled_bytes": 393
+        },
+        "-Os": {
+          "extended_sp_raw_bytes": 456,
+          "extended_sp_settled_bytes": 456,
+          "generic_static_sram_bytes": 288,
+          "probe_cycle_difference_vs_generic_min_max": [
+            1224,
+            2376
+          ],
+          "probe_flash_minus_generic_bytes": 8,
+          "sdk_cycles_65_cut64": 375490,
+          "sdk_flash_bytes": 3248,
+          "standard_cycles_65_cut64": 376542,
+          "standard_elf_sha256": "ae90a06a0d9bb409b7315bafe0f41b4729bcdadab2f199c43a2ef0045d8323c7",
+          "standard_probe_total_flash_bytes": 3540,
+          "standard_sp_raw_bytes": 511,
+          "standard_sp_settled_bytes": 393
+        }
+      },
+      "result": "pass",
+      "scope": "Independent implementation-only compatibility check of the ATmega328P flash-table C99 stream. No proof, formal approval or silicon test.",
+      "source_check": "Unchanged header. Exact generic source after removing the guard, pgmspace include, two PROGMEM placements and two pgm_read_dword accesses. Host, ATmega328, ATmega128 and ATmega2560 builds rejected by guard.",
+      "source_sha256": "5785ef79344e4a3f7ceb9d6b1024f75df97113cba8bc6afe5dd8bb4d72ac87df",
+      "stack": "SP measured before every simulated instruction, including the two-byte return and caller. Settled excludes verified intermediate SPH/SPL updates. Peaks cover these cases only.",
+      "static_sram_bytes": 0,
+      "table_byte_reads": 229376,
+      "target": "ATmega328P, 32768 bytes flash, 2048 bytes SRAM, AVR GCC 7.3.0 with -fno-tree-forwprop, simavr.",
+      "timing": "Whole probe and SDK address ranges measured separately. Each nonempty pair holds n and cut fixed. PC/SP traces directly compared. Differences versus generic cover 14 original cases per flag, excluding startup. No uniform-time guarantee.",
+      "zero_cycle_delta_probe_pairs": 316,
+      "zero_cycle_delta_sdk_pairs": 316
+    },
+    "scope": "The standard test includes the caller and uses flash-resident tables on ATmega328P. Equal PC and SP traces for matched inputs. An independent simulation checked the probe and SDK interval separately. The shared cases are included, not additive. Timing on physical devices is unmeasured."
+  },
+  "count": {
+    "answers_sha256": "d75d20da2379047e942925a58b3b03befa8c75e4fc84651abbd7fa4572b5265c",
+    "cases": 60,
+    "receipt_sha256": "6f6d701d6bdd2dbbc4b3d7e2dd60dc1b2737aae011a29c7fb51320a39f7c57d9",
+    "rejected": 1,
+    "valid": 59
+  },
+  "hardware_runs": 0,
+  "host": {
+    "cases": 1661,
+    "different_messages": 413,
+    "expected_sha256": "06e3f70791fa2a31ae98112b0868ed56350e312f58868870b2cb244af50493f9",
+    "known_answers": [
+      {
+        "bytes": 0,
+        "digest_hex": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "bytes": 3,
+        "digest_hex": "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"
+      },
+      {
+        "bytes": 56,
+        "digest_hex": "248d6a61d20638b8e5c026930c3e6039a33ce45964ff2167f6ecedd419db06c1"
+      },
+      {
+        "bytes": 112,
+        "digest_hex": "cf5b16a778af8380036ce59e7b0492370b249b11e8f07a51afac45037afee9d1"
+      },
+      {
+        "bytes": 1000000,
+        "digest_hex": "cdc76e5c9914fb9281a1c7e284d73e67f1809a48a497200e046d39ccc7112cd0"
+      }
+    ],
+    "receipt_sha256": "83faffd1f8719c2a50208c095667fcfa19bde11e8e8fb33529e8cfba364f420f",
+    "updates": 45515
+  },
+  "kit": {
+    "src/avr8/sha256.c": "5785ef79344e4a3f7ceb9d6b1024f75df97113cba8bc6afe5dd8bb4d72ac87df",
+    "src/c99/sha256.c": "e9f9485bcb89b7fe8820f3b6d37d02c95be1205d99144909b16b9d97a46ff798",
+    "src/c99/sha256.h": "09bab82d75a63483e091014d3fd557e44837be99940e4a1c46616feaccca99c5",
+    "src/cpp20/sha256.hpp": "3d5e1e1c3bcc0847b2cfeeaa303b1d8fbc1412d10f0f0cac3c5ee4d4857680ae",
+    "src/plc/sha256.st": "dcaab7caa44e4ba02386461a952b515338830009ae3bb15da4a2af5f7c8c3de8",
+    "src/rtl/sha256.v": "8faf63f5d8e6d0a301a0ce6109aed0ec74ad4d2c9b2fe51d071869ab00fd7951",
+    "src/rust/sha256.rs": "e62859f6f2797cd16f3823cca0717bab64c1f577c67243e00c521a7f99719613",
+    "src/wasm/build.py": "2c30d3bb8f1a1cbe31f48f30f7b8fe89b4f289d4a1e7602a9a5dfc56244246f3",
+    "src/wasm/sha256.wasm": "26ebca9021d84e4ddc315c49fe43ffe4d04f13b740b95dffc205d572a4e47ecd",
+    "src/wasm/sha256.wgsl": "92c1bba6d8cbc5ce622290842cbd6a18e5c70b47d32388077a9fda3117a34fc0",
+    "src/wasm/wasm_bridge.c": "8a1bb5dd2ff46a3a7d4101199759dc8f708a6897bfc63ef538e7a687be2541da"
+  },
+  "scalar": {
+    "digest_inputs": "Length 0 through 138, then 501 and 4096. Byte i equals (97+i) modulo 256.",
+    "digests_per_build": 141,
+    "receipt_sha256": "0c4800075a9684e8d184c0110a7a7d54542e118440b40706f244b7ebfc6239a2",
+    "roots": 29,
+    "rows": 11566,
+    "word_answers_per_build": 335414
+  },
+  "source_sha256": "4e1bc2b10ff78020632b3c2244e104035a64aedb02c739ea1dd712d2dbe7e4f0",
+  "stream": {
+    "digest_hex": "678931b50d2d6d15c4d63b248238ccb8888cd792257378f328ec46dbded8b5c8",
+    "full_updates": 65536,
+    "message_bytes": 4294967353,
+    "receipt_sha256": "3b51974524db6b518a8c697b571e55a5cc0e50d73ec0c631a406e0a2f0850df5",
+    "rule": "Byte i is (17+73*i) modulo 256.",
+    "tail_bytes": 57,
+    "update_size": 65536
+  },
+  "synchronous": {
+    "conditions": "Enabled scans or rising edges after reset through the first asserted done. Send a byte whenever ready until all n bytes have transferred, then finish immediately when ready. Each block consumes 66 busy cycles for initialization, 64 rounds and commitment. The final eight length bytes are inserted in one scan. This counts logical events, not elapsed time.",
+    "derivation": "For B padded blocks the receiver accepts n bytes, inserts one marker and enough zero bytes to reach 64B minus 8 bytes, then injects the length in one scan. This costs 64B minus 7 scans. Each of the B blocks adds 66 busy scans.",
+    "examples": [
+      {
+        "blocks": 1,
+        "enabled_scans": 123,
+        "message_bytes": 0
+      },
+      {
+        "blocks": 1,
+        "enabled_scans": 123,
+        "message_bytes": 1
+      },
+      {
+        "blocks": 1,
+        "enabled_scans": 123,
+        "message_bytes": 3
+      },
+      {
+        "blocks": 1,
+        "enabled_scans": 123,
+        "message_bytes": 55
+      },
+      {
+        "blocks": 2,
+        "enabled_scans": 253,
+        "message_bytes": 56
+      },
+      {
+        "blocks": 2,
+        "enabled_scans": 253,
+        "message_bytes": 63
+      },
+      {
+        "blocks": 2,
+        "enabled_scans": 253,
+        "message_bytes": 64
+      },
+      {
+        "blocks": 2,
+        "enabled_scans": 253,
+        "message_bytes": 65
+      },
+      {
+        "blocks": 2,
+        "enabled_scans": 253,
+        "message_bytes": 119
+      },
+      {
+        "blocks": 3,
+        "enabled_scans": 383,
+        "message_bytes": 120
+      },
+      {
+        "blocks": 3,
+        "enabled_scans": 383,
+        "message_bytes": 127
+      },
+      {
+        "blocks": 3,
+        "enabled_scans": 383,
+        "message_bytes": 128
+      },
+      {
+        "blocks": 3,
+        "enabled_scans": 383,
+        "message_bytes": 129
+      },
+      {
+        "blocks": 4,
+        "enabled_scans": 513,
+        "message_bytes": 195
+      },
+      {
+        "blocks": 9,
+        "enabled_scans": 1163,
+        "message_bytes": 511
+      },
+      {
+        "blocks": 65,
+        "enabled_scans": 8443,
+        "message_bytes": 4096
+      }
+    ],
+    "formula": "130 * floor((n + 72) / 64) - 7",
+    "receipt_sha256": "851c89b486942a2d3d7ca6918209429380c30de49abda917d60118937eafe05c",
+    "scans_per_implementation": 63354,
+    "tested_cases": 198,
+    "tested_implementations": [
+      "Icarus source RTL",
+      "Icarus Yosys generic mapped netlist",
+      "MatIEC generated C"
+    ],
+    "tested_lengths": "0 through 195, 511 and 4096"
+  }
+}

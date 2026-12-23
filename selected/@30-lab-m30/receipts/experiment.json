@@ -1,0 +1,9 @@
+{
+  "counts": {
+    "C64_duoMinusWord": 1068,
+    "C64_duoPlusWord": 1068,
+    "C64_duoUpperWord": 1068
+  },
+  "experiment_sha256": "5bac0dcc5c1f374bf4777c405928e4bd3b71f100ae1fdcc456e4c7967a7eac35",
+  "host": "C99"
+}

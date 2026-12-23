@@ -1,0 +1,55 @@
+{
+  "claims": [
+    "compiler",
+    "experiment",
+    "image-readback",
+    "reference"
+  ],
+  "contract": {
+    "de": "Die Koordinaten sind nichtnegativ. Die Gewichte sind 28, 10 und 10, die Grenze ist 33501.",
+    "en": "Coordinates are nonnegative. The weights are 28, 10 and 10. The cap is 33501.",
+    "ja": "各座標は非負。重みは28、10、10、上限は33501です。"
+  },
+  "domain": "Discrete dynamics",
+  "editions": {
+    "c99": [
+      "src/api/kernel.h",
+      "src/kernels.c"
+    ],
+    "python": [
+      "src/oracle.py",
+      "src/test.py"
+    ],
+    "wasm": [
+      "src/wasm/demo.wasm",
+      "src/wasm/demo.wgsl"
+    ]
+  },
+  "id": "lab-m21",
+  "license": {
+    "document": "1a0c9d3a57707de67706df10f8e410c0966a1b2c3df75818b6710a235a2b421a",
+    "draft": false,
+    "patent_grant": false
+  },
+  "limits": {
+    "de": "Daraus folgt kein Einschluss der kontinuierlichen Lorenz-Bahn.",
+    "en": "This comparison gives no trajectory enclosure for a continuous Lorenz flow.",
+    "ja": "ローレンツ軌道や連続時間の誤差を保証しません。"
+  },
+  "name": {
+    "de": "Lorenz-System · Hyperbolische Kegel",
+    "en": "Lorenz · Hyperbolic cones",
+    "ja": "ローレンツ系 · 双曲錐"
+  },
+  "revision": "1.2.0",
+  "schema": "trism-sheet/1",
+  "scope": "local-only",
+  "status": "tested",
+  "summary": {
+    "de": "Im rationalen Modell mit Standardparametern erhält ein expliziter Euler-Schritt der Weite 1/q das Ellipsoid genau für q ≥ 38.472.",
+    "en": "For the rational model at the standard parameters, one explicit Euler step of size 1/q preserves the ellipsoid exactly when q ≥ 38,472.",
+    "ja": "標準パラメーターの有理数モデルで、陽的オイラー法の1ステップ後も楕円体内に留まる条件は q ≥ 38,472。刻み幅は 1/q です。"
+  },
+  "tier": "research",
+  "units": "Unsigned word widths in bits. Arithmetic experiment with finite checks."
+}

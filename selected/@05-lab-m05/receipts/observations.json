@@ -1,0 +1,71 @@
+{
+  "archival_formal_runs": 0,
+  "entries": 7,
+  "key": "M05",
+  "mode": "unsigned values only",
+  "oracle": "f1935effb7bf44d06fafe93e3c88b48aff02aedc78e7baefba7a71d804e75228",
+  "rows": 422525,
+  "source": "c837f6307151cc87d02339d4db5f9c3323a51108cab2b845c75e667842730738",
+  "tests": {
+    "C68_arcBaseWord": {
+      "bound": "PowerArc.arcBaseWord",
+      "count": 69648,
+      "inputs": "6f1b17bfdc0b8297035ec6b899586871b5c85c3410834abff903806451fbe630",
+      "results": "7c4bfd5303501633844ac0ed875f5c7a93c5e4c3cac1fe5edd8458ab97bb235d"
+    },
+    "C68_arcGoalWord": {
+      "bound": "PowerArc.arcGoalWord",
+      "count": 69648,
+      "inputs": "6f1b17bfdc0b8297035ec6b899586871b5c85c3410834abff903806451fbe630",
+      "results": "7460b63b8e2667296141b08a876166507fbaa6189d6d5f4c83b28e19b5b2a435"
+    },
+    "C68_arcLeftWord": {
+      "bound": "PowerArc.arcLeftWord",
+      "count": 69648,
+      "inputs": "6f1b17bfdc0b8297035ec6b899586871b5c85c3410834abff903806451fbe630",
+      "results": "14c927638de7f6a609e7c1f553e30a420317a421b31f91964f68ea19e904d76e"
+    },
+    "C68_arcRightWord": {
+      "bound": "PowerArc.arcRightWord",
+      "count": 69648,
+      "inputs": "6f1b17bfdc0b8297035ec6b899586871b5c85c3410834abff903806451fbe630",
+      "results": "c450cbc2436784cc13d691cd8ab4ffcc02f800c979a5afd6c65aa345544bbf62"
+    },
+    "C69_pairIndexWord": {
+      "bound": "PowerClassification.pairIndexWord",
+      "count": 69648,
+      "inputs": "6f1b17bfdc0b8297035ec6b899586871b5c85c3410834abff903806451fbe630",
+      "results": "97baf3ce98ef9cd1a0f1279c6839324e9417d1f4e1b610c30d60fb527a99cc24"
+    },
+    "C69_pairKeyWord": {
+      "bound": "PowerClassification.pairKeyWord",
+      "count": 4637,
+      "inputs": "d50018ba0874229ab904d65fde9a7836f5f79991ea16568c77c0b895fe323da5",
+      "results": "0a1cc76edcce60b0481b586219ec368d18fdcea095b693918cd0753ecf6964e5"
+    },
+    "C69_pairSwapWord": {
+      "bound": "PowerClassification.pairSwapWord",
+      "count": 69648,
+      "inputs": "6f1b17bfdc0b8297035ec6b899586871b5c85c3410834abff903806451fbe630",
+      "results": "74515affa5c29203545178235d9787ca68d9d73e92f7140e5e250104bda9aae6"
+    }
+  },
+  "units": {
+    "C68": {
+      "card": "fa0a6b5cbce513830c686cbb6217f4e3adf53080b285ca92045a85d0c350f2bc",
+      "constants": 562,
+      "origin": "f641b7fd2a3b780bf0fed43649b66c7f68f19aaf7ade8b590b02f0a2371fd919",
+      "receipt": "9bf3581209cd22e316427632c73de1ad4cd3f7504233791383decd9710a660f0",
+      "source": "fbc1565b6123280bfbdaf52a17b1629acc88fc5b7d0edd8ec15261ef4928707e",
+      "translation": "dad241f9bfff01d4afa53a903a0428238d62faf1f99e70719a0b5b70daf48296"
+    },
+    "C69": {
+      "card": "67089fbbf08ae9f6825b43575792ca5c7620ebc7d4ff2cd1f68f12b949aa070e",
+      "constants": 685,
+      "origin": "286696e448bf80f93fe6ab17766d45e168a780d95d7a405223a351d58184cc4e",
+      "receipt": "238f7b7bd6fb6465c57fac1b4c46901ebdc32d075f0afaee810796aa63a28e1d",
+      "source": "669fa7b217da8a8669c4c3d949cb0b490283801434945e4f1bb30f0b2bcb3439",
+      "translation": "33fa8bbb2d06136800eda8c73c06973fa37010b8a48b2f9b198e05bc148a8e6d"
+    }
+  }
+}

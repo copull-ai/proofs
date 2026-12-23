@@ -1,0 +1,39 @@
+{
+  "archival_formal_runs": 0,
+  "entries": 3,
+  "key": "M11",
+  "mode": "unsigned values only",
+  "oracle": "e928b9a09140788647d896cb52ae4e747a18b7f7626b6c0237b9e356451790cf",
+  "rows": 78922,
+  "source": "9c0a83b7cfc53d9d91e1de2507e39aee2a1b5801d0e4b05c566cd9b4f52523a4",
+  "tests": {
+    "B52_key64": {
+      "bound": "Rotor.key64",
+      "count": 69648,
+      "inputs": "6f1b17bfdc0b8297035ec6b899586871b5c85c3410834abff903806451fbe630",
+      "results": "38b0fa8d3ac1b13b9dcf12316724c0359ba9647f6cfbdfba7c0a643f7117c8ff"
+    },
+    "B52_op64": {
+      "bound": "Rotor.op64",
+      "count": 4637,
+      "inputs": "d50018ba0874229ab904d65fde9a7836f5f79991ea16568c77c0b895fe323da5",
+      "results": "c258d83b7855459b9014e3a26ca80656a15f22ea74d73e603d14454741452da2"
+    },
+    "B52_pull64": {
+      "bound": "Rotor.pull64",
+      "count": 4637,
+      "inputs": "d50018ba0874229ab904d65fde9a7836f5f79991ea16568c77c0b895fe323da5",
+      "results": "b9d7524287fa11e3a243756e6d4d473ae954fe201bb197fff63054882b486e9d"
+    }
+  },
+  "units": {
+    "B52": {
+      "card": "23b929de7a8dcea4dac609f6c83fb25742a89476adb9ec80bc59c6a0ba92beb2",
+      "constants": 530,
+      "origin": "cc0c5dcfbbb2549d46a5f5cbe209ac90e9ada910d0af137546c2f92e9cc73b8f",
+      "receipt": "f6b7e8e9e82268b55cfe0ae8e966961b67bd60e6266955714b8072180ee77e0c",
+      "source": "6508d12c5096e3314be572555fa057bdb5f5e19a4e52fdfa199d9734b2f58798",
+      "translation": "5e5b6f4dbcce621f33972c2d49529d31533a7a0ddc234b0a049c7856d2ea056e"
+    }
+  }
+}

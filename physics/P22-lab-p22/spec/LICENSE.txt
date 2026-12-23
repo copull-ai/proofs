@@ -1,0 +1,63 @@
+Package: lab-p22
+SPDX-License-Identifier: LicenseRef-NatsukiYamaguchi-Academic-NC-1.0
+
+Natsuki Yamaguchi Academic and Non-Commercial Evaluation License
+Version 1.0
+
+Copyright (c) 2026 Natsuki Yamaguchi
+
+1. Use permitted free of charge
+
+You may use, copy, run, study and modify this package, and share it inside
+your own institution, company or working group, for
+
+  (a) non-commercial personal or academic research and teaching,
+  (b) reproducing the recorded results and citing them in publications,
+  (c) checking the package on your own equipment and evaluating it in
+      prototypes, including inside a company.
+
+2. Use that requires a separate licence
+
+Commercial use beyond the evaluation allowed in section 1 requires a
+separate licence. This includes internal production use, use in products
+sold or shipped in series and services for third parties. This applies to
+derivatives too. Section 3 and any separate grants on individual files
+remain in effect. An alternative CC BY-NC 4.0 grant, where marked, covers
+only that file. The same evaluation terms apply to the code of the online
+exhibits identified with this licence.
+
+3. Redistribution
+
+You may pass on unchanged copies of the complete package together with this
+licence text. You may pass on changed versions for the purposes of section 1
+if you identify your changes and keep this licence text and the copyright
+notices.
+
+4. Citation
+
+When you publish results obtained with this package, state its title, its
+version and the SHA-256 digest of the archive you used, and identify any
+change to data or procedures. For an online exhibit without an archive,
+cite the exhibit, its URL, the access date and the version or file digest
+if available.
+
+5. No patent licence, no trademark licence
+
+This licence concerns copyright only. It grants no express or implied patent
+licence, and no right to use names or marks to suggest endorsement.
+
+6. No copyleft
+
+This package contains no code under a copyleft licence. This licence does not
+oblige you to publish your own source code.
+
+7. No warranty, liability
+
+The package is provided as is. Its statements hold only under the stated
+hypotheses and number ranges. No warranty of fitness for a particular purpose
+is given. You are responsible for integration, validation and any safety
+assessment. Nothing in this licence excludes liability that cannot be
+excluded by law, in particular liability for intent, gross negligence, fraud,
+injury to life, body or health, and statutory product liability. Where German
+law on gifts applies, sections 521, 523 and 524 of the German Civil Code
+(BGB) remain applicable.

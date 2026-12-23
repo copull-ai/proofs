@@ -1,0 +1,56 @@
+{
+  "claims": [
+    "experiment",
+    "hardware",
+    "integer-check",
+    "model",
+    "mutants",
+    "value-proof"
+  ],
+  "contract": {
+    "de": "Vorausgesetzt sind die diskreten Gradientengleichungen des kreisförmigen eingeschränkten Dreikörperproblems mit positivem Nenner und positiven Abständen. Im Beispiel liegen die Hauptkörper bei x=±24, die Winkelgeschwindigkeit ist 35 und jeder Kehrwert des Abstands hat den Faktor 2Gm=135475200.",
+    "en": "Assume the discrete gradient equations of the circular restricted three-body model with positive denominator and distances. The example uses primaries at x=±24, angular speed 35 and coefficients 2Gm=135475200 for each inverse-distance term.",
+    "ja": "円制限三体問題の離散勾配式、正の分母と正の距離を仮定します。例の主天体は x=±24、角速度35、逆距離項の係数は各 2Gm=135475200 です。"
+  },
+  "domain": "Mechanics",
+  "editions": {
+    "c99": [
+      "src/api/kernel.h",
+      "src/kernels.c"
+    ],
+    "lean": [
+      "src/api.json"
+    ],
+    "python": [
+      "src/oracle.py",
+      "src/test.py"
+    ]
+  },
+  "id": "lab-p20",
+  "license": {
+    "document": "1a0c9d3a57707de67706df10f8e410c0966a1b2c3df75818b6710a235a2b421a",
+    "draft": false,
+    "patent_grant": false
+  },
+  "limits": {
+    "de": "Der Anfangspunkt liegt im offenen Quader mit Halbbreiten 54,36,36. Die Randzone darf nicht übersprungen werden. Existenz und Eindeutigkeit des impliziten Schritts bleiben offen.",
+    "en": "Start strictly inside the box with half widths 54,36,36. A step must not jump over the boundary region. Existence and uniqueness of an implicit step are outside the claim.",
+    "ja": "位置の絶対値が (54,36,36) 未満の内部から始めます。この箱を飛び越すステップは除きます。陰的な解の存在や一意性は仮定からは得られません。"
+  },
+  "name": {
+    "de": "Jacobi-Niveau und einschließender Quader",
+    "en": "A Jacobi level and a trapping box",
+    "ja": "ヤコビ定数と三体の閉じ込め"
+  },
+  "revision": "1.0.3",
+  "schema": "trism-sheet/1",
+  "scope": "local-only",
+  "status": "sealed",
+  "summary": {
+    "de": "Die Bilanz im rotierenden System und die Schrittweite begrenzen die Bahn eines Probekörpers.",
+    "en": "Combine the rotating-frame energy balance with one-step displacement limits to bound a test body's path.",
+    "ja": "回転系のエネルギー収支と、一段の移動範囲の組合せで、小天体が越えられない領域を求めます。"
+  },
+  "tier": "research",
+  "units": "Unsigned word widths in bits. See the interface for argument order."
+}

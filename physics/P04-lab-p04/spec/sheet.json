@@ -1,0 +1,56 @@
+{
+  "claims": [
+    "experiment",
+    "hardware",
+    "integer-check",
+    "model",
+    "mutants",
+    "value-proof"
+  ],
+  "contract": {
+    "de": "W ist der größere Betrag eines gleichzeitig gemessenen Paars. Für alle ganzzahligen Zähler 0≤z≤qW+hW² gilt genau dann z≤2qW, wenn hW≤q. Auch Zähler, die keine Vielfachen von q sind, zählen mit.",
+    "en": "Let W be the larger of two simultaneous magnitudes. Every integer numerator 0≤z≤qW+hW² satisfies z≤2qW exactly when hW≤q. Include all z, even those indivisible by q.",
+    "ja": "同時に観測した二つの絶対値の最大を W とします。非負整数の分子 z≤qW+hW² のすべてで z≤2qW となる条件は hW≤q です。z は q の倍数に限りません。"
+  },
+  "domain": "Incompressible flow",
+  "editions": {
+    "c99": [
+      "src/api/kernel.h",
+      "src/kernels.c"
+    ],
+    "lean": [
+      "src/api.json"
+    ],
+    "python": [
+      "src/oracle.py",
+      "src/test.py"
+    ]
+  },
+  "id": "lab-p04",
+  "license": {
+    "document": "1a0c9d3a57707de67706df10f8e410c0966a1b2c3df75818b6710a235a2b421a",
+    "draft": false,
+    "patent_grant": false
+  },
+  "limits": {
+    "de": "Zwei Messpunkte müssen das räumliche Maximum nicht erfassen. Das Wachstum wird wie angegeben beschränkt vorausgesetzt. Über Singularitäten wird nicht entschieden.",
+    "en": "Two samples need not capture a spatial maximum. Growth is assumed bounded as stated. This test does not decide singularity formation.",
+    "ja": "二地点で空間全体の最大値を捕らえる保証はありません。成長上限は仮定です。流体の特異性は判定しません。"
+  },
+  "name": {
+    "de": "Verdopplungsschwelle der Wirbelstärke",
+    "en": "A one-step vorticity threshold",
+    "ja": "渦度の一歩先の倍化境界"
+  },
+  "revision": "1.0.3",
+  "schema": "trism-sheet/1",
+  "scope": "local-only",
+  "status": "sealed",
+  "summary": {
+    "de": "Aus zwei Messwerten ergibt sich, ob jeder zulässige Folgewert höchstens das Doppelte des aktuellen Maximums erreicht.",
+    "en": "Use two readings to determine whether every admissible next value stays within twice the current peak.",
+    "ja": "二つの観測値から、許された次の値がすべて現在の2倍以内に収まる条件を調べます。"
+  },
+  "tier": "research",
+  "units": "Unsigned word widths in bits. See the interface for argument order."
+}

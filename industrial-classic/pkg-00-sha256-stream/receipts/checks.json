@@ -1,0 +1,176 @@
+{
+  "id": "pkg-00-sha256-stream",
+  "observations": [
+    {
+      "accepted": true,
+      "basis": {
+        "receipts/images.json": "958b052b4204d734d3b89a1e79ad4941124996b0f40ec729ac4e88942d20bc96",
+        "src/avr8/sha256.c": "5785ef79344e4a3f7ceb9d6b1024f75df97113cba8bc6afe5dd8bb4d72ac87df",
+        "src/c99/sha256.h": "09bab82d75a63483e091014d3fd557e44837be99940e4a1c46616feaccca99c5"
+      },
+      "cases": 14,
+      "id": "avr8-digest",
+      "kind": "model",
+      "scope": "Whole digest samples on simulated ATmega328P with flash tables. The probe is included."
+    },
+    {
+      "accepted": true,
+      "basis": {
+        "receipts/images.json": "958b052b4204d734d3b89a1e79ad4941124996b0f40ec729ac4e88942d20bc96",
+        "src/c99/sha256.c": "e9f9485bcb89b7fe8820f3b6d37d02c95be1205d99144909b16b9d97a46ff798",
+        "src/c99/sha256.h": "09bab82d75a63483e091014d3fd557e44837be99940e4a1c46616feaccca99c5"
+      },
+      "cases": 14,
+      "id": "m0-digest",
+      "kind": "model",
+      "scope": "Whole digest results in a CPU model, no physical run. See images.json."
+    },
+    {
+      "accepted": true,
+      "basis": {
+        "receipts/images.json": "958b052b4204d734d3b89a1e79ad4941124996b0f40ec729ac4e88942d20bc96",
+        "src/c99/sha256.c": "e9f9485bcb89b7fe8820f3b6d37d02c95be1205d99144909b16b9d97a46ff798",
+        "src/c99/sha256.h": "09bab82d75a63483e091014d3fd557e44837be99940e4a1c46616feaccca99c5"
+      },
+      "cases": 14,
+      "id": "m4-digest",
+      "kind": "model",
+      "scope": "Whole digest results in a CPU model, no physical run. See images.json."
+    },
+    {
+      "accepted": true,
+      "basis": {
+        "receipts/images.json": "958b052b4204d734d3b89a1e79ad4941124996b0f40ec729ac4e88942d20bc96",
+        "src/c99/sha256.c": "e9f9485bcb89b7fe8820f3b6d37d02c95be1205d99144909b16b9d97a46ff798",
+        "src/c99/sha256.h": "09bab82d75a63483e091014d3fd557e44837be99940e4a1c46616feaccca99c5"
+      },
+      "cases": 14,
+      "id": "rv32im-digest",
+      "kind": "model",
+      "scope": "Whole digest results in a CPU model, no physical run. See images.json."
+    },
+    {
+      "accepted": true,
+      "basis": {
+        "receipts/images.json": "958b052b4204d734d3b89a1e79ad4941124996b0f40ec729ac4e88942d20bc96",
+        "src/c99/sha256.c": "e9f9485bcb89b7fe8820f3b6d37d02c95be1205d99144909b16b9d97a46ff798",
+        "src/c99/sha256.h": "09bab82d75a63483e091014d3fd557e44837be99940e4a1c46616feaccca99c5"
+      },
+      "cases": 211,
+      "id": "sm75-digest",
+      "kind": "model",
+      "scope": "Whole digest results in a CPU model, no physical run. See images.json."
+    },
+    {
+      "accepted": true,
+      "basis": {
+        "receipts/images.json": "958b052b4204d734d3b89a1e79ad4941124996b0f40ec729ac4e88942d20bc96",
+        "receipts/observations.json": "82098ef939c5d2bace41c37b41268096f352ad0e6a766f2f554e04826eea52e1",
+        "src/avr8/sha256.c": "5785ef79344e4a3f7ceb9d6b1024f75df97113cba8bc6afe5dd8bb4d72ac87df"
+      },
+      "cases": 316,
+      "id": "cycle-pairs",
+      "kind": "finite",
+      "scope": "Four compiler settings on simulated ATmega328P. Matched input length and cut. Zero cycle difference in both SDK and complete probe intervals. Includes the 24 standard pairs."
+    },
+    {
+      "accepted": true,
+      "basis": {
+        "receipts/observations.json": "82098ef939c5d2bace41c37b41268096f352ad0e6a766f2f554e04826eea52e1",
+        "src/c99/sha256.c": "e9f9485bcb89b7fe8820f3b6d37d02c95be1205d99144909b16b9d97a46ff798",
+        "src/c99/sha256.h": "09bab82d75a63483e091014d3fd557e44837be99940e4a1c46616feaccca99c5",
+        "src/cpp20/sha256.hpp": "3d5e1e1c3bcc0847b2cfeeaa303b1d8fbc1412d10f0f0cac3c5ee4d4857680ae",
+        "src/plc/sha256.st": "dcaab7caa44e4ba02386461a952b515338830009ae3bb15da4a2af5f7c8c3de8",
+        "src/rtl/sha256.v": "8faf63f5d8e6d0a301a0ce6109aed0ec74ad4d2c9b2fe51d071869ab00fd7951",
+        "src/rust/sha256.rs": "e62859f6f2797cd16f3823cca0717bab64c1f577c67243e00c521a7f99719613",
+        "src/wasm/build.py": "2c30d3bb8f1a1cbe31f48f30f7b8fe89b4f289d4a1e7602a9a5dfc56244246f3",
+        "src/wasm/sha256.wasm": "26ebca9021d84e4ddc315c49fe43ffe4d04f13b740b95dffc205d572a4e47ecd",
+        "src/wasm/sha256.wgsl": "92c1bba6d8cbc5ce622290842cbd6a18e5c70b47d32388077a9fda3117a34fc0",
+        "src/wasm/wasm_bridge.c": "8a1bb5dd2ff46a3a7d4101199759dc8f708a6897bfc63ef538e7a687be2541da"
+      },
+      "cases": 1661,
+      "id": "known-bytes",
+      "kind": "finite",
+      "scope": "C99, C++20, Rust and Wasm. All 413 messages checked against hashlib at these cuts."
+    },
+    {
+      "accepted": true,
+      "basis": {
+        "receipts/observations.json": "82098ef939c5d2bace41c37b41268096f352ad0e6a766f2f554e04826eea52e1",
+        "src/c99/sha256.c": "e9f9485bcb89b7fe8820f3b6d37d02c95be1205d99144909b16b9d97a46ff798",
+        "src/plc/sha256.st": "dcaab7caa44e4ba02386461a952b515338830009ae3bb15da4a2af5f7c8c3de8",
+        "src/rtl/sha256.v": "8faf63f5d8e6d0a301a0ce6109aed0ec74ad4d2c9b2fe51d071869ab00fd7951"
+      },
+      "cases": 60,
+      "id": "counter",
+      "kind": "finite",
+      "scope": "Synthetic length states in C99, PLC and RTL include an overflow refusal."
+    },
+    {
+      "accepted": true,
+      "basis": {
+        "receipts/observations.json": "82098ef939c5d2bace41c37b41268096f352ad0e6a766f2f554e04826eea52e1",
+        "src/c99/sha256.c": "e9f9485bcb89b7fe8820f3b6d37d02c95be1205d99144909b16b9d97a46ff798",
+        "src/c99/sha256.h": "09bab82d75a63483e091014d3fd557e44837be99940e4a1c46616feaccca99c5",
+        "src/cpp20/sha256.hpp": "3d5e1e1c3bcc0847b2cfeeaa303b1d8fbc1412d10f0f0cac3c5ee4d4857680ae",
+        "src/plc/sha256.st": "dcaab7caa44e4ba02386461a952b515338830009ae3bb15da4a2af5f7c8c3de8",
+        "src/rtl/sha256.v": "8faf63f5d8e6d0a301a0ce6109aed0ec74ad4d2c9b2fe51d071869ab00fd7951",
+        "src/rust/sha256.rs": "e62859f6f2797cd16f3823cca0717bab64c1f577c67243e00c521a7f99719613",
+        "src/wasm/build.py": "2c30d3bb8f1a1cbe31f48f30f7b8fe89b4f289d4a1e7602a9a5dfc56244246f3",
+        "src/wasm/sha256.wasm": "26ebca9021d84e4ddc315c49fe43ffe4d04f13b740b95dffc205d572a4e47ecd",
+        "src/wasm/sha256.wgsl": "92c1bba6d8cbc5ce622290842cbd6a18e5c70b47d32388077a9fda3117a34fc0",
+        "src/wasm/wasm_bridge.c": "8a1bb5dd2ff46a3a7d4101199759dc8f708a6897bfc63ef538e7a687be2541da"
+      },
+      "cases": 4,
+      "id": "large-message",
+      "kind": "finite",
+      "scope": "C99, C++20, Rust and Wasm consumed 4294967353 bytes per implementation."
+    },
+    {
+      "accepted": true,
+      "basis": {
+        "receipts/observations.json": "82098ef939c5d2bace41c37b41268096f352ad0e6a766f2f554e04826eea52e1",
+        "src/plc/sha256.st": "dcaab7caa44e4ba02386461a952b515338830009ae3bb15da4a2af5f7c8c3de8",
+        "src/rtl/sha256.v": "8faf63f5d8e6d0a301a0ce6109aed0ec74ad4d2c9b2fe51d071869ab00fd7951"
+      },
+      "cases": 198,
+      "id": "scan",
+      "kind": "finite",
+      "scope": "PLC and RTL for fixed no-stall traces, including 55 and 56 bytes."
+    },
+    {
+      "accepted": false,
+      "basis": {
+        "receipts/images.json": "958b052b4204d734d3b89a1e79ad4941124996b0f40ec729ac4e88942d20bc96"
+      },
+      "cases": 0,
+      "id": "physical-time",
+      "kind": "blocked",
+      "scope": "No physical device or worst-case latency measurements."
+    },
+    {
+      "accepted": true,
+      "basis": {
+        "proof/ShaStream.lean": "4e1bc2b10ff78020632b3c2244e104035a64aedb02c739ea1dd712d2dbe7e4f0",
+        "receipts/readback.json": "2bc370805ec69ae92898786eb9f4a11a2a7593617c20af9d161f2fe1fd08739c"
+      },
+      "cases": 374,
+      "id": "sealed-logic",
+      "kind": "formal",
+      "scope": "All module constants in the supplied Lean source. Public theorem closure checked separately."
+    },
+    {
+      "accepted": true,
+      "basis": {
+        "proof/ShaStream.lean": "4e1bc2b10ff78020632b3c2244e104035a64aedb02c739ea1dd712d2dbe7e4f0",
+        "receipts/observations.json": "82098ef939c5d2bace41c37b41268096f352ad0e6a766f2f554e04826eea52e1",
+        "receipts/readback.json": "2bc370805ec69ae92898786eb9f4a11a2a7593617c20af9d161f2fe1fd08739c"
+      },
+      "cases": 335414,
+      "id": "derived-words",
+      "kind": "finite",
+      "scope": "Unedited generated C, scalar answers per build. 29 entry functions. No compiler equivalence claim."
+    }
+  ],
+  "schema": "trism-checks/1"
+}

@@ -1,0 +1,49 @@
+{
+  "all_constants": 511,
+  "axioms": [],
+  "gate_rerun": false,
+  "images": [
+    {
+      "archive_id": 2066,
+      "constants": 511,
+      "entries": {
+        "active": {
+          "constants": 511,
+          "depending": 0,
+          "image": "f1f1b9a3a96116e7e497e48f3be51513f312b20f3e52e6965d9cafaf0b8162a7",
+          "theorems": 225
+        },
+        "priority": {
+          "constants": 511,
+          "depending": 0,
+          "image": "19fd7115464e4071a9eba11cc08c0685e8ee6b0895f6c39ca704770df631f120",
+          "theorems": 225
+        }
+      },
+      "name": "proof/S58.lean",
+      "receipt": "7798686f883e7e73b8f92160b0a0a17d46689a2b66fae1865d5a0dcfa52fb412",
+      "roots": [
+        "RaceClock.reconstructed",
+        "RaceClock.clock_iff",
+        "RaceClock.certificate"
+      ],
+      "slots": [
+        16,
+        17
+      ],
+      "source": "c6ea5fccf8a0a2ca4848bbe2e23cabc4b0bd17ffd1119a3141761d1b48b62f58",
+      "tag": "S58"
+    }
+  ],
+  "imports": 0,
+  "lean": "4.36.0",
+  "number": 17,
+  "readback": "a753f9c3ba65b2fe49733dfeabb215bc187315514f0db2ce01f7dc8f695ec117",
+  "schema": "trism-originals/1",
+  "signal": {
+    "line": 899,
+    "tag": "S58",
+    "theorem": "reconstructed"
+  },
+  "source_table": "039a1b9698b29aaef03e6cc961763bb308e7ed21b6ff99a3a9d26950823c91ad"
+}

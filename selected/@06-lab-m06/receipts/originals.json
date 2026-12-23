@@ -1,0 +1,48 @@
+{
+  "all_constants": 562,
+  "axioms": [],
+  "gate_rerun": false,
+  "images": [
+    {
+      "archive_id": 2041,
+      "constants": 562,
+      "entries": {
+        "active": {
+          "constants": 562,
+          "depending": 0,
+          "image": "b04c9000ec607faf81549f49cca6051ffc29f10be6629afdcd253c04e1f97e22",
+          "theorems": 339
+        },
+        "priority": {
+          "constants": 562,
+          "depending": 0,
+          "image": "1a1141717660e1b97e8195495489703fb9cec40e0606c1b7a3c870637fb62132",
+          "theorems": 339
+        }
+      },
+      "name": "proof/B56.lean",
+      "receipt": "11a6a5f67028b0988c695b3453def7cb28e361479f786816c4d19c2277366a55",
+      "roots": [
+        "PulseTriples.chamber_exact",
+        "PulseTriples.fresh_exact",
+        "PulseTriples.logged_exact"
+      ],
+      "slots": [
+        6
+      ],
+      "source": "52783303422c35e1dba1cfd81b7549a0279f0942ad4bcdd9f0066c6ee5422980",
+      "tag": "B56"
+    }
+  ],
+  "imports": 0,
+  "lean": "4.36.0",
+  "number": 6,
+  "readback": "a753f9c3ba65b2fe49733dfeabb215bc187315514f0db2ce01f7dc8f695ec117",
+  "schema": "trism-originals/1",
+  "signal": {
+    "line": 3626,
+    "tag": "B56",
+    "theorem": "chamber_exact"
+  },
+  "source_table": "039a1b9698b29aaef03e6cc961763bb308e7ed21b6ff99a3a9d26950823c91ad"
+}

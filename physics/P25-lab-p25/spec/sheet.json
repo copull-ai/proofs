@@ -1,0 +1,56 @@
+{
+  "claims": [
+    "experiment",
+    "hardware",
+    "integer-check",
+    "model",
+    "mutants",
+    "value-proof"
+  ],
+  "contract": {
+    "de": "In isotropen Medien gelten positive Brechzahlen n,m in derselben Einheit. Für den Winkel θ zum Lot sei sin²θ=p/d mit 0≤p≤d und d>0.",
+    "en": "Use positive indices n,m in a common unit for isotropic media. The angle θ to the normal has sin²θ=p/d with 0≤p≤d and d>0.",
+    "ja": "等方媒質で n,m は同じ単位の正の屈折率。法線からの入射角 θ に対し sin²θ=p/d、0≤p≤d、d>0 とします。"
+  },
+  "domain": "Fields and waves",
+  "editions": {
+    "c99": [
+      "src/api/kernel.h",
+      "src/kernels.c"
+    ],
+    "lean": [
+      "src/api.json"
+    ],
+    "python": [
+      "src/oracle.py",
+      "src/test.py"
+    ]
+  },
+  "id": "lab-p25",
+  "license": {
+    "document": "1a0c9d3a57707de67706df10f8e410c0966a1b2c3df75818b6710a235a2b421a",
+    "draft": false,
+    "patent_grant": false
+  },
+  "limits": {
+    "de": "Bei p=d endet der Ablauf schon anfangs im Tangentialfall. Amplituden, Transmissionsgrad, Laufzeit und Wahl der nächsten Fläche bleiben offen.",
+    "en": "The initial case p=d is already grazing and stops. Amplitudes, transmission factors, travel time and which boundary is reached next are separate questions.",
+    "ja": "初めから p=d の光線は接線で停止します。透過率、電磁波の振幅、飛行時間、次にどの面に届くかは別の問題です。"
+  },
+  "name": {
+    "de": "Brechung und Grenzwinkel",
+    "en": "Snell refraction and the critical angle",
+    "ja": "スネル屈折と臨界角"
+  },
+  "revision": "1.0.3",
+  "schema": "trism-sheet/1",
+  "scope": "local-only",
+  "status": "sealed",
+  "summary": {
+    "de": "Ein ganzzahliger Vergleich trennt Durchgang, Tangentialfall und Totalreflexion an parallelen Flächen.",
+    "en": "Distinguish transmission, grazing and total reflection across parallel interfaces without taking a square root.",
+    "ja": "平方根を計算せず、平行な境界面で透過・接線・全反射の3通りを分けます。"
+  },
+  "tier": "research",
+  "units": "Unsigned word widths in bits. See the interface for argument order."
+}

@@ -1,0 +1,56 @@
+{
+  "claims": [
+    "experiment",
+    "hardware",
+    "integer-check",
+    "model",
+    "mutants",
+    "value-proof"
+  ],
+  "contract": {
+    "de": "Mit d=u²+v², a=u²−v² und b=2uv wird (ax−by, ay+bx, dz) durch d>0 normiert.",
+    "en": "With d=u²+v², a=u²−v² and b=2uv, normalize (ax−by, ay+bx, dz) by d>0.",
+    "ja": "d=u²+v²、a=u²−v²、b=2uv とし、d>0 のとき (ax−by, ay+bx, dz) を d で規格化します。"
+  },
+  "domain": "Mechanics",
+  "editions": {
+    "c99": [
+      "src/api/kernel.h",
+      "src/kernels.c"
+    ],
+    "lean": [
+      "src/api.json"
+    ],
+    "python": [
+      "src/oracle.py",
+      "src/test.py"
+    ]
+  },
+  "id": "lab-p18",
+  "license": {
+    "document": "1a0c9d3a57707de67706df10f8e410c0966a1b2c3df75818b6710a235a2b421a",
+    "draft": false,
+    "patent_grant": false
+  },
+  "limits": {
+    "de": "Für die Mechanik gelten Drehmoment null, zwei gleiche Hauptträgheitsmomente, u>0 und v/u=hω/2. Der Volumenvergleich nutzt dieselben Drehungen für alle Vektoren.",
+    "en": "The mechanical interpretation assumes zero torque, two equal principal moments, u>0 and v/u=hω/2. Volume comparisons use the same rotations on all vectors.",
+    "ja": "物理解釈には無トルク、等しい二主慣性、u>0、v/u=hω/2 を要します。体積の比較では全ベクトルに同じ回転列を使います。"
+  },
+  "name": {
+    "de": "Quaternionenschritt für einen symmetrischen Kreisel",
+    "en": "Quaternion update for a symmetric top",
+    "ja": "対称剛体の四元数回転"
+  },
+  "revision": "1.0.1",
+  "schema": "trism-sheet/1",
+  "scope": "local-only",
+  "status": "sealed",
+  "summary": {
+    "de": "Ein Zahlenpaar bestimmt Mittelpunktschritt und Quaternionendrehung. Verfolgt werden das Drehimpulsquadrat und das orientierte Volumen.",
+    "en": "A pair of integers defines both a midpoint step and a quaternion rotation. Track squared angular momentum and oriented volume.",
+    "ja": "同じ整数の組から中点則と四元数の回転を作り、角運動量の二乗と符号付き体積を追跡します。"
+  },
+  "tier": "research",
+  "units": "Unsigned word widths in bits. See the interface for argument order."
+}

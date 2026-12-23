@@ -1,0 +1,55 @@
+{
+  "claims": [
+    "compiler",
+    "experiment",
+    "image-readback",
+    "reference"
+  ],
+  "contract": {
+    "de": "Übergib zwei aufeinanderfolgende Werte in zeitlicher Reihenfolge.",
+    "en": "Pass two consecutive samples in time order.",
+    "ja": "連続する二標本を時間順に渡します。"
+  },
+  "domain": "Finite observations",
+  "editions": {
+    "c99": [
+      "src/api/kernel.h",
+      "src/kernels.c"
+    ],
+    "python": [
+      "src/oracle.py",
+      "src/test.py"
+    ],
+    "wasm": [
+      "src/wasm/demo.wasm",
+      "src/wasm/demo.wgsl"
+    ]
+  },
+  "id": "lab-m10",
+  "license": {
+    "document": "1a0c9d3a57707de67706df10f8e410c0966a1b2c3df75818b6710a235a2b421a",
+    "draft": false,
+    "patent_grant": false
+  },
+  "limits": {
+    "de": "Kurze Impulse zwischen Proben und asynchrone Signale sind ausgenommen.",
+    "en": "Short pulses between samples and asynchronous signals are excluded.",
+    "ja": "標本間の短いパルスや非同期信号は扱いません。"
+  },
+  "name": {
+    "de": "Erdős #150 · Erdős–Nešetřil",
+    "en": "Erdős #150 · Erdős–Nešetřil",
+    "ja": "Erdős #150 · Erdős–Nešetřil"
+  },
+  "revision": "1.2.0",
+  "schema": "trism-sheet/1",
+  "scope": "local-only",
+  "status": "tested",
+  "summary": {
+    "de": "Entfernt man zwei nicht benachbarte Knoten eines Fünfecks, zerfällt der Graph. Es gibt fünf minimale Schnitte statt der vermuteten drei.",
+    "en": "Removing two nonadjacent vertices disconnects a pentagon. Its five minimal cuts exceed the proposed three.",
+    "ja": "五角形で隣り合わない二頂点を除くと、グラフは切り離されます。極小カットは5通りあり、予想値の3を超えます。"
+  },
+  "tier": "research",
+  "units": "Unsigned word widths in bits. Arithmetic experiment with finite checks."
+}

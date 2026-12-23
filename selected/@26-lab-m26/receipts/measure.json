@@ -1,0 +1,168 @@
+{
+  "c_sha256": "c8e42f789b65a8205b9d53ff4f1fda6dca12f29cb6a29f2995cbe00c7e80a844",
+  "compiled": {
+    "O0": {
+      "asan_ubsan": true,
+      "disassembly_sha256": "27274b4d18681f44b1924e965e17f9ecc970c13247f309036ff6238251ec6efd",
+      "elf_sha256": "8603bf4c0507e3d486a91dde37163d615c0e832f0766219009015cdb35e0a1f6",
+      "frames": {
+        "lesson_c59_wilsonAdvanceWord": {
+          "bytes": 24,
+          "chain": [
+            "lesson_c59_wilsonAdvanceWord"
+          ]
+        },
+        "lesson_c59_wilsonCursorWord": {
+          "bytes": 32,
+          "chain": [
+            "lesson_c59_wilsonCursorWord"
+          ]
+        },
+        "lesson_c60_rootSpanWord": {
+          "bytes": 32,
+          "chain": [
+            "lesson_c60_rootSpanWord"
+          ]
+        }
+      },
+      "rom": 173,
+      "sections": {
+        ".comment": 45,
+        ".note.gnu.property": 32,
+        ".text": 173
+      },
+      "stack": 32,
+      "tests": 78922
+    },
+    "O2": {
+      "asan_ubsan": true,
+      "disassembly_sha256": "9f8421dc8d0881567a9d05db993e928bc895f4bcb65e8251440e04f5537ff31c",
+      "elf_sha256": "d7327b31c9c1b3cb2041e616fc7b8bc3e3629b899277d9bed958115eb61db78f",
+      "frames": {
+        "lesson_c59_wilsonAdvanceWord": {
+          "bytes": 8,
+          "chain": [
+            "lesson_c59_wilsonAdvanceWord"
+          ]
+        },
+        "lesson_c59_wilsonCursorWord": {
+          "bytes": 8,
+          "chain": [
+            "lesson_c59_wilsonCursorWord"
+          ]
+        },
+        "lesson_c60_rootSpanWord": {
+          "bytes": 8,
+          "chain": [
+            "lesson_c60_rootSpanWord"
+          ]
+        }
+      },
+      "rom": 116,
+      "sections": {
+        ".comment": 45,
+        ".note.gnu.property": 32,
+        ".text": 116
+      },
+      "stack": 8,
+      "tests": 78922
+    },
+    "O3": {
+      "asan_ubsan": true,
+      "disassembly_sha256": "9f8421dc8d0881567a9d05db993e928bc895f4bcb65e8251440e04f5537ff31c",
+      "elf_sha256": "d7327b31c9c1b3cb2041e616fc7b8bc3e3629b899277d9bed958115eb61db78f",
+      "frames": {
+        "lesson_c59_wilsonAdvanceWord": {
+          "bytes": 8,
+          "chain": [
+            "lesson_c59_wilsonAdvanceWord"
+          ]
+        },
+        "lesson_c59_wilsonCursorWord": {
+          "bytes": 8,
+          "chain": [
+            "lesson_c59_wilsonCursorWord"
+          ]
+        },
+        "lesson_c60_rootSpanWord": {
+          "bytes": 8,
+          "chain": [
+            "lesson_c60_rootSpanWord"
+          ]
+        }
+      },
+      "rom": 116,
+      "sections": {
+        ".comment": 45,
+        ".note.gnu.property": 32,
+        ".text": 116
+      },
+      "stack": 8,
+      "tests": 78922
+    },
+    "Os": {
+      "asan_ubsan": true,
+      "disassembly_sha256": "1336886a1562045fc5b976b2422307db2f2cfbae79fd4eac58c30f5c83646de2",
+      "elf_sha256": "b0ca9b1a09c55a1f881510b4a5c0dc4771ca0decba71f04d0ca69602b5ca6c76",
+      "frames": {
+        "lesson_c59_wilsonAdvanceWord": {
+          "bytes": 8,
+          "chain": [
+            "lesson_c59_wilsonAdvanceWord"
+          ]
+        },
+        "lesson_c59_wilsonCursorWord": {
+          "bytes": 8,
+          "chain": [
+            "lesson_c59_wilsonCursorWord"
+          ]
+        },
+        "lesson_c60_rootSpanWord": {
+          "bytes": 8,
+          "chain": [
+            "lesson_c60_rootSpanWord"
+          ]
+        }
+      },
+      "rom": 90,
+      "sections": {
+        ".comment": 45,
+        ".note.gnu.property": 32,
+        ".text": 90
+      },
+      "stack": 8,
+      "tests": 78922
+    }
+  },
+  "flags": [
+    "-ffreestanding",
+    "-std=c99",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-fno-builtin",
+    "-fno-ipa-icf",
+    "-fno-stack-protector",
+    "-fno-jump-tables",
+    "-fno-asynchronous-unwind-tables",
+    "-fstack-usage",
+    "-mno-red-zone",
+    "-include",
+    "api.h",
+    "-c",
+    "unit.c",
+    "-o",
+    "unit.o"
+  ],
+  "gcc": "13.3.0",
+  "measure": "Whole text and constant storage. Largest call path, including return address. No interrupts or hardware timing.",
+  "reference_sha256": "2a58bddc526a722e08dd0c905672b66fe0a20cfb6d0957e9c9dffc100d732ba7",
+  "samples_sha256": {
+    "C59_wilsonAdvanceWord.dat": "c4fc7ed49475bb38f5f6cb925fd8e95b56f01a0a46bb8d4f2b68079c222a8e06",
+    "C59_wilsonCursorWord.dat": "fc2e1ca6d00642c2232ff8bf359eb9c56779ae163a79f983c60dabfd149a1d64",
+    "C60_rootSpanWord.dat": "ea7b9e4a716870136e636cedbdd83c017d501d41c01e8009090be2ba4bdb3efe"
+  },
+  "target": "x86_64-linux-gnu",
+  "version": "1",
+  "worksheet": "M26"
+}

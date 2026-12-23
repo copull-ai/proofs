@@ -1,0 +1,11 @@
+/* SPDX-License-Identifier: LicenseRef-NatsukiYamaguchi-Academic-NC-1.0 */
+/* Copyright (c) 2026 Natsuki Yamaguchi */
+#include <stdint.h>
+
+uint8_t trism_modal_cap(uint8_t amplitude, uint8_t cap) {
+    return amplitude > cap ? cap : amplitude;
+}
+
+uint32_t trism_modal_measure(uint8_t weight, uint8_t low, uint8_t high) {
+    return (uint32_t)low * low + (uint32_t)high * high * weight;
+}

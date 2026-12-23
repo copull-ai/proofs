@@ -1,0 +1,12 @@
+{
+  "counts": {
+    "leftEnergy": 1097,
+    "leftMass": 1097,
+    "leftMomentum": 1097,
+    "rightEnergy": 1097,
+    "rightMass": 1097,
+    "rightMomentum": 1097
+  },
+  "experiment_sha256": "f342863fb470f413dad734172349aa511d06486fbb5ad51783da4f577cfe3408",
+  "host": "C99"
+}

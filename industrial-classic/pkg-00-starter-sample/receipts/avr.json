@@ -1,0 +1,124 @@
+{
+  "distinct": 150746,
+  "images": {
+    "product-avr-O0": {
+      "caller_sp": 2287,
+      "cycle_counts": [
+        138,
+        141,
+        146,
+        160,
+        163
+      ],
+      "elf": "e4017c6260f1c1c4b8411df9ef66bf1d34ce4829814de2c2eeca5b92e2b85ae8",
+      "end": 256,
+      "flash_bytes": 250,
+      "margin": 2003,
+      "max_cycles_observed": 163,
+      "path_lengths": [
+        79,
+        82,
+        83,
+        92,
+        95
+      ],
+      "peak": 28,
+      "ram_static": 0,
+      "raw_min_sp": 2259,
+      "raw_sp_checks": 28428694,
+      "returned_words": "5e456916280bbdc3aabeda8acef92f6aeb6b3dec881eb3ac3c7e48e345f22596",
+      "rows": 161832,
+      "steps": 14214347
+    },
+    "product-avr-O2": {
+      "caller_sp": 2287,
+      "cycle_counts": [
+        46,
+        48,
+        49,
+        52,
+        57
+      ],
+      "elf": "e55594bf9b541fbc1e4dde5249f4ecc5c6338f97b6eeabb09cc6616fce03dc0d",
+      "end": 256,
+      "flash_bytes": 88,
+      "margin": 2021,
+      "max_cycles_observed": 57,
+      "path_lengths": [
+        26,
+        27,
+        30,
+        31,
+        36
+      ],
+      "peak": 10,
+      "ram_static": 0,
+      "raw_min_sp": 2277,
+      "raw_sp_checks": 10422204,
+      "returned_words": "5e456916280bbdc3aabeda8acef92f6aeb6b3dec881eb3ac3c7e48e345f22596",
+      "rows": 161832,
+      "steps": 5211102
+    },
+    "product-avr-O3": {
+      "caller_sp": 2287,
+      "cycle_counts": [
+        46,
+        48,
+        49,
+        52,
+        57
+      ],
+      "elf": "e55594bf9b541fbc1e4dde5249f4ecc5c6338f97b6eeabb09cc6616fce03dc0d",
+      "end": 256,
+      "flash_bytes": 88,
+      "margin": 2021,
+      "max_cycles_observed": 57,
+      "path_lengths": [
+        26,
+        27,
+        30,
+        31,
+        36
+      ],
+      "peak": 10,
+      "ram_static": 0,
+      "raw_min_sp": 2277,
+      "raw_sp_checks": 10422204,
+      "returned_words": "5e456916280bbdc3aabeda8acef92f6aeb6b3dec881eb3ac3c7e48e345f22596",
+      "rows": 161832,
+      "steps": 5211102
+    },
+    "product-avr-Os": {
+      "caller_sp": 2287,
+      "cycle_counts": [
+        46,
+        48,
+        49,
+        52,
+        57
+      ],
+      "elf": "e55594bf9b541fbc1e4dde5249f4ecc5c6338f97b6eeabb09cc6616fce03dc0d",
+      "end": 256,
+      "flash_bytes": 88,
+      "margin": 2021,
+      "max_cycles_observed": 57,
+      "path_lengths": [
+        26,
+        27,
+        30,
+        31,
+        36
+      ],
+      "peak": 10,
+      "ram_static": 0,
+      "raw_min_sp": 2277,
+      "raw_sp_checks": 10422204,
+      "returned_words": "5e456916280bbdc3aabeda8acef92f6aeb6b3dec881eb3ac3c7e48e345f22596",
+      "rows": 161832,
+      "steps": 5211102
+    }
+  },
+  "schema": "trism-ramp-replay/1",
+  "scope": "simavr, ATmega328P, standalone procedure. Entry through return. Peak measured from caller SP, includes return address. No interrupts or hardware measurement.",
+  "source_c": "e2994f716c0e8426dffc83a782c08123c2d29fcf0fe7e4995c62582cc7627fc8"
+}

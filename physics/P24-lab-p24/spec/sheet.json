@@ -1,0 +1,56 @@
+{
+  "claims": [
+    "experiment",
+    "hardware",
+    "integer-check",
+    "model",
+    "mutants",
+    "value-proof"
+  ],
+  "contract": {
+    "de": "Jeden Knoten einmal zählen. Die Zweigspannung ist das Potenzial am Anfang minus dem am Ende. Abfluss zählt positiv.",
+    "en": "Count each node once. The voltage on an oriented branch is the source potential minus the destination potential. Outward flow is positive.",
+    "ja": "全節点を1度ずつ数えます。有向枝の電圧は始点電位から終点電位を引き、流出の符号を正にします。"
+  },
+  "domain": "Fields and waves",
+  "editions": {
+    "c99": [
+      "src/api/kernel.h",
+      "src/kernels.c"
+    ],
+    "lean": [
+      "src/api.json"
+    ],
+    "python": [
+      "src/oracle.py",
+      "src/test.py"
+    ]
+  },
+  "id": "lab-p24",
+  "license": {
+    "document": "1a0c9d3a57707de67706df10f8e410c0966a1b2c3df75818b6710a235a2b421a",
+    "draft": false,
+    "patent_grant": false
+  },
+  "limits": {
+    "de": "Eindeutige Bytekennungen erlauben bis zu 256 Knoten. Bei Einheitskapazität und mittleren Potenzialen wird die doppelte Energie bilanziert.",
+    "en": "Unique byte labels give at most 256 nodes. With unit capacitance and midpoint potentials, the accumulated balance uses twice the physical energy.",
+    "ja": "機械語の節点ラベルは1対1で最大256節点です。単位容量と中点電位による累積収支の値は物理エネルギーの2倍です。"
+  },
+  "name": {
+    "de": "Satz von Tellegen und Knotenbilanz",
+    "en": "Tellegen’s theorem and nodal balance",
+    "ja": "テレゲンの定理と節点収支"
+  },
+  "revision": "1.0.3",
+  "schema": "trism-sheet/1",
+  "scope": "local-only",
+  "status": "sealed",
+  "summary": {
+    "de": "Aus den Knotenströmen die Summe der Zweigleistungen bestimmen. Wann verschwindet sie für alle Potenziale?",
+    "en": "Compute total branch power from net flows at the nodes. Find when the result vanishes for every potential.",
+    "ja": "全枝の電力の和を各節点の流出量から計算し、すべての電位に対して和が消える条件を示します。"
+  },
+  "tier": "research",
+  "units": "Unsigned word widths in bits. See the interface for argument order."
+}

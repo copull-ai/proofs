@@ -1,0 +1,55 @@
+{
+  "claims": [
+    "compiler",
+    "experiment",
+    "image-readback",
+    "reference"
+  ],
+  "contract": {
+    "de": "Geschwindigkeit und Schritt sind nichtnegativ. Die Mitte selbst ist ausgeschlossen.",
+    "en": "Speed and step are nonnegative. The midpoint itself is excluded.",
+    "ja": "速度と歩数は非負です。中点に等しい場合は含みません。"
+  },
+  "domain": "Finite observations",
+  "editions": {
+    "c99": [
+      "src/api/kernel.h",
+      "src/kernels.c"
+    ],
+    "python": [
+      "src/oracle.py",
+      "src/test.py"
+    ],
+    "wasm": [
+      "src/wasm/demo.wasm",
+      "src/wasm/demo.wgsl"
+    ]
+  },
+  "id": "lab-m17",
+  "license": {
+    "document": "1a0c9d3a57707de67706df10f8e410c0966a1b2c3df75818b6710a235a2b421a",
+    "draft": false,
+    "patent_grant": false
+  },
+  "limits": {
+    "de": "Der diskrete Vergleich liefert keine kontinuierliche Umkehrzeit.",
+    "en": "This discrete comparison gives no continuous turnaround time.",
+    "ja": "折り返しまでの連続時間を推定しません。"
+  },
+  "name": {
+    "de": "Hadwiger–Nelson · χ ≥ 5 und der einsame Läufer",
+    "en": "Hadwiger–Nelson · χ ≥ 5  /  Lonely Runner · k = 5",
+    "ja": "Hadwiger–Nelson · χ ≥ 5 と孤独な走者"
+  },
+  "revision": "1.2.0",
+  "schema": "trism-sheet/1",
+  "scope": "local-only",
+  "status": "tested",
+  "summary": {
+    "de": "Im früheren Koordinatenmodell hat jede Vierfärbung zwei gleichfarbige Punkte im Abstand eins. Die Ausgabe entwickelt das Läuferproblem derselben Vorgängerversion weiter.",
+    "en": "In the earlier coordinate model every four-colouring has a monochromatic pair at distance one. The download develops the runner problem from the same predecessor.",
+    "ja": "先行版は平方根などを備えた座標モデルで、平面のどの4色塗りにも距離1の同色対があると示します。今回の配布版は、同じ先行版の競走問題を引き継いでいます。"
+  },
+  "tier": "research",
+  "units": "Unsigned word widths in bits. Arithmetic experiment with finite checks."
+}

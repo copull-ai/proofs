@@ -1,0 +1,9 @@
+{
+  "counts": {
+    "blendWord": 1121,
+    "mixedWord": 1098,
+    "weightWord": 1098
+  },
+  "experiment_sha256": "744e26400a0163926408284de95a038889f89fa510915c6fd29c45ab07712f24",
+  "host": "C99"
+}

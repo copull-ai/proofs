@@ -1,0 +1,55 @@
+{
+  "claims": [
+    "compiler",
+    "experiment",
+    "image-readback",
+    "reference"
+  ],
+  "contract": {
+    "de": "Lies das höchste Bit des vorzeichenlosen 64-Bit-Werts vor dem Verdoppeln.",
+    "en": "Read the most significant bit of the unsigned 64-bit input before doubling.",
+    "ja": "入力は符号なし64ビット語で、倍増前に最上位ビットを読みます。"
+  },
+  "domain": "Discrete dynamics",
+  "editions": {
+    "c99": [
+      "src/api/kernel.h",
+      "src/kernels.c"
+    ],
+    "python": [
+      "src/oracle.py",
+      "src/test.py"
+    ],
+    "wasm": [
+      "src/wasm/demo.wasm",
+      "src/wasm/demo.wgsl"
+    ]
+  },
+  "id": "lab-m16",
+  "license": {
+    "document": "1a0c9d3a57707de67706df10f8e410c0966a1b2c3df75818b6710a235a2b421a",
+    "draft": false,
+    "patent_grant": false
+  },
+  "limits": {
+    "de": "Das untere Wort allein lässt zwei mögliche Eingaben zu.",
+    "en": "The low word alone leaves two possible originals.",
+    "ja": "下位語だけからは二つの候補を区別できません。"
+  },
+  "name": {
+    "de": "Einsamer Läufer · k = 6",
+    "en": "Lonely Runner · k = 6",
+    "ja": "孤独な走者予想 · k = 6"
+  },
+  "revision": "1.2.0",
+  "schema": "trism-sheet/1",
+  "scope": "local-only",
+  "status": "tested",
+  "summary": {
+    "de": "Für einen ruhenden und fünf laufende Teilnehmer entspricht die Existenz einer passenden rationalen Zeit einer endlichen Prüfung von Zahlenpaaren.",
+    "en": "For one stationary and five moving runners, existence of a suitable rational time is equivalent to a finite test of integer pairs.",
+    "ja": "静止した1人と動く5人について、距離条件を同時に満たす有理時刻の存在を、有限個の整数の組を調べる問題に置き換えます。"
+  },
+  "tier": "research",
+  "units": "Unsigned word widths in bits. Arithmetic experiment with finite checks."
+}

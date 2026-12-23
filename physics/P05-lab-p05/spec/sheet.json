@@ -1,0 +1,56 @@
+{
+  "claims": [
+    "experiment",
+    "hardware",
+    "integer-check",
+    "model",
+    "mutants",
+    "value-proof"
+  ],
+  "contract": {
+    "de": "Die Querschnitte sind positiv und im Einheitsabstand angeordnet. Mit Druck je Dichte p und Geschwindigkeit v gelte für Nachbarn 2p+v(v+w)=2q+w(v+w).",
+    "en": "Sections are one unit apart with positive areas. With pressure per density p and speed v, require 2p+v(v+w)=2q+w(v+w) between neighbors.",
+    "ja": "単位間隔に正の断面積を置きます。密度で割った圧力を p、速さを v とし、隣接断面で 2p+v(v+w)=2q+w(v+w) を課します。"
+  },
+  "domain": "Incompressible flow",
+  "editions": {
+    "c99": [
+      "src/api/kernel.h",
+      "src/kernels.c"
+    ],
+    "lean": [
+      "src/api.json"
+    ],
+    "python": [
+      "src/oracle.py",
+      "src/test.py"
+    ]
+  },
+  "id": "lab-p05",
+  "license": {
+    "document": "1a0c9d3a57707de67706df10f8e410c0966a1b2c3df75818b6710a235a2b421a",
+    "draft": false,
+    "patent_grant": false
+  },
+  "limits": {
+    "de": "Innen gilt flächengewichtete Harmonie. Der Betrag der Potenzialdifferenz benachbarter Punkte ist die Geschwindigkeit. Schwerkraft und Reibungsverluste sind ausgeschlossen.",
+    "en": "Interior potentials must be area-weighted harmonic. Speed equals the absolute adjacent potential difference. Gravity and friction losses are excluded.",
+    "ja": "各内点で面積重み付き調和条件が必要です。速さは隣接ポテンシャルの絶対差とします。重力や摩擦損失は含みません。"
+  },
+  "name": {
+    "de": "Strömungshöhe und Randextrema im Stromfaden",
+    "en": "Head and boundary extrema in a streamtube",
+    "ja": "流管の水頭とポテンシャルの端点"
+  },
+  "revision": "1.0.3",
+  "schema": "trism-sheet/1",
+  "scope": "local-only",
+  "status": "sealed",
+  "summary": {
+    "de": "Lokale Bedingungen bestimmen, wann Strömungshöhe und Durchflussbetrag bei wechselndem Querschnitt erhalten bleiben.",
+    "en": "Trace which local conditions keep head and the magnitude of flux constant across changing sections.",
+    "ja": "断面ごとに圧力と速さが変わっても、水頭と流量の大きさが保存される条件を調べます。"
+  },
+  "tier": "research",
+  "units": "Unsigned word widths in bits. See the interface for argument order."
+}

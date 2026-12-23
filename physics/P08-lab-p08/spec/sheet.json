@@ -1,0 +1,56 @@
+{
+  "claims": [
+    "experiment",
+    "hardware",
+    "integer-check",
+    "model",
+    "mutants",
+    "value-proof"
+  ],
+  "contract": {
+    "de": "Die Richtung ist pro Zeitschritt räumlich einheitlich. Nutze einen positiven Nenner q, einen nichtnegativen Zähler k und eine anfangs gültige Marke.",
+    "en": "The one-dimensional direction is uniform at each step. Use a positive denominator q, a nonnegative numerator k and an initially valid flag.",
+    "ja": "一次元で各時刻の移流方向は一様です。正分母q、非負分子k、初期有効の印を使います。"
+  },
+  "domain": "Conservation laws",
+  "editions": {
+    "c99": [
+      "src/api/kernel.h",
+      "src/kernels.c"
+    ],
+    "lean": [
+      "src/api.json"
+    ],
+    "python": [
+      "src/oracle.py",
+      "src/test.py"
+    ]
+  },
+  "id": "lab-p08",
+  "license": {
+    "document": "1a0c9d3a57707de67706df10f8e410c0966a1b2c3df75818b6710a235a2b421a",
+    "draft": false,
+    "patent_grant": false
+  },
+  "limits": {
+    "de": "Der Test sagt keine Divergenz jeder einzelnen Eingabe voraus. Die Nenner mehrerer Schritte sind mathematische ganze Zahlen.",
+    "en": "The test does not predict divergence of every individual input. Multistep denominators are mathematical integers.",
+    "ja": "ある特定の入力の発散を常に予言する判定ではありません。多段の分母は数学的な整数です。"
+  },
+  "name": {
+    "de": "Advektion und ihr Kausalbereich",
+    "en": "Advection and its causal cone",
+    "ja": "移流の一歩と因果円錐"
+  },
+  "revision": "1.0.3",
+  "schema": "trism-sheet/1",
+  "scope": "local-only",
+  "status": "sealed",
+  "summary": {
+    "de": "Ändere den Aufwindkoeffizienten um eins und prüfe, wann alle zulässigen Eingaben im Bereich bleiben.",
+    "en": "Vary the upwind coefficient by one step and test when every admissible input stays in range.",
+    "ja": "上流差分の係数を上限から一つずらし、全入力の範囲が保たれる条件を確かめます。"
+  },
+  "tier": "research",
+  "units": "Unsigned word widths in bits. See the interface for argument order."
+}

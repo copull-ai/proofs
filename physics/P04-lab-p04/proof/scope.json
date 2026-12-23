@@ -1,0 +1,111 @@
+{
+  "all_constants": 51,
+  "assertions": [
+    "Use two readings to determine whether every admissible next value stays within twice the current peak.",
+    "Let W be the larger of two simultaneous magnitudes. Every integer numerator 0≤z≤qW+hW² satisfies z≤2qW exactly when hW≤q. Include all z, even those indivisible by q."
+  ],
+  "axioms": [],
+  "criteria": {
+    "M1": [
+      "VortexClock.limit"
+    ],
+    "M2": [
+      "VortexClock.critical",
+      "VortexClock.sharp",
+      "VortexClock.boundary",
+      "VortexClock.strictControl",
+      "VortexClock.active"
+    ],
+    "M3": [
+      "VortexClock.advance",
+      "VortexClock.joinLimit"
+    ],
+    "M4": [
+      "VortexClock.allSteps",
+      "VortexClock.stepBound",
+      "VortexClock.historyBound"
+    ],
+    "M5": [
+      "VortexClock.maximumWord",
+      "VortexClock.growthWord",
+      "VortexClock.observeWord",
+      "VortexClock.safeWord"
+    ],
+    "M6": [
+      "VortexClock.maximumEquation",
+      "VortexClock.growthEquation",
+      "VortexClock.observeEquation",
+      "VortexClock.safeEquation",
+      "VortexClock.exactMaximum",
+      "VortexClock.exactScale",
+      "VortexClock.exactGrowth",
+      "VortexClock.exactObserve",
+      "VortexClock.exactSafe",
+      "VortexClock.exactTrack",
+      "VortexClock.exactFuture"
+    ],
+    "M7": [
+      "VortexClock.certified",
+      "VortexClock.observedBound"
+    ]
+  },
+  "gate_sha256": "7009de20b6cc2e9c6d5082eb149b6f64716efa4fa251a246e090519d70f6a0d5",
+  "independent_review": true,
+  "lean": "4.36.0",
+  "level": "formal",
+  "limits": "Two samples need not capture a spatial maximum. Growth is assumed bounded as stated. This test does not decide singularity formation.",
+  "public_theorems": 29,
+  "roots": [
+    [
+      "VortexClock.certified",
+      {
+        "M1": [
+          "VortexClock.certified",
+          "VortexClock.allSteps",
+          "VortexClock.critical",
+          "VortexClock.limit"
+        ],
+        "M4": [
+          "VortexClock.certified",
+          "VortexClock.allSteps"
+        ],
+        "M5": [
+          "VortexClock.certified",
+          "VortexClock.safeWord"
+        ],
+        "M6": [
+          "VortexClock.certified",
+          "VortexClock.exactFuture"
+        ]
+      }
+    ],
+    [
+      "VortexClock.observedBound",
+      {
+        "M1": [
+          "VortexClock.observedBound",
+          "VortexClock.allSteps",
+          "VortexClock.critical",
+          "VortexClock.limit"
+        ],
+        "M4": [
+          "VortexClock.observedBound",
+          "VortexClock.allSteps"
+        ],
+        "M5": [
+          "VortexClock.observedBound",
+          "VortexClock.safeWord"
+        ],
+        "M6": [
+          "VortexClock.observedBound",
+          "VortexClock.exactFuture"
+        ]
+      }
+    ]
+  ],
+  "source_sha256": "b27f1b8c8bf6194123048340c300c40d9d7208f48c6730c1b68096117012c306",
+  "subjects": {
+    "proof/VortexClock.lean": "b27f1b8c8bf6194123048340c300c40d9d7208f48c6730c1b68096117012c306"
+  },
+  "version": "1"
+}

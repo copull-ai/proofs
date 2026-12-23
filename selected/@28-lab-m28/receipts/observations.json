@@ -1,0 +1,39 @@
+{
+  "archival_formal_runs": 0,
+  "entries": 3,
+  "key": "M28",
+  "mode": "unsigned values only",
+  "oracle": "e281510a58e7ee84ca848d0116bc000659946bea860cfaac0b895c268c4f5487",
+  "rows": 26395,
+  "source": "e8e46121f4d6d5034db2718bd4542effe403cf6febbb3da860f3de9ce4eac60d",
+  "tests": {
+    "C61_vietaFirstWord": {
+      "bound": "VietaEngine.vietaFirstWord",
+      "count": 14929,
+      "inputs": "d0877fc77e2d62d30bdcc0c50b0bb396134bde50db48b4ac134c16c5b8a38474",
+      "results": "1dfc55b5eb255b32ecb4059c0756546511fd0124b36ae6dd75e4d14e78644c26"
+    },
+    "C61_vietaReverseWord": {
+      "bound": "VietaEngine.vietaReverseWord",
+      "count": 5733,
+      "inputs": "6f2a163ae16deb0d3f3224917c97b01522a838b1b2d05b47c223c03471243fdc",
+      "results": "8a15436e06856f775b684919469aa4a59a49fb069d7eb92a462d818f894d5f2c"
+    },
+    "C61_vietaSecondWord": {
+      "bound": "VietaEngine.vietaSecondWord",
+      "count": 5733,
+      "inputs": "6f2a163ae16deb0d3f3224917c97b01522a838b1b2d05b47c223c03471243fdc",
+      "results": "61b4f96afbb7c1cb03d1982872087221ef53b2fb3dfe53758273c71b9105fe2a"
+    }
+  },
+  "units": {
+    "C61": {
+      "card": "f1af6a2a817f5922be946d0f782b4cb934b7df8b613a6937db1710dff6184103",
+      "constants": 503,
+      "origin": "6fda3f5194e589df7de5ef770f1c1506a0b8f0d1b62815d50ef7a3db4fd14519",
+      "receipt": "a09223a57536ebdad2d0128293ae69d264b01cb3c8890f0ee1e0cb61ecaf979f",
+      "source": "14347ac52507a5af875397577e820e3255f5f42441fa18a1825ef508047393e6",
+      "translation": "68958e4319eb2377a839e5cc6f2207f3e3ade3e0ae1fcac4a0663826a373a19c"
+    }
+  }
+}

@@ -1,0 +1,150 @@
+{
+  "abstract": {
+    "de": "Die Abbildung prüft eine Operation für alle 65.536 Zwei-Byte-Eingaben. Dieselben Programme liegen im ZIP unter src/wasm. Die C99-Übung ist separat. Der Beweis steht im Lean-Original.",
+    "en": "The figure tests one operation on all 65,536 two-byte inputs. The same programs are under src/wasm in the ZIP. The C99 exercise is separate. The theorem is proved in the Lean source.",
+    "ja": "図では原本から選んだ演算を、2バイトの入力65,536通りで確かめます。ZIPの src/wasm に図と同じ計算が入っています。C99の演習は別の計算です。主定理の証明はLean原本をご覧ください。"
+  },
+  "antecedent": {
+    "archive_id": 188,
+    "constants": 935,
+    "name": "Crystal_LonelyRunnerSixComplete.lean",
+    "position": 16,
+    "signature": {
+      "declaration": "theorem six (u x y z w : Nat) (hu : 0<u) (hx : 0<x) (hy : 0<y) (hz : 0<z) (hw : 0<w) :\n    lonely 6 [u,x,y,z,w]",
+      "line": 3643,
+      "name": "ExactCombinatorics.SixRunners.six",
+      "type": "∀ (u x y z w : Nat),\n  0 < u → 0 < x → 0 < y → 0 < z → 0 < w → ExactCombinatorics.LonelyRunner.lonely 6 [u, x, y, z, w]"
+    },
+    "source_sha256": "2542f3b28a0d02309db86ae26e521e4287d94edf1748fea8867f66d61b482bdc"
+  },
+  "author": "Natsuki Yamaguchi",
+  "axioms": [],
+  "benchmark_completion": null,
+  "boundary": {
+    "de": "Die Ausgabe liefert eine Äquivalenz für 64-Bit-Geschwindigkeiten. Der Vorgänger beweist die Existenz für beliebige positive ganzzahlige Geschwindigkeiten.",
+    "en": "The download gives an equivalence for 64-bit speeds. Existence for arbitrary positive integer speeds is a separate result of the predecessor.",
+    "ja": "配布版は64ビット速度での必要十分条件です。任意の正整数速度での存在は先行版の別定理です。"
+  },
+  "certificates": [],
+  "constants": 511,
+  "context": "Diophantine approximation · Lonely Runner",
+  "demo": {
+    "call": "distant(8, x&7,y&3)",
+    "contract": {
+      "de": "Lies das höchste Bit des vorzeichenlosen 64-Bit-Werts vor dem Verdoppeln.",
+      "en": "Read the most significant bit of the unsigned 64-bit input before doubling.",
+      "ja": "演習では符号なし64ビット整数を2倍する前に、最上位の1ビットを記録します。2倍した結果とこのビットから元の値を復元します。"
+    },
+    "encoding": "u32le",
+    "entry": "demo",
+    "exercise": {
+      "de": "Das verlorene Bit beim Verdoppeln",
+      "en": "The bit lost by doubling",
+      "ja": "円周上で全員が離れる時刻を探す"
+    },
+    "exercise_c99_sha256": "0d13f0b233a85431a7fb33bfd681f23ca3c58fff23294f5a1c1c07da20a66494",
+    "function_sha256": "6c654ad835385ea681da929ee4d49186fc4762e7cfe0793aac4673b119326f4a",
+    "generated_c_sha256": "b944ffedb357cd5556e16bc765627609a3c016d176ab759aa15400490a2c2c36",
+    "input": "0 <= i < 65536, x = i & 255, y = i >> 8",
+    "inputs": 65536,
+    "operator": "RaceClock.distant",
+    "output_table_sha256": "874a75d096c91520bb556cfecead00db4f14076d5f577a429fea946421cdaf9d",
+    "readout": "k = 8",
+    "source_sha256": "c6ea5fccf8a0a2ca4848bbe2e23cabc4b0bd17ffd1119a3141761d1b48b62f58",
+    "tag": "S58",
+    "wasm_sha256": "32225612bcfea253bb292789317a1b7df90d4e9b03e3e2bcff5d629b42e61c3d",
+    "wgsl_sha256": "9d794a1b675e9f783ce56622d64cd2faf51b658122e8b52a0728b766f2cc71c4"
+  },
+  "deposit": null,
+  "external_timestamp": null,
+  "first_in_world": null,
+  "headline": {
+    "de": "Ein ganzzahliger Test für sechs Läufer",
+    "en": "An integer test for six runners",
+    "ja": "6人の走者が離れる時刻を整数で判定する"
+  },
+  "historical_gate_rerun": false,
+  "id": "lab-m16",
+  "imports": 0,
+  "lean": "4.36.0",
+  "library_status": null,
+  "original_export_attested": false,
+  "position": 16,
+  "prepared": "2026-12-22",
+  "result": {
+    "de": "Für einen ruhenden und fünf laufende Teilnehmer entspricht die Existenz einer passenden rationalen Zeit einer endlichen Prüfung von Zahlenpaaren.",
+    "en": "For one stationary and five moving runners, existence of a suitable rational time is equivalent to a finite test of integer pairs.",
+    "ja": "静止した1人と動く5人について、距離条件を同時に満たす有理時刻の存在を、有限個の整数の組を調べる問題に置き換えます。"
+  },
+  "schema": "frontier-proof/1",
+  "series": {
+    "de": "30 ausgewählte Beweise",
+    "en": "Selected 30 Frontier Proofs",
+    "ja": "厳選30特別証明"
+  },
+  "sources": [
+    {
+      "axioms": [],
+      "commit": "ecd225389f0d9028a018311a5a9c7c2c93ec868d",
+      "commit_utc": "2026-12-13T14:55:33.000000Z",
+      "constants": 511,
+      "export_ndjson_sha256": null,
+      "filename": "proof/S58.lean",
+      "imports": 0,
+      "lean": "4.36.0",
+      "public_theorems": 178,
+      "readback": {
+        "bytes": 3021432,
+        "export_ndjson_sha256": "554bf319c6de727a0c1524be409ab846d8cd068f3b4cb16a07b6fe7fb05af0e7",
+        "image_sha256": "f1f1b9a3a96116e7e497e48f3be51513f312b20f3e52e6965d9cafaf0b8162a7",
+        "leanexport_sha256": "8298d4412a1f8986b5dbfd1d9925211778d8d320fc47b72040c8fdfdd5b603d5",
+        "module": "Stock",
+        "public_list_sha256": "dc02865e5ad4205a642ace88097bf2bc762768e207567595c00e017672787843",
+        "utc": "2026-12-22T06:32:39.293277Z"
+      },
+      "readback_time_basis": "local re-export from Stock.olean (UTC)",
+      "receipt_sha256": "7798686f883e7e73b8f92160b0a0a17d46689a2b66fae1865d5a0dcfa52fb412",
+      "receipt_time_basis": "local receipt file mtime (UTC)",
+      "receipt_write_utc": "2026-12-13T14:30:15.982898Z",
+      "signatures": [
+        {
+          "declaration": "theorem race_six (u x y z w : U) :\n    lonely 6 [u.toNat,x.toNat,y.toNat,z.toNat,w.toNat] ↔ Found 6 [u,x,y,z,w]",
+          "line": 1593,
+          "name": "RaceClock.race_six",
+          "type": "∀ (u x y z w : RaceClock.U),\n  ClockFacts.LonelyRunner.lonely 6\n      [UInt64.toNat u, UInt64.toNat x, UInt64.toNat y, UInt64.toNat z, UInt64.toNat w] ↔\n    RaceClock.Found 6 [u, x, y, z, w]"
+        }
+      ],
+      "slots": [
+        16,
+        17
+      ],
+      "source_measurement_image_sha256": "77f34c0d6d79005001562448e1c52ea9979fc7eb08d02b9113651fe35af7822d",
+      "source_measurement_sha256": "d86bc5b497de92390558ad904c3a413ef9781e4aa19e5d922f83af618d083eb2",
+      "source_sha256": "c6ea5fccf8a0a2ca4848bbe2e23cabc4b0bd17ffd1119a3141761d1b48b62f58",
+      "swhid": "swh:1:cnt:044f34207005c18485dfb12f967a077e5fdf7bec",
+      "tag": "S58"
+    }
+  ],
+  "tier": "II",
+  "tier_note": {
+    "de": "Die Kategorien ordnen den Inhalt ein. Weltpriorität, aktueller Problemstatus und Aufnahme in externe Bibliotheken sind nicht geprüft.",
+    "en": "Tiers describe the mathematics. World priority, current open status and external library coverage have not been established.",
+    "ja": "区分は研究テーマを表します。世界初かどうか、現在の未解決状況、外部ライブラリへの収録状況は判定していません。"
+  },
+  "tier_title": {
+    "de": "Formalisierung zentraler Sätze",
+    "en": "Major theorem developments",
+    "ja": "主要定理とその形式化"
+  },
+  "timestamp": {
+    "de": "UTC ist die lokale Änderungszeit der Belegdatei. Der Beleg enthält keinen Exporthash. Der Wert stammt aus einer späteren Auslesung eines separaten Moduls derselben Quelle. Keine externe Beglaubigung oder Hinterlegung.",
+    "en": "UTC is the local receipt file’s modification time. The old receipt contains no export hash. The digest comes from a separate saved module of the same source, read later. No external timestamp or deposit is asserted.",
+    "ja": "UTCは手元の受領書の更新日時です。旧受領書に出力ハッシュの記録はありません。掲載値は同じ原本に由来する別の保存モジュールを再読して得たものです。外部の時刻認証・登録は受けていません。"
+  },
+  "title": {
+    "de": "Einsamer Läufer · k = 6",
+    "en": "Lonely Runner · k = 6",
+    "ja": "孤独な走者予想 · k = 6"
+  },
+  "version": "1.2.0"
+}

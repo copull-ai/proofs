@@ -1,0 +1,50 @@
+{
+  "all_constants": 392,
+  "axioms": [],
+  "gate_rerun": false,
+  "images": [
+    {
+      "archive_id": 2036,
+      "constants": 392,
+      "entries": {
+        "active": {
+          "constants": 392,
+          "depending": 0,
+          "image": "db20bd04d293bd4653c10a920608b4299e3063b8153e1d4ddfcd483c903b795c",
+          "theorems": 190
+        },
+        "priority": {
+          "constants": 392,
+          "depending": 0,
+          "image": "40d32e3ca45fa07dbeb07ddb6e47c0236939401d86c021d7b72aa89d9e81d2a9",
+          "theorems": 190
+        }
+      },
+      "name": "proof/B51.lean",
+      "receipt": "051b4a20f0b42b75441924a75262e3f7d4f5b03c5955d99e0071f857dd2059e1",
+      "roots": [
+        "PulseWindow.tracking",
+        "PulseWindow.read_law",
+        "PulseWindow.sum_after_both",
+        "PulseWindow.envelope_implementation"
+      ],
+      "slots": [
+        4,
+        14
+      ],
+      "source": "c387832c6ba123f5d070d0bd9826e773e217ac79c23827f6527c275b3667d4a9",
+      "tag": "B51"
+    }
+  ],
+  "imports": 0,
+  "lean": "4.36.0",
+  "number": 14,
+  "readback": "a753f9c3ba65b2fe49733dfeabb215bc187315514f0db2ce01f7dc8f695ec117",
+  "schema": "trism-originals/1",
+  "signal": {
+    "line": 1637,
+    "tag": "B51",
+    "theorem": "sum_after_both"
+  },
+  "source_table": "039a1b9698b29aaef03e6cc961763bb308e7ed21b6ff99a3a9d26950823c91ad"
+}

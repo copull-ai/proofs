@@ -1,0 +1,169 @@
+{
+  "all_constants": 197,
+  "assertions": [
+    "Match a loss at one site to a flow into the other and track the complex inner product.",
+    "Use a real symmetric traceless Hamiltonian fixed within each step. The scaled coefficients are a/d and b/d with d>0."
+  ],
+  "axioms": [],
+  "criteria": {
+    "M1": [
+      "Dimer.complexLinear",
+      "Dimer.adjoint",
+      "Dimer.reverse",
+      "Dimer.realInner",
+      "Dimer.identity",
+      "Dimer.unitary",
+      "Dimer.midpoint",
+      "Dimer.continuity"
+    ],
+    "M2": [
+      "Dimer.criterion",
+      "Dimer.transport"
+    ],
+    "M3": [
+      "Dimer.advance"
+    ],
+    "M4": [
+      "Dimer.equationAt",
+      "Dimer.probabilityAt",
+      "Dimer.phaseAt",
+      "Dimer.complexAt",
+      "Dimer.fluxAt"
+    ],
+    "M5": [
+      "Dimer.squareWord",
+      "Dimer.transferWord",
+      "Dimer.radiusWord"
+    ],
+    "M6": [
+      "Dimer.squareRule",
+      "Dimer.transferRule",
+      "Dimer.radiusRule",
+      "Dimer.squareExact",
+      "Dimer.transferExact",
+      "Dimer.radiusExact",
+      "Dimer.realExact",
+      "Dimer.imagExact",
+      "Dimer.machineExact",
+      "Dimer.wordsExact",
+      "Dimer.divisorExact",
+      "Dimer.positive"
+    ],
+    "M7": [
+      "Dimer.readProbability",
+      "Dimer.readComplex",
+      "Dimer.readEquation",
+      "Dimer.readCurrent"
+    ]
+  },
+  "gate_sha256": "80668cab8ea2356c83d3f28e98f3efc8705bd913b12a2d8e7e027bb98c586a05",
+  "independent_review": true,
+  "lean": "4.36.0",
+  "level": "formal",
+  "limits": "Probabilities alone do not recover phase. Continuous-time phase accuracy is outside the result.",
+  "public_theorems": 80,
+  "roots": [
+    [
+      "Dimer.readProbability",
+      {
+        "M1": [
+          "Dimer.readProbability",
+          "Dimer.probabilityAt",
+          "Dimer.unitary"
+        ],
+        "M4": [
+          "Dimer.readProbability",
+          "Dimer.probabilityAt"
+        ],
+        "M5": [
+          "Dimer.readProbability",
+          "Dimer.divisorExact",
+          "Dimer.radiusWord"
+        ],
+        "M6": [
+          "Dimer.readProbability",
+          "Dimer.divisorExact"
+        ]
+      }
+    ],
+    [
+      "Dimer.readComplex",
+      {
+        "M1": [
+          "Dimer.readComplex",
+          "Dimer.complexAt",
+          "Dimer.phaseAt",
+          "Dimer.complexLinear"
+        ],
+        "M4": [
+          "Dimer.readComplex",
+          "Dimer.complexAt"
+        ],
+        "M5": [
+          "Dimer.readComplex",
+          "Dimer.divisorExact",
+          "Dimer.radiusWord"
+        ],
+        "M6": [
+          "Dimer.readComplex",
+          "Dimer.divisorExact"
+        ]
+      }
+    ],
+    [
+      "Dimer.readEquation",
+      {
+        "M1": [
+          "Dimer.readEquation",
+          "Dimer.equationAt",
+          "Dimer.midpoint"
+        ],
+        "M4": [
+          "Dimer.readEquation",
+          "Dimer.equationAt"
+        ],
+        "M5": [
+          "Dimer.readEquation",
+          "Dimer.wordsExact",
+          "Dimer.machine",
+          "Dimer.imagPart",
+          "Dimer.transferWord"
+        ],
+        "M6": [
+          "Dimer.readEquation",
+          "Dimer.wordsExact"
+        ]
+      }
+    ],
+    [
+      "Dimer.readCurrent",
+      {
+        "M1": [
+          "Dimer.readCurrent",
+          "Dimer.fluxAt",
+          "Dimer.continuity"
+        ],
+        "M4": [
+          "Dimer.readCurrent",
+          "Dimer.fluxAt"
+        ],
+        "M5": [
+          "Dimer.readCurrent",
+          "Dimer.wordsExact",
+          "Dimer.machine",
+          "Dimer.imagPart",
+          "Dimer.transferWord"
+        ],
+        "M6": [
+          "Dimer.readCurrent",
+          "Dimer.wordsExact"
+        ]
+      }
+    ]
+  ],
+  "source_sha256": "4524b42447245dbce62e3ae265f96f8105db01e0c5ee972e6df1c6226f66327b",
+  "subjects": {
+    "proof/Dimer.lean": "4524b42447245dbce62e3ae265f96f8105db01e0c5ee972e6df1c6226f66327b"
+  },
+  "version": "1"
+}

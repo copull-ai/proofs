@@ -1,0 +1,50 @@
+{
+  "all_constants": 503,
+  "axioms": [],
+  "gate_rerun": false,
+  "images": [
+    {
+      "archive_id": 2048,
+      "constants": 503,
+      "entries": {
+        "active": {
+          "constants": 503,
+          "depending": 0,
+          "image": "85e909444a5b69ed9df7f8d5161bb2614cae0f57313f3203f98f963c0da92e7d",
+          "theorems": 244
+        },
+        "priority": {
+          "constants": 503,
+          "depending": 0,
+          "image": "40d68722470cda5189d52564dd707b35b2d1761933a00d064729ea79b624d541",
+          "theorems": 244
+        }
+      },
+      "name": "proof/C61.lean",
+      "receipt": "a09223a57536ebdad2d0128293ae69d264b01cb3c8890f0ee1e0cb61ecaf979f",
+      "roots": [
+        "VietaEngine.conservation_iff",
+        "VietaEngine.hop_iff",
+        "VietaEngine.trace_iff",
+        "VietaEngine.label_iff",
+        "VietaEngine.original_inputs"
+      ],
+      "slots": [
+        28
+      ],
+      "source": "14347ac52507a5af875397577e820e3255f5f42441fa18a1825ef508047393e6",
+      "tag": "C61"
+    }
+  ],
+  "imports": 0,
+  "lean": "4.36.0",
+  "number": 28,
+  "readback": "a753f9c3ba65b2fe49733dfeabb215bc187315514f0db2ce01f7dc8f695ec117",
+  "schema": "trism-originals/1",
+  "signal": {
+    "line": 1729,
+    "tag": "C61",
+    "theorem": "conservation_iff"
+  },
+  "source_table": "039a1b9698b29aaef03e6cc961763bb308e7ed21b6ff99a3a9d26950823c91ad"
+}

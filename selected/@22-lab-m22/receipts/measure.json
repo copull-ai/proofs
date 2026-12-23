@@ -1,0 +1,243 @@
+{
+  "c_sha256": "8058730df46a5d541ac3bb2153c44c698ce0f3bc8579c8a471d9eb3254f85ea1",
+  "compiled": {
+    "O0": {
+      "asan_ubsan": true,
+      "disassembly_sha256": "7112b8be0ab742d41297e841820d2c1fcb0936c47112e5d4c77789a5e652a2e4",
+      "elf_sha256": "b5c0330a50ffe86cebf20be2367f23140f415676627678e20cbca9c9f121d9cd",
+      "frames": {
+        "lesson_s61_flip": {
+          "bytes": 24,
+          "chain": [
+            "lesson_s61_flip"
+          ]
+        },
+        "lesson_s61_same": {
+          "bytes": 32,
+          "chain": [
+            "lesson_s61_same"
+          ]
+        },
+        "lesson_s61_sum": {
+          "bytes": 32,
+          "chain": [
+            "lesson_s61_sum"
+          ]
+        },
+        "lesson_s62_equal": {
+          "bytes": 32,
+          "chain": [
+            "lesson_s62_equal"
+          ]
+        },
+        "lesson_s62_opp": {
+          "bytes": 24,
+          "chain": [
+            "lesson_s62_opp"
+          ]
+        },
+        "lesson_s62_trit": {
+          "bytes": 24,
+          "chain": [
+            "lesson_s62_trit"
+          ]
+        }
+      },
+      "rom": 204,
+      "sections": {
+        ".comment": 45,
+        ".note.gnu.property": 32,
+        ".text": 204
+      },
+      "stack": 32,
+      "tests": 222855
+    },
+    "O2": {
+      "asan_ubsan": true,
+      "disassembly_sha256": "1851cb1881e13908d35b9bdedb2243c3747c32ff46ef9e94013b669f82f61639",
+      "elf_sha256": "5238414bd5b44628b377734ff0c84a5e7c0c15fdc751457c75d9235c25c492db",
+      "frames": {
+        "lesson_s61_flip": {
+          "bytes": 8,
+          "chain": [
+            "lesson_s61_flip"
+          ]
+        },
+        "lesson_s61_same": {
+          "bytes": 8,
+          "chain": [
+            "lesson_s61_same"
+          ]
+        },
+        "lesson_s61_sum": {
+          "bytes": 8,
+          "chain": [
+            "lesson_s61_sum"
+          ]
+        },
+        "lesson_s62_equal": {
+          "bytes": 8,
+          "chain": [
+            "lesson_s62_equal"
+          ]
+        },
+        "lesson_s62_opp": {
+          "bytes": 8,
+          "chain": [
+            "lesson_s62_opp"
+          ]
+        },
+        "lesson_s62_trit": {
+          "bytes": 8,
+          "chain": [
+            "lesson_s62_trit"
+          ]
+        }
+      },
+      "rom": 109,
+      "sections": {
+        ".comment": 45,
+        ".note.gnu.property": 32,
+        ".text": 109
+      },
+      "stack": 8,
+      "tests": 222855
+    },
+    "O3": {
+      "asan_ubsan": true,
+      "disassembly_sha256": "1851cb1881e13908d35b9bdedb2243c3747c32ff46ef9e94013b669f82f61639",
+      "elf_sha256": "5238414bd5b44628b377734ff0c84a5e7c0c15fdc751457c75d9235c25c492db",
+      "frames": {
+        "lesson_s61_flip": {
+          "bytes": 8,
+          "chain": [
+            "lesson_s61_flip"
+          ]
+        },
+        "lesson_s61_same": {
+          "bytes": 8,
+          "chain": [
+            "lesson_s61_same"
+          ]
+        },
+        "lesson_s61_sum": {
+          "bytes": 8,
+          "chain": [
+            "lesson_s61_sum"
+          ]
+        },
+        "lesson_s62_equal": {
+          "bytes": 8,
+          "chain": [
+            "lesson_s62_equal"
+          ]
+        },
+        "lesson_s62_opp": {
+          "bytes": 8,
+          "chain": [
+            "lesson_s62_opp"
+          ]
+        },
+        "lesson_s62_trit": {
+          "bytes": 8,
+          "chain": [
+            "lesson_s62_trit"
+          ]
+        }
+      },
+      "rom": 109,
+      "sections": {
+        ".comment": 45,
+        ".note.gnu.property": 32,
+        ".text": 109
+      },
+      "stack": 8,
+      "tests": 222855
+    },
+    "Os": {
+      "asan_ubsan": true,
+      "disassembly_sha256": "ef11c87c563e3f45438565b505eb6f8fc7c9663d8c4c05799b3f40a95660f07b",
+      "elf_sha256": "fb40f985650c915965a1b1d37c96c4cc52f73ce49bdf920ca2e225fedebd40fa",
+      "frames": {
+        "lesson_s61_flip": {
+          "bytes": 8,
+          "chain": [
+            "lesson_s61_flip"
+          ]
+        },
+        "lesson_s61_same": {
+          "bytes": 8,
+          "chain": [
+            "lesson_s61_same"
+          ]
+        },
+        "lesson_s61_sum": {
+          "bytes": 8,
+          "chain": [
+            "lesson_s61_sum"
+          ]
+        },
+        "lesson_s62_equal": {
+          "bytes": 8,
+          "chain": [
+            "lesson_s62_equal"
+          ]
+        },
+        "lesson_s62_opp": {
+          "bytes": 8,
+          "chain": [
+            "lesson_s62_opp"
+          ]
+        },
+        "lesson_s62_trit": {
+          "bytes": 8,
+          "chain": [
+            "lesson_s62_trit"
+          ]
+        }
+      },
+      "rom": 86,
+      "sections": {
+        ".comment": 45,
+        ".note.gnu.property": 32,
+        ".text": 86
+      },
+      "stack": 8,
+      "tests": 222855
+    }
+  },
+  "flags": [
+    "-ffreestanding",
+    "-std=c99",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-fno-builtin",
+    "-fno-ipa-icf",
+    "-fno-stack-protector",
+    "-fno-jump-tables",
+    "-fno-asynchronous-unwind-tables",
+    "-fstack-usage",
+    "-mno-red-zone",
+    "-include",
+    "api.h",
+    "-c",
+    "unit.c",
+    "-o",
+    "unit.o"
+  ],
+  "gcc": "13.3.0",
+  "measure": "Whole text and constant storage. Largest call path, including return address. No interrupts or hardware timing.",
+  "reference_sha256": "b265de0b010cb15170458597f646436fb7e1dd5e3616adb0b67345b2c4b28451",
+  "samples_sha256": {
+    "S61_flip.dat": "233d9525418fb2396a95a296c3b53a29e677ffc08ea01899f74c2dec339ba96e",
+    "S61_same.dat": "5dbd7ebc67cd59bae82cb45f96927fecfef07e427e7bcae9e7898b1d93471e04",
+    "S61_sum.dat": "6d8115119c253a95605eb1d53584a64c02d8c0e38b8423c0642869e4914a03ca",
+    "S62_equal.dat": "5dbd7ebc67cd59bae82cb45f96927fecfef07e427e7bcae9e7898b1d93471e04",
+    "S62_opp.dat": "3f0b3a8e97fe5ce656965b65e3967ae7cbf20523106eaeb44b477525df4c32d9",
+    "S62_trit.dat": "e48958dd7aec9c7d85e1ce8f43fe0aefaead01317d574011dccfa0826b8939e4"
+  },
+  "target": "x86_64-linux-gnu",
+  "version": "1",
+  "worksheet": "M22"
+}

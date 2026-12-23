@@ -1,0 +1,55 @@
+{
+  "claims": [
+    "compiler",
+    "experiment",
+    "image-readback",
+    "reference"
+  ],
+  "contract": {
+    "de": "Ein von null verschiedener Wert gilt als wahr. Nur der erste Besuch liefert die Länge.",
+    "en": "Nonzero flags are true. Only the first traversal contributes its length.",
+    "ja": "非ゼロを真とし、未訪問時だけ長さを加算します。"
+  },
+  "domain": "Discrete counting",
+  "editions": {
+    "c99": [
+      "src/api/kernel.h",
+      "src/kernels.c"
+    ],
+    "python": [
+      "src/oracle.py",
+      "src/test.py"
+    ],
+    "wasm": [
+      "src/wasm/demo.wasm",
+      "src/wasm/demo.wgsl"
+    ]
+  },
+  "id": "lab-m03",
+  "license": {
+    "document": "1a0c9d3a57707de67706df10f8e410c0966a1b2c3df75818b6710a235a2b421a",
+    "draft": false,
+    "patent_grant": false
+  },
+  "limits": {
+    "de": "Der Aufrufer legt das Rücksetzen der Markierung fest.",
+    "en": "Resetting the visit bit is the caller’s responsibility.",
+    "ja": "訪問履歴を初期化する時点は呼び出し側が決めます。"
+  },
+  "name": {
+    "de": "Erdős #619 · Graphendurchmesser",
+    "en": "Erdős #619 · Diameter two",
+    "ja": "Erdős #619 · グラフの直径"
+  },
+  "revision": "1.2.0",
+  "schema": "trism-sheet/1",
+  "scope": "local-only",
+  "status": "tested",
+  "summary": {
+    "de": "Jeder endliche einfache dreiecksfreie Graph lässt sich auf denselben Knoten dreiecksfrei erweitern, bis jeder Abstand höchstens zwei beträgt.",
+    "en": "Every finite simple triangle-free graph extends on the same vertices to a triangle-free graph in which any two vertices are at most two edges apart.",
+    "ja": "三角形を含まない有限単純グラフに辺を足し、三角形を避けたまま、どの二頂点も高々2辺で結べることを示しました。"
+  },
+  "tier": "research",
+  "units": "Unsigned word widths in bits. Arithmetic experiment with finite checks."
+}

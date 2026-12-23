@@ -1,0 +1,140 @@
+{
+  "all_constants": 175,
+  "assertions": [
+    "A changing transition matrix can preserve mass and contract relative entropy when each update has the same balancing weights.",
+    "At each step every row of the nonnegative integer matrix A sums to q>0. Fixed nonnegative weights p satisfy pᵢAᵢⱼ=pⱼAⱼᵢ for every pair."
+  ],
+  "axioms": [],
+  "criteria": {
+    "M1": [
+      "ExchangeLaw.invariant",
+      "ExchangeLaw.transpose"
+    ],
+    "M2": [
+      "ExchangeLaw.detailed",
+      "ExchangeLaw.stationarity",
+      "ExchangeLaw.concrete",
+      "ExchangeLaw.loss",
+      "ExchangeLaw.samples"
+    ],
+    "M3": [
+      "ExchangeLaw.advance"
+    ],
+    "M4": [
+      "ExchangeLaw.mass",
+      "ExchangeLaw.contraction"
+    ],
+    "M5": [
+      "ExchangeLaw.termWord",
+      "ExchangeLaw.flowWord",
+      "ExchangeLaw.testWord"
+    ],
+    "M6": [
+      "ExchangeLaw.termEquation",
+      "ExchangeLaw.flowEquation",
+      "ExchangeLaw.testEquation",
+      "ExchangeLaw.exactTerm",
+      "ExchangeLaw.exactFlow",
+      "ExchangeLaw.exactTest",
+      "ExchangeLaw.exactExpand",
+      "ExchangeLaw.exactRun",
+      "ExchangeLaw.exactFlux",
+      "ExchangeLaw.exactPath",
+      "ExchangeLaw.link"
+    ],
+    "M7": [
+      "ExchangeLaw.readMass",
+      "ExchangeLaw.readEntropy",
+      "ExchangeLaw.readForward"
+    ]
+  },
+  "gate_sha256": "71beda89a1e641f75165b2462090b0b95b1a3c10274f967b034938ccb5f0c101",
+  "independent_review": true,
+  "lean": "4.36.0",
+  "level": "formal",
+  "limits": "The proof gives an integer inequality for ∏ fᵢ^(pᵢfᵢ). To read relative entropy use positive total weight and initial mass, omitting zero-weight terms. No convergence rate is claimed.",
+  "public_theorems": 86,
+  "roots": [
+    [
+      "ExchangeLaw.readMass",
+      {
+        "M1": [
+          "ExchangeLaw.readMass",
+          "ExchangeLaw.mass",
+          "ExchangeLaw.massStep",
+          "ExchangeLaw.invariant"
+        ],
+        "M4": [
+          "ExchangeLaw.readMass",
+          "ExchangeLaw.mass"
+        ],
+        "M5": [
+          "ExchangeLaw.readMass",
+          "ExchangeLaw.Legal",
+          "ExchangeLaw.check",
+          "ExchangeLaw.testWord"
+        ],
+        "M6": [
+          "ExchangeLaw.readMass",
+          "ExchangeLaw.exactPath"
+        ]
+      }
+    ],
+    [
+      "ExchangeLaw.readEntropy",
+      {
+        "M1": [
+          "ExchangeLaw.readEntropy",
+          "ExchangeLaw.contraction",
+          "ExchangeLaw.entropyStep",
+          "ExchangeLaw.invariant"
+        ],
+        "M4": [
+          "ExchangeLaw.readEntropy",
+          "ExchangeLaw.contraction"
+        ],
+        "M5": [
+          "ExchangeLaw.readEntropy",
+          "ExchangeLaw.Legal",
+          "ExchangeLaw.check",
+          "ExchangeLaw.testWord"
+        ],
+        "M6": [
+          "ExchangeLaw.readEntropy",
+          "ExchangeLaw.exactPath"
+        ]
+      }
+    ],
+    [
+      "ExchangeLaw.readForward",
+      {
+        "M1": [
+          "ExchangeLaw.readForward",
+          "ExchangeLaw.readMass",
+          "ExchangeLaw.mass",
+          "ExchangeLaw.massStep",
+          "ExchangeLaw.invariant"
+        ],
+        "M4": [
+          "ExchangeLaw.readForward",
+          "ExchangeLaw.readMass",
+          "ExchangeLaw.mass"
+        ],
+        "M5": [
+          "ExchangeLaw.readForward",
+          "ExchangeLaw.check",
+          "ExchangeLaw.testWord"
+        ],
+        "M6": [
+          "ExchangeLaw.readForward",
+          "ExchangeLaw.exactRun"
+        ]
+      }
+    ]
+  ],
+  "source_sha256": "aad5398ee645e346fa2104396cb6c37b66ece5372147b3e93f8eaa400b499a5a",
+  "subjects": {
+    "proof/ExchangeLaw.lean": "aad5398ee645e346fa2104396cb6c37b66ece5372147b3e93f8eaa400b499a5a"
+  },
+  "version": "1"
+}

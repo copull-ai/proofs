@@ -1,0 +1,23 @@
+{
+  "all_constants": 762,
+  "assertions": [
+    "The saved image counts cover every constant of the paired original Lean sources.",
+    "Signal only a positive gain strictly above its limit.",
+    "Use nonnegative endpoints on one scale."
+  ],
+  "axioms": [],
+  "independent_review": false,
+  "lean": "4.36.0",
+  "level": "archival",
+  "limits": "Rollover and intermediate changes are outside the observation. The Lean result concerns each original module. The separate C99 experiment has finite comparisons only.",
+  "original_count": 1,
+  "originals": "b30dd0a4bcca3c27d1f39384d565e0bd52445631a0636522a2663fad3d901cd8",
+  "subjects": {
+    "proof/Argument.md": "af98ddba4d3b66e9c636fa10f4d50f0e0241fa5602cc6f672f61fe9b1fe1a103",
+    "proof/B57.lean": "218043106b9722142fd4feaeaa5c738447c71173745f4efbd7d83d57d872d909",
+    "receipts/originals.json": "b30dd0a4bcca3c27d1f39384d565e0bd52445631a0636522a2663fad3d901cd8",
+    "src/kernels.c": "58d0e9beeff95e680642233c4e3ec600a0955ff44b0b7bba2a1b856b4357200d",
+    "src/oracle.py": "7844689f38f5f75bf8191979ebd7ebbb3f33b16c1af4d96febfba18fe332ccb7"
+  },
+  "version": "1"
+}

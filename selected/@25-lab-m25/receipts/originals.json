@@ -1,0 +1,48 @@
+{
+  "all_constants": 332,
+  "axioms": [],
+  "gate_rerun": false,
+  "images": [
+    {
+      "archive_id": 2052,
+      "constants": 332,
+      "entries": {
+        "active": {
+          "constants": 332,
+          "depending": 0,
+          "image": "35a60156e7bc317fc35cfec2053075a8316887de87b3c7d5acb70e91e916689c",
+          "theorems": 205
+        },
+        "priority": {
+          "constants": 332,
+          "depending": 0,
+          "image": "6d120777f05d6154ef532e8c984a09341fd3f9cec939db15811179342e958960",
+          "theorems": 205
+        }
+      },
+      "name": "proof/C65.lean",
+      "receipt": "fa863610edf3628f75056a02f5bb4ca3c58e04cdbe28866ccd9f9a6ddc5b63ed",
+      "roots": [
+        "ChainTable.invoices_iff",
+        "ChainTable.invoices_and_reports",
+        "ChainTable.all_exact"
+      ],
+      "slots": [
+        25
+      ],
+      "source": "f1a96d5753f769702c65d3389e310f40da48172cf13a35badd5cbfae8fc3dc22",
+      "tag": "C65"
+    }
+  ],
+  "imports": 0,
+  "lean": "4.36.0",
+  "number": 25,
+  "readback": "a753f9c3ba65b2fe49733dfeabb215bc187315514f0db2ce01f7dc8f695ec117",
+  "schema": "trism-originals/1",
+  "signal": {
+    "line": 1328,
+    "tag": "C65",
+    "theorem": "invoices_iff"
+  },
+  "source_table": "039a1b9698b29aaef03e6cc961763bb308e7ed21b6ff99a3a9d26950823c91ad"
+}

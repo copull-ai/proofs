@@ -1,0 +1,19 @@
+version = 1
+
+[[annotations]]
+path = ["physics/**", "selected/**"]
+precedence = "closest"
+SPDX-FileCopyrightText = "Copyright (c) 2026 Natsuki Yamaguchi"
+SPDX-License-Identifier = "LicenseRef-NatsukiYamaguchi-Academic-NC-1.0"
+
+[[annotations]]
+path = ["industrial-classic/**", ".github/**", "CITATION.cff", "LICENSE", "PRIORITY_CLAIM.json", "README.md", "REUSE.toml", "SHA256SUMS", "lean-toolchain", "scripts/**"]
+precedence = "closest"
+SPDX-FileCopyrightText = "Copyright (c) 2026 Natsuki Yamaguchi"
+SPDX-License-Identifier = "MIT"
+
+[[annotations]]
+path = ["pure-math/*.md", "pure-math/selected.sha256", "pure-math/SHA256SUMS", "pure-math/proof/scope.json", "pure-math/receipts/originals.json"]
+precedence = "closest"
+SPDX-FileCopyrightText = "Copyright (c) 2026 Natsuki Yamaguchi"
+SPDX-License-Identifier = "LicenseRef-NatsukiYamaguchi-Academic-NC-1.0"

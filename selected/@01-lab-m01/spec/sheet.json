@@ -1,0 +1,55 @@
+{
+  "claims": [
+    "compiler",
+    "experiment",
+    "image-readback",
+    "reference"
+  ],
+  "contract": {
+    "de": "Positionen sind vorzeichenlose 64-Bit-Wörter. Ein eigenes Bit prüft, ob die Verdopplung hineinpasst.",
+    "en": "Positions are unsigned 64-bit words. A separate bit tests whether doubling fits.",
+    "ja": "位置は非負の64ビット整数です。倍増の可否は別の出力で判定します。"
+  },
+  "domain": "Discrete dynamics",
+  "editions": {
+    "c99": [
+      "src/api/kernel.h",
+      "src/kernels.c"
+    ],
+    "python": [
+      "src/oracle.py",
+      "src/test.py"
+    ],
+    "wasm": [
+      "src/wasm/demo.wasm",
+      "src/wasm/demo.wgsl"
+    ]
+  },
+  "id": "lab-m01",
+  "license": {
+    "document": "1a0c9d3a57707de67706df10f8e410c0966a1b2c3df75818b6710a235a2b421a",
+    "draft": false,
+    "patent_grant": false
+  },
+  "limits": {
+    "de": "Über Zeitbedarf oder Geschwindigkeit wird nichts ausgesagt.",
+    "en": "No duration or speed is inferred.",
+    "ja": "到達時間や速度を表す更新ではありません。"
+  },
+  "name": {
+    "de": "Erdős #231 · Abelsche Quadrate",
+    "en": "Erdős #231 · Abelian squares",
+    "ja": "Erdős #231 · アーベル平方"
+  },
+  "revision": "1.2.0",
+  "schema": "trism-sheet/1",
+  "scope": "local-only",
+  "status": "tested",
+  "summary": {
+    "de": "Ein Wort der Länge 15 über vier Zeichen hat keine benachbarten, gleich langen nichtleeren Blöcke mit denselben Buchstabenhäufigkeiten.",
+    "en": "A four-letter word of length 15 has no adjacent, equally long nonempty blocks with identical letter counts.",
+    "ja": "4文字で長さ15の列を構成。隣り合う同じ長さの二つの区間で、文字ごとの個数がすべて一致する箇所はありません。"
+  },
+  "tier": "research",
+  "units": "Unsigned word widths in bits. Arithmetic experiment with finite checks."
+}

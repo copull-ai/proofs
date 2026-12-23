@@ -1,0 +1,53 @@
+{
+  "archival_formal_runs": 0,
+  "entries": 4,
+  "key": "M24",
+  "mode": "unsigned values only",
+  "oracle": "34fcb4b12df155ebd67f118de991e53bc2b7187370ef77ab8a1b1b8ac9090137",
+  "rows": 20740,
+  "source": "4a085e752062f87ffe92014a27a80bf783098fa54b2a015ff707c91a18189322",
+  "tests": {
+    "B49_order64": {
+      "bound": "Frobenius.Transfer.order64",
+      "count": 5733,
+      "inputs": "6f2a163ae16deb0d3f3224917c97b01522a838b1b2d05b47c223c03471243fdc",
+      "results": "34217d0150f1e3448e46ad6d149b8b3979c70f3f801a4dfc16221707351c75f8"
+    },
+    "B49_requested64": {
+      "bound": "Frobenius.Transfer.requested64",
+      "count": 5733,
+      "inputs": "6f2a163ae16deb0d3f3224917c97b01522a838b1b2d05b47c223c03471243fdc",
+      "results": "0cbaec403f00bb92bd0e42ea771deb827c83aa6e07da0d6fc5b1690deeadda5b"
+    },
+    "B50_count64": {
+      "bound": "Frobenius.Transfer.Gaps.count64",
+      "count": 4637,
+      "inputs": "d50018ba0874229ab904d65fde9a7836f5f79991ea16568c77c0b895fe323da5",
+      "results": "a8cca73d031bb028fec6443947442a7e9c214c2d967287d119a9cc4ddc921a77"
+    },
+    "B50_mirror64": {
+      "bound": "Frobenius.Transfer.Gaps.mirror64",
+      "count": 4637,
+      "inputs": "d50018ba0874229ab904d65fde9a7836f5f79991ea16568c77c0b895fe323da5",
+      "results": "a3608a6a2d2473698e500948b7138783626009fd8f2e3e68bdda6399ec4285f7"
+    }
+  },
+  "units": {
+    "B49": {
+      "card": "d7229e6cc2df4c3e0617f6502e9c42262d52fd4edaf63aaaab8a9143323e985c",
+      "constants": 507,
+      "origin": "220d9ce7a0ab37d998278e03946de673b3a263e16cb0d1bae055a8fc98ad9367",
+      "receipt": "5852ab1398e869ed855f16590aed1d8bafba019f5ea8e2ba4ee82da18a422b9d",
+      "source": "e8f37ab1d7462f633f8a01181dca632dcc6e4b3e276079d5ecbf1c0b95b52091",
+      "translation": "eee4e67e4c6119e62f76141f300a60d2361b7b307d05628b75157a200792e64c"
+    },
+    "B50": {
+      "card": "6f17bdb0dd8dad181f575dc8617615a24f7fd81daf09b8f0660354ae948b79ca",
+      "constants": 580,
+      "origin": "421995c20c5536f6f93a76ab19f2a27b43031574bca86ef3810644bf7f8bb537",
+      "receipt": "d9797ddfdd2a33b5ba3b3e41a9f5993cfe13e03fad3db8deb94d33750f4c0968",
+      "source": "d60cae2c29468917f0875e3c28973822200922c28483c05757d0b92b3b9259fa",
+      "translation": "ba57f3b2c9969ad83d8ed2ef64ac76785bcf0b1edbfd794b1cb2e6927f83d1d6"
+    }
+  }
+}

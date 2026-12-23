@@ -1,0 +1,168 @@
+{
+  "c_sha256": "a687ef727ed87c7058515fa28ecc2317e00c8b287825cd2e182d0ba8fbc61472",
+  "compiled": {
+    "O0": {
+      "asan_ubsan": true,
+      "disassembly_sha256": "31193cc9ac75a32542c2872ed5f69ea40f1d62a9f23fdfb012c4e2b372171b61",
+      "elf_sha256": "69fce349944fdf335ab258db6161f59e3c71f3cf75832e55019f558139fe9ea7",
+      "frames": {
+        "lesson_b51_aim64": {
+          "bytes": 40,
+          "chain": [
+            "lesson_b51_aim64"
+          ]
+        },
+        "lesson_b51_bit64": {
+          "bytes": 32,
+          "chain": [
+            "lesson_b51_bit64"
+          ]
+        },
+        "lesson_b51_emit64": {
+          "bytes": 40,
+          "chain": [
+            "lesson_b51_emit64"
+          ]
+        }
+      },
+      "rom": 251,
+      "sections": {
+        ".comment": 45,
+        ".note.gnu.property": 32,
+        ".text": 251
+      },
+      "stack": 40,
+      "tests": 16103
+    },
+    "O2": {
+      "asan_ubsan": true,
+      "disassembly_sha256": "1d73b3d692bac3668edd618f9c930884368131fad57573c50c2e9cb6443e7f9a",
+      "elf_sha256": "cb621f4e57248197d0e85622bc13f0214a3acbdded900ac63587fc9d65e8e71e",
+      "frames": {
+        "lesson_b51_aim64": {
+          "bytes": 8,
+          "chain": [
+            "lesson_b51_aim64"
+          ]
+        },
+        "lesson_b51_bit64": {
+          "bytes": 8,
+          "chain": [
+            "lesson_b51_bit64"
+          ]
+        },
+        "lesson_b51_emit64": {
+          "bytes": 8,
+          "chain": [
+            "lesson_b51_emit64"
+          ]
+        }
+      },
+      "rom": 140,
+      "sections": {
+        ".comment": 45,
+        ".note.gnu.property": 32,
+        ".text": 140
+      },
+      "stack": 8,
+      "tests": 16103
+    },
+    "O3": {
+      "asan_ubsan": true,
+      "disassembly_sha256": "1d73b3d692bac3668edd618f9c930884368131fad57573c50c2e9cb6443e7f9a",
+      "elf_sha256": "cb621f4e57248197d0e85622bc13f0214a3acbdded900ac63587fc9d65e8e71e",
+      "frames": {
+        "lesson_b51_aim64": {
+          "bytes": 8,
+          "chain": [
+            "lesson_b51_aim64"
+          ]
+        },
+        "lesson_b51_bit64": {
+          "bytes": 8,
+          "chain": [
+            "lesson_b51_bit64"
+          ]
+        },
+        "lesson_b51_emit64": {
+          "bytes": 8,
+          "chain": [
+            "lesson_b51_emit64"
+          ]
+        }
+      },
+      "rom": 140,
+      "sections": {
+        ".comment": 45,
+        ".note.gnu.property": 32,
+        ".text": 140
+      },
+      "stack": 8,
+      "tests": 16103
+    },
+    "Os": {
+      "asan_ubsan": true,
+      "disassembly_sha256": "94a630d5b893be19ed927cfce6a1ceddd9a870eab2c2cf07da1135cabe650433",
+      "elf_sha256": "ceddf28bd7fbc386c7185fa7338b693e44e33c1e1f75b1095de44d3f657f5ab6",
+      "frames": {
+        "lesson_b51_aim64": {
+          "bytes": 8,
+          "chain": [
+            "lesson_b51_aim64"
+          ]
+        },
+        "lesson_b51_bit64": {
+          "bytes": 8,
+          "chain": [
+            "lesson_b51_bit64"
+          ]
+        },
+        "lesson_b51_emit64": {
+          "bytes": 8,
+          "chain": [
+            "lesson_b51_emit64"
+          ]
+        }
+      },
+      "rom": 104,
+      "sections": {
+        ".comment": 45,
+        ".note.gnu.property": 32,
+        ".text": 104
+      },
+      "stack": 8,
+      "tests": 16103
+    }
+  },
+  "flags": [
+    "-ffreestanding",
+    "-std=c99",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-fno-builtin",
+    "-fno-ipa-icf",
+    "-fno-stack-protector",
+    "-fno-jump-tables",
+    "-fno-asynchronous-unwind-tables",
+    "-fstack-usage",
+    "-mno-red-zone",
+    "-include",
+    "api.h",
+    "-c",
+    "unit.c",
+    "-o",
+    "unit.o"
+  ],
+  "gcc": "13.3.0",
+  "measure": "Whole text and constant storage. Largest call path, including return address. No interrupts or hardware timing.",
+  "reference_sha256": "5137c6c17ff47a0e52989bfbe9c02440d5b3d6d96b1889a81c5b88909e7783bb",
+  "samples_sha256": {
+    "B51_aim64.dat": "ca23eea94110eced89dd7a0e4e4bb744682bfffb4814a994669a8de6e5787fd2",
+    "B51_bit64.dat": "f1d2e4e4e0f7b0b67823a50096fd780ca510f080a4e479b7bdb04961111b6ace",
+    "B51_emit64.dat": "d2a2fe105281890bdca88a82702924f76aba2d299d2e8f4ee0f393c0e2873bc7"
+  },
+  "target": "x86_64-linux-gnu",
+  "version": "1",
+  "worksheet": "M14"
+}

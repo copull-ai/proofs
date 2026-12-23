@@ -1,0 +1,48 @@
+{
+  "all_constants": 656,
+  "axioms": [],
+  "gate_rerun": false,
+  "images": [
+    {
+      "archive_id": 2064,
+      "constants": 656,
+      "entries": {
+        "active": {
+          "constants": 656,
+          "depending": 0,
+          "image": "1a39a765fa8d4a0507808ffd07be4ace6d00d61688f15b3d8369e5b39bb0c645",
+          "theorems": 322
+        },
+        "priority": {
+          "constants": 656,
+          "depending": 0,
+          "image": "56c3745c7bc03898c5c71e32c6451491ca7bde370fb0c9cfac9422d81404c205",
+          "theorems": 322
+        }
+      },
+      "name": "proof/S56.lean",
+      "receipt": "64d9b1e9ed096a9e099a154ea929e5071e24fc364fe6413d2838911c74d54bfe",
+      "roots": [
+        "PrimeReadout.trace_equivalence",
+        "PrimeReadout.tape_iff",
+        "PrimeReadout.tape_correct"
+      ],
+      "slots": [
+        13
+      ],
+      "source": "1610a8f7dcb6d94721eeea8670c4d6ae9ca61770c4f834994ab13e9304105927",
+      "tag": "S56"
+    }
+  ],
+  "imports": 0,
+  "lean": "4.36.0",
+  "number": 13,
+  "readback": "a753f9c3ba65b2fe49733dfeabb215bc187315514f0db2ce01f7dc8f695ec117",
+  "schema": "trism-originals/1",
+  "signal": {
+    "line": 1398,
+    "tag": "S56",
+    "theorem": "trace_equivalence"
+  },
+  "source_table": "039a1b9698b29aaef03e6cc961763bb308e7ed21b6ff99a3a9d26950823c91ad"
+}

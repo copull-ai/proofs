@@ -1,0 +1,56 @@
+{
+  "claims": [
+    "experiment",
+    "hardware",
+    "integer-check",
+    "model",
+    "mutants",
+    "value-proof"
+  ],
+  "contract": {
+    "de": "Drei linear elastische Stabelemente und zwei freie Knoten. Außen gilt jeweils k>0, in der Mitte c≥0. Die Lasten sind quasistatisch.",
+    "en": "Three linear axial elements and two free nodes. Use equal outer stiffness k>0, central stiffness c≥0 and quasistatic loads.",
+    "ja": "軸方向の線形弾性三要素と二つの自由節点。両端の剛性 k>0、中央の剛性 c≥0、準静的荷重を用います。"
+  },
+  "domain": "Elasticity and coupling",
+  "editions": {
+    "c99": [
+      "src/api/kernel.h",
+      "src/kernels.c"
+    ],
+    "lean": [
+      "src/api.json"
+    ],
+    "python": [
+      "src/oracle.py",
+      "src/test.py"
+    ]
+  },
+  "id": "lab-p26",
+  "license": {
+    "document": "1a0c9d3a57707de67706df10f8e410c0966a1b2c3df75818b6710a235a2b421a",
+    "draft": false,
+    "patent_grant": false
+  },
+  "limits": {
+    "de": "Bei verschwindender Determinante ist die Verschiebung nicht eindeutig. Für die kumulierte Last sind genügend Stellen nötig.",
+    "en": "A zero determinant prevents unique recovery. Carry enough digits for the accumulated load.",
+    "ja": "行列式が零なら変位を一意に戻せません。任意段の荷重には十分な桁数が必要です。"
+  },
+  "name": {
+    "de": "Virtuelle Arbeit im beidseitig fixierten Stab",
+    "en": "Virtual work in a clamped bar",
+    "ja": "固定端弾性棒の仮想仕事"
+  },
+  "revision": "1.0.1",
+  "schema": "trism-sheet/1",
+  "scope": "local-only",
+  "status": "sealed",
+  "summary": {
+    "de": "Die Beiträge der Elemente addieren und eine Verschiebung bestimmen, die die Steifigkeitsschranke erreicht.",
+    "en": "Sum the work by element and find a displacement that attains the stiffness bound.",
+    "ja": "外力の仕事を要素ごとに足し、剛性の下界に達する変位を求めます。"
+  },
+  "tier": "research",
+  "units": "Unsigned word widths in bits. See the interface for argument order."
+}

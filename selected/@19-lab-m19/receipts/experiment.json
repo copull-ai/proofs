@@ -1,0 +1,9 @@
+{
+  "counts": {
+    "S60_digit": 1043,
+    "S60_disjoint": 1044,
+    "S60_encode": 1069
+  },
+  "experiment_sha256": "2b8d8c4c654ea547781f0031b9f77ea4c728222308e135469eeef599cc1d6f17",
+  "host": "C99"
+}

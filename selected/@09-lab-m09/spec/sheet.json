@@ -1,0 +1,55 @@
+{
+  "claims": [
+    "compiler",
+    "experiment",
+    "image-readback",
+    "reference"
+  ],
+  "contract": {
+    "de": "Übergib 1 für wahr und 0 für falsch.",
+    "en": "Supply 1 for true and 0 for false.",
+    "ja": "真を1、偽を0で渡します。"
+  },
+  "domain": "Discrete counting",
+  "editions": {
+    "c99": [
+      "src/api/kernel.h",
+      "src/kernels.c"
+    ],
+    "python": [
+      "src/oracle.py",
+      "src/test.py"
+    ],
+    "wasm": [
+      "src/wasm/demo.wasm",
+      "src/wasm/demo.wgsl"
+    ]
+  },
+  "id": "lab-m09",
+  "license": {
+    "document": "1a0c9d3a57707de67706df10f8e410c0966a1b2c3df75818b6710a235a2b421a",
+    "draft": false,
+    "patent_grant": false
+  },
+  "limits": {
+    "de": "Das Maximum allein bestimmt das kleinste gemeinsame Vielfache nicht.",
+    "en": "A maximum alone does not determine the least common multiple.",
+    "ja": "最大値だけから最小公倍数は得られません。"
+  },
+  "name": {
+    "de": "Erdős #441 · kgV-Familien",
+    "en": "Erdős #441 · LCM families",
+    "ja": "Erdős #441 · 最小公倍数"
+  },
+  "revision": "1.2.0",
+  "schema": "trism-sheet/1",
+  "scope": "local-only",
+  "status": "tested",
+  "summary": {
+    "de": "Je zwei der zwölf positiven Teiler von 60 haben ein kgV von höchstens 60. Die Familie ist größer als die vorgeschlagene Konstruktion.",
+    "en": "Every pair among the twelve positive divisors of 60 has least common multiple at most 60. This family beats the proposed construction.",
+    "ja": "60の正の約数をすべて選ぶと、どの二数の最小公倍数も60以下です。この12個の集合は提案された構成より大きくなります。"
+  },
+  "tier": "research",
+  "units": "Unsigned word widths in bits. Arithmetic experiment with finite checks."
+}

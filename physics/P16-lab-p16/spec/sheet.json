@@ -1,0 +1,56 @@
+{
+  "claims": [
+    "experiment",
+    "hardware",
+    "integer-check",
+    "model",
+    "mutants",
+    "value-proof"
+  ],
+  "contract": {
+    "de": "Masse und Eigenkreisfrequenz eins. Für s>0, v=2sp und feste Schrittweite t/s ist die erhaltene Form (4s²−t²)q²+v² bei t<2s positiv definit.",
+    "en": "Unit mass and natural frequency. Use s>0, v=2sp and a fixed step magnitude t/s. The invariant form (4s²−t²)q²+v² is positive definite for t<2s.",
+    "ja": "質量と固有角振動数は1。s>0、v=2sp、刻みの大きさ t/s は共通です。保存する二次形式 (4s²−t²)q²+v² は t<2s で正定値です。"
+  },
+  "domain": "Mechanics",
+  "editions": {
+    "c99": [
+      "src/api/kernel.h",
+      "src/kernels.c"
+    ],
+    "lean": [
+      "src/api.json"
+    ],
+    "python": [
+      "src/oracle.py",
+      "src/test.py"
+    ]
+  },
+  "id": "lab-p16",
+  "license": {
+    "document": "1a0c9d3a57707de67706df10f8e410c0966a1b2c3df75818b6710a235a2b421a",
+    "draft": false,
+    "patent_grant": false
+  },
+  "limits": {
+    "de": "Im positiv definiten Bereich hat die physikalische Energie zeitunabhängige Schranken. Innerhalb dieser Grenzen darf sie schwanken.",
+    "en": "The physical energy has time-independent bounds in the positive definite range. It may oscillate within them.",
+    "ja": "t<2s なら物理エネルギーには時刻によらない上下界が得られます。その範囲でも物理エネルギーは変動し得ます。"
+  },
+  "name": {
+    "de": "Fläche und Verlet-Invariante",
+    "en": "Area and the Verlet invariant",
+    "ja": "ベルレ法が保つ面積と二次形式"
+  },
+  "revision": "1.0.3",
+  "schema": "trism-sheet/1",
+  "scope": "local-only",
+  "status": "sealed",
+  "summary": {
+    "de": "Den Oszillator vorwärts und rückwärts verfolgen. Trotz Flächentreue kann die Position bei einem Grenzschritt unbeschränkt wachsen.",
+    "en": "Step an oscillator in either direction and find a time step where area is preserved but the position can grow without bound.",
+    "ja": "調和振動子を前後に進め、面積が保たれても位置が際限なく増える刻みを調べます。"
+  },
+  "tier": "research",
+  "units": "Unsigned word widths in bits. See the interface for argument order."
+}

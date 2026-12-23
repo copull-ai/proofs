@@ -1,0 +1,10 @@
+{
+  "counts": {
+    "R70_changes": 1069,
+    "R70_gap": 1069,
+    "R70_ready": 1042,
+    "R70_spend": 1069
+  },
+  "experiment_sha256": "f87c4b63402cf4d6d7892e1c28507e7e418fdc260256cc0a9f00edd67432bde9",
+  "host": "C99"
+}

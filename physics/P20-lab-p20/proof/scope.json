@@ -1,0 +1,204 @@
+{
+  "all_constants": 246,
+  "assertions": [
+    "Combine the rotating-frame energy balance with one-step displacement limits to bound a test body's path.",
+    "Assume the discrete gradient equations of the circular restricted three-body model with positive denominator and distances. The example uses primaries at x=±24, angular speed 35 and coefficients 2Gm=135475200 for each inverse-distance term."
+  ],
+  "axioms": [],
+  "criteria": {
+    "M1": [
+      "Jacobi.sourceGap",
+      "Jacobi.secant",
+      "Jacobi.transverse",
+      "Jacobi.work",
+      "Jacobi.conserve"
+    ],
+    "M2": [
+      "Jacobi.sharp",
+      "Jacobi.strata",
+      "Jacobi.travel"
+    ],
+    "M3": [
+      "Jacobi.advance",
+      "Jacobi.realized",
+      "Jacobi.period"
+    ],
+    "M4": [
+      "Jacobi.jacobiAt",
+      "Jacobi.trap",
+      "Jacobi.geometricWall"
+    ],
+    "M5": [
+      "Jacobi.spinWord",
+      "Jacobi.speedWord",
+      "Jacobi.sourceWord"
+    ],
+    "M6": [
+      "Jacobi.spinRule",
+      "Jacobi.speedRule",
+      "Jacobi.sourceRule",
+      "Jacobi.spinExact",
+      "Jacobi.speedExact",
+      "Jacobi.sourceExact",
+      "Jacobi.priceExact",
+      "Jacobi.lightExact",
+      "Jacobi.kineticExact",
+      "Jacobi.exactReading"
+    ],
+    "M7": [
+      "Jacobi.readJacobi",
+      "Jacobi.readBox",
+      "Jacobi.captured",
+      "Jacobi.confinedFlight",
+      "Jacobi.orbitLevel"
+    ]
+  },
+  "gate_sha256": "78148f7c8fe6bcf9b78e850581959b59b10e8c85beb9b5a26babcd7b8248f150",
+  "independent_review": true,
+  "lean": "4.36.0",
+  "level": "formal",
+  "limits": "Start strictly inside the box with half widths 54,36,36. A step must not jump over the boundary region. Existence and uniqueness of an implicit step are outside the claim.",
+  "public_theorems": 84,
+  "roots": [
+    [
+      "Jacobi.readJacobi",
+      {
+        "M1": [
+          "Jacobi.readJacobi",
+          "Jacobi.jacobiAt",
+          "Jacobi.conserve"
+        ],
+        "M4": [
+          "Jacobi.readJacobi",
+          "Jacobi.jacobiAt"
+        ],
+        "M5": [
+          "Jacobi.readJacobi",
+          "Jacobi.reading",
+          "Jacobi.brightness",
+          "Jacobi.spinWord"
+        ],
+        "M6": [
+          "Jacobi.readJacobi",
+          "Jacobi.exactReading"
+        ]
+      }
+    ],
+    [
+      "Jacobi.readBox",
+      {
+        "M1": [
+          "Jacobi.readBox",
+          "Jacobi.readJacobi",
+          "Jacobi.jacobiAt",
+          "Jacobi.conserve"
+        ],
+        "M4": [
+          "Jacobi.readBox",
+          "Jacobi.trap"
+        ],
+        "M5": [
+          "Jacobi.readBox",
+          "Jacobi.brightness",
+          "Jacobi.spinWord"
+        ],
+        "M6": [
+          "Jacobi.readBox",
+          "Jacobi.dark",
+          "Jacobi.priceExact"
+        ]
+      }
+    ],
+    [
+      "Jacobi.captured",
+      {
+        "M1": [
+          "Jacobi.captured",
+          "Jacobi.readBox",
+          "Jacobi.readJacobi",
+          "Jacobi.jacobiAt",
+          "Jacobi.conserve"
+        ],
+        "M4": [
+          "Jacobi.captured",
+          "Jacobi.geometricWall"
+        ],
+        "M5": [
+          "Jacobi.captured",
+          "Jacobi.reading",
+          "Jacobi.brightness",
+          "Jacobi.spinWord"
+        ],
+        "M6": [
+          "Jacobi.captured",
+          "Jacobi.readBox",
+          "Jacobi.dark",
+          "Jacobi.priceExact"
+        ]
+      }
+    ],
+    [
+      "Jacobi.confinedFlight",
+      {
+        "M1": [
+          "Jacobi.confinedFlight",
+          "Jacobi.captured",
+          "Jacobi.readBox",
+          "Jacobi.readJacobi",
+          "Jacobi.jacobiAt",
+          "Jacobi.conserve"
+        ],
+        "M4": [
+          "Jacobi.confinedFlight",
+          "Jacobi.captured",
+          "Jacobi.geometricWall"
+        ],
+        "M5": [
+          "Jacobi.confinedFlight",
+          "Jacobi.reading",
+          "Jacobi.brightness",
+          "Jacobi.spinWord"
+        ],
+        "M6": [
+          "Jacobi.confinedFlight",
+          "Jacobi.captured",
+          "Jacobi.readBox",
+          "Jacobi.dark",
+          "Jacobi.priceExact"
+        ]
+      }
+    ],
+    [
+      "Jacobi.orbitLevel",
+      {
+        "M1": [
+          "Jacobi.orbitLevel",
+          "Jacobi.readJacobi",
+          "Jacobi.jacobiAt",
+          "Jacobi.conserve"
+        ],
+        "M4": [
+          "Jacobi.orbitLevel",
+          "Jacobi.readJacobi",
+          "Jacobi.jacobiAt"
+        ],
+        "M5": [
+          "Jacobi.orbitLevel",
+          "Jacobi.reading",
+          "Jacobi.brightness",
+          "Jacobi.spinWord"
+        ],
+        "M6": [
+          "Jacobi.orbitLevel",
+          "Jacobi.readJacobi",
+          "Jacobi.exactReading"
+        ]
+      }
+    ]
+  ],
+  "source_sha256": "c2a9189c23b30c3b999b9c8590306c262936961695183549d3b963f30ce3f03f",
+  "subjects": {
+    "proof/Jacobi.lean": "c2a9189c23b30c3b999b9c8590306c262936961695183549d3b963f30ce3f03f"
+  },
+  "version": "1"
+}

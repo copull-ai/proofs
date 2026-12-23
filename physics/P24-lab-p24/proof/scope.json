@@ -1,0 +1,146 @@
+{
+  "all_constants": 236,
+  "assertions": [
+    "Compute total branch power from net flows at the nodes. Find when the result vanishes for every potential.",
+    "Count each node once. The voltage on an oriented branch is the source potential minus the destination potential. Outward flow is positive."
+  ],
+  "axioms": [],
+  "criteria": {
+    "M1": [
+      "Tellegen.single",
+      "Tellegen.transfer",
+      "Tellegen.tellegen",
+      "Tellegen.loopBalanced",
+      "Tellegen.squareGain"
+    ],
+    "M2": [
+      "Tellegen.currentIff",
+      "Tellegen.voltageIff",
+      "Tellegen.collision"
+    ],
+    "M3": [
+      "Tellegen.advance"
+    ],
+    "M4": [
+      "Tellegen.currentAt",
+      "Tellegen.exchange",
+      "Tellegen.capacitor",
+      "Tellegen.balance",
+      "Tellegen.closedAt"
+    ],
+    "M5": [
+      "Tellegen.routeWord",
+      "Tellegen.branchWord",
+      "Tellegen.pointWord"
+    ],
+    "M6": [
+      "Tellegen.routeRule",
+      "Tellegen.branchRule",
+      "Tellegen.pointRule",
+      "Tellegen.routeExact",
+      "Tellegen.branchExact",
+      "Tellegen.pointExact",
+      "Tellegen.segmentExact",
+      "Tellegen.debitExact",
+      "Tellegen.readingExact",
+      "Tellegen.amountExact",
+      "Tellegen.measuredExact",
+      "Tellegen.supplyExact",
+      "Tellegen.collectedExact",
+      "Tellegen.wordsExact"
+    ],
+    "M7": [
+      "Tellegen.readPower",
+      "Tellegen.readOrthogonal",
+      "Tellegen.readBalance"
+    ]
+  },
+  "gate_sha256": "3d05027dcf3a05e4b3a593b4b32490f55dc1d241986809ee86ffc2a3531cdf61",
+  "independent_review": true,
+  "lean": "4.36.0",
+  "level": "formal",
+  "limits": "Unique byte labels give at most 256 nodes. With unit capacitance and midpoint potentials, the accumulated balance uses twice the physical energy.",
+  "public_theorems": 99,
+  "roots": [
+    [
+      "Tellegen.readPower",
+      {
+        "M1": [
+          "Tellegen.readPower",
+          "Tellegen.exchange",
+          "Tellegen.transfer"
+        ],
+        "M4": [
+          "Tellegen.readPower",
+          "Tellegen.exchange"
+        ],
+        "M5": [
+          "Tellegen.readPower",
+          "Tellegen.supply",
+          "Tellegen.reading",
+          "Tellegen.pointWord"
+        ],
+        "M6": [
+          "Tellegen.readPower",
+          "Tellegen.measuredExact"
+        ]
+      }
+    ],
+    [
+      "Tellegen.readOrthogonal",
+      {
+        "M1": [
+          "Tellegen.readOrthogonal",
+          "Tellegen.closedAt",
+          "Tellegen.currentIff",
+          "Tellegen.tellegen"
+        ],
+        "M4": [
+          "Tellegen.readOrthogonal",
+          "Tellegen.closedAt"
+        ],
+        "M5": [
+          "Tellegen.readOrthogonal",
+          "Tellegen.measured",
+          "Tellegen.debit",
+          "Tellegen.segment",
+          "Tellegen.branchWord"
+        ],
+        "M6": [
+          "Tellegen.readOrthogonal",
+          "Tellegen.measuredExact"
+        ]
+      }
+    ],
+    [
+      "Tellegen.readBalance",
+      {
+        "M1": [
+          "Tellegen.readBalance",
+          "Tellegen.balance",
+          "Tellegen.capacitor",
+          "Tellegen.squareGain"
+        ],
+        "M4": [
+          "Tellegen.readBalance",
+          "Tellegen.balance"
+        ],
+        "M5": [
+          "Tellegen.readBalance",
+          "Tellegen.supply",
+          "Tellegen.reading",
+          "Tellegen.pointWord"
+        ],
+        "M6": [
+          "Tellegen.readBalance",
+          "Tellegen.measuredExact"
+        ]
+      }
+    ]
+  ],
+  "source_sha256": "519e878473b4b4af4e249d58a67b2eecddfe2d950c7c511d118f688f51f79fc1",
+  "subjects": {
+    "proof/Tellegen.lean": "519e878473b4b4af4e249d58a67b2eecddfe2d950c7c511d118f688f51f79fc1"
+  },
+  "version": "1"
+}

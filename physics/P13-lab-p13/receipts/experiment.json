@@ -1,0 +1,10 @@
+{
+  "counts": {
+    "checkWord": 1121,
+    "heatWord": 1074,
+    "pairWord": 1072,
+    "scaleWord": 1100
+  },
+  "experiment_sha256": "ec5a26255c1a2eb6c0b61382de9846dc83c4df0a685ea46f99b3bb4ddd9392fc",
+  "host": "C99"
+}

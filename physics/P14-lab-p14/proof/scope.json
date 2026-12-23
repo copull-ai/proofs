@@ -1,0 +1,110 @@
+{
+  "all_constants": 114,
+  "assertions": [
+    "Compare the condition for bounded Fourier modes with the condition that nonnegative data stay nonnegative.",
+    "On a uniform grid take q>0 and nonnegative diffusion d and transport v. Monotonicity requires q≥2d and d≥v. Gain is at most one for every rationally parametrized mode exactly when q≥2d and qd≥2v²."
+  ],
+  "axioms": [],
+  "criteria": {
+    "M1": [
+      "Transport.decompose",
+      "Transport.order",
+      "Transport.weighted"
+    ],
+    "M2": [
+      "Transport.threshold",
+      "Transport.modalBoundary",
+      "Transport.separate",
+      "Transport.splitTest"
+    ],
+    "M3": [
+      "Transport.advance",
+      "Transport.nextField"
+    ],
+    "M4": [
+      "Transport.comparison",
+      "Transport.damping"
+    ],
+    "M5": [
+      "Transport.sumWord",
+      "Transport.orderWord",
+      "Transport.modeWord"
+    ],
+    "M6": [
+      "Transport.sumEquation",
+      "Transport.orderEquation",
+      "Transport.modeEquation",
+      "Transport.exactSum",
+      "Transport.exactOrder",
+      "Transport.exactMode",
+      "Transport.exactWide",
+      "Transport.exactMachine",
+      "Transport.reports",
+      "Transport.implication"
+    ],
+    "M7": [
+      "Transport.readBounds",
+      "Transport.readDamping"
+    ]
+  },
+  "gate_sha256": "3669f1ae95a362fac20e2544b6f33b53141d3ef161925c7085085e63046515f5",
+  "independent_review": true,
+  "lean": "4.36.0",
+  "level": "formal",
+  "limits": "One explicit step. The sumWord inputs total 48 bits and the result is 32 bits. Checks used sampled executions and polynomial comparison. The mode bound alone gives no maximum principle.",
+  "public_theorems": 55,
+  "roots": [
+    [
+      "Transport.readBounds",
+      {
+        "M1": [
+          "Transport.readBounds",
+          "Transport.comparison",
+          "Transport.domination",
+          "Transport.decompose"
+        ],
+        "M4": [
+          "Transport.readBounds",
+          "Transport.comparison"
+        ],
+        "M5": [
+          "Transport.readBounds",
+          "Transport.orderWord"
+        ],
+        "M6": [
+          "Transport.readBounds",
+          "Transport.exactMachine"
+        ]
+      }
+    ],
+    [
+      "Transport.readDamping",
+      {
+        "M1": [
+          "Transport.readDamping",
+          "Transport.damping",
+          "Transport.modalBoundary",
+          "Transport.weighted"
+        ],
+        "M4": [
+          "Transport.readDamping",
+          "Transport.damping"
+        ],
+        "M5": [
+          "Transport.readDamping",
+          "Transport.modeWord"
+        ],
+        "M6": [
+          "Transport.readDamping",
+          "Transport.modePass",
+          "Transport.exactMode"
+        ]
+      }
+    ]
+  ],
+  "source_sha256": "0564799cdbf2375f1a847c7a2568f492c2746fefce1761b7f11ebaf9e4328d33",
+  "subjects": {
+    "proof/Transport.lean": "0564799cdbf2375f1a847c7a2568f492c2746fefce1761b7f11ebaf9e4328d33"
+  },
+  "version": "1"
+}

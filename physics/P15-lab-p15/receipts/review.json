@@ -1,0 +1,28 @@
+{
+  "abi": {
+    "l_ExchangeLaw_flowWord": "trism_markov_flow",
+    "l_ExchangeLaw_termWord": "trism_markov_term",
+    "l_ExchangeLaw_testWord": "trism_markov_balance"
+  },
+  "author_sha256": "73f0821b18718e40e5807446a125d4af5e93968e6c797d168bd2f349153ebfc9",
+  "closure": 641,
+  "comparisons": 4311810048,
+  "constants_with_extra_axioms": 0,
+  "controls": 7,
+  "exclusions": [
+    "The size ratio bound applies only to kernels.c compiled for the reviewed profiles. No hardware time bound.",
+    "Unoptimized generated C is a separate profile. No size bound for this build."
+  ],
+  "exhaustive_per_entry": true,
+  "implementation_sha256": "65f5dc41ba4ea807cc6acfc1dc1124d1e7e91b88b6c47f816d2c24ecf2f7ca42",
+  "joint_routes": 3,
+  "module_declarations": 175,
+  "oracle_sha256": "79afa83e98579cba8309690b8f0bea70c8c1226ed959bc2d2caaab71372c31de",
+  "prepared_sha256": "1307b1154433601b728612458faebc0bd6c9313b5111e0e2fa303078770a1c2d",
+  "public_theorems": 86,
+  "rejections": 14,
+  "reviewer_sha256": "b0c9e1dbce3ba5da513e335f6862147ac296759a15a048f80da37f43b7551d7d",
+  "source_sha256": "aad5398ee645e346fa2104396cb6c37b66ece5372147b3e93f8eaa400b499a5a",
+  "unmodified_c_sha256": "1447e08fc48d99bfdf7cab6e7d8de3d251c784c71922c0a8d1ade5a7ccc8d8af",
+  "version": "1"
+}

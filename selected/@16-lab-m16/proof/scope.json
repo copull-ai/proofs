@@ -1,0 +1,23 @@
+{
+  "all_constants": 511,
+  "assertions": [
+    "The saved image counts cover every constant of the paired original Lean sources.",
+    "Double a word and use its discarded high bit to recover the input.",
+    "Read the most significant bit of the unsigned 64-bit input before doubling."
+  ],
+  "axioms": [],
+  "independent_review": false,
+  "lean": "4.36.0",
+  "level": "archival",
+  "limits": "The low word alone leaves two possible originals. The Lean result concerns each original module. The separate C99 experiment has finite comparisons only.",
+  "original_count": 1,
+  "originals": "d76362f5f1f7a955a44659872f55dd77e17d5f5b831efc3ee2a6d9c5e4aef20a",
+  "subjects": {
+    "proof/Argument.md": "55a17c4512b2731ae80bb53164eaf0ecbc4427d49e06f976b2c0d7e045568e1d",
+    "proof/S58.lean": "c6ea5fccf8a0a2ca4848bbe2e23cabc4b0bd17ffd1119a3141761d1b48b62f58",
+    "receipts/originals.json": "d76362f5f1f7a955a44659872f55dd77e17d5f5b831efc3ee2a6d9c5e4aef20a",
+    "src/kernels.c": "0d13f0b233a85431a7fb33bfd681f23ca3c58fff23294f5a1c1c07da20a66494",
+    "src/oracle.py": "516eefaf8eb65a0fbdb41131da09edef681f71637fe1d222962887d102e7320b"
+  },
+  "version": "1"
+}

@@ -1,0 +1,39 @@
+{
+  "archival_formal_runs": 0,
+  "entries": 3,
+  "key": "M09",
+  "mode": "unsigned values only",
+  "oracle": "d930b1946d811141ada4b01b68049fd0a64699271f80d735fc3c600c24818a77",
+  "rows": 78922,
+  "source": "e2466b7a1aa1de83ddaf96cb6afbe5c543b900ec02c93b736e206d5487299b2d",
+  "tests": {
+    "C66_lcmBothWord": {
+      "bound": "LcmMonitor.lcmBothWord",
+      "count": 4637,
+      "inputs": "d50018ba0874229ab904d65fde9a7836f5f79991ea16568c77c0b895fe323da5",
+      "results": "bc9c4dd79d51355a6f71d47577422aa5a2c57fafeff2d8a2b27da220b5da16c2"
+    },
+    "C66_lcmEvenWord": {
+      "bound": "LcmMonitor.lcmEvenWord",
+      "count": 69648,
+      "inputs": "6f1b17bfdc0b8297035ec6b899586871b5c85c3410834abff903806451fbe630",
+      "results": "32d8f79817bc25602c5712f82015fea2b51f80c07ca90e4c400eed0cbe500808"
+    },
+    "C66_lcmUpperWord": {
+      "bound": "LcmMonitor.lcmUpperWord",
+      "count": 4637,
+      "inputs": "d50018ba0874229ab904d65fde9a7836f5f79991ea16568c77c0b895fe323da5",
+      "results": "b793761d1ddbca400cef7daf972aa489ea94bf829a82a8167562bc4bd7297de7"
+    }
+  },
+  "units": {
+    "C66": {
+      "card": "682c6eeaa3e5347cc770d202207c5d48e5b12c7ee437e34741e93c00b8bd4758",
+      "constants": 693,
+      "origin": "0d26710bd066ffd2dfc2149f9acb8fed15afb76e13f453a69d3f3e3fbd2b5f49",
+      "receipt": "26ce9c7085e5df7ed8fc423bc9b70a4c7f6050601d96c48e03c05dbddf80f2c6",
+      "source": "b8d32c3a9372023e7b80991ac30fe56040d6ee081e9905482f7738d7fa32967b",
+      "translation": "7e07a6884bdd875f77b7dc3fd42effe58da9b6630ec40b254e268bd9be034da2"
+    }
+  }
+}

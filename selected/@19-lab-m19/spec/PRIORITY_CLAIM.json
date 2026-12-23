@@ -1,0 +1,155 @@
+{
+  "abstract": {
+    "de": "Die Abbildung prüft eine Operation für alle 65.536 Zwei-Byte-Eingaben. Dieselben Programme liegen im ZIP unter src/wasm. Die C99-Übung ist separat. Der Beweis steht im Lean-Original.",
+    "en": "The figure tests one operation on all 65,536 two-byte inputs. The same programs are under src/wasm in the ZIP. The C99 exercise is separate. The theorem is proved in the Lean source.",
+    "ja": "図では原本から選んだ演算を、2バイトの入力65,536通りで確かめます。ZIPの src/wasm に図と同じ計算が入っています。C99の演習は別の計算です。主定理の証明はLean原本をご覧ください。"
+  },
+  "antecedent": {
+    "archive_id": 399,
+    "constants": 107,
+    "name": "Crystal_TaoDiscreteOptimizationConstants_ShannonCapacityAndCombinatorialBounds.lean",
+    "position": 19,
+    "signature": {
+      "declaration": "theorem dimension_5_lower : 365 ≤ independenceNumber 5",
+      "line": 342,
+      "name": "CycleSeven.dimension_5_lower",
+      "type": "365 ≤ CycleSeven.independenceNumber 5"
+    },
+    "source_sha256": "fa20af28397476270dca462d49666018c21e3ebce13aa4cd1d2c4b1ca44dde65"
+  },
+  "author": "Natsuki Yamaguchi",
+  "axioms": [],
+  "benchmark_completion": null,
+  "boundary": {
+    "de": "Das Optimum bezieht sich auf zwei Nutzungen. Es bestimmt nicht die asymptotische Shannon-Kapazität.",
+    "en": "The optimum concerns two uses. It does not settle the asymptotic Shannon capacity.",
+    "ja": "求めたのは2回での厳密な最大値です。任意の回数を許すシャノン容量の値は確定していません。"
+  },
+  "certificates": [],
+  "constants": 682,
+  "context": "Terence Tao · Discrete optimization",
+  "demo": {
+    "call": "tail((x%7)*2+(y&1))",
+    "contract": {
+      "de": "Ziffern reichen von 0 bis 6. Zulässige Abstände liegen zwischen 2 und 5.",
+      "en": "Digits range from 0 to 6. Allowed distances run from 2 to 5.",
+      "ja": "演習では7進数の桁が0から6、距離が2から5の範囲にあることを別々に確認してから値を更新します。"
+    },
+    "encoding": "u32le",
+    "entry": "demo",
+    "exercise": {
+      "de": "Eine Ziffer zur Basis sieben anhängen",
+      "en": "Appending a base-seven digit",
+      "ja": "2進数を1桁ずつ取り込み、7で割った余りを保つ"
+    },
+    "exercise_c99_sha256": "d178672d1729cf43f71f837d6edf268d3d3dfd6682b901e5c5b63b89f6cc7bf1",
+    "function_sha256": "e6f4d9f2bfaa7976661f176d2b8be5607a6c1f6a368ed4a8238ff242ac7dae89",
+    "generated_c_sha256": "f3970329fd237295a5958beec733249b08d690dd715d5c3a3efb08e5b8f7177b",
+    "input": "0 <= i < 65536, x = i & 255, y = i >> 8",
+    "inputs": 65536,
+    "operator": "SignalMeter.tail",
+    "output_table_sha256": "ae2d73b6fea2a683b15ce7cc30c152a42b436be2dc47b1ac7636d80ea525e584",
+    "readout": "(2r + b) mod 7",
+    "source_sha256": "fb855513d3944e837c2a8d13aa824ecfa044e8545890aedd1a3e688671c4eec0",
+    "tag": "S60",
+    "wasm_sha256": "f0a8a8da4ea56f4641a53e71933d7f6fc5ab8b2189c0d2d6e298654cfc253c0d",
+    "wgsl_sha256": "c2fd4a12e0f209226ee449762f9645558619dafff7bca1d63823a2b8645913a1"
+  },
+  "deposit": null,
+  "external_timestamp": null,
+  "first_in_world": null,
+  "headline": {
+    "de": "Zehn unterscheidbare Nachrichten in zwei Nutzungen von C₇",
+    "en": "Ten distinguishable messages in two uses of C₇",
+    "ja": "七角形の通信路を2回使って10通りを区別する"
+  },
+  "historical_gate_rerun": false,
+  "id": "lab-m19",
+  "imports": 0,
+  "lean": "4.36.0",
+  "library_status": null,
+  "original_export_attested": false,
+  "position": 19,
+  "prepared": "2026-12-22",
+  "result": {
+    "de": "Wird ein Zeichen am eigenen oder nächsten Ort des Siebenerkreises gelesen, fasst ein optimaler fehlerfreier Code bei zwei Nutzungen zehn Nachrichten.",
+    "en": "When a symbol is read at its own or the next position of a seven-cycle, the two-use zero-error code has optimum size ten.",
+    "ja": "各記号が元の位置か次の位置で読まれる通信路で、2回の送信で混同せずに伝えられるメッセージ数は最大10です。"
+  },
+  "schema": "frontier-proof/1",
+  "series": {
+    "de": "30 ausgewählte Beweise",
+    "en": "Selected 30 Frontier Proofs",
+    "ja": "厳選30特別証明"
+  },
+  "sources": [
+    {
+      "axioms": [],
+      "commit": "950367b0d5ec87fd50aa58a2b7b581b24e3c7e5d",
+      "commit_utc": "2026-12-13T16:22:30.000000Z",
+      "constants": 682,
+      "export_ndjson_sha256": null,
+      "filename": "proof/S60.lean",
+      "imports": 0,
+      "lean": "4.36.0",
+      "public_theorems": 268,
+      "readback": {
+        "bytes": 4424596,
+        "export_ndjson_sha256": "98640d7798d7bf87365659c293171632dfd79caa479e13128ccb1840f9cd4c51",
+        "image_sha256": "d59ee53bad748b0b84507c45ed780f04cfa896d68879f9867c0e443e006aa1a1",
+        "leanexport_sha256": "8298d4412a1f8986b5dbfd1d9925211778d8d320fc47b72040c8fdfdd5b603d5",
+        "module": "Stock",
+        "public_list_sha256": "c93e551c119b7d0b9a783ab0c649fcd45fb4ca45c93cc7a7e8b154b5390f665e",
+        "utc": "2026-12-22T06:32:40.998262Z"
+      },
+      "readback_time_basis": "local re-export from Stock.olean (UTC)",
+      "receipt_sha256": "e6854a931cf68d78c2a830a4949254396c3acb8351d13c4e94e09867b61aa030",
+      "receipt_time_basis": "local receipt file mtime (UTC)",
+      "receipt_write_utc": "2026-12-13T15:54:35.275217Z",
+      "signatures": [
+        {
+          "declaration": "theorem square_exact : independenceNumber 2=10",
+          "line": 2810,
+          "name": "SignalMeter.square_exact",
+          "type": "SignalFacts.CycleSeven.independenceNumber 2 = 10"
+        },
+        {
+          "declaration": "theorem certified_square :\n    checkBook 2 (pack code2)=1 ∧ (pack code2).length=independenceNumber 2",
+          "line": 3146,
+          "name": "SignalMeter.certified_square",
+          "type": "SignalMeter.checkBook 2 (SignalMeter.pack SignalFacts.CycleSeven.code2) = 1 ∧\n  (SignalMeter.pack SignalFacts.CycleSeven.code2).length = SignalFacts.CycleSeven.independenceNumber 2"
+        }
+      ],
+      "slots": [
+        19
+      ],
+      "source_measurement_image_sha256": "0f6e18557270887e5edcb337867e371715960c7d90a08ee30c5c49d4d81e5fde",
+      "source_measurement_sha256": "4df1fb65f3c11c9e2ce0abf628946968ad1923f89a57c944c95dd3c475b165ad",
+      "source_sha256": "fb855513d3944e837c2a8d13aa824ecfa044e8545890aedd1a3e688671c4eec0",
+      "swhid": "swh:1:cnt:ce45e4a851e84f612c9b86b172767b6e4be8740a",
+      "tag": "S60"
+    }
+  ],
+  "tier": "III",
+  "tier_note": {
+    "de": "Die Kategorien ordnen den Inhalt ein. Weltpriorität, aktueller Problemstatus und Aufnahme in externe Bibliotheken sind nicht geprüft.",
+    "en": "Tiers describe the mathematics. World priority, current open status and external library coverage have not been established.",
+    "ja": "区分は研究テーマを表します。世界初かどうか、現在の未解決状況、外部ライブラリへの収録状況は判定していません。"
+  },
+  "tier_title": {
+    "de": "Benchmark-Studien",
+    "en": "Benchmark studies",
+    "ja": "ベンチマークの検証"
+  },
+  "timestamp": {
+    "de": "UTC ist die lokale Änderungszeit der Belegdatei. Der Beleg enthält keinen Exporthash. Der Wert stammt aus einer späteren Auslesung eines separaten Moduls derselben Quelle. Keine externe Beglaubigung oder Hinterlegung.",
+    "en": "UTC is the local receipt file’s modification time. The old receipt contains no export hash. The digest comes from a separate saved module of the same source, read later. No external timestamp or deposit is asserted.",
+    "ja": "UTCは手元の受領書の更新日時です。旧受領書に出力ハッシュの記録はありません。掲載値は同じ原本に由来する別の保存モジュールを再読して得たものです。外部の時刻認証・登録は受けていません。"
+  },
+  "title": {
+    "de": "Shannon-Kapazität · C₇",
+    "en": "Shannon capacity · C₇",
+    "ja": "シャノン容量 · 七角形 C₇"
+  },
+  "version": "1.2.0"
+}

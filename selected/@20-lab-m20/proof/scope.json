@@ -1,0 +1,23 @@
+{
+  "all_constants": 4283,
+  "assertions": [
+    "The saved image counts cover every constant of the paired original Lean sources.",
+    "Change scale by a factor of 128 over 225 and recover the smallest covering integer.",
+    "Inputs are nonnegative. Use exact integer products as the reference."
+  ],
+  "axioms": [],
+  "independent_review": false,
+  "lean": "4.36.0",
+  "level": "archival",
+  "limits": "Arbitrary scales and real limits are outside the exercise. The Lean result concerns each original module. The separate C99 experiment has finite comparisons only.",
+  "original_count": 1,
+  "originals": "c9cac06c6bae1475463611c99241f1d2bb6c711e2cd03fdf05a84420c12f9e88",
+  "subjects": {
+    "proof/Argument.md": "2a725f0af974525a59adb9145072a509e746f3703cb369b810297819537d365a",
+    "proof/R65.lean": "b23b08436f4c82a88eab034fd6acae3be5aa92c675613d4e807ad1642db4ab82",
+    "receipts/originals.json": "c9cac06c6bae1475463611c99241f1d2bb6c711e2cd03fdf05a84420c12f9e88",
+    "src/kernels.c": "f5060ff2ecaa01102f9e66d8dfb03a3607746519a640aef24a0c713161414d31",
+    "src/oracle.py": "d602cf62dc74e5d5430724da8eb3ace35a85e7d22fe169fe6cfa86db1de11b96"
+  },
+  "version": "1"
+}

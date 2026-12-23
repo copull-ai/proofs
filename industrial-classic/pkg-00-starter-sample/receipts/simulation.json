@@ -1,0 +1,29 @@
+{
+  "blocks": {
+    "trism_word": {
+      "checks": {
+        "O0": "13d3697be63a3efd68bfeafb632c93983564854943cf7d00ce64ddb8f7e8be21",
+        "O2": "4414d873ff47b46ad942762e6078fb41f1bae7183bcf8c11c6c797c765ec1996",
+        "O3": "4e43e689f332824f27de70468d3c562b04f17acbfd8cdb82598c20435a582f05",
+        "Os": "667703e5fcc950aa470f504e920c9a767bf6889f67fd53e3a4bf1a08188490eb",
+        "san": "f7c9d5a597f7f925ffa5bbb9c9c94198daec68eecb647b6a117396acfb1f457e"
+      },
+      "per_mode": 8192,
+      "ports": [
+        4,
+        1
+      ],
+      "sha256": "c2bc7ec1c64f9a095e9947b5c552152e9769ccd0a265528aacaa17fed002ebd7",
+      "shape": "scalar",
+      "wrapper": "sf_trism_word.c"
+    }
+  },
+  "dependencies": {
+    "c99/word.c": "e2994f716c0e8426dffc83a782c08123c2d29fcf0fe7e4995c62582cc7627fc8"
+  },
+  "files": {
+    "HOWTO.md": "12576b5135a53c6e99cb228f3dd9c70a9359d8aef718cf48924ee9209a6a9a1e",
+    "sf_trism_word.c": "c2bc7ec1c64f9a095e9947b5c552152e9769ccd0a265528aacaa17fed002ebd7"
+  },
+  "kind": "C99 simulated callbacks, no proprietary runtime"
+}

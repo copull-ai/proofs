@@ -1,0 +1,23 @@
+{
+  "all_constants": 392,
+  "assertions": [
+    "The saved image counts cover every constant of the paired original Lean sources.",
+    "Check the order of two bins after a transfer from the larger bin.",
+    "Move the whole requested amount only if it fits within the gap."
+  ],
+  "axioms": [],
+  "independent_review": false,
+  "lean": "4.36.0",
+  "level": "archival",
+  "limits": "A request above the gap leaves both bins unchanged. The Lean result concerns each original module. The separate C99 experiment has finite comparisons only.",
+  "original_count": 1,
+  "originals": "b6acdd80f78480dd2bcca4a438c6875369b1aa38d682189a5d85f46b076580bd",
+  "subjects": {
+    "proof/Argument.md": "637b4d8f9b6be0ba1a6d13eb1c0334347d896bc91cd40a0e0b589fe88e345198",
+    "proof/B51.lean": "c387832c6ba123f5d070d0bd9826e773e217ac79c23827f6527c275b3667d4a9",
+    "receipts/originals.json": "b6acdd80f78480dd2bcca4a438c6875369b1aa38d682189a5d85f46b076580bd",
+    "src/kernels.c": "a687ef727ed87c7058515fa28ecc2317e00c8b287825cd2e182d0ba8fbc61472",
+    "src/oracle.py": "fbaa48c0745c1c89ffd201dad66132e0f9cfd082d652cf6cbd62c72300e4fc4d"
+  },
+  "version": "1"
+}

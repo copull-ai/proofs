@@ -1,0 +1,194 @@
+{
+  "argument_bits": [
+    32,
+    32,
+    32,
+    32
+  ],
+  "arm": {
+    "fixtures": {
+      "distinct_inputs": 678,
+      "generator": "boundary_rows in src/oracle.py",
+      "inputs_sha256": "f703087911cff43e5c4a40d4f4508dcae6115d82e2c38480a02095b8ec892aa1",
+      "order": "Four input words per row in argument order, one result word per row, unsigned little endian.",
+      "outputs_sha256": "b2372715a6347467a7f4fdb8c36f44c0337c7a9784882d1ac11e196f024e88fe",
+      "rows": 680,
+      "source": {
+        "src/oracle.py": "6a69dd6b0c7d82611ea5cf30bc44d5ece8762867a47b744246c13ba27edd2d16"
+      }
+    },
+    "measurement_sha256": "9c7a429af906737ac1145ee864b82e7e7d152f84355e06b2444f6a74a7c53cbd",
+    "method": "QEMU user and system runs used the extracted word body. Each matched pair includes a control that flips the result low bit. A host address and undefined behavior sanitizer check ran separately.",
+    "tests": [
+      {
+        "flipped_low_bit_sha256": "1aedf6010259018548dcaf958f0541c7f92d1682ca7005d2b983e6a657091a86",
+        "optimization": "O2",
+        "output_sha256": "b2372715a6347467a7f4fdb8c36f44c0337c7a9784882d1ac11e196f024e88fe",
+        "rows": 680,
+        "system_elf_sha256": "3f155ffcc9cd6f5e0d87816c5abb34d52980b34e80372e2c99a115faaa0ba4d1",
+        "target": "Cortex-M0",
+        "text_sha256": "8af47c857a5d4509fee8fb7a91157760f3dbf44175de43f3efd6ebdbda6ca04b",
+        "user_elf_sha256": "543e3fc15a55cd78b533075ca4c28bead79546d2fa782d0421a7013bcb8a59c0"
+      },
+      {
+        "flipped_low_bit_sha256": "1aedf6010259018548dcaf958f0541c7f92d1682ca7005d2b983e6a657091a86",
+        "optimization": "O3",
+        "output_sha256": "b2372715a6347467a7f4fdb8c36f44c0337c7a9784882d1ac11e196f024e88fe",
+        "rows": 680,
+        "system_elf_sha256": "8d0c0aa5833e0ac5db094a5917c2d3e06b9b12200fe4338336325589898c3856",
+        "target": "Cortex-M0",
+        "text_sha256": "8af47c857a5d4509fee8fb7a91157760f3dbf44175de43f3efd6ebdbda6ca04b",
+        "user_elf_sha256": "53b375612acf5c105c4ef02db37d3482981c58acc554dc9efbfa395be8308b6a"
+      },
+      {
+        "flipped_low_bit_sha256": "1aedf6010259018548dcaf958f0541c7f92d1682ca7005d2b983e6a657091a86",
+        "optimization": "Os",
+        "output_sha256": "b2372715a6347467a7f4fdb8c36f44c0337c7a9784882d1ac11e196f024e88fe",
+        "rows": 680,
+        "system_elf_sha256": "d4add3e154d441e74c3766256e305bcd6df6f98a48c784adc657bd35df761b16",
+        "target": "Cortex-M0",
+        "text_sha256": "1decfed78f0e7d1835ec6558b41d5d4beaa9082c8f7398a0544736e708099642",
+        "user_elf_sha256": "fd7ed6e08a6c85654ae341a912f593ceb85a53c34261f0df3ccb3d819bb5aadf"
+      },
+      {
+        "flipped_low_bit_sha256": "1aedf6010259018548dcaf958f0541c7f92d1682ca7005d2b983e6a657091a86",
+        "optimization": "O2",
+        "output_sha256": "b2372715a6347467a7f4fdb8c36f44c0337c7a9784882d1ac11e196f024e88fe",
+        "rows": 680,
+        "system_elf_sha256": "ace895daebb25bab92ecfbaa2e287f3e370f121c5d8af1abffdbc5ae26c9cb06",
+        "target": "Cortex-M4",
+        "text_sha256": "13ccf0260c9cd03ec9d1ce051af54fb0b09ee6a42a0c0d90200365990a1edd29",
+        "user_elf_sha256": "f425f0a40ba875fa4d79bafc1dd6b858da003468f426fac6e3860b67331c50d2"
+      },
+      {
+        "flipped_low_bit_sha256": "1aedf6010259018548dcaf958f0541c7f92d1682ca7005d2b983e6a657091a86",
+        "optimization": "O3",
+        "output_sha256": "b2372715a6347467a7f4fdb8c36f44c0337c7a9784882d1ac11e196f024e88fe",
+        "rows": 680,
+        "system_elf_sha256": "9cd46404067ccd6cf854cba652f39ff42392e1a872aa411887a8765ed5728531",
+        "target": "Cortex-M4",
+        "text_sha256": "13ccf0260c9cd03ec9d1ce051af54fb0b09ee6a42a0c0d90200365990a1edd29",
+        "user_elf_sha256": "cd6d66f17ae8b9c8657c2c6a4d7180a1d8d475d87391663489e465f9f68a0cf9"
+      },
+      {
+        "flipped_low_bit_sha256": "1aedf6010259018548dcaf958f0541c7f92d1682ca7005d2b983e6a657091a86",
+        "optimization": "Os",
+        "output_sha256": "b2372715a6347467a7f4fdb8c36f44c0337c7a9784882d1ac11e196f024e88fe",
+        "rows": 680,
+        "system_elf_sha256": "48817975e0762a5adc13d61532610f910cdbb301ce036f96ea62b51e2dea78c2",
+        "target": "Cortex-M4",
+        "text_sha256": "4070ee4111bb022dd69af35a7fb95f310d3551df0fbb32a99e6c1fbe15f4e1b9",
+        "user_elf_sha256": "40f729b7c9d6b0c8a8825159e6ae8f3afb1e563b8cf315630b5e82a84f488596"
+      }
+    ]
+  },
+  "generated_c_sha256": "1a09d939631929a23ef930a6495ffe5d517a79d49915d6e5b89ce27f64880227",
+  "generated_entry": "Ramp.word",
+  "host": {
+    "changed_body_lines": 0,
+    "inputs_sha256": "d33cfad96c691f6e1ba762ebb357b934dd2d2c52fa5522ae5948fd8c872b52d2",
+    "method": "Two input forms were built with GCC 13.3.0. Full means the unmodified generated translation unit, linked with unused sections removed. Slice uses the extracted word routine with the same body. Each driver also called the supplied C99 function and a signed 64-bit interval projection.",
+    "slice_body_sha256": "fdac700ffaa07447271c05ae99a39ea0b44a753f7d7ae9dabf2fefe35079bbe0",
+    "slice_object_external_references": 0,
+    "tests": [
+      {
+        "executable_sha256": "b0e56419e9eab92262df115143f6afbfd027d40d6208d8430f038983f4f330da",
+        "lean_runtime_imports": 0,
+        "method": "full",
+        "object_sha256": "ed3817cad4a1b1b31baef3c0fb2f951d08534aef410b0302a98950793012d5cc",
+        "optimization": "O0",
+        "output_sha256": "55683af8def77638c3c7c5c576a93a5914278d5f7edee128b385e6a5e41d1739",
+        "rows": 85592
+      },
+      {
+        "executable_sha256": "4a69957aecf52cf5de6d08bfaeddeeafbffb101a555c3ccc4c7eecfc11a085f1",
+        "lean_runtime_imports": 0,
+        "method": "slice",
+        "object_sha256": "60c28119c261786707fd0056062d54aa0b0410d45aec515593908199aa220856",
+        "optimization": "O0",
+        "output_sha256": "55683af8def77638c3c7c5c576a93a5914278d5f7edee128b385e6a5e41d1739",
+        "rows": 85592
+      },
+      {
+        "executable_sha256": "ce68cdd43e1f49ebed5ee5934892e3d56954427dd296d545d563e986862c46fb",
+        "lean_runtime_imports": 0,
+        "method": "full",
+        "object_sha256": "b5260182df528e15c941cbd0bbdf08a6814d8b1d54994f09c32c50fd8153a4d0",
+        "optimization": "Os",
+        "output_sha256": "55683af8def77638c3c7c5c576a93a5914278d5f7edee128b385e6a5e41d1739",
+        "rows": 85592
+      },
+      {
+        "executable_sha256": "a569709b249801f0573abc6d4b6f52e7df6e8bd8eb0eba3dabfe841c0223cd9d",
+        "lean_runtime_imports": 0,
+        "method": "slice",
+        "object_sha256": "84957d8f8504dd361d52e9d2f85a7b6c1f001365245d20457a104cab38c5bcd9",
+        "optimization": "Os",
+        "output_sha256": "55683af8def77638c3c7c5c576a93a5914278d5f7edee128b385e6a5e41d1739",
+        "rows": 85592
+      },
+      {
+        "executable_sha256": "2c459bdc887d83b4030574d379d528bf34d853927a3074ad5ebe4bd188e7a457",
+        "lean_runtime_imports": 0,
+        "method": "full",
+        "object_sha256": "637c90cd9de1d385630155030ed7229bf7ea040af06fdba5d56bba065a137961",
+        "optimization": "O2",
+        "output_sha256": "55683af8def77638c3c7c5c576a93a5914278d5f7edee128b385e6a5e41d1739",
+        "rows": 85592
+      },
+      {
+        "executable_sha256": "b900bb975543992a4c1e27b91bc5adb4762c81330e7f8d5e9b7022222c19fa5d",
+        "lean_runtime_imports": 0,
+        "method": "slice",
+        "object_sha256": "c824c954c194fd07610caf4700cd36cde35c65d52b55ce146474ca8587d54894",
+        "optimization": "O2",
+        "output_sha256": "55683af8def77638c3c7c5c576a93a5914278d5f7edee128b385e6a5e41d1739",
+        "rows": 85592
+      },
+      {
+        "executable_sha256": "2c459bdc887d83b4030574d379d528bf34d853927a3074ad5ebe4bd188e7a457",
+        "lean_runtime_imports": 0,
+        "method": "full",
+        "object_sha256": "9188dec379dfc238b598d6ad099b57ef56c88677824d53b5bcde702b98bc7bb5",
+        "optimization": "O3",
+        "output_sha256": "55683af8def77638c3c7c5c576a93a5914278d5f7edee128b385e6a5e41d1739",
+        "rows": 85592
+      },
+      {
+        "executable_sha256": "b900bb975543992a4c1e27b91bc5adb4762c81330e7f8d5e9b7022222c19fa5d",
+        "lean_runtime_imports": 0,
+        "method": "slice",
+        "object_sha256": "c824c954c194fd07610caf4700cd36cde35c65d52b55ce146474ca8587d54894",
+        "optimization": "O3",
+        "output_sha256": "55683af8def77638c3c7c5c576a93a5914278d5f7edee128b385e6a5e41d1739",
+        "rows": 85592
+      }
+    ]
+  },
+  "lean": "4.36.0",
+  "proof_source_sha256": "4378115e6bfc01a863bc59a45f45f5e8068cb0a7bb694414b9af80bde0e1dd89",
+  "public_source": {
+    "src/c99/word.c": "e2994f716c0e8426dffc83a782c08123c2d29fcf0fe7e4995c62582cc7627fc8"
+  },
+  "result_bits": 32,
+  "schema": "ramp-generated/1",
+  "scope": "Expression comparison and finite tests are separate from mathematical proof. They give no general compiler correctness, instruction timing or hardware result.",
+  "source_comparison": {
+    "changed_expressions_detected": [
+      "invert_comparison",
+      "replace_increment",
+      "swap_grants",
+      "bypass_fall"
+    ],
+    "compiler": "Clang 23.1.1",
+    "helpers": [
+      "addition",
+      "subtraction",
+      "equality",
+      "unsigned less than"
+    ],
+    "measurement_sha256": "efed22ce7ac5fa338b29880abcfffb2ee2b1c7665947778b5e7bbe64906443ce",
+    "method": "The host Clang syntax tree for the generated word routine and four typed helper bodies was reduced to a scalar expression. The expression matched the independently translated public C function.",
+    "status": "pass"
+  }
+}

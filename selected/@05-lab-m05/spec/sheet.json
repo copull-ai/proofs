@@ -1,0 +1,55 @@
+{
+  "claims": [
+    "compiler",
+    "experiment",
+    "image-readback",
+    "reference"
+  ],
+  "contract": {
+    "de": "Indizes liegen zwischen 1 und 31. Das Zeilenbit ist 0 oder 1.",
+    "en": "Indices run from 1 to 31 and the row bit is 0 or 1.",
+    "ja": "添字は1から31、列は0または1です。"
+  },
+  "domain": "Coding and recovery",
+  "editions": {
+    "c99": [
+      "src/api/kernel.h",
+      "src/kernels.c"
+    ],
+    "python": [
+      "src/oracle.py",
+      "src/test.py"
+    ],
+    "wasm": [
+      "src/wasm/demo.wasm",
+      "src/wasm/demo.wgsl"
+    ]
+  },
+  "id": "lab-m05",
+  "license": {
+    "document": "1a0c9d3a57707de67706df10f8e410c0966a1b2c3df75818b6710a235a2b421a",
+    "draft": false,
+    "patent_grant": false
+  },
+  "limits": {
+    "de": "Schlüssel 0 ist ungültig. Das Zeilenbit allein genügt nicht zur Prüfung.",
+    "en": "Key 0 is invalid. The row bit alone does not establish validity.",
+    "ja": "番号0は無効です。列だけで有効性は判定できません。"
+  },
+  "name": {
+    "de": "Erdős #674 · xˣ yʸ = zᶻ",
+    "en": "Erdős #674 · xˣ yʸ = zᶻ",
+    "ja": "Erdős #674 · xˣ yʸ = zᶻ"
+  },
+  "revision": "1.2.0",
+  "schema": "trism-sheet/1",
+  "scope": "local-only",
+  "status": "tested",
+  "summary": {
+    "de": "Zu jeder Schranke gibt es eine ganzzahlige Lösung von xˣ yʸ = zᶻ oberhalb der Schranke mit y < x < z.",
+    "en": "For every bound there is an integer solution of xˣ yʸ = zᶻ with all three entries above it and y < x < z.",
+    "ja": "どんな上限を指定しても、それより大きい y < x < z で xˣ yʸ = zᶻ を満たす整数の組を構成できます。"
+  },
+  "tier": "research",
+  "units": "Unsigned word widths in bits. Arithmetic experiment with finite checks."
+}

@@ -1,0 +1,28 @@
+{
+  "abi": {
+    "l_Kepler_carryWord": "trism_kepler_carry",
+    "l_Kepler_forceWord": "trism_kepler_force",
+    "l_Kepler_radialWord": "trism_kepler_radial"
+  },
+  "author_sha256": "a6ec37b0033ba6909d1c7a2b7eed1af9b8509b57d233271ef1aba4bbd356d169",
+  "closure": 662,
+  "comparisons": 4295098368,
+  "constants_with_extra_axioms": 0,
+  "controls": 7,
+  "exclusions": [
+    "The size ratio bound applies only to kernels.c compiled for the reviewed profiles. No hardware time bound.",
+    "Unoptimized generated C is a separate profile. No size bound for this build."
+  ],
+  "exhaustive_per_entry": true,
+  "implementation_sha256": "f8b9b31786ca2578eb0f2efa27f19839d0d9e225d75abb99b8b67fb39c639d17",
+  "joint_routes": 2,
+  "module_declarations": 196,
+  "oracle_sha256": "582ef8cced8dbbd1a73ad5f6d840460e61e037423e0d7028b04e74443685e336",
+  "prepared_sha256": "2b3848aa7292ef9df704ee7658bec9d7efd9148d953ea33874b521dfda35ecfe",
+  "public_theorems": 80,
+  "rejections": 14,
+  "reviewer_sha256": "f9a5f9a5d3775f9fa4d65242a153a11cd687f074b092df0d26447976d8b0b1a5",
+  "source_sha256": "15a89fa010bd75597c7e5195758ae5a05457c7d0e690f3a5c61f75b40d3cf13d",
+  "unmodified_c_sha256": "5d3515ffcf9d1609507ac05007554a85f65980f004e6dac0db60a12cfa477363",
+  "version": "1"
+}

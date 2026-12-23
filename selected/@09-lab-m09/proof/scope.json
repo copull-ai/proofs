@@ -1,0 +1,23 @@
+{
+  "all_constants": 693,
+  "assertions": [
+    "The saved image counts cover every constant of the paired original Lean sources.",
+    "Combine evenness flags by conjunction and keep the larger value separately.",
+    "Supply 1 for true and 0 for false."
+  ],
+  "axioms": [],
+  "independent_review": false,
+  "lean": "4.36.0",
+  "level": "archival",
+  "limits": "A maximum alone does not determine the least common multiple. The Lean result concerns each original module. The separate C99 experiment has finite comparisons only.",
+  "original_count": 1,
+  "originals": "e470ef4fab0ac1642c0909db34098ef8ca068ca91e1553ba52cfb0356be7a74f",
+  "subjects": {
+    "proof/Argument.md": "e7bf12ec9beab809a260fb6d7b78488f1b11eb555366fb710b3e8085dd7de85a",
+    "proof/C66.lean": "b8d32c3a9372023e7b80991ac30fe56040d6ee081e9905482f7738d7fa32967b",
+    "receipts/originals.json": "e470ef4fab0ac1642c0909db34098ef8ca068ca91e1553ba52cfb0356be7a74f",
+    "src/kernels.c": "e2466b7a1aa1de83ddaf96cb6afbe5c543b900ec02c93b736e206d5487299b2d",
+    "src/oracle.py": "d930b1946d811141ada4b01b68049fd0a64699271f80d735fc3c600c24818a77"
+  },
+  "version": "1"
+}

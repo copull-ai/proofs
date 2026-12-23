@@ -1,0 +1,30 @@
+{
+  "abi": {
+    "l_GasLattice_creditWord": "trism_lattice_credit",
+    "l_GasLattice_debitWord": "trism_lattice_debit",
+    "l_GasLattice_gateWord": "trism_lattice_gate",
+    "l_GasLattice_massWord": "trism_lattice_mass",
+    "l_GasLattice_pairWord": "trism_lattice_pair"
+  },
+  "author_sha256": "d1c73f9113bcf3f2b83b34ef0f0be9518cb66fe7f1223474799c7beed0ea2a13",
+  "closure": 582,
+  "comparisons": 8590000640,
+  "constants_with_extra_axioms": 0,
+  "controls": 9,
+  "exclusions": [
+    "The size ratio bound applies only to kernels.c compiled for the reviewed profiles. No hardware time bound.",
+    "Unoptimized generated C is a separate profile. No size bound for this build."
+  ],
+  "exhaustive_per_entry": true,
+  "implementation_sha256": "2c25f7ed88745d042559d5890c7c7eaf294c685b49068cb3df58c54fbef39e64",
+  "joint_routes": 3,
+  "module_declarations": 107,
+  "oracle_sha256": "97ac63674d69d1b9395f7cd96f23e4325a11df8e02eee559742bfc3ec45a08ef",
+  "prepared_sha256": "9b561ef8d0cfbe4acb2a69d10f3137ad5d8631e982682ee7c3acca5891e8b546",
+  "public_theorems": 58,
+  "rejections": 18,
+  "reviewer_sha256": "3538cba01a7558d6e858b3670e2a51738749b2932b3753bb6468012f07ae0a96",
+  "source_sha256": "a05ec4cff801af5967a4948072a466bd7141cc48eac30825cfc4a8e19693fd7a",
+  "unmodified_c_sha256": "8a2d5af175652e18cd279b22925b4ab5ae7d6f04a6078989ef78581622294dee",
+  "version": "1"
+}
