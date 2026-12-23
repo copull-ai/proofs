@@ -78,12 +78,6 @@ See [LICENSE](LICENSE) and [the licence texts](LICENSES/), including the [Apache
 - Comparisons across languages and instruction sets cover the recorded input sets; hardware timing is stated only where a record measures it.
 - The priority records (`spec/PRIORITY_CLAIM.json`) state what was proved and when the local receipt was written. External time stamps and deposits are added only after release.
 
-## 日本語
-
-数学30件・物理30件・組込み用サンプル3件に、Lean 原本と C99 の実装、検査記録、日英独の説明書を収録しています。別枠の [純粋数学26原本](pure-math/) は単独で検算できます。利用条件は各ファイルに添えた許諾表示をご確認ください。
-公式サイトは https://copull.ai です。各実装のフォルダで `./verify.sh` を実行すると、全ファイルの照合と同梱の整数実験を再生します。
-定理は文に書かれた仮定のもとで成り立ちます。離散モデルは連続体の方程式そのものではなく、ナビエ–ストークス方程式の公式問題は未解決のままです。
-
 ## Editions
 
 These hashes identify the corresponding distribution archives. Use the root `SHA256SUMS` to check this Git tree. Titles indicate topics. For exact hypotheses and results, consult the Lean statements and the scope records.
