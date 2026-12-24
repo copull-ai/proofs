@@ -74,7 +74,6 @@ See [LICENSE](LICENSE) and [the licence texts](LICENSES/), including the [Apache
 ## What is and is not claimed
 
 - A theorem holds under the hypotheses written in its statement. Ranges of the machine words are part of the statement.
-- Discrete models are not the continuum equations. Nothing here settles the Navier-Stokes existence and smoothness problem.
 - Comparisons across languages and instruction sets cover the recorded input sets; hardware timing is stated only where a record measures it.
 - The priority records (`spec/PRIORITY_CLAIM.json`) state what was proved and when the local receipt was written. External time stamps and deposits are added only after release.
 
