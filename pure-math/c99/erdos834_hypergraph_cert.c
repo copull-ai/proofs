@@ -68,7 +68,7 @@ static int certify_structure_and_degrees(uint32_t *min_deg_out) {
     return (min_deg >= 7u) ? 1 : 0;
 }
 
-/* ==================== Exact Division-Free 64-bit M5 Word Kernels (Lean 4.36.0, 5-ISA Verified) ==================== */
+/* ==================== Companion Division-Free 64-bit Word Kernels (5-ISA Verified) ==================== */
 
 static uint8_t e834_u64_ne(uint64_t a, uint64_t b) {
     return (a < b) ? 1u : (uint8_t)(b < a);

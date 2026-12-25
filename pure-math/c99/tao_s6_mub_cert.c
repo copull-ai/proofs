@@ -23,8 +23,8 @@
  *       with the 90 exact Brierley-Weigert roots, each below the sqrt(2) single-ball
  *       orthogonality barrier) with 0 surviving orthogonality edges (max_clique = 1 < 6).
  *   Part 3 (Exact 64-bit Lean 4.36.0 M5 SWAR Kronecker Inner-Product Parity):
- *     - Executes the exact unboxed 64-bit SWAR kernel `tao_kronecker_non_orth64` emitted by
- *       Lean 4.36.0 (`TaoS6MubCore.lean`) across all 8,100 pairs and verifies bit-exact
+ *     - Executes the unboxed 64-bit SWAR C99 mirror `tao_kronecker_non_orth64` of the
+ *       Lean 4.36.0 M5 kernel (`kroneckerNonOrth64` in `TaoS6MubCore.lean`) across all 8,100 pairs and verifies bit-exact
  *       agreement of all four unpacked 16-bit limbs with the Z[omega, v] inner product.
  */
 
@@ -569,7 +569,7 @@ static int count_orthogonality_edges(int m, const LabelBall *labels, int n_label
     return 1;
 }
 
-/* ============= PART 3: EXACT 64-BIT LEAN 4.36.0 M5 SWAR KERNEL ============= */
+/* ============= PART 3: 64-BIT SWAR C99 MIRROR OF LEAN 4.36.0 M5 KERNEL ============= */
 
 static uint64_t tao_pack4_64(uint64_t la, uint64_t lb, uint64_t lc, uint64_t ld) {
     return la + ((lb + ((lc + (ld << 16u)) << 16u)) << 16u);

@@ -44,7 +44,7 @@ static int certify_n0_one(void) {
     return (3u + 3u <= 9u && 3u * 3u <= 9u) ? 1 : 0;
 }
 
-/* ==================== Exact Division-Free 64-bit M5 Word Kernels (Lean 4.36.0, 5-ISA Verified) ==================== */
+/* ==================== Companion Division-Free 64-bit Word Kernels (5-ISA Verified) ==================== */
 
 static uint8_t green22_u64_ne(uint64_t a, uint64_t b) {
     return (a < b) ? 1u : (uint8_t)(b < a);

@@ -7,7 +7,7 @@
  *
  * Strictly portable ISO C99 (-std=c99 -pedantic-errors -Wall -Wextra -Werror).
  * ZERO floating-point types, ZERO math.h, ZERO external libraries, ZERO division
- * or modulo operators inside the Lean-extracted 64-bit router kernel.
+ * or modulo operators inside the 64-bit router kernel mirroring Lean 4.36.0.
  *
  * Companion to the zero-axiom Lean 4.36.0 proof (`pure-math/proof/Knuth.lean`,
  * theorem `directed_torus_three_hamiltonian_cycles_iff`) resolving Donald E. Knuth's
@@ -21,8 +21,8 @@
  *     - Sweeps all (3!)^8 = 1,679,616 local arc-colour permutations on (Z / 2Z)^3
  *       with zero symmetry reductions and confirms 0 valid decompositions.
  *   Part 2 (Division-Free Lean 4.36.0 Router across Odd AND Even m >= 3):
- *     - Executes the exact division-free 64-bit scalar router `knuth_torus_step64`
- *       emitted by Lean 4.36.0 across odd moduli (m = 3, 5, 7, 9, 11) and
+ *     - Executes the division-free 64-bit scalar router `knuth_torus_step64`
+ *       mirroring Lean 4.36.0 (`torusStep64` in `Knuth.lean`) across odd moduli (m = 3, 5, 7, 9, 11) and
  *       previously-open even moduli (m = 4, 6, 8, 10, 12, 16, 24, 32), verifying:
  *         (a) Bijective local dispatch of {+e_0, +e_1, +e_2} at all m^3 vertices
  *             (exact partition of all 3*m^3 directed torus arcs);
@@ -39,7 +39,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-/* ==================== Exact Division-Free 64-bit Router (Lean 4.36.0 M5 Core) ==================== */
+/* ==================== Division-Free 64-bit Router (Mirrors Lean 4.36.0 M5 Core) ==================== */
 
 static uint8_t knuth_u64_eq(uint64_t a, uint64_t b) {
     if (a < b) return 0u;

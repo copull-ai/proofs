@@ -38,7 +38,7 @@ typedef struct {
     uint64_t lo;
 } Mask128;
 
-/* ==================== Exact Division-Free 64-bit M5 Word Kernels (Lean 4.36.0, 5-ISA Verified) ==================== */
+/* ==================== Companion Division-Free 64-bit Word Kernels (5-ISA Verified) ==================== */
 
 static uint64_t green14_bit128_64(uint64_t hi, uint64_t lo, uint64_t idx0) {
     if (idx0 < UINT64_C(64)) return (lo >> (idx0 & UINT64_C(63))) & UINT64_C(1);
