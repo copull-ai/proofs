@@ -289,7 +289,7 @@
         }
       ],
       "tier": "II",
-      "title": "Hadwiger–Nelson · χ ≥ 5  /  Lonely Runner · k = 5"
+      "title": "Lonely Runner · k = 5 (Doubled-Step Subtraction Test)"
     },
     {
       "external_timestamp": null,
@@ -520,5 +520,111 @@
   ],
   "lean": "4.36.0",
   "note": "Local receipts only. No external time stamp, deposit or priority finding is recorded before release.",
-  "schema": "trism-priority-index/1"
+  "schema": "trism-priority-index/1",
+  "open_problem_contributions": [
+    {
+      "id": "TaoS6MubCore",
+      "contribution_category": "active_open_problem_core",
+      "contrib_tier": "Full Hypothesis (H3) Closure",
+      "lean_path": "pure-math/proof/TaoS6MubCore.lean",
+      "anchor_line": 6952,
+      "anchor_symbol": "h3_tao_orbit_no_third_mub",
+      "bytes": 425470,
+      "source_sha256": "22934d033d2effde4439ab63f5bbce2de382e1041ef7fe8b2aa79f8bc0ec570c",
+      "target_problem_url": "https://github.com/google-deepmind/formal-conjectures/issues/6918",
+      "provenance_status": "canonical_proof_published",
+      "upstream_dispatch_url": null
+    },
+    {
+      "id": "E834",
+      "contribution_category": "active_open_problem_core",
+      "contrib_tier": "Exact Parameter & Witness",
+      "lean_path": "pure-math/proof/E834.lean",
+      "anchor_line": 51,
+      "anchor_symbol": "erdos_834_ii",
+      "bytes": 2826,
+      "source_sha256": "cff0804cc450de540f8607bd0bc05ae9a9f1923cfc86cf215f31e3d4b5f24175",
+      "target_problem_url": "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/834.lean",
+      "provenance_status": "canonical_proof_published",
+      "upstream_dispatch_url": null
+    },
+    {
+      "id": "Green14Small",
+      "contribution_category": "active_open_problem_core",
+      "contrib_tier": "Exact Parameter & Thresholds",
+      "lean_path": "pure-math/proof/Green14Small.lean",
+      "anchor_line": 523,
+      "anchor_symbol": "exact_W_3_3_4_5",
+      "bytes": 27977,
+      "source_sha256": "b7e6261753cca441de478221678a0ed483707da29dfce18c16980fa9ad50d6a2",
+      "target_problem_url": "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/GreensOpenProblems/14.lean",
+      "provenance_status": "canonical_proof_published",
+      "upstream_dispatch_url": null
+    },
+    {
+      "id": "Green22Two",
+      "contribution_category": "active_open_problem_core",
+      "contrib_tier": "Exact Parameter & Thresholds",
+      "lean_path": "pure-math/proof/Green22Two.lean",
+      "anchor_line": 187,
+      "anchor_symbol": "forced_two_iff",
+      "bytes": 8876,
+      "source_sha256": "52ae39670a128a0e2083fd7e9dc48baab8153c8e313afaad702e8b5e57b3358e",
+      "target_problem_url": "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/GreensOpenProblems/22.lean",
+      "provenance_status": "canonical_proof_published",
+      "upstream_dispatch_url": null
+    },
+    {
+      "id": "OpenAiQuarticQueryCore",
+      "contribution_category": "active_open_problem_core",
+      "contrib_tier": "Zero-Axiom Formal Core",
+      "lean_path": "pure-math/proof/OpenAiQuarticQueryCore.lean",
+      "anchor_line": 1640,
+      "anchor_symbol": "m7_markov_decay_horizon64_sound",
+      "bytes": 88584,
+      "source_sha256": "4ee1a709fe5a3660908fbcca190c0594c66eb08fa1007fd0db00d9f264acab2d",
+      "target_problem_url": "https://github.com/openai/math",
+      "provenance_status": "canonical_proof_published",
+      "upstream_dispatch_url": null
+    },
+    {
+      "id": "Knuth",
+      "contribution_category": "active_open_problem_core",
+      "contrib_tier": "Complete Necessary & Sufficient Theorem",
+      "lean_path": "pure-math/proof/Knuth.lean",
+      "anchor_line": 6011,
+      "anchor_symbol": "directed_torus_three_hamiltonian_cycles_iff",
+      "bytes": 388711,
+      "source_sha256": "a4c655e4670977ccb18e89fb31267be17d0107c446503440b51c69c6bf8e6876",
+      "target_problem_url": "https://www-cs-faculty.stanford.edu/~knuth/",
+      "provenance_status": "canonical_proof_published",
+      "upstream_dispatch_url": null
+    },
+    {
+      "id": "E1033",
+      "contribution_category": "zero_import_formal_showcase",
+      "contrib_tier": "Zero-Mathlib Minimalist Proof",
+      "lean_path": "pure-math/proof/E1033.lean",
+      "anchor_line": 36,
+      "anchor_symbol": "erdos_1033_three_halves",
+      "bytes": 2079,
+      "source_sha256": "b1d4a07b59517ff85bbfd1dfc8c98bbbfaa3f788aabb53a1c9d5583885e7bf40",
+      "target_problem_url": "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/1033.lean",
+      "provenance_status": "canonical_proof_published",
+      "upstream_dispatch_url": null
+    },
+    {
+      "id": "Law9435",
+      "contribution_category": "zero_import_formal_showcase",
+      "contrib_tier": "Exact Parameter & Thresholds",
+      "lean_path": "pure-math/proof/Law9435.lean",
+      "anchor_line": 516,
+      "anchor_symbol": "minimal_model_7",
+      "bytes": 59115,
+      "source_sha256": "95d9656ed352201d5c5cd81a83158a05154c57c116052345e93b97d6967e185f",
+      "target_problem_url": "https://teorth.github.io/equational_theories/blueprint/order-5-austin-laws.html",
+      "provenance_status": "canonical_proof_published",
+      "upstream_dispatch_url": null
+    }
+  ]
 }

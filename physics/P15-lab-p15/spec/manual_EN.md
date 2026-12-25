@@ -6,7 +6,7 @@ A changing transition matrix can preserve mass and contract relative entropy whe
 
 Check each pair and multiply the density-ratio numerator f by A. Accumulate each q in the denominator.
 
-With Python 3.11 or later and a C99 compiler on Linux, run ./verify.sh in the extracted folder. The replay checks saved cases and additional boundaries. This host experiment does not require Lean.
+With an ISO C99 compiler on a POSIX host (zero Python required), run ./verify.sh in the extracted folder. The replay checks saved cases and additional boundaries. This host experiment does not require Lean.
 
 ## A check by hand
 

@@ -6,7 +6,7 @@ Kehre ein Stoßpaar um. Die drei Flüsse bleiben gleich, die Entropiebedingung t
 
 Gib zwei Tripel aus Dichte, Geschwindigkeit und skaliertem Druck ein. Prüfe die Flüsse und vertausche die Reihenfolge.
 
-Im entpackten Ordner unter Linux mit Python ab 3.11 und einem C99-Compiler ./verify.sh starten. Der Lauf prüft gespeicherte Fälle und weitere Grenzwerte. Hierfür wird Lean nicht benötigt.
+Im entpackten Ordner auf einem POSIX-System mit einem ISO-C99-Compiler ./verify.sh starten (kein Python erforderlich). Der Lauf prüft gespeicherte Fälle und weitere Grenzwerte. Hierfür wird Lean nicht benötigt.
 
 ## Rechenbeispiel
 

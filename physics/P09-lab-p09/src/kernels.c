@@ -17,7 +17,7 @@ uint16_t trism_lake_flux(uint8_t speed, uint8_t depth) {
 }
 uint16_t trism_lake_source(uint8_t h, uint8_t d) {
     if (h <= d) return 0;
-    return (uint16_t)h * h - (uint16_t)d * d;
+    return (uint16_t)((uint32_t)h * (uint32_t)h - (uint32_t)d * (uint32_t)d);
 }
 uint32_t trism_lake_force(uint8_t h, uint8_t d, uint8_t e) {
     uint16_t left = (uint16_t)d * d;

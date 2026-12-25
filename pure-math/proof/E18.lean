@@ -2,10 +2,15 @@ set_option genInjectivity false
 set_option genSizeOf false
 set_option genCtorIdx false
 set_option autoImplicit false
-set_option maxHeartbeats 4000000
-set_option maxRecDepth 8192
 
-/- Erdős 18. Exact worst-case minimum number of distinct divisors needed for 56. -/
+/-
+Copyright (c) 2026 Natsuki Yamaguchi
+Canonical website: https://copull.ai
+Canonical repository: https://github.com/copull-ai/proofs
+SPDX-License-Identifier: LicenseRef-NatsukiYamaguchi-Academic-NC-1.0
+No license or right, express, implied, or by estoppel, is granted under any patent or pending patent application.
+
+ Erdős 18. Exact worst-case minimum number of distinct divisors needed for 56. -/
 namespace Erdos18
 
 def subsets : List Nat → List (List Nat)
@@ -49,13 +54,6 @@ def witness56 (m : Nat) := selectRow choices56 m
 def cost56 (m : Nat) := (witness56 m).length
 
 end Erdos18
-
-set_option genInjectivity false
-set_option genSizeOf false
-set_option genCtorIdx false
-set_option autoImplicit false
-set_option maxHeartbeats 4000000
-set_option maxRecDepth 8192
 
 namespace Erdos18
 
@@ -238,7 +236,6 @@ theorem covers56_iff (k : Nat) :
   · intro hk m _ hm
     exact (representable56_iff m k hm).mpr
       (Nat.le_trans (certificate ⟨m,Nat.lt_succ_of_le hm⟩).2.2.2.1 hk)
-
 
 theorem practicalH_fiftysix : practicalH 56 = 5 := by decide +kernel
 

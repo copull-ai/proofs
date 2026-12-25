@@ -27,7 +27,7 @@
   },
   "certificates": [],
   "constants": 511,
-  "context": "Hadwiger–Nelson · Unit-distance colouring",
+  "context": "Lonely Runner · k = 5 (Open Half-Period Subtraction Test)",
   "demo": {
     "call": "pass(256,x,y)",
     "contract": {
@@ -59,9 +59,9 @@
   "external_timestamp": null,
   "first_in_world": null,
   "headline": {
-    "de": "Zwei verschiedene Sätze zur Zahl fünf",
-    "en": "Two results behind the number five",
-    "ja": "平面の4色塗りと5人の走者を区別する"
+    "de": "Offene Halbperiode ohne Verdopplungs-Überlauf",
+    "en": "Open half-period subtraction test for five runners",
+    "ja": "5人の走者と半周期内側の減算ステップ検査"
   },
   "historical_gate_rerun": false,
   "id": "lab-m17",
@@ -72,9 +72,9 @@
   "position": 17,
   "prepared": "2026-12-22",
   "result": {
-    "de": "Im früheren Koordinatenmodell hat jede Vierfärbung zwei gleichfarbige Punkte im Abstand eins. Die Ausgabe entwickelt das Läuferproblem derselben Vorgängerversion weiter.",
-    "en": "In the earlier coordinate model every four-colouring has a monochromatic pair at distance one. The download develops the runner problem from the same predecessor.",
-    "ja": "先行版は平方根などを備えた座標モデルで、平面のどの4色塗りにも距離1の同色対があると示します。今回の配布版は、同じ先行版の競走問題を引き継いでいます。"
+    "de": "Prüft für einen ruhenden und vier laufende Teilnehmer (k = 5) den verdoppelten Schritt in der offenen Halbperiode durch Subtraktion ohne Verdopplungs-Überlauf (aus einer gemeinsamen Vorgängerversion abgeleitet; kein Ebenenfärbungsbeweis in S58.lean).",
+    "en": "Tests times for one stationary and four moving runners (k = 5) and decides the open half-period by subtraction without storing a doubled value (derived from a joint predecessor; no plane-colouring proof is included in S58.lean).",
+    "ja": "静止した1人と動く4人（k = 5）の時刻判定と、倍増値を保持せず引き算と比較で半周期の内側を判定する非オーバーフローステップ検査（合同先行版から競走問題部分のみを抽出。S58.lean に平面彩色の証明は含まれません）。"
   },
   "schema": "frontier-proof/1",
   "series": {
@@ -142,9 +142,9 @@
     "ja": "UTCは手元の受領書の更新日時です。旧受領書に出力ハッシュの記録はありません。掲載値は同じ原本に由来する別の保存モジュールを再読して得たものです。外部の時刻認証・登録は受けていません。"
   },
   "title": {
-    "de": "Hadwiger–Nelson · χ ≥ 5 und der einsame Läufer",
-    "en": "Hadwiger–Nelson · χ ≥ 5  /  Lonely Runner · k = 5",
-    "ja": "Hadwiger–Nelson · χ ≥ 5 と孤独な走者"
+    "de": "Einsamer Läufer · k = 5 (Subtraktions-Schritttest)",
+    "en": "Lonely Runner · k = 5 (Doubled-Step Subtraction Test)",
+    "ja": "孤独な走者 · k = 5（倍増値を保持しない減算ステップ検査）"
   },
   "version": "1.2.0"
 }

@@ -4,8 +4,11 @@ set_option genCtorIdx false
 set_option autoImplicit false
 
 /-
-Copyright (c) 2026 Pure Mathematics Formalization Authors. All rights reserved.
-Released under Apache 2.0 license.
+Copyright (c) 2026 Natsuki Yamaguchi
+Canonical website: https://copull.ai
+Canonical repository: https://github.com/copull-ai/proofs
+SPDX-License-Identifier: LicenseRef-NatsukiYamaguchi-Academic-NC-1.0
+No license or right, express, implied, or by estoppel, is granted under any patent or pending patent application.
 
 # Ben Green's Open Problem 22: Sharp Lower Bound `9 ≤ N` (`GreensOpenProblems/22.lean`)
 
@@ -26,11 +29,6 @@ def HasMonochromaticSumProduct (N r : Nat) (coloring : Icc1 N → Fin r) : Prop 
       coloring ⟨x + y, h_sum⟩ = coloring ⟨x * y, h_prod⟩
 
 end FormalConjectures.Green22
-
-set_option genInjectivity false
-set_option genSizeOf false
-set_option genCtorIdx false
-set_option autoImplicit false
 
 namespace FormalConjectures.Green22
 

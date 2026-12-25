@@ -6,7 +6,7 @@ Match a loss at one site to a flow into the other and track the complex inner pr
 
 Set t=d²−a²−b², r=2da, s=2db and D=d²+a²+b². Update the complex amplitudes x,y to ((t−ir)x−isy, (t+ir)y−isx)/D.
 
-With Python 3.11 or later and a C99 compiler on Linux, run ./verify.sh in the extracted folder. The replay checks saved cases and additional boundaries. This host experiment does not require Lean.
+With an ISO C99 compiler on a POSIX host (zero Python required), run ./verify.sh in the extracted folder. The replay checks saved cases and additional boundaries. This host experiment does not require Lean.
 
 ## A check by hand
 

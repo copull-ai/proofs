@@ -6,7 +6,7 @@ Bound a monotone quadratic on a cell by evaluating opposite corners and applying
 
 Select the lower corner and increment all three coordinates by one for the opposite corner.
 
-Run ./verify.sh in the extracted directory on Linux with Python 3.11 or later and a C99 compiler. The number after u gives the unsigned bit width.
+Run ./verify.sh in the extracted directory on a POSIX host with an ISO C99 compiler (zero Python required). The number after u gives the unsigned bit width.
 
 ## By hand
 

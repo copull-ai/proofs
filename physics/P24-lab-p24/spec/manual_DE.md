@@ -6,7 +6,7 @@ Aus den Knotenströmen die Summe der Zweigleistungen bestimmen. Wann verschwinde
 
 Berechne für jede Kante des gerichteten Dreiecks branchWord(a,b,i)−branchWord(0,0,i) in einem breiteren vorzeichenbehafteten Typ. Summiere die Terme (a−b)i und erhöhe zum Vergleich einen Strom um 1.
 
-Im entpackten Ordner unter Linux mit Python ab 3.11 und einem C99-Compiler ./verify.sh starten. Der Lauf prüft gespeicherte Fälle und weitere Grenzwerte. Hierfür wird Lean nicht benötigt.
+Im entpackten Ordner auf einem POSIX-System mit einem ISO-C99-Compiler ./verify.sh starten (kein Python erforderlich). Der Lauf prüft gespeicherte Fälle und weitere Grenzwerte. Hierfür wird Lean nicht benötigt.
 
 ## Rechenbeispiel
 

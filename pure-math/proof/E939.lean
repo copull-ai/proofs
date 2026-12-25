@@ -2,8 +2,14 @@ set_option genInjectivity false
 set_option genSizeOf false
 set_option genCtorIdx false
 set_option autoImplicit false
-set_option maxHeartbeats 1000000
-set_option maxRecDepth 8192
+
+/-
+Copyright (c) 2026 Natsuki Yamaguchi
+Canonical website: https://copull.ai
+Canonical repository: https://github.com/copull-ai/proofs
+SPDX-License-Identifier: LicenseRef-NatsukiYamaguchi-Academic-NC-1.0
+No license or right, express, implied, or by estoppel, is granted under any patent or pending patent application.
+-/
 
 /-! Two precise readings of coprimality for the explicit sums in Problem 939.
 The two lists use the coefficient convention c * m^r. The assertions concern

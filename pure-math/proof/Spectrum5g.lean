@@ -2,12 +2,13 @@ set_option genInjectivity false
 set_option genSizeOf false
 set_option genCtorIdx false
 set_option autoImplicit false
-set_option maxHeartbeats 4000000
-set_option maxRecDepth 65536
 
 /-
-Copyright (c) 2026 Pure Mathematics Formalization Authors. All rights reserved.
-Released under Apache 2.0 license.
+Copyright (c) 2026 Natsuki Yamaguchi
+Canonical website: https://copull.ai
+Canonical repository: https://github.com/copull-ai/proofs
+SPDX-License-Identifier: LicenseRef-NatsukiYamaguchi-Academic-NC-1.0
+No license or right, express, implied, or by estoppel, is granted under any patent or pending patent application.
 
 Gaussian integer action at size five. The operation x + 2y modulo 5
 satisfies Equation86082 and refutes Equation905134.
@@ -23,17 +24,15 @@ end EquationalTheories.SpectrumN5Eq86082
 
 namespace EquationalTheories.SpectrumN5Eq86082
 
-infix:65 " ◇ " => Magma.op
 
 private theorem andProof {a b : Bool} (h : (a && b) = true) : a = true ∧ b = true := by
   cases a <;> cases b <;> first | exact ⟨rfl, rfl⟩ | cases h
 
-
 abbrev Equation86082 (G : Type _) [Magma G] : Prop :=
-  ∀ x y z w : G, x = y ◇ (z ◇ ((y ◇ z) ◇ (w ◇ (x ◇ w))))
+  ∀ x y z w : G, x = (Magma.op y (Magma.op z (Magma.op (Magma.op y z) (Magma.op w (Magma.op x w)))))
 
 abbrev Equation905134 (G : Type _) [Magma G] : Prop :=
-  ∀ x : G, x ◇ (x ◇ (x ◇ x)) = (x ◇ x) ◇ (x ◇ x)
+  ∀ x : G, (Magma.op x (Magma.op x (Magma.op x x))) = (Magma.op (Magma.op x x) (Magma.op x x))
 
 def allBelow : Nat → (Nat → Bool) → Bool
   | 0, _ => true
@@ -53,23 +52,17 @@ def opMod5 (x y : Nat) : Nat := (x + 2 * y) % 5
 @[reducible] def magmaMod5 : Magma (Fin 5) where
   op x y := ⟨opMod5 x.1 y.1, Nat.mod_lt _ (Nat.succ_pos 4)⟩
 
-private theorem opMod5_inner_cert :
-    (allBelow 5 fun a => allBelow 5 fun d =>
-      Nat.beq (opMod5 d (opMod5 a d)) ((2 * a) % 5)) = true := by decide
-
-private theorem opMod5_outer_cert :
-    (allBelow 5 fun a => allBelow 5 fun b => allBelow 5 fun c =>
-      Nat.beq a (opMod5 b (opMod5 c (opMod5 (opMod5 b c) ((2 * a) % 5))))) = true := by decide
-
 theorem magmaMod5_satisfies_Equation86082 : @Equation86082 (Fin 5) magmaMod5 := by
+  have hcert : (allBelow 5 fun a =>
+      (allBelow 5 fun d => Nat.beq (opMod5 d (opMod5 a d)) ((2 * a) % 5)) &&
+      (allBelow 5 fun b => allBelow 5 fun c =>
+        Nat.beq a (opMod5 b (opMod5 c (opMod5 (opMod5 b c) ((2 * a) % 5)))))) = true := by decide +kernel
   intro x y z w
-  have hin := Nat.eq_of_beq_eq_true (of_allBelow_true (of_allBelow_true opMod5_inner_cert x.1 x.2) w.1 w.2)
-  have hout := Nat.eq_of_beq_eq_true
-    (of_allBelow_true (of_allBelow_true (of_allBelow_true opMod5_outer_cert x.1 x.2) y.1 y.2) z.1 z.2)
+  have ⟨hi, ho⟩ := andProof (of_allBelow_true hcert x.1 x.2)
   apply Fin.eq_of_val_eq
   change x.1 = opMod5 y.1 (opMod5 z.1 (opMod5 (opMod5 y.1 z.1) (opMod5 w.1 (opMod5 x.1 w.1))))
-  rw [hin]
-  exact hout
+  rw [Nat.eq_of_beq_eq_true (of_allBelow_true hi w.1 w.2)]
+  exact Nat.eq_of_beq_eq_true (of_allBelow_true (of_allBelow_true ho y.1 y.2) z.1 z.2)
 
 theorem magmaMod5_refutes_Equation905134 : ¬ @Equation905134 (Fin 5) magmaMod5 := by
   intro h

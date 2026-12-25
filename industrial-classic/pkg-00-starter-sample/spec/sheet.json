@@ -26,8 +26,8 @@
       "src/cpp20/ramp.hpp"
     ],
     "oracle": [
-      "src/test.py",
-      "src/oracle.py"
+      "src/test.c",
+      "src/oracle.c"
     ],
     "plc": [
       "src/plc/ramp.st"
@@ -46,7 +46,7 @@
     "wasm": [
       "src/wasm/ramp.wasm",
       "src/wasm/ramp.mjs",
-      "src/wasm/build.py"
+      "src/wasm/build.c"
     ]
   },
   "id": "pkg-00-starter-sample",

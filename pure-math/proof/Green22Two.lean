@@ -3,6 +3,14 @@ set_option genSizeOf false
 set_option genCtorIdx false
 set_option autoImplicit false
 
+/-
+Copyright (c) 2026 Natsuki Yamaguchi
+Canonical website: https://copull.ai
+Canonical repository: https://github.com/copull-ai/proofs
+SPDX-License-Identifier: LicenseRef-NatsukiYamaguchi-Academic-NC-1.0
+No license or right, express, implied, or by estoppel, is granted under any patent or pending patent application.
+-/
+
 /-!
 # Ben Green's Open Problem 22: monochromatic `x + y` and `x * y` — exact thresholds for one and two colours
 
@@ -38,11 +46,6 @@ def Forced (N r : Nat) : Prop :=
   ∀ c : Nat → Fin r, ∃ x y, 3 ≤ x ∧ 3 ≤ y ∧ x + y ≤ N ∧ x * y ≤ N ∧ c (x + y) = c (x * y)
 
 end Crystal.Green22
-
-set_option genInjectivity false
-set_option genSizeOf false
-set_option genCtorIdx false
-set_option autoImplicit false
 
 namespace Crystal.Green22
 
@@ -98,7 +101,6 @@ def allBelow (f : Nat → Bool) : Nat → Bool
   | 0 => true
   | n + 1 => f n && allBelow f n
 
-
 private theorem splitBoth {a b : Bool} (h : (a && b) = true) : a = true ∧ b = true := by
   cases a with
   | false => exact False.elim (Bool.noConfusion h)
@@ -109,53 +111,28 @@ private theorem splitEither {a b : Bool} (h : (a || b) = true) : a = true ∨ b 
   | false => exact Or.inr h
   | true => exact Or.inl rfl
 
-private theorem refill {a b : Nat} (h : b ≤ a) : a - b + b = a := by
-  induction b generalizing a with
-  | zero => rfl
-  | succ b ih =>
-    cases a with
-    | zero => exact False.elim (Nat.not_lt_zero b h)
-    | succ a =>
-      rw [Nat.succ_sub_succ, Nat.add_succ]
-      exact congrArg Nat.succ (ih (Nat.le_of_succ_le_succ h))
-
-private theorem modCoreEq (x y : Nat) (hy : 0 < y) : Nat.modCore x y = x % y := by
-  have sm : ∀ u, u < y → Nat.modCore u y = u := fun u hu => by
-    unfold Nat.modCore; split
-    · rw [Nat.modCore.go]; split
-      · exact False.elim (Nat.not_le_of_gt hu (by assumption))
-      · rfl
-    · contradiction
-  cases x with
-  | zero => exact sm 0 hy
-  | succ n =>
-    change Nat.modCore (n + 1) y = (if y ≤ n + 1 then Nat.modCore (n + 1) y else n + 1)
-    split
-    · rfl
-    · exact sm (n + 1) (Nat.lt_of_not_ge (by assumption))
-
-private theorem division (x y : Nat) (hy : 0 < y) : y * (x / y) + x % y = x := by
-  have go : ∀ f u (hf : u < f), y * Nat.div.go y hy f u hf + Nat.modCore.go y hy f u hf = u := by
-    intro f; induction f with
-    | zero => intro u hf; exact False.elim (Nat.not_succ_le_zero u hf)
-    | succ _ ih =>
-      intro u hf; rw [Nat.div.go, Nat.modCore.go]; split
-      · rename_i hx; rw [Nat.mul_succ, Nat.add_right_comm, ih, refill hx]
-      · exact Nat.zero_add u
-  rw [← modCoreEq x y hy]; change y * Nat.div x y + Nat.modCore x y = x
-  unfold Nat.div Nat.modCore; split
-  · apply go
-  · contradiction
+private theorem subLe : ∀ {a b c : Nat}, a + b ≤ c → a ≤ c - b
+  | _, 0, _, h => h
+  | _, _ + 1, 0, h => False.elim (Nat.not_lt_zero _ h)
+  | _, b + 1, c + 1, h => Nat.succ_sub_succ c b ▸ subLe (Nat.le_of_succ_le_succ h)
 
 /-- An admissible product fits in the quotient. Only this direction is needed. -/
 private theorem divideBound {k d v : Nat} (hd : 0 < d) (h : k * d ≤ v) : k ≤ v / d := by
-  have sm : d * (v / d) + v % d < d * (v / d) + d :=
-    Nat.add_lt_add_left (Nat.mod_lt _ hd) _
-  rw [division v d hd, ← Nat.mul_succ] at sm
-  apply Nat.le_of_not_gt
-  intro ht
-  exact Nat.lt_irrefl v (Nat.lt_of_lt_of_le sm
-    (Nat.le_trans (Nat.mul_le_mul_left d ht) ((Nat.mul_comm k d) ▸ h)))
+  have go : ∀ f u (hf : u < f) k, k * d ≤ u → k ≤ Nat.div.go d hd f u hf := by
+    intro f; induction f with
+    | zero => intro u hf; exact False.elim (Nat.not_lt_zero u hf)
+    | succ _ ih =>
+      intro u hf k hk; rw [Nat.div.go]; split
+      · cases k with
+        | zero => exact Nat.zero_le _
+        | succ k => exact Nat.succ_le_succ (ih (u - d) _ k (subLe (Nat.succ_mul k d ▸ hk)))
+      · next hnd =>
+        cases k with
+        | zero => exact Nat.zero_le _
+        | succ k => exact False.elim (hnd (Nat.le_trans (Nat.le_add_left d (k * d)) (Nat.succ_mul k d ▸ hk)))
+  change k ≤ Nat.div v d; unfold Nat.div; split
+  · exact go (v + 1) v (Nat.lt_succ_self v) k h
+  · contradiction
 
 theorem allBelow_spec (f : Nat → Bool) (n : Nat) (h : allBelow f n = true) :
     ∀ k, k < n → f k = true := by

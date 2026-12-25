@@ -8,16 +8,42 @@ on:
 permissions:
   contents: read
 jobs:
-  lean:
+  verify:
     runs-on: ubuntu-24.04
     timeout-minutes: 120
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
           persist-credentials: false
-      - name: Check the release manifest before running local code
-        run: sha256sum --check --quiet SHA256SUMS
-      - name: Install the pinned Lean toolchain
+      - name: Run pure-C99 leak guard self-test and repository scan
+        run: |
+          set -euo pipefail
+          cc -std=c99 -D_XOPEN_SOURCE=700 -Wall -Wextra -Werror -O2 scripts/leak_guard.c -o "$RUNNER_TEMP/leak_guard"
+          "$RUNNER_TEMP/leak_guard" --self-test --root .
+          cc -std=c99 -D_XOPEN_SOURCE=700 -pedantic-errors -Wall -Wextra -Werror -Wconversion -Wsign-conversion -O2 scripts/c99_gate_score.c -o "$RUNNER_TEMP/c99_gate_score"
+          "$RUNNER_TEMP/c99_gate_score" --gate --issues-only scripts pure-math/c99 industrial-classic physics selected
+          cc -std=c99 -D_XOPEN_SOURCE=700 -pedantic-errors -Wall -Wextra -Werror -Wconversion -Wsign-conversion -O2 scripts/elegance_score.c -lm -o "$RUNNER_TEMP/elegance_score"
+      - name: Check release manifests before running local code
+        run: |
+          set -euo pipefail
+          sha256sum --check --quiet SHA256SUMS
+          (cd pure-math && sha256sum --check --quiet SHA256SUMS)
+          sha256sum --check --quiet pure-math/selected.sha256
+      - name: Replay pure-C99 verification across all 63 editions and all 6 pure-math C99 certifiers
+        run: |
+          set -euo pipefail
+          for ed in industrial-classic/* physics/* selected/*; do
+            echo "=== $ed ==="
+            (cd "$ed" && ./verify.sh)
+          done
+          for cert in pure-math/c99/*_cert.c; do
+            echo "=== $cert ==="
+            cc -std=c99 -pedantic-errors -Wall -Wextra -Werror -Wconversion -Wsign-conversion -O2 "$cert" -o "$RUNNER_TEMP/pm_cert"
+            "$RUNNER_TEMP/pm_cert"
+          done
+          cc -std=c99 -D_XOPEN_SOURCE=700 -pedantic-errors -Wall -Wextra -Werror -O2 scripts/priority_swhid.c -o "$RUNNER_TEMP/priority_swhid"
+          "$RUNNER_TEMP/priority_swhid" --self-test
+      - name: Install the pinned Lean 4.36.0 toolchain
         run: |
           set -euo pipefail
           cd "$RUNNER_TEMP"
@@ -26,7 +52,11 @@ jobs:
           tar xzf elan.tgz elan-init
           ./elan-init -y --no-modify-path --default-toolchain leanprover/lean4:v4.36.0
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
-      - name: Compile every original and read the axioms of the theorems that its records name
-        run: python3 scripts/verify_zero_axiom.py --all
-      - name: Check every file against SHA256SUMS
+      - name: Compile every Lean original and verify zero axioms + Gate 6 elegance with leanchecker via pure-C99 harness
+        run: |
+          set -euo pipefail
+          cc -std=c99 -D_XOPEN_SOURCE=700 -pedantic-errors -O2 -Wall -Wextra -Werror scripts/verify_zero_axiom.c -o "$RUNNER_TEMP/verify_zero_axiom"
+          "$RUNNER_TEMP/verify_zero_axiom" --leanchecker --strict-lexical --elegance --jobs 4 pure-math
+          "$RUNNER_TEMP/verify_zero_axiom" --leanchecker --jobs 4 --all
+      - name: Re-check every file against SHA256SUMS
         run: sha256sum --check --quiet SHA256SUMS

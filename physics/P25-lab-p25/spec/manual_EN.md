@@ -6,7 +6,7 @@ Distinguish transmission, grazing and total reflection across parallel interface
 
 Stop if p=d initially. Otherwise Δ=m²d−n²p is positive for transmission, zero for grazing and stopping, or negative for total reflection. modeWord returns 0,1,2 respectively and marginWord returns the absolute value of Δ.
 
-With Python 3.11 or later and a C99 compiler on Linux, run ./verify.sh in the extracted folder. The replay checks saved cases and additional boundaries. This host experiment does not require Lean.
+With an ISO C99 compiler on a POSIX host (zero Python required), run ./verify.sh in the extracted folder. The replay checks saved cases and additional boundaries. This host experiment does not require Lean.
 
 ## A check by hand
 

@@ -6,7 +6,7 @@ Ordne zwei Wörter sieben Restklassen zu und verfolge eine Summe mit Gewicht vie
 
 Wähle eine Eingabe kleiner oder gleich 2⁶⁴−8. Erhöhe nur diese um 7 und prüfe, ob alle drei Ergebnisse gleich bleiben.
 
-Im entpackten Ordner unter Linux mit Python ab 3.11 und einem C99-Compiler ./verify.sh starten. Die Zahl nach u ist die vorzeichenlose Bitbreite.
+Im entpackten Ordner auf einem POSIX-System mit einem ISO-C99-Compiler ./verify.sh starten (kein Python erforderlich). Die Zahl nach u ist die vorzeichenlose Bitbreite.
 
 ## Handrechnung
 

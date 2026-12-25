@@ -6,7 +6,7 @@ Follow a pair of cycles that share a return edge. Check which edge updates prese
 
 Accept X,Y,Z only if x+p=X+q, y+p=Y+q and z+q=Z+p. Retain the old edges otherwise.
 
-With Python 3.11 or later and a C99 compiler on Linux, run ./verify.sh in the extracted folder. The replay checks saved cases and additional boundaries. This host experiment does not require Lean.
+With an ISO C99 compiler on a POSIX host (zero Python required), run ./verify.sh in the extracted folder. The replay checks saved cases and additional boundaries. This host experiment does not require Lean.
 
 ## A check by hand
 

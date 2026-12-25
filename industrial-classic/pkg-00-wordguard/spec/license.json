@@ -36,6 +36,7 @@
     "Copyright (c) 2026 Natsuki Yamaguchi"
   ],
   "holder": "Natsuki Yamaguchi",
+  "homepage": "https://copull.ai",
   "id": "pkg-00-wordguard",
   "licence_class": "classic",
   "originals": [
@@ -52,6 +53,7 @@
     "grant": "no-patent-clause"
   },
   "release": "final",
+  "repository": "https://github.com/copull-ai/proofs",
   "royalty": "none",
   "schema": "trism-license/1",
   "shelves": [
@@ -70,22 +72,22 @@
     "src/cpp20/wordguardblock.cpp",
     "src/plc/check.c",
     "src/plc/wordguard.st",
-    "src/recheck.py",
+    "src/recheck.c",
     "src/rtl/check.v",
     "src/rtl/miter.v",
     "src/rtl/wordguard.v",
     "src/rust/check.rs",
     "src/rust/wordguard.rs",
     "src/simulation/sf_wg_choose.c",
-    "src/stores.py",
-    "src/test.py",
-    "src/wasm/build.py",
+    "src/stores.c",
+    "src/test.c",
+    "src/wasm/build.c",
     "src/wasm/check.mjs",
     "src/wasm/wordguard.mjs"
   ],
   "text": {
-    "path": "spec/LICENSE.txt",
-    "sha256": "d11be014fb3ac5588e5a366581e5367240a511fc31ba4d0624aac07bd616358a"
+    "path": "../../LICENSES/MIT.txt",
+    "sha256": "b9cc63386a6699267c74446de3b04b525da89e26cc33a70efa96fcb543ab32e6"
   },
   "warranty": "as-is",
   "year": 2026

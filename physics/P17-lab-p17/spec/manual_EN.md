@@ -6,7 +6,7 @@ Read areal velocity from consecutive positions. Which impulses preserve it?
 
 Set c=d(2b−a)−kb+f. The new numerator pair (db,c) has denominator dD. Check (db)×c=d²(a×b)+d(b×f).
 
-With Python 3.11 or later and a C99 compiler on Linux, run ./verify.sh in the extracted folder. The replay checks saved cases and additional boundaries. This host experiment does not require Lean.
+With an ISO C99 compiler on a POSIX host (zero Python required), run ./verify.sh in the extracted folder. The replay checks saved cases and additional boundaries. This host experiment does not require Lean.
 
 ## A check by hand
 

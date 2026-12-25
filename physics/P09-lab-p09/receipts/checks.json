@@ -6,14 +6,14 @@
       "basis": {
         "receipts/experiment.json": "2197b5b07a674667922a0c1d269e4c3565e25fe0e5f3ea225aca9be18e2bd415",
         "src/api.json": "ef69a7d01273b0fc70c366d4f9a69a715645f495de51b9c15454170ce5e436c0",
-        "src/kernels.c": "3e81d1e8d3c186b1e2b626a21dfff5f96fd22091caf91d92d87345c17e476a7c",
-        "src/oracle.py": "7b01905b3d5dec7678f25c4ca3f34ab9ba17606291bcdf979a4accb161a6e7cd",
-        "src/test.py": "e96eb814044cf7763662199d4b70b5776d522348dc68f5833f1a102e876d821c"
+        "src/kernels.c": "e5fb822ad4aec6bdcbe1d44e38a04547a422cc20768b9abf7ba37fc5e324753c",
+        "src/oracle.c": "1926b72219f43a7da55edfba6139682189fff655813c941078e6886ac8eede98",
+        "src/test.c": "fea9004ecb13faaec3a69bd3354be1d6d7cbbe8e338b7a2b8cac681ba5296036"
       },
       "cases": 6499,
       "id": "experiment",
       "kind": "finite",
-      "scope": "Distinct input rows per entry, checked against Python integers on the host."
+      "scope": "Distinct input rows per entry, checked against exact C99 integers on the host."
     },
     {
       "accepted": true,
@@ -40,9 +40,9 @@
     {
       "accepted": true,
       "basis": {
-        "receipts/review.json": "46445ab544fcffe630291a5bf5ce72446cc1e625a14a4c07711d4210063f08e7",
+        "receipts/review.json": "27d67b4fee49dee548a0fc12aadee37669a6f6d49aa07937d151f5a05dc0909d",
         "src/api.json": "ef69a7d01273b0fc70c366d4f9a69a715645f495de51b9c15454170ce5e436c0",
-        "src/kernels.c": "3e81d1e8d3c186b1e2b626a21dfff5f96fd22091caf91d92d87345c17e476a7c"
+        "src/kernels.c": "e5fb822ad4aec6bdcbe1d44e38a04547a422cc20768b9abf7ba37fc5e324753c"
       },
       "cases": 33816576,
       "id": "integer-check",
@@ -53,7 +53,7 @@
       "accepted": true,
       "basis": {
         "proof/scope.json": "0f4cf55fb690c7458397a1ccd4d42229cefdf3b474b8475895872a7b6c7278f9",
-        "receipts/review.json": "46445ab544fcffe630291a5bf5ce72446cc1e625a14a4c07711d4210063f08e7"
+        "receipts/review.json": "27d67b4fee49dee548a0fc12aadee37669a6f6d49aa07937d151f5a05dc0909d"
       },
       "cases": 20,
       "id": "mutants",
@@ -64,7 +64,7 @@
       "accepted": false,
       "basis": {
         "receipts/targets.json": "7f0b2f275bdfc080609c0201ef92c83b0de1a31a34f5d033f618ab53070cc080",
-        "spec/manual_EN.md": "c4269f23364a5a47c4637e056d56e27faf1cbfb54462e6c59c483885a56879ee"
+        "spec/manual_EN.md": "aca89097b56112a05f9a30648ccfe57a8b69b9e5ed0dd64cbd683e69f70ce543"
       },
       "cases": 0,
       "id": "hardware",

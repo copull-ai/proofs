@@ -6,7 +6,7 @@ Clamp a value and test whether a unit advance would stay strictly below a ceilin
 
 Hold the ceiling fixed and compare the last two values below it.
 
-Run ./verify.sh in the extracted directory on Linux with Python 3.11 or later and a C99 compiler. The number after u gives the unsigned bit width.
+Run ./verify.sh in the extracted directory on a POSIX host with an ISO C99 compiler (zero Python required). The number after u gives the unsigned bit width.
 
 ## By hand
 

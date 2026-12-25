@@ -1,7 +1,7 @@
 Licences in this tree
 
   industrial-classic/      MIT
-  pure-math/               See individual .lean.license files and pure-math/README.md
+  pure-math/               LicenseRef-NatsukiYamaguchi-Academic-NC-1.0 (see .lean.license sidecars and headers)
   physics/                 LicenseRef-NatsukiYamaguchi-Academic-NC-1.0
   selected/                LicenseRef-NatsukiYamaguchi-Academic-NC-1.0
   .github/                 MIT
@@ -14,7 +14,10 @@ Licences in this tree
   lean-toolchain           MIT
   scripts/                 MIT
 
-The full texts are in LICENSES/ and pure-math/LICENSES/. The 63 edition folders include licence texts in spec/ and list the
+Canonical website: https://copull.ai
+Canonical repository: https://github.com/copull-ai/proofs
+
+The full licence texts are in LICENSES/. The 63 edition folders include licence texts in spec/ and list the
 files in spec/license.json. Implementation sources carry an SPDX header, Lean originals a .license
 sidecar. REUSE.toml states the licence of all files without a line of their own.
 

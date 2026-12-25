@@ -6,7 +6,7 @@ Check a positive equality and separate the zero-radius case.
 
 Compare the equality test on two zero radii and two unit radii.
 
-Run ./verify.sh in the extracted directory on Linux with Python 3.11 or later and a C99 compiler. The number after u gives the unsigned bit width.
+Run ./verify.sh in the extracted directory on a POSIX host with an ISO C99 compiler (zero Python required). The number after u gives the unsigned bit width.
 
 ## By hand
 

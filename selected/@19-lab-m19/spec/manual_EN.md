@@ -6,7 +6,7 @@ Check a digit and a distance separately before appending the digit.
 
 Multiply the current value by seven and add the validated digit.
 
-Run ./verify.sh in the extracted directory on Linux with Python 3.11 or later and a C99 compiler. The number after u gives the unsigned bit width.
+Run ./verify.sh in the extracted directory on a POSIX host with an ISO C99 compiler (zero Python required). The number after u gives the unsigned bit width.
 
 ## By hand
 

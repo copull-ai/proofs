@@ -6,7 +6,7 @@ Vergleiche einen Kandidaten für die obere Hälfte mit einem in zwei 32-Bit-Häl
 
 Halte die obere Hälfte fest und vergleiche die Entscheidung an beiden Enden der unteren Hälfte.
 
-Im entpackten Ordner unter Linux mit Python ab 3.11 und einem C99-Compiler ./verify.sh starten. Die Zahl nach u ist die vorzeichenlose Bitbreite.
+Im entpackten Ordner auf einem POSIX-System mit einem ISO-C99-Compiler ./verify.sh starten (kein Python erforderlich). Die Zahl nach u ist die vorzeichenlose Bitbreite.
 
 ## Handrechnung
 

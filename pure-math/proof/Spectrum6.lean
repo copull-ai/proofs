@@ -2,12 +2,13 @@ set_option genInjectivity false
 set_option genSizeOf false
 set_option genCtorIdx false
 set_option autoImplicit false
-set_option maxHeartbeats 4000000
-set_option maxRecDepth 65536
 
 /-
-Copyright (c) 2026 Pure Mathematics Formalization Authors. All rights reserved.
-Released under Apache 2.0 license.
+Copyright (c) 2026 Natsuki Yamaguchi
+Canonical website: https://copull.ai
+Canonical repository: https://github.com/copull-ai/proofs
+SPDX-License-Identifier: LicenseRef-NatsukiYamaguchi-Academic-NC-1.0
+No license or right, express, implied, or by estoppel, is granted under any patent or pending patent application.
 
 Right division on the six-element symmetric group satisfies the four-variable
 Equation42358811 and refutes Equation16.
@@ -23,22 +24,20 @@ end EquationalTheories.SpectrumN6WardS3
 
 namespace EquationalTheories.SpectrumN6WardS3
 
-infix:65 " ◇ " => Magma.op
 
 private theorem andProof {a b : Bool} (h : (a && b) = true) : a = true ∧ b = true := by
   cases a <;> cases b <;> first | exact ⟨rfl, rfl⟩ | cases h
 
-
 abbrev Equation16 (G : Type _) [Magma G] : Prop :=
-  ∀ x y : G, x = y ◇ (y ◇ x)
+  ∀ x y : G, x = (Magma.op y (Magma.op y x))
 
 abbrev Equation42358811 (G : Type _) [Magma G] : Prop :=
-  ∀ x y z w : G, x = y ◇ ((((z ◇ z) ◇ x) ◇ w) ◇ (((y ◇ y) ◇ y) ◇ w))
+  ∀ x y z w : G, x = (Magma.op y (Magma.op (Magma.op (Magma.op (Magma.op z z) x) w) (Magma.op (Magma.op (Magma.op y y) y) w)))
 
 inductive S3 : Type where
   | e0 | e1 | e2 | e3 | e4 | e5
 
-private def codeS3 : S3 → Nat
+private def codeS3 : S3 → UInt8
   | .e0 => 0
   | .e1 => 1
   | .e2 => 2
@@ -46,7 +45,10 @@ private def codeS3 : S3 → Nat
   | .e4 => 4
   | .e5 => 5
 
-private def beqS3 (a b : S3) : Bool := Nat.beq (codeS3 a) (codeS3 b)
+private def beqS3 : S3 → S3 → Bool
+  | .e0, .e0 => true | .e1, .e1 => true | .e2, .e2 => true
+  | .e3, .e3 => true | .e4, .e4 => true | .e5, .e5 => true
+  | _, _ => false
 
 private theorem of_beqS3 {a b : S3} (h : beqS3 a b = true) : a = b := by
   cases a <;> cases b <;> first | rfl | cases h
@@ -112,7 +114,7 @@ theorem s3_satisfies_Equation42358811 : Equation42358811 S3 := by
 
 theorem s3_refutes_Equation16 : ¬ Equation16 S3 := by
   intro h
-  exact (by decide : codeS3 .e3 ≠ codeS3 (.e1 ◇ (.e1 ◇ .e3))) (congrArg codeS3 (h .e3 .e1))
+  exact (by decide : codeS3 .e3 ≠ codeS3 (Magma.op .e1 (Magma.op .e1 .e3))) (congrArg codeS3 (h .e3 .e1))
 
 theorem Equation42358811_not_implies_Equation16 :
     ¬ (∀ (G : Type) [Magma G], Equation42358811 G → Equation16 G) :=

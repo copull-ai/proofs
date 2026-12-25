@@ -6,7 +6,7 @@ Check the order of two bins after a transfer from the larger bin.
 
 Raise the request one unit at a time and watch where equality occurs.
 
-Run ./verify.sh in the extracted directory on Linux with Python 3.11 or later and a C99 compiler. The number after u gives the unsigned bit width.
+Run ./verify.sh in the extracted directory on a POSIX host with an ISO C99 compiler (zero Python required). The number after u gives the unsigned bit width.
 
 ## By hand
 

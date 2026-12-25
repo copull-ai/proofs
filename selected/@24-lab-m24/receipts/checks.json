@@ -7,13 +7,13 @@
         "receipts/experiment.json": "c0cbe3cfa75e9a5a9ff548133881f49427b13290bc9e38bb90d855fc37384f65",
         "src/api.json": "1e5c6ae22a8b36238e3e5821b095cdb3fc9359834ce0b3f439abe5916acfc8fd",
         "src/kernels.c": "4a085e752062f87ffe92014a27a80bf783098fa54b2a015ff707c91a18189322",
-        "src/oracle.py": "34fcb4b12df155ebd67f118de991e53bc2b7187370ef77ab8a1b1b8ac9090137",
-        "src/test.py": "e96eb814044cf7763662199d4b70b5776d522348dc68f5833f1a102e876d821c"
+        "src/oracle.c": "c50b348dc0733e5cc8ae3c74b56e1bb58b9486403c577988f6cd8d972d41b8ca",
+        "src/test.c": "12e9011eab9b024680d30679ece72d066b03580cf728c300d5b8c58e6a06db85"
       },
       "cases": 4324,
       "id": "experiment",
       "kind": "finite",
-      "scope": "Distinct input rows per entry, checked against Python integers on the host."
+      "scope": "Distinct input rows per entry, checked against exact C99 integers on the host."
     },
     {
       "accepted": true,
@@ -30,10 +30,10 @@
     {
       "accepted": true,
       "basis": {
-        "proof/scope.json": "299fc3d066a45f471475533d02da8dfdb24590bcb0effe9a11320f5ceaf75540",
+        "proof/scope.json": "a3ad8163ee90f5c9379b4d9f261724089d0de4e539ef0831915eca305e24d1a6",
         "receipts/observations.json": "1c9822b513747ec604eb8c5a84ee98d21126827b3420e9dce8e3a368ae231c85",
         "src/kernels.c": "4a085e752062f87ffe92014a27a80bf783098fa54b2a015ff707c91a18189322",
-        "src/oracle.py": "34fcb4b12df155ebd67f118de991e53bc2b7187370ef77ab8a1b1b8ac9090137"
+        "src/oracle.c": "c50b348dc0733e5cc8ae3c74b56e1bb58b9486403c577988f6cd8d972d41b8ca"
       },
       "cases": 20740,
       "id": "reference",

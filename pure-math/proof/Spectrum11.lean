@@ -2,12 +2,13 @@ set_option genInjectivity false
 set_option genSizeOf false
 set_option genCtorIdx false
 set_option autoImplicit false
-set_option maxHeartbeats 4000000
-set_option maxRecDepth 65536
 
 /-
-Copyright (c) 2026 Pure Mathematics Formalization Authors. All rights reserved.
-Released under Apache 2.0 license.
+Copyright (c) 2026 Natsuki Yamaguchi
+Canonical website: https://copull.ai
+Canonical repository: https://github.com/copull-ai/proofs
+SPDX-License-Identifier: LicenseRef-NatsukiYamaguchi-Academic-NC-1.0
+No license or right, express, implied, or by estoppel, is granted under any patent or pending patent application.
 
 An eleven-element operation satisfying Equations 3, 5099 and 56085,
 and refuting Equations 5 and 43.
@@ -23,13 +24,12 @@ end EquationalTheories.SpectrumN11Quandle
 
 namespace EquationalTheories.SpectrumN11Quandle
 
-infix:65 " ◇ " => Magma.op
 
-abbrev Equation3 (G : Type _) [Magma G] : Prop := ∀ x : G, x = x ◇ x
-abbrev Equation5 (G : Type _) [Magma G] : Prop := ∀ x y : G, x = y ◇ x
-abbrev Equation43 (G : Type _) [Magma G] : Prop := ∀ x y : G, x ◇ y = y ◇ x
-abbrev Equation5099 (G : Type _) [Magma G] : Prop := ∀ x y : G, x = y ◇ (y ◇ (y ◇ (y ◇ (y ◇ x))))
-abbrev Equation56085 (G : Type _) [Magma G] : Prop := ∀ x y z : G, x ◇ (y ◇ z) = (x ◇ y) ◇ (x ◇ z)
+abbrev Equation3 (G : Type _) [Magma G] : Prop := ∀ x : G, x = (Magma.op x x)
+abbrev Equation5 (G : Type _) [Magma G] : Prop := ∀ x y : G, x = (Magma.op y x)
+abbrev Equation43 (G : Type _) [Magma G] : Prop := ∀ x y : G, (Magma.op x y) = (Magma.op y x)
+abbrev Equation5099 (G : Type _) [Magma G] : Prop := ∀ x y : G, x = (Magma.op y (Magma.op y (Magma.op y (Magma.op y (Magma.op y x)))))
+abbrev Equation56085 (G : Type _) [Magma G] : Prop := ∀ x y z : G, (Magma.op x (Magma.op y z)) = (Magma.op (Magma.op x y) (Magma.op x z))
 
 def quandle11Op (x y : Nat) : Nat :=
   (9 * x + 3 * y) % 11

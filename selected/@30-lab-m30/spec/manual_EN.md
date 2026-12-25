@@ -6,7 +6,7 @@ Read a difference with two moduli and distinguish the zero represented by the la
 
 Set the subtrahend to zero and the other input to the largest word. Compare both moduli.
 
-Run ./verify.sh in the extracted directory on Linux with Python 3.11 or later and a C99 compiler. The number after u gives the unsigned bit width.
+Run ./verify.sh in the extracted directory on a POSIX host with an ISO C99 compiler (zero Python required). The number after u gives the unsigned bit width.
 
 ## By hand
 

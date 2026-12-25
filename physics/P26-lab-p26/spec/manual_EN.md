@@ -6,7 +6,7 @@ Sum the work by element and find a displacement that attains the stiffness bound
 
 Apply the adjugate to the load. Keep D=k(k+2c) as denominator. Equal displacements cancel the middle term.
 
-With Python 3.11 or later and a C99 compiler on Linux, run ./verify.sh in the extracted folder. The replay checks saved cases and additional boundaries. This host experiment does not require Lean.
+With an ISO C99 compiler on a POSIX host (zero Python required), run ./verify.sh in the extracted folder. The replay checks saved cases and additional boundaries. This host experiment does not require Lean.
 
 ## A check by hand
 

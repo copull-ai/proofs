@@ -2,9 +2,14 @@ set_option genInjectivity false
 set_option genSizeOf false
 set_option genCtorIdx false
 set_option autoImplicit false
-set_option maxHeartbeats 4000000
-set_option maxRecDepth 65536
 
+/-
+Copyright (c) 2026 Natsuki Yamaguchi
+Canonical website: https://copull.ai
+Canonical repository: https://github.com/copull-ai/proofs
+SPDX-License-Identifier: LicenseRef-NatsukiYamaguchi-Academic-NC-1.0
+No license or right, express, implied, or by estoppel, is granted under any patent or pending patent application.
+-/
 
 /-!
 # Law 7994 has a nontrivial model of minimum size seven
@@ -22,12 +27,6 @@ def Holds {M : Type} (op : M → M → M) : Prop :=
 
 end Crystal.Order5.Law7994
 
-set_option genInjectivity false
-set_option genSizeOf false
-set_option genCtorIdx false
-set_option autoImplicit false
-set_option maxHeartbeats 4000000
-set_option maxRecDepth 65536
 namespace Crystal.Order5.Law7994
 
 /-- In a carrier of this size any list of seven distinct elements is impossible. -/
@@ -207,107 +206,104 @@ Each lemma `lᵢ` is obtained by rewriting with earlier lemmas; every step is an
 
 section
 variable {M : Type} (op : M → M → M)
-local infixl:65 " ◇ " => op
-
 
 private theorem consequences
-    (h : ∀ x y z : M, x = (y ◇ (z ◇ ((z ◇ (x ◇ z)) ◇ y)))) :
-    (∀ x y z : M, z = ((x ◇ (y ◇ ((y ◇ z) ◇ x))) ◇ y)) ∧
-    (∀ x : M, x = x ◇ x) ∧
-    (∀ x y : M, x = (x ◇ y) ◇ y) ∧
-    (∀ x y : M, (x ◇ y) ◇ x = x ◇ (y ◇ x)) ∧
-    (∀ x y : M, x ◇ (x ◇ (x ◇ y)) = y) :=
-  have l1 : ∀ x y z : M, ((((x ◇ (y ◇ x)) ◇ (z ◇ (x ◇ (y ◇ x)))) ◇ x) ◇ z) = y := fun x y z =>
-    calc ((((x ◇ (y ◇ x)) ◇ (z ◇ (x ◇ (y ◇ x)))) ◇ x) ◇ z)
-      _ = ((((x ◇ (y ◇ x)) ◇ (z ◇ (x ◇ (y ◇ x)))) ◇ x) ◇ (x ◇ ((x ◇ (y ◇ x)) ◇ (((x ◇ (y ◇ x)) ◇ (z ◇ (x ◇ (y ◇ x)))) ◇ x)))) := congrArg (fun t => ((((x ◇ (y ◇ x)) ◇ (z ◇ (x ◇ (y ◇ x)))) ◇ x) ◇ t)) (h z x (x ◇ (y ◇ x)))
-      _ = y := (h y (((x ◇ (y ◇ x)) ◇ (z ◇ (x ◇ (y ◇ x)))) ◇ x) x).symm
-  have l4 : ∀ x y z w : M, (x ◇ (y ◇ ((y ◇ z) ◇ x))) = (((w ◇ (z ◇ w)) ◇ (y ◇ (w ◇ (z ◇ w)))) ◇ w) := fun x y z w =>
-    calc (x ◇ (y ◇ ((y ◇ z) ◇ x)))
-      _ = (x ◇ (y ◇ ((y ◇ ((((w ◇ (z ◇ w)) ◇ (y ◇ (w ◇ (z ◇ w)))) ◇ w) ◇ y)) ◇ x))) := congrArg (fun t => (x ◇ (y ◇ ((y ◇ t) ◇ x)))) ((l1 w z y).symm)
-      _ = (((w ◇ (z ◇ w)) ◇ (y ◇ (w ◇ (z ◇ w)))) ◇ w) := (h (((w ◇ (z ◇ w)) ◇ (y ◇ (w ◇ (z ◇ w)))) ◇ w) x y).symm
-  have l6 : ∀ x y z : M, ((x ◇ (y ◇ ((y ◇ z) ◇ x))) ◇ y) = z := fun x y z =>
-    calc ((x ◇ (y ◇ ((y ◇ z) ◇ x))) ◇ y)
-      _ = ((((x ◇ (z ◇ x)) ◇ (y ◇ (x ◇ (z ◇ x)))) ◇ x) ◇ y) := congrArg (fun t => (t ◇ y)) (l4 x y z x)
+    (h : ∀ x y z : M, x = (op y (op z (op (op z (op x z)) y)))) :
+    (∀ x y z : M, z = (op (op x (op y (op (op y z) x))) y)) ∧
+    (∀ x : M, x = (op x x)) ∧
+    (∀ x y : M, x = (op (op x y) y)) ∧
+    (∀ x y : M, (op (op x y) x) = (op x (op y x))) ∧
+    (∀ x y : M, (op x (op x (op x y))) = y) :=
+  have l1 : ∀ x y z : M, (op (op (op (op x (op y x)) (op z (op x (op y x)))) x) z) = y := fun x y z =>
+    calc (op (op (op (op x (op y x)) (op z (op x (op y x)))) x) z)
+      _ = (op (op (op (op x (op y x)) (op z (op x (op y x)))) x) (op x (op (op x (op y x)) (op (op (op x (op y x)) (op z (op x (op y x)))) x)))) := congrArg (fun t => (op (op (op (op x (op y x)) (op z (op x (op y x)))) x) t)) (h z x (op x (op y x)))
+      _ = y := (h y (op (op (op x (op y x)) (op z (op x (op y x)))) x) x).symm
+  have l4 : ∀ x y z w : M, (op x (op y (op (op y z) x))) = (op (op (op w (op z w)) (op y (op w (op z w)))) w) := fun x y z w =>
+    calc (op x (op y (op (op y z) x)))
+      _ = (op x (op y (op (op y (op (op (op (op w (op z w)) (op y (op w (op z w)))) w) y)) x))) := congrArg (fun t => (op x (op y (op (op y t) x)))) ((l1 w z y).symm)
+      _ = (op (op (op w (op z w)) (op y (op w (op z w)))) w) := (h (op (op (op w (op z w)) (op y (op w (op z w)))) w) x y).symm
+  have l6 : ∀ x y z : M, (op (op x (op y (op (op y z) x))) y) = z := fun x y z =>
+    calc (op (op x (op y (op (op y z) x))) y)
+      _ = (op (op (op (op x (op z x)) (op y (op x (op z x)))) x) y) := congrArg (fun t => (op t y)) (l4 x y z x)
       _ = z := l1 x z y
-  have l7 : ∀ x y z : M, ((x ◇ (y ◇ z)) ◇ y) = (x ◇ ((x ◇ z) ◇ y)) := fun x y z =>
-    calc ((x ◇ (y ◇ z)) ◇ y)
-      _ = ((x ◇ (y ◇ ((y ◇ (x ◇ ((x ◇ z) ◇ y))) ◇ x))) ◇ y) := congrArg (fun t => ((x ◇ (y ◇ t)) ◇ y)) ((l6 y x z).symm)
-      _ = (x ◇ ((x ◇ z) ◇ y)) := l6 x y (x ◇ ((x ◇ z) ◇ y))
-  have l8 : ∀ x y : M, (x ◇ (y ◇ (y ◇ ((y ◇ y) ◇ x)))) = x := fun x y =>
-    calc (x ◇ (y ◇ (y ◇ ((y ◇ y) ◇ x))))
-      _ = (x ◇ (y ◇ ((y ◇ (x ◇ y)) ◇ x))) := congrArg (fun t => (x ◇ (y ◇ t))) ((l7 y x y).symm)
+  have l7 : ∀ x y z : M, (op (op x (op y z)) y) = (op x (op (op x z) y)) := fun x y z =>
+    calc (op (op x (op y z)) y)
+      _ = (op (op x (op y (op (op y (op x (op (op x z) y))) x))) y) := congrArg (fun t => (op (op x (op y t)) y)) ((l6 y x z).symm)
+      _ = (op x (op (op x z) y)) := l6 x y (op x (op (op x z) y))
+  have l8 : ∀ x y : M, (op x (op y (op y (op (op y y) x)))) = x := fun x y =>
+    calc (op x (op y (op y (op (op y y) x))))
+      _ = (op x (op y (op (op y (op x y)) x))) := congrArg (fun t => (op x (op y t))) ((l7 y x y).symm)
       _ = x := (h x x y).symm
-  have l9 : ∀ x y z : M, (x ◇ ((y ◇ (x ◇ (z ◇ y))) ◇ x)) = z := fun x y z =>
-    calc (x ◇ ((y ◇ (x ◇ (z ◇ y))) ◇ x))
-      _ = (x ◇ (y ◇ ((y ◇ (z ◇ y)) ◇ x))) := congrArg (fun t => (x ◇ t)) (l7 y x (z ◇ y))
+  have l9 : ∀ x y z : M, (op x (op (op y (op x (op z y))) x)) = z := fun x y z =>
+    calc (op x (op (op y (op x (op z y))) x))
+      _ = (op x (op y (op (op y (op z y)) x))) := congrArg (fun t => (op x t)) (l7 y x (op z y))
       _ = z := (h z x y).symm
-  have l10 : ∀ x y : M, ((x ◇ y) ◇ x) = (x ◇ (y ◇ x)) := fun x y =>
-    calc ((x ◇ y) ◇ x)
-      _ = ((x ◇ (x ◇ ((x ◇ (x ◇ (y ◇ x))) ◇ x))) ◇ x) := congrArg (fun t => ((x ◇ t) ◇ x)) ((l9 x x y).symm)
-      _ = (x ◇ (y ◇ x)) := l6 x x (x ◇ (y ◇ x))
-  have l14 : ∀ x y : M, (x ◇ (x ◇ (x ◇ ((y ◇ x) ◇ x)))) = y := fun x y =>
-    calc (x ◇ (x ◇ (x ◇ ((y ◇ x) ◇ x))))
-      _ = (x ◇ (x ◇ ((x ◇ (y ◇ x)) ◇ x))) := congrArg (fun t => (x ◇ (x ◇ t))) ((l10 x (y ◇ x)).symm)
+  have l10 : ∀ x y : M, (op (op x y) x) = (op x (op y x)) := fun x y =>
+    calc (op (op x y) x)
+      _ = (op (op x (op x (op (op x (op x (op y x))) x))) x) := congrArg (fun t => (op (op x t) x)) ((l9 x x y).symm)
+      _ = (op x (op y x)) := l6 x x (op x (op y x))
+  have l14 : ∀ x y : M, (op x (op x (op x (op (op y x) x)))) = y := fun x y =>
+    calc (op x (op x (op x (op (op y x) x))))
+      _ = (op x (op x (op (op x (op y x)) x))) := congrArg (fun t => (op x (op x t))) ((l10 x (op y x)).symm)
       _ = y := (h y x x).symm
-  have l15 : ∀ x : M, (x ◇ (x ◇ (x ◇ (x ◇ (x ◇ x))))) = x := fun x =>
-    calc (x ◇ (x ◇ (x ◇ (x ◇ (x ◇ x)))))
-      _ = (x ◇ (x ◇ (x ◇ ((x ◇ x) ◇ x)))) := congrArg (fun t => (x ◇ (x ◇ (x ◇ t)))) ((l10 x x).symm)
+  have l15 : ∀ x : M, (op x (op x (op x (op x (op x x))))) = x := fun x =>
+    calc (op x (op x (op x (op x (op x x)))))
+      _ = (op x (op x (op x (op (op x x) x)))) := congrArg (fun t => (op x (op x (op x t)))) ((l10 x x).symm)
       _ = x := l8 x x
-  have l17 : ∀ x y z : M, (x ◇ ((((y ◇ (z ◇ y)) ◇ x) ◇ z) ◇ x)) = y := fun x y z =>
-    calc (x ◇ ((((y ◇ (z ◇ y)) ◇ x) ◇ z) ◇ x))
-      _ = (x ◇ ((((y ◇ (z ◇ y)) ◇ x) ◇ (x ◇ (y ◇ ((y ◇ (z ◇ y)) ◇ x)))) ◇ x)) := congrArg (fun t => (x ◇ ((((y ◇ (z ◇ y)) ◇ x) ◇ t) ◇ x))) (h z x y)
-      _ = y := l9 x ((y ◇ (z ◇ y)) ◇ x) y
-  have l18 : ∀ x y : M, (x ◇ (x ◇ y)) = ((y ◇ (x ◇ y)) ◇ x) := fun x y =>
-    calc (x ◇ (x ◇ y))
-      _ = (x ◇ (x ◇ (x ◇ ((((y ◇ (x ◇ y)) ◇ x) ◇ x) ◇ x)))) := congrArg (fun t => (x ◇ (x ◇ t))) ((l17 x y x).symm)
-      _ = ((y ◇ (x ◇ y)) ◇ x) := l14 x ((y ◇ (x ◇ y)) ◇ x)
-  have l20 : ∀ x y : M, (x ◇ (y ◇ (x ◇ (x ◇ y)))) = x := fun x y =>
-    calc (x ◇ (y ◇ (x ◇ (x ◇ y))))
-      _ = (x ◇ (y ◇ ((y ◇ (x ◇ y)) ◇ x))) := congrArg (fun t => (x ◇ (y ◇ t))) (l18 x y)
+  have l17 : ∀ x y z : M, (op x (op (op (op (op y (op z y)) x) z) x)) = y := fun x y z =>
+    calc (op x (op (op (op (op y (op z y)) x) z) x))
+      _ = (op x (op (op (op (op y (op z y)) x) (op x (op y (op (op y (op z y)) x)))) x)) := congrArg (fun t => (op x (op (op (op (op y (op z y)) x) t) x))) (h z x y)
+      _ = y := l9 x (op (op y (op z y)) x) y
+  have l18 : ∀ x y : M, (op x (op x y)) = (op (op y (op x y)) x) := fun x y =>
+    calc (op x (op x y))
+      _ = (op x (op x (op x (op (op (op (op y (op x y)) x) x) x)))) := congrArg (fun t => (op x (op x t))) ((l17 x y x).symm)
+      _ = (op (op y (op x y)) x) := l14 x (op (op y (op x y)) x)
+  have l20 : ∀ x y : M, (op x (op y (op x (op x y)))) = x := fun x y =>
+    calc (op x (op y (op x (op x y))))
+      _ = (op x (op y (op (op y (op x y)) x))) := congrArg (fun t => (op x (op y t))) (l18 x y)
       _ = x := (h x x y).symm
-  have l21 : ∀ x : M, (x ◇ x) = x := fun x =>
-    calc (x ◇ x)
-      _ = (x ◇ (x ◇ (x ◇ (x ◇ (x ◇ x))))) := congrArg (fun t => (x ◇ t)) ((l20 x x).symm)
+  have l21 : ∀ x : M, (op x x) = x := fun x =>
+    calc (op x x)
+      _ = (op x (op x (op x (op x (op x x))))) := congrArg (fun t => (op x t)) ((l20 x x).symm)
       _ = x := l15 x
-  have l27 : ∀ x y : M, (x ◇ (x ◇ (x ◇ y))) = y := fun x y =>
-    calc (x ◇ (x ◇ (x ◇ y)))
-      _ = (x ◇ ((y ◇ (x ◇ y)) ◇ x)) := congrArg (fun t => (x ◇ t)) (l18 x y)
-      _ = (x ◇ ((y ◇ (x ◇ (y ◇ y))) ◇ x)) := congrArg (fun t => (x ◇ ((y ◇ (x ◇ t)) ◇ x))) ((l21 y).symm)
+  have l27 : ∀ x y : M, (op x (op x (op x y))) = y := fun x y =>
+    calc (op x (op x (op x y)))
+      _ = (op x (op (op y (op x y)) x)) := congrArg (fun t => (op x t)) (l18 x y)
+      _ = (op x (op (op y (op x (op y y))) x)) := congrArg (fun t => (op x (op (op y (op x t)) x))) ((l21 y).symm)
       _ = y := l9 x y y
-  have l29 : ∀ x y : M, x = ((x ◇ y) ◇ y) := fun x y =>
+  have l29 : ∀ x y : M, x = (op (op x y) y) := fun x y =>
     calc x
-      _ = (y ◇ (y ◇ (y ◇ ((x ◇ y) ◇ y)))) := (l14 y x).symm
-      _ = ((x ◇ y) ◇ y) := l27 y ((x ◇ y) ◇ y)
+      _ = (op y (op y (op y (op (op x y) y)))) := (l14 y x).symm
+      _ = (op (op x y) y) := l27 y (op (op x y) y)
 
   ⟨fun x y z => (l6 x y z).symm, fun x => (l21 x).symm, l29, l10, l27⟩
 
 theorem law7994_rot (h : Holds op) :
-    ∀ x y z : M, z = ((x ◇ (y ◇ ((y ◇ z) ◇ x))) ◇ y) := (consequences op h).1
+    ∀ x y z : M, z = (op (op x (op y (op (op y z) x))) y) := (consequences op h).1
 
-theorem law7994_idempotent (h : Holds op) : ∀ x : M, x = x ◇ x :=
+theorem law7994_idempotent (h : Holds op) : ∀ x : M, x = (op x x) :=
   (consequences op h).2.1
 
-theorem law7994_law26 (h : Holds op) : ∀ x y : M, x = (x ◇ y) ◇ y :=
+theorem law7994_law26 (h : Holds op) : ∀ x y : M, x = (op (op x y) y) :=
   (consequences op h).2.2.1
 
-theorem commute (h : Holds op) : ∀ x y : M, (x ◇ y) ◇ x = x ◇ (y ◇ x) :=
+theorem commute (h : Holds op) : ∀ x y : M, (op (op x y) x) = (op x (op y x)) :=
   (consequences op h).2.2.2.1
 
-theorem period (h : Holds op) : ∀ x y : M, x ◇ (x ◇ (x ◇ y)) = y :=
+theorem period (h : Holds op) : ∀ x y : M, (op x (op x (op x y))) = y :=
   (consequences op h).2.2.2.2
 
 /-- Right cancellation, directly from the law. -/
-theorem right_cancel (h : ∀ x y z : M, x = y ◇ (z ◇ ((z ◇ (x ◇ z)) ◇ y))) :
-    ∀ a b c : M, (b ◇ a) = (c ◇ a) → b = c := fun a b c e =>
-  (h b a a).trans ((congrArg (fun t => a ◇ (a ◇ ((a ◇ t) ◇ a))) e).trans (h c a a).symm)
+theorem right_cancel (h : ∀ x y z : M, x = (op y (op z (op (op z (op x z)) y)))) :
+    ∀ a b c : M, (op b a) = (op c a) → b = c := fun a b c e =>
+  (h b a a).trans ((congrArg (fun t => (op a (op a (op (op a t) a)))) e).trans (h c a a).symm)
 
 /-- Left cancellation, from the rotated law. -/
-theorem left_cancel (hrot : ∀ x y z : M, z = ((x ◇ (y ◇ ((y ◇ z) ◇ x))) ◇ y)) :
-    ∀ a b c : M, (a ◇ b) = (a ◇ c) → b = c := fun a b c e =>
-  (hrot a a b).trans ((congrArg (fun t => ((a ◇ (a ◇ (t ◇ a))) ◇ a)) e).trans (hrot a a c).symm)
+theorem left_cancel (hrot : ∀ x y z : M, z = (op (op x (op y (op (op y z) x))) y)) :
+    ∀ a b c : M, (op a b) = (op a c) → b = c := fun a b c e =>
+  (hrot a a b).trans ((congrArg (fun t => (op (op a (op a (op t a))) a)) e).trans (hrot a a c).symm)
 
 end
-
 
 /-- A point, a left orbit of length three and its disjoint reflected copy. -/
 theorem seven_distinct {M : Type} {op : M → M → M} (H : Holds op)
@@ -402,7 +398,6 @@ theorem law7994_not_implies_associative :
     ¬ ∀ (M : Type) (op : M → M → M), (∀ x y z : M, x = (op y (op z (op (op z (op x z)) y)))) → ∀ x y z : M, (op x (op y z)) = (op (op x y) z) :=
   fun H => model_not_associative (H (Fin 7) mul model_law7994 (⟨0, by decide⟩ : Fin 7) (⟨0, by decide⟩ : Fin 7) (⟨1, by decide⟩ : Fin 7))
 
-
 theorem model_law : ∀ x y z : Fin 7, x = mul y (mul z (mul (mul z (mul x z)) y)) :=
   model_law7994
 
@@ -414,7 +409,6 @@ theorem summary :
     (¬ ∃ G : Fin 5 → Fin 5 → Fin 5, ∀ x y z : Fin 5, x = G y (G z (G (G z (G x z)) y))) ∧
     (¬ ∃ G : Fin 6 → Fin 6 → Fin 6, ∀ x y z : Fin 6, x = G y (G z (G (G z (G x z)) y))) :=
   ⟨⟨mul, model_law⟩, no_model_2, no_model_3, no_model_4, no_model_5, no_model_6⟩
-
 
 end Crystal.Order5.Law7994
 

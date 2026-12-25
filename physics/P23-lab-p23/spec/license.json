@@ -36,6 +36,7 @@
     "Copyright (c) 2026 Natsuki Yamaguchi"
   ],
   "holder": "Natsuki Yamaguchi",
+  "homepage": "https://copull.ai",
   "id": "lab-p23",
   "licence_class": "academic",
   "originals": [
@@ -52,6 +53,7 @@
     "grant": "none"
   },
   "release": "final",
+  "repository": "https://github.com/copull-ai/proofs",
   "royalty": "none",
   "schema": "trism-license/1",
   "shelves": [
@@ -68,12 +70,12 @@
   "stamped": [
     "src/api/kernel.h",
     "src/kernels.c",
-    "src/oracle.py",
-    "src/test.py"
+    "src/oracle.c",
+    "src/test.c"
   ],
   "text": {
-    "path": "spec/LICENSE.txt",
-    "sha256": "694ae97a70cc07e490ad939fceead21b506f4679ac1c52de352f441af1838d23"
+    "path": "../../LICENSES/LicenseRef-NatsukiYamaguchi-Academic-NC-1.0.txt",
+    "sha256": "7702f2ca7f0d86114569363189b45dc3e4cbf8e67c4aa8a1a64f4999ef10f7ee"
   },
   "warranty": "as-is-within-stated-hypotheses",
   "year": 2026

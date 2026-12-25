@@ -1,91 +1,325 @@
-# Copull · Lean proofs and executable examples
+# Project Trismegistus (`0,0,0,0`) — Proved in Lean. Running on Motor Drives & Microcontrollers.
 
-**Try a 50-line proof.** In [E1033.lean](pure-math/proof/E1033.lean), a graph on 23 vertices
-has 133 edges. Every triangle has degree sum 34, just below the proposed bound of
-34.5. This is a counterexample to the three-halves **variant** of Erdős problem 1033.
+> **Copull Proof Laboratory (Berlin)** — An independent `0,0,0,0` (`0` axioms · `0` imports · `0` word divisions · `0` mismatches) formal-verification and systems-engineering prototype developed and updated daily by Natsuki Yamaguchi. Each single-file Lean 4.36.0 crystal proves the mathematical law, discrete physical trajectory bounds, and fixed-width machine-word arithmetic as one chain, paired with zero-OS, zero-heap **Freestanding ISO C99** (`<stdint.h>` only) and **`#![no_std]` `#![forbid(unsafe_code)]` Safe Rust** (plus Verilog RTL, IEC 61131-3 PLC ST, and WebAssembly) engineered to run directly on microcontrollers (`AVR8`, `ARM Cortex-M0/M4`, `RISC-V RV32IM`) and motor-control systems.
+
+**Perfect Lean (`∅` zero-import, zero-axiom Lean 4.36.0) · Congruent Proof (*合同証明* / *Kongruenzbeweis* · highest grade: `Perfect Lean Class Trismegistus`) · Freestanding ISO C99 & `#![no_std]` `#![forbid(unsafe_code)]` Safe Rust.**
+`0` axioms · `0` explicit imports · `0` divisions in word kernels · `0` mismatches (`0` `unsafe` blocks in Rust · `0 B` heap).
+
+Named after *Hermes Trismegistus* ("Thrice-Greatest"), **Project Trismegistus** connects three domains that software development usually verifies separately — **Mathematics × Physics × Machine/Information Space** — through two methods developed at our Berlin laboratory: **[Perfect Lean](#1-what-is-perfect-lean--zero-import-zero-axiom-verification-standard)** and **[Congruent Proof (*合同証明* / *Kongruenzbeweis*)](#2-what-is-a-congruent-proof-合同証明--kongruenzbeweis--perfect-lean-class-trismegistus-m1m7)**. From M7-verified fixed-width word kernels, we ship **[Freestanding ISO C99 and `#![no_std]` `#![forbid(unsafe_code)]` Safe Rust](#3-from-perfect-lean-to-freestanding-iso-c99--safe-rust)** (alongside Verilog RTL, PLC ST, and WebAssembly) that require no operating system or external libraries, run directly on microcontrollers and motor drives, and are cross-checked against identical test vectors across 8-bit, 32-bit, and 64-bit instruction-set models.
+
+[What is Perfect Lean?](#1-what-is-perfect-lean--zero-import-zero-axiom-verification-standard) · [What is a Congruent Proof?](#2-what-is-a-congruent-proof-合同証明--kongruenzbeweis--perfect-lean-class-trismegistus-m1m7) · [Lean → C99 & Safe Rust](#3-from-perfect-lean-to-freestanding-iso-c99--safe-rust) · [Open-Problem Dispatches](#open-problem-contributions--formal-proof-dispatches) · [Pure Math](pure-math/) · [Selected Proofs](selected/) · [Physics-to-Lean](physics/) · [Industrial C99 & Safe Rust (MIT)](industrial-classic/) · [Quest Board](#open-quest-board--send-us-your-hardest-c99--lean-challenges) · [copull.ai](https://copull.ai)
+
+---
+
+## Core Methodology: Why Project Trismegistus Exists
+
+### 1. What is `Perfect Lean`? (`∅` Zero-Import, Zero-Axiom Verification Standard)
+
+> **Canonical Definition ([EN](https://copull.ai/perfect-lean.en.html) · [日本語](https://copull.ai/perfect-lean.html) · [Deutsch](https://copull.ai/perfect-lean.de.html)):** A single-file Lean 4.36.0 proof standard with zero explicit imports and zero axiom dependencies across every declaration (definitions and compiler-generated constants included), independently re-verified across five sequential checks (Gates 1–5: lexical screen, standalone Lean 4.36.0 kernel, leanchecker --fresh, all-constant empty-axiom ledger, and independent Rust kernel nanoda_bin), with Gate 6 (--elegance) additionally enforced on all standalone pure-math/ crystals and new v0.25+ releases.
+
+In ordinary formal verification, importing large external libraries or calling standard automation tactics silently pulls foundational axioms (`propext`, `Quot.sound`, `Classical.choice`) into the proof term — even for elementary arithmetic. Paste these four lines into stock Lean 4.36.0 to see the difference immediately:
+
+```lean
+theorem auto   (a b : Nat) (h : a < b) : a + 1 ≤ b := by omega
+theorem byHand (a b : Nat) (h : a < b) : a + 1 ≤ b := h
+#print axioms auto    -- 'auto' depends on axioms: [propext, Quot.sound]
+#print axioms byHand  -- 'byHand' does not depend on any axioms
+```
+
+Even with zero explicit `import` lines, Lean's prelude contains standard lemmas (such as `Nat.mul_assoc`) whose proofs depend on `propext`. Therefore, **all `95` distinct Lean 4.36.0 sources (`97` paths)** in this repository pass **Gates 1–5** below ([scripts/verify_zero_axiom.c](scripts/verify_zero_axiom.c)), and **all `28` standalone `pure-math/` crystals and new `v0.25+` crystals** additionally enforce **Gate 6 (`--elegance`)**:
+
+| Gate | Check | Scope & What It Catches |
+| :---: | --- | --- |
+| **1** | **Strict Lexical Screen (`--strict-lexical`)** | All sources: rejects `import`, `axiom`, `sorry`, `admit`, and experimental markers before compilation. |
+| **2** | **Standalone Lean 4.36.0 Kernel** | All sources: compiles the single self-contained `.lean` file with `0` warnings. |
+| **3** | **Fresh Module Replay (`leanchecker --fresh`)** | All sources: independently re-reads and re-typechecks the stored `.olean` artifact from scratch. |
+| **4** | **All-Constant Empty-Axiom Ledger (`∅`)** | All sources: inspects *every* constant in the module (definitions, theorems, and compiler-generated auxiliaries alike) and requires `axioms = []`. |
+| **5** | **Independent Rust Kernel (`nanoda_bin`)** | All sources: replays the full transitive closure of public theorems in an independent type-theory checker written in Rust (`permitted_axioms = []`). |
+| **6** | **Mechanical Elegance (`--elegance`)** | All `pure-math/` & `v0.25+` crystals: enforces `0` `maxHeartbeats`/`maxRecDepth` overrides, `0` mid-file `set_option`, `0` dead declarations outside the public root cone, and `0` unused propositional hypotheses ([scripts/elegance_score.c](scripts/elegance_score.c)). |
+
+---
+
+### 2. What is a `Congruent Proof` (*合同証明* / *Kongruenzbeweis*)? (`Perfect Lean Class Trismegistus`, M1–M7)
+
+> **Canonical Definition ([EN](https://copull.ai/joint-proof.en.html) · [日本語](https://copull.ai/joint-proof.html) · [Deutsch](https://copull.ai/joint-proof.de.html)):** A single-file Perfect Lean verification method (highest grade: Perfect Lean Class Trismegistus, M1–M7) grounded in modular congruence y = x ⇔ (x ≡ y (mod m) ∧ 0 ≤ x < m): uniting the type-polymorphic mathematical law (M1–M3), discrete physical invariants and trajectory bounds 0 ≤ x < m (M4), division-free fixed-width word arithmetic mod m (M5–M6), and the bridge theorem (M7) proving exact true-value agreement across arbitrarily many updates.
+
+*Origin of the Name:* Fixed-width machine arithmetic computes remainders modulo $m = 2^w$ ($x \equiv y \pmod m$), whereas physical safety requires exact integer equality ($y = x$). By elementary number theory, modular congruence lifts to exact equality as soon as the physical trajectory stays inside $[0, m)$:
+
+$$y = x \iff \bigl(x \equiv y \pmod m \;\land\; 0 \le x < m\bigr)$$
+
+Across all Copull publications and SSOT records, **Congruent Proof** (Japanese: **合同証明**, German: **Kongruenzbeweis**) is the canonical name for proving this congruence-plus-bounds chain inside one single-file crystal; crystals fulfilling all seven criteria **M1–M7** belong to **`Perfect Lean Class Trismegistus`**.
+
+Proving an abstract mathematical theorem on $\mathbb{R}$ or $\mathbb{N}$ alone does **not** guarantee that a machine implementation behaves as intended. Systems break across **three distinct seams**:
+
+1. **Mathematics → Physics (Discretization Drift):** A continuous harmonic oscillator conserves $q^2 + v^2$, yet a naive forward-Euler step `(q, v) <- (q + 0.1*v, v - 0.1*q)` multiplies $q^2 + v^2$ by `1.01` on every tick (`2.7048...` after 100 steps) even in exact arithmetic.
+2. **Physics → Computer (Floating-Point Rounding Stall):** In IEEE-754 single precision (`float32`), `16777216.0f + 1.0f == 16777216.0f` — a position counter or integral accumulator silently freezes.
+3. **Program → Machine (Fixed-Width Wraparound & Optimizer Elision):** `(uint8_t)(200 + 100)` wraps modulo `256` to `44`, and `memset(secret, 0, sizeof secret)` can be omitted by dead-store elimination under `-O2` when no later read follows.
+
+A **Congruent Proof** closes these seams inside **one single Perfect Lean file** by proving seven linked layers (**M1–M7**):
+
+| Layer | Realm | Role Inside the Single `Perfect Lean` Crystal |
+| :---: | --- | --- |
+| **M1** | **Mathematics** | Type-polymorphic master law (unconstrained by a fixed machine word size). |
+| **M2** | **Mathematics** | Sharp necessary-and-sufficient (`↔`) threshold or explicit boundary counterexample. |
+| **M3** | **Mathematics** | Universal quantification over all initial states, step counts $n$, and time-varying input streams. |
+| **M4** | **Physics / Dynamics** | Discrete trajectory conservation law, Lyapunov decay, or invariant bound $0 \le x_n < m$ across all $n$ steps. |
+| **M5** | **Machine Word** | Division-free fixed-width word kernel (`UInt8` / `UInt16` / `UInt32` / `UInt64`) built purely from `+`, `-`, `*`, bitwise shifts/masks, and comparisons (`rfl`-reducible, `0` heap, `0` floats). |
+| **M6** | **Machine Word** | One-step exact evaluation theorem across all fixed-width machine word inputs. |
+| **M7** | **The Congruence Bridge** | Combines **M4**'s trajectory bound ($0 \le x_n < 2^w$) with **M6** inside the *same* crystal to prove that **M5** never wraps modulo $2^w$ and equals the true mathematical/physical state after arbitrarily many updates. |
+
+---
+
+### 3. From Perfect Lean to Freestanding ISO C99 & Safe Rust
+
+> **Canonical Pipeline:** Zero-OS, zero-heap Freestanding ISO C99 (<stdint.h> only) and #![no_std] #![forbid(unsafe_code)] Safe Rust implementations (alongside Verilog RTL, IEC 61131-3 PLC ST, and WebAssembly) built directly from M7-proved fixed-width Lean word kernels (M5) to run on microcontrollers (AVR8, ARM Cortex-M0/M4, RISC-V RV32IM) and motor-control systems, cross-checked against identical test vectors across five instruction-set models.
+
+Because an **M5** kernel uses only unboxed fixed-width integer operations whose non-overflow range is proved by **M7**, the exact same arithmetic translates directly into **Freestanding ISO C99**, **`#![no_std]` `#![forbid(unsafe_code)]` Safe Rust**, **Verilog RTL**, and **WebAssembly**, which are then tested against identical input-output vectors.
+
+Here is a real 4-target M5/M7 kernel live in this repository ([`industrial-classic/pkg-00-starter-sample/`](industrial-classic/pkg-00-starter-sample/), MIT-licensed) — a branch-safe one-count position rate limiter proved never to overshoot or wrap at `0` or `4,294,967,295` (`UInt32` rails):
+
+**1. `Perfect Lean 4.36.0` ([`proof/Ramp.lean`](industrial-classic/pkg-00-starter-sample/proof/Ramp.lean) — `0` imports, `0` axioms, M1–M7 proved):**
+```lean
+def word (previous target up down : UInt32) : UInt32 :=
+  if previous < target then
+    if up = 0 then previous else previous + 1
+  else if target < previous then
+    if down = 0 then previous else previous - 1
+  else previous
+```
+
+**2. `Freestanding ISO C99` ([`src/c99/word.c`](industrial-classic/pkg-00-starter-sample/src/c99/word.c) — `<stdint.h>` only, `0` heap, `100.0 / 100.0 SSS`):**
+```c
+/* SPDX-License-Identifier: MIT */
+#include <stdint.h>
+
+uint32_t trism_word(uint32_t a, uint32_t b, uint32_t c, uint32_t d) {
+    return a < b ? (c != 0u ? a + 1u : a)
+         : b < a ? (d != 0u ? a - 1u : a)
+         : a;
+}
+```
+
+**3. `Safe Rust` ([`src/rust/ramp.rs`](industrial-classic/pkg-00-starter-sample/src/rust/ramp.rs) — `#![no_std]`, `#![forbid(unsafe_code)]`, C-ABI compatible):**
+```rust
+// SPDX-License-Identifier: MIT
+#![no_std]
+#![forbid(unsafe_code)]
+
+#[must_use]
+pub const extern "C" fn step(previous: u32, target: u32, allow_rise: u32, allow_fall: u32) -> u32 {
+    if previous < target {
+        previous.wrapping_add((allow_rise != 0) as u32)
+    } else if target < previous {
+        previous.wrapping_sub((allow_fall != 0) as u32)
+    } else {
+        previous
+    }
+}
+```
+
+**4. `Synthesizable Verilog RTL` ([`src/rtl/word.v`](industrial-classic/pkg-00-starter-sample/src/rtl/word.v) — single-cycle combinational datapath):**
+```verilog
+module trism_word(input wire [31:0] a, b, c, d, output wire [31:0] y);
+    wire [31:0] rising  = (|c) ? a + 32'd1 : a;
+    wire [31:0] falling = (|d) ? a - 32'd1 : a;
+    assign y = b > a ? rising : b < a ? falling : a;
+endmodule
+```
+
+All three MIT-licensed embedded packages in [`industrial-classic/`](industrial-classic/) ship with **both Freestanding ISO C99 and `#![no_std]` `#![forbid(unsafe_code)]` Safe Rust** implementations verified against identical test vectors across instruction-set models for **`AVR8` (8-bit), `ARM Cortex-M0`, `ARM Cortex-M4`, `RISC-V RV32IM`, and `x86_64`**:
+- **[`pkg-00-starter-sample`](industrial-classic/pkg-00-starter-sample/)**: [`proof/Ramp.lean`](industrial-classic/pkg-00-starter-sample/proof/Ramp.lean) → [`src/c99/word.c`](industrial-classic/pkg-00-starter-sample/src/c99/word.c) · [`src/rust/ramp.rs`](industrial-classic/pkg-00-starter-sample/src/rust/ramp.rs) · [`src/rtl/word.v`](industrial-classic/pkg-00-starter-sample/src/rtl/word.v) · [`.wasm`](industrial-classic/pkg-00-starter-sample/src/wasm/)
+- **[`pkg-00-sha256-stream`](industrial-classic/pkg-00-sha256-stream/)**: [`proof/ShaStream.lean`](industrial-classic/pkg-00-sha256-stream/proof/ShaStream.lean) → [`src/c99/sha256.c`](industrial-classic/pkg-00-sha256-stream/src/c99/sha256.c) · [`src/avr8/sha256.c`](industrial-classic/pkg-00-sha256-stream/src/avr8/sha256.c) · [`src/rust/sha256.rs`](industrial-classic/pkg-00-sha256-stream/src/rust/sha256.rs) (`104`-byte streaming state, `0` heap)
+- **[`pkg-00-wordguard`](industrial-classic/pkg-00-wordguard/)**: [`proof/WordGuard.lean`](industrial-classic/pkg-00-wordguard/proof/WordGuard.lean) → [`src/c99/wordguard.c`](industrial-classic/pkg-00-wordguard/src/c99/wordguard.c) · [`src/rust/wordguard.rs`](industrial-classic/pkg-00-wordguard/src/rust/wordguard.rs) (branchless 32-bit equality mask, selection, and verified zero-store erasure in recorded builds)
+
+And in pure mathematics ([`pure-math/`](pure-math/)), M5 `UInt64` Lean proof kernels pair directly with standalone `100.0 / 100.0 SSS` ISO C99 companion certifiers — such as the division-free 3D torus router `torusStep64` in [`pure-math/c99/knuth_torus_cert.c`](pure-math/c99/knuth_torus_cert.c) (`796` bytes of `.text` in the recorded `ARM Cortex-M4` object build, `0` `/` or `%` instructions) and the 64-bit Kronecker SWAR inner-product kernel `kroneckerNonOrth64` in [`pure-math/c99/tao_s6_mub_cert.c`](pure-math/c99/tao_s6_mub_cert.c).
+
+---
+
+## Open-Problem Contributions & Formal Proof Dispatches
+
+Machine-verified **Perfect Lean** theorems, **Congruent Proof** M5/M7 word kernels, algebraic obstructions, exact parameter counterexamples, and standalone pure-integer ISO C99 companion certifiers contributed toward active open mathematical and algorithmic problems — each with an explicit contribution tier, exact scope boundary, and cryptographic SHA-256 / SWHID provenance ([PRIORITY_CLAIM.json](PRIORITY_CLAIM.json)).
+
+| Contribution Tier | Canonical Proof & C99 Certificate | Target Open Problem / Conjecture | Verified Scope & Open Boundary | Provenance Status |
+| --- | --- | --- | --- | --- |
+| **Full Hypothesis (H3) Closure**<br/>*(Active Open-Problem Core)* | [`TaoS6MubCore.lean`](pure-math/proof/TaoS6MubCore.lean#L6952)<br/>[`tao_s6_mub_cert.c`](pure-math/c99/tao_s6_mub_cert.c) | [Formal Conjectures #6918 · OpenQuantumProblems #13 (Tao S₆ MUB-6 Full H3 Closure)](https://github.com/google-deepmind/formal-conjectures/issues/6918) | Closes Hypothesis (H3) (taoNoThird, Brierley–Weigert 2009, cited as an external certificate hypothesis in mub6-triples-lean on #6918) 100% inside standalone zero-axiom Lean 4.36.0: proves over ANY ordered field R containing √3, √15 (covering ℝ and ComplexOver ℝ = ℂ) that every unbiased vector lies in the phase orbit of the 90 Brierley–Weigert roots (brierley_weigert_completeness) and that NO third MUB extends {I₆, H} across the entire monomial + Γ = {id, conj, T, †} equivalence orbit of Tao's S₆ (h3_tao_orbit_no_third_mub), paired with 5-ISA uint64_t kernel kroneckerNonOrth64 and pure-integer ISO C99 Q24 certifier. General dim-6 MUB existence across arbitrary Hadamard families remains open. | **Canonical Proof Published** · [Target ↗](https://github.com/google-deepmind/formal-conjectures/issues/6918) |
+| **Exact Parameter & Witness**<br/>*(Active Open-Problem Core)* | [`E834.lean`](pure-math/proof/E834.lean#L51)<br/>[`erdos834_hypergraph_cert.c`](pure-math/c99/erdos834_hypergraph_cert.c) | [Formal Conjectures · ErdosProblems/834.lean (erdos_834.parts.ii)](https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/834.lean) | Fills the open unlinked erdos_834.parts.ii formalization target: zero-axiom Lean 4.36.0 proof of the 9-vertex 3-critical 3-uniform hypergraph witness with minimum vertex degree ≥ 7 (arXiv:2512.24850 Appendix A). Parts (i) and general chromatic hypergraph questions remain outside this witness. | **Canonical Proof Published** · [Target ↗](https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/834.lean) |
+| **Exact Parameter & Thresholds**<br/>*(Active Open-Problem Core)* | [`Green14Small.lean`](pure-math/proof/Green14Small.lean#L523)<br/>[`green14_vdw_cert.c`](pure-math/c99/green14_vdw_cert.c) | [Formal Conjectures · GreensOpenProblems/14.lean (Ben Green #14 · W(3,k) suite)](https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/GreensOpenProblems/14.lean) | Suite (Green14Small, MixedFirst, MixedB..D): fills 20+ open unlinked W(3,k) van der Waerden lower-bound targets (k = 8, 10..19, 21..32, 34..39) plus exact values W(3,3) = 9, W(3,4) = 18, W(3,5) = 22 (with W(3,6) = 32 in selected/@14-lab-m14). Asymptotic growth of W(3,k) as k → ∞ remains open. | **Canonical Proof Published** · [Target ↗](https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/GreensOpenProblems/14.lean) |
+| **Exact Parameter & Thresholds**<br/>*(Active Open-Problem Core)* | [`Green22Two.lean`](pure-math/proof/Green22Two.lean#L187)<br/>[`green22_sumprod_cert.c`](pure-math/c99/green22_sumprod_cert.c) | [Formal Conjectures · GreensOpenProblems/22.lean (Ben Green #22 suite)](https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/GreensOpenProblems/22.lean) | Suite (Green22Formal, Green22Two, Green22Three): fills the open lower_nine target N₀(r) ≥ 9, proves exact 1- and 2-colour sum-product forcing thresholds N₀(1) = 9 and N₀(2) = 54, and establishes the 3-colour lower bound N₀(3) ≥ 774. Asymptotic upper-bound questions for large r are stated separately. | **Canonical Proof Published** · [Target ↗](https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/GreensOpenProblems/22.lean) |
+| **Zero-Axiom Formal Core**<br/>*(Active Open-Problem Core)* | [`OpenAiQuarticQueryCore.lean`](pure-math/proof/OpenAiQuarticQueryCore.lean#L1640)<br/>[`openai_quartic_query_cert.c`](pure-math/c99/openai_quartic_query_cert.c) | [openai/math · Nearly Quartic Randomized-vs-Quantum Query Separation](https://github.com/openai/math) | Clean-room zero-axiom Lean 4.36.0 formalization (0% formalized in openai/math/lean/formalization.yaml) of all 5 discrete, algebraic, Walsh–Hadamard k-fold Forrelation witness/soundness, pivot-tree Markov expectation decay, Drucker–Shaltiel Bellman, and Huang hypercube pillars, paired with pure-integer ISO C99 certifier openai_quartic_query_cert.c. Continuum quantum amplitude amplification, continuous Yao minimax, and analytic Bansal–Sinha bounds are stated separately. | **Canonical Proof Published** · [Target ↗](https://github.com/openai/math) |
+| **Complete Necessary & Sufficient Theorem**<br/>*(Active Open-Problem Core)* | [`Knuth.lean`](pure-math/proof/Knuth.lean#L6011)<br/>[`knuth_torus_cert.c`](pure-math/c99/knuth_torus_cert.c) | [Knuth's Directed 3D Torus Problem](https://www-cs-faculty.stanford.edu/~knuth/) | Complete zero-import, zero-Mathlib Lean 4.36.0 classification of Knuth's directed 3D torus (ℤ/mℤ)³ 3-Hamiltonian-cycle arc-decomposition problem (directed_torus_three_hamiltonian_cycles_iff): m = 2 impossibility, all odd m = 2k+1 ≥ 3, and all even m = 2k ≥ 4 yielding ∀ m ≥ 2, HasThreeHamiltonianCycles m ↔ 3 ≤ m, paired with division-free 5-ISA UInt64 router kernel torusStep64 (m7_torusStep64_full_cycle). Higher-dimensional d ≥ 4 tori lie outside this 3D theorem. | **Canonical Proof Published** · [Target ↗](https://www-cs-faculty.stanford.edu/~knuth/) |
+| **Zero-Mathlib Minimalist Proof**<br/>*(Zero-Import Formal Showcase)* | [`E1033.lean`](pure-math/proof/E1033.lean#L36) | [Formal Conjectures · ErdosProblems/1033.lean (3n/2 variant)](https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/1033.lean) | 50-line zero-import, zero-Mathlib standalone Lean 4.36.0 counterexample (23 vertices, 133 edges, 4e > n², every triangle degree sum 34 < 34.5) to the 3n/2 variant. Asymptotic 2(√3 − 1)n bound is unaffected. | **Canonical Proof Published** · [Target ↗](https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/1033.lean) |
+| **Exact Parameter & Thresholds**<br/>*(Zero-Import Formal Showcase)* | [`Law9435.lean`](pure-math/proof/Law9435.lean#L516) | [Equational Theories · Order-5 Magma Laws Blueprint](https://teorth.github.io/equational_theories/blueprint/order-5-austin-laws.html) | Suite (Law9435, Law7994, Law17260, OpenLaws): sharp smallest nontrivial model size 7 (≤ 6 excluded for arbitrary binary operations + 7-element witness) for Laws 9435 & 7994; sizes 2..5 excluded (≥ 6) + infinite free-tree model in Law17260 (finite size-583 model noted separately in kwv-max/E17260); and 12 Order-5 Laws Small-Model (≤ 4) Exclusion in OpenLaws. | **Canonical Proof Published** · [Target ↗](https://teorth.github.io/equational_theories/blueprint/order-5-austin-laws.html) |
+
+---
+
+## Instant Hands-On: Try `Perfect Lean`, `ISO C99`, and `Safe Rust` in Seconds
+
+### 1. Check a 50-line `Perfect Lean` counterexample (`E1033.lean`)
+
+In [pure-math/proof/E1033.lean](pure-math/proof/E1033.lean), joining nine independent vertices to a matching on fourteen vertices yields a 23-vertex, 133-edge graph in which every triangle has degree sum `34 < 34.5` (`3n/2` under `4e > n²`), refuting the three-halves variant of Erdős Problem `#1033`:
 
 ```sh
 lean pure-math/proof/E1033.lean
 ```
 
-[Pure mathematics](pure-math/) · [Selected proofs](selected/) · [Physics](physics/) · [Free embedded examples](industrial-classic/) · [Laboratory](https://copull.ai/)
+### 2. Run the Pure-Integer ISO C99 Companion Certifiers (`Tao S₆`, `Knuth 3D Torus`, `Quartic Query`)
 
-## What is here
+Every flagship open-problem proof in [`pure-math/proof/`](pure-math/proof/) ships with a zero-float, zero-dependency ISO C99 companion in [`pure-math/c99/`](pure-math/c99/):
+
+- **Terence Tao's `S₆` Quantum MUB-6 Full `(H3)` Closure** ([`pure-math/proof/TaoS6MubCore.lean`](pure-math/proof/TaoS6MubCore.lean) + [`pure-math/c99/tao_s6_mub_cert.c`](pure-math/c99/tao_s6_mub_cert.c)): Proves over any ordered radical field containing `√3, √15` (covering `ℝ` / `ℂ`) that every vector unbiased to `{I₆, S₆}` reduces algebraically to the `90` Brierley–Weigert roots (`brierley_weigert_completeness`) and closes Hypothesis `(H3) taoNoThird` across the entire monomial + `Γ = {id, conj, T, †}` equivalence orbit of `S₆` (`h3_tao_orbit_no_third_mub`; general dimension-6 MUB existence across arbitrary Hadamard families remains open).
+- **Donald Knuth's Directed 3D Torus Hamiltonian Decomposition** ([`pure-math/proof/Knuth.lean`](pure-math/proof/Knuth.lean) + [`pure-math/c99/knuth_torus_cert.c`](pure-math/c99/knuth_torus_cert.c)): Complete `∀ m ≥ 2` necessary and sufficient theorem (`directed_torus_three_hamiltonian_cycles_iff : HasThreeHamiltonianCycles m ↔ 3 ≤ m`) resolving both odd `m ≥ 3` and previously-open even `m = 2k ≥ 4`, paired with the division-free 64-bit Lean M5 router `torusStep64`.
+- **Optimal Quartic Randomized-vs-Quantum Query Separation Core** ([`pure-math/proof/OpenAiQuarticQueryCore.lean`](pure-math/proof/OpenAiQuarticQueryCore.lean) + [`pure-math/c99/openai_quartic_query_cert.c`](pure-math/c99/openai_quartic_query_cert.c)): Proves all five discrete, algebraic, Walsh–Hadamard Forrelation, and finite-tree Markov/Bellman pillars with M5/M7 `UInt64` kernels (motivated by `openai/math` Family 284; continuous Hilbert-space amplitude amplification and Yao minimax boundaries stated explicitly).
+
+```sh
+# Tao S_6 MUB-6: Z[omega,v] exact algebra + Q24 5-torus interval sweep + 64-bit Lean SWAR kernel parity
+cc -std=c99 -pedantic-errors -Wall -Wextra -Werror -O2 pure-math/c99/tao_s6_mub_cert.c -o /tmp/tao_s6_mub_cert && /tmp/tao_s6_mub_cert
+
+# Knuth 3D Torus: exhaustive 1,679,616 m=2 refutation + division-free 64-bit Lean router (supports custom m, e.g. 50)
+cc -std=c99 -pedantic-errors -Wall -Wextra -Werror -O2 pure-math/c99/knuth_torus_cert.c -o /tmp/knuth_torus_cert && /tmp/knuth_torus_cert 50
+
+# Erdos #834, Ben Green #14 & #22, and Quartic Query Separation C99 certifiers
+cc -std=c99 -pedantic-errors -Wall -Wextra -Werror -O2 pure-math/c99/erdos834_hypergraph_cert.c -o /tmp/e834 && /tmp/e834
+cc -std=c99 -pedantic-errors -Wall -Wextra -Werror -O2 pure-math/c99/green14_vdw_cert.c -o /tmp/g14 && /tmp/g14
+cc -std=c99 -pedantic-errors -Wall -Wextra -Werror -O2 pure-math/c99/green22_sumprod_cert.c -o /tmp/g22 && /tmp/g22
+cc -std=c99 -pedantic-errors -Wall -Wextra -Werror -O2 pure-math/c99/openai_quartic_query_cert.c -o /tmp/oqq && /tmp/oqq
+```
+
+### 3. Compile & Replay a `#![no_std]` `#![forbid(unsafe_code)]` Safe Rust Kernel Against ISO C99
+
+```sh
+rustc --edition=2021 --crate-type=rlib --crate-name=ramp \
+  industrial-classic/pkg-00-starter-sample/src/rust/ramp.rs -o /tmp/libramp.rlib
+rustc --edition=2021 --extern ramp=/tmp/libramp.rlib \
+  industrial-classic/pkg-00-starter-sample/src/rust/check.rs -o /tmp/ramp_rust_check
+(cd industrial-classic/pkg-00-starter-sample && ./verify.sh)
+```
+
+---
+
+## Daily Ship Log (Berlin Solo Lab)
+
+- **`v0.25` · `2026-12-25` — Unified ISO C99 Verification Suite, `6` Diamond C99 Open-Problem Certifiers, MUB-6 `(H3)` & Knuth `∀ m ≥ 2` Closures & Gaming Pillar:**
+  - Unified all repository verifiers, `63` edition runners, `61` exact-integer oracles, Wasm builders, and hygiene guards in **pure ISO C99** (`63/63` `./verify.sh` exact match against unmodified `receipts/experiment.json`).
+  - Added **[pure-math/proof/TaoS6MubCore.lean](pure-math/proof/TaoS6MubCore.lean)** (`14` public root theorems, `1319` constants, `0` axioms in Lean 4.36.0 + 5-ISA verified `uint64_t` Kronecker SWAR kernel `kroneckerNonOrth64`) paired with **[pure-math/c99/tao_s6_mub_cert.c](pure-math/c99/tao_s6_mub_cert.c)**, closing **Hypothesis `(H3) taoNoThird`** (*OpenQuantumProblems/13*, `google-deepmind/formal-conjectures` `#6918`) **100% inside standalone Perfect Lean** across the full monomial + `Γ = {id, conj, T, †}` orbit of Terence Tao's `S₆`.
+  - Upgraded **[pure-math/proof/Knuth.lean](pure-math/proof/Knuth.lean)** (`8` public root theorems, `584` constants, `0` axioms) paired with **[pure-math/c99/knuth_torus_cert.c](pure-math/c99/knuth_torus_cert.c)** to the **complete necessary and sufficient classification** of Knuth's directed 3D torus `(ℤ / mℤ)³` Hamiltonian decomposition for **all `m ≥ 2`** (`HasThreeHamiltonianCycles m ↔ 3 ≤ m`, resolving all even `m = 2k ≥ 4`) with division-free 5-ISA `UInt64` router `torusStep64`, plus `100.0 / 100.0 SSS` ISO C99 companion certifiers for Erdős `#834` ([pure-math/c99/erdos834_hypergraph_cert.c](pure-math/c99/erdos834_hypergraph_cert.c)) and Ben Green `#14` & `#22` ([pure-math/c99/green14_vdw_cert.c](pure-math/c99/green14_vdw_cert.c), [pure-math/c99/green22_sumprod_cert.c](pure-math/c99/green22_sumprod_cert.c)).
+  - Added **[pure-math/proof/OpenAiQuarticQueryCore.lean](pure-math/proof/OpenAiQuarticQueryCore.lean)** (`21` public root theorems, `471` constants, `0` axioms) paired with **[pure-math/c99/openai_quartic_query_cert.c](pure-math/c99/openai_quartic_query_cert.c)**.
+  - Launched the **Gaming & Deterministic Simulation** pillar, **Open C99 & Lean Quest Board**, Gate 6 (`--elegance`) in [scripts/verify_zero_axiom.c](scripts/verify_zero_axiom.c), 100-point `.olean`/C99 scorers ([scripts/elegance_score.c](scripts/elegance_score.c) & [scripts/c99_gate_score.c](scripts/c99_gate_score.c)), pure-C99 pre-upload hygiene guard ([scripts/leak_guard.c](scripts/leak_guard.c)), and Git/SWHID priority notary ([scripts/priority_swhid.c](scripts/priority_swhid.c)).
+- **`v0.24` · `2026-12-24` — Standalone Pure Mathematics Shelf (`pure-math/`):**
+  - Published `26` standalone Perfect Lean crystals spanning Erdős problems (`#18` at `n=56`, `#834`, `#939` collective `gcd=1` at `r=7,8`, `#1033` `3n/2` counterexample), Ben Green's problems (`#14`, `#22`), Knuth's directed binary cube (`m=2`), and Equational Theories order-five laws & finite separation spectra.
+- **`v0.23` · `2026-12-23` — Initial Public Release (`63` Self-Verifying Congruent Proof Editions):**
+  - Shipped `30` Selected Mathematics editions, `30` Physics discrete conservation & stability editions, and `3` MIT-licensed Industrial Classic embedded C99 & Safe Rust components (`sha256-stream`, `starter-sample`, `wordguard`) alongside live interactive WebAssembly/WebGPU exhibits at [https://copull.ai](https://copull.ai).
+
+---
+
+## Four Core Pillars
+
+1. **Frontier & Classical Mathematics** ([selected/](selected/) + [pure-math/](pure-math/)): **62 distinct Perfect Lean 4.36.0 sources** by SHA-256 (`30` selected editions containing `34` distinct Lean files, plus `28` standalone pure-mathematics sources — `41` distinct hashes together with the [cross-reference table](pure-math/DUPLICATES.md)). Covers exact core theorems, sharp finite thresholds, and counterexamples across Erdős problems, Equational Theories, Ben Green's problems, Tao's `S₆` MUB-6 variety, Knuth's 3D torus decomposition, randomized-vs-quantum quartic query separation, kissing numbers, Shannon capacity of `C₇`, Lonely Runner, Feigenbaum/Lorenz dynamics, and IMO classics.
+2. **Physics-to-Lean Migration Initiative** ([physics/](physics/)): **30 discrete conservation and stability Congruent Proof crystals** (`Perfect Lean Class Trismegistus`), migrating classical and modern physics laws into Perfect Lean + freestanding ISO C99 — discrete energy/enstrophy decay, circulation and helicity, shock direction, shallow-water well-balancedness, heat diffusion, discrete Boltzmann H-theorem, Carnot bounds, symplectic Verlet/Kepler integrators, quaternion top kinematics, Yee-mesh Maxwell power, Snell refraction, and Toda lattices (`P01..P15` pair fixed-width `8`/`16`/`32`-bit overflow-guarded machine kernels with exact readback; `P16..P30` pair arbitrary-precision base-256 `Radix` byte-slice kernels with exact discrete conservation laws) — always with explicit discrete-vs-continuum scope boundaries.
+3. **Gaming & Deterministic Simulation**: Bit-exact, cross-platform integer physics and simulation building blocks engineered for zero-desync multiplayer lockstep, rollback/replay netcode, and versioned state snapshots in ISO C99, Safe Rust, WebAssembly (`.wasm`), and WGSL (`.wgsl`) — including fixed-point attitude rotations ([P18 quaternion top](physics/P18-lab-p18/)), area-preserving symplectic integrators ([P16 Verlet](physics/P16-lab-p16/), [P17 central forces](physics/P17-lab-p17/)), collision/interface impulse conservation ([P30 fluid–structure impulse](physics/P30-lab-p30/)), and bounded state-rate limiters ([starter sample](industrial-classic/pkg-00-starter-sample/)).
+4. **Industrial & Embedded Freestanding ISO C99 & Safe Rust** ([industrial-classic/](industrial-classic/)): **3 MIT-licensed, zero-allocation components** engineered for motor drives, microcontrollers (`AVR8` / `Cortex-M` / `RV32IM`), PLCs (`IEC 61131-3 ST`), RTL (`Verilog`), Safe Rust (`#![no_std]`, `#![forbid(unsafe_code)]`), and freestanding WebAssembly:
+   - [pkg-00-sha256-stream](industrial-classic/pkg-00-sha256-stream/) — split-invariant streaming SHA-256 (`104`-byte state, zero heap, C99 + AVR8 + Safe Rust).
+   - [pkg-00-starter-sample](industrial-classic/pkg-00-starter-sample/) — branchless one-count setpoint rate limiter with exact arrival-time Congruent Proof (C99 + Safe Rust + Verilog RTL + Wasm + PLC ST).
+   - [pkg-00-wordguard](industrial-classic/pkg-00-wordguard/) — 32-bit equality mask, selection, and verified zero-store erasure in recorded builds (C99 + Safe Rust + Wasm + PLC ST).
+
+---
+
+## Open Quest Board — Send Us Your Hardest C99 & Lean Challenges
+
+Stuck on an integer kernel, fixed-point motor/MCU control law, deterministic game-physics invariant, or finite mathematical/equational core you want proved in **Perfect Lean** or paired via **Congruent Proof** with zero-dependency **ISO C99** or **`#![forbid(unsafe_code)]` Safe Rust**?
+
+**Post a public challenge issue at:** https://github.com/copull-ai/proofs/issues
+
+### Submission & Intellectual Property Terms
+
+1. **Public Non-Confidential Specs Only:** Submit only public, non-confidential problem statements, mathematical formulations, or open-source links. Never post NDA-covered, proprietary, or third-party confidential code or secrets.
+2. **Published Output Licences:** Clean-room solutions published in this repository carry the explicit licence stated in their folder or `.license` sidecar (`MIT` for designated starter/industrial-classic C99 & Safe Rust utilities, or `LicenseRef-NatsukiYamaguchi-Academic-NC-1.0` for research crystals).
+3. **No Background IP Transfer & No Patent Grant:** Submitting a public quest grants permission to publish a clean-room formalization, counterexample, or C99/Rust kernel without transferring your background IP, and grants no express or implied licence under Copull's pending patent applications (*DPMA Patent Pending*).
+4. **Commercial Licensing & Custom Synthesis:** For confidential commercial synthesis, custom silicon/MCU verification, or commercial production licences beyond evaluation, contact `contact@copull.ai`.
+
+---
+
+## What Is Here
 
 | Collection | Contents | Terms |
 | --- | --- | --- |
-| [Pure mathematics](pure-math/README.md) | 26 additional standalone Lean sources | File-specific, 9 Apache-2.0 and 17 academic and non-commercial |
-| [Selected mathematics](selected/) | 30 editions with integer implementations | Academic and non-commercial evaluation, with additional choices on marked files |
-| [Physics](physics/) | 30 discrete models | Academic and non-commercial evaluation |
-| [Industrial classics](industrial-classic/) | 3 embedded examples | MIT |
+| [Pure mathematics](pure-math/README.md) | 28 standalone Perfect Lean 4.36.0 sources + 6 pure-integer ISO C99 certifiers | Academic and non-commercial evaluation (`LicenseRef-NatsukiYamaguchi-Academic-NC-1.0`) |
+| [Selected mathematics](selected/) | 30 Congruent Proof editions (34 distinct Lean sources) with C99 kernels & exact C99 oracles | Academic and non-commercial evaluation, with additional choices on marked sidecars |
+| [Physics](physics/) | 30 discrete conservation & stability Congruent Proof editions (30 distinct Lean sources) | Academic and non-commercial evaluation (`LicenseRef-NatsukiYamaguchi-Academic-NC-1.0`) |
+| [Industrial classics](industrial-classic/) | 3 embedded multi-target editions (3 distinct Lean sources; ISO C99, Safe Rust, RTL, Wasm) | MIT |
 
-The two mathematics collections contain **60 distinct Lean source files** by SHA-256.
-A file may contribute to more than one edition. The [cross-reference table](pure-math/DUPLICATES.md)
-points to the 13 already included in the selected editions.
+Across the repository there are **95 distinct Perfect Lean 4.36.0 source files** by SHA-256 (**62 distinct mathematics sources** across `pure-math/` + `selected/`, **30 physics sources**, and **3 industrial-classic sources**) and **63 self-verifying Congruent Proof editions**. Every verification tool, test harness, exact-integer oracle, manifest checker, Wasm builder, SWHID priority notary, and hygiene guard in [`scripts/`](scripts/) is written in ISO C99.
 
-Each of the 63 editions pairs one or more standalone Lean 4.36.0 sources with
-a C99 integer kernel, an independent calculation, test records and English, German and
-Japanese documentation. The additional pure mathematics files stand on their own.
-Each source has zero explicit imports. Our reproducible checks report no axiom dependencies
-for the named theorems. Lean's default environment is still used.
+---
 
-### Three starting points
-
-- [Law 17260](pure-math/proof/Law17260.lean) rules out all binary operations of sizes
-  2 through 5 for this identity and constructs an infinite tree model. These two results
-  leave larger finite sizes undecided by this file.
-- [Heat diffusion](physics/P11-lab-p11/) illustrates the difference between a discrete update
-  and a continuum model.
-- [One-count rate limiter](industrial-classic/pkg-00-starter-sample/) connects a step rule
-  to a fixed-width computation.
-
-## What you may use
-
-For `pure-math/` check the adjacent `.lean.license` of each file. The original Apache-2.0 notices
-remain in force. See the [attribution and licence notes](pure-math/README.md#licences-and-attribution).
-
-The three industrial samples use the standard MIT licence. Keep the copyright and permission
-notices in copies and substantial portions. MIT does not extend to other products. We grant no
-separate patent licence, including for inventions covered by pending applications.
-
-The selected and physics editions are free for non-commercial personal and academic research, teaching, replication
-and internal prototype evaluation. Commercial use beyond evaluation requires separate permission.
-Files marked with an OR expression in their sidecar may also be used under the indicated alternative.
-That choice applies to the individual file. See [LICENSE](LICENSE) for the scope of each grant.
-
-For the 63 editions, the `scope` field in `spec/sheet.json` describes local verification of a package.
-It adds no conditions to the licence. The relevant licence text is in `spec/LICENSE.txt`.
-
-## Verify
+## Verify Everything (ISO C99 & Lean 4.36.0)
 
 ```sh
-(cd selected/@11-lab-m11 && ./verify.sh)      # digest table and the bundled example
-python3 scripts/verify_zero_axiom.py --all     # needs Lean 4.36.0 on PATH
+# 1. Verify one Congruent Proof edition's manifest, metadata, C99 kernel, and exact oracle
+(cd selected/@11-lab-m11 && ./verify.sh)
+
+# 2. Run the ISO C99 repository hygiene guard
+cc -std=c99 -D_XOPEN_SOURCE=700 -O2 -Wall -Wextra -Werror scripts/leak_guard.c -o /tmp/leak_guard
+/tmp/leak_guard --self-test --root .
+
+# 3. Verify all file digests across the repository and pure-math/
 sha256sum --check --quiet SHA256SUMS
+(cd pure-math && sha256sum --check --quiet SHA256SUMS)
+sha256sum --check --quiet pure-math/selected.sha256
+
+# 4. Compile every Perfect Lean 4.36.0 source and verify zero axiom dependencies (+ --leanchecker & Gate 6 --elegance)
+cc -std=c99 -D_XOPEN_SOURCE=700 -O2 -Wall -Wextra -Werror scripts/verify_zero_axiom.c -o /tmp/verify_zero_axiom
+/tmp/verify_zero_axiom --leanchecker --strict-lexical --elegance pure-math
+/tmp/verify_zero_axiom --leanchecker --all
+
+# 5. Run the 100-point pure-C99 portability/safety gate & Lean .olean Elegance Scorer
+cc -std=c99 -D_XOPEN_SOURCE=700 -O2 -Wall -Wextra -Werror scripts/c99_gate_score.c -o /tmp/c99_gate_score
+/tmp/c99_gate_score --gate --issues-only scripts pure-math/c99 industrial-classic physics selected
+cc -std=c99 -D_XOPEN_SOURCE=700 -O2 -Wall -Wextra -Werror scripts/elegance_score.c -lm -o /tmp/elegance_score
+/tmp/elegance_score pure-math/proof/E1033.lean
 ```
 
-`verify.sh` checks every file of an edition against its manifest and replays the bundled integer
-experiment. The script under `scripts/` compiles each Lean original and reads the axioms of the
-theorems that its records name. The public script checks named declarations. It does not rerun the formal acceptance process. The 30 selected editions refer to previously checked
-originals. The 30 physics editions and three industrial samples carry formal review records.
+---
 
-See [LICENSE](LICENSE) and [the licence texts](LICENSES/), including the [Apache-2.0 text](pure-math/LICENSES/Apache-2.0.txt).
+## Licences and Terms of Use
 
-## What is and is not claimed
+- **`industrial-classic/`**, **`scripts/`**, **`.github/`**, and root metadata: **MIT** licence. Keep copyright and permission notices in copies and substantial portions. MIT does not extend to other shelves or products, and grants no separate patent licence (including for pending applications).
+- **`pure-math/`** (all Lean proofs & `pure-math/c99/` ISO C99 certifiers), **`selected/`**, **`physics/`**, and **`copull.ai` interactive `monuments/` exhibits**: Distributed under `LicenseRef-NatsukiYamaguchi-Academic-NC-1.0` — free for non-commercial personal and academic research, teaching, replication, and internal prototype evaluation. Commercial production use, product embedding, or third-party service deployment beyond evaluation requires a separate commercial licence (`contact@copull.ai`). No express or implied patent licence is granted. Marked files in `selected/` with an `OR` expression in their `.lean.license` sidecar may also be used under the listed non-commercial alternative.
+- See [LICENSE](LICENSE), [REUSE.toml](REUSE.toml), [SECURITY.md](SECURITY.md), and [LICENSES/](LICENSES/).
 
-- A theorem holds under the hypotheses written in its statement. Ranges of the machine words are part of the statement.
-- Comparisons across languages and instruction sets cover the recorded input sets; hardware timing is stated only where a record measures it.
-- The priority records (`spec/PRIORITY_CLAIM.json`) state what was proved and when the local receipt was written. External time stamps and deposits are added only after release.
+### How to Cite (`BibTeX` & `CITATION.cff`)
+
+Machine-readable citation metadata is provided in [CITATION.cff](CITATION.cff) (and per-edition `CITATION.cff` files). When citing a theorem or C99/Rust kernel, include the file path, fully qualified theorem name, and pinned SHA-256 digest:
+
+```bibtex
+@software{yamaguchi2026trismegistus,
+  author       = {Yamaguchi, Natsuki},
+  title        = {{Project Trismegistus: Perfect Lean 4.36.0 Congruent Proofs, Freestanding ISO C99, and Safe Rust}},
+  year         = {2026},
+  version      = {0.25},
+  url          = {https://copull.ai},
+  note         = {Repository: https://github.com/copull-ai/proofs}
+}
+```
+
+---
+
+## What Is and Is Not Claimed (Core-First Scope Honesty)
+
+- **Exact Hypotheses & Core Scope Only:** Every theorem holds strictly under the definitions, word widths, and range guards written in its Lean 4.36.0 statement. We solve exact mathematical and physical cores and state unproved general cases openly — never conflating a specific parameter case, discrete invariant, or isolated-matrix variety with an unsettled general conjecture (for example, `TaoS6MubCore.lean` closes Hypothesis `(H3) taoNoThird` for the full monomial-`Γ` equivalence orbit of Tao's `S₆`, while general dimension-6 MUB existence across arbitrary Hadamard families remains open).
+- **Finite & Cross-Target Checks:** Cross-language and instruction-set receipts cover the recorded input sets; physical hardware timing is stated only where a measurement record explicitly measures it. Compiler and silicon behavior outside the verified instruction-set harnesses remain separate verification steps.
+- **Priority Records:** `spec/PRIORITY_CLAIM.json` records what was proved and when local receipts were written.
+
+---
 
 ## Editions
 
-These hashes identify the corresponding distribution archives. Use the root `SHA256SUMS` to check this Git tree. Titles indicate topics. For exact hypotheses and results, consult the Lean statements and the scope records.
+The three `industrial-classic` digests below match the ISO C99 & Safe Rust MIT distribution ZIP archives hosted at https://copull.ai/#downloads; the remaining 60 rows record the initial `v0.23` edition archive identifiers. Use root [SHA256SUMS](SHA256SUMS) and each edition's `receipts/SHA256SUMS` to verify every file in this Git tree, and consult each edition's Lean statements and `proof/scope.json` for exact hypotheses and scope.
 
 | Folder | Title | SHA-256 of the archive |
 | --- | --- | --- |
-| `industrial-classic/pkg-00-sha256-stream` | One digest, any split. | `c54e516c6ef5baed5be7c81b0d6026e0cd2fdbfd0b12a7a8ee135dad2c262b56` |
-| `industrial-classic/pkg-00-starter-sample` | One-count rate limiter | `7315177882a65555702cf5c7b9320a9fe76af9e3d69effd468f6c0f4380c0fed` |
-| `industrial-classic/pkg-00-wordguard` | 32-bit match, select and clear | `402b3f862174329bef9a32f7186dd3e3d65ffd771a2ce9ebd053b07150d1eb78` |
+| `industrial-classic/pkg-00-sha256-stream` | One digest, any split. | `56b44f47e8410393bb909bb50c0ff6560118cd3fe15cebb6ea3f591fa5b098bc` |
+| `industrial-classic/pkg-00-starter-sample` | One-count rate limiter | `5b2e68a3058b4530fbdfb55f232acb3acde4eeaf81ec998b9b0d5fa19ea329e9` |
+| `industrial-classic/pkg-00-wordguard` | 32-bit match, select and clear | `167a994a514907c203df0e36cfc9d341620cc60fd3c42d73ac01adb3d2c2b9fe` |
 | `physics/P01-lab-p01` | Energy loss in a two-mode shear | `da2eed6f69b0a3a21fb5bf33a8fc5d694597f7472c18a04f45e685b0c89f5326` |
 | `physics/P02-lab-p02` | Circulation and helicity on two loops | `0eecc1dbadf99602ac76242c70afff85767e192a1f7cf4cbf84b609177a2b1f8` |
 | `physics/P03-lab-p03` | A divergence-free projection on a triangle | `9a5715ec1cb6f0e03343025e0cebfbff39ccddd237635f34ed2d0dd351f41276` |
@@ -132,7 +366,7 @@ These hashes identify the corresponding distribution archives. Use the root `SHA
 | `selected/@14-lab-m14` | Ben Green #14 · W(3,6) = 32 | `512b55222caa91fab4ac0995a09cf6abb55af61e82d9e632a6058f9eecc73791` |
 | `selected/@15-lab-m15` | MathOverflow #75792 · ‖3ⁿ‖ = 3n | `c8dbd2000841ffc2cf42b236af1106af951c8df8cba12eb04fa7f8abd0efc894` |
 | `selected/@16-lab-m16` | Lonely Runner · k = 6 | `47155b9028fe4aae8f6c669af3ab74c6289872ce5acc564b28d8775bddddc99d` |
-| `selected/@17-lab-m17` | Hadwiger–Nelson · χ ≥ 5  /  Lonely Runner · k = 5 | `f2aa25a6205ce20355aa357e5468330f3bab0b608449216ab61cc8bf4a2e703d` |
+| `selected/@17-lab-m17` | Lonely Runner · k = 5 (Doubled-Step Subtraction Test) | `f2aa25a6205ce20355aa357e5468330f3bab0b608449216ab61cc8bf4a2e703d` |
 | `selected/@18-lab-m18` | Musin · Kissing numbers 12, 24 | `edbc71dd9d7a9c6953d6cc9428c2d8273251567a6b47fb73519e5136fdb9de96` |
 | `selected/@19-lab-m19` | Shannon capacity · C₇ | `8896772206301b4f9e24eca8f3f7b51618d4d6fe02a72318720905659dc0ace0` |
 | `selected/@20-lab-m20` | Feigenbaum · Universality | `58a895c84367581776908763740184cc84820d2d9e715e4f9baaa77d082d42ee` |

@@ -1,5 +1,6 @@
 /* SPDX-License-Identifier: MIT */
-/* Copyright (c) 2026 Natsuki Yamaguchi */
+/* Copyright (c) 2026 Natsuki Yamaguchi | https://copull.ai */
+/* Repository & Zero-Axiom Lean 4.36.0 Proofs: https://github.com/copull-ai/proofs */
 #include "sha256.h"
 
 /* One stream per module instance. The caller only writes the staging region

@@ -12,15 +12,15 @@
         "src/cpp20/wordguardblock.cpp": "5d51edaeee79ccdc134b8428cbc9a5dc06bd91ef8ee4123681983d70ed9fc34e",
         "src/plc/check.c": "aa713b7c6f8e7dee156ed26052971349e78ba47ec77652052f7a977d686697ae",
         "src/plc/wordguard.st": "95948868004fedcebe896bed306d55513a709f7371e5a93cdcad0044db9acd00",
-        "src/recheck.py": "405f0fb70ec2946f1438c0d9b3f2803f4723035d9ab8fec171d44e4a41954201",
+        "src/recheck.c": "c69c41f45f4dab44b1af64dc89599d2dbdd63dd6fbb1b899c9bb9ff479939ab1",
         "src/rtl/check.v": "af5ae321cb8e05567c8485dcf2df3f62f50c4ba2fe14225b5d020a067c8f8280",
         "src/rtl/miter.v": "49b0a195afb2fdaf50e7595ae92b7dc8633798078b8995788f196342af2442a7",
         "src/rtl/wordguard.v": "7b80b9dc5edfd0b5558738348991082c8d2f1ed5638de5f03ec4fd3c60a13b39",
         "src/rust/check.rs": "3517d681abb6e8a33c0d38a18451af87de17c82714fa2b70d4b2fa43086a1208",
         "src/rust/wordguard.rs": "d0aef04ed8cb86c7de025348afcc9c0a13451a7577dc5a496dce723b9ec9c415",
-        "src/stores.py": "696d65d97b85123cd86ceef103b799e96a54a1e9423373676719d01589c8c9e6",
-        "src/test.py": "aa30c383f8d5dce1f1a95335143124cd472e5bd3fb64ac0a6960ea6a6f9d728a",
-        "src/wasm/build.py": "01c4092d75c12f8c4b14091aed63d7ff79f6a29d0c05428be0d190b390c81f88",
+        "src/stores.c": "d279e015311185565db7aba4b2045cbb94208cc3d2305ae6b9bee455bc1b1403",
+        "src/test.c": "aa3a9b09bfb3a39d473f970cc6d53aa7d96babd42ec4a70ecdb927f1a036fb50",
+        "src/wasm/build.c": "a3ee1014035d41c0f915db25ba311452e384c8dec610feb1a363db8611d43713",
         "src/wasm/check.mjs": "606026ceb2b41a00beb4bf0208165b9cd1782148fb207a07b5cb77480a2ebe49",
         "src/wasm/wordguard.mjs": "fbf0b08ace93c1ffbca098f4e392abb27e57f64969736e8360fb42e8a91075a5",
         "src/wasm/wordguard.wasm": "ccc64089fbf20b3f778c847323f9027532289316ebf5189f9720478b28f69555"
@@ -80,7 +80,7 @@
       "accepted": false,
       "basis": {
         "receipts/avr.json": "d8008a97beeb9de26a907dcec1ce972a28772265804aae5befcd852cec97fe5b",
-        "spec/manual_EN.md": "38b4c224de3dfc5c7074fc83082b27449b999c3d57a2a3f21665db71cceba1e9"
+        "spec/manual_EN.md": "69cac57b2a31922c15b72d83eba9c1e6b1d475560d8196501a51d9c97bbd42c5"
       },
       "cases": 0,
       "id": "physical-latency",

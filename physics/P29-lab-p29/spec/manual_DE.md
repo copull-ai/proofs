@@ -6,7 +6,7 @@ Zwei Matrixfaktoren vertauschen und das charakteristische Polynom durch die neue
 
 Setze vorwärts A=x+u und C=xy+Av. Ersetze die fünf Zähler zum Nenner D durch (A²C,C²,Axyz,Cyu,A²zv) und den Nenner durch ACD.
 
-Im entpackten Ordner unter Linux mit Python ab 3.11 und einem C99-Compiler ./verify.sh starten. Der Lauf prüft gespeicherte Fälle und weitere Grenzwerte. Hierfür wird Lean nicht benötigt.
+Im entpackten Ordner auf einem POSIX-System mit einem ISO-C99-Compiler ./verify.sh starten (kein Python erforderlich). Der Lauf prüft gespeicherte Fälle und weitere Grenzwerte. Hierfür wird Lean nicht benötigt.
 
 ## Rechenbeispiel
 

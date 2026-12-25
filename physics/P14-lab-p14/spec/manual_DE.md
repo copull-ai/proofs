@@ -6,7 +6,7 @@ Bei zentralen Differenzen unterscheiden sich die Grenzen für beschränkte Fouri
 
 Ordne x,y,z in Strömungsrichtung. Ziehe 2dy+vz vom Ergebnis (d+v)x+qy+dz von sumWord in einem breiteren vorzeichenbehafteten Typ ab. Teile durch q.
 
-Im entpackten Ordner unter Linux mit Python ab 3.11 und einem C99-Compiler ./verify.sh starten. Der Lauf prüft gespeicherte Fälle und weitere Grenzwerte. Hierfür wird Lean nicht benötigt.
+Im entpackten Ordner auf einem POSIX-System mit einem ISO-C99-Compiler ./verify.sh starten (kein Python erforderlich). Der Lauf prüft gespeicherte Fälle und weitere Grenzwerte. Hierfür wird Lean nicht benötigt.
 
 ## Rechenbeispiel
 

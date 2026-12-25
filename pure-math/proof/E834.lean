@@ -2,8 +2,14 @@ set_option genInjectivity false
 set_option genSizeOf false
 set_option genCtorIdx false
 set_option autoImplicit false
-set_option maxHeartbeats 4000000
-set_option maxRecDepth 8192
+
+/-
+Copyright (c) 2026 Natsuki Yamaguchi
+Canonical website: https://copull.ai
+Canonical repository: https://github.com/copull-ai/proofs
+SPDX-License-Identifier: LicenseRef-NatsukiYamaguchi-Academic-NC-1.0
+No license or right, express, implied, or by estoppel, is granted under any patent or pending patent application.
+-/
 
 /-! Erdős 834(ii). The edges are the nine-vertex construction in Appendix A
 of R. Li, arXiv 2512.24850. Vertices form the low nine bits of a natural
@@ -38,13 +44,6 @@ def properThree (es : List Nat) (a b : Nat) : Bool :=
 def degree (es : List Nat) (i : Nat) := (es.filter (fun e => marked e i)).length
 
 end CriticalTriples
-
-set_option genInjectivity false
-set_option genSizeOf false
-set_option genCtorIdx false
-set_option autoImplicit false
-set_option maxHeartbeats 4000000
-set_option maxRecDepth 8192
 
 namespace CriticalTriples
 

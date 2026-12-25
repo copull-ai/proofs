@@ -58,3 +58,6 @@ excluded by law, in particular liability for intent, gross negligence, fraud,
 injury to life, body or health, and statutory product liability. Where German
 law on gifts applies, sections 521, 523 and 524 of the German Civil Code
 (BGB) remain applicable.
+
+Canonical Website: https://copull.ai
+Canonical Repository: https://github.com/copull-ai/proofs

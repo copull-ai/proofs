@@ -6,7 +6,7 @@ Vertausche die beiden Mengen und prüfe übertragbare Menge und Ordnungsbit.
 
 Nutze die Funktionen aus Blatt 4 und kehre Reihenfolge und Richtung um.
 
-Im entpackten Ordner unter Linux mit Python ab 3.11 und einem C99-Compiler ./verify.sh starten. Die Zahl nach u ist die vorzeichenlose Bitbreite.
+Im entpackten Ordner auf einem POSIX-System mit einem ISO-C99-Compiler ./verify.sh starten (kein Python erforderlich). Die Zahl nach u ist die vorzeichenlose Bitbreite.
 
 ## Handrechnung
 

@@ -14,7 +14,7 @@
     "Unoptimized generated C can exceed the reference size budget. Its resource limits are not asserted here."
   ],
   "exhaustive_per_entry": true,
-  "implementation_sha256": "b6fcbd260bba7250e89fcc741cfc08c032f4936328b2f44f1aa009a97725fbc9",
+  "implementation_sha256": "4d48d8dbea563dec122e99db80be3c2361e37887abb810552f3c20fca27bf469",
   "joint_routes": 4,
   "module_declarations": 83,
   "oracle_sha256": "0a23e9532440e511c6fd5c56b067b7a504e1e5d9f0a7bc60a457f99f7fa052f3",

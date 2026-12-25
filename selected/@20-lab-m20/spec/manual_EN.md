@@ -6,7 +6,7 @@ Change scale by a factor of 128 over 225 and recover the smallest covering integ
 
 Multiply the output by 225 and check that one less would fall short.
 
-Run ./verify.sh in the extracted directory on Linux with Python 3.11 or later and a C99 compiler. The number after u gives the unsigned bit width.
+Run ./verify.sh in the extracted directory on a POSIX host with an ISO C99 compiler (zero Python required). The number after u gives the unsigned bit width.
 
 ## By hand
 

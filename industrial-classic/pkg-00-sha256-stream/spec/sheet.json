@@ -30,7 +30,7 @@
       "src/cpp20/sha256.hpp"
     ],
     "oracle": [
-      "src/test.py",
+      "src/test.c",
       "src/check/cycles.v",
       "src/check/cycles_st.c",
       "src/check/host.c",
@@ -47,7 +47,7 @@
       "src/rust/sha256.rs"
     ],
     "wasm": [
-      "src/wasm/build.py",
+      "src/wasm/build.c",
       "src/wasm/sha256.wasm",
       "src/wasm/sha256.wgsl",
       "src/wasm/wasm_bridge.c"

@@ -2,17 +2,17 @@ set_option genInjectivity false
 set_option genSizeOf false
 set_option genCtorIdx false
 set_option autoImplicit false
-set_option maxHeartbeats 4000000
-set_option maxRecDepth 8192
 
-/-!
-A finite mixed van der Waerden lower bound.
+/-
+Copyright (c) 2026 Natsuki Yamaguchi
+Canonical website: https://copull.ai
+Canonical repository: https://github.com/copull-ai/proofs
+SPDX-License-Identifier: LicenseRef-NatsukiYamaguchi-Academic-NC-1.0
+No license or right, express, implied, or by estoppel, is granted under any patent or pending patent application.
 
-The colouring is explicit. Check red progressions by their first two red
-positions. For blue, each difference d has two small lists of offsets.
-They exhibit a red term in the first window of each residue class and in
-every full window immediately following a red term. Sliding a window by d
-then proves it for every start. The offset tables need not be trusted.
+Finite mixed van der Waerden lower bounds W(3, k) > N.
+Each colouring is given by its sorted red list in [0, N); red 3-AP avoidance is
+checked by two-pointer merge and blue k-AP avoidance by residue-class gap scans.
 -/
 
 namespace MixedCertificate
@@ -20,141 +20,6 @@ namespace MixedCertificate
 def Mono (c : Nat → Bool) (b : Bool) (k n : Nat) : Prop :=
   ∃ a d, 0 < d ∧ a + (k-1)*d < n ∧ ∀ i, i < k → c (a+i*d) = b
 
-def scan (p : Nat → Bool) : Nat → Bool
-  | 0 => true
-  | n+1 => p n && scan p n
-
-theorem both {x y : Bool} (e : (x && y) = true) : x = true ∧ y = true := by
-  cases x <;> cases y <;> first | exact ⟨rfl,rfl⟩ | exact Bool.noConfusion e
-
-theorem scanned (p : Nat → Bool) : ∀ n, scan p n = true → ∀ i, i < n → p i = true
-  | 0, _, i, h => False.elim (Nat.not_lt_zero i h)
-  | n+1, e, i, h => by
-    unfold scan at e
-    have z := both e
-    cases Nat.eq_or_lt_of_le (Nat.le_of_lt_succ h) with
-    | inl t => exact t.symm ▸ z.1
-    | inr t => exact scanned p n z.2 i t
-
-def position (code i : Nat) : Nat := Nat.shiftRight code (11*i) % 2048
-
-def shade (bits i : Nat) : Bool := Nat.beq (Nat.shiftRight bits i % 2) 1
-
-def address (table i : Nat) : Nat := Nat.shiftRight table (8*i) % 256
-
-def hint (code i : Nat) : Nat := Nat.shiftRight code (6*i) % 64
-
-def indexOK (n m : Nat) (c : Nat → Bool) (x slot : Nat → Nat) : Bool :=
-  scan (fun i => if c i then decide (slot i < m) && decide (x (slot i) = i) else true) n
-
-def pairOK (m : Nat) (c : Nat → Bool) (x : Nat → Nat) : Bool :=
-  scan (fun i => scan (fun j =>
-    if x i < x j then decide (c (x j + (x j - x i)) = false) else true) m) m
-
-def touch (n k d : Nat) (c : Nat → Bool) (a i : Nat) : Bool :=
-  if a + (k-1)*d < n then decide (i < k) && c (a+i*d) else true
-
-def rowOK (n m k d : Nat) (c : Nat → Bool) (x : Nat → Nat) (code : Nat) : Bool :=
-  scan (fun j => touch n k d c j (hint code j)) d &&
-  scan (fun j => touch n k d c (x j + d) (hint code (d+j))) m
-
-def tableOK (n m k b : Nat) (c : Nat → Bool) (x codes : Nat → Nat) : Bool :=
-  scan (fun i => rowOK n m k (i+1) c x (codes i)) b
-
-theorem locate {n m : Nat} {c : Nat → Bool} {x slot : Nat → Nat}
-    (h : indexOK n m c x slot = true) {i : Nat} (hi : i < n) (r : c i = true) :
-    ∃ j, j < m ∧ x j = i := by
-  have t := scanned _ _ h i hi
-  change (if c i then decide (slot i < m) && decide (x (slot i) = i) else true) = true at t
-  rw [r, ite_eq_left rfl] at t
-  exact ⟨slot i, of_decide_eq_true (both t).1, of_decide_eq_true (both t).2⟩
-
-theorem dropRight (t : Nat) : ∀ u, t+u-u=t
-  | 0 => rfl
-  | u+1 => (Nat.succ_sub_succ (t+u) u).trans (dropRight t u)
-
-theorem redSafe {n m : Nat} {c : Nat → Bool} {x slot : Nat → Nat}
-    (hi : indexOK n m c x slot = true) (hp : pairOK m c x = true)
-    (a d : Nat) (hd : 0 < d) (e : a + 2*d < n) (f : c a = true) (g : c (a+d) = true) :
-    c (a+2*d) = false := by
-  have ex : a+2*d = a+d+d := by rw [Nat.two_mul, Nat.add_assoc]
-  rw [ex] at e
-  have h := Nat.lt_of_le_of_lt (Nat.le_add_right (a+d) d) e
-  obtain ⟨i,u,v⟩ := locate hi (Nat.lt_of_le_of_lt (Nat.le_add_right a d) h) f
-  obtain ⟨j,r,s⟩ := locate hi h g
-  have z := scanned _ _ (scanned _ _ hp i u) j r
-  change (if x i < x j then decide (c (x j + (x j - x i)) = false) else true) = true at z
-  rw [v,s,ite_eq_left (Nat.lt_add_of_pos_right hd)] at z
-  have sub : a+d-a = d := by rw [Nat.add_comm a d]; exact dropRight d a
-  rw [ex]
-  rw [sub] at z
-  exact of_decide_eq_true z
-
-def Hit (k d : Nat) (c : Nat → Bool) (a : Nat) : Prop := ∃ i, i < k ∧ c (a+i*d) = true
-
-theorem touched {n k d a i : Nat} {c : Nat → Bool}
-    (h : touch n k d c a i = true) (e : a + (k-1)*d < n) : Hit k d c a := by
-  unfold touch at h
-  rw [ite_eq_left e] at h
-  exact ⟨i, of_decide_eq_true (both h).1, (both h).2⟩
-
-/-- All full windows are hit. Fuel is a structural bound on the starting index. -/
-theorem hitAll {n m k d : Nat} {c : Nat → Bool} {x slot : Nat → Nat} {code : Nat}
-    (hi : indexOK n m c x slot = true) (hr : rowOK n m k d c x code = true)
-    (hd : 0 < d) (fuel a : Nat) (ha : a < fuel) (e : a + (k-1)*d < n) : Hit k d c a := by
-  induction fuel generalizing a with
-  | zero => exact False.elim (Nat.not_lt_zero a ha)
-  | succ fuel ih =>
-    cases Nat.lt_or_ge a d with
-    | inl h => exact touched (scanned _ _ (both hr).1 a h) e
-    | inr h =>
-      have back : a-d+d=a := refill h
-      have small : a-d < a := by
-        have q : a-d < a-d+d := Nat.lt_add_of_pos_right hd
-        rw [back] at q
-        exact q
-      have p := ih (a-d) (Nat.lt_of_lt_of_le small (Nat.le_of_lt_succ ha))
-        (Nat.lt_of_le_of_lt (Nat.add_le_add_right (Nat.le_of_lt small) _) e)
-      obtain ⟨j,r,s⟩ := p
-      cases j with
-      | zero =>
-        rw [Nat.zero_mul, Nat.add_zero] at s
-        have r0 := Nat.lt_of_le_of_lt (Nat.le_add_right a ((k-1)*d)) e
-        obtain ⟨l,u,v⟩ := locate hi (Nat.lt_trans small r0) s
-        have q := scanned _ _ (both hr).2 l u
-        change touch n k d c (x l + d) (hint code (d+l)) = true at q
-        rw [v,back] at q
-        exact touched q e
-      | succ j =>
-        rw [Nat.succ_mul, Nat.add_comm (j*d) d, ← Nat.add_assoc, back] at s
-        exact ⟨j, Nat.lt_of_succ_lt r, s⟩
-where
-  refill {a b : Nat} (h : b ≤ a) : a - b + b = a := by
-    induction b generalizing a with
-    | zero => rfl
-    | succ b ih =>
-      cases a with
-      | zero => exact False.elim (Nat.not_lt_zero b h)
-      | succ a =>
-        rw [Nat.succ_sub_succ, Nat.add_succ]
-        exact congrArg Nat.succ (ih (Nat.le_of_succ_le_succ h))
-
-theorem longSafe {n m k b : Nat} {c : Nat → Bool} {x slot codes : Nat → Nat}
-    (hi : indexOK n m c x slot = true) (ht : tableOK n m k b c x codes = true)
-    (bound : n ≤ (k-1)*(b+1)) (a d : Nat) (hd : 0 < d) (e : a + (k-1)*d < n) :
-    Hit k d c a := by
-  have hd' : d < b+1 := Nat.lt_of_not_ge fun h =>
-    (Nat.not_lt_of_ge (Nat.le_trans bound
-      (Nat.le_trans (Nat.mul_le_mul_left (k-1) h) (Nat.le_add_left _ a)))) e
-  cases d with
-  | zero => exact False.elim (Nat.not_lt_zero 0 hd)
-  | succ j =>
-    have r := scanned _ _ ht j (Nat.lt_of_succ_lt_succ hd')
-    exact hitAll hi r hd (a+1) a (Nat.lt_succ_self a) e
-end MixedCertificate
-namespace MixedCertificate
-
-/-- Equivalent one-based question, used for the finite coloring certificate. -/
 def GoodColouring (N k : Nat) (c : Nat → Bool) : Prop :=
   (∀ a d, 1 ≤ a → 1 ≤ d → a + 2 * d ≤ N →
       ¬ (c a = true ∧ c (a + d) = true ∧ c (a + 2 * d) = true)) ∧
@@ -162,481 +27,329 @@ def GoodColouring (N k : Nat) (c : Nat → Bool) : Prop :=
 
 def translated (c : Nat → Bool) (x : Nat) : Bool := c (x-1)
 
-theorem translateGood {n m k b : Nat} {c : Nat → Bool} {x slot codes : Nat → Nat}
-    (hi : indexOK n m c x slot = true) (hp : pairOK m c x = true)
-    (ht : tableOK n m k b c x codes = true) (bound : n ≤ (k-1)*(b+1)) :
-    GoodColouring n k (translated c) := by
-  constructor
-  · intro a d ha hd e f
-    cases a with
-    | zero => exact Nat.not_lt_zero 0 ha
-    | succ a =>
-      rw [Nat.succ_add] at e
-      obtain ⟨f,g,j⟩ := f
-      unfold translated at f g j
-      rw [Nat.succ_add] at g j
-      exact Bool.noConfusion (j.symm.trans (redSafe hi hp a d hd e f g))
-  · intro a d ha hd e f
-    cases a with
-    | zero => exact Nat.not_lt_zero 0 ha
-    | succ a =>
-      rw [Nat.succ_add] at e
-      obtain ⟨i,u,v⟩ := longSafe hi ht bound a d hd e
-      have j := f i u
-      unfold translated at j
-      rw [Nat.succ_add] at j
-      exact Bool.noConfusion (j.symm.trans v)
+private theorem both {x y : Bool} (e : (x && y) = true) : x = true ∧ y = true := by
+  cases x with | false => exact False.elim (Bool.noConfusion e) | true => exact ⟨rfl, e⟩
 
-theorem lowerBound {n m k b : Nat} {c : Nat → Bool} {x slot codes : Nat → Nat}
-    (hi : indexOK n m c x slot = true) (hp : pairOK m c x = true)
-    (ht : tableOK n m k b c x codes = true) (bound : n ≤ (k-1)*(b+1))
-    (p : Nat) (h : ∀ c, Mono c true 3 p ∨ Mono c false k p) : n+1 ≤ p := by
-  apply Nat.lt_of_not_ge
-  intro small
-  cases h c with
+private theorem either {x y : Bool} (e : (x || y) = true) : x = true ∨ y = true := by
+  cases x with | false => exact Or.inr e | true => exact Or.inl rfl
+
+private theorem lt_of_ble_false : ∀ {a b : Nat}, Nat.ble a b = false → b < a
+  | 0, _, h => False.elim (Bool.noConfusion h)
+  | a + 1, 0, _ => Nat.succ_pos a
+  | _ + 1, _ + 1, h => Nat.succ_lt_succ (lt_of_ble_false h)
+
+private theorem dropRight (t : Nat) : ∀ u, t + u - u = t
+  | 0 => rfl | u + 1 => (Nat.succ_sub_succ (t + u) u).trans (dropRight t u)
+
+private theorem addM (a b : Nat) : ∀ c, (a + b) * c = a * c + b * c
+  | 0 => rfl
+  | c + 1 => by rw [Nat.mul_succ, Nat.mul_succ, Nat.mul_succ, addM a b c, Nat.add_assoc, Nat.add_left_comm (b * c) a b, ← Nat.add_assoc]
+
+private theorem cancelLeft : ∀ {a b c : Nat}, a + b ≤ a + c → b ≤ c
+  | 0, _, _, h => by rw [Nat.zero_add, Nat.zero_add] at h; exact h
+  | _ + 1, _, _, h => by rw [Nat.succ_add, Nat.succ_add] at h; exact cancelLeft (Nat.le_of_succ_le_succ h)
+
+private theorem mulCancelRight {a b d : Nat} (hd : 0 < d) (h : a * d ≤ b * d) : a ≤ b :=
+  Nat.le_of_not_gt fun hlt => Nat.not_lt_of_ge h (by
+    have h1 : (b + 1) * d ≤ a * d := Nat.mul_le_mul_right d hlt
+    have h2 : b * d < b * d + d := Nat.lt_add_of_pos_right hd
+    rw [← Nat.succ_mul] at h2; exact Nat.lt_of_lt_of_le h2 h1)
+
+private theorem subAdd {a b : Nat} (h : b ≤ a) : b + (a - b) = a := by
+  induction b generalizing a with
+  | zero => rw [Nat.zero_add]; rfl
+  | succ b ih => cases a with
+    | zero => exact False.elim (Nat.not_lt_zero b h)
+    | succ a => rw [Nat.succ_sub_succ, Nat.succ_add]; exact congrArg Nat.succ (ih (Nat.le_of_succ_le_succ h))
+
+private theorem exists_qr (d : Nat) (hd : 0 < d) : ∀ a, ∃ q t, q < d ∧ q + t * d = a
+  | 0 => ⟨0, 0, hd, by rw [Nat.zero_mul, Nat.add_zero]⟩
+  | a + 1 => by
+    obtain ⟨q, t, hq, heq⟩ := exists_qr d hd a
+    cases Nat.eq_or_lt_of_le (Nat.succ_le_of_lt hq) with
+    | inl h =>
+      refine ⟨0, t + 1, hd, ?_⟩
+      have h1 : 0 + (t + 1) * d = d + t * d := by rw [Nat.zero_add, Nat.succ_mul, Nat.add_comm]
+      have h2 : d + t * d = (q + t * d) + 1 := by rw [← h, Nat.succ_add]
+      exact h1.trans (h2.trans (congrArg Nat.succ heq))
+    | inr h => exact ⟨q + 1, t, h, by rw [Nat.succ_add, heq]⟩
+
+def memList (rs : List Nat) (x : Nat) : Bool :=
+  match rs with | [] => false | r :: rest => Nat.beq x r || memList rest x
+
+private theorem beq_self : ∀ n : Nat, Nat.beq n n = true
+  | 0 => rfl | n + 1 => beq_self n
+
+private theorem memList_true_iff {x : Nat} : ∀ {rs : List Nat}, memList rs x = true ↔ x ∈ rs
+  | [] => ⟨fun h => False.elim (Bool.noConfusion h), fun h => nomatch h⟩
+  | r :: rest => ⟨fun h => by
+      unfold memList at h; cases hb : Nat.beq x r
+      · rw [hb, Bool.false_or] at h; exact List.Mem.tail r ((memList_true_iff (rs := rest)).mp h)
+      · rw [Nat.eq_of_beq_eq_true hb]; exact List.Mem.head rest,
+    fun h => by unfold memList; cases h with
+      | head => rw [beq_self x]; rfl | tail _ h' => rw [(memList_true_iff (rs := rest)).mpr h', Bool.or_true]⟩
+
+private theorem mem_cons_cases {x y : Nat} {ys : List Nat} (h : x ∈ y :: ys) : x = y ∨ x ∈ ys := by
+  cases h with | head => exact Or.inl rfl | tail _ h' => exact Or.inr h'
+
+def isSorted : List Nat → Bool
+  | [] => true
+  | a :: rest => match rest with | [] => true | b :: _ => Nat.ble (a + 1) b && isSorted rest
+
+private theorem sorted_tail {a : Nat} {rest : List Nat} (h : isSorted (a :: rest) = true) : isSorted rest = true := by
+  cases rest with | nil => rfl | cons _ _ => exact (both h).2
+
+private theorem sorted_lt {a : Nat} : ∀ {rest : List Nat}, isSorted (a :: rest) = true → ∀ {x : Nat}, x ∈ rest → a < x
+  | [], _, _, hx => nomatch hx
+  | _ :: _, hs, _, hx => by
+    have ⟨hab, hrest⟩ := both hs; have hlt := Nat.le_of_ble_eq_true hab
+    cases hx with | head => exact hlt | tail _ hx' => exact Nat.lt_trans hlt (sorted_lt hrest hx')
+
+def advance (t : Nat) : List Nat → Option (List Nat)
+  | [] => some []
+  | c :: cs => match Nat.ble c t with
+    | true => match Nat.ble t c with | true => none | false => advance t cs
+    | false => some (c :: cs)
+
+private theorem advance_sound {t : Nat} : ∀ {cs cs' : List Nat}, isSorted cs = true → advance t cs = some cs' →
+    t ∉ cs ∧ isSorted cs' = true ∧ (∀ x, x ∈ cs → t < x → x ∈ cs')
+  | [], _, _, he => by cases he; exact ⟨(fun h => nomatch h), rfl, (fun _ h _ => nomatch h)⟩
+  | c :: cs, _, hs, he => by
+    unfold advance at he; cases h1 : Nat.ble c t
+    · rw [h1] at he; dsimp only at he; cases he; have htc := lt_of_ble_false h1
+      refine ⟨fun hm => ?_, hs, fun _ hx _ => hx⟩
+      cases hm with | head => exact Nat.lt_irrefl t htc | tail _ hm' => exact Nat.lt_irrefl t (Nat.lt_trans htc (sorted_lt hs hm'))
+    · rw [h1] at he; dsimp only at he; cases h2 : Nat.ble t c
+      · rw [h2] at he; dsimp only at he; have hct := lt_of_ble_false h2
+        have ⟨hnot, hs', hcov⟩ := advance_sound (sorted_tail hs) he
+        refine ⟨fun hm => ?_, hs', fun x hx htx => ?_⟩
+        · cases hm with | head => exact Nat.lt_irrefl t hct | tail _ hm' => exact hnot hm'
+        · cases hx with | head => exact False.elim (Nat.lt_irrefl t (Nat.lt_trans htx hct)) | tail _ hx' => exact hcov x hx' htx
+      · rw [h2] at he; dsimp only at he; nomatch he
+
+def checkFrom (a : Nat) : List Nat → List Nat → Bool
+  | [], _ => true
+  | b :: bs, cs => match advance (b + (b - a)) cs with | none => false | some cs' => checkFrom a bs cs'
+
+private theorem checkFrom_sound {a : Nat} {orig : List Nat} :
+    ∀ {bs cs : List Nat} {lb : Nat}, isSorted bs = true → isSorted cs = true →
+      (∀ x, x ∈ orig → lb ≤ x → x ∈ cs) → (∀ b, b ∈ bs → a < b ∧ lb ≤ b + (b - a)) →
+      checkFrom a bs cs = true → ∀ b, b ∈ bs → b + (b - a) ∉ orig
+  | [], _, _, _, _, _, _, _, _, hb => nomatch hb
+  | b :: bs, cs, _, hbs, hcs, hcov, hlb, hok, b', hb' => by
+    unfold checkFrom at hok; cases hadv : advance (b + (b - a)) cs with
+    | none => rw [hadv] at hok; exact Bool.noConfusion hok
+    | some cs' =>
+      rw [hadv] at hok; dsimp only at hok
+      have ⟨hnot, hcs', hkeep⟩ := advance_sound hcs hadv; have ⟨hab, hlb_b⟩ := hlb b (List.Mem.head bs)
+      cases hb' with
+      | head => exact fun hm => hnot (hcov _ hm hlb_b)
+      | tail _ hb'' =>
+        refine checkFrom_sound (lb := b + (b - a)) (sorted_tail hbs) hcs' (fun x hx hle => ?_) (fun u hu => ?_) hok b' hb''
+        · have hx_cs := hcov x hx (Nat.le_trans hlb_b hle)
+          cases Nat.eq_or_lt_of_le hle with | inl heq => exact False.elim (hnot (heq ▸ hx_cs)) | inr hlt => exact hkeep x hx_cs hlt
+        · have hbu := sorted_lt hbs hu
+          exact ⟨Nat.lt_trans hab hbu, Nat.add_le_add (Nat.le_of_lt hbu) (Nat.sub_le_sub_right (Nat.le_of_lt hbu) a)⟩
+
+def redOK : List Nat → Bool
+  | [] => true | a :: rest => checkFrom a rest rest && redOK rest
+
+private theorem redOK_sound : ∀ {rs : List Nat}, isSorted rs = true → redOK rs = true →
+    ∀ {a b : Nat}, a ∈ rs → b ∈ rs → a < b → b + (b - a) ∉ rs
+  | [], _, _, _, _, ha, _, _ => nomatch ha
+  | x :: rest, hs, hr, a, b, ha, hb, hab => by
+    have ⟨hcf, hrest⟩ := both hr
+    rcases mem_cons_cases ha with rfl | ha'
+    · rcases mem_cons_cases hb with hba | hb'
+      · exact False.elim (Nat.lt_irrefl b (hba ▸ hab))
+      · have hnot := checkFrom_sound (orig := rest) (lb := a) (sorted_tail hs) (sorted_tail hs) (fun _ hx _ => hx)
+          (fun u hu => ⟨sorted_lt hs hu, Nat.le_trans (Nat.le_of_lt (sorted_lt hs hu)) (Nat.le_add_right u _)⟩) hcf b hb'
+        intro hm; rcases mem_cons_cases hm with heq | hm'
+        · have hlt : a < b + (b - a) := Nat.lt_of_lt_of_le hab (Nat.le_add_right b _); rw [heq] at hlt; exact Nat.lt_irrefl a hlt
+        · exact hnot hm'
+    · rcases mem_cons_cases hb with rfl | hb'
+      · exact False.elim (Nat.lt_irrefl b (Nat.lt_trans (sorted_lt hs ha') hab))
+      · intro hm; rcases mem_cons_cases hm with heq | hm'
+        · have hlt : x < b + (b - a) := Nat.lt_trans (sorted_lt hs ha') (Nat.lt_of_lt_of_le hab (Nat.le_add_right b _)); rw [heq] at hlt; exact Nat.lt_irrefl x hlt
+        · exact redOK_sound (sorted_tail hs) hrest ha' hb' hab hm'
+
+def allBelow (p : Nat → Bool) : Nat → Bool
+  | 0 => true | n + 1 => p n && allBelow p n
+
+private theorem allBelow_sound {p : Nat → Bool} : ∀ {n : Nat}, allBelow p n = true → ∀ i, i < n → p i = true
+  | 0, _, _, hi => False.elim (Nat.not_lt_zero _ hi)
+  | n + 1, h, i, hi => by
+    have ⟨hn, hrest⟩ := both h
+    cases Nat.eq_or_lt_of_le (Nat.le_of_lt_succ hi) with | inl heq => exact heq.symm ▸ hn | inr hlt => exact allBelow_sound hrest i hlt
+
+def checkClass (n span d next : Nat) : List Nat → Bool
+  | [] => false
+  | r :: rs => match Nat.ble next r && Nat.beq (next + ((r - next) / d) * d) r with
+    | false => checkClass n span d next rs
+    | true => Nat.ble r (next + span) && (Nat.ble n (r + d + span) || checkClass n span d (r + d) rs)
+
+private theorem checkClass_sound {n k d : Nat} (hk : 0 < k) (hd : 0 < d) :
+    ∀ {rs : List Nat} {next : Nat}, (Nat.ble n (next + (k - 1) * d) || checkClass n ((k - 1) * d) d next rs) = true →
+      ∀ t, next + t * d + (k - 1) * d < n → ∃ i, i < k ∧ next + t * d + i * d ∈ rs
+  | [], _, hc, _, hlt => by
+    rcases either hc with hdone | hfalse
+    · exact False.elim (Nat.not_lt_of_ge (Nat.le_trans (Nat.le_of_ble_eq_true hdone) (Nat.add_le_add_right (Nat.le_add_right _ _) _)) hlt)
+    · exact False.elim (Bool.noConfusion hfalse)
+  | r :: rs, next, hc, t, hlt => by
+    rcases either hc with hdone | hcc
+    · exact False.elim (Nat.not_lt_of_ge (Nat.le_trans (Nat.le_of_ble_eq_true hdone) (Nat.add_le_add_right (Nat.le_add_right _ _) _)) hlt)
+    · unfold checkClass at hcc
+      cases hm : (Nat.ble next r && Nat.beq (next + ((r - next) / d) * d) r)
+      · rw [hm] at hcc; dsimp only at hcc
+        obtain ⟨i, hi, hmem⟩ := checkClass_sound hk hd (by rw [hcc, Bool.or_true]) t hlt; exact ⟨i, hi, List.Mem.tail r hmem⟩
+      · rw [hm] at hcc; dsimp only at hcc
+        have ⟨hrle, hrest⟩ := both hcc; let q := (r - next) / d
+        have hr_eq : next + q * d = r := Nat.eq_of_beq_eq_true (both hm).2
+        cases Nat.lt_or_ge q t with
+        | inl hqt =>
+          let t' := t - (q + 1)
+          have heq : r + d + t' * d = next + t * d := by
+            rw [← hr_eq, Nat.add_assoc next (q * d) d, ← Nat.succ_mul, Nat.add_assoc next ((q + 1) * d), ← addM (q + 1) t' d, subAdd hqt]
+          obtain ⟨i, hi, hmem⟩ := checkClass_sound hk hd hrest t' (heq.symm ▸ hlt); exact ⟨i, hi, heq ▸ List.Mem.tail r hmem⟩
+        | inr htq =>
+          let i := q - t
+          have hhit : next + t * d + i * d = r := by rw [Nat.add_assoc, ← addM t i d, subAdd htq, hr_eq]
+          have hi_le : i ≤ k - 1 := Nat.le_trans (Nat.sub_le q t) (mulCancelRight hd (cancelLeft (hr_eq.symm ▸ Nat.le_of_ble_eq_true hrle)))
+          have hk1 : k - 1 + 1 = k := by rw [Nat.add_comm]; exact subAdd hk
+          exact ⟨i, hk1 ▸ Nat.lt_succ_of_le hi_le, hhit.symm ▸ List.Mem.head rs⟩
+
+def blueOK (n k b : Nat) (rs : List Nat) : Bool :=
+  allBelow (fun i => let d := i + 1; let s := (k - 1) * d; allBelow (fun q => Nat.ble n (q + s) || checkClass n s d q rs) d) b
+
+def certOK (n k b : Nat) (rs : List Nat) : Bool :=
+  Nat.ble 1 k && Nat.ble n ((k - 1) * (b + 1)) && isSorted rs && redOK rs && blueOK n k b rs
+
+private theorem certSafe {n k b : Nat} {rs : List Nat} (hc : certOK n k b rs = true) :
+    (∀ a d, 0 < d → memList rs a = true → memList rs (a + d) = true → memList rs (a + 2 * d) = false) ∧
+    (∀ a d, 0 < d → a + (k - 1) * d < n → ∃ i, i < k ∧ memList rs (a + i * d) = true) := by
+  have ⟨h1, hblue⟩ := both hc; have ⟨h2, hred⟩ := both h1; have ⟨h3, hsort⟩ := both h2; have ⟨hk, hbound⟩ := both h3
+  refine ⟨fun a d hd fa fb => ?_, fun a d hd he => ?_⟩
+  · cases h2d : memList rs (a + 2 * d)
+    · rfl
+    · exfalso
+      have hnot := redOK_sound hsort hred (memList_true_iff.mp fa) (memList_true_iff.mp fb) (Nat.lt_add_of_pos_right hd)
+      have h2 : (a + d) + ((a + d) - a) = a + 2 * d := by
+        have hsub : a + d - a = d := by rw [Nat.add_comm a d]; exact dropRight d a
+        rw [hsub, Nat.two_mul, Nat.add_assoc]
+      rw [h2] at hnot; exact hnot (memList_true_iff.mp h2d)
+  · have hd_lt : d < b + 1 := Nat.lt_of_not_ge fun hge =>
+      Nat.not_lt_of_ge (Nat.le_trans (Nat.le_of_ble_eq_true hbound) (Nat.le_trans (Nat.mul_le_mul_left (k - 1) hge) (Nat.le_add_left _ a))) he
+    cases d with | zero => exact False.elim (Nat.not_lt_zero 0 hd) | succ j =>
+      obtain ⟨q, t, hq, haeq⟩ := exists_qr (j + 1) hd a
+      have hcls := allBelow_sound (allBelow_sound hblue j (Nat.lt_of_succ_lt_succ hd_lt)) q hq
+      obtain ⟨i, hi, hm⟩ := checkClass_sound (Nat.le_of_ble_eq_true hk) hd hcls t (haeq.symm ▸ he)
+      exact ⟨i, hi, memList_true_iff.mpr (haeq ▸ hm)⟩
+
+theorem translateGood {n k b : Nat} {rs : List Nat} (hc : certOK n k b rs = true) :
+    GoodColouring n k (translated (memList rs)) := by
+  have ⟨hR, hB⟩ := certSafe hc
+  refine ⟨fun a d ha hd e f => ?_, fun a d ha hd e f => ?_⟩
+  · cases a with | zero => exact Nat.not_lt_zero 0 ha | succ a =>
+      rw [Nat.succ_add] at e; obtain ⟨fa, fb, fc⟩ := f; unfold translated at fa fb fc; rw [Nat.succ_add] at fb fc
+      exact Bool.noConfusion (fc.symm.trans (hR a d hd fa fb))
+  · cases a with | zero => exact Nat.not_lt_zero 0 ha | succ a =>
+      rw [Nat.succ_add] at e; obtain ⟨i, hi, hm⟩ := hB a d hd e
+      have fj := f i hi; unfold translated at fj; rw [Nat.succ_add] at fj; exact Bool.noConfusion (fj.symm.trans hm)
+
+theorem lowerBound {n k b : Nat} {rs : List Nat} (hc : certOK n k b rs = true)
+    (p : Nat) (h : ∀ c, Mono c true 3 p ∨ Mono c false k p) : n + 1 ≤ p := by
+  have ⟨hR, hB⟩ := certSafe hc; apply Nat.lt_of_not_ge; intro small
+  cases h (memList rs) with
   | inl t =>
-    obtain ⟨a,d,hd,e,f⟩ := t
-    have r := f 0 (by decide)
-    have s := f 1 (by decide)
-    have z := f 2 (by decide)
-    rw [Nat.zero_mul, Nat.add_zero] at r
-    rw [Nat.one_mul] at s
-    exact Bool.noConfusion (z.symm.trans
-      (redSafe hi hp a d hd (Nat.lt_of_lt_of_le e small) r s))
+    obtain ⟨a, d, hd, _, f⟩ := t
+    have r := f 0 (by decide); have s := f 1 (by decide); have z := f 2 (by decide)
+    rw [Nat.zero_mul, Nat.add_zero] at r; rw [Nat.one_mul] at s; exact Bool.noConfusion (z.symm.trans (hR a d hd r s))
   | inr t =>
-    obtain ⟨a,d,hd,e,f⟩ := t
-    obtain ⟨i,u,v⟩ := longSafe hi ht bound a d hd (Nat.lt_of_lt_of_le e small)
-    exact Bool.noConfusion ((f i u).symm.trans v)
+    obtain ⟨a, d, hd, e, f⟩ := t
+    obtain ⟨i, hi, hm⟩ := hB a d hd (Nat.lt_of_lt_of_le e small); exact Bool.noConfusion ((f i hi).symm.trans hm)
 
 end MixedCertificate
 
-set_option genInjectivity false
-set_option genSizeOf false
-set_option genCtorIdx false
-set_option autoImplicit false
-set_option maxHeartbeats 4000000
-set_option maxRecDepth 8192
 namespace MixedProgression34
 open MixedCertificate
-
-/- Zero-based mask from Crystal_W5_Green14_Three_34.lean.
-   Red positions on [0,1142]. Both colors are tested for every positive difference. -/
-def paint : Nat → Bool := shade 0x2202000100080000400400800200a400000480100000040800000400000002090000001168200000010080100400008080000006000012021400003400000040008808000000604000080100000800801000000800002240600000148100000030110000408004080001000000016013000008000800041004800022006200000200000008050100000000
-
-def places : Nat → Nat := position 0x8ab14624c3885705a053ff7e2f9df2be2794f1dde3a2736e09b0b5b6b0cf19c33666accd96b1060ebf1792df5aeae95caa4542a654a2924fa9f13d25e49e92d21a2644a87905a003d677cea1bb34a684cf19632a5f0bd1772e0554aa14c2904d897922236420740e61ca3706c8d81862cc5109c12423c3e8790dc1b4348510660a814020
-
-def lookup : Nat → Nat := address 0x5f0000005e000000000000005d000000000000000000000000000000005c0000000000000000000000005b00000000000000000000000000000000000000005a00000000000000000000005900000000000000000000580000000000000000000000000057000000000000000000560055000054000000000000000000000000000000000000000000000053000052000000000000000000005100000000000000000000000000000000000000000000000000500000000000004f0000000000000000000000000000000000000000000000004e00000000000000000000000000000000000000000000000000000000000000004d00000000004c00004b0000000000000000000000000000000000000000000000000000004a000000490048470046000000000045000000000000000000000000000000000000000000000000000000004400000000000000004300000000000000000000420000000000000000004100000000000000000000000000000000000040000000000000003f000000000000000000000000000000000000000000000000000000003e3d00000000000000000000000000000000000000003c00003b000000000000003a000000003900380000000000000000000000000000000000000000373600350000000000000000000000000000000000000000000000000000003400000000000000000000000000003300000032000000000000003100000000000000000000000000000000000000000000000000000000302f0000000000002e0000000000000000000000000000000000002d000000000000000000002c00000000000000000000000000000000000000002b00000000000000000000002a00000000000000000000290000000000000000000000000000000000000000000000002800000000000000000000000000000000000000000027000000260000250000000000000024230000000000000000000000000000000000000000000000002200210000200000000000001f00000000000000000000000000000000000000000000000000001e1d000000000000001c0000001b00000000000000000000000000000000001a0000000000001900000000000000000000000018000000000000170000000000000000000000000000000000001600000000000000000000000000000000000000000000000000000000000000150014130000000000000000120000111000000000000000000000000000000000000000000f0000000000000000000000000000000e000000000000000000000000000000000d00000000000c0000000000000000000b00000a0000000000000000000000000000000000090000000800000000000000000000070600000005000000000000000000000000000000000000000000000004000000000000000000000000000000000000000000000000000000000003000000000000000002000100000000000000000000000000000000000000000000000000000000000000000000000000000000
-
-def offsets : Nat → Nat
-  | 0 => 0xc740c50b28d24109708a6466201426c30400457082894877005021c40540016ce0c77001922942ca6150c21c06010866801c344630649f0402020143d01490910ca0035dd2011e0
-  | 1 => 0x3901551840132ce18c54f70250d0404800924891130db38a2c31c034a00d5810db38330e3c555128168314c00e11034304848924c3c068414128768211120144504b3a1003650
-  | 2 => 0x349f1c300701958a58a0408600400015c24866485491802981061c02446436c93882460da2e14001025080032150831573483104c00803c640a04a0057c40d01c909664a34e
-  | 3 => 0x508914778928780f60601228904928440904d7151410c918514684004d54135e1c22887c07c109519008f18101044410f1ce6c208054340e0c858020200559070130a508
-  | 4 => 0x151511d310c6933467060021910c11d258570434008b1d714224a54521a15334a10d48c09c10c0013064071440c37532c604260424a2c16cd1023401c55cc055706288
-  | 5 => 0x185cb40019054041d00b34910c1ca10c0d96821430c45cc04d1194843c15854152170551440502850422c659230920104745a20034508f14138311274c506205487
-  | 6 => 0x64c4c50c460061510618219b1d708c2560023050e01901c500758221078948080820314064350a24014029934421604258950628211024f0c92091911445075c6
-  | 7 => 0x4476cf0db5440045c744400650a08004454209a41c0062801a10cd5053de3c004a7cc44710010b20a4c70c934d6012813c705330b3810423cc54044d353185284
-  | 8 => 0x48a2ce0001c074f7c23512852900432861446422dd1024161880d74453001825cf08802104724240b70501444b4052cf0c12832c920500854d6440c444c309
-  | 9 => 0x32010035cc0913466831432c25845ca09b3822464871905536502020070d10c234104e2456004d244418500d19528604308b1802a054e29a383144
-  | 10 => 0xf28b15a05a02018f0502942442475540070802012c60141d251a4857860461db18c2480c544154234218e0402910ce4001820ce0c984734e54a
-  | 11 => 0xdb34804c3470810512db00654c4141c034244a3cb00a09001a6c20071544d01c43c00032154441824470806012c93982d91825c328310924d
-  | 12 => 0x2451462c00821810de14b4542c15ca70c7c604420d04208d08448010400f0455dc7c00141e008d0062835d410c08414344d4096422090da0cb
-  | 13 => 0x42c80540817093430930d13042da11319131304230c04e24424235e3061c474038d10a10910c2841c111711520214f0cb1ca40228b783
-  | 14 => 0x407cf38108805549641068801048504424d2cc04414225a0da14060b4d00cc3864801c51011cb4cb4822424493831c7502207
-  | 15 => 0x2103904030d00462c21cf1c800f3d52031c27852962430441866c05c01c30097c54800141d42942061894421825ce3950c9142
-  | 16 => 0x2c44832024c61c508710e0540cd05410c0c50840c20577cb64108049e70e5840421d00c454c05110c3482421824d2187443
-  | 17 => 0x34d5c54c12c80871c804b1d15814000c45921590844081480851c10050451110a024a18c0811886161125c26c25c6189
-  | 18 => 0x1b3896a11122c13883810c131410104200c4a05d71c40520dc00410f34114414900f359145058185449190102582314
-  | 19 => 0x34ca28930d35110304804b1800181023c525420e48230634a14500154520921228725484108515074714d1c2102
-  | 20 => 0xb21228209005b40919265006138840d08820020b18318020a28c3440881850431851df3cc04a0972891456922c2
-  | 21 => 0x36cf35e09c3401c334c4041c108800a74644850010d2014cc1c81012011100c678a14128709178d207445
-  | 22 => 0x15104478b1030571553444c219f00d6832014443033021c95d704405944c10320504630508d48a1ca
-  | 23 => 0x30902610cc1c44813ca20c14d2031043001441cd14c40d2c16c13041061da0c1791149086149
-  | 24 => 0x4e14314974710004d24a2090075040981891d551b10780504804a80664410b04310731d085
-  | 25 => 0x8b44f74e4037cb1810c604b2c964330204818810c5931013c114839820858110a0cd106
-  | 26 => 0xc61431410ca1810c90c908154241260165914a71e10804804f1533c5847048784103
-  | 27 => 0x620708425850a0c020b1ca1830870450c74934c544110118a10868520114b3dc
-  | 28 => 0x20708605e1590011431cd10755d08118a44315c38705c05910e517110058148
-  | 29 => 0x90c309000314914a3446481070430cc4cd0d92412c148c1c5115281116
-  | 30 => 0x561c40864832cf54544448108a0c31cd1c305804c14c8091cd047
-  | 31 => 0xdc14e38c0c420b0c62c928a04408b1030ca3c10c16071d5185341
-  | 32 => 0x18438f6033047c33211812d408424b0c30610432d564a1c8
-  | 33 => 0x40c80463930862041410c14090cf28a
-  | _ => 0
-
-theorem indexed : indexOK 1143 96 paint places lookup = true := by decide +kernel
-
-theorem short : pairOK 96 paint places = true := by decide +kernel
-
-theorem long : tableOK 1143 96 34 34 paint places offsets = true := by decide +kernel
-
-theorem limit : 1143 ≤ (34-1)*(34+1) := by decide +kernel
-
-theorem good_colouring_3_34_1143 : GoodColouring 1143 34 (translated paint) :=
-  translateGood indexed short long limit
-
-theorem exists_good_colouring_3_34_1143 : ∃ c : Nat → Bool, GoodColouring 1143 34 c :=
-  ⟨_, good_colouring_3_34_1143⟩
-
-/-- This is a lower bound. No claim is made about a matching upper bound. -/
-theorem W_3_34_lower (n : Nat)
-    (h : ∀ c, Mono c true 3 n ∨ Mono c false 34 n) : 1144 ≤ n :=
-  lowerBound indexed short long limit n h
-
+private def reds : List Nat :=
+  [32, 40, 42, 51, 81, 105, 109, 110, 121, 125, 143, 146, 156, 162, 179, 195, 216, 217, 220, 229, 230, 232, 264, 283, 290, 303, 310, 328, 332, 340,
+   341, 368, 375, 378, 380, 405, 406, 414, 417, 421, 443, 468, 479, 491, 512, 523, 542, 549, 550, 579, 587, 591, 606, 634, 636, 637, 658, 660, 665,
+   673, 676, 697, 698, 727, 735, 754, 764, 775, 784, 813, 819, 821, 822, 824, 828, 856, 859, 865, 898, 923, 930, 956, 967, 970, 994, 997, 999, 1009,
+   1023, 1034, 1046, 1067, 1080, 1097, 1105, 1109]
+def paint : Nat → Bool := memList reds
+private theorem cert : certOK 1143 34 34 reds = true := by decide +kernel
+theorem good_colouring_3_34_1143 : GoodColouring 1143 34 (translated paint) := translateGood cert
+theorem exists_good_colouring_3_34_1143 : ∃ c : Nat → Bool, GoodColouring 1143 34 c := ⟨translated paint, good_colouring_3_34_1143⟩
+theorem W_3_34_lower (n : Nat) (h : ∀ c, Mono c true 3 n ∨ Mono c false 34 n) : 1144 ≤ n := lowerBound cert n h
 end MixedProgression34
 
 namespace MixedProgression35
 open MixedCertificate
-
-/- Zero-based mask from Crystal_W5_Green14_Three_35.lean.
-   Red positions on [0,1203]. Both colors are tested for every positive difference. -/
-def paint : Nat → Bool := shade 0x20000018100000100000400200000100042000800080801400040100020008280500000200200002001000004040804000008002000014020000a00110000008000400000041300000000880001000000050000220000480100004140200002000000004090882000040443001010009000a00000400104080000202000200042020000000801880000100800000400000000
-
-def places : Nat → Nat := position 0x12463c4778e11622143583903a04bfb7d6f8dec3d678cef1d6b9f732e5dc738c6eada5aab48664ca991b1a606bd5702de5aab0d60ab4560a5d4326a4c89853023f4768a1052083ea7c4ef1db3a06f8dc1b635a664bb16f2d859cb195d2945089f1392704b09211722841c828ee1c0368698bd16a2944b0911121ac3005f0b61101d822
-
-def lookup : Nat → Nat := address 0x5e0000000000000000000000000000000000000000000000005d5c0000000000005b00000000000000000000000000000000000000000000005a000000000000000000000000000000000000000000590000000000000000000000005800000000000000000000000000000000000000000000000057000000000000000000000000005600000000550000000000000000000000000054000000000000000000000000000000530000000000000052000000000000000000005100500000000000000000000000000000004f0000000000000000004e00000000000000000000000000004d000000000000000000000000004c00000000004b004a0000000000000000490048000000000000000000000000000000000000000000004700000000000000000000004600000000000000000000000000000000000000450000000000000000000000004400000000000000000000000000000000000000000043000000000000004200000000000041000000000000000040000000000000000000000000000000000000000000003f000000000000000000000000003e00000000000000000000000000000000000000003d003c00000000000000003b00000000000000000000000000000000003a0039000000000000000000000000380000003700000000000000000000000000000000000000000000000036000000000000000000000000000000003500000000000000000000000000000000000000000000000000000034000000000033000032310000000000000000000000000000000000000000000000000000000000000000300000002f0000000000000000000000000000000000002e00000000000000000000000000000000000000000000000000000000002d002c0000000000000000000000000000000000002b0000002a0000000000000000000000000000000000002900002800000000000000000000270000000000000000000000000000000000260000000000250024000000000000000023000000000000000000000000000000000000002200000000000000000000000000000000000000000000000000000000000000000000210000000000002000001f000000001e0000001d00000000001c0000000000000000000000000000000000001b000000000000001a000000190000000018170000000000000000000000160000000000000015000000000000000000000000140000130000000000000000000000001200110000000000000000000000000000000000000000000010000000000000000000000000000f00000000000e0000000000000d0000000000000000000000000000000000000000000c000000000000000b0000000000000000000000000000000a000000000000000000000000000009000000000800000000000000070000000000000000000000000000000000000000000000000000000000060000000000000000000005040000000300000000000000000000000000000000000000000000020000000000000000010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
-
-def offsets : Nat → Nat
-  | 0 => 0x180065d531834434f1ca04f24e3450480562d33151c62163540484413036106c508080349d0520d208a4450484e21821031521c31002c730230158d1465473ce10774a003588622
-  | 1 => 0xb2a04865461c36801c46860805804052612836073c67003c801405450d09a05005b38088150a1880805897d41030424030510850d01c701218260a0c78490ce68504d3d0751
-  | 2 => 0x115533122891d118530430150228b0d229d24408c7c64c215510f34d38101b29848940664d00a1415025553401020602030810c61807c444c0485c91c42da2510d12024932e0
-  | 3 => 0x38c29e0c140d0c659010134b2021105817031d764e1cf10a00a54649701500d5c76802973471414043da48100e2810083020520c33133043110434040597c20061dc388891
-  | 4 => 0x60548636104228331048418320614261d8462d024309611120f60164e2c528d11921c2861c60c664101004421700114336124210a0c918568201e150240759106355493
-  | 5 => 0x21108f21800d2c714129438458340f7093022861c619f00835578911444c18f5c200d2ca2864960404460450011180cf08860040b1035055042012181612456cb3d0
-  | 6 => 0xdc04420764511f24420031f0422db48d1601450d934b5951c63423c528178420470401224c32214615118208518d2c13c010d35150354614d0cc50424d20f78d
-  | 7 => 0x3401851850d18405c10cb3150c751a15f29524b24a4062c36cd50b18308020a1d97803895c018b3c700904128928c44800129400c3d40590d62d25081c444c
-  | 8 => 0x315310919002140c58004e3622c911500a30c40934b81e10f04e1804472c420004a09900104668364114e1021e038d0c830578508078b0ca19748f295
-  | 9 => 0x462021123905453c405c30d2061de00c4c509c1943096931c344120c0042c02932e20020464045c734110809238158244420e31214628924369d24f
-  | 10 => 0x149e49c4933c04c508e0c73d148408a16011010304012070010455e58e68309638404d0871072844d104b3870c334011218e5574c821a3052060cf
-  | 11 => 0x3078444473510c854f48718a7041cd2123472d704615c14831100420c0024c015f04734644c2c528134274c38024c0901023451cc2d85d2308
-  | 12 => 0x758544300949464d58820835a28814904d60c04628724470619c0c65830010060022021c055d5027001d129008560d6903021151c714b507
-  | 13 => 0x2018250208130614c28378610709a0191c58a14028445487020c220928409018500765518620b04a34218155230418a1cf1822961213d0
-  | 14 => 0x34509460c2440c165130d0918082cb84564200701808728d04124e58010809714120035704a58524a5033d47493044c618254718a
-  | 15 => 0xa1051156911413463c520110c7dc0cc8525442de1c51c34c40003843862091003552961d000c05114e2d20cd213409284342246
-  | 16 => 0x150471c90824537cf09f2406cd21b1845c120b0116190483421c35032462032cf5043c924b05250864914520330519034b202
-  | 17 => 0x5cf1061505d41c03490c80c544b08014a3010000e004c0022df1c37dd18118d0a109004f1415c32d01da28c4450cd24c15d
-  | 18 => 0x145002c018b0c115129f7833c01c07151876410c664204311918214a7980514c64870891cd04d2050c92d03d37874c3145
-  | 19 => 0x50c1846490c120045011b1425c915a2c60035932c31804470da20044c20c15a29008a1841013ce1072431561cb35024f
-  | 20 => 0x1b40708889305912215404d0452c00015470cc4184c71851852da04644e1941870963ca04411130a10d0db1c5289
-  | 21 => 0x40208a81d2590484195801830cd0d00c920014b0c104660b2d124a2c910659508d1811ce88410d18a10380f
-  | 22 => 0x1a54814a1212410551491810c20144056920588493421c100a1c274735124c10d08604b4ca19020411c34c
-  | 23 => 0x81101df10324c08f00318921714218018639820611904b0c91820cd1552cf1cb0816493c678c809184
-  | 24 => 0x18b10b1821480520040c119e2853865cd06114b00888c0c37c22c318724522005810734b4d62c6
-  | 25 => 0x43c304704304a39c45b04320930509a1906d03452830c214b0da34818108b6c911428c
-  | 26 => 0x4484058a10578288130100e4432cf3472c918964b0c235448328804a08d185707
-  | 27 => 0x330a14b14500818554029824f1090c718a30f3901c81820c525a0c114b0916c8
-  | 28 => 0x53490c20510cd1c90ca44c59328a10330968c19081d2c20c31880432c9085
-  | 29 => 0x1062c014f08424a04778e12020920e2ca0d514728a7d11823030c15970c5
-  | 30 => 0x1c219028604e0816041902dd10a4cb49b20310a74574a1c240e0431c9
-  | 31 => 0x600808915d04624920414819910e2c73490ca1102141422c14c3
-  | 32 => 0x2475820883c10858622462843452111082d13431cf10b242045
-  | 33 => 0x34c40c10209a04908d30615e4c928478914f1101890c864e101
-  | 34 => 0x44838428624511c243198
-  | _ => 0
-
-theorem indexed : indexOK 1204 95 paint places lookup = true := by decide +kernel
-
-theorem short : pairOK 95 paint places = true := by decide +kernel
-
-theorem long : tableOK 1204 95 35 35 paint places offsets = true := by decide +kernel
-
-theorem limit : 1204 ≤ (35-1)*(35+1) := by decide +kernel
-
-theorem good_colouring_3_35_1204 : GoodColouring 1204 35 (translated paint) :=
-  translateGood indexed short long limit
-
-theorem exists_good_colouring_3_35_1204 : ∃ c : Nat → Bool, GoodColouring 1204 35 c :=
-  ⟨_, good_colouring_3_35_1204⟩
-
-/-- This is a lower bound. No claim is made about a matching upper bound. -/
-theorem W_3_35_lower (n : Nat)
-    (h : ∀ c, Mono c true 3 n ∨ Mono c false 35 n) : 1205 ≤ n :=
-  lowerBound indexed short long limit n h
-
+private def reds : List Nat :=
+  [34, 59, 68, 91, 95, 96, 107, 137, 145, 150, 165, 181, 189, 211, 218, 224, 238, 261, 263, 276, 279, 292, 300, 312, 313, 318, 322, 330, 349, 355,
+   359, 364, 367, 374, 409, 429, 438, 440, 446, 464, 475, 478, 497, 501, 520, 522, 552, 571, 575, 608, 609, 612, 618, 646, 663, 688, 692, 705, 707,
+   725, 734, 736, 757, 771, 794, 803, 810, 818, 840, 853, 873, 885, 908, 910, 919, 921, 927, 941, 956, 966, 982, 984, 995, 1003, 1019, 1033, 1038,
+   1052, 1077, 1090, 1112, 1136, 1143, 1144, 1169]
+def paint : Nat → Bool := memList reds
+private theorem cert : certOK 1204 35 35 reds = true := by decide +kernel
+theorem good_colouring_3_35_1204 : GoodColouring 1204 35 (translated paint) := translateGood cert
+theorem exists_good_colouring_3_35_1204 : ∃ c : Nat → Bool, GoodColouring 1204 35 c := ⟨translated paint, good_colouring_3_35_1204⟩
+theorem W_3_35_lower (n : Nat) (h : ∀ c, Mono c true 3 n ∨ Mono c false 35 n) : 1205 ≤ n := lowerBound cert n h
 end MixedProgression35
 
 namespace MixedProgression36
 open MixedCertificate
-
-/- Zero-based mask from Crystal_W5_Green14_Three_36.lean.
-   Red positions on [0,1256]. Both colors are tested for every positive difference. -/
-def paint : Nat → Bool := shade 0xa0000001000008000400000a012100061100000020001050000002000008000404000110b000010000800000440800004801200000000902002008000001044000000080100400000000a00220010400100008000042000100004008080012080000000400800000221600002400000002000104001944002800002000000400010a0000000810009042800000200204002000100000000400
-
-def places : Nat → Nat := position 0x4c798b2a249c828d71a63045d8b112a24c448810960a40e818fc5edbca784ec1d63a774ae91c837f6ccd89adb46686ce19ab13620c257eaf35b0b49672af548a693ba754d29952c2524888cd0f2194107d8f59e33a8744e59aa33e614c097c2f45e4b29622824c09511c2364608b11220a40c768d21802ec5c89b12821c4207e0f21dc2e8510940f41600a
-
-def lookup : Nat → Nat := address 0x64006300000000000000000000000000000000000000000000000000000000620000000000000000000000000000000000000000610000000000000000000000000000000060000000000000000000000000000000000000000000005f005e00000000000000005d00005c000000005b000000000000000000000000005a5900000000580000005700000000000000000000000000000000000000000000000000005600000000000000000000000000000000550000000000540053000000000000000000000000000000000000000000000000000052000000000000000000000000000000000000000000510000000000000000000000000000000050000000000000004f00000000000000000000000000000000004e0000004d000000004c004b4a0000000000000000000000000000000000000049000000000000000000000000000000004800000000000000000000000000000000000000000000000047000000460000000000004500000000000000000000000000000000000000004400004300000000000000000000420000410000000000000000000000000000000000000000000000000000000000000000004000003f0000000000003e00000000000000000000003d0000000000000000003c00000000000000000000000000000000000000000000000000003b00000000003a0000003900000000000000000000000000000000000000000000000000000000000038000000000000000000003700000000000000000036000000000000000000000000000000000000000000000000000000000000000000003500340000000000000000000000330000003200000000000000000000000031000000000030000000000000000000000000002f000000000000000000000000000000002e00000000000000000000000000000000000000002d000000002c000000000000000000000000000000002b00000000000000000000000000000000002a0000000000000000000029000000000000002800000000000000000000000000002700002600000000002500000000000000000000000000000000000000000000000000000000000000002400000000000000000000230000000000000000000000000000000000000000000000000022000000210000000020001f1e000000000000000000000000000000000000001d00001c00000000000000000000000000000000000000000000000000000000000000001b000000000000000000000000000000001a0000000000190000000000000000000000000018170000160015000000140000000000000000000000001300120000000000000000000000000000000000000000001100000000000000000000000000000000000000000000000000001000000000000000000000000000000000000f000000000e000d00000000000000000000000000000000000000000000000000000000000c0000000000000b0000000000000000000000000a000009000000000008000000000700060000000000000000000000000000000000000000000000000005000000000000000000000004000000000000030000000000000000000000000200000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
-
-def offsets : Nat → Nat
-  | 0 => 0x7144160480843401036901416954074431010134180c650228284218b25a14378a26204b0cc14d41411044a1ce08580a6431010130a04053400810cc0556911017463021440592c631084a
-  | 1 => 0x6124c04050c62420515420192a00c805900325250144d2c61904c41446c20615046c014180219848c28858340809454c05600324b45808648100128029f21800e5491c2180305649390785
-  | 2 => 0x1d34200d28404220f05a21032014909100638d54b1803403c078354805564d18e78315504a44649315044400129c84908f00600a6817840010531072055de24c4800482ca0ce4c940e0db
-  | 3 => 0x4d10400828e04c8d005600c4811095802061556cb24a08735c01030c3610804911103123894413111522920152c110521234480010038514f5513072840d43c318230454f7423cb
-  | 4 => 0x3502441947443050141431c485048618860704d05528119c04678d51e18324e00b19b3c229a30934501160319424f0c24c004b0973480041590ca6806ca1c80c560849a302
-  | 5 => 0x3515ca50211420151218a1500c648721904a3c028c1a16540422803c87582422c850200681011a1c140316000f4020002430d708b7c45102402851818491164c1347295
-  | 6 => 0x631154d10028218580008404161c0074c675e10508444121f1017c222211188f29514e24d10018210758704229f79008b18c30040044e2c100370044661220a046551
-  | 7 => 0x112e33c00c450b3c308a34511c1831913997c61904c13c82d754924420034809469b24a1400c219a18b5426c22c20872884034220521c144440328738f1c54c1298
-  | 8 => 0x4cd1067c348e2c41c539e4c228c24b28429605d1d615319504714d04071540c0086cb1c320c5a004a00c10c0811ca60d3540020ca10435974418e50d288049
-  | 9 => 0x319039314b5d30c018029200848049619f69204444714334761c41710608d20f0574041c14c904014c2c67844c230115d34d4834c10932ce48c34424d181
-  | 10 => 0x2c601b75b0c104908558021721558578214f8c14c078b10a0805521c01dc48241c58b1884812811c74481033040401426903c65c02866c520731d384
-  | 11 => 0x84c330c00e1cb25821030f0206451cf39211115028504d45249c0c020109140728154110104b5853db29a1065422c04044d52401833ca3cc2c614b
-  | 12 => 0x60b2c91d11081430c63903c065540304b1552030450a204855c19305060678a6811c00885061831c20053990011c300634b54011d55b0c918751d
-  | 13 => 0xce4560830c80163d800f7566062141c62826041896110560d00c03063db2861441d81972085050090553885cc41314018a2091053432c9
-  | 14 => 0x15778230618a7502842434957402083c63c160528b1867d418019204300740250c0481032212920820c14422488005d2305291199109
-  | 15 => 0x3d248b2401c714b2841145841a104e40d12208904e0dd10528e34414d8031852c14de0190c020e3413836470c22401d11d140840d14c
-  | 16 => 0x81c95003c20166005022c17c928315d11340554300970564540019409724618715f4010ca0876800472941084004451c42cf587647
-  | 17 => 0x3834c22552800c218041a29760810d14304a51d6c061028660700340c18664d2011c240630e51044f18a1801020c72881445c7
-  | 18 => 0x50108f39d0041cb0830c74540521420e17016031c00075d62433ca0871943490407636c60c91c93c67c030e1821032072d0
-  | 19 => 0x8118330e4cb40b0c640700b6170c02440030891608d824c3c008e1866412402c914d2e11831066004c72462423990ce
-  | 20 => 0x53458df0446525042c010458e10011941700318c3903c51440cd70130914f3110832057c56d90c010730634e2421c6
-  | 21 => 0x18604a60374339028865d1512980160030c83d404a5000822cd3c70cb54c2cd0850cc3891401435911111901c2
-  | 22 => 0x55655e04a3000051801d774d1005418c20092495c04851832c95c914c0455611630965c31403c82850c520c115
-  | 23 => 0x96560494001486c35002800c00054021cd45635e2a114969624a1140c11c81cb14b0851800de4454064c3148
-  | 24 => 0x29305f1870c355e00b18d0401050482c748e5471c210215c1140431d340f58708028b14318c2cf158
-  | 25 => 0x1355c19000348458e21004310108f30d0030490c614a28238a34110d0ca38b68009362015e0c5292
-  | 26 => 0x4ca10c48e2060055cd50420610025504222024d18419f1c258404988a10310044a08d48a1ce2c3
-  | 27 => 0x850d724b6c92c210400a1d02d26890861093041821811442154000c510f08a29f58a
-  | 28 => 0x61609380711b0030081810500d621874f0898ce10624204a18d18030a1c311008b349
-  | 29 => 0x10a0494083051810080c41dc30b49008c20c3161012444003c91841490d2087
-  | 30 => 0xc750f10118a0c640168370324435260708f30b45e0421005048862493c4183
-  | 31 => 0x50b1806c130304810b0c80c84c44460895561c13804d011a20420b286
-  | 32 => 0x15a1d884738108b3c91033832172c4088646040402247753111244
-  | 33 => 0xc88c359a0480831c51d30cc0d114a08420064830248b2c84a0
-  | 34 => 0x8831ca0c16880910d05c814310334508004428944221a386
-  | _ => 0
-
-theorem indexed : indexOK 1257 101 paint places lookup = true := by decide +kernel
-
-theorem short : pairOK 101 paint places = true := by decide +kernel
-
-theorem long : tableOK 1257 101 36 35 paint places offsets = true := by decide +kernel
-
-theorem limit : 1257 ≤ (36-1)*(35+1) := by decide +kernel
-
-theorem good_colouring_3_36_1257 : GoodColouring 1257 36 (translated paint) :=
-  translateGood indexed short long limit
-
-theorem exists_good_colouring_3_36_1257 : ∃ c : Nat → Bool, GoodColouring 1257 36 c :=
-  ⟨_, good_colouring_3_36_1257⟩
-
-/-- This is a lower bound. No claim is made about a matching upper bound. -/
-theorem W_3_36_lower (n : Nat)
-    (h : ∀ c, Mono c true 3 n ∨ Mono c false 36 n) : 1258 ≤ n :=
-  lowerBound indexed short long limit n h
-
+private def reds : List Nat :=
+  [10, 44, 61, 74, 81, 93, 119, 121, 126, 132, 135, 148, 155, 185, 187, 192, 210, 237, 259, 261, 274, 278, 280, 283, 284, 298, 304, 321, 354, 357,
+   377, 378, 380, 385, 389, 415, 426, 459, 465, 468, 483, 491, 502, 520, 537, 542, 563, 580, 594, 600, 613, 617, 629, 631, 666, 676, 687, 718, 722,
+   728, 755, 765, 777, 784, 787, 821, 824, 835, 838, 859, 866, 870, 895, 912, 932, 933, 935, 940, 944, 962, 970, 987, 1009, 1036, 1038, 1044, 1061,
+   1088, 1092, 1097, 1098, 1112, 1117, 1120, 1129, 1131, 1154, 1171, 1192, 1221, 1223]
+def paint : Nat → Bool := memList reds
+private theorem cert : certOK 1257 36 35 reds = true := by decide +kernel
+theorem good_colouring_3_36_1257 : GoodColouring 1257 36 (translated paint) := translateGood cert
+theorem exists_good_colouring_3_36_1257 : ∃ c : Nat → Bool, GoodColouring 1257 36 c := ⟨translated paint, good_colouring_3_36_1257⟩
+theorem W_3_36_lower (n : Nat) (h : ∀ c, Mono c true 3 n ∨ Mono c false 36 n) : 1258 ≤ n := lowerBound cert n h
 end MixedProgression36
 
 namespace MixedProgression37
 open MixedCertificate
-
-/- Zero-based mask from Crystal_W5_Green14_Three_37.lean.
-   Red positions on [0,1337]. Both colors are tested for every positive difference. -/
-def paint : Nat → Bool := shade 0x1001800002000400008000400084000000101a000000212014c000000080000008012000410008800a001000000010020000028440000400020800000000800101080000200044000102000000021800000050000020000000100000202298000100004004000880000000452000004000000808004c000010002000020440000000201000002004800501808000200002000001000100080200040000c0024000008000000020
-
-def places : Nat → Nat := position 0x534a5149e88d029df37a67cca95929251ca190b2023ec748e51be3744f8670a212c1682100dffbf37e2f91e23b9742e7dcd396704dc5b5b47670cc195b1560cc09782e9592b1161aa6548a353625549a92523a444868c10f2124067fcef1da3b0754df1a3336638c598a2e8594a894a28c4948e1051f43dc750e81c037c6b8c51622604407b0e21882784e0820f813805
-
-def lookup : Nat → Nat := address 0x680000000000000000000000676600000000000000000000000000000000000000000065000000000000000000000000000064000000000000000000000000000000000000630000000000000000000000000000000062000000000000000000000000000061000000006000000000000000000000000000000000000000000000000000000000005f000000000000005e5d005c0000000000000000000000000000000000000000000000000000005b000000005a0000590000000000000000580057000056550000000000000000000000000000000000000000000000000000000000005400000000000000000000000000000000000000000000000000000053000000000000000000005200005100000000000000000000000000005000000000004f0000000000000000000000004e0000004d00000000000000000000004c004b0000000000000000000000004a0000000000000000000000000000000000000000000000000000000000000049000000000000000000004800000000000000000000000000000000000000000000004700460000000045000000440000000000000000000000000000000000000043000000000000000000000000000000004200000000004100000000000000000000000000000000000000000000000000000000000000000000004000000000000000000000000000003f000000000000003e000000003d0000000000000000000000000000000000000000003c00000000000000000000000000003b0000003a0000000000000000000000000000000000390000000000003800000000000000000000000000000000000000000000000000000000000000370000000036350000000000000000000000000000000000000000000000000000000034003300000000000000000000000000000000000000000000320000000000000000000000000000000000000000000000000000000000000000310000000000000000000000000000000000000000000030000000000000002f0000002e002d00002c2b0000000000000000000000000000000000002a000000000000000000000000000000000029000000000000000000000028000000000000000000000000000027000000260000000000000000000000000000000000000000000000000000000000000000250000002400230000220000000000000000000000000000000000000000000021000000000000000000000000000000000000000000000000000020000000000000001f0000000000000000000000001e00001d1c0000000000000000000000000000000000000000001b00000000000000000000000000001a0000000000000000000000000000000000000019000000000000180000001700000000000000000000000000000000000000000000000000000000000000001600000000000000001500000000000000000000000000000000000000000000140000000000000000000013000012000000000000000000000000110010000000000000000f0e000000000000000d00000000000000000000000000000000000c000000000000000000000000000000000000000b0000000000000000000000000000000000000000000000000a0000000000000000000000000000000900000000000000000000000008000000000000000000070000000000000000000000000000060000000000000000000000000000000000000504000000000000000000000000030000020000000000000000000000000000000000000000000001000000000000000000000000000000000000000000000000000000000000000000000000000000
-
-def offsets : Nat → Nat
-  | 0 => 0x1539240e11d1c005b10220108079b2823853032c131f2970440d34058ce1c454e0d119f1007015a05870c10804912ce0e00c109668730201539318380858a08c04700745360f30939200c096845
-  | 1 => 0x4113c93835403510c500604f3621880900450153db2c050125609190334a5012153d508e01a6db0c10130492057c16410143180d71c129225405550f4061c00cb0c82631da11240918731009f
-  | 2 => 0x78960200928009e0014533001013e40c510e70758d0873c12c485c20444554c54125644a69c0c10014c50c458a88101621418060c11221628259c00811308215239c44c11238a00c48168d
-  | 3 => 0x129b18804254c00719255514b00230a1cd15478010b3088811967803ca1ca6561ce34d0407890048423c030055c19604b0c061b10f00a5474a40cc04504f1110d63e12842c324e24f062
-  | 4 => 0x2120900218b35a08660f18a0883464c01835a044230018252112400815a11856418d0010ca14281450d00c2463d711308331051530f4490813461831184c109c0dd4472c73cc6c1
-  | 5 => 0x82551820075010967110cd18c0c70058d081618808a50a00490855f64100f00908158b42100634f6c70cc4085462d018f5ce3c224330234b3c83485d91c534901618a34d
-  | 6 => 0x324178258f1015881c42c010d91a14d7c310539800d74810d8871d010135d51c18918e1c914358408a2de3c401a38549605635224410920d58b44d10158b5080054c92ce
-  | 7 => 0x852415510c608b68f08540a6801e144f1d00df30b0d018600f7c43d741d1c81c628e0cb00504964d78720728326005d0020074c80611d041e1411171070233cc211
-  | 8 => 0x842cc5900241c50d74d008f14140d20490e15c2245110014012421d564b01608630e31614e0873408cf24205200005012415214f11c0e42c620801b1073da
-  | 9 => 0x2461c959504c4c835118411a40c5d254234538a4cf18300150219d4dd18a5842472c72570532dc28e1c810d00644404748901d8413880c50c744d0162c6699
-  | 10 => 0xb3de00438a1d07110565810d20cb4d51022595103885c411138290724c1122c628128b58008770025b4100144442c760920320250f54535614300c2871de
-  | 11 => 0x348244e45d2d61553482875c428f3004877044803c58902091873430466d228b15d5872d51d31013871851d71922cc0c218445438c18600b0c571f
-  | 12 => 0x5981004446d724240755a20c60b18964e6455441434421814470170c121310a55610c6400c188504e75000220d2c07c161944420d1c901e44f183
-  | 13 => 0xf04909450c18e2e01a30c366100638e39410d7431020542cc6055c74425080963404065c434910619b14818a01714e3ca08910564401471c207
-  | 14 => 0x19a54f3420480c955891428c0ca04028619d1dc69a40710e00840718825514f00340b58b09890b01408914c0ce38b5500863d1005144256
-  | 15 => 0xc04f48505e8cb0c73c51cb90e0d90db54704560200430684354350111400e5110432440100da21308028b1039111ce90809401768610e
-  | 16 => 0x31061a1cb9060ca0152077030c50cb3512462820056970c315e84178d2853803c85cc2451c118f01b04854314e0c43a428f00734d788
-  | 17 => 0x27d669221201a00428328c15240c50769b4023470c62111c474040f2402434822421cd60174528c18f3540c738310401a09268d
-  | 18 => 0x1b51844419d00151901245c1455ca0c94cf0424073c50c346360604018110540804058b8530856982cb6154dc18328900c104088
-  | 19 => 0x1b24754130048b44e24e34574710314310b00915169e0d61c609120600368420e40065704204320628b14750c5e331000b18335c
-  | 20 => 0x18934488410c0433420060cf90b0481013df1a010f40a8c308f5431472db2831822c14830c42933462055a00202c32d1
-  | 21 => 0x2122190c46142856d70061533c10d538434a4504082850d411004614b1ca0862c205548a0c36845cb35400615220f
-  | 22 => 0x911e0400d94077001122414410060437405813813610c07953e010045910a09424138620f7430c544400a44a5df
-  | 23 => 0xc318101434940508e34314a0c93406434020cb61115804a90721328b8490850424cf40a1c60c30181443a2
-  | 24 => 0x34c80033611cd61c15810110918b0560040d70133c52953080c744f3cb5600811021562572630030c634a
-  | 25 => 0x1525220a4474cc40102408020e30865918518f00e30884518310c4c81cc06358210e20500f41a0c3
-  | 26 => 0x40064042d760015a00e00a21305304f8571130c708229534e4480c810a30109188220c00958c162
-  | 27 => 0xe2cb18b2842c61840972cd0971480cb09b1c85040823141cb6a390328504808848200a38e108
-  | 28 => 0x28235b0052900831420231c404164e35364380c1910827c835a2103870c131009b002188808
-  | 29 => 0x4b15014c45d14931310244134f14a6070c72110821844c71cc74804321b00d10244b
-  | 30 => 0x66090c61441ce24b08318428c4a430548341a0821c920419a3c11c700f088602
-  | 31 => 0x90880547c968b4051818c80c774419c38b7d00d108249330748404a012343087
-  | 32 => 0xc09f08019c6c12c70512861833117841d11873030825ce2e02810041cc1ca
-  | 33 => 0x1a1c434050a0425c11566491d60c61a128481a8470821d216300d30e3c4
-  | 34 => 0x614b8600c140204b38634539034334724618424b0822970019058d0
-  | 35 => 0x21461071920436415132d940f5861460cc24a38d1c408200d049360
-  | 36 => 0x28011a4
-  | _ => 0
-
-theorem indexed : indexOK 1338 105 paint places lookup = true := by decide +kernel
-
-theorem short : pairOK 105 paint places = true := by decide +kernel
-
-theorem long : tableOK 1338 105 37 37 paint places offsets = true := by decide +kernel
-
-theorem limit : 1338 ≤ (37-1)*(37+1) := by decide +kernel
-
-theorem good_colouring_3_37_1338 : GoodColouring 1338 37 (translated paint) :=
-  translateGood indexed short long limit
-
-theorem exists_good_colouring_3_37_1338 : ∃ c : Nat → Bool, GoodColouring 1338 37 c :=
-  ⟨_, good_colouring_3_37_1338⟩
-
-/-- This is a lower bound. No claim is made about a matching upper bound. -/
-theorem W_3_37_lower (n : Nat)
-    (h : ∀ c, Mono c true 3 n ∨ Mono c false 37 n) : 1339 ≤ n :=
-  lowerBound indexed short long limit n h
-
+private def reds : List Nat :=
+  [5, 39, 62, 65, 78, 79, 98, 113, 123, 136, 152, 177, 197, 215, 223, 224, 232, 234, 247, 250, 261, 284, 293, 326, 330, 337, 357, 372, 394, 395, 398,
+   411, 419, 446, 469, 472, 474, 478, 511, 515, 530, 542, 560, 579, 580, 583, 585, 589, 597, 620, 653, 676, 678, 707, 708, 713, 745, 752, 770, 774,
+   789, 811, 816, 824, 839, 875, 881, 898, 918, 922, 927, 929, 953, 964, 996, 1009, 1011, 1023, 1027, 1040, 1046, 1061, 1064, 1075, 1103, 1134, 1135,
+   1138, 1140, 1149, 1152, 1157, 1185, 1187, 1188, 1196, 1226, 1231, 1246, 1263, 1282, 1297, 1319, 1320, 1332]
+def paint : Nat → Bool := memList reds
+private theorem cert : certOK 1338 37 37 reds = true := by decide +kernel
+theorem good_colouring_3_37_1338 : GoodColouring 1338 37 (translated paint) := translateGood cert
+theorem exists_good_colouring_3_37_1338 : ∃ c : Nat → Bool, GoodColouring 1338 37 c := ⟨translated paint, good_colouring_3_37_1338⟩
+theorem W_3_37_lower (n : Nat) (h : ∀ c, Mono c true 3 n ∨ Mono c false 37 n) : 1339 ≤ n := lowerBound cert n h
 end MixedProgression37
 
 namespace MixedProgression38
 open MixedCertificate
-
-/- Zero-based mask from Crystal_W5_Green14_Three_38.lean.
-   Red positions on [0,1377]. Both colors are tested for every positive difference. -/
-def paint : Nat → Bool := shade 0x80004000060501000000104000a0200000000801000008600080004002010000021000001040080000008c10000004208000000010c001010022002040000000010000000800010c000010022000020840000000201000810004000408000000002040000140020080001000080000400a2000000430000404001000200000c00009008000084000000101002000001210000000d0004002000002001400000800202000400000000
-
-def places : Nat → Nat := position 0xa874ca8f51da2d452864f09d536e6ccd195f29247c8a9131ee3545d8a90f61c42083503df9bef7dcfa1e73c9786e81cdb9a718e11bcb756d2d899e31f618c1d832f05cab8566ac7584a854c28b5089d93325f4728c90e21a41a80cf81df3946fcde9b933c664cc1862fc5c0b094b2944dc9a12b22e4487a0ec1c2320628c01462885009210a1b43005e08e0e418822
-
-def lookup : Nat → Nat := address 0x67000000000000000000000000000000006600000000000000000000000000000000000000656400000000000063006200000000000000610000000000000000000000000000000000000000000000000000006000000000005f00000000000000000000000000005e005d000000000000005c0000000000000000000000000000000000000000000000000000000000000000005b000000000000000000005a00000000000000000000000000000000000000005900000000585700000000000000000000000000560000000000000000000000000000000055000000000000000000000000540000000000000000530000000000000000000000000000000000000000000052000000005100000000000000000000000000000000000000000000005000000000004f000000000000000000004e0000000000000000000000000000000000000000000000000000004d0000004c4b00000000004a0000000000000000000000000000000000000000000000000049000000004800000000004700000000000000000000000000000000000000000000000000000000000000000000460000000045440000000000000000000000000043000000000000004200000000000000000000410000004000000000000000000000003f0000000000003e000000000000000000000000000000000000000000000000000000000000000000000000003d000000000000000000000000000000000000000000000000000000003c0000000000000000000000000000000000003b000000003a390000000000000000000000000000000000000000003800000000000000000000370000003600000000000000000000000000000000000000350000000000340000000033000000000000000000000000000000000000000000000000000000000000000032000000000000000031000000000000000000000000300000000000002f000000000000000000000000002e0000000000000000000000000000002d0000000000002c000000000000000000000000000000000000000000000000000000000000000000000000002b0000000000002a0000000000000000000000000000000000000000002900280000000000000000000000002700000000000000000026000000000000000000000000000000000000250000000000000000000000000000000024000000000000000000000000000000000000000023000000000000000000002200210000002000000000000000000000000000000000000000000000000000001f000000001e1d00000000000000000000000000000000001c000000000000001b000000000000000000000000001a000000000000000000000000000019000000000000000000000000000000000000000000181700000000000000000000000000000000000016000015000000000000000014000000000000000000000000000000000000001300000000120000000000000000000000000000000000000000000000000000000000110000000000000010000000000000000000000f0000000000000000000000000000000000000000000000000e00000d000000000c000000000000000000000000000000000000000000000000000000000b0a000900000000000000000000000000080000000000000000000000000700000000000000000000000000000000000000000000000600000000000000000000000005000400000000000000000000000000000000000000000000030000000000000000000000000002000000000000000100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
-
-def offsets : Nat → Nat
-  | 0 => 0x4130060476c53811e12941003503085845c529b0c015910588400d1ca0cb1a571210054a0d314480830634f1a519504c2524142810da10044734e54048221311d1ca60211c00134c5cc0563473a2
-  | 1 => 0xcd0a00034223cc0863ce28f34b0963415423120964c21834011504a45cb08a40124259250a2461d549928054451148f00154f0880c66ca48928525038369134340e00638b6004860dd611
-  | 2 => 0x111058d38668111624239a1c158c64a04a3415d004450a10334e74f1c194a1070562824de18948e39d1c444d2c66500482c11487444133400904895112c029a2404081d511830e1172d3
-  | 3 => 0x2921d74441ca4c71854da18028d1dc29124c1014c008d45e2c558680010f40a54e1120ca64c6452962884c74c028754504935c30438210d3c17c818171b1c33c53cc58c04e448318
-  | 4 => 0x1800f0a114f2005057c854024c01c1804024cf0866c845400485808314079528370554821168205e44f58d28c00928c1c254b0c854300539412401c14744568908450808668b3a0
-  | 5 => 0xf68421244300c60c40064600b34029860c0462ce1c301255e0c08d018945710a6d038350818564c68050500248e50c24624169110b2054166c434810328a51b2492c5258210
-  | 6 => 0xc28330430319602415510a2c10d62c402360e3110d930420444584005601701244e6c58421892d119578804728b1523171c42065c341710b05831334c04b3c434f357207
-  | 7 => 0x224f4039060d714810f6002580462191426154500874c72a141104c3113025d050f24324f6032820041963d07030c61c03d478040d0c11c21e365400d20b35d50418c
-  | 8 => 0x465b2d820c1d130a18c3422c425440548f48619734024b21b28410934d15e0de74c2820cc04224d58c90400e2db1850d25481921421594cd3842870ca885190312
-  | 9 => 0x7066910d70491d310d1c82ca4d069a0423d328504e08a59221c6005081cf1944c610e4437ca14114a04d09954c6124820c809010e5cd14511e1495833501d0
-  | 10 => 0x74670404028455c64c2480407201c00860574580da90154320339601d10244210c0440647012625c42c00c609f4dc3911c514a3012093889481193450dc
-  | 11 => 0x7cc4860081530c158c29c05445154420b50d34b4c13e134231048644228131645610d10034850544231134d1995811ce48d10414211034d40d5cc108
-  | 12 => 0x207243ca18e2c218b0626500093151c70c76804d050714090440268164a14325618371820a2420dc20458018008608a9177c35c230510c1cf557
-  | 13 => 0x45e6062013202d150809070044b2d278820d09051410520428f6c00d01425952c344a7cb0522c71405572462001474c61c62cb0c254e59d116
-  | 14 => 0x14638c41101d0534080d524150208520094d15d45535741b20b1402839022c820110652341805214121600418201320310a4946463426cd58f
-  | 15 => 0xa21e5832435103c800b4883972db3c71011078813cd0474d31d85010510d21cc84a5460400d40d13152866c518e4940cc11820f2820c6
-  | 16 => 0x104030cc3470583190dd6061cc0170c101221608a24a0a11d154204941e2051817c602108f0d528a5560872e31481531832cd110602
-  | 17 => 0x64841473578871061825c160e20e1818c024419262140220534308174a84d5022823091994c60c162308a40d3141c54450c8189
-  | 18 => 0x41e0d90812460d87406c16040500650036ca1410065630a304024524904319f2636010c54c484b0431db08854829c89084a143
-  | 19 => 0x1d33d12e344c6cf0c70ce24750b2013cf0800880064cc29065b94a05b28e1882c60823560846411890d008f5872cc208588
-  | 20 => 0x76601449013003560c575358218428304f38748b0841e460708392330d38510314672138708e0442444c308d2c525b355
-  | 21 => 0xa0500557cb3970480db5400c082500450b5052418013c955520308218a01011b5d254830608184c1c450409e38918e
-  | 22 => 0x1a04a1142c96465240431c090009a1c548744c16060904330e0805090062dc50510884a20d05334670a8040831cd
-  | 23 => 0x40a6d120a68064f22174634818a8c220690818634c3000cb2463890835491863862d911630108865020a6c6084
-  | 24 => 0x78c110889238b3c348700c08b00950e3dc3462c11403080816870910ce1d13d018624604508d34b39e688
-  | 25 => 0xc3420444d004e7898c41417911cb2cc0c11c14df2cf04b4d40832031ca2e34875c118608614964f
-  | 26 => 0x61e9200440db2010d31c234d04004c30a11229011c5c180871c0980cb0ce15220704c88a08b106
-  | 27 => 0x52ca1412173c501314308d28b10c64408324d0c614504528d30e0966834835135c17c72d408b
-  | 28 => 0xc29093c80806ca6400c684690a28150675f1832817851121620882cf0ce0cf04838e160
-  | 29 => 0x1425e4644006c20097c41cc04125104438d2cc38604d1901d410508524a5034417592cb
-  | 30 => 0x618120741876418118a0582571c14ce7442891c170380638b18c08514615205f0c9
-  | 31 => 0x304c0484ca90334235071004c2136c77c404b7de0c724a6c608c1141411c3
-  | 32 => 0x10104444b0851023421568812a55cf2cc3812041cc2436d161d0944c604a
-  | 33 => 0x29334a3060c544210224404518e7905cb05d2987048cb0c7256088301
-  | 34 => 0x14060a21e1c330214210130420a1491813d15164138442c329008f
-  | 35 => 0x404d140a2461cc0c220204510414431f04522018a2497a34840cf
-  | 36 => 0x131628e018b2df
-  | _ => 0
-
-theorem indexed : indexOK 1378 104 paint places lookup = true := by decide +kernel
-
-theorem short : pairOK 104 paint places = true := by decide +kernel
-
-theorem long : tableOK 1378 104 38 37 paint places offsets = true := by decide +kernel
-
-theorem limit : 1378 ≤ (38-1)*(37+1) := by decide +kernel
-
-theorem good_colouring_3_38_1378 : GoodColouring 1378 38 (translated paint) :=
-  translateGood indexed short long limit
-
-theorem exists_good_colouring_3_38_1378 : ∃ c : Nat → Bool, GoodColouring 1378 38 c :=
-  ⟨_, good_colouring_3_38_1378⟩
-
-/-- This is a lower bound. No claim is made about a matching upper bound. -/
-theorem W_3_38_lower (n : Nat)
-    (h : ∀ c, Mono c true 3 n ∨ Mono c false 38 n) : 1379 ≤ n :=
-  lowerBound indexed short long limit n h
-
+private def reds : List Nat :=
+  [34, 49, 57, 71, 94, 96, 109, 133, 146, 160, 162, 163, 192, 197, 200, 225, 236, 244, 274, 279, 299, 308, 311, 330, 331, 353, 368, 382, 390, 408,
+   409, 414, 441, 445, 447, 458, 479, 496, 515, 525, 538, 540, 562, 569, 607, 614, 630, 644, 651, 664, 673, 706, 711, 717, 737, 741, 752, 774, 775,
+   780, 799, 828, 866, 873, 885, 889, 900, 908, 922, 923, 928, 963, 969, 974, 1000, 1006, 1007, 1011, 1039, 1050, 1056, 1080, 1085, 1108, 1117, 1130,
+   1147, 1161, 1162, 1167, 1188, 1199, 1233, 1241, 1243, 1258, 1264, 1292, 1300, 1302, 1309, 1310, 1330, 1347]
+def paint : Nat → Bool := memList reds
+private theorem cert : certOK 1378 38 37 reds = true := by decide +kernel
+theorem good_colouring_3_38_1378 : GoodColouring 1378 38 (translated paint) := translateGood cert
+theorem exists_good_colouring_3_38_1378 : ∃ c : Nat → Bool, GoodColouring 1378 38 c := ⟨translated paint, good_colouring_3_38_1378⟩
+theorem W_3_38_lower (n : Nat) (h : ∀ c, Mono c true 3 n ∨ Mono c false 38 n) : 1379 ≤ n := lowerBound cert n h
 end MixedProgression38
 
 namespace MixedProgression39
 open MixedCertificate
-
-/- Zero-based mask from Crystal_W5_Green14_Three_39.lean.
-   Red positions on [0,1417]. Both colors are tested for every positive difference. -/
-def paint : Nat → Bool := shade 0x800400000002100000201000000042021000120c80000000460c0000001020000001000000800c00000800000000680002008940000004000400000240040401100010000824080000000040000008000000014001020001008000004000000002102200000482002000101100004000000800010242400000030800000108000410000000204040040000800000082001000000806400002000000001202000020000080000500000000200084
-
-def places : Nat → Nat := position 0x56babd4f69c521a313ea7aced9d13626accf99d32e554a694b27e4f4808f317221c3786d07dfd3f97eef95edbd77a8f49db3a671ae29bf3766d8da1ac347682cf99bb125eeb51692c457aab151a8a4ca9812ca5547c8ed1aa29430841061fa3be730e29c237a6e8ce99c32e5f0bb9662c05049d13224c44c7b8f11c832c610c117c2a4420810f21942783a07005403802
-
-def lookup : Nat → Nat := address 0x68000000000000000000000000670000000000000000000000000000000000000000000000000000000000000000660000000065000000000000000000000000000000000000000000006400000000000000006300000000000000000000000000000000000000000000000000000000006200000000610000000000000060000000005f0000000000000000000000000000005e00005d00000000005c5b00005a000000000000000000000000000000000000000000000000000000000000000059000000585700000000005655000000000000000000000000000000000000000000000000000000000054000000000000530000000000000000000000000000000000000000000000000000000052000000000000000000000000000000000000000000000000510000000000000000000000504f000000000000000000000000000000000000000000004e0000000000000000000000000000000000000000000000000000000000000000000000004d4c004b00000000000000000000000000000000004a0000000000000000004900000048000047004600000000000000000000000000000000000000000000000000000045000000000000000000000000000000440000000000000000000000000000000000000000000000004300004200000000000000000000004100000000000000400000000000000000003f0000003e0000000000000000000000000000003d000000000000000000000000000000003c00000000003b00003a0000000000003900000000000000000000000000000000000000000000000000000000000000000000000038000000000000000000000000000000000000000000000000000037000000000000000000000000000000000000000000000000000000000000000000003600350000000000000000000000000034000000000000330000000000000000000000000000000032000000000000000031000000000000000000000000000000000000000000000000300000000000000000000000000000000000000000000000000000000000000000000000002f000000002e0000000000002d0000002c000000000000000000000000000000000000000000002b00002a00000000002900000000000000000000002800000000000000000000000000000000270000000000000026000000250000000000000000000000000000000000240000000000000000000000000000000000000000000000000000230000000000000000000000000000000000002200000000000021000020000000001f00001e000000000000000000000000000000000000000000000000000000001d1c000000001b00000000000000000000000000000000000000000000000000001a000000001900000000000000000000000000000000180000000000170000000000000000000000000000000000000000000000000000000000001600000000000015000000000000001400000000000000000000001300000000000000000000000000000000000012000000000000000000000000000000000000000000000000000000110000000000100000000000000000000000000f0000000000000000000000000000000000000000000000000e00000000000000000d0c00000b00000000000000000000000000000000000000000a00000000000000000000000000000000000000000000000000000000000000000000000009000008000000000000000700000000000000000000000000000000000000060000000000000000000000000000000000000000000500000000000000000000000000000000000000000400030000000000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000100000000000000
-
-def offsets : Nat → Nat
-  | 0 => 0xc8045887441c43c21400a00c01407467182c05a40014490c205b3d808b1c90cf40508691a8813464086241060d60852d01c345a48608409c0046844057861cb49b14c6080025240874d550188d102
-  | 1 => 0x48d3ce5432072c21014414820ce49168548b75200810148034790d1431011e208c1157de00670b31079414140c0854830489163040c33ce08f3ca09a48315634281240404b7130c92a401c19a0c1
-  | 2 => 0x25760518004c00a54d04324e2d10e21d38001495c00895160033c564928100a7488234061c24243436480010d75831487980040152412184414551033220555c23c019f00f78d18e8d0440087
-  | 3 => 0x12c31662802002ca05528858264539f2441808491835460816400e348d0ca3e03c38055115520804991c244101058f60d0411cb4471d419628109819378a60b0055c90447a049344d04014e
-  | 4 => 0xe1c064814858455444b6870c11860057049020c158329c5c134f19d5901de11201361515028610914850e04078714030028a9200834d43191130501161d70c968819800f2c0126
-  | 5 => 0x446c52016832626c210b89610d30b04708c11700670e61544c54334b88604c6040012d90429125cc44228401430800829705580028b4c76833df1d01955912c84090c0056
-  | 6 => 0x4cc58e60d7480830402831990c791c05625414025411504074669d1406a415008450a3063801cc9133c424918330051028385430f1170993d10c50941011d26db380601
-  | 7 => 0x40c30254f1173034043c128810032205158604e1d21c164298829e7017cc0c52004d18873460000c52030da55c3c01e43c94883453022c40265109092060170906403c7
-  | 8 => 0xd22860561ca02118b1df8012d13cc00624228b5526001da6244424000474cd04240f60b05f40709014914a3c27153181c01511d12877891842c716200e546080562
-  | 9 => 0x1540c10135030994140c101b04638b0061d039a9838515092662822856071026d22402db0c24861901585130493c731424049e5432c11106075cc1c50056d34c0093
-  | 10 => 0xe6481820c70ca2c206108d4020dc20d44b90274750a0098090c65060645ca29e00508809804428335518e4850dd2a08cc2004c12dc4d01816cb01148f14014b
-  | 11 => 0x62050034c87cb6493c848a20d2811857d501965408014c00b7552db20a5c314b60610a3cb00a6906052433411cf0d934a68814f40404401821d7c028b
-  | 12 => 0x51a130714568204e78834814f58181455c14204a3042d611a5811463ce5c81053a41930cb08e10019734014a1155d49843102493876010048c474018d
-  | 13 => 0x7c42825843cc28068e16538241d70289350d15334f1c321224750410505318a4d605054e1cc2d030720109440c00358d36514d0098101c0304
-  | 14 => 0x1cc1483494591242cd39064905d0ca2d404218438090c05444430378a01918654e34729069e28768520248f68c0c80cc20d0014853c0219
-  | 15 => 0xb0cf0c030b64f5e16403d90424c42488c31903c304254106029f1c80d81c47561825d714309560f74438b10b6573031c3012048440216
-  | 16 => 0x24a0840130557cd4012044801110e30ce3c159a21e3040129071c62500622c128205565b0d51cd58218549e1d410739200b0c12c0552
-  | 17 => 0xa5173037d25484cd0400c91804d51cc1403c80c684210278731e2917834822032110d01244450c259344a18c14a9510072c3040891
-  | 18 => 0x116c40ce5433952017171020134c72070412c11104c132300620004d8411e052294568338500221219329a6d03950055ca1000ca
-  | 19 => 0x2841133d97023c31cd35910914d05670339e08d3090041c339e10a3242811404ce5c32d50c274234924670918b00f59a280053
-  | 20 => 0x21405f00d18395710a18595320d1640d76c91a01045862632c700848544100631930e54a1028424ce64b553006249180201
-  | 21 => 0x16d82007cb7156450903d67c018504628520e08138949125518900568969300d1482121c20c215494a00e260640446
-  | 22 => 0x28305f1094044c15460c00cc0490524c72d15932c48820c434020c8cb02620c1513453c22821070054e2680614
-  | 23 => 0x38a14d1172c10853c851c1c56215cc4821011800c704c18f4d108740700f5cc88e3e248520214200c111700156
-  | 24 => 0x58759e44225f2541d70cd84800380e00a3474c12c90c43548090111874491cc4105526c20023c320010b
-  | 25 => 0x508d4d924114c7cb09d2c60c219028b71844620411f0cf00855110e28d1871d73070027424400d1
-  | 26 => 0x4306434060b2d73820451852cb34510b0c50590844da0035902e24c71084d02cf01a1c25801d9
-  | 27 => 0x92d426101a29b0c815224340014d80d18174619208600495d0cc38a2d036011900b408440182
-  | 28 => 0x2068476cc8c310131315110a04d2940581c54e000618f50420311670c21700e10a340382
-  | 29 => 0x60a2460cb2218540d30893891d73c14c138918b00c08735c3061840c611400a2533c010f
-  | 30 => 0x1052c32416cc00319e98554790304e04781f01e39c08e2454931cd343023106300464
-  | 31 => 0xb08138a8c739064538530b4410c11db0162091d00a670e19415b0090c454010b
-  | 32 => 0x8674a0d131109f3431455dc04904302649a24751208b207250024185480904
-  | 33 => 0x28318f5d909b7034d40cf6811410050ca61b24f90a0951c900b30c1c02c9
-  | 34 => 0x1b1883180871050c828304b0121457031484633d308a0093623c051c
-  | 35 => 0x4d74920e1950894881031410019882cb2850c62c56580085d4540453
-  | 36 => 0x8831450060a488030b
-  | _ => 0
-
-theorem indexed : indexOK 1418 105 paint places lookup = true := by decide +kernel
-
-theorem short : pairOK 105 paint places = true := by decide +kernel
-
-theorem long : tableOK 1418 105 39 37 paint places offsets = true := by decide +kernel
-
-theorem limit : 1418 ≤ (39-1)*(37+1) := by decide +kernel
-
-theorem good_colouring_3_39_1418 : GoodColouring 1418 39 (translated paint) :=
-  translateGood indexed short long limit
-
-theorem exists_good_colouring_3_39_1418 : ∃ c : Nat → Bool, GoodColouring 1418 39 c :=
-  ⟨_, good_colouring_3_39_1418⟩
-
-/-- This is a lower bound. No claim is made about a matching upper bound. -/
-theorem W_3_39_lower (n : Nat)
-    (h : ∀ c, Mono c true 3 n ∨ Mono c false 39 n) : 1419 ≤ n :=
-  lowerBound indexed short long limit n h
-
+private def reds : List Nat :=
+  [2, 7, 21, 56, 58, 79, 101, 121, 129, 132, 169, 190, 193, 194, 203, 228, 241, 247, 275, 294, 306, 314, 321, 352, 358, 375, 380, 407, 412, 413, 442,
+   445, 450, 453, 460, 479, 506, 524, 528, 536, 553, 565, 571, 574, 597, 601, 608, 613, 650, 675, 684, 701, 708, 722, 724, 759, 786, 823, 830, 833,
+   839, 856, 872, 876, 886, 894, 906, 909, 934, 950, 978, 980, 983, 987, 997, 1015, 1017, 1018, 1055, 1078, 1079, 1091, 1116, 1145, 1152, 1182, 1183,
+   1189, 1190, 1194, 1227, 1230, 1231, 1237, 1240, 1256, 1261, 1269, 1274, 1304, 1313, 1336, 1341, 1374, 1387]
+def paint : Nat → Bool := memList reds
+private theorem cert : certOK 1418 39 37 reds = true := by decide +kernel
+theorem good_colouring_3_39_1418 : GoodColouring 1418 39 (translated paint) := translateGood cert
+theorem exists_good_colouring_3_39_1418 : ∃ c : Nat → Bool, GoodColouring 1418 39 c := ⟨translated paint, good_colouring_3_39_1418⟩
+theorem W_3_39_lower (n : Nat) (h : ∀ c, Mono c true 3 n ∨ Mono c false 39 n) : 1419 ≤ n := lowerBound cert n h
 end MixedProgression39

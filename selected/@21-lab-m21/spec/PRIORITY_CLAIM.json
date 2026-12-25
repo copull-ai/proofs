@@ -42,7 +42,7 @@
       "en": "Quadratic bounds on a lattice cell",
       "ja": "二次式の最大値を有限ビットで追いかける"
     },
-    "exercise_c99_sha256": "968ec05bcc9ac799e62877fed680cdb59ad1525220247b070971380ae534977e",
+    "exercise_c99_sha256": "849ed4a1260fd872cc0e42df814b50a1f67004fceee4d3b6c7e7b130bbec954c",
     "function_sha256": "cf580a3c551dfef9a8a264bf46df4d255fc5883bc67aa12f799c6780004e325a",
     "generated_c_sha256": "0aab0786ff5f33213be35de03a39eab7999cd61b9e03e99ce74c35aafc6f53ae",
     "input": "0 <= i < 65536, x = i & 255, y = i >> 8",

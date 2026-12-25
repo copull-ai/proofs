@@ -2,12 +2,13 @@ set_option genInjectivity false
 set_option genSizeOf false
 set_option genCtorIdx false
 set_option autoImplicit false
-set_option maxHeartbeats 4000000
-set_option maxRecDepth 65536
 
 /-
-Copyright (c) 2026 Pure Mathematics Formalization Authors. All rights reserved.
-Released under Apache 2.0 license.
+Copyright (c) 2026 Natsuki Yamaguchi
+Canonical website: https://copull.ai
+Canonical repository: https://github.com/copull-ai/proofs
+SPDX-License-Identifier: LicenseRef-NatsukiYamaguchi-Academic-NC-1.0
+No license or right, express, implied, or by estoppel, is granted under any patent or pending patent application.
 
 An eight-element loop satisfying Equation910472 but refuting Equation914612
 and Equation4512. The loop operations are explicit.
@@ -23,25 +24,23 @@ end EquationalTheories.SpectrumN8BurnBolLoop
 
 namespace EquationalTheories.SpectrumN8BurnBolLoop
 
-infix:65 " ◇ " => Magma.op
 
 private theorem andProof {a b : Bool} (h : (a && b) = true) : a = true ∧ b = true := by
   cases a <;> cases b <;> first | exact ⟨rfl, rfl⟩ | cases h
 
-
 abbrev Equation4512 (G : Type _) [Magma G] : Prop :=
-  ∀ x y z : G, x ◇ (y ◇ z) = (x ◇ y) ◇ z
+  ∀ x y z : G, (Magma.op x (Magma.op y z)) = (Magma.op (Magma.op x y) z)
 
 abbrev Equation910472 (G : Type _) [Magma G] : Prop :=
-  ∀ x y z : G, x ◇ (y ◇ (x ◇ z)) = (x ◇ (y ◇ x)) ◇ z
+  ∀ x y z : G, (Magma.op x (Magma.op y (Magma.op x z))) = (Magma.op (Magma.op x (Magma.op y x)) z)
 
 abbrev Equation914612 (G : Type _) [Magma G] : Prop :=
-  ∀ x y z : G, x ◇ (y ◇ (x ◇ z)) = ((x ◇ y) ◇ x) ◇ z
+  ∀ x y z : G, (Magma.op x (Magma.op y (Magma.op x z))) = (Magma.op (Magma.op (Magma.op x y) x) z)
 
 def IsLoopWithUnit (G : Type _) [Magma G] (e : G) : Prop :=
-  (∀ x : G, e ◇ x = x ∧ x ◇ e = x) ∧
-  (∀ a b : G, ∃ x : G, a ◇ x = b) ∧
-  (∀ a b : G, ∃ y : G, y ◇ a = b)
+  (∀ x : G, (Magma.op e x) = x ∧ (Magma.op x e) = x) ∧
+  (∀ a b : G, ∃ x : G, (Magma.op a x) = b) ∧
+  (∀ a b : G, ∃ y : G, (Magma.op y a) = b)
 
 inductive Q4 : Type where
   | c0 | c1 | c2 | c3

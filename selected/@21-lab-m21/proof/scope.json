@@ -16,8 +16,8 @@
     "proof/Argument.md": "6c1ac8723ff03905920d376bfc00b1b3c9bfaee355087a8fa53ec6794a0248a6",
     "proof/L20.lean": "dfa1519243d73ae06ce5135302f93a464a87cf7859ed66c3a9eb2737bd2e46c3",
     "receipts/originals.json": "d25f45bf13b2711f7c8c1114f9de06ea7828a9550c8cae25db2d059ceb35a868",
-    "src/kernels.c": "968ec05bcc9ac799e62877fed680cdb59ad1525220247b070971380ae534977e",
-    "src/oracle.py": "1ddfc9c430cf906c091dc4972498530fb97659a42f33c037b1801d5a194e2bda"
+    "src/kernels.c": "849ed4a1260fd872cc0e42df814b50a1f67004fceee4d3b6c7e7b130bbec954c",
+    "src/oracle.c": "6e610356f30bc7a07df0ad7023f82ca7848573d6f7e7dd872c9a8d06a79a488c"
   },
   "version": "1"
 }

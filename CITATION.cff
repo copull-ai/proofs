@@ -5,8 +5,9 @@ title: "Zero-axiom proof crystals"
 authors:
   - family-names: "Yamaguchi"
     given-names: "Natsuki"
-url: "https://copull.ai"
 keywords:
   - "Lean 4.36.0"
   - "formal proof"
   - "axioms = []"
+url: "https://copull.ai"
+repository-code: "https://github.com/copull-ai/proofs"

@@ -2,8 +2,14 @@ set_option genInjectivity false
 set_option genSizeOf false
 set_option genCtorIdx false
 set_option autoImplicit false
-set_option maxHeartbeats 4000000
-set_option maxRecDepth 65536
+
+/-
+Copyright (c) 2026 Natsuki Yamaguchi
+Canonical website: https://copull.ai
+Canonical repository: https://github.com/copull-ai/proofs
+SPDX-License-Identifier: LicenseRef-NatsukiYamaguchi-Academic-NC-1.0
+No license or right, express, implied, or by estoppel, is granted under any patent or pending patent application.
+-/
 
 /-!
 # Law 6540 and the decision criterion for arbitrary binary terms.
@@ -23,61 +29,59 @@ namespace Crystal.Order5
 
 section
 variable {M : Type} (op : M → M → M)
-local infixl:65 " ◇ " => op
 
 /-- **Law 6540 implies the left-projection law `x = x ◇ y`.**
 Derivation: 10 intermediate lemmas, 23 rewrite steps in total. -/
 theorem law6540_leftProjection
-    (h : ∀ x y z : M, x = (x ◇ (y ◇ ((y ◇ x) ◇ (x ◇ z))))) :
-    ∀ x y : M, x = (x ◇ y) :=
-  have l1 : ∀ x y : M, (x ◇ (y ◇ (y ◇ x))) = x := fun x y =>
-    calc (x ◇ (y ◇ (y ◇ x)))
-      _ = (x ◇ (y ◇ ((y ◇ x) ◇ (x ◇ ((x ◇ (y ◇ x)) ◇ ((y ◇ x) ◇ x)))))) := congrArg (fun t => (x ◇ (y ◇ t))) (h (y ◇ x) x x)
-      _ = x := (h x y ((x ◇ (y ◇ x)) ◇ ((y ◇ x) ◇ x))).symm
-  have l2 : ∀ x : M, ((x ◇ x) ◇ x) = (x ◇ x) := fun x =>
-    calc ((x ◇ x) ◇ x)
-      _ = ((x ◇ x) ◇ (x ◇ (x ◇ (x ◇ x)))) := congrArg (fun t => ((x ◇ x) ◇ t)) ((l1 x x).symm)
-      _ = (x ◇ x) := l1 (x ◇ x) x
-  have l5 : ∀ x : M, (x ◇ ((x ◇ x) ◇ (x ◇ x))) = x := fun x =>
-    calc (x ◇ ((x ◇ x) ◇ (x ◇ x)))
-      _ = (x ◇ ((x ◇ x) ◇ ((x ◇ x) ◇ x))) := congrArg (fun t => (x ◇ ((x ◇ x) ◇ t))) ((l2 x).symm)
-      _ = x := l1 x (x ◇ x)
-  have l6 : ∀ x : M, (x ◇ x) = x := fun x =>
-    calc (x ◇ x)
-      _ = (x ◇ (x ◇ ((x ◇ x) ◇ (x ◇ x)))) := congrArg (fun t => (x ◇ t)) ((l5 x).symm)
+    (h : ∀ x y z : M, x = (op x (op y (op (op y x) (op x z))))) :
+    ∀ x y : M, x = (op x y) :=
+  have l1 : ∀ x y : M, (op x (op y (op y x))) = x := fun x y =>
+    calc (op x (op y (op y x)))
+      _ = (op x (op y (op (op y x) (op x (op (op x (op y x)) (op (op y x) x)))))) := congrArg (fun t => (op x (op y t))) (h (op y x) x x)
+      _ = x := (h x y (op (op x (op y x)) (op (op y x) x))).symm
+  have l2 : ∀ x : M, (op (op x x) x) = (op x x) := fun x =>
+    calc (op (op x x) x)
+      _ = (op (op x x) (op x (op x (op x x)))) := congrArg (fun t => (op (op x x) t)) ((l1 x x).symm)
+      _ = (op x x) := l1 (op x x) x
+  have l5 : ∀ x : M, (op x (op (op x x) (op x x))) = x := fun x =>
+    calc (op x (op (op x x) (op x x)))
+      _ = (op x (op (op x x) (op (op x x) x))) := congrArg (fun t => (op x (op (op x x) t))) ((l2 x).symm)
+      _ = x := l1 x (op x x)
+  have l6 : ∀ x : M, (op x x) = x := fun x =>
+    calc (op x x)
+      _ = (op x (op x (op (op x x) (op x x)))) := congrArg (fun t => (op x t)) ((l5 x).symm)
       _ = x := (h x x x).symm
-  have l7 : ∀ x y : M, (x ◇ (x ◇ (x ◇ (x ◇ y)))) = x := fun x y =>
-    calc (x ◇ (x ◇ (x ◇ (x ◇ y))))
-      _ = (x ◇ (x ◇ ((x ◇ x) ◇ (x ◇ y)))) := congrArg (fun t => (x ◇ (x ◇ (t ◇ (x ◇ y))))) ((l6 x).symm)
+  have l7 : ∀ x y : M, (op x (op x (op x (op x y)))) = x := fun x y =>
+    calc (op x (op x (op x (op x y))))
+      _ = (op x (op x (op (op x x) (op x y)))) := congrArg (fun t => (op x (op x (op t (op x y))))) ((l6 x).symm)
       _ = x := (h x x y).symm
-  have l8 : ∀ x y : M, ((x ◇ (x ◇ y)) ◇ x) = (x ◇ (x ◇ y)) := fun x y =>
-    calc ((x ◇ (x ◇ y)) ◇ x)
-      _ = ((x ◇ (x ◇ y)) ◇ (x ◇ (x ◇ (x ◇ (x ◇ y))))) := congrArg (fun t => ((x ◇ (x ◇ y)) ◇ t)) ((l7 x y).symm)
-      _ = (x ◇ (x ◇ y)) := l1 (x ◇ (x ◇ y)) x
-  have l12 : ∀ x y : M, (x ◇ (x ◇ (x ◇ y))) = x := fun x y =>
-    calc (x ◇ (x ◇ (x ◇ y)))
-      _ = (x ◇ ((x ◇ (x ◇ y)) ◇ (x ◇ (x ◇ y)))) := congrArg (fun t => (x ◇ t)) ((l6 (x ◇ (x ◇ y))).symm)
-      _ = (x ◇ ((x ◇ (x ◇ y)) ◇ ((x ◇ (x ◇ y)) ◇ x))) := congrArg (fun t => (x ◇ ((x ◇ (x ◇ y)) ◇ t))) ((l8 x y).symm)
-      _ = x := l1 x (x ◇ (x ◇ y))
-  have l13 : ∀ x y : M, ((x ◇ y) ◇ x) = (x ◇ y) := fun x y =>
-    calc ((x ◇ y) ◇ x)
-      _ = ((x ◇ y) ◇ (x ◇ (x ◇ (x ◇ y)))) := congrArg (fun t => ((x ◇ y) ◇ t)) ((l12 x y).symm)
-      _ = (x ◇ y) := l1 (x ◇ y) x
-  have l14 : ∀ x y : M, (x ◇ (x ◇ y)) = x := fun x y =>
-    calc (x ◇ (x ◇ y))
-      _ = (x ◇ ((x ◇ y) ◇ (x ◇ y))) := congrArg (fun t => (x ◇ t)) ((l6 (x ◇ y)).symm)
-      _ = (x ◇ ((x ◇ y) ◇ ((x ◇ y) ◇ x))) := congrArg (fun t => (x ◇ ((x ◇ y) ◇ t))) ((l13 x y).symm)
-      _ = x := l1 x (x ◇ y)
-  have l15 : ∀ x y : M, (x ◇ y) = x := fun x y =>
-    calc (x ◇ y)
-      _ = (x ◇ (y ◇ (y ◇ x))) := congrArg (fun t => (x ◇ t)) ((l14 y x).symm)
+  have l8 : ∀ x y : M, (op (op x (op x y)) x) = (op x (op x y)) := fun x y =>
+    calc (op (op x (op x y)) x)
+      _ = (op (op x (op x y)) (op x (op x (op x (op x y))))) := congrArg (fun t => (op (op x (op x y)) t)) ((l7 x y).symm)
+      _ = (op x (op x y)) := l1 (op x (op x y)) x
+  have l12 : ∀ x y : M, (op x (op x (op x y))) = x := fun x y =>
+    calc (op x (op x (op x y)))
+      _ = (op x (op (op x (op x y)) (op x (op x y)))) := congrArg (fun t => (op x t)) ((l6 (op x (op x y))).symm)
+      _ = (op x (op (op x (op x y)) (op (op x (op x y)) x))) := congrArg (fun t => (op x (op (op x (op x y)) t))) ((l8 x y).symm)
+      _ = x := l1 x (op x (op x y))
+  have l13 : ∀ x y : M, (op (op x y) x) = (op x y) := fun x y =>
+    calc (op (op x y) x)
+      _ = (op (op x y) (op x (op x (op x y)))) := congrArg (fun t => (op (op x y) t)) ((l12 x y).symm)
+      _ = (op x y) := l1 (op x y) x
+  have l14 : ∀ x y : M, (op x (op x y)) = x := fun x y =>
+    calc (op x (op x y))
+      _ = (op x (op (op x y) (op x y))) := congrArg (fun t => (op x t)) ((l6 (op x y)).symm)
+      _ = (op x (op (op x y) (op (op x y) x))) := congrArg (fun t => (op x (op (op x y) t))) ((l13 x y).symm)
+      _ = x := l1 x (op x y)
+  have l15 : ∀ x y : M, (op x y) = x := fun x y =>
+    calc (op x y)
+      _ = (op x (op y (op y x))) := congrArg (fun t => (op x t)) ((l14 y x).symm)
       _ = x := l1 x y
   fun x y =>
     calc x
-      _ = (x ◇ y) := (l15 x y).symm
+      _ = (op x y) := (l15 x y).symm
 
 end
-
 
 theorem law6540_iff_left_projection {M : Type} (op : M → M → M) :
     Holds6540 op ↔ (∀ x y, x = op x y) :=

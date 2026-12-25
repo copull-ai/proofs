@@ -6,7 +6,7 @@ Read two characteristics at the same point and locate the first zero of the dens
 
 At time t>0 clip position x to [ta,tb] and [tc,td] to get A and B. Density is (B−A)/(2t) and velocity is (A+B)/(2t). The functions return the numerators.
 
-With Python 3.11 or later and a C99 compiler on Linux, run ./verify.sh in the extracted folder. The replay checks saved cases and additional boundaries. This host experiment does not require Lean.
+With an ISO C99 compiler on a POSIX host (zero Python required), run ./verify.sh in the extracted folder. The replay checks saved cases and additional boundaries. This host experiment does not require Lean.
 
 ## A check by hand
 

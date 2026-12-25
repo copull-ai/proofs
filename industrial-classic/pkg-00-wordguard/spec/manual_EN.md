@@ -1,14 +1,14 @@
 # WordGuard · 32-bit comparison, selection and clearing
 
-**First run.** Obtain the manifest digest through a separate trusted channel. Run these commands from the package root on Linux with Python 3.11 or later (tested with 3.12.3) and a C99 compiler. The third command also requires C++20, ASan and UBSan. Use synthetic test inputs only.
+**First run.** Obtain the manifest digest through a separate trusted channel. Run these commands from the package root with an ISO C99 compiler (zero Python required). The third command runs the C99 suite under ASan and UBSan. Use synthetic test inputs only.
 
 ```sh
 ./verify.sh --inventory
 ./verify.sh
-python3 -IB src/test.py --suite c99 cpp20 --sanitize
+cc -std=c99 -D_XOPEN_SOURCE=700 -O2 -Wall -Wextra -Werror src/test.c -o /tmp/wg_test && /tmp/wg_test --sanitize
 ```
 
-The first command checks the contents. The second runs the C99 example. The last checks the C99 and C++20 versions with sanitizers. Supply `--manifest` with the expected SHA-256 to pin the manifest. See `python3 -IB src/test.py --help` to select other toolchains.
+The first command checks the contents. The second verifies all file digests and runs the 6,561-row C99 check (65,610 prefix scans and 32,805 guarded wipes). The third runs the C99 suite with sanitizers. Supply `--manifest` with the expected SHA-256 to pin the manifest.
 
 ## Contract
 

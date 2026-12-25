@@ -7,13 +7,13 @@
         "receipts/experiment.json": "e605834a85aeabb4d2c6c38ae4c007151182bc380976101040737d7749a6629f",
         "src/api.json": "b0e0c8ceec96679d416090e7adb3e0743534489fd5d5980f56918e76444cbf2d",
         "src/kernels.c": "2c25f7ed88745d042559d5890c7c7eaf294c685b49068cb3df58c54fbef39e64",
-        "src/oracle.py": "97ac63674d69d1b9395f7cd96f23e4325a11df8e02eee559742bfc3ec45a08ef",
-        "src/test.py": "e96eb814044cf7763662199d4b70b5776d522348dc68f5833f1a102e876d821c"
+        "src/oracle.c": "c4fc8fcd2c86508fab5f2d5837a65f21c2486ac47b8fa56ba7f411706fa2acc3",
+        "src/test.c": "0e0a8dd0fe8deaaf02328d103faa277d25e51c36a5ffe2718788b0433fd1c1a2"
       },
       "cases": 3826,
       "id": "experiment",
       "kind": "finite",
-      "scope": "Distinct input rows per entry, checked against Python integers on the host."
+      "scope": "Distinct input rows per entry, checked against exact C99 integers on the host."
     },
     {
       "accepted": true,
@@ -64,7 +64,7 @@
       "accepted": false,
       "basis": {
         "receipts/targets.json": "7e0899233f806226aeafd7e5e7efd533166d1ad5ca93de5ab80fa2eeba9058ea",
-        "spec/manual_EN.md": "7bbaba4dc08b81374df8d10bdef3e4e0f83fa7f0846b8eae523b1a7009f4d804"
+        "spec/manual_EN.md": "86f8f1d08a0c254ace8364ad3be74091d54916a9806ed91d038c938a78df1aa5"
       },
       "cases": 0,
       "id": "hardware",

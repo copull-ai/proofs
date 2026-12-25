@@ -6,7 +6,7 @@ Prüfe einen verdoppelten Schritt durch Subtraktion und Vergleich ohne ihn zu sp
 
 Bestimme mit den Funktionen aus Blatt 16 den letzten Schritt für gerade und ungerade Perioden.
 
-Im entpackten Ordner unter Linux mit Python ab 3.11 und einem C99-Compiler ./verify.sh starten. Die Zahl nach u ist die vorzeichenlose Bitbreite.
+Im entpackten Ordner auf einem POSIX-System mit einem ISO-C99-Compiler ./verify.sh starten (kein Python erforderlich). Die Zahl nach u ist die vorzeichenlose Bitbreite.
 
 ## Handrechnung
 

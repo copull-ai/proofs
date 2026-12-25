@@ -2,8 +2,14 @@ set_option genInjectivity false
 set_option genSizeOf false
 set_option genCtorIdx false
 set_option autoImplicit false
-set_option maxHeartbeats 4000000
-set_option maxRecDepth 8192
+
+/-
+Copyright (c) 2026 Natsuki Yamaguchi
+Canonical website: https://copull.ai
+Canonical repository: https://github.com/copull-ai/proofs
+SPDX-License-Identifier: LicenseRef-NatsukiYamaguchi-Academic-NC-1.0
+No license or right, express, implied, or by estoppel, is granted under any patent or pending patent application.
+-/
 
 /-! Erdős 1033, the three-halves degree-sum question. Join an independent
 set of size nine to a matching on fourteen vertices. There are 133 edges,
@@ -11,6 +17,7 @@ and every triangle has vertex degrees 14, 10 and 10. -/
 namespace TriangleDegreeSums
 
 abbrev Graph (n : Nat) := Fin n → Fin n → Bool
+
 def edgeCount {n : Nat} (g : Graph n) : Nat :=
   ((List.finRange n).map (fun i => ((List.finRange n).filter
     (fun j => i < j && g i j)).length)).sum
@@ -23,13 +30,6 @@ def graph : Graph 23 := fun i j =>
   else decide (i ≠ j ∧ (i.val-9)/2 = (j.val-9)/2)
 
 end TriangleDegreeSums
-
-set_option genInjectivity false
-set_option genSizeOf false
-set_option genCtorIdx false
-set_option autoImplicit false
-set_option maxHeartbeats 4000000
-set_option maxRecDepth 8192
 
 namespace TriangleDegreeSums
 

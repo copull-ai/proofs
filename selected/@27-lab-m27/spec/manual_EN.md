@@ -6,7 +6,7 @@ Compare a proposed high half with a word split into two 32-bit halves.
 
 Hold the high half fixed and compare the decisions at both extremes of the low half.
 
-Run ./verify.sh in the extracted directory on Linux with Python 3.11 or later and a C99 compiler. The number after u gives the unsigned bit width.
+Run ./verify.sh in the extracted directory on a POSIX host with an ISO C99 compiler (zero Python required). The number after u gives the unsigned bit width.
 
 ## By hand
 

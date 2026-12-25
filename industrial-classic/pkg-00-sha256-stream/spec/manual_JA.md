@@ -25,9 +25,9 @@ WGSL は1回に1ワークグループを起動します。入力の先頭32ビ�
 RTL と PLC はリセット後、Ready のときだけ1バイトを渡し、最後に Finish だけを立てます。Valid と Finish を同時に立てないでください。Done とエラーは次のリセットまで保持されます。最上位から8個の32ビット値を取り出してください。
 
 ## 手元で確かめる
-展開先で ./verify.sh を実行すると、同梱ファイルの照合後に GCC で C99 をコンパイルし、1,661通りの入力と分割方法で Python の hashlib と比較します。別に保管した台帳のハッシュ値は --manifest に渡せます。全形式を試す場合は下のコマンドを使います。Python 3.10 以上、GCC、G++、Rust 2021、Node、Icarus Verilog、MatIEC の iec2c と C ヘッダを用意してください。
+展開先で ./verify.sh を実行すると、同梱ファイルの照合後に ISO C99 コンパイラで C99 版と独立 C99 基準オラクルをビルドし、1,661通りの入力と分割方法で一致を検算します（Python 不要）。別に保管した台帳のハッシュ値は --manifest に渡せます。ASan・UBSan サニタイザ付きで C99 試験ハーネスを直接実行するには次を使います。
 ```sh
-python3 -IB src/test.py --suite all --matiec-headers "$HEADERS"
+cc -std=c99 -D_XOPEN_SOURCE=700 -O2 -Wall -Wextra -Werror src/test.c -o /tmp/sha_test && /tmp/sha_test --sanitize
 ```
 長さと分割位置が同じで中身が異なる316組を、AVR8のシミュレータで比較しました。ハッシュ処理だけでも、試験用の呼び出しを含めてもサイクル差は0でした。従来の24組を含みます。これで実機の処理時間や上限まで保証することはできません。SM75では生成した中間命令をCPU上で逐次実行しました。
 利用条件は spec/LICENSE.txt をご覧ください。外部の試験ツールは同梱していません。

@@ -21,9 +21,9 @@
     "lean": [
       "src/api.json"
     ],
-    "python": [
-      "src/oracle.py",
-      "src/test.py"
+    "oracle": [
+      "src/oracle.c",
+      "src/test.c"
     ]
   },
   "id": "lab-p17",

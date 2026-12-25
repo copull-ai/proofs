@@ -2,8 +2,14 @@ set_option genInjectivity false
 set_option genSizeOf false
 set_option genCtorIdx false
 set_option autoImplicit false
-set_option maxHeartbeats 4000000
-set_option maxRecDepth 65536
+
+/-
+Copyright (c) 2026 Natsuki Yamaguchi
+Canonical website: https://copull.ai
+Canonical repository: https://github.com/copull-ai/proofs
+SPDX-License-Identifier: LicenseRef-NatsukiYamaguchi-Academic-NC-1.0
+No license or right, express, implied, or by estoppel, is granted under any patent or pending patent application.
+-/
 
 /-!
 # Finite lower bounds for identities with five products
@@ -27,13 +33,6 @@ def AtMostFive (M : Type) : Prop :=
     f ≠ a → f ≠ b → f ≠ c → f ≠ d → f ≠ e → False
 
 end Crystal.Order5.Law17260Small
-
-set_option genInjectivity false
-set_option genSizeOf false
-set_option genCtorIdx false
-set_option autoImplicit false
-set_option maxHeartbeats 4000000
-set_option maxRecDepth 65536
 
 namespace Crystal.Order5.Law17260Small
 
@@ -60,104 +59,33 @@ private theorem stillApart {k a x y : Nat} (hx : x ≠ a) (hy : y ≠ a) (h : x 
     next => exact hx
     next => exact h
 
-private theorem bound1 {a : Nat}
-    (ha : a < 0) : False := Nat.not_lt_zero a ha
-
-private theorem bound2 {a b : Nat}
-    (ha : a < 1) (hb : b < 1)
-    (ba : b ≠ a) : False :=
-  bound1
-    (smaller (Nat.le_of_lt_succ ha) (Nat.le_of_lt_succ hb) ba)
-
-private theorem bound3 {a b c : Nat}
-    (ha : a < 2) (hb : b < 2) (hc : c < 2)
-    (ba : b ≠ a)
-    (ca : c ≠ a) (cb : c ≠ b) : False :=
-  bound2
-    (smaller (Nat.le_of_lt_succ ha) (Nat.le_of_lt_succ hb) ba)
-    (smaller (Nat.le_of_lt_succ ha) (Nat.le_of_lt_succ hc) ca)
-    (stillApart ca ba cb)
-
-private theorem bound4 {a b c d : Nat}
-    (ha : a < 3) (hb : b < 3) (hc : c < 3) (hd : d < 3)
-    (ba : b ≠ a)
-    (ca : c ≠ a) (cb : c ≠ b)
-    (da : d ≠ a) (db : d ≠ b) (dc : d ≠ c) : False :=
-  bound3
-    (smaller (Nat.le_of_lt_succ ha) (Nat.le_of_lt_succ hb) ba)
-    (smaller (Nat.le_of_lt_succ ha) (Nat.le_of_lt_succ hc) ca)
-    (smaller (Nat.le_of_lt_succ ha) (Nat.le_of_lt_succ hd) da)
-    (stillApart ca ba cb)
-    (stillApart da ba db)
-    (stillApart da ca dc)
-
-private theorem bound5 {a b c d e : Nat}
-    (ha : a < 4) (hb : b < 4) (hc : c < 4) (hd : d < 4) (he : e < 4)
-    (ba : b ≠ a)
-    (ca : c ≠ a) (cb : c ≠ b)
-    (da : d ≠ a) (db : d ≠ b) (dc : d ≠ c)
-    (ea : e ≠ a) (eb : e ≠ b) (ec : e ≠ c) (ed : e ≠ d) : False :=
-  bound4
-    (smaller (Nat.le_of_lt_succ ha) (Nat.le_of_lt_succ hb) ba)
-    (smaller (Nat.le_of_lt_succ ha) (Nat.le_of_lt_succ hc) ca)
-    (smaller (Nat.le_of_lt_succ ha) (Nat.le_of_lt_succ hd) da)
-    (smaller (Nat.le_of_lt_succ ha) (Nat.le_of_lt_succ he) ea)
-    (stillApart ca ba cb)
-    (stillApart da ba db)
-    (stillApart da ca dc)
-    (stillApart ea ba eb)
-    (stillApart ea ca ec)
-    (stillApart ea da ed)
-
-private theorem bound6 {a b c d e f : Nat}
-    (ha : a < 5) (hb : b < 5) (hc : c < 5) (hd : d < 5) (he : e < 5) (hf : f < 5)
-    (ba : b ≠ a)
-    (ca : c ≠ a) (cb : c ≠ b)
-    (da : d ≠ a) (db : d ≠ b) (dc : d ≠ c)
-    (ea : e ≠ a) (eb : e ≠ b) (ec : e ≠ c) (ed : e ≠ d)
-    (fa : f ≠ a) (fb : f ≠ b) (fc : f ≠ c) (fd : f ≠ d) (fe : f ≠ e) : False :=
-  bound5
-    (smaller (Nat.le_of_lt_succ ha) (Nat.le_of_lt_succ hb) ba)
-    (smaller (Nat.le_of_lt_succ ha) (Nat.le_of_lt_succ hc) ca)
-    (smaller (Nat.le_of_lt_succ ha) (Nat.le_of_lt_succ hd) da)
-    (smaller (Nat.le_of_lt_succ ha) (Nat.le_of_lt_succ he) ea)
-    (smaller (Nat.le_of_lt_succ ha) (Nat.le_of_lt_succ hf) fa)
-    (stillApart ca ba cb)
-    (stillApart da ba db)
-    (stillApart da ca dc)
-    (stillApart ea ba eb)
-    (stillApart ea ca ec)
-    (stillApart ea da ed)
-    (stillApart fa ba fb)
-    (stillApart fa ca fc)
-    (stillApart fa da fd)
-    (stillApart fa ea fe)
+private def shrinkList (k a : Nat) : List Nat → List Nat | [] => [] | x :: xs => shrink k a x :: shrinkList k a xs
+private def AllLt (k : Nat) : List Nat → Prop | [] => True | x :: xs => x < k ∧ AllLt k xs
+private def AllNe (a : Nat) : List Nat → Prop | [] => True | x :: xs => x ≠ a ∧ AllNe a xs
+private def PairwiseNe : List Nat → Prop | [] => True | x :: xs => AllNe x xs ∧ PairwiseNe xs
+private theorem shrinkList_len (k a : Nat) : ∀ xs, (shrinkList k a xs).length = xs.length | [] => rfl | _ :: xs => congrArg Nat.succ (shrinkList_len k a xs)
+private theorem allLt_shrink {k a : Nat} (ha : a ≤ k) : ∀ {xs}, AllLt (k + 1) xs → AllNe a xs → AllLt k (shrinkList k a xs)
+  | [], _, _ => trivial | _ :: _, ⟨hx, hxs⟩, ⟨hna, hnas⟩ => ⟨smaller ha (Nat.le_of_lt_succ hx) hna, allLt_shrink ha hxs hnas⟩
+private theorem allNe_shrink {k a y : Nat} (hy : y ≠ a) : ∀ {xs}, AllNe a xs → AllNe y xs → AllNe (shrink k a y) (shrinkList k a xs)
+  | [], _, _ => trivial | _ :: _, ⟨hxa, hxas⟩, ⟨hxy, hxys⟩ => ⟨stillApart hxa hy hxy, allNe_shrink hy hxas hxys⟩
+private theorem pairwise_shrink {k a : Nat} : ∀ {xs}, AllNe a xs → PairwiseNe xs → PairwiseNe (shrinkList k a xs)
+  | [], _, _ => trivial | _ :: _, ⟨hxa, hxas⟩, ⟨hxy, hpw⟩ => ⟨allNe_shrink hxa hxas hxy, pairwise_shrink hxas hpw⟩
+private theorem no_more : ∀ (k : Nat) (xs : List Nat), AllLt k xs → PairwiseNe xs → k < xs.length → False
+  | 0, [], _, _, hlen => Nat.not_lt_zero _ hlen | 0, _ :: _, ⟨hx, _⟩, _, _ => Nat.not_lt_zero _ hx
+  | _ + 1, [], _, _, hlen => Nat.not_lt_zero _ hlen
+  | k + 1, a :: rest, ⟨ha, hrest⟩, ⟨hne, hpw⟩, hlen =>
+    no_more k (shrinkList k a rest) (allLt_shrink (Nat.le_of_lt_succ ha) hrest hne) (pairwise_shrink hne hpw) ((shrinkList_len k a rest).symm ▸ Nat.lt_of_succ_lt_succ hlen)
 
 theorem finAtMostFive {n : Nat} (hn : n ≤ 5) : AtMostFive (Fin n) :=
-  fun a b c d e f
-    ba ca cb da db dc ea eb ec ed fa fb fc fd fe =>
-  bound6
-    (Nat.lt_of_lt_of_le a.isLt hn)
-    (Nat.lt_of_lt_of_le b.isLt hn)
-    (Nat.lt_of_lt_of_le c.isLt hn)
-    (Nat.lt_of_lt_of_le d.isLt hn)
-    (Nat.lt_of_lt_of_le e.isLt hn)
-    (Nat.lt_of_lt_of_le f.isLt hn)
-    (fun e => ba (Fin.ext e))
-    (fun e => ca (Fin.ext e))
-    (fun e => cb (Fin.ext e))
-    (fun e => da (Fin.ext e))
-    (fun e => db (Fin.ext e))
-    (fun e => dc (Fin.ext e))
-    (fun e => ea (Fin.ext e))
-    (fun e => eb (Fin.ext e))
-    (fun e => ec (Fin.ext e))
-    (fun e => ed (Fin.ext e))
-    (fun e => fa (Fin.ext e))
-    (fun e => fb (Fin.ext e))
-    (fun e => fc (Fin.ext e))
-    (fun e => fd (Fin.ext e))
-    (fun e => fe (Fin.ext e))
+  fun a b c d e f ba ca cb da db dc ea eb ec ed fa fb fc fd fe =>
+    no_more 5 [a.val, b.val, c.val, d.val, e.val, f.val]
+      ⟨Nat.lt_of_lt_of_le a.isLt hn, Nat.lt_of_lt_of_le b.isLt hn, Nat.lt_of_lt_of_le c.isLt hn,
+       Nat.lt_of_lt_of_le d.isLt hn, Nat.lt_of_lt_of_le e.isLt hn, Nat.lt_of_lt_of_le f.isLt hn, trivial⟩
+      ⟨⟨fun h => ba (Fin.ext h), fun h => ca (Fin.ext h), fun h => da (Fin.ext h), fun h => ea (Fin.ext h), fun h => fa (Fin.ext h), trivial⟩,
+       ⟨fun h => cb (Fin.ext h), fun h => db (Fin.ext h), fun h => eb (Fin.ext h), fun h => fb (Fin.ext h), trivial⟩,
+       ⟨fun h => dc (Fin.ext h), fun h => ec (Fin.ext h), fun h => fc (Fin.ext h), trivial⟩,
+       ⟨fun h => ed (Fin.ext h), fun h => fd (Fin.ext h), trivial⟩,
+       ⟨fun h => fe (Fin.ext h), trivial⟩, ⟨trivial, trivial⟩⟩ (Nat.lt_succ_self 5)
 
 private theorem clash {M : Type} {x y z : M} (e : y ≠ z) (h : x = y) (h' : x = z) : False :=
   e (h.symm.trans h')
@@ -689,7 +617,6 @@ theorem none_of : ∀ o : Option T, (∀ t, o = some t → False) → o = none
   | some t, h => (h t rfl).elim
 
 /-! ## The inner products of the law are never rewritten -/
-
 
 private theorem lowLeft (x y : T) : sz x < sz (.n x y) :=
   Nat.lt_succ_of_le (Nat.le_add_right _ _)

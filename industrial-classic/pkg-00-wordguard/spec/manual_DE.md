@@ -1,14 +1,14 @@
 # WordGuard · Vergleich, Auswahl und Löschen von 32-Bit-Wörtern
 
-**Erster Test.** Beschaffen Sie den SHA-256-Wert der Manifestdatei auf einem getrennten, vertrauenswürdigen Weg. Die folgenden Befehle setzen Linux, Python ab 3.11 (getestet mit 3.12.3) und einen C99-Compiler voraus. Der dritte Befehl erfordert zusätzlich C++20, ASan und UBSan. Starten Sie im Paketverzeichnis und verwenden Sie ausschließlich synthetische Testdaten.
+**Erster Test.** Beschaffen Sie den SHA-256-Wert der Manifestdatei auf einem getrennten, vertrauenswürdigen Weg. Die folgenden Befehle benötigen lediglich einen ISO-C99-Compiler (kein Python erforderlich). Der dritte Befehl nutzt zusätzlich ASan und UBSan. Starten Sie im Paketverzeichnis und verwenden Sie ausschließlich synthetische Testdaten.
 
 ```sh
 ./verify.sh --inventory
 ./verify.sh
-python3 -IB src/test.py --suite c99 cpp20 --sanitize
+cc -std=c99 -D_XOPEN_SOURCE=700 -O2 -Wall -Wextra -Werror src/test.c -o /tmp/wg_test && /tmp/wg_test --sanitize
 ```
 
-Der erste Befehl prüft die Dateien. Der zweite führt das C99-Beispiel aus. Der dritte prüft C99 und C++20 mit Sanitizern. Mit `--manifest` legen Sie den erwarteten SHA-256-Wert der Manifestdatei fest. Weitere Übersetzer sind unter `python3 -IB src/test.py --help` aufgeführt.
+Der erste Befehl prüft die Dateien. Der zweite prüft alle Prüfsummen und die 6.561 C99-Fälle (65.610 Präfixläufe und 32.805 Löschläufe). Der dritte prüft die C99-Fassung mit Sanitizern. Mit `--manifest` legen Sie den erwarteten SHA-256-Wert der Manifestdatei fest.
 
 ## Schnittstelle
 

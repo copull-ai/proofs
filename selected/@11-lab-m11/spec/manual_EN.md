@@ -6,7 +6,7 @@ Reduce two words to seven classes and trace a weighted sum with coefficient four
 
 Pick one input at most 2⁶⁴−8. Increase only that input by 7 and check that all three outputs remain unchanged.
 
-Run ./verify.sh in the extracted directory on Linux with Python 3.11 or later and a C99 compiler. The number after u gives the unsigned bit width.
+Run ./verify.sh in the extracted directory on a POSIX host with an ISO C99 compiler (zero Python required). The number after u gives the unsigned bit width.
 
 ## By hand
 

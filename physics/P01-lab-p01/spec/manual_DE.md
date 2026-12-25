@@ -6,7 +6,7 @@ Energie und Enstrophie werden entlang derselben Folge begrenzter Amplituden bila
 
 Begrenzen Sie x und y auf a und b. Vergleichen Sie den Verlust mit den beiden gewichteten Quadratedifferenzen. Die Grenzen dürfen sich je Schritt ändern.
 
-Im entpackten Ordner unter Linux mit Python ab 3.11 und einem C99-Compiler ./verify.sh starten. Der Lauf prüft gespeicherte Fälle und weitere Grenzwerte. Hierfür wird Lean nicht benötigt.
+Im entpackten Ordner auf einem POSIX-System mit einem ISO-C99-Compiler ./verify.sh starten (kein Python erforderlich). Der Lauf prüft gespeicherte Fälle und weitere Grenzwerte. Hierfür wird Lean nicht benötigt.
 
 ## Rechenbeispiel
 

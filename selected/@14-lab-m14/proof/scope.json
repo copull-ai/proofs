@@ -17,7 +17,7 @@
     "proof/B51.lean": "c387832c6ba123f5d070d0bd9826e773e217ac79c23827f6527c275b3667d4a9",
     "receipts/originals.json": "a890dfc56f3687d04a8aa3b2729cfa7d277c99f52e1b2f43b21b00544466b4be",
     "src/kernels.c": "a687ef727ed87c7058515fa28ecc2317e00c8b287825cd2e182d0ba8fbc61472",
-    "src/oracle.py": "fbaa48c0745c1c89ffd201dad66132e0f9cfd082d652cf6cbd62c72300e4fc4d"
+    "src/oracle.c": "24c6bd75f44a4f5c1825ee35758c16ca1616d0772a7f4284affbf286273ece6b"
   },
   "version": "1"
 }

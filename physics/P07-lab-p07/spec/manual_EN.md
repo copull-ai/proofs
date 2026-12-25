@@ -6,7 +6,7 @@ Balance mass, momentum and energy across split fluxes and check positive interna
 
 For each speed u=v,w, the left and right numerators are (a∓u)r(1,u,u²). Add the right-going contribution from the left neighbor to the left-going one from the right, then divide by 2a.
 
-With Python 3.11 or later and a C99 compiler on Linux, run ./verify.sh in the extracted folder. The replay checks saved cases and additional boundaries. This host experiment does not require Lean.
+With an ISO C99 compiler on a POSIX host (zero Python required), run ./verify.sh in the extracted folder. The replay checks saved cases and additional boundaries. This host experiment does not require Lean.
 
 ## A check by hand
 

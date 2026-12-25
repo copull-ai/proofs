@@ -6,14 +6,14 @@
       "basis": {
         "receipts/experiment.json": "3e399a1d826ddb6a4233e8e8479f2309ad4b5dea353d7c33c52ce68f820d4174",
         "src/api.json": "d231cba5e61ae84df3d0b16d1380bf64672e75e8fb1689d3da0ef81e2cc73e83",
-        "src/kernels.c": "968ec05bcc9ac799e62877fed680cdb59ad1525220247b070971380ae534977e",
-        "src/oracle.py": "1ddfc9c430cf906c091dc4972498530fb97659a42f33c037b1801d5a194e2bda",
-        "src/test.py": "e96eb814044cf7763662199d4b70b5776d522348dc68f5833f1a102e876d821c"
+        "src/kernels.c": "849ed4a1260fd872cc0e42df814b50a1f67004fceee4d3b6c7e7b130bbec954c",
+        "src/oracle.c": "6e610356f30bc7a07df0ad7023f82ca7848573d6f7e7dd872c9a8d06a79a488c",
+        "src/test.c": "69694953d11f170ebadd63aa396d3dc76383756fd464f74e148bd1f4fd83d111"
       },
       "cases": 2184,
       "id": "experiment",
       "kind": "finite",
-      "scope": "Distinct input rows per entry, checked against Python integers on the host."
+      "scope": "Distinct input rows per entry, checked against exact C99 integers on the host."
     },
     {
       "accepted": true,
@@ -29,10 +29,10 @@
     {
       "accepted": true,
       "basis": {
-        "proof/scope.json": "9ecf5241cbf4582fc8e0e22f45ee069da44cd26e97c31a09236ea3fbe85fbf25",
-        "receipts/observations.json": "45eb3ff6a8e28b4609fd76f69cf55ce2f0d23bb265a01ec79e5c4f73623571a1",
-        "src/kernels.c": "968ec05bcc9ac799e62877fed680cdb59ad1525220247b070971380ae534977e",
-        "src/oracle.py": "1ddfc9c430cf906c091dc4972498530fb97659a42f33c037b1801d5a194e2bda"
+        "proof/scope.json": "9e231b80ce08aeac73edbe5fbab730ba5385f3286e12b8f2eacf1b1b6702b234",
+        "receipts/observations.json": "c38506bde39e1e599ee75365da3da84e3a68971562f3797dcaf97dc38977ff77",
+        "src/kernels.c": "849ed4a1260fd872cc0e42df814b50a1f67004fceee4d3b6c7e7b130bbec954c",
+        "src/oracle.c": "6e610356f30bc7a07df0ad7023f82ca7848573d6f7e7dd872c9a8d06a79a488c"
       },
       "cases": 11102,
       "id": "reference",
@@ -42,9 +42,9 @@
     {
       "accepted": true,
       "basis": {
-        "receipts/measure.json": "8f75c30d63a81dcc35ad4d5b391cfd130614ac4acadbcb0656e162ec5ee35848",
-        "receipts/observations.json": "45eb3ff6a8e28b4609fd76f69cf55ce2f0d23bb265a01ec79e5c4f73623571a1",
-        "src/kernels.c": "968ec05bcc9ac799e62877fed680cdb59ad1525220247b070971380ae534977e"
+        "receipts/measure.json": "93f27ff5bb68ecc17eb9e0018691431b1b384d5358f5aac18a2c5712a2ec78a6",
+        "receipts/observations.json": "c38506bde39e1e599ee75365da3da84e3a68971562f3797dcaf97dc38977ff77",
+        "src/kernels.c": "849ed4a1260fd872cc0e42df814b50a1f67004fceee4d3b6c7e7b130bbec954c"
       },
       "cases": 4,
       "id": "compiler",

@@ -29,9 +29,9 @@
       "src/cpp20/wordguard.hpp"
     ],
     "oracle": [
-      "src/test.py",
-      "src/recheck.py",
-      "src/stores.py"
+      "src/test.c",
+      "src/recheck.c",
+      "src/stores.c"
     ],
     "plc": [
       "src/plc/wordguard.st"
@@ -50,7 +50,7 @@
     "wasm": [
       "src/wasm/wordguard.wasm",
       "src/wasm/wordguard.mjs",
-      "src/wasm/build.py"
+      "src/wasm/build.c"
     ]
   },
   "id": "pkg-00-wordguard",

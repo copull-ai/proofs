@@ -2,12 +2,13 @@ set_option genInjectivity false
 set_option genSizeOf false
 set_option genCtorIdx false
 set_option autoImplicit false
-set_option maxHeartbeats 4000000
-set_option maxRecDepth 65536
 
 /-
-Copyright (c) 2026 Pure Mathematics Formalization Authors. All rights reserved.
-Released under Apache 2.0 license.
+Copyright (c) 2026 Natsuki Yamaguchi
+Canonical website: https://copull.ai
+Canonical repository: https://github.com/copull-ai/proofs
+SPDX-License-Identifier: LicenseRef-NatsukiYamaguchi-Academic-NC-1.0
+No license or right, express, implied, or by estoppel, is granted under any patent or pending patent application.
 
 A five-element model of Equation5099 refuting Equation5
 This proves a separation at the given size. Minimality is a separate question.
@@ -22,17 +23,15 @@ end EquationalTheories.SpectrumN5Eq5099
 
 namespace EquationalTheories.SpectrumN5Eq5099
 
-infix:65 " ◇ " => Magma.op
 
 private theorem andProof {a b : Bool} (h : (a && b) = true) : a = true ∧ b = true := by
   cases a <;> cases b <;> first | exact ⟨rfl, rfl⟩ | cases h
 
-
 abbrev Equation5 (G : Type _) [Magma G] : Prop :=
-  ∀ x y : G, x = y ◇ x
+  ∀ x y : G, x = (Magma.op y x)
 
 abbrev Equation5099 (G : Type _) [Magma G] : Prop :=
-  ∀ x y : G, x = y ◇ (y ◇ (y ◇ (y ◇ (y ◇ x))))
+  ∀ x y : G, x = (Magma.op y (Magma.op y (Magma.op y (Magma.op y (Magma.op y x)))))
 
 def allBelow : Nat → (Nat → Bool) → Bool
   | 0, _ => true
@@ -77,7 +76,7 @@ def op5099 (x y : Nat) : Nat :=
   | _ => 0
 
 theorem op5099_lt {x y : Nat} (hx : x < 5) (hy : y < 5) : op5099 x y < 5 := by
-  have hc : (allBelow 5 fun a => allBelow 5 fun b => Nat.ble (op5099 a b + 1) 5) = true := rfl
+  have hc : (allBelow 5 fun a => allBelow 5 fun b => Nat.ble (op5099 a b + 1) 5) = true := by decide +kernel
   exact Nat.le_of_ble_eq_true (of_allBelow_true (of_allBelow_true hc x hx) y hy)
 
 @[reducible] def magma5099 : Magma (Fin 5) where
@@ -85,7 +84,7 @@ theorem op5099_lt {x y : Nat} (hx : x < 5) (hy : y < 5) : op5099 x y < 5 := by
 
 theorem magma5099_satisfies_Equation5099 : @Equation5099 (Fin 5) magma5099 := by
   have hcheck : (allBelow 5 fun a => allBelow 5 fun b =>
-      Nat.beq a (op5099 b (op5099 b (op5099 b (op5099 b (op5099 b a)))))) = true := rfl
+      Nat.beq a (op5099 b (op5099 b (op5099 b (op5099 b (op5099 b a)))))) = true := by decide +kernel
   intro x y
   exact Fin.eq_of_val_eq (Nat.eq_of_beq_eq_true
     (of_allBelow_true (of_allBelow_true hcheck x.1 x.2) y.1 y.2))

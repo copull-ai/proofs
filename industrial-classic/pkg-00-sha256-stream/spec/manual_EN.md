@@ -25,9 +25,9 @@ WGSL runs one workgroup per dispatch. Binding 0 starts with a 32-bit count, foll
 On RTL and PLC, reset first. Transfer one byte when ready, then assert finish alone on a ready cycle. Do not combine valid and finish. Done and error persist until reset. Read the eight words starting with the most significant.
 
 ## Reproduce the checks
-Run ./verify.sh in the unpacked directory to check the file inventory and compare 1,661 C99 input and split cases with Python hashlib using GCC. Pass an independently saved inventory digest with --manifest. The optional command below also requires G++, Rust 2021, Node, Icarus Verilog and MatIEC iec2c with the C headers. Use Python 3.10 or later. Set HEADERS to the directory containing iec_std_lib.h.
+Run ./verify.sh in the unpacked directory to check the file inventory and compare 1,661 C99 input and split cases against the independent C99 FIPS 180-4 reference oracle using an ISO C99 compiler (zero Python required). Pass an independently saved inventory digest with --manifest. To run the C99 streaming test harness directly with AddressSanitizer and UndefinedBehaviorSanitizer:
 ```sh
-python3 -IB src/test.py --suite all --matiec-headers "$HEADERS"
+cc -std=c99 -D_XOPEN_SOURCE=700 -O2 -Wall -Wextra -Werror src/test.c -o /tmp/sha_test && /tmp/sha_test --sanitize
 ```
 The AVR8 simulator compared 316 pairs of different inputs with matching lengths and split positions, including the original 24 pairs. Cycle counts matched for the SDK and for the entire call. These measurements do not bound physical timing. The SM75 results come from CPU interpretation of intermediate instructions.
 The terms of use are in spec/LICENSE.txt. The external test tools are not included.

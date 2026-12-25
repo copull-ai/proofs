@@ -6,7 +6,7 @@ Project the trial point onto a line. Account separately for the work of the appl
 
 Form dx−(n·x−c)n, normalize by d and compare squared distances with alternative admissible points.
 
-With Python 3.11 or later and a C99 compiler on Linux, run ./verify.sh in the extracted folder. The replay checks saved cases and additional boundaries. This host experiment does not require Lean.
+With an ISO C99 compiler on a POSIX host (zero Python required), run ./verify.sh in the extracted folder. The replay checks saved cases and additional boundaries. This host experiment does not require Lean.
 
 ## A check by hand
 

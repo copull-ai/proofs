@@ -6,7 +6,7 @@ Ein ganzzahliger Vergleich trennt Durchgang, Tangentialfall und Totalreflexion a
 
 Bei p=d sofort anhalten. Sonst steht positives Δ=m²d−n²p für Durchgang, null für tangentialen Stopp und negatives Δ für Totalreflexion. modeWord liefert dafür 0,1,2 und marginWord den Betrag von Δ.
 
-Im entpackten Ordner unter Linux mit Python ab 3.11 und einem C99-Compiler ./verify.sh starten. Der Lauf prüft gespeicherte Fälle und weitere Grenzwerte. Hierfür wird Lean nicht benötigt.
+Im entpackten Ordner auf einem POSIX-System mit einem ISO-C99-Compiler ./verify.sh starten (kein Python erforderlich). Der Lauf prüft gespeicherte Fälle und weitere Grenzwerte. Hierfür wird Lean nicht benötigt.
 
 ## Rechenbeispiel
 

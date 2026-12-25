@@ -6,7 +6,7 @@ Classify a time into two half-open intervals or their tail without summing lengt
 
 Place the clock at each of the two right endpoints.
 
-Run ./verify.sh in the extracted directory on Linux with Python 3.11 or later and a C99 compiler. The number after u gives the unsigned bit width.
+Run ./verify.sh in the extracted directory on a POSIX host with an ISO C99 compiler (zero Python required). The number after u gives the unsigned bit width.
 
 ## By hand
 

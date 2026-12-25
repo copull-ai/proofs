@@ -6,7 +6,7 @@ Einen Fluidimpuls auf zwei Knoten verteilen. Impulsausgleich und Energieverlust 
 
 Setze für die vorläufigen Geschwindigkeiten (F,S,T)/D die Werte j=dF−aS−bT und I=d²+a²+b². Nach dem Abgleich lauten die Zähler I(F,S,T)+(−dj,aj,bj) und der Nenner ID.
 
-Im entpackten Ordner unter Linux mit Python ab 3.11 und einem C99-Compiler ./verify.sh starten. Der Lauf prüft gespeicherte Fälle und weitere Grenzwerte. Hierfür wird Lean nicht benötigt.
+Im entpackten Ordner auf einem POSIX-System mit einem ISO-C99-Compiler ./verify.sh starten (kein Python erforderlich). Der Lauf prüft gespeicherte Fälle und weitere Grenzwerte. Hierfür wird Lean nicht benötigt.
 
 ## Rechenbeispiel
 

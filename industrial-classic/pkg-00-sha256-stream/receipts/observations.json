@@ -419,7 +419,7 @@
     "src/wasm/build.py": "2c30d3bb8f1a1cbe31f48f30f7b8fe89b4f289d4a1e7602a9a5dfc56244246f3",
     "src/wasm/sha256.wasm": "26ebca9021d84e4ddc315c49fe43ffe4d04f13b740b95dffc205d572a4e47ecd",
     "src/wasm/sha256.wgsl": "92c1bba6d8cbc5ce622290842cbd6a18e5c70b47d32388077a9fda3117a34fc0",
-    "src/wasm/wasm_bridge.c": "8a1bb5dd2ff46a3a7d4101199759dc8f708a6897bfc63ef538e7a687be2541da"
+    "src/wasm/wasm_bridge.c": "074a35366c901de2c8adb8ead4633d580779c37d842996f7d683732f383dffb1"
   },
   "scalar": {
     "digest_inputs": "Length 0 through 138, then 501 and 4096. Byte i equals (97+i) modulo 256.",

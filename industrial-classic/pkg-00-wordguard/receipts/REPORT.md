@@ -25,40 +25,35 @@ is subtracted modulo 2^32. Replicating the high half gives the mask.
 
 ## Repeat the public checks
 
-Run commands from the package root. The default checks need Python 3 and
-a C99 compiler. The first command runs the host C test. The second checks
-the recorded file hashes and runs the same test. Use an independently
-authenticated package manifest to establish provenance.
+Run commands from the package root. All bundled drivers (`verify.sh`,
+`src/test.c`, `src/recheck.c`, `src/stores.c`, and `src/wasm/build.c`) are
+pure ISO C99 (zero Python required). Use an independently authenticated
+package manifest to establish provenance.
 
 ```sh
-python3 -ISB src/test.py
-python3 -ISB src/recheck.py
+./verify.sh
+cc -std=c99 -D_XOPEN_SOURCE=700 -O2 -Wall -Wextra -Werror src/test.c -o /tmp/wg_test && /tmp/wg_test
+cc -std=c99 -D_XOPEN_SOURCE=700 -O2 -Wall -Wextra -Werror src/recheck.c -o /tmp/wg_recheck && /tmp/wg_recheck
 ```
 
-With a C++20 compiler, Rust supporting edition 2024 and 32-bit atomics,
-Node.js, Icarus Verilog, MatIEC and Yosys on PATH, set `IEC_INCLUDE` to
-the MatIEC directory containing the C runtime headers. The store diagnostic
-recognizes specific x86-64 ELF patterns using GCC, G++ and GNU objdump.
+To run the C99 suite under AddressSanitizer and UndefinedBehaviorSanitizer,
+or inspect x86-64 ELF store patterns via `src/stores.c`:
 
 ```sh
-python3 -ISB src/recheck.py --all --iec-include "$IEC_INCLUDE" --stores --miter
-python3 -ISB src/test.py --suite c99 cpp20 --sanitize
+/tmp/wg_test --sanitize
+cc -std=c99 -D_XOPEN_SOURCE=700 -O2 -Wall -Wextra -Werror src/stores.c -o /tmp/wg_stores && /tmp/wg_stores
 ```
 
-Use `--suite` to run a subset of the six value checks. Add `--out` with
-a fresh directory to `src/test.py` or `src/stores.py` to retain local
-artifacts. A different compiler can change the emitted assembly. Inspect
-unrecognized patterns before drawing conclusions. A different Yosys build
-can encode the same question differently. The miter check reports whether
-both CNF files match the recorded bytes.
+A different compiler can change the emitted assembly; inspect unrecognized
+patterns before drawing conclusions.
 
-Rebuild the WebAssembly module with Clang and LLD. The byte comparison
-used version 23.1.1 of both tools. The module has zero imports, a fixed
-131,072-byte memory and 16,384 workspace words above its heap base.
+Rebuild the WebAssembly module from C99 using `src/wasm/build.c` with Clang
+and LLD (`wasm-ld`). The module has zero imports, a fixed 131,072-byte memory
+and 16,384 workspace words above its heap base.
 
 ```sh
-python3 -ISB src/wasm/build.py rebuilt.wasm
-python3 -ISB src/recheck.py --rebuild
+cc -std=c99 -D_XOPEN_SOURCE=700 -O2 -Wall -Wextra -Werror src/wasm/build.c -o /tmp/wg_wasm_build
+/tmp/wg_wasm_build /tmp/rebuilt.wasm
 ```
 
 The build script defaults to `clang` and `wasm-ld`. Specify the same

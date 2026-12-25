@@ -6,7 +6,7 @@ Compare remaining headroom with a second word before adding.
 
 Fix one input at the largest word and change the other from 0 to 1.
 
-Run ./verify.sh in the extracted directory on Linux with Python 3.11 or later and a C99 compiler. The number after u gives the unsigned bit width.
+Run ./verify.sh in the extracted directory on a POSIX host with an ISO C99 compiler (zero Python required). The number after u gives the unsigned bit width.
 
 ## By hand
 

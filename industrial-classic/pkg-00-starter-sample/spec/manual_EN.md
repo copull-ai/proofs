@@ -24,7 +24,7 @@ All four inputs and the result are unsigned 32-bit integers. The arguments in or
 - Below target, add one if rise is permitted. Above target, subtract one if fall is permitted. Otherwise hold.
 - The result stays between the old code and the target. For a constant target and both directions enabled, first arrival takes exactly the absolute difference in calls. A blocked direction can delay arrival indefinitely.
 - The code has no clock, reset or hidden state. Initialize it externally. All 2³² states are distinguishable because zero permissions return the previous code. No codes are reserved. Earlier commands cannot generally be recovered.
-- For signed counts from −2³¹ to 2³¹−1, add 2³¹ before calling and subtract 2³¹ after reading. Use a signed 64-bit intermediate and keep the permissions unsigned. The Python reference provides `encode`, `decode` and `signed_step`.
+- For signed counts from −2³¹ to 2³¹−1, add 2³¹ before calling and subtract 2³¹ after reading. Use a signed 64-bit intermediate and keep the permissions unsigned. The pure-C99 oracle (`src/oracle.c`) checks the unsigned clamping projection directly.
 
 Strict direction checks keep the selected result in range. The Rust wrapping operations receive only 0 or 1. Unselected Verilog candidates may truncate at a rail. The output remains exact. The calculation uses no division.
 
@@ -41,6 +41,6 @@ Strict direction checks keep the selected result in range. The Rust wrapping ope
 
 ## Run the checks
 
-Run `./verify.sh` from the package root to check the file inventory and the default example. Keep the package unchanged. From the package root, run `python3 -ISB src/test.py` with Python 3.11+ and a C99 compiler. The default compares 85,592 rows with an integer projection. For all six forms, run `python3 -ISB src/test.py --all --iec-include "$MATIEC_C"`. Set `MATIEC_C` to the MatIEC C header directory. Supply C++20, Rust with its host standard library for the test driver, MatIEC, Icarus Verilog and Node.js on PATH.
+Run `./verify.sh` from the package root with an ISO C99 compiler (zero Python required) to check the file inventory and compare all 85,592 rows against the exact integer clamping oracle (`src/oracle.c`). Keep the package unchanged. To run the standalone C99 test harness directly (optionally with `--sanitize` for ASan and UBSan), run `cc -std=c99 -D_XOPEN_SOURCE=700 -O2 -Wall -Wextra -Werror src/test.c -o /tmp/ramp_test && /tmp/ramp_test --sanitize`.
 
 The tests cover source behavior, translated code and named models. The Simulink host, physical devices, sampling jitter and plant response remain untested. Branches may depend on the input. No fixed execution time is guaranteed.

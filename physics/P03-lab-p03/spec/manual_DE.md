@@ -6,7 +6,7 @@ Drei Kantenwerte erhalten einen gemeinsamen Zähler. Druckgradient und Orthogona
 
 Bilden Sie A=2z+y, B=2x+z, C=2y+x als Druckzähler. Prüfen Sie 3x+A=S+B und die beiden zyklischen Gleichungen.
 
-Im entpackten Ordner unter Linux mit Python ab 3.11 und einem C99-Compiler ./verify.sh starten. Der Lauf prüft gespeicherte Fälle und weitere Grenzwerte. Hierfür wird Lean nicht benötigt.
+Im entpackten Ordner auf einem POSIX-System mit einem ISO-C99-Compiler ./verify.sh starten (kein Python erforderlich). Der Lauf prüft gespeicherte Fälle und weitere Grenzwerte. Hierfür wird Lean nicht benötigt.
 
 ## Rechenbeispiel
 

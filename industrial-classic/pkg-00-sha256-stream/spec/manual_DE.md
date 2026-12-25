@@ -25,9 +25,9 @@ WGSL arbeitet mit einer Arbeitsgruppe pro Aufruf. Auf die 32-Bit-Anzahl in Bindu
 Nach dem Rücksetzen nehmen RTL und SPS jeweils bei Bereitschaft ein Byte an. Signalisieren Sie den Abschluss in einem eigenen Bereitschaftstakt ohne gültiges Eingabebyte. Fertig- und Fehleranzeige bleiben bis zum Rücksetzen bestehen. Lesen Sie die acht Wörter ab dem höchstwertigen Wort.
 
 ## Eigene Prüfung
-Führen Sie im entpackten Verzeichnis ./verify.sh aus. Es prüft die Dateiliste, übersetzt die C99-Fassung mit GCC und vergleicht 1.661 Eingaben und Aufteilungen mit hashlib aus Python. Ein unabhängig gesicherter Hashwert der Liste lässt sich mit --manifest übergeben. Für den folgenden Lauf benötigen Sie Python ab 3.10, G++, Rust 2021, Node, Icarus Verilog sowie iec2c und die C-Header von MatIEC. HEADERS bezeichnet das Verzeichnis mit iec_std_lib.h.
+Führen Sie im entpackten Verzeichnis ./verify.sh aus. Es prüft die Dateiliste, übersetzt die C99-Fassung mit einem ISO-C99-Compiler und vergleicht 1.661 Eingaben und Aufteilungen mit dem unabhängigen C99-Referenzorakel (kein Python erforderlich). Ein unabhängig gesicherter Hashwert der Liste lässt sich mit --manifest übergeben. Für den direkten C99-Lauf mit ASan und UBSan verwenden Sie:
 ```sh
-python3 -IB src/test.py --suite all --matiec-headers "$HEADERS"
+cc -std=c99 -D_XOPEN_SOURCE=700 -O2 -Wall -Wextra -Werror src/test.c -o /tmp/sha_test && /tmp/sha_test --sanitize
 ```
 Im AVR8-Simulator ergaben 316 Datenpaare gleicher Länge und Teilungsstelle jeweils dieselbe Taktzahl. Dies galt für das SDK allein und den gesamten Aufruf. Die ursprünglichen 24 Paare sind darin enthalten. Der Test liefert keine Zeitschranke für reale Geräte. Für SM75 wurden Zwischenbefehle auf der CPU interpretiert.
 Die Nutzungsbedingungen stehen in spec/LICENSE.txt. Die externen Prüfwerkzeuge sind separat zu beziehen.

@@ -6,7 +6,7 @@ Combine the rotating-frame energy balance with one-step displacement limits to b
 
 Limit coordinate changes to 1,1,7. In the axial example, for each primary with successive distances r,s and k=4608, add sourceWord(k,s,r) and sourceWord(k,s,s). Sum both contributions and subtract speed squared.
 
-With Python 3.11 or later and a C99 compiler on Linux, run ./verify.sh in the extracted folder. The replay checks saved cases and additional boundaries. This host experiment does not require Lean.
+With an ISO C99 compiler on a POSIX host (zero Python required), run ./verify.sh in the extracted folder. The replay checks saved cases and additional boundaries. This host experiment does not require Lean.
 
 ## A check by hand
 

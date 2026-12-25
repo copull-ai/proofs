@@ -2,8 +2,14 @@ set_option genInjectivity false
 set_option genSizeOf false
 set_option genCtorIdx false
 set_option autoImplicit false
-set_option maxHeartbeats 4000000
-set_option maxRecDepth 65536
+
+/-
+Copyright (c) 2026 Natsuki Yamaguchi
+Canonical website: https://copull.ai
+Canonical repository: https://github.com/copull-ai/proofs
+SPDX-License-Identifier: LicenseRef-NatsukiYamaguchi-Academic-NC-1.0
+No license or right, express, implied, or by estoppel, is granted under any patent or pending patent application.
+-/
 
 /-!
 # Law 5359, Steiner quasigroups and the unique third point.
@@ -23,132 +29,130 @@ namespace Crystal.Order5
 
 section
 variable {M : Type} (op : M → M → M)
-local infixl:65 " ◇ " => op
 
 /-- **Law 5359 implies idempotence `x = x ◇ x`** (3 lemmas, 8 rewrite steps). -/
 theorem law5359_idempotent
-    (h : ∀ x y z : M, x = (y ◇ (z ◇ (z ◇ (x ◇ (y ◇ y)))))) :
-    ∀ x : M, x = (x ◇ x) :=
-  have l1 : ∀ x : M, ((x ◇ x) ◇ (x ◇ x)) = x := fun x =>
-    calc ((x ◇ x) ◇ (x ◇ x))
-      _ = ((x ◇ x) ◇ (x ◇ (x ◇ (x ◇ ((x ◇ x) ◇ (x ◇ x)))))) := congrArg (fun t => ((x ◇ x) ◇ t)) (h (x ◇ x) x x)
-      _ = x := (h x (x ◇ x) x).symm
-  have l2 : ∀ x y : M, (x ◇ (y ◇ (y ◇ x))) = (x ◇ x) := fun x y =>
-    calc (x ◇ (y ◇ (y ◇ x)))
-      _ = (x ◇ (y ◇ (y ◇ ((x ◇ x) ◇ (x ◇ x))))) := congrArg (fun t => (x ◇ (y ◇ (y ◇ t)))) ((l1 x).symm)
-      _ = (x ◇ x) := (h (x ◇ x) x y).symm
-  have l3 : ∀ x : M, (x ◇ x) = x := fun x =>
-    calc (x ◇ x)
-      _ = (x ◇ (x ◇ (x ◇ x))) := (l2 x x).symm
-      _ = (x ◇ (x ◇ (x ◇ (x ◇ (x ◇ x))))) := congrArg (fun t => (x ◇ (x ◇ t))) ((l2 x x).symm)
+    (h : ∀ x y z : M, x = (op y (op z (op z (op x (op y y)))))) :
+    ∀ x : M, x = (op x x) :=
+  have l1 : ∀ x : M, (op (op x x) (op x x)) = x := fun x =>
+    calc (op (op x x) (op x x))
+      _ = (op (op x x) (op x (op x (op x (op (op x x) (op x x)))))) := congrArg (fun t => (op (op x x) t)) (h (op x x) x x)
+      _ = x := (h x (op x x) x).symm
+  have l2 : ∀ x y : M, (op x (op y (op y x))) = (op x x) := fun x y =>
+    calc (op x (op y (op y x)))
+      _ = (op x (op y (op y (op (op x x) (op x x))))) := congrArg (fun t => (op x (op y (op y t)))) ((l1 x).symm)
+      _ = (op x x) := (h (op x x) x y).symm
+  have l3 : ∀ x : M, (op x x) = x := fun x =>
+    calc (op x x)
+      _ = (op x (op x (op x x))) := (l2 x x).symm
+      _ = (op x (op x (op x (op x (op x x))))) := congrArg (fun t => (op x (op x t))) ((l2 x x).symm)
       _ = x := (h x x x).symm
   fun x =>
     calc x
-      _ = (x ◇ x) := (l3 x).symm
+      _ = (op x x) := (l3 x).symm
 
 /-- **Law 5359 implies commutativity `x ◇ y = y ◇ x`** (8 lemmas, 18 rewrite steps). -/
 theorem law5359_commutative
-    (h : ∀ x y z : M, x = (y ◇ (z ◇ (z ◇ (x ◇ (y ◇ y)))))) :
-    ∀ x y : M, (x ◇ y) = (y ◇ x) :=
-  have l1 : ∀ x : M, ((x ◇ x) ◇ (x ◇ x)) = x := fun x =>
-    calc ((x ◇ x) ◇ (x ◇ x))
-      _ = ((x ◇ x) ◇ (x ◇ (x ◇ (x ◇ ((x ◇ x) ◇ (x ◇ x)))))) := congrArg (fun t => ((x ◇ x) ◇ t)) (h (x ◇ x) x x)
-      _ = x := (h x (x ◇ x) x).symm
-  have l2 : ∀ x y : M, (x ◇ (y ◇ (y ◇ x))) = (x ◇ x) := fun x y =>
-    calc (x ◇ (y ◇ (y ◇ x)))
-      _ = (x ◇ (y ◇ (y ◇ ((x ◇ x) ◇ (x ◇ x))))) := congrArg (fun t => (x ◇ (y ◇ (y ◇ t)))) ((l1 x).symm)
-      _ = (x ◇ x) := (h (x ◇ x) x y).symm
-  have l3 : ∀ x : M, (x ◇ x) = x := fun x =>
-    calc (x ◇ x)
-      _ = (x ◇ (x ◇ (x ◇ x))) := (l2 x x).symm
-      _ = (x ◇ (x ◇ (x ◇ (x ◇ (x ◇ x))))) := congrArg (fun t => (x ◇ (x ◇ t))) ((l2 x x).symm)
+    (h : ∀ x y z : M, x = (op y (op z (op z (op x (op y y)))))) :
+    ∀ x y : M, (op x y) = (op y x) :=
+  have l1 : ∀ x : M, (op (op x x) (op x x)) = x := fun x =>
+    calc (op (op x x) (op x x))
+      _ = (op (op x x) (op x (op x (op x (op (op x x) (op x x)))))) := congrArg (fun t => (op (op x x) t)) (h (op x x) x x)
+      _ = x := (h x (op x x) x).symm
+  have l2 : ∀ x y : M, (op x (op y (op y x))) = (op x x) := fun x y =>
+    calc (op x (op y (op y x)))
+      _ = (op x (op y (op y (op (op x x) (op x x))))) := congrArg (fun t => (op x (op y (op y t)))) ((l1 x).symm)
+      _ = (op x x) := (h (op x x) x y).symm
+  have l3 : ∀ x : M, (op x x) = x := fun x =>
+    calc (op x x)
+      _ = (op x (op x (op x x))) := (l2 x x).symm
+      _ = (op x (op x (op x (op x (op x x))))) := congrArg (fun t => (op x (op x t))) ((l2 x x).symm)
       _ = x := (h x x x).symm
-  have l5 : ∀ x y z : M, (x ◇ (y ◇ (y ◇ (z ◇ x)))) = z := fun x y z =>
-    calc (x ◇ (y ◇ (y ◇ (z ◇ x))))
-      _ = (x ◇ (y ◇ (y ◇ (z ◇ (x ◇ x))))) := congrArg (fun t => (x ◇ (y ◇ (y ◇ (z ◇ t))))) ((l3 x).symm)
+  have l5 : ∀ x y z : M, (op x (op y (op y (op z x)))) = z := fun x y z =>
+    calc (op x (op y (op y (op z x))))
+      _ = (op x (op y (op y (op z (op x x))))) := congrArg (fun t => (op x (op y (op y (op z t))))) ((l3 x).symm)
       _ = z := (h z x y).symm
-  have l6 : ∀ x y : M, ((x ◇ y) ◇ x) = y := fun x y =>
-    calc ((x ◇ y) ◇ x)
-      _ = ((x ◇ y) ◇ (y ◇ (y ◇ (y ◇ (x ◇ y))))) := congrArg (fun t => ((x ◇ y) ◇ t)) ((l5 y y x).symm)
-      _ = y := l5 (x ◇ y) y y
-  have l7 : ∀ x y : M, (x ◇ (y ◇ x)) = y := fun x y =>
-    calc (x ◇ (y ◇ x))
-      _ = (((y ◇ x) ◇ y) ◇ (y ◇ x)) := congrArg (fun t => (t ◇ (y ◇ x))) ((l6 y x).symm)
-      _ = y := l6 (y ◇ x) y
-  have l8 : ∀ x y : M, (x ◇ (x ◇ y)) = y := fun x y =>
-    calc (x ◇ (x ◇ y))
-      _ = (x ◇ (x ◇ (x ◇ (y ◇ x)))) := congrArg (fun t => (x ◇ (x ◇ t))) ((l7 x y).symm)
+  have l6 : ∀ x y : M, (op (op x y) x) = y := fun x y =>
+    calc (op (op x y) x)
+      _ = (op (op x y) (op y (op y (op y (op x y))))) := congrArg (fun t => (op (op x y) t)) ((l5 y y x).symm)
+      _ = y := l5 (op x y) y y
+  have l7 : ∀ x y : M, (op x (op y x)) = y := fun x y =>
+    calc (op x (op y x))
+      _ = (op (op (op y x) y) (op y x)) := congrArg (fun t => (op t (op y x))) ((l6 y x).symm)
+      _ = y := l6 (op y x) y
+  have l8 : ∀ x y : M, (op x (op x y)) = y := fun x y =>
+    calc (op x (op x y))
+      _ = (op x (op x (op x (op y x)))) := congrArg (fun t => (op x (op x t))) ((l7 x y).symm)
       _ = y := l5 x x y
-  have l10 : ∀ x y : M, (x ◇ y) = (y ◇ x) := fun x y =>
-    calc (x ◇ y)
-      _ = ((y ◇ (y ◇ x)) ◇ y) := congrArg (fun t => (t ◇ y)) ((l8 y x).symm)
-      _ = (y ◇ x) := l6 y (y ◇ x)
+  have l10 : ∀ x y : M, (op x y) = (op y x) := fun x y =>
+    calc (op x y)
+      _ = (op (op y (op y x)) y) := congrArg (fun t => (op t y)) ((l8 y x).symm)
+      _ = (op y x) := l6 y (op y x)
   fun x y =>
-    calc (x ◇ y)
-      _ = (y ◇ x) := (l10 y x).symm
+    calc (op x y)
+      _ = (op y x) := (l10 y x).symm
 
 /-- **Law 5359 implies the identity `x = y ◇ (y ◇ x)`** (7 lemmas, 16 rewrite steps). -/
 theorem law5359_involutive
-    (h : ∀ x y z : M, x = (y ◇ (z ◇ (z ◇ (x ◇ (y ◇ y)))))) :
-    ∀ x y : M, x = (y ◇ (y ◇ x)) :=
-  have l1 : ∀ x : M, ((x ◇ x) ◇ (x ◇ x)) = x := fun x =>
-    calc ((x ◇ x) ◇ (x ◇ x))
-      _ = ((x ◇ x) ◇ (x ◇ (x ◇ (x ◇ ((x ◇ x) ◇ (x ◇ x)))))) := congrArg (fun t => ((x ◇ x) ◇ t)) (h (x ◇ x) x x)
-      _ = x := (h x (x ◇ x) x).symm
-  have l2 : ∀ x y : M, (x ◇ (y ◇ (y ◇ x))) = (x ◇ x) := fun x y =>
-    calc (x ◇ (y ◇ (y ◇ x)))
-      _ = (x ◇ (y ◇ (y ◇ ((x ◇ x) ◇ (x ◇ x))))) := congrArg (fun t => (x ◇ (y ◇ (y ◇ t)))) ((l1 x).symm)
-      _ = (x ◇ x) := (h (x ◇ x) x y).symm
-  have l3 : ∀ x : M, (x ◇ x) = x := fun x =>
-    calc (x ◇ x)
-      _ = (x ◇ (x ◇ (x ◇ x))) := (l2 x x).symm
-      _ = (x ◇ (x ◇ (x ◇ (x ◇ (x ◇ x))))) := congrArg (fun t => (x ◇ (x ◇ t))) ((l2 x x).symm)
+    (h : ∀ x y z : M, x = (op y (op z (op z (op x (op y y)))))) :
+    ∀ x y : M, x = (op y (op y x)) :=
+  have l1 : ∀ x : M, (op (op x x) (op x x)) = x := fun x =>
+    calc (op (op x x) (op x x))
+      _ = (op (op x x) (op x (op x (op x (op (op x x) (op x x)))))) := congrArg (fun t => (op (op x x) t)) (h (op x x) x x)
+      _ = x := (h x (op x x) x).symm
+  have l2 : ∀ x y : M, (op x (op y (op y x))) = (op x x) := fun x y =>
+    calc (op x (op y (op y x)))
+      _ = (op x (op y (op y (op (op x x) (op x x))))) := congrArg (fun t => (op x (op y (op y t)))) ((l1 x).symm)
+      _ = (op x x) := (h (op x x) x y).symm
+  have l3 : ∀ x : M, (op x x) = x := fun x =>
+    calc (op x x)
+      _ = (op x (op x (op x x))) := (l2 x x).symm
+      _ = (op x (op x (op x (op x (op x x))))) := congrArg (fun t => (op x (op x t))) ((l2 x x).symm)
       _ = x := (h x x x).symm
-  have l5 : ∀ x y z : M, (x ◇ (y ◇ (y ◇ (z ◇ x)))) = z := fun x y z =>
-    calc (x ◇ (y ◇ (y ◇ (z ◇ x))))
-      _ = (x ◇ (y ◇ (y ◇ (z ◇ (x ◇ x))))) := congrArg (fun t => (x ◇ (y ◇ (y ◇ (z ◇ t))))) ((l3 x).symm)
+  have l5 : ∀ x y z : M, (op x (op y (op y (op z x)))) = z := fun x y z =>
+    calc (op x (op y (op y (op z x))))
+      _ = (op x (op y (op y (op z (op x x))))) := congrArg (fun t => (op x (op y (op y (op z t))))) ((l3 x).symm)
       _ = z := (h z x y).symm
-  have l6 : ∀ x y : M, ((x ◇ y) ◇ x) = y := fun x y =>
-    calc ((x ◇ y) ◇ x)
-      _ = ((x ◇ y) ◇ (y ◇ (y ◇ (y ◇ (x ◇ y))))) := congrArg (fun t => ((x ◇ y) ◇ t)) ((l5 y y x).symm)
-      _ = y := l5 (x ◇ y) y y
-  have l7 : ∀ x y : M, (x ◇ (y ◇ x)) = y := fun x y =>
-    calc (x ◇ (y ◇ x))
-      _ = (((y ◇ x) ◇ y) ◇ (y ◇ x)) := congrArg (fun t => (t ◇ (y ◇ x))) ((l6 y x).symm)
-      _ = y := l6 (y ◇ x) y
-  have l8 : ∀ x y : M, (x ◇ (x ◇ y)) = y := fun x y =>
-    calc (x ◇ (x ◇ y))
-      _ = (x ◇ (x ◇ (x ◇ (y ◇ x)))) := congrArg (fun t => (x ◇ (x ◇ t))) ((l7 x y).symm)
+  have l6 : ∀ x y : M, (op (op x y) x) = y := fun x y =>
+    calc (op (op x y) x)
+      _ = (op (op x y) (op y (op y (op y (op x y))))) := congrArg (fun t => (op (op x y) t)) ((l5 y y x).symm)
+      _ = y := l5 (op x y) y y
+  have l7 : ∀ x y : M, (op x (op y x)) = y := fun x y =>
+    calc (op x (op y x))
+      _ = (op (op (op y x) y) (op y x)) := congrArg (fun t => (op t (op y x))) ((l6 y x).symm)
+      _ = y := l6 (op y x) y
+  have l8 : ∀ x y : M, (op x (op x y)) = y := fun x y =>
+    calc (op x (op x y))
+      _ = (op x (op x (op x (op y x)))) := congrArg (fun t => (op x (op x t))) ((l7 x y).symm)
       _ = y := l5 x x y
   fun x y =>
     calc x
-      _ = (y ◇ (y ◇ x)) := (l8 y x).symm
+      _ = (op y (op y x)) := (l8 y x).symm
 
 /-- **Conversely**, the three Steiner-quasigroup identities imply law 5359. -/
 theorem steiner_implies_law5359
-    (hidem : ∀ x : M, x = (x ◇ x))
-    (hcomm : ∀ x y : M, (x ◇ y) = (y ◇ x))
-    (hinv : ∀ x y : M, x = (y ◇ (y ◇ x))) :
-    ∀ x y z : M, x = (y ◇ (z ◇ (z ◇ (x ◇ (y ◇ y))))) :=
-  have l3 : ∀ x y : M, (x ◇ (y ◇ x)) = y := fun x y =>
-    calc (x ◇ (y ◇ x))
-      _ = (x ◇ (x ◇ y)) := congrArg (fun t => (x ◇ t)) ((hcomm x y).symm)
+    (hidem : ∀ x : M, x = (op x x))
+    (hcomm : ∀ x y : M, (op x y) = (op y x))
+    (hinv : ∀ x y : M, x = (op y (op y x))) :
+    ∀ x y z : M, x = (op y (op z (op z (op x (op y y))))) :=
+  have l3 : ∀ x y : M, (op x (op y x)) = y := fun x y =>
+    calc (op x (op y x))
+      _ = (op x (op x y)) := congrArg (fun t => (op x t)) ((hcomm x y).symm)
       _ = y := (hinv y x).symm
   fun x y z =>
     calc x
-      _ = (y ◇ (x ◇ y)) := (l3 y x).symm
-      _ = (y ◇ (z ◇ (z ◇ (x ◇ y)))) := congrArg (fun t => (y ◇ t)) (hinv (x ◇ y) z)
-      _ = (y ◇ (z ◇ (z ◇ (x ◇ (y ◇ y))))) := congrArg (fun t => (y ◇ (z ◇ (z ◇ (x ◇ t))))) (hidem y)
+      _ = (op y (op x y)) := (l3 y x).symm
+      _ = (op y (op z (op z (op x y)))) := congrArg (fun t => (op y t)) (hinv (op x y) z)
+      _ = (op y (op z (op z (op x (op y y))))) := congrArg (fun t => (op y (op z (op z (op x t))))) (hidem y)
 
 /-- **Law 5359 characterises Steiner quasigroups.** -/
 theorem law5359_iff_steiner :
-    (∀ x y z : M, x = (y ◇ (z ◇ (z ◇ (x ◇ (y ◇ y)))))) ↔
-      ((∀ x : M, x = (x ◇ x)) ∧ (∀ x y : M, (x ◇ y) = (y ◇ x)) ∧ (∀ x y : M, x = (y ◇ (y ◇ x)))) :=
+    (∀ x y z : M, x = (op y (op z (op z (op x (op y y)))))) ↔
+      ((∀ x : M, x = (op x x)) ∧ (∀ x y : M, (op x y) = (op y x)) ∧ (∀ x y : M, x = (op y (op y x)))) :=
   ⟨fun h => ⟨law5359_idempotent op h, law5359_commutative op h, law5359_involutive op h⟩,
    fun h => steiner_implies_law5359 op h.1 h.2.1 h.2.2⟩
 
 end
-
 
 /-- Every distinct pair has a third point. It is the unique solution of
 a·z = b as well as the unique solution of z·b = a. -/
