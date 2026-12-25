@@ -1615,47 +1615,33 @@ theorem driftIdentity4Check64_always_true
 
 /-! ### Multi-Round M3 -> M4 -> M7 Unboxed `UInt64` Horizon Kernel & Non-Overflow Bridge -/
 
-def scalePow2Word64 : Nat → UInt64 → UInt64
-  | 0, acc => acc
-  | T + 1, acc => scalePow2Word64 T (acc + acc)
+def scalePow2Word64 (pow2T64 acc : UInt64) : UInt64 :=
+  pow2T64 * acc
 
-def verifyMarkovDecayHorizon64 (T : Nat) (num64 den64 w064 : UInt64) : UInt64 :=
-  if w064 * den64 < scalePow2Word64 T num64 then 0 else 1
-
-theorem scalePow2Word64_toNat_exact :
-    (T : Nat) → (acc : UInt64) →
-    (hBound : natPow 2 T * acc.toNat < W64) →
-    (scalePow2Word64 T acc).toNat = natPow 2 T * acc.toNat
-  | 0, acc, _ => (Nat.one_mul acc.toNat).symm
-  | T + 1, acc, hBound => by
-    have h2 : natPow 2 (T + 1) * acc.toNat = natPow 2 T * (acc.toNat + acc.toNat) := by
-      change (natPow 2 T * 2) * acc.toNat = _
-      rw [natMulAssoc (natPow 2 T) 2 acc.toNat, Nat.two_mul]
-    have hStepBound : natPow 2 T * (acc.toNat + acc.toNat) < W64 := h2 ▸ hBound
-    have hAdd : (acc + acc).toNat = acc.toNat + acc.toNat :=
-      modSmall (lt_W64_mul_l (natPow_pos (Nat.succ_pos 1) T) (Nat.mul_comm (natPow 2 T) _ ▸ hStepBound))
-    unfold scalePow2Word64
-    rw [scalePow2Word64_toNat_exact T (acc + acc) (hAdd.symm ▸ hStepBound), hAdd, ← h2]
+def verifyMarkovDecayHorizon64 (pow2T64 num64 den64 w064 : UInt64) : UInt64 :=
+  if w064 * den64 < scalePow2Word64 pow2T64 num64 then 0 else 1
 
 theorem m7_markov_decay_horizon64_sound
     (m D T : Nat) (hD : 0 < D) (a : Nat → Nat → Nat) (hcomp : IsComplementaryMatrix m D a)
-    (w : Nat → Nat) (num64 den64 w064 : UInt64)
+    (w : Nat → Nat) (pow2T64 num64 den64 w064 : UInt64)
+    (hPow : pow2T64.toNat = natPow 2 T)
     (hNum : num64.toNat = (expFinalWeight a m D T w).num)
     (hDen : den64.toNat = (expFinalWeight a m D T w).den)
     (hW0  : w064.toNat = sumRange m w)
     (hCap : w064.toNat * den64.toNat < W64) :
-    (scalePow2Word64 T num64).toNat = natPow 2 T * (expFinalWeight a m D T w).num ∧
-    verifyMarkovDecayHorizon64 T num64 den64 w064 = 1 := by
+    (scalePow2Word64 pow2T64 num64).toNat = natPow 2 T * (expFinalWeight a m D T w).num ∧
+    verifyMarkovDecayHorizon64 pow2T64 num64 den64 w064 = 1 := by
   have hm4 : natPow 2 T * (expFinalWeight a m D T w).num ≤ sumRange m w * (expFinalWeight a m D T w).den := by
     have h := tournament_expected_weight_decay m D hD a hcomp T w
     change (natPow 2 T * (expFinalWeight a m D T w).num) * 1 ≤ sumRange m w * (expFinalWeight a m D T w).den at h
     rw [Nat.mul_one] at h; exact h
-  have hExact := scalePow2Word64_toNat_exact T num64
-    (hNum.symm ▸ Nat.lt_of_le_of_lt hm4 (hW0 ▸ hDen ▸ hCap))
-  refine ⟨hNum ▸ hExact, ?_⟩
+  have hExact : (scalePow2Word64 pow2T64 num64).toNat = natPow 2 T * (expFinalWeight a m D T w).num :=
+    u64_mul_chain hPow hNum (Nat.lt_of_le_of_lt hm4 (hW0 ▸ hDen ▸ hCap))
+  refine ⟨hExact, ?_⟩
   unfold verifyMarkovDecayHorizon64
-  have hNotLt : ¬ (w064 * den64 < scalePow2Word64 T num64) := fun (hlt : (w064 * den64).toNat < (scalePow2Word64 T num64).toNat) =>
-    Nat.not_le_of_gt (by rw [u64_mul_chain rfl rfl hCap, hW0, hDen, hExact, hNum] at hlt; exact hlt) hm4
+  have hNotLt : ¬ (w064 * den64 < scalePow2Word64 pow2T64 num64) :=
+    fun (hlt : (w064 * den64).toNat < (scalePow2Word64 pow2T64 num64).toNat) =>
+      Nat.not_le_of_gt (by rw [u64_mul_chain rfl rfl hCap, hW0, hDen, hExact] at hlt; exact hlt) hm4
   exact ite_eq_right hNotLt
 
 end OpenAiQuarticQuery

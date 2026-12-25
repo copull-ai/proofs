@@ -3,7 +3,7 @@
 /* Repository & Zero-Axiom Lean 4.36.0 Proofs: https://github.com/copull-ai/proofs */
 /* No license or right, express, implied, or by estoppel, is granted under any patent or pending patent application. */
 /*
- * Pure ISO C99 Companion Certifier for OpenAiQuarticQueryCore.lean
+ * Pure ISO C99 Certifier + Unmodified Lean 4.36.0 M5 Kernel Slice for OpenAiQuarticQueryCore.lean
  * Motivated by public problem statement in openai/math (Apache-2.0), Family 284:
  *   "The optimal quartic separation between randomized and quantum queries"
  *   (unformalized in openai/math as of commit 25d68c07).
@@ -20,7 +20,8 @@
  *      denominator classical distinguishing margin inequality (Proposition 4.2)
  *   5. Universal j-dimensional Huang signed-cube square identity (H'_j)^2 = j*I and
  *      hypercube-edge support for all j = 1..8 (up to 256x256, Lemma 6.3)
- *   6. Exact cross-check of the three unboxed uint64_t M5 scalar kernels matching Lean C99.
+ *   6. Direct execution of all four unmodified Lean 4.36.0 (`lean -c`) unboxed uint64_t M5 scalar kernels
+ *      (`driftIdentity4Check64`, `forrelationBothCheck64`, `classicalMarginCheck64`, `verifyMarkovDecayHorizon64`).
  *
  * Build:
  *   cc -std=c99 -pedantic-errors -Wall -Wextra -Werror -O3 \
@@ -117,49 +118,354 @@ static int q64_le(Q64 x, Q64 y) {
     return lhs <= rhs;
 }
 
-/* ==================== Exact M5 Unboxed uint64_t Kernels (Mirrors Lean 4.36.0) ==================== */
+/* ==================== Unmodified Lean 4.36.0 (`lean -c`) Unboxed uint64_t M5 Kernels ==================== */
 
-static int drift_identity4_check64(
-    uint64_t w0, uint64_t w1, uint64_t w2, uint64_t w3,
-    uint64_t a01, uint64_t a10, uint64_t a02, uint64_t a20,
-    uint64_t a03, uint64_t a30, uint64_t a12, uint64_t a21,
-    uint64_t a13, uint64_t a31, uint64_t a23, uint64_t a32,
-    uint64_t d) {
-    uint64_t sumQ =
-        w0 * w1 * (a01 + a10) +
-        w0 * w2 * (a02 + a20) +
-        w0 * w3 * (a03 + a30) +
-        w1 * w2 * (a12 + a21) +
-        w1 * w3 * (a13 + a31) +
-        w2 * w3 * (a23 + a32);
-    uint64_t twoQ = sumQ + sumQ;
-    uint64_t sumSq = w0 * w0 + w1 * w1 + w2 * w2 + w3 * w3;
-    uint64_t lhs = twoQ + d * sumSq;
-    uint64_t wSum = w0 + w1 + w2 + w3;
-    uint64_t rhs = d * (wSum * wSum);
-    return lhs == rhs;
+/* Lean 4.36.0 Unmodified Scalar Slice (lean -c verbatim function bodies) */
+#ifndef TRISM_SCALAR_SHIM_V2_H
+#define TRISM_SCALAR_SHIM_V2_H
+#include <limits.h>
+#include <stdbool.h>
+#include <stddef.h>
+#include <stdint.h>
+#define TRISM_HD
+#if defined(__GNUC__) || defined(__clang__)
+#define TRISM_NOINLINE __attribute__((noinline))
+#else
+#define TRISM_NOINLINE
+#endif
+#if defined(__GNUC__) || defined(__clang__)
+#define TRISM_OPTIONAL __attribute__((unused))
+#else
+#define TRISM_OPTIONAL
+#endif
+#define TRISM_SCALAR_DEV_INLINE static TRISM_HD inline
+#define TRISM_SCALAR_DEV_LARGE static TRISM_OPTIONAL TRISM_HD
+#ifdef TRISM_SCALAR_OBJECT_MODE
+#define TRISM_SCALAR_EXPORT_INLINE TRISM_HD
+#define TRISM_SCALAR_EXPORT_LARGE TRISM_HD
+#else
+#define TRISM_SCALAR_EXPORT_INLINE TRISM_SCALAR_DEV_INLINE
+#define TRISM_SCALAR_EXPORT_LARGE TRISM_SCALAR_DEV_LARGE
+#endif
+#define TRISM_PRIM static TRISM_HD inline
+#define LEAN_LIKELY(x) (x)
+#define LEAN_UNLIKELY(x) (x)
+typedef void lean_object;
+typedef lean_object *lean_obj_res;
+typedef lean_object *lean_obj_arg;
+typedef lean_object *b_lean_obj_arg;
+#define lean_obj_once(loc, tok, init) ((init)())
+#define lean_uint8_once(loc, tok, init) ((init)())
+#define lean_uint16_once(loc, tok, init) ((init)())
+#define lean_uint32_once(loc, tok, init) ((init)())
+#define lean_uint64_once(loc, tok, init) ((init)())
+#define lean_usize_once(loc, tok, init) ((init)())
+TRISM_PRIM uint64_t trism_scalar_cstr_to_u64(const char *s) {
+    uint64_t n = 0u; unsigned base = 10u;
+    if (!s) return 0u;
+    if (s[0] == '0' && (s[1] == 'x' || s[1] == 'X')) { base = 16u; s += 2; }
+    else if (s[0] == '0' && (s[1] == 'b' || s[1] == 'B')) { base = 2u; s += 2; }
+    for (; *s; ++s) {
+        unsigned d;
+        if (*s == '_') continue;
+        if (*s >= '0' && *s <= '9') d = (unsigned)(*s - '0');
+        else if (*s >= 'a' && *s <= 'f') d = (unsigned)(*s - 'a') + 10u;
+        else if (*s >= 'A' && *s <= 'F') d = (unsigned)(*s - 'A') + 10u;
+        else return 0u;
+        n = n * base + d;
+    }
+    return n;
 }
-
-static int forrelation_both_check64(uint64_t nPos, uint64_t nNeg, uint64_t mDen, uint64_t pow5k) {
-    uint64_t pPos = pow5k * nPos;
-    uint64_t pNeg = pow5k * nNeg;
-    int yesCond = (pNeg + mDen) <= pPos;
-    uint64_t p2Pos = pPos + pPos;
-    uint64_t p2Neg = pNeg + pNeg;
-    int noCond1 = p2Pos <= (p2Neg + mDen);
-    int noCond2 = p2Neg <= (p2Pos + mDen);
-    return yesCond && noCond1 && noCond2;
+TRISM_PRIM lean_obj_res lean_box(size_t a) { return (lean_obj_res)(uintptr_t)a; }
+TRISM_PRIM lean_obj_res lean_unsigned_to_nat(unsigned a) { return lean_box((size_t)a); }
+TRISM_PRIM lean_obj_res lean_cstr_to_nat(const char *s) { return lean_box((size_t)trism_scalar_cstr_to_u64(s)); }
+TRISM_PRIM lean_obj_res lean_nat_to_int(lean_obj_arg a) { return a; }
+TRISM_PRIM lean_obj_res lean_int_neg(b_lean_obj_arg a) { return lean_box((size_t)(0ULL - (uint64_t)(uintptr_t)a)); }
+TRISM_PRIM lean_obj_res lean_nat_shiftr(b_lean_obj_arg a, b_lean_obj_arg k) {
+    uint64_t n = (uint64_t)(uintptr_t)k;
+    return lean_box((size_t)(n < 64u ? ((uint64_t)(uintptr_t)a >> n) : 0u));
 }
-
-static int classical_margin_check64(uint64_t m, uint64_t L, uint64_t G, uint64_t pow2r, uint64_t pow3r) {
-    uint64_t m2 = m * m;
-    uint64_t t1 = 12u * G * L * pow3r;
-    uint64_t t2 = 3u * G * m * pow3r;
-    uint64_t t3 = 3u * G * m2 * L * pow2r;
-    uint64_t lhs = t1 + t2 + t3;
-    uint64_t rhs = m2 * L * pow3r;
-    return lhs < rhs;
+#define TRISM_COMMON(N,T,W) \
+TRISM_PRIM T lean_##N##_of_nat(b_lean_obj_arg a) { return (T)(uint64_t)(uintptr_t)a; } \
+TRISM_PRIM T lean_##N##_add(T a, T b) { return (T)(1U*a + b); } \
+TRISM_PRIM T lean_##N##_sub(T a, T b) { return (T)(1U*a - b); } \
+TRISM_PRIM T lean_##N##_mul(T a, T b) { return (T)(1U*a * b); } \
+TRISM_PRIM T lean_##N##_neg(T a) { return (T)(0U - a); } \
+TRISM_PRIM T lean_##N##_land(T a, T b) { return (T)(a & b); } \
+TRISM_PRIM T lean_##N##_lor(T a, T b) { return (T)(a | b); } \
+TRISM_PRIM T lean_##N##_xor(T a, T b) { return (T)(a ^ b); } \
+TRISM_PRIM T lean_##N##_complement(T a) { return (T)~(1U*a); } \
+TRISM_PRIM T lean_##N##_shift_left(T a, T b) { return (T)((1U*a) << (b & (W-1U))); } \
+TRISM_PRIM uint8_t lean_##N##_dec_eq(T a, T b) { return (uint8_t)(a == b); }
+#define TRISM_UNSIGNED(N,T,W) \
+TRISM_COMMON(N,T,W) \
+TRISM_PRIM lean_obj_res lean_##N##_to_nat(T a) { return lean_box((size_t)a); } \
+TRISM_PRIM T lean_##N##_of_nat_mk(lean_obj_arg a) { return lean_##N##_of_nat(a); } \
+TRISM_PRIM T lean_##N##_div(T a, T b) { return b ? (T)(a / b) : 0; } \
+TRISM_PRIM T lean_##N##_mod(T a, T b) { return b ? (T)(a % b) : a; } \
+TRISM_PRIM T lean_##N##_shift_right(T a, T b) { return (T)(a >> (b & (W-1U))); } \
+TRISM_PRIM uint8_t lean_##N##_dec_lt(T a, T b) { return (uint8_t)(a < b); } \
+TRISM_PRIM uint8_t lean_##N##_dec_le(T a, T b) { return (uint8_t)(a <= b); } \
+TRISM_PRIM uint8_t lean_##N##_to_uint8(T a) { return (uint8_t)a; } \
+TRISM_PRIM uint16_t lean_##N##_to_uint16(T a) { return (uint16_t)a; } \
+TRISM_PRIM uint32_t lean_##N##_to_uint32(T a) { return (uint32_t)a; } \
+TRISM_PRIM uint64_t lean_##N##_to_uint64(T a) { return (uint64_t)a; } \
+TRISM_PRIM size_t lean_##N##_to_usize(T a) { return (size_t)a; }
+#define TRISM_SIGNED(N,T,W) \
+TRISM_COMMON(N,T,W) \
+TRISM_PRIM T lean_##N##_of_int(b_lean_obj_arg a) { return (T)(int64_t)(intptr_t)(uintptr_t)a; } \
+TRISM_PRIM T trism_##N##_mask(T a) { return (T)(0U - (a >> (W-1U))); } \
+TRISM_PRIM T lean_##N##_abs(T a) { return trism_##N##_mask(a) ? lean_##N##_neg(a) : a; } \
+TRISM_PRIM T lean_##N##_div(T a, T b) { if (!b) return 0; T q = (T)(lean_##N##_abs(a) / lean_##N##_abs(b)); return trism_##N##_mask((T)(a ^ b)) ? lean_##N##_neg(q) : q; } \
+TRISM_PRIM T lean_##N##_mod(T a, T b) { return lean_##N##_sub(a, lean_##N##_mul(b, lean_##N##_div(a,b))); } \
+TRISM_PRIM T lean_##N##_shift_right(T a, T b) { T m = trism_##N##_mask(a); return (T)(((a ^ m) >> (b & (W-1U))) ^ m); } \
+TRISM_PRIM uint8_t lean_##N##_dec_lt(T a, T b) { return trism_##N##_mask((T)(a ^ b)) ? (uint8_t)(a > b) : (uint8_t)(a < b); } \
+TRISM_PRIM uint8_t lean_##N##_dec_le(T a, T b) { return (uint8_t)(!lean_##N##_dec_lt(b,a)); }
+TRISM_UNSIGNED(uint8, uint8_t, 8)
+TRISM_UNSIGNED(uint16, uint16_t, 16)
+TRISM_UNSIGNED(uint32, uint32_t, 32)
+TRISM_UNSIGNED(uint64, uint64_t, 64)
+TRISM_UNSIGNED(usize, size_t, ((unsigned)(sizeof(size_t)*CHAR_BIT)))
+TRISM_SIGNED(int8, uint8_t, 8)
+TRISM_SIGNED(int16, uint16_t, 16)
+TRISM_SIGNED(int32, uint32_t, 32)
+TRISM_SIGNED(int64, uint64_t, 64)
+TRISM_SIGNED(isize, size_t, ((unsigned)(sizeof(size_t)*CHAR_BIT)))
+TRISM_PRIM uint32_t lean_bool_to_uint32(uint8_t a) { return (uint32_t)(a & 1U); }
+TRISM_PRIM uint64_t lean_bool_to_uint64(uint8_t a) { return (uint64_t)(a & 1U); }
+#undef TRISM_UNSIGNED
+#undef TRISM_SIGNED
+#undef TRISM_COMMON
+#undef TRISM_PRIM
+#endif
+#if defined(__GNUC__)
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Wunused-parameter"
+#pragma GCC diagnostic ignored "-Wunused-label"
+#pragma GCC diagnostic ignored "-Wunused-but-set-variable"
+#endif
+#ifdef TRISM_SCALAR_INLINE_THRESHOLD
+#define TRISM_LOCAL_THRESHOLD TRISM_SCALAR_INLINE_THRESHOLD
+#else
+#define TRISM_LOCAL_THRESHOLD 64
+#endif
+#if 11 > TRISM_LOCAL_THRESHOLD
+#define TRISM_Q_l_OpenAiQuarticQuery_u64Eq TRISM_SCALAR_EXPORT_LARGE
+#else
+#define TRISM_Q_l_OpenAiQuarticQuery_u64Eq TRISM_SCALAR_EXPORT_INLINE
+#endif
+TRISM_Q_l_OpenAiQuarticQuery_u64Eq uint8_t l_OpenAiQuarticQuery_u64Eq(uint64_t v_x_874_, uint64_t v_y_875_);
+#if 79 > TRISM_LOCAL_THRESHOLD
+#define TRISM_Q_l_OpenAiQuarticQuery_driftIdentity4Check64 TRISM_SCALAR_EXPORT_LARGE
+#else
+#define TRISM_Q_l_OpenAiQuarticQuery_driftIdentity4Check64 TRISM_SCALAR_EXPORT_INLINE
+#endif
+TRISM_Q_l_OpenAiQuarticQuery_driftIdentity4Check64 uint8_t l_OpenAiQuarticQuery_driftIdentity4Check64(uint64_t v_w0_906_, uint64_t v_w1_907_, uint64_t v_w2_908_, uint64_t v_w3_909_, uint64_t v_a01_910_, uint64_t v_a10_911_, uint64_t v_a02_912_, uint64_t v_a20_913_, uint64_t v_a03_914_, uint64_t v_a30_915_, uint64_t v_a12_916_, uint64_t v_a21_917_, uint64_t v_a13_918_, uint64_t v_a31_919_, uint64_t v_a23_920_, uint64_t v_a32_921_, uint64_t v_d_922_);
+#if 8 > TRISM_LOCAL_THRESHOLD
+#define TRISM_Q_l_OpenAiQuarticQuery_u64Le TRISM_SCALAR_EXPORT_LARGE
+#else
+#define TRISM_Q_l_OpenAiQuarticQuery_u64Le TRISM_SCALAR_EXPORT_INLINE
+#endif
+TRISM_Q_l_OpenAiQuarticQuery_u64Le uint8_t l_OpenAiQuarticQuery_u64Le(uint64_t v_x_886_, uint64_t v_y_887_);
+#if 23 > TRISM_LOCAL_THRESHOLD
+#define TRISM_Q_l_OpenAiQuarticQuery_forrelationBothCheck64 TRISM_SCALAR_EXPORT_LARGE
+#else
+#define TRISM_Q_l_OpenAiQuarticQuery_forrelationBothCheck64 TRISM_SCALAR_EXPORT_INLINE
+#endif
+TRISM_Q_l_OpenAiQuarticQuery_forrelationBothCheck64 uint8_t l_OpenAiQuarticQuery_forrelationBothCheck64(uint64_t v_nPos_998_, uint64_t v_nNeg_999_, uint64_t v_mDen_1000_, uint64_t v_pow5k_1001_);
+#if 35 > TRISM_LOCAL_THRESHOLD
+#define TRISM_Q_l_OpenAiQuarticQuery_classicalMarginCheck64 TRISM_SCALAR_EXPORT_LARGE
+#else
+#define TRISM_Q_l_OpenAiQuarticQuery_classicalMarginCheck64 TRISM_SCALAR_EXPORT_INLINE
+#endif
+TRISM_Q_l_OpenAiQuarticQuery_classicalMarginCheck64 uint8_t l_OpenAiQuarticQuery_classicalMarginCheck64(uint64_t v_m_1022_, uint64_t v_L_1023_, uint64_t v_G_1024_, uint64_t v_pow2r_1025_, uint64_t v_pow3r_1026_);
+#if 12 > TRISM_LOCAL_THRESHOLD
+#define TRISM_Q_l_OpenAiQuarticQuery_verifyMarkovDecayHorizon64 TRISM_SCALAR_EXPORT_LARGE
+#else
+#define TRISM_Q_l_OpenAiQuarticQuery_verifyMarkovDecayHorizon64 TRISM_SCALAR_EXPORT_INLINE
+#endif
+TRISM_Q_l_OpenAiQuarticQuery_verifyMarkovDecayHorizon64 uint64_t l_OpenAiQuarticQuery_verifyMarkovDecayHorizon64(uint64_t v_pow2T64_1065_, uint64_t v_num64_1066_, uint64_t v_den64_1067_, uint64_t v_w064_1068_);
+TRISM_Q_l_OpenAiQuarticQuery_u64Eq uint8_t l_OpenAiQuarticQuery_u64Eq(uint64_t v_x_874_, uint64_t v_y_875_){
+_start:
+{
+uint8_t v___x_876_; 
+v___x_876_ = lean_uint64_dec_lt(v_x_874_, v_y_875_);
+if (v___x_876_ == 0)
+{
+uint8_t v___x_877_; 
+v___x_877_ = lean_uint64_dec_lt(v_y_875_, v_x_874_);
+if (v___x_877_ == 0)
+{
+uint8_t v___x_878_; 
+v___x_878_ = 1;
+return v___x_878_;
 }
+else
+{
+return v___x_876_;
+}
+}
+else
+{
+uint8_t v___x_879_; 
+v___x_879_ = 0;
+return v___x_879_;
+}
+}
+}
+TRISM_Q_l_OpenAiQuarticQuery_driftIdentity4Check64 uint8_t l_OpenAiQuarticQuery_driftIdentity4Check64(uint64_t v_w0_906_, uint64_t v_w1_907_, uint64_t v_w2_908_, uint64_t v_w3_909_, uint64_t v_a01_910_, uint64_t v_a10_911_, uint64_t v_a02_912_, uint64_t v_a20_913_, uint64_t v_a03_914_, uint64_t v_a30_915_, uint64_t v_a12_916_, uint64_t v_a21_917_, uint64_t v_a13_918_, uint64_t v_a31_919_, uint64_t v_a23_920_, uint64_t v_a32_921_, uint64_t v_d_922_){
+_start:
+{
+uint64_t v___x_923_; uint64_t v___x_924_; uint64_t v___x_925_; uint64_t v___x_926_; uint64_t v___x_927_; uint64_t v___x_928_; uint64_t v___x_929_; uint64_t v___x_930_; uint64_t v___x_931_; uint64_t v___x_932_; uint64_t v___x_933_; uint64_t v___x_934_; uint64_t v___x_935_; uint64_t v___x_936_; uint64_t v___x_937_; uint64_t v___x_938_; uint64_t v___x_939_; uint64_t v___x_940_; uint64_t v___x_941_; uint64_t v___x_942_; uint64_t v___x_943_; uint64_t v___x_944_; uint64_t v_sumQ_945_; uint64_t v_twoQ_946_; uint64_t v___x_947_; uint64_t v___x_948_; uint64_t v___x_949_; uint64_t v___x_950_; uint64_t v___x_951_; uint64_t v___x_952_; uint64_t v_sumSq_953_; uint64_t v___x_954_; uint64_t v_lhs_955_; uint64_t v___x_956_; uint64_t v___x_957_; uint64_t v_wSum_958_; uint64_t v___x_959_; uint64_t v_rhs_960_; uint8_t v___x_961_; 
+v___x_923_ = lean_uint64_mul(v_w0_906_, v_w1_907_);
+v___x_924_ = lean_uint64_add(v_a01_910_, v_a10_911_);
+v___x_925_ = lean_uint64_mul(v___x_923_, v___x_924_);
+v___x_926_ = lean_uint64_mul(v_w0_906_, v_w2_908_);
+v___x_927_ = lean_uint64_add(v_a02_912_, v_a20_913_);
+v___x_928_ = lean_uint64_mul(v___x_926_, v___x_927_);
+v___x_929_ = lean_uint64_add(v___x_925_, v___x_928_);
+v___x_930_ = lean_uint64_mul(v_w0_906_, v_w3_909_);
+v___x_931_ = lean_uint64_add(v_a03_914_, v_a30_915_);
+v___x_932_ = lean_uint64_mul(v___x_930_, v___x_931_);
+v___x_933_ = lean_uint64_add(v___x_929_, v___x_932_);
+v___x_934_ = lean_uint64_mul(v_w1_907_, v_w2_908_);
+v___x_935_ = lean_uint64_add(v_a12_916_, v_a21_917_);
+v___x_936_ = lean_uint64_mul(v___x_934_, v___x_935_);
+v___x_937_ = lean_uint64_add(v___x_933_, v___x_936_);
+v___x_938_ = lean_uint64_mul(v_w1_907_, v_w3_909_);
+v___x_939_ = lean_uint64_add(v_a13_918_, v_a31_919_);
+v___x_940_ = lean_uint64_mul(v___x_938_, v___x_939_);
+v___x_941_ = lean_uint64_add(v___x_937_, v___x_940_);
+v___x_942_ = lean_uint64_mul(v_w2_908_, v_w3_909_);
+v___x_943_ = lean_uint64_add(v_a23_920_, v_a32_921_);
+v___x_944_ = lean_uint64_mul(v___x_942_, v___x_943_);
+v_sumQ_945_ = lean_uint64_add(v___x_941_, v___x_944_);
+v_twoQ_946_ = lean_uint64_add(v_sumQ_945_, v_sumQ_945_);
+v___x_947_ = lean_uint64_mul(v_w0_906_, v_w0_906_);
+v___x_948_ = lean_uint64_mul(v_w1_907_, v_w1_907_);
+v___x_949_ = lean_uint64_add(v___x_947_, v___x_948_);
+v___x_950_ = lean_uint64_mul(v_w2_908_, v_w2_908_);
+v___x_951_ = lean_uint64_add(v___x_949_, v___x_950_);
+v___x_952_ = lean_uint64_mul(v_w3_909_, v_w3_909_);
+v_sumSq_953_ = lean_uint64_add(v___x_951_, v___x_952_);
+v___x_954_ = lean_uint64_mul(v_d_922_, v_sumSq_953_);
+v_lhs_955_ = lean_uint64_add(v_twoQ_946_, v___x_954_);
+v___x_956_ = lean_uint64_add(v_w0_906_, v_w1_907_);
+v___x_957_ = lean_uint64_add(v___x_956_, v_w2_908_);
+v_wSum_958_ = lean_uint64_add(v___x_957_, v_w3_909_);
+v___x_959_ = lean_uint64_mul(v_wSum_958_, v_wSum_958_);
+v_rhs_960_ = lean_uint64_mul(v_d_922_, v___x_959_);
+v___x_961_ = l_OpenAiQuarticQuery_u64Eq(v_lhs_955_, v_rhs_960_);
+return v___x_961_;
+}
+}
+TRISM_Q_l_OpenAiQuarticQuery_u64Le uint8_t l_OpenAiQuarticQuery_u64Le(uint64_t v_x_886_, uint64_t v_y_887_){
+_start:
+{
+uint8_t v___x_888_; 
+v___x_888_ = lean_uint64_dec_lt(v_y_887_, v_x_886_);
+if (v___x_888_ == 0)
+{
+uint8_t v___x_889_; 
+v___x_889_ = 1;
+return v___x_889_;
+}
+else
+{
+uint8_t v___x_890_; 
+v___x_890_ = 0;
+return v___x_890_;
+}
+}
+}
+TRISM_Q_l_OpenAiQuarticQuery_forrelationBothCheck64 uint8_t l_OpenAiQuarticQuery_forrelationBothCheck64(uint64_t v_nPos_998_, uint64_t v_nNeg_999_, uint64_t v_mDen_1000_, uint64_t v_pow5k_1001_){
+_start:
+{
+uint64_t v_pPos_1002_; uint64_t v_pNeg_1003_; uint64_t v___x_1004_; uint8_t v_yesCond_1005_; uint64_t v_p2Pos_1006_; uint64_t v_p2Neg_1007_; 
+v_pPos_1002_ = lean_uint64_mul(v_pow5k_1001_, v_nPos_998_);
+v_pNeg_1003_ = lean_uint64_mul(v_pow5k_1001_, v_nNeg_999_);
+v___x_1004_ = lean_uint64_add(v_pNeg_1003_, v_mDen_1000_);
+v_yesCond_1005_ = l_OpenAiQuarticQuery_u64Le(v___x_1004_, v_pPos_1002_);
+v_p2Pos_1006_ = lean_uint64_add(v_pPos_1002_, v_pPos_1002_);
+v_p2Neg_1007_ = lean_uint64_add(v_pNeg_1003_, v_pNeg_1003_);
+if (v_yesCond_1005_ == 0)
+{
+return v_yesCond_1005_;
+}
+else
+{
+uint64_t v___x_1008_; uint8_t v_noCond1_1009_; 
+v___x_1008_ = lean_uint64_add(v_p2Neg_1007_, v_mDen_1000_);
+v_noCond1_1009_ = l_OpenAiQuarticQuery_u64Le(v_p2Pos_1006_, v___x_1008_);
+if (v_noCond1_1009_ == 0)
+{
+return v_noCond1_1009_;
+}
+else
+{
+uint64_t v___x_1010_; uint8_t v_noCond2_1011_; 
+v___x_1010_ = lean_uint64_add(v_p2Pos_1006_, v_mDen_1000_);
+v_noCond2_1011_ = l_OpenAiQuarticQuery_u64Le(v_p2Neg_1007_, v___x_1010_);
+return v_noCond2_1011_;
+}
+}
+}
+}
+TRISM_Q_l_OpenAiQuarticQuery_classicalMarginCheck64 uint8_t l_OpenAiQuarticQuery_classicalMarginCheck64(uint64_t v_m_1022_, uint64_t v_L_1023_, uint64_t v_G_1024_, uint64_t v_pow2r_1025_, uint64_t v_pow3r_1026_){
+_start:
+{
+uint64_t v_m2_1027_; uint64_t v___x_1028_; uint64_t v___x_1029_; uint64_t v___x_1030_; uint64_t v_t1_1031_; uint64_t v___x_1032_; uint64_t v___x_1033_; uint64_t v___x_1034_; uint64_t v_t2_1035_; uint64_t v___x_1036_; uint64_t v___x_1037_; uint64_t v_t3_1038_; uint64_t v___x_1039_; uint64_t v_lhs_1040_; uint64_t v___x_1041_; uint64_t v_rhs_1042_; uint8_t v___x_1043_; 
+v_m2_1027_ = lean_uint64_mul(v_m_1022_, v_m_1022_);
+v___x_1028_ = 12ULL;
+v___x_1029_ = lean_uint64_mul(v___x_1028_, v_G_1024_);
+v___x_1030_ = lean_uint64_mul(v___x_1029_, v_L_1023_);
+v_t1_1031_ = lean_uint64_mul(v___x_1030_, v_pow3r_1026_);
+v___x_1032_ = 3ULL;
+v___x_1033_ = lean_uint64_mul(v___x_1032_, v_G_1024_);
+v___x_1034_ = lean_uint64_mul(v___x_1033_, v_m_1022_);
+v_t2_1035_ = lean_uint64_mul(v___x_1034_, v_pow3r_1026_);
+v___x_1036_ = lean_uint64_mul(v___x_1033_, v_m2_1027_);
+v___x_1037_ = lean_uint64_mul(v___x_1036_, v_L_1023_);
+v_t3_1038_ = lean_uint64_mul(v___x_1037_, v_pow2r_1025_);
+v___x_1039_ = lean_uint64_add(v_t1_1031_, v_t2_1035_);
+v_lhs_1040_ = lean_uint64_add(v___x_1039_, v_t3_1038_);
+v___x_1041_ = lean_uint64_mul(v_m2_1027_, v_L_1023_);
+v_rhs_1042_ = lean_uint64_mul(v___x_1041_, v_pow3r_1026_);
+v___x_1043_ = lean_uint64_dec_lt(v_lhs_1040_, v_rhs_1042_);
+return v___x_1043_;
+}
+}
+TRISM_Q_l_OpenAiQuarticQuery_verifyMarkovDecayHorizon64 uint64_t l_OpenAiQuarticQuery_verifyMarkovDecayHorizon64(uint64_t v_pow2T64_1065_, uint64_t v_num64_1066_, uint64_t v_den64_1067_, uint64_t v_w064_1068_){
+_start:
+{
+uint64_t v___x_1069_; uint64_t v___x_1070_; uint8_t v___x_1071_; 
+v___x_1069_ = lean_uint64_mul(v_w064_1068_, v_den64_1067_);
+v___x_1070_ = lean_uint64_mul(v_pow2T64_1065_, v_num64_1066_);
+v___x_1071_ = lean_uint64_dec_lt(v___x_1069_, v___x_1070_);
+if (v___x_1071_ == 0)
+{
+uint64_t v___x_1072_; 
+v___x_1072_ = 1ULL;
+return v___x_1072_;
+}
+else
+{
+uint64_t v___x_1073_; 
+v___x_1073_ = 0ULL;
+return v___x_1073_;
+}
+}
+}
+#undef TRISM_Q_l_OpenAiQuarticQuery_u64Eq
+#undef TRISM_Q_l_OpenAiQuarticQuery_driftIdentity4Check64
+#undef TRISM_Q_l_OpenAiQuarticQuery_u64Le
+#undef TRISM_Q_l_OpenAiQuarticQuery_forrelationBothCheck64
+#undef TRISM_Q_l_OpenAiQuarticQuery_classicalMarginCheck64
+#undef TRISM_Q_l_OpenAiQuarticQuery_verifyMarkovDecayHorizon64
+#undef TRISM_LOCAL_THRESHOLD
+#if defined(__GNUC__)
+#pragma GCC diagnostic pop
+#endif
 
 /* ==================== Pillar 1: Outward Pointers, Circuit Transcripts, Integer Forrelation ==================== */
 
@@ -273,7 +579,7 @@ static int certify_forrelation_exhaustive_m4(unsigned *checked) {
             int64_t N = kfold_forrelation_num(2u, 4u, z);
             uint64_t nPos = (N >= 0) ? (uint64_t)N : 0u;
             uint64_t nNeg = (N < 0)  ? (uint64_t)(-N) : 0u;
-            if (forrelation_both_check64(nPos, nNeg, M, pow5k)) return 0;
+            if (l_OpenAiQuarticQuery_forrelationBothCheck64(nPos, nNeg, M, pow5k)) return 0;
             (*checked)++;
         }
     }
@@ -306,7 +612,7 @@ static int certify_pillar1_forrelation(unsigned *cases_checked) {
                 }
                 int64_t N_yes = kfold_forrelation_num(2u, m, z);
                 if ((uint64_t)N_yes != M) return 0;
-                if (forrelation_both_check64((uint64_t)N_yes, 0u, M, pow5k)) return 0;
+                if (l_OpenAiQuarticQuery_forrelationBothCheck64((uint64_t)N_yes, 0u, M, pow5k)) return 0;
                 checked++;
 
                 for (unsigned a = 0u; a < sqrt_m; ++a) {
@@ -317,7 +623,7 @@ static int certify_pillar1_forrelation(unsigned *cases_checked) {
                     }
                 }
                 if (kfold_forrelation_num(2u, m, z) != 0) return 0;
-                if (forrelation_both_check64(0u, 0u, M, pow5k)) return 0;
+                if (l_OpenAiQuarticQuery_forrelationBothCheck64(0u, 0u, M, pow5k)) return 0;
                 checked++;
             } else {
                 for (unsigned l = 0u; l < k; ++l) {
@@ -330,7 +636,7 @@ static int certify_pillar1_forrelation(unsigned *cases_checked) {
                 int64_t N_k = kfold_forrelation_num(k, m, z);
                 uint64_t nPos = (N_k >= 0) ? (uint64_t)N_k : 0u;
                 uint64_t nNeg = (N_k < 0)  ? (uint64_t)(-N_k) : 0u;
-                if (forrelation_both_check64(nPos, nNeg, M, pow5k)) return 0;
+                if (l_OpenAiQuarticQuery_forrelationBothCheck64(nPos, nNeg, M, pow5k)) return 0;
                 checked++;
             }
         }
@@ -431,7 +737,7 @@ static int certify_pillar2_tournament(unsigned *drift_checks, unsigned *tree_che
             a12 = (rng >> 30u) % (dval + 1u);
             a13 = (rng >> 40u) % (dval + 1u);
             a23 = (rng >> 50u) % (dval + 1u);
-            if (!drift_identity4_check64(
+            if (!l_OpenAiQuarticQuery_driftIdentity4Check64(
                     w0, ww1, w2, w3,
                     a01, dval - a01, a02, dval - a02, a03, dval - a03,
                     a12, dval - a12, a13, dval - a13, a23, dval - a23, dval)) {
@@ -453,6 +759,7 @@ static int certify_pillar2_tournament(unsigned *drift_checks, unsigned *tree_che
         if (2u * T * e > D) return 0;
         if (!q64_le(lhs_ew, rhs_ew)) return 0;
         if (!q64_le(lhs_mp, rhs_mp)) return 0;
+        if (l_OpenAiQuarticQuery_verifyMarkovDecayHorizon64(pow2T, ew.num, ew.den, 4ULL) != 1ULL) return 0;
         t_cnt++;
     }
 
@@ -559,9 +866,9 @@ static int certify_pillar3_direct_product_and_margin(unsigned *dp_checks) {
         if (!(16u * p2 <= p3)) return 0;
         /* Verify M5 classicalMarginCheck64 on valid Proposition 4.2 parameters
          * (100*G <= m*L and 100*G*2^r <= 3^r, with m^2*L*3^r < 2^64). */
-        if (!classical_margin_check64(64u, 16u, 10u, p2, p3)) return 0;
-        if (!classical_margin_check64(1024u, 256u, 33u, p2, p3)) return 0;
-        if (!classical_margin_check64(256u, 64u, 160u, p2 * 16u, p3 * 81u)) return 0;
+        if (!l_OpenAiQuarticQuery_classicalMarginCheck64(64u, 16u, 10u, p2, p3)) return 0;
+        if (!l_OpenAiQuarticQuery_classicalMarginCheck64(1024u, 256u, 33u, p2, p3)) return 0;
+        if (!l_OpenAiQuarticQuery_classicalMarginCheck64(256u, 64u, 160u, p2 * 16u, p3 * 81u)) return 0;
         cnt += 4u;
     }
 

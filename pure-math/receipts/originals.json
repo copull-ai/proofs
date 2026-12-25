@@ -33,15 +33,18 @@
     },
     {
       "axioms": [],
-      "bytes": 2826,
-      "constants": 20,
+      "bytes": 34919,
+      "constants": 94,
       "explicit_imports": 0,
-      "lines": 61,
+      "lines": 717,
       "name": "proof/E834.lean",
       "roots": [
-        "CriticalTriples.erdos_834_ii"
+        "CriticalTriples.erdos_834_ii",
+        "CriticalTriples.m7_disjoint9_64_iff",
+        "CriticalTriples.m7_properTwoEdge64_iff",
+        "CriticalTriples.m7_properThreeEdge64_iff"
       ],
-      "sha256": "cff0804cc450de540f8607bd0bc05ae9a9f1923cfc86cf215f31e3d4b5f24175"
+      "sha256": "d1ab65748fdb8b30075cb68fd8b51eb50870b66f96abe57407ff84617c073a0a"
     },
     {
       "axioms": [],
@@ -60,16 +63,19 @@
     },
     {
       "axioms": [],
-      "bytes": 27977,
-      "constants": 128,
+      "bytes": 60364,
+      "constants": 183,
       "explicit_imports": 0,
-      "lines": 550,
+      "lines": 1173,
       "name": "proof/Green14Small.lean",
       "roots": [
         "FormalConjectures.Green14Bounds.exact_W_3_3_4_5",
-        "FormalConjectures.Green14Bounds.sharp_lower_bounds_W_3_7_to_10"
+        "FormalConjectures.Green14Bounds.sharp_lower_bounds_W_3_7_to_10",
+        "FormalConjectures.Green14Bounds.m7_bit128_64_eq_maskColor",
+        "FormalConjectures.Green14Bounds.m7_tripleZero128_64_iff_monoAP3",
+        "FormalConjectures.Green14Bounds.m7_monoOneRun128_64_iff_monoAP"
       ],
-      "sha256": "b7e6261753cca441de478221678a0ed483707da29dfce18c16980fa9ad50d6a2"
+      "sha256": "a4f4d74ed7d87678fcd1bf385c1516ff2b5ab005035cb2fe2a0944940b2eafcc"
     },
     {
       "axioms": [],
@@ -86,33 +92,38 @@
     },
     {
       "axioms": [],
-      "bytes": 9145,
-      "constants": 38,
+      "bytes": 39958,
+      "constants": 103,
       "explicit_imports": 0,
-      "lines": 198,
+      "lines": 807,
       "name": "proof/Green22Three.lean",
       "roots": [
         "Crystal.Green22.ThreeColours.colour773_avoids",
         "Crystal.Green22.ThreeColours.not_forced_three_773",
-        "Crystal.Green22.ThreeColours.forced_three_ge"
+        "Crystal.Green22.ThreeColours.forced_three_ge",
+        "Crystal.Green22.ThreeColours.m7_decodeBase4Mod3_64_eq",
+        "Crystal.Green22.ThreeColours.m7_colour773_64_eq",
+        "Crystal.Green22.ThreeColours.m7_avoidsPair773_64_eq_one"
       ],
-      "sha256": "ae3a513e1a4da376627bd4fe83fd7e8aee908411ce16ba3dc59de18fa370c00d"
+      "sha256": "e67d2fa20f7e267adc186f3eddf9cacdd017e3f82bc215185d985e77e0608f56"
     },
     {
       "axioms": [],
-      "bytes": 8876,
-      "constants": 35,
+      "bytes": 32225,
+      "constants": 83,
       "explicit_imports": 0,
-      "lines": 191,
+      "lines": 662,
       "name": "proof/Green22Two.lean",
       "roots": [
         "Crystal.Green22.lower_nine",
         "Crystal.Green22.forced_one_iff",
         "Crystal.Green22.forced_two",
         "Crystal.Green22.not_forced_two_53",
-        "Crystal.Green22.forced_two_iff"
+        "Crystal.Green22.forced_two_iff",
+        "Crystal.Green22.m7_avoidsPair53_64_iff",
+        "Crystal.Green22.m7_forced54Cycle9_64_eq_one"
       ],
-      "sha256": "52ae39670a128a0e2083fd7e9dc48baab8153c8e313afaad702e8b5e57b3358e"
+      "sha256": "113c97ec6381beb9de909feccd6440eff3d79161643fc91e9f166e12f113abc8"
     },
     {
       "axioms": [],
@@ -425,10 +436,10 @@
     },
     {
       "axioms": [],
-      "bytes": 88584,
-      "constants": 471,
+      "bytes": 87846,
+      "constants": 460,
       "explicit_imports": 0,
-      "lines": 1661,
+      "lines": 1647,
       "name": "proof/OpenAiQuarticQueryCore.lean",
       "roots": [
         "OpenAiQuarticQuery.m1_polymorphic_tournament_drift",
@@ -453,7 +464,7 @@
         "OpenAiQuarticQuery.m7_forrelation_wht_check64_sound",
         "OpenAiQuarticQuery.m7_markov_decay_horizon64_sound"
       ],
-      "sha256": "4ee1a709fe5a3660908fbcca190c0594c66eb08fa1007fd0db00d9f264acab2d"
+      "sha256": "d50b6bea4b28192d3d7f1faae5f10b22a9300cbf09d1dfdb20c01a469f2634d1"
     },
     {
       "axioms": [],
