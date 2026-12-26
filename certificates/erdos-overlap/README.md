@@ -12,8 +12,10 @@ C calculation recomputes every knot.
 
 On $[-1,1)$ take $N=768$ cells of width $\Delta=2/N$. On cell $i$ set
 $f=h_i/D$ and $g=1-f$, with $D=2^{130}$ and $h_i$ given in the
-[height tree](proof/ErdosOverlapPure.lean#L2315). Extend both functions by
-zero outside the interval. Endpoint choices do not affect the integral.
+[height tree](proof/ErdosOverlapPure.lean#L2315). At the remaining endpoint
+choose $f(1)=0$ and $g(1)=1$. Extend both by zero outside $[-1,1]$.
+This gives $f+g=1$ throughout the closed interval. Values at single
+points do not change the integral.
 The [box and mass checks](proof/ErdosOverlapPure.lean#L2400) give
 $0\le h_i\le D$ and $2\sum_i h_i=ND$, so $\int f=1$.
 
@@ -31,7 +33,8 @@ its coefficient at $m$. The sum above is $c_{N-1-s}$. At a fractional
 shift $(s+\theta)\Delta$ with $0\le\theta\le1$, each cell overlaps the
 two target cells in proportions $1-\theta$ and $\theta$, counting
 out-of-range cells as zero. Consequently $R$ is affine between adjacent
-knots and its maximum is attained on the grid.
+knots and its maximum is attained on the grid. There are 1,535 interior
+knots and two zero boundary values at $x=\pm 2$.
 
 The maximum integer knot $M$ occurs at $m=698$. This is the signed
 index $k=m-(N-1)=-69$ in the source's formula with $h_{i-k}$. In the
@@ -45,6 +48,9 @@ The exact maximum is $2M/(ND^2)=(M/6)/2^{266}$.
 In particular $C_{1b}\le 2M/(ND^2)<0.3808713669$.
 The decimal with an ellipsis above shows the beginning of the expansion.
 Use the fraction or the rounded-up value for an upper bound.
+[Lean's decimal comparison](proof/ErdosOverlapPure.lean#L2433) is
+non-strict. The strict inequality follows by cross-multiplication of the
+exact fraction, as checked in [C](overlap_check.c#L246-L256).
 
 ## Scope of the proof and the C calculation
 

@@ -10,10 +10,12 @@ D = 0.410378195722515456620959705443425185743805
 c − D = 2.63112890056497048678810129421334635 × 10⁻⁴⁴
 ```
 
-Here $D$ is the published lower bound of [G. Du](https://github.com/teorth/optimizationproblems/pull/1438)
-for [problem 1c](https://github.com/teorth/optimizationproblems/blob/ad40c0f897cec38762d6f4980717d9ea52bd9bce/constants/1c.md).
-The 79 decimal places specify a lower bound. The optimal value remains
-unknown. Earlier one-spike constructions and refinements include
+Here $D$ is the 42-place lower bound stated by [G. Du](https://github.com/teorth/optimizationproblems/pull/1438)
+for [problem 1c](https://github.com/teorth/optimizationproblems/blob/ce3f5bfc89f32f8264a8f468eabc867f92e5a777/constants/1c.md).
+The difference above compares the two stated thresholds.
+[PR #1547](https://github.com/teorth/optimizationproblems/pull/1547)
+proposed the 79-place lower bound on 26 December 2026.
+The optimal value remains unknown. Earlier one-spike constructions and refinements include
 [SeanSagait](https://github.com/teorth/optimizationproblems/pull/354),
 [Peter Seelman](https://github.com/teorth/optimizationproblems/pull/1184)
 and Du. See also [Barnard and Steinerberger](https://arxiv.org/abs/1903.08731).

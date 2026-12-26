@@ -1,14 +1,26 @@
-# A Hermite certificate for one-dimensional positive sign uncertainty
+# Positive sign uncertainty in dimension one
+
+The [spline construction](SPLINE.md) gives
+$C_{93}\le 190519/(200000\pi)<0.3032204061$.
+Its [Lean file](proof/SignUncertaintySplineRecord.lean#L8133) checks sign inequalities
+using an ordered field with sine and cosine laws. The interpretation over
+the reals, including Fourier inversion, is given in the accompanying note.
+
+The rest of this page describes the earlier Hermite construction. Its
+C checker handles only that example. The spline has a [separate C99 check](SPLINE.md#replaying-the-integer-comparisons-in-c99).
+
+## The Hermite certificate
 
 A combination of 25 Hermite functions gives the upper bound
-$C_{93}<0.3194510401$ for [problem 93](https://github.com/teorth/optimizationproblems/blob/ce3f5bfc89f32f8264a8f468eabc867f92e5a777/constants/93a.md).
+$C_{93}<0.3194510401$ for [problem 93a](https://github.com/teorth/optimizationproblems/blob/ce3f5bfc89f32f8264a8f468eabc867f92e5a777/constants/93a.md#L5).
 [Lean proves the polynomial sign condition](proof/SignUncertaintyHermiteFull.lean#L5623).
 The short Fourier argument below connects that condition to the bound.
 
-The purpose of this example is to check polynomial signs over an entire
-half-line. [Du's bound of 0.3032264356](https://github.com/teorth/optimizationproblems/blob/ce3f5bfc89f32f8264a8f468eabc867f92e5a777/constants/93a.md#L22)
-is stronger. This Lean file and C checker apply only to the Hermite
-construction.
+This example illustrates how to check polynomial signs over an entire
+half-line. The [comparison table](https://github.com/teorth/optimizationproblems/blob/ce3f5bfc89f32f8264a8f468eabc867f92e5a777/constants/93a.md#L22-L23)
+lists two bounds below the Hermite bound and above the spline bound. [Du](https://github.com/math-optimization-problems/c93a-sign-uncertainty-constant/tree/d1a1e34267c1f5025ba59830923c80dfac7a34c7/upper-bound-lean)
+obtained $0.3032264356$. [Coleman's candidate](https://github.com/c1theo/c93a-sign-uncertainty-certificate/tree/9ada5a043a463ed03603172caa1842643ed6d404)
+gives $0.3032264037608396357881$ and is marked unrefereed.
 
 ## What the proof checks
 
@@ -89,7 +101,7 @@ after substituting this decimal lower bound for $\pi$.
 ## Scope of the C calculation
 
 The checker reads the four cut lists and their leading words directly
-from the Lean file. It checks the endpoints, contiguity and strict
+from the Hermite Lean file. It checks the endpoints, contiguity and strict
 increase of the cuts. In each row the [word operations](proof/SignUncertaintyHermiteFull.lean#L1249)
 check $\sum_{j=1}^{48}(h_j+1)\le h_0$ with overflow rejected before
 addition. Lean separately verifies the scale $2^e$ and the coefficient
@@ -132,7 +144,7 @@ sed 's/nat_lit 3159840699473852523/nat_lit 0/' "$d/proof/SignUncertaintyHermiteF
 
 For the proof and the two generated C functions, use the
 [pinned Linux tools](../../README.md#reproduce-the-lean-checks) from the same
-shell. The first command checks the module, including `leanchecker` and
+shell. The first command checks both modules, including `leanchecker` and
 the external replay of the public theorems with `nanoda_bin`. The remaining
 commands compare the embedded function definitions with fresh compiler output.
 
@@ -146,7 +158,7 @@ cc -std=c99 -pedantic-errors -O2 -Wall -Wextra -Werror \
 ```
 
 The [source record](receipts/originals.json) identifies the original Lean
-4.36.0 check. Its empty axiom list applies to all 1,028 module constants,
+4.36.0 check of the Hermite file. Its empty axiom list applies to all 1,028 module constants,
 including generated declarations. The external check covered 1,389
 declarations in the dependency closure of 444 public theorems.
 

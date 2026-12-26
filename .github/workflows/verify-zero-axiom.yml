@@ -51,11 +51,13 @@ jobs:
         run: ./scripts/test_scalar_shim.sh
       - name: Recompute Chebyshev and Bernstein certificates with integer arithmetic
         run: ./scripts/test_acorr.sh
-      - name: Replay the fixed autocorrelation input and three more integer checks
+      - name: Replay the integer certificates and reject corrupted inputs
         run: |
           set -euo pipefail
           bash certificates/autocorrelation/test_complete.sh
           ./scripts/test_certificates.sh
+          ./scripts/test_sign_spline.sh
+          ./scripts/test_rocket.sh
       - name: Install the pinned Lean 4.36.0 toolchain
         run: |
           set -euo pipefail

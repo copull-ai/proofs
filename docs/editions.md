@@ -1,8 +1,8 @@
 # Guide to the archived editions
 
 The archive has 63 edition directories. The name of a subject gives
-context. For the precise result, read `proof/scope.json` and the Lean
-declarations it names. For an executable example, start with
+context. Read `proof/scope.json` for a summary and the Lean sources
+for the precise statements. For an executable example, start with
 `spec/manual_EN.md`. German and Japanese manuals accompany the packages.
 
 ## Minimal algebraic and structural examples
@@ -12,7 +12,7 @@ declarations it names. For an executable example, start with
 | [P01](../physics/P01-lab-p01/spec/manual_EN.md) | Clip two amplitudes and compute the change in two weighted sums of squares. | A discrete two-mode calculation. It supplies no fluid equation existence or regularity theorem. |
 | [Selected 16](../selected/@16-lab-m16/proof/Argument.md) | Recover a 64-bit input from its double modulo $2^{64}$ and the lost high bit. | A reconstruction identity with one extra bit of information. |
 | [Selected 18](../selected/@18-lab-m18/proof/Argument.md) | Require equality and positive radius, and distinguish contact codes. | A local predicate on words. It gives no global geometric optimum. |
-| [Selected 12](../selected/@12-lab-m12/spec/manual_EN.md) | Identify an element in a nine-position model. | The larger proof about bases in dimension six is [a separate file](../pure-math/proof/TaoS6MubCore.lean#L6969). |
+| [Selected 12](../selected/@12-lab-m12/spec/manual_EN.md) | Read a group and marker bit for each of nine positions. Positions can share a label. | The larger proof about bases in dimension six is [a separate file](../pure-math/proof/TaoS6MubCore.lean#L6969). |
 
 The [physics](../physics/) and [selected](../selected/) directories also
 contain larger developments. For example, [R65](../selected/@20-lab-m20/proof/R65.lean#L22241)

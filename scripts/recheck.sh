@@ -15,6 +15,7 @@ cc -std=c99 -D_XOPEN_SOURCE=700 -pedantic-errors -O2 -Wall -Wextra -Werror \
     scripts/verify_zero_axiom.c -o "$work/verify"
 if (( $# == 0 )); then
     set -- --strict-lexical --elegance certificates/hadamard certificates/autocorrelation \
-        certificates/dense-polynomial certificates/erdos-overlap certificates/sign-uncertainty
+        certificates/dense-polynomial certificates/erdos-overlap certificates/sign-uncertainty \
+        certificates/rocket-landing
 fi
 "$work/verify" --nanoda "$@"

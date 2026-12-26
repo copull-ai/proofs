@@ -6,15 +6,17 @@ coefficient nonzero** through degree $n$. Its square has at most
 $M=24743548048837$ nonzero coefficients. The strict inequality
 $M^2<n$ is part of the theorem.
 
-This example addresses the [dense polynomial question](https://epoch.ai/frontiermath/open-problems/polynomial-square-few-coefficients).
-It uses the truncated square root method of [Samuel Korsky,
-*Subpolynomial Bounds for Powers of Dense Polynomials*](https://hexagonmath.org/pdf/2612.01645v1).
-Korsky credits Elgamal with an earlier bound implying the same
-inequality for every sufficiently large degree. Here we verify a
-specific example using two truncation lengths and a chain of three
-geometric sums. An expanded coefficient
-array would require over $6\cdot10^{26}$ entries, and we make no claim
-of acceptance by the problem's submission checker.
+This example satisfies the mathematical conditions in
+[Epoch AI's dense polynomial problem](https://epoch.ai/frontiermath/open-problems/polynomial-square-few-coefficients).
+The prompt asks for a JSON array of all $n+1$ coefficients, over
+$6\cdot10^{26}$ entries. This repository supplies a compact formula and
+a proof. We make no claim of acceptance by the problem's submission checker.
+
+The construction adapts the product of truncated series in [Samuel Korsky,
+*Subpolynomial Bounds for Powers of Dense Polynomials*, §3](https://hexagonmath.org/pdf/2612.01645v1).
+Korsky traces the square root truncation to Rényi and credits Elgamal
+with an earlier bound implying the same inequality for every sufficiently
+large degree. Here we use two truncation lengths and three geometric sums.
 
 ## What Lean proves
 
@@ -35,8 +37,9 @@ square. Repeated indices are allowed, so $M$ is an upper bound.
 
 The [support proof](proof/DensePolynomial.lean#L2115) uses the three
 sets of exponents described below. The formal density proof uses
-a second argument for the central summand. All nine signed block
-values are congruent to 1 modulo 3. Multiplication by $1+x^d$ doubles
+a second argument for the factor $D T^9/U$ in the $H^7$ term, before
+multiplication by $-4$. All nine signed block values are congruent to 1
+modulo 3. Multiplication by $1+x^d$ doubles
 the common residue wherever both summands are present in the central
 interval. The two end intervals stay positive. The proof bounds the
 digits using the actual geometric sums.

@@ -1,6 +1,7 @@
 {
   "lean": "4.36.0",
   "subjects": {
-    "proof/SignUncertaintyHermiteFull.lean": "bf184e50a0d4b7a12358682be2d179617a7710d9e1a18a622714b353c7927bcc"
+    "proof/SignUncertaintyHermiteFull.lean": "bf184e50a0d4b7a12358682be2d179617a7710d9e1a18a622714b353c7927bcc",
+    "proof/SignUncertaintySplineRecord.lean": "18e6652ce4791a6d5f1f69cc59807c99ae8637b93ad9d6ce1067fedc7d209231"
   }
 }

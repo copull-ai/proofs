@@ -34,6 +34,25 @@
         "Core.Kron.chebH_eq",
         "Core.ChebSem.cert_right"
       ]
+    },
+    {
+      "name": "proof/SignUncertaintySplineRecord.lean",
+      "sha256": "18e6652ce4791a6d5f1f69cc59807c99ae8637b93ad9d6ce1067fedc7d209231",
+      "bytes": 1476615,
+      "lines": 8212,
+      "explicit_imports": 0,
+      "constants": 1792,
+      "axioms": [],
+      "public_theorems": 861,
+      "leanchecker": "pass",
+      "nanoda_declarations": 2048,
+      "roots": [
+        "Crystals.SignUncertaintySplineRecord.c93_upper_bound_record",
+        "Crystals.SignUncertaintySplineRecord.spline_pieces",
+        "Crystals.SignUncertaintySplineRecord.recordMargin_spec",
+        "Crystals.SignUncertaintySplineRecord.recordMargin_new",
+        "Core.TrigFourier.deriv_fourierCosPrim"
+      ]
     }
   ]
 }

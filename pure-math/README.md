@@ -46,33 +46,38 @@ includes the discrete Fourier matrix of order six. It constructs
 $\mathbb Q(\sqrt[4]{12})$ and instantiates the result there
 (`no_fourth_mub_symH1_muQ`).
 
-For [issue 6918](https://github.com/google-deepmind/formal-conjectures/issues/6918)
-and [mub6-triples-lean](https://github.com/OIerYangJZ/mub6-triples-lean),
-one would still need to relate the ordered fields, complex numbers,
-matrices and orbit definitions to their Mathlib counterparts. The second
-result leaves the two-parameter Fourier family untreated. The smaller
-[edition 12](../selected/@12-lab-m12/) is a separate nine-position
-identification example.
+These standalone proofs use local definitions. For the Tao case,
+[a separate pull request](https://github.com/OIerYangJZ/mub6-triples-lean/pull/2)
+connects the construction to Mathlib's `ℂ` and proves `taoNoThird` (H3)
+as stated in [the assembly](https://github.com/OIerYangJZ/mub6-triples-lean/blob/829bd858785d2d36bb0b9033aa3e76ee8e8ed212/MUBTriples/Assembly.lean).
+H1 and H2 are separate requirements for the assembly. The Grassl proof covers the
+indicated orbit, leaving the full two-parameter Fourier family untreated.
+See also [issue 6918](https://github.com/google-deepmind/formal-conjectures/issues/6918).
+The smaller [edition 12](../selected/@12-lab-m12/) is a separate
+nine-position labelling example.
 
 ## Discrete lemmas from query complexity
 
 [OpenAiQuarticQueryCore](proof/OpenAiQuarticQueryCore.lean#L1920) gives
 discrete estimates including a randomized search lower bound under the
 file's hypotheses. The motivating topic is the randomized versus quantum
-query separation in [openai/math](https://github.com/openai/math).
+query separation in [Family 284](https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/CONTENTS.md#L7093-L7102).
+The signed-cube identity occurs in the proof of Lemma A.4 in the
+[5 October 2026 manuscript, p. 16](https://github.com/openai/math/raw/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/A-Nearly-Quartic-Separation-Between-Randomized-and-Quantum-Query-Complexity-October-5-2026/quartic-query-separation.pdf#page=16).
+The [source comments](proof/OpenAiQuarticQueryCore.lean#L28) use the numbering 6.3.
 The file does not construct a separating function or prove a separation.
 
 ## Finite constructions
 
 | Source | Statement and boundary |
 | --- | --- |
-| [E18](proof/E18.lean#L227) | For every target from 1 through 56, at most five distinct positive divisors of 56 suffice as summands. The target 55 needs five. The proof of `practicalH 56 = 5` is specific to 56. |
-| [E834](proof/E834.lean#L62) | A nine-vertex 3-uniform hypergraph with 22 edges, due to R. Li ([source](https://arxiv.org/abs/2512.24850), Appendix A). It has minimum degree at least seven. It admits a weak three-colouring, fails the weak two-colouring test and passes it after removing each edge or each vertex’s incident edges. The proof uses local bit-mask definitions. |
-| [E939](proof/E939.lean#L49) | The displayed sums for exponents seven and eight have collective gcd one. Both fail pairwise coprimality. This checks these two lists only. |
-| [E1033](proof/E1033.lean#L36) | A 23-vertex counterexample to the proposed triangle degree-sum threshold `3n/2` under `4e > n²`. The related Formal Conjectures variant already has a linked formal proof. This file is an independent small witness. |
-| [Knuth](proof/Knuth.lean#L6016) | The directed torus of dimension three admits a decomposition into three Hamiltonian cycles exactly for `m ≥ 3` among `m ≥ 2`. The file treats both parities and the obstruction at two. Earlier formal proofs cover [odd orders](https://api.github.com/repositories/1173344620) (kim-em), [even orders from four](https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-29-000139) and [order two](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-18-000154). Equivalence with those formal statements is outside this development. |
+| [E18](proof/E18.lean#L227) | For every target from 1 through 56, at most five distinct positive divisors of 56 suffice as summands. The target 55 needs five. The proof of `practicalH 56 = 5` is specific to 56. See also [a separate formalization](https://github.com/AlperTheKing/formal-conjectures/blob/fae83fbe5662aa759b8570ca7d04bb118da64f1d/FormalConjectures/ErdosProblems/18.lean#L299-L305). |
+| [E834](proof/E834.lean#L62) | A nine-vertex 3-uniform hypergraph with 22 edges, due to R. Li ([source](https://arxiv.org/abs/2512.24850), Appendix A). It has minimum degree at least seven. It admits a weak three-colouring, fails the weak two-colouring test and passes it after removing each edge or each vertex’s incident edges. The proof uses local bit-mask definitions. See also [a separate formalization](https://github.com/liuhua3251/erdos-834-hypergraph-critical/blob/08658b6e89ed7c474f6a4e185aa9ee9b11436e17/Solution.lean#L35) of the same example. |
+| [E939](proof/E939.lean#L49) | The displayed sums for exponents seven and eight have collective gcd one. Both fail pairwise coprimality. This checks these two lists only. See [a separate proof](https://github.com/ChironTheCentaur/formal-conjectures-proofs/blob/1b6a767a78688d7b6eec732ea62e65cc127d3fb7/FormalConjecturesProofs/Erdos939PowerfulSumsFC.lean#L505-L531) for the corresponding existence statements. |
+| [E1033](proof/E1033.lean#L36) | A 23-vertex counterexample to the proposed triangle degree-sum threshold `3n/2` under `4e > n²`. The [linked proof](https://github.com/8xp4jtb47i5h/erdos1033-lean/blob/84b6097273d609e4f0494b027c95421f7f72f6f2/Solution.lean#L20) of the related Formal Conjectures variant uses 61 vertices. |
+| [Knuth](proof/Knuth.lean#L6016) | The directed torus of dimension three admits a decomposition into three Hamiltonian cycles exactly for `m ≥ 3` among `m ≥ 2`. The file treats both parities and the obstruction at two. Earlier formal proofs cover [odd orders](https://api.github.com/repositories/1173344620) (kim-em), [even orders from four](https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-29-000139&version=1) and [order two](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-18-000154&version=1). Equivalence with those formal statements is outside this development. |
 
-The motivating statements include the Formal Conjectures entries for Erdős [18](https://github.com/google-deepmind/formal-conjectures/blob/e59248cf36535a88c7294aab38b7e07d6efa4d07/FormalConjectures/ErdosProblems/18.lean), [834](https://github.com/google-deepmind/formal-conjectures/blob/e59248cf36535a88c7294aab38b7e07d6efa4d07/FormalConjectures/ErdosProblems/834.lean), [939](https://github.com/google-deepmind/formal-conjectures/blob/e59248cf36535a88c7294aab38b7e07d6efa4d07/FormalConjectures/ErdosProblems/939.lean) and [1033](https://github.com/google-deepmind/formal-conjectures/blob/e59248cf36535a88c7294aab38b7e07d6efa4d07/FormalConjectures/ErdosProblems/1033.lean). These files use their own representations.
+The motivating statements include the Formal Conjectures entries for Erdős [18](https://github.com/google-deepmind/formal-conjectures/blob/d3dbc6f0a6e87ee69238d653b045db30ca5a6c63/FormalConjectures/ErdosProblems/18.lean), [834](https://github.com/google-deepmind/formal-conjectures/blob/d3dbc6f0a6e87ee69238d653b045db30ca5a6c63/FormalConjectures/ErdosProblems/834.lean), [939](https://github.com/google-deepmind/formal-conjectures/blob/d3dbc6f0a6e87ee69238d653b045db30ca5a6c63/FormalConjectures/ErdosProblems/939.lean) and [1033](https://github.com/google-deepmind/formal-conjectures/blob/d3dbc6f0a6e87ee69238d653b045db30ca5a6c63/FormalConjectures/ErdosProblems/1033.lean). These files use their own representations.
 
 ## Colourings
 
@@ -86,11 +91,21 @@ For [Green's problem 22](https://people.maths.ox.ac.uk/greenbj/papers/open-probl
 
 For [Green's problem 14](https://people.maths.ox.ac.uk/greenbj/papers/open-problems.pdf#page=9), `W(3, k)` concerns progressions of length three in one colour or length `k` in the other. The mixed files give explicit lower bounds. Both sources for `k = 24` give the same bound, `W(3, 24) ≥ 593`.
 
-See [the related statements in Formal Conjectures](https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/GreensOpenProblems/14.lean). The bounds here for `k = 21..32` and `34..39` use the same numerical thresholds. The formal predicates remain separate.
+The lower bounds here for `k = 21–32` and `34–39` match the
+[named statements in Formal Conjectures](https://github.com/google-deepmind/formal-conjectures/blob/d3dbc6f0a6e87ee69238d653b045db30ca5a6c63/FormalConjectures/GreensOpenProblems/14.lean#L275-L378).
+The formal predicates remain separate. Several stronger examples are known.
+
+* The [notes for 29 and 30](https://github.com/google-deepmind/formal-conjectures/blob/d3dbc6f0a6e87ee69238d653b045db30ca5a6c63/FormalConjectures/GreensOpenProblems/14.lean#L324-L337) give 869 and 904.
+* [Roland's colourings](https://github.com/rodrigueroland/palomar-vdw-w3-31-to-37/blob/873a9ee15d408bfef7451e2b9323d9f210ffea00/StandaloneKernelCerts.lean#L41-L94)
+  for `k = 31–37` give lower bounds 955, 1015, 1089, 1151, 1213, 1268 and 1342.
+  At `k = 33` compare 1064 here, 1084 in the [linked statement](https://github.com/google-deepmind/formal-conjectures/blob/d3dbc6f0a6e87ee69238d653b045db30ca5a6c63/FormalConjectures/GreensOpenProblems/14.lean#L349-L354)
+  and 1089 from that colouring. The [source comment](proof/MixedC.lean#L349)
+  describes an earlier comparison.
+* For `k = 8` see also [a proof of the exact value 58](https://github.com/kbuehler17/vdw-3-8-lean/tree/be7a7c56d61515fab5931690603b5c8359cccc7a).
 
 | Source | Range and result |
 | --- | --- |
-| [Green14Small](proof/Green14Small.lean#L531) | Exact values 9, 18 and 22 for `k = 3, 4, 5` (`exact_W_3_3_4_5`) and lower bounds 46, 58, 77 and 97 for `k = 7, 8, 9, 10` (`lower_bounds_W_3_7_to_10`. Lower bounds only — the file does not prove that these four are the exact values). |
+| [Green14Small](proof/Green14Small.lean#L531) | Exact values 9, 18 and 22 for `k = 3, 4, 5` (`exact_W_3_3_4_5`) and lower bounds 46, 58, 77 and 97 for `k = 7, 8, 9, 10` (`lower_bounds_W_3_7_to_10`). The latter four results are lower bounds only. |
 | [MixedFirst](proof/MixedFirst.lean) | Lower bounds for `k = 11–20` and `24`. |
 | [MixedB](proof/MixedB.lean) | Lower bounds for `k = 21–27`. |
 | [MixedC](proof/MixedC.lean) | Lower bounds for `k = 28–33`. For `k = 33` the bound is `1064` (`W_3_33_lower_1064`). |

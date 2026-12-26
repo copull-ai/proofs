@@ -3,12 +3,12 @@
 These are Lean 4.36.0 proofs of existence for two known orders. Each file
 defines a particular matrix, checks a compact representation by kernel
 reduction, and derives the Gram identities in an arbitrary commutative
-ring. The constructions are due to **Robert Hanson** and **K. Kumar**.
+ring. The constructions are due to **Robert Hanson** and **Kishan**.
 
 | Order | Source of the entries | Start of the concrete proof | License of the entire Lean file |
 | --- | --- | --- | --- |
 | 2396 | [Hanson, *A Hadamard Matrix of Order 2396* (2026)](https://doi.org/10.5281/zenodo.24761030) | [`Hadamard2396.accepted`](proof/Hadamard2396.lean#L2451) | [CC BY 4.0](../../LICENSES/CC-BY-4.0.txt) |
-| 2572 | [Kumar, *New Hadamard matrices* (2026)](https://github.com/vatskishan03/Hadamard/tree/d885022144ba6bf4efa8315e14871a3736947527/hadamard/2572) | [`Hadamard2572.accepted`](proof/Hadamard2572.lean#L2210) | [Apache-2.0](../../LICENSES/Apache-2.0.txt) |
+| 2572 | [Kishan, *New Hadamard matrices* (2026)](https://github.com/vatskishan03/Hadamard/tree/d885022144ba6bf4efa8315e14871a3736947527/hadamard/2572) | [`Hadamard2572.accepted`](proof/Hadamard2572.lean#L2210) | [Apache-2.0](../../LICENSES/Apache-2.0.txt) |
 
 ## What to check
 
@@ -24,7 +24,7 @@ these statements with the file's `Core.Algebra.CRing` operations, giving
 $HH^{\mathsf T}=nI$. The diagonal value is the image of the natural number
 $n$ in the ring. In positive characteristic it can vanish.
 
-* [Order 2396](proof/Hadamard2396.lean#L2364) uses four groups with
+* [Order 2396](proof/Hadamard2396.lean#L2364) uses a four-by-four array of groups with
   periods 18 and 33 and a border of width 20. The data are repacked from
   [Hanson's published array](https://github.com/roberthansonco/hadamard-2396/tree/38b44246668e6ee6ebcd645cd846a0b0334a1224).
   The checker evaluates `checkPackedVM`.
@@ -38,7 +38,7 @@ packed data with the authors' original arrangements is a separate matter
 of provenance. Neither proof needs the source repository, an external
 matrix generator, or a compiled numerical check.
 
-For [optimization problem 23a](https://github.com/teorth/optimizationproblems/blob/ad40c0f897cec38762d6f4980717d9ea52bd9bce/constants/23a.md)
+For [optimization problem 23a](https://github.com/teorth/optimizationproblems/blob/ce3f5bfc89f32f8264a8f468eabc867f92e5a777/constants/23a.md)
 these proofs cover only orders 2396 and 2572. A claim about the least
 missing order requires results for other orders as well. The
 [updated survey, p. 10](https://arxiv.org/pdf/2610.27175v3#page=10)
@@ -63,7 +63,7 @@ at zero, and apply to rows and columns alike.
 * For 2572, write $i=642p+g$ with $p<4$ and $g<642$.
   The original index is $643p+1+g$. Map the last four indices
   $2568+p$ to $643p$. The digest is
-  [Kumar's CSV digest](https://github.com/vatskishan03/Hadamard/blob/d885022144ba6bf4efa8315e14871a3736947527/hadamard/2572/README.md)
+  [Kishan's CSV digest](https://github.com/vatskishan03/Hadamard/blob/d885022144ba6bf4efa8315e14871a3736947527/hadamard/2572/README.md)
   of rows of ASCII `1` or `-1`, separated by commas, with a line feed
   after each row.
 
@@ -99,6 +99,11 @@ and export add substantial time. The replay runs the two modules serially
 by default.
 
 ## Attribution
+
+For order 2572 we follow the [source repository's citation](https://github.com/vatskishan03/Hadamard/blob/d885022144ba6bf4efa8315e14871a3736947527/README.md#citation)
+and [author metadata](https://github.com/vatskishan03/Hadamard/blob/d885022144ba6bf4efa8315e14871a3736947527/CITATION.cff#L2-L6),
+which give the name Kishan. The [reference for problem 23a](https://github.com/teorth/optimizationproblems/blob/ce3f5bfc89f32f8264a8f468eabc867f92e5a777/constants/23a.md#L61)
+cites the same repository under K. Kumar, the form retained in the Lean source.
 
 The Lean formalizations and adaptations are by Natsuki Yamaguchi (2026).
 Keep the [order 2396 notice](proof/Hadamard2396.lean.license) and

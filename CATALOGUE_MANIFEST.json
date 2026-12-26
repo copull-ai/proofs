@@ -1,6 +1,6 @@
 {
   "schema": "copull-catalogue/2",
-  "version": "0.28",
+  "version": "0.29",
   "author": "Natsuki Yamaguchi",
   "lean": "4.36.0",
   "certificates": [
@@ -66,6 +66,22 @@
       ]
     },
     {
+      "lean_path": "certificates/rocket-landing/proof/GFoldLosslessSOCP.lean",
+      "source_sha256": "2eb93e1bccdd67e614d083db76ab6846b780a352832db011e4e760d1548da560",
+      "license": "MIT",
+      "theorems": [
+        "GFold.lorentz_self_dual_and_socp_fuel_lower_bound",
+        "GFold.discrete_lossless_convexification",
+        "GFold.flight_gate_soundness",
+        "GFold.varying_exact_optimum",
+        "GFold.continuous_gate_soundness",
+        "GFold.continuous_physical_cost",
+        "GFold.Affine.affine_physical_cost",
+        "GFold.Machine.continuous_equivalence",
+        "GFold.Wire.voted_affine"
+      ]
+    },
+    {
       "lean_path": "certificates/sign-uncertainty/proof/SignUncertaintyHermiteFull.lean",
       "source_sha256": "bf184e50a0d4b7a12358682be2d179617a7710d9e1a18a622714b353c7927bcc",
       "license": "MIT",
@@ -75,6 +91,18 @@
         "SignUncertaintyHermiteFull.nonneg_beyond_threshold",
         "SignUncertaintyHermiteFull.bound_decimal"
       ]
+    },
+    {
+      "lean_path": "certificates/sign-uncertainty/proof/SignUncertaintySplineRecord.lean",
+      "license": "MIT",
+      "theorems": [
+        "Crystals.SignUncertaintySplineRecord.c93_upper_bound_record",
+        "Crystals.SignUncertaintySplineRecord.spline_pieces",
+        "Crystals.SignUncertaintySplineRecord.recordMargin_spec",
+        "Crystals.SignUncertaintySplineRecord.recordMargin_new",
+        "Core.TrigFourier.deriv_fourierCosPrim"
+      ],
+      "source_sha256": "18e6652ce4791a6d5f1f69cc59807c99ae8637b93ad9d6ce1067fedc7d209231"
     }
   ],
   "formal_proof_dispatches": [
@@ -84,7 +112,7 @@
       "anchor_line": 6969,
       "anchor_symbol": "h3_tao_orbit_no_third_mub",
       "target_problem_url": "https://github.com/google-deepmind/formal-conjectures/issues/6918",
-      "scope_note": "Own definitions over ordered fields with sqrt 3 and sqrt 15; in-file model Q(sqrt 3, sqrt 5). No instance for the real numbers and no bridge to the definitions of OIerYangJZ/mub6-triples-lean, so this is not a drop-in proof of its taoNoThird.",
+      "scope_note": "The standalone proof uses local definitions over ordered fields with square roots of 3 and 15 and constructs Q(sqrt 3, sqrt 5). A separate contribution in OIerYangJZ/mub6-triples-lean PR #2 proves taoNoThird (H3) over Mathlib’s complex numbers. H1 and H2 are separate requirements for the assembly.",
       "prior_formal_proofs": [],
       "source_sha256": "7c33f6a31f1a29b0ca7ece3b796b589d07e178f4ff7a11ee25a23e29f78a11a9",
       "bytes": 518428
@@ -94,8 +122,8 @@
       "lean_path": "pure-math/proof/GrasslF6MubCore.lean",
       "anchor_line": 7113,
       "anchor_symbol": "no_fourth_mub_scaled_f6_orbit",
-      "target_problem_url": "https://github.com/OIerYangJZ/mub6-triples-lean",
-      "scope_note": "Own definitions over ordered fields with a positive fourth root of 12; in-file model Q(12^(1/4)). Covers the class of F_2 x F_3 only, not the two-parameter Fourier family, so NoQuartetThroughFourierFamily is not discharged. No bridge to external definitions.",
+      "target_problem_url": "https://github.com/OIerYangJZ/mub6-triples-lean/tree/829bd858785d2d36bb0b9033aa3e76ee8e8ed212",
+      "scope_note": "Local definitions over ordered fields with a positive fourth root of 12. The file constructs Q(12^(1/4)) and excludes a fourth basis through the scaled orbit of F_2 ⊗ F_3. The full two-parameter Fourier family and its Mathlib formulation remain outside this proof.",
       "prior_formal_proofs": [],
       "source_sha256": "56d153c802f84e367c61928dd23abd3401ee3864609087862686689b58d28585",
       "bytes": 897520
@@ -105,9 +133,11 @@
       "lean_path": "pure-math/proof/E834.lean",
       "anchor_line": 62,
       "anchor_symbol": "erdos_834_ii",
-      "target_problem_url": "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/834.lean",
-      "scope_note": "Own bit-mask definitions; no bridge to the Mathlib statement erdos_834.parts.ii, which carried no formal-proof link when read on 2026-12-25.",
-      "prior_formal_proofs": [],
+      "target_problem_url": "https://github.com/google-deepmind/formal-conjectures/blob/d3dbc6f0a6e87ee69238d653b045db30ca5a6c63/FormalConjectures/ErdosProblems/834.lean#L52-L65",
+      "scope_note": "A bit-mask verification of Li’s nine-vertex example for the chromatic version, part (ii). The statement uses local definitions. The linked Palomar entry provides a separate formalization of the upstream statement.",
+      "prior_formal_proofs": [
+        "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-25-000235&version=1"
+      ],
       "source_sha256": "db5bef21161a2fe528221425f7018db142da703ec20dd95a0da47476055a2cd5",
       "bytes": 39802
     },
@@ -116,9 +146,15 @@
       "lean_path": "pure-math/proof/Green14Small.lean",
       "anchor_line": 531,
       "anchor_symbol": "exact_W_3_3_4_5",
-      "target_problem_url": "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/GreensOpenProblems/14.lean",
-      "scope_note": "Suite Green14Small, MixedFirst, MixedB, MixedC, MixedD with own definitions. The bounds for k = 21..32 and 34..39 (18 values) equal upstream W_3_k_lower statements that carried no formal-proof link on 2026-12-25; for k = 8 and 10..19 only the lower half of the upstream equalities is proved; k = 3, 4, 5, 6, 7, 9, 20, 33 already had linked formal proofs, and the k = 33 bound here (1064) is weaker than the upstream one (1084).",
-      "prior_formal_proofs": [],
+      "target_problem_url": "https://github.com/google-deepmind/formal-conjectures/blob/d3dbc6f0a6e87ee69238d653b045db30ca5a6c63/FormalConjectures/GreensOpenProblems/14.lean#L164-L378",
+      "scope_note": "Green14Small proves the values for k = 3, 4, 5 and lower bounds for 7 through 10. MixedFirst and MixedB through MixedD give lower bounds for 11 through 39. The separate selected edition 14 covers k = 6. These are local predicates. The thresholds at 21–32 and 34–39 match the named lower-bound statements at the linked revision. Stronger colourings exist, including W(3,33) ≥ 1089 versus 1064 here. See pure-math/README.md for comparisons.",
+      "prior_formal_proofs": [
+        "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-25-000062&version=1",
+        "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-08-000037&version=1",
+        "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-15-000006&version=1",
+        "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-06-000048&version=1",
+        "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-18-000041&version=1"
+      ],
       "source_sha256": "f077d13cf3052bedece7077e8d4aaf8a2de36a4ab49488d8fa9242c19166bade",
       "bytes": 66874
     },
@@ -127,8 +163,8 @@
       "lean_path": "pure-math/proof/Green22Two.lean",
       "anchor_line": 187,
       "anchor_symbol": "forced_two_iff",
-      "target_problem_url": "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/GreensOpenProblems/22.lean",
-      "scope_note": "Suite Green22Formal, Green22Two, Green22Three with own definitions. The growth of N0(r), which is the problem itself, is untouched.",
+      "target_problem_url": "https://github.com/google-deepmind/formal-conjectures/blob/d3dbc6f0a6e87ee69238d653b045db30ca5a6c63/FormalConjectures/GreensOpenProblems/22.lean",
+      "scope_note": "For x, y ≥ 3 the numbers receiving the same colour must be x+y and xy. The files Green22Formal, Green22Two and Green22Three give thresholds 9 and 54 for one and two colours and a lower bound of 774 for three colours. They do not determine the growth of N₀(r).",
       "prior_formal_proofs": [],
       "source_sha256": "c5367969858bfa69ffeca94ef641c4e5959553a5771cf6275b411bae67c3b88a",
       "bytes": 32072
@@ -138,8 +174,8 @@
       "lean_path": "pure-math/proof/OpenAiQuarticQueryCore.lean",
       "anchor_line": 1920,
       "anchor_symbol": "search_randomized_query_lower_bound",
-      "target_problem_url": "https://github.com/openai/math",
-      "scope_note": "Defines neither a separating function nor R(f), Q(f); states no separation. The source text that motivated the lemmas was not independently checked.",
+      "target_problem_url": "https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/CONTENTS.md#L7093-L7102",
+      "scope_note": "For a uniform mixture of k > 0 decision trees of depth at most L with success at least 2/3 on each allowed input, the search theorem gives n ≤ 3L. The motivating topic is Family 284. The file proves discrete lemmas and makes no separation claim.",
       "prior_formal_proofs": [],
       "source_sha256": "22a327b3591543705aa859fb71ec906172bd39051766a645a1fbdbaa75b91a2e",
       "bytes": 103932
@@ -149,12 +185,12 @@
       "lean_path": "pure-math/proof/Knuth.lean",
       "anchor_line": 6016,
       "anchor_symbol": "directed_torus_three_hamiltonian_cycles_iff",
-      "target_problem_url": "https://github.com/google-deepmind/formal-conjectures/tree/main/FormalConjectures/Paper",
-      "scope_note": "Single zero-import file with own definitions; no equivalence with the upstream statements is proved. Earlier formal proofs exist for every case.",
+      "target_problem_url": "https://github.com/google-deepmind/formal-conjectures/tree/d3dbc6f0a6e87ee69238d653b045db30ca5a6c63/FormalConjectures/Paper",
+      "scope_note": "The directed three-dimensional torus admits a decomposition into three Hamiltonian cycles exactly for m ≥ 3 among m ≥ 2. Earlier formal proofs cover all cases. This file uses its own definitions. No equivalence to the external statements is proved.",
       "prior_formal_proofs": [
         "https://api.github.com/repositories/1173344620",
-        "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-29-000139",
-        "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-18-000154"
+        "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-29-000139&version=1",
+        "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-18-000154&version=1"
       ],
       "source_sha256": "32cf1162553d4ae69c912a2239671c03fd0fe396e8abb6b417efdfeb7c21d311",
       "bytes": 388916
@@ -164,10 +200,10 @@
       "lean_path": "pure-math/proof/E1033.lean",
       "anchor_line": 36,
       "anchor_symbol": "erdos_1033_three_halves",
-      "target_problem_url": "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/1033.lean",
-      "scope_note": "Own graph definitions. The upstream variant three_halves already has a linked formal proof.",
+      "target_problem_url": "https://github.com/google-deepmind/formal-conjectures/blob/d3dbc6f0a6e87ee69238d653b045db30ca5a6c63/FormalConjectures/ErdosProblems/1033.lean#L69-L74",
+      "scope_note": "A 23-vertex counterexample in local graph definitions. The linked formal proof of the three_halves variant uses a different graph on 61 vertices.",
       "prior_formal_proofs": [
-        "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-28-000069"
+        "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-28-000069&version=1"
       ],
       "source_sha256": "f9b862ff36dd13713f5b1804efa6a3354119135994f906f84717b78789d1ec8f",
       "bytes": 1926
@@ -177,8 +213,8 @@
       "lean_path": "pure-math/proof/Law9435.lean",
       "anchor_line": 516,
       "anchor_symbol": "minimal_model_7",
-      "target_problem_url": "https://teorth.github.io/equational_theories/blueprint/order-5-austin-laws.html",
-      "scope_note": "Suite Law9435, Law7994, Law17260, SmallModelExclusion. No open-problem status is claimed.",
+      "target_problem_url": "https://github.com/teorth/equational_theories/raw/c680a76783d26778c910823416cc40a48df7518d/data/eq_size5.txt",
+      "scope_note": "The equation at line 9435 of the linked list has a model of order 7 and no model of orders 2 through 6. This is the least nontrivial finite order. Compare the parenthesized equation when using other enumerations.",
       "prior_formal_proofs": [],
       "source_sha256": "589f5404a4df782a1a6232ec7f4dda8a3ea6d11c73869695175378b8ed4dd5a5",
       "bytes": 59075
@@ -210,7 +246,7 @@
     {
       "id": "lab-m03",
       "folder": "selected/@03-lab-m03",
-      "title": "Erdős #619 · Diameter two",
+      "title": "Erdős #619 · Triangle-free extensions of diameter at most two",
       "sources": [
         {
           "filename": "proof/B53.lean",
@@ -236,7 +272,7 @@
     {
       "id": "lab-m05",
       "folder": "selected/@05-lab-m05",
-      "title": "Erdős #674 · xˣ yʸ = zᶻ",
+      "title": "Erdős #674 · Solutions to xˣ yʸ = zᶻ",
       "sources": [
         {
           "filename": "proof/C68.lean",
@@ -251,7 +287,7 @@
     {
       "id": "lab-m06",
       "folder": "selected/@06-lab-m06",
-      "title": "Erdős #794 · Harris hypergraph",
+      "title": "Erdős #794 · A nine-vertex hypergraph counterexample",
       "sources": [
         {
           "filename": "proof/B56.lean",
@@ -262,7 +298,7 @@
     {
       "id": "lab-m07",
       "folder": "selected/@07-lab-m07",
-      "title": "Erdős #878 (iii) · Prime powers",
+      "title": "Erdős #878 (iii) · A counterexample at 210",
       "sources": [
         {
           "filename": "proof/B57.lean",
@@ -273,7 +309,7 @@
     {
       "id": "lab-m08",
       "folder": "selected/@08-lab-m08",
-      "title": "Erdős #939 · r = 7, 8",
+      "title": "Erdős #939 · Explicit sums for r = 7 and 8",
       "sources": [
         {
           "filename": "proof/B58.lean",
@@ -288,7 +324,7 @@
     {
       "id": "lab-m09",
       "folder": "selected/@09-lab-m09",
-      "title": "Erdős #441 · LCM families",
+      "title": "Erdős #441 · A counterexample for LCM families",
       "sources": [
         {
           "filename": "proof/C66.lean",
@@ -299,7 +335,7 @@
     {
       "id": "lab-m10",
       "folder": "selected/@10-lab-m10",
-      "title": "Erdős #150 · Erdős–Nešetřil",
+      "title": "Erdős #150 · Minimal vertex cuts of a pentagon",
       "sources": [
         {
           "filename": "proof/B55.lean",
@@ -321,7 +357,7 @@
     {
       "id": "lab-m12",
       "folder": "selected/@12-lab-m12",
-      "title": "Tao S₆ · Mutually unbiased bases",
+      "title": "Phase labels and a finite readout bound",
       "sources": [
         {
           "filename": "proof/S57.lean",
@@ -332,7 +368,7 @@
     {
       "id": "lab-m13",
       "folder": "selected/@13-lab-m13",
-      "title": "Tao · Explicit analytic number theory",
+      "title": "Prime powers and a 16-bit quotient test",
       "sources": [
         {
           "filename": "proof/S56.lean",
@@ -354,7 +390,7 @@
     {
       "id": "lab-m15",
       "folder": "selected/@15-lab-m15",
-      "title": "MathOverflow #75792 · ‖3ⁿ‖ = 3n",
+      "title": "MathOverflow #75792 · ‖3ⁿ‖ = 3n for n ≥ 1",
       "sources": [
         {
           "filename": "proof/R72.lean",
@@ -365,7 +401,7 @@
     {
       "id": "lab-m16",
       "folder": "selected/@16-lab-m16",
-      "title": "Recovering the high bit after doubling",
+      "title": "Saving the high bit when doubling a word",
       "sources": [
         {
           "filename": "proof/S58.lean",
@@ -376,7 +412,7 @@
     {
       "id": "lab-m17",
       "folder": "selected/@17-lab-m17",
-      "title": "Lonely Runner · k = 5 (Doubled-Step Subtraction Test)",
+      "title": "Lonely runner · A finite test for four speeds and a runner at rest",
       "sources": [
         {
           "filename": "proof/S58.lean",
@@ -398,7 +434,7 @@
     {
       "id": "lab-m19",
       "folder": "selected/@19-lab-m19",
-      "title": "Shannon capacity · C₇",
+      "title": "The independence number of the strong square of C₇",
       "sources": [
         {
           "filename": "proof/S60.lean",
@@ -409,7 +445,7 @@
     {
       "id": "lab-m20",
       "folder": "selected/@20-lab-m20",
-      "title": "Feigenbaum · Universality",
+      "title": "Feigenbaum renormalization and spectral bounds",
       "sources": [
         {
           "filename": "proof/R65.lean",
@@ -420,7 +456,7 @@
     {
       "id": "lab-m21",
       "folder": "selected/@21-lab-m21",
-      "title": "Lorenz · Hyperbolic cones",
+      "title": "Euler steps preserving a Lorenz energy ellipsoid",
       "sources": [
         {
           "filename": "proof/L20.lean",
@@ -431,7 +467,7 @@
     {
       "id": "lab-m22",
       "folder": "selected/@22-lab-m22",
-      "title": "Barrington · Razborov–Smolensky",
+      "title": "Five-state branching programs and parity over the field of three elements",
       "sources": [
         {
           "filename": "proof/S61.lean",
@@ -446,7 +482,7 @@
     {
       "id": "lab-m23",
       "folder": "selected/@23-lab-m23",
-      "title": "Fermat’s two-square theorem",
+      "title": "Fermat’s two-square theorem for primes congruent to 1 modulo 4",
       "sources": [
         {
           "filename": "proof/C62.lean",
