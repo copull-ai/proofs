@@ -1,5 +1,5 @@
-/* SPDX-License-Identifier: LicenseRef-NatsukiYamaguchi-Academic-NC-1.0 */
-/* Copyright (c) 2026 Natsuki Yamaguchi */
+/* SPDX-License-Identifier: MIT */
+/* Copyright (c) 2026 Natsuki Yamaguchi | https://copull.ai | https://github.com/copull-ai/proofs */
 #include <stdint.h>
 
 /* Positive and negative numerators are sum(q,d,v,x,y,z) and sum(v,d,d,y,z,0). */

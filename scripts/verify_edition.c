@@ -975,7 +975,7 @@ static void check_declared(const char *root, const FileIndex *idx, EnvelopeResul
         "schema", "id", "revision", "tier", "scope", "status", "license",
         "editions", "name", "summary", "domain", "contract", "limits", "claims", "units"
     };
-    static const char *const LIC_KEYS[3] = { "document", "draft", "patent_grant" };
+    static const char *const LIC_KEYS[3] = { "document", "draft", "spdx" };
     static const char *const TIERS[4] = { "free", "paid", "research", "private" };
     static const char *const STATUSES[4] = { "draft", "tested", "reviewed", "sealed" };
     static const char *const LEVELS[8] = {
@@ -1024,30 +1024,18 @@ static void check_declared(const char *root, const FileIndex *idx, EnvelopeResul
     lic = jget(sheet, "license");
     {
         const char *doc_hash = jreq_str(lic, "document", "terms reference");
-        const char *local_terms = idx_find(idx, "spec/terms_DE.pdf");
-        int terms_ok = 0;
-        if (local_terms != NULL) {
-            terms_ok = (strcmp(doc_hash, local_terms) == 0);
-        } else {
-            static const char *const SHARED_TERMS[2] = {
-                "../../LICENSES/terms_DE_Academic_NC_1_0.pdf",
-                "../../LICENSES/terms_DE_MIT.pdf"
-            };
-            size_t ti;
-            for (ti = 0u; ti < 2u && !terms_ok; ++ti) {
-                char spath[PATH_MAX + 128];
-                if (snprintf(spath, sizeof(spath), "%s/%s", root, SHARED_TERMS[ti]) < (int)sizeof(spath) &&
-                    file_exists_reg(spath)) {
-                    char hbuf[65];
-                    hash_file_hex(spath, hbuf);
-                    if (strcmp(doc_hash, hbuf) == 0) terms_ok = 1;
-                }
-            }
+        char spath[PATH_MAX + 128], hbuf[65];
+        const char *local_terms = idx_find(idx, "spec/MIT.txt");
+        if (local_terms == NULL) {
+            check(snprintf(spath, sizeof(spath), "%s/../../LICENSES/MIT.txt", root) < (int)sizeof(spath),
+                  "licence path");
+            hash_file_hex(spath, hbuf);
+            local_terms = hbuf;
         }
         check(has_exact_keys(lic, LIC_KEYS, 3u) &&
-              terms_ok &&
+              strcmp(doc_hash, local_terms) == 0 &&
               jreq_bool(lic, "draft", "terms reference") == draft &&
-              jreq_bool(lic, "patent_grant", "terms reference") == 0,
+              strcmp(jreq_str(lic, "spdx", "terms reference"), "MIT") == 0,
               "terms reference");
     }
 
@@ -1172,7 +1160,6 @@ static EnvelopeResult verify_envelope(const char *root, const char *wanted) {
     char table_path[PATH_MAX + 64];
     char shared_v[PATH_MAX + 128];
     char shared_t1[PATH_MAX + 128];
-    char shared_t2[PATH_MAX + 128];
     size_t i, raw_len = 0u, disk_len = 0u;
     uint8_t *raw, *disk;
 
@@ -1189,12 +1176,10 @@ static EnvelopeResult verify_envelope(const char *root, const char *wanted) {
           (snprintf(shared_v, sizeof(shared_v), "%s/../../scripts/verify_edition.c", root) < (int)sizeof(shared_v) &&
            file_exists_reg(shared_v)),
           "incomplete");
-    check(idx_find(&idx, "spec/terms_DE.pdf") != NULL ||
-          (snprintf(shared_t1, sizeof(shared_t1), "%s/../../LICENSES/terms_DE_Academic_NC_1_0.pdf", root) < (int)sizeof(shared_t1) &&
-           file_exists_reg(shared_t1)) ||
-          (snprintf(shared_t2, sizeof(shared_t2), "%s/../../LICENSES/terms_DE_MIT.pdf", root) < (int)sizeof(shared_t2) &&
-           file_exists_reg(shared_t2)),
-          "incomplete");
+    check(idx_find(&idx, "spec/MIT.txt") != NULL ||
+          (snprintf(shared_t1, sizeof(shared_t1), "%s/../../LICENSES/MIT.txt", root) < (int)sizeof(shared_t1) &&
+           file_exists_reg(shared_t1)),
+          "missing MIT licence");
     check(snprintf(table_path, sizeof(table_path), "%s/receipts/SHA256SUMS", root) < (int)sizeof(table_path), "incomplete");
     check(file_exists_reg(table_path), "incomplete");
 

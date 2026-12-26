@@ -11,13 +11,13 @@
   "level": "archival",
   "limits": "Counts above 64 bits give only the low word. The Lean result concerns each original module. The separate C99 experiment has finite comparisons only.",
   "original_count": 1,
-  "originals": "2dae01db39537f3621121ae70d7eff9ede393a66f581793cd0f289d9bd89cbda",
+  "originals": "f22269a27f47e3a4f42e7dfe24d726b40c3da8c17e6731dec217403d61e39a5b",
   "subjects": {
     "proof/Argument.md": "7c600e61b42f2fc59dcb9c9a03d82891a1dfddca194f6d1fe1363d074b584929",
-    "proof/C62.lean": "d5181491e22ac74db4e66b06b6b497e0476c12525816fa0c43968bd58be2c5ba",
-    "receipts/originals.json": "2dae01db39537f3621121ae70d7eff9ede393a66f581793cd0f289d9bd89cbda",
-    "src/kernels.c": "db6b6c3a81ec753dd2634848fbf47e0ed037e0b23bc39bed3da964cf7947c338",
-    "src/oracle.c": "2e54ff8efe5ef1a5f4ce3db9c0369cc067b1b4a3654246310793a66093d5a51f"
+    "proof/C62.lean": "f9d4faae1269738a14148d8bb9d51322cb9b77a3ff7136e804c0759bc9cbf676",
+    "receipts/originals.json": "f22269a27f47e3a4f42e7dfe24d726b40c3da8c17e6731dec217403d61e39a5b",
+    "src/kernels.c": "80d4da4e8234d9d2048b202b2fc37c114c64354eccae52686bdd4b56d982a130",
+    "src/oracle.c": "d67e40470410a61883ebe54e9f8f361532fdca9575c19e060b2e1095808e40b0"
   },
   "version": "1"
 }

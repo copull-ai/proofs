@@ -1,20 +1,11 @@
 cff-version: 1.2.0
 type: software
-message: "Please cite the statement, source digest and version used in your work."
-title: "Fermat’s two-square theorem · A prime as the sum of two squares"
-version: "1.2.0"
+message: "Cite the theorem name and source digest listed in spec/CATALOGUE_MANIFEST.json."
+title: "Fermat’s two-square theorem"
+version: "0.27"
+license: MIT
 authors:
   - family-names: "Yamaguchi"
     given-names: "Natsuki"
-identifiers:
-  - type: other
-    value: "swh:1:cnt:5f0b79f9f58d3d004d69b2d1369d9568e8dd00a1"
-    description: "proof/C62.lean content identifier"
-abstract: "PRIORITY & PROVENANCE SEAL\nElementary number theory · Zagier\nTier IV / Classics and IMO\nEvery prime p congruent to one modulo four can be written as a² + b² with natural numbers a and b.\nThe existence theorem and the word-sized shortcut along the orbit have different hypotheses.\nTiers describe the mathematics. World priority, current open status and external library coverage have not been established.\nLean 4.36.0 / axioms = [] / 0 imports\nUTC is the local receipt file’s modification time. The old receipt contains no export hash. The digest comes from a separate saved module of the same source, read later. No external timestamp or deposit is asserted.\nproof/C62.lean\nSHA-256 d5181491e22ac74db4e66b06b6b497e0476c12525816fa0c43968bd58be2c5ba\nswh:1:cnt:5f0b79f9f58d3d004d69b2d1369d9568e8dd00a1\nReceipt 2026-12-13T14:03:23.090223Z / SHA-256 86c7409e9d78673d77f8b36e043ed2c816435cd6addc2fe5e6cc9a34dde36de8\nHistoric export.ndjson SHA-256 unavailable\nReference image SHA-256 d42e6b571ebbf0dce73ba77c09e414643d254be3df0272f973c81e328d31bdf1\nReadback image SHA-256 650c3c62356eb9f394e154aa2aa00137143e7e3c86df097531f75d6cd41937fb\nSaved-image readback 2026-12-22T06:32:23.387415Z / export.ndjson SHA-256 e0869f7ced1260028a0b356d0cc45f19e8d3f75072e799b30bf9d1a9a035a884\nZagier.fermatTwoSquares\ntheorem fermatTwoSquares {p : Nat} (hp : Prime p) (mod4 : p % 4 = 1) : ∃ a b : Nat, p = a^2+b^2"
-keywords:
-  - "Lean 4.36.0"
-  - "formal proof"
-  - "axioms = []"
-  - "lab-m23"
 url: "https://copull.ai"
 repository-code: "https://github.com/copull-ai/proofs"

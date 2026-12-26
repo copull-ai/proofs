@@ -1,5 +1,12 @@
 # Änderungsbegrenzung um einen Zählschritt
 
+**Umfang der Prüfung.** Der von Hand geschriebene C- und Rust-Code
+dient als Referenz für Tests mit arithmetischen Modellen und Testvektoren.
+Die Tests setzen Prüfprogramm, Werkzeugkette und Laufzeitumgebung voraus.
+Die Lean-Beweise betreffen die Arithmetik im Modell. Die Äquivalenz des
+übersetzten C- oder Rust-Codes mit dem Modell, konstante Laufzeit auf
+Hardware und das physische Löschen von Speicher sind nicht formal bewiesen.
+
 Die Funktion führt einen digitalen Sollwert in ganzen Schritten an ein Ziel heran. Rufen Sie sie einmal pro Aktualisierung auf. Übergeben Sie das Ergebnis beim nächsten Aufruf als ersten Wert.
 
 ```c

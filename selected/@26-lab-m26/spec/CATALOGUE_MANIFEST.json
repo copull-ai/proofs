@@ -1,0 +1,56 @@
+{
+  "schema": "copull-edition/2",
+  "id": "lab-m26",
+  "lean": "4.36.0",
+  "author": "Natsuki Yamaguchi",
+  "title": {
+    "de": "Satz von Wilson",
+    "en": "Wilson · Primality",
+    "ja": "ウィルソンの定理"
+  },
+  "exercise": {
+    "de": "Für p ab zwei ist p genau dann prim, wenn die Division von (p−1)! durch p den Rest p−1 liefert.",
+    "en": "For p at least two, primality is equivalent to the remainder of (p−1)! modulo p being p−1.",
+    "ja": "2以上の自然数 p が素数であることと、(p−1)! を p で割った余りが p−1 になることが同値だと示します。"
+  },
+  "result": {
+    "de": "Für p ab zwei ist p genau dann prim, wenn die Division von (p−1)! durch p den Rest p−1 liefert.",
+    "en": "For p at least two, primality is equivalent to the remainder of (p−1)! modulo p being p−1.",
+    "ja": "2以上の自然数 p が素数であることと、(p−1)! を p で割った余りが p−1 になることが同値だと示します。"
+  },
+  "boundary": {
+    "de": "Bei der verkürzten Prüfung muss der übergebene Rest zum angegebenen Fakultätspräfix gehören.",
+    "en": "The shortened test requires the supplied residue to correspond to the claimed factorial prefix.",
+    "ja": "積を途中で区切る判定では、渡された余りが正しい区間の計算から得られたことが前提です。"
+  },
+  "sources": [
+    {
+      "filename": "proof/C59.lean",
+      "source_sha256": "7256e8a21f20d0a20618b609f09517b85b2e684428d55e917b4fc4ee77f65c6b",
+      "signatures": [
+        {
+          "declaration": "theorem wilson_iff (p : Nat) :\n    Prime p ↔ 2≤p ∧ factorial (p-1)%p=p-1",
+          "line": 1650,
+          "name": "WilsonWords.wilson_iff",
+          "type": "∀ (p : Nat), Wilson.Prime p ↔ 2 ≤ p ∧ Wilson.factorial (p - 1) % p = p - 1"
+        }
+      ],
+      "imports": 0,
+      "axioms": []
+    },
+    {
+      "filename": "proof/C60.lean",
+      "source_sha256": "47074dd75205df53b4d99c60d2d2684627969608161df3732d345cdde71acff2",
+      "signatures": [
+        {
+          "declaration": "theorem certified_iff {p k x : UInt64}\n    (provenance : Covers p.toNat k.toNat → x.toNat=factorial k.toNat%p.toNat) :\n    (∃ y, rootSealWord p k x y=1) ↔ Covers p.toNat k.toNat ∧ Prime p.toNat",
+          "line": 2454,
+          "name": "ShortProduct.certified_iff",
+          "type": "∀ {p k x : UInt64},\n  (ShortProduct.Covers p.toNat k.toNat → x.toNat = Wilson.factorial k.toNat % p.toNat) →\n    ((∃ y, WilsonWords.rootSealWord p k x y = 1) ↔ ShortProduct.Covers p.toNat k.toNat ∧ Wilson.Prime p.toNat)"
+        }
+      ],
+      "imports": 0,
+      "axioms": []
+    }
+  ]
+}

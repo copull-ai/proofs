@@ -31,8 +31,9 @@
       "slots": [
         5
       ],
-      "source": "fbc1565b6123280bfbdaf52a17b1629acc88fc5b7d0edd8ec15261ef4928707e",
-      "tag": "C68"
+      "source": "720bc2b95cafb19860f15e132a87843990f0ebb0851a8370ba0b29163770cd8a",
+      "tag": "C68",
+      "archived_source": "fbc1565b6123280bfbdaf52a17b1629acc88fc5b7d0edd8ec15261ef4928707e"
     },
     {
       "archive_id": 2055,
@@ -61,8 +62,9 @@
       "slots": [
         5
       ],
-      "source": "669fa7b217da8a8669c4c3d949cb0b490283801434945e4f1bb30f0b2bcb3439",
-      "tag": "C69"
+      "source": "cc437bf83707f97565514e11653b9a182c280edab7d615036018bd9ed7c572c5",
+      "tag": "C69",
+      "archived_source": "669fa7b217da8a8669c4c3d949cb0b490283801434945e4f1bb30f0b2bcb3439"
     }
   ],
   "imports": 0,
@@ -75,5 +77,9 @@
     "tag": "C68",
     "theorem": "conservation"
   },
-  "source_table": "039a1b9698b29aaef03e6cc961763bb308e7ed21b6ff99a3a9d26950823c91ad"
+  "source_table": "039a1b9698b29aaef03e6cc961763bb308e7ed21b6ff99a3a9d26950823c91ad",
+  "provenance": {
+    "commit": "6841051fb583596aa56b5c671d104d9f3c039cc5",
+    "note": "The saved module images, counts, readback and original receipts refer to the archived sources in v0.26. Each archived_source is the original SHA-256. The source field identifies the distributed file after comment and licence edits. CI independently checks these files."
+  }
 }

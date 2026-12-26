@@ -11,13 +11,13 @@
   "level": "archival",
   "limits": "Arbitrary scales and real limits are outside the exercise. The Lean result concerns each original module. The separate C99 experiment has finite comparisons only.",
   "original_count": 1,
-  "originals": "c9cac06c6bae1475463611c99241f1d2bb6c711e2cd03fdf05a84420c12f9e88",
+  "originals": "d02154bd86e18c19af39a6ef3c40cefb987990ccbd1195266e1a89a7ad6d1b24",
   "subjects": {
     "proof/Argument.md": "2a725f0af974525a59adb9145072a509e746f3703cb369b810297819537d365a",
-    "proof/R65.lean": "b23b08436f4c82a88eab034fd6acae3be5aa92c675613d4e807ad1642db4ab82",
-    "receipts/originals.json": "c9cac06c6bae1475463611c99241f1d2bb6c711e2cd03fdf05a84420c12f9e88",
-    "src/kernels.c": "f5060ff2ecaa01102f9e66d8dfb03a3607746519a640aef24a0c713161414d31",
-    "src/oracle.c": "dcce7a1a6d1baa6b8b8828700b8cc44b8b21b2b785fb0a97e42ec454c89de41f"
+    "proof/R65.lean": "934a29f65165be9929dca8baa73fb6f030cf157ca355f9b8f8f9f1ff908b35aa",
+    "receipts/originals.json": "d02154bd86e18c19af39a6ef3c40cefb987990ccbd1195266e1a89a7ad6d1b24",
+    "src/kernels.c": "86a76f32ae59bb33d268ae3f8d616aad8e41997a6acd0b3fa8598f68769c35f0",
+    "src/oracle.c": "e2b0b33e354f506ab3d7f1ed7f49f3e0aafdec6f997431dc9a065bc8bfe47528"
   },
   "version": "1"
 }

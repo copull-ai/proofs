@@ -1,0 +1,48 @@
+{
+  "schema": "copull-edition/2",
+  "id": "lab-m19",
+  "lean": "4.36.0",
+  "author": "Natsuki Yamaguchi",
+  "title": {
+    "de": "Shannon-Kapazität · C₇",
+    "en": "Shannon capacity · C₇",
+    "ja": "シャノン容量 · 七角形 C₇"
+  },
+  "exercise": {
+    "de": "Wird ein Zeichen am eigenen oder nächsten Ort des Siebenerkreises gelesen, fasst ein optimaler fehlerfreier Code bei zwei Nutzungen zehn Nachrichten.",
+    "en": "When a symbol is read at its own or the next position of a seven-cycle, the two-use zero-error code has optimum size ten.",
+    "ja": "各記号が元の位置か次の位置で読まれる通信路で、2回の送信で混同せずに伝えられるメッセージ数は最大10です。"
+  },
+  "result": {
+    "de": "Wird ein Zeichen am eigenen oder nächsten Ort des Siebenerkreises gelesen, fasst ein optimaler fehlerfreier Code bei zwei Nutzungen zehn Nachrichten.",
+    "en": "When a symbol is read at its own or the next position of a seven-cycle, the two-use zero-error code has optimum size ten.",
+    "ja": "各記号が元の位置か次の位置で読まれる通信路で、2回の送信で混同せずに伝えられるメッセージ数は最大10です。"
+  },
+  "boundary": {
+    "de": "Das Optimum bezieht sich auf zwei Nutzungen. Es bestimmt nicht die asymptotische Shannon-Kapazität.",
+    "en": "The optimum concerns two uses. It does not settle the asymptotic Shannon capacity.",
+    "ja": "求めたのは2回での厳密な最大値です。任意の回数を許すシャノン容量の値は確定していません。"
+  },
+  "sources": [
+    {
+      "filename": "proof/S60.lean",
+      "source_sha256": "056070bf39e643e80f0339f7252adab4cade5e726301a7916fd25a315e0e92b9",
+      "signatures": [
+        {
+          "declaration": "theorem square_exact : independenceNumber 2=10",
+          "line": 2810,
+          "name": "SignalMeter.square_exact",
+          "type": "SignalFacts.CycleSeven.independenceNumber 2 = 10"
+        },
+        {
+          "declaration": "theorem certified_square :\n    checkBook 2 (pack code2)=1 ∧ (pack code2).length=independenceNumber 2",
+          "line": 3146,
+          "name": "SignalMeter.certified_square",
+          "type": "SignalMeter.checkBook 2 (SignalMeter.pack SignalFacts.CycleSeven.code2) = 1 ∧\n  (SignalMeter.pack SignalFacts.CycleSeven.code2).length = SignalFacts.CycleSeven.independenceNumber 2"
+        }
+      ],
+      "imports": 0,
+      "axioms": []
+    }
+  ]
+}

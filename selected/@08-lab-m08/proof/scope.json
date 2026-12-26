@@ -11,14 +11,14 @@
   "level": "archival",
   "limits": "The carry indicator covers only the first two addends. The Lean result concerns each original module. The separate C99 experiment has finite comparisons only.",
   "original_count": 2,
-  "originals": "2c7f61005050afeb331ba7f1705579997fee95bf64b7ce226a514c47ac1d90b5",
+  "originals": "cad95a5a78ca6ff7adf86ab07d6acca51f5381ff924eb1052ea42f80b9b6d629",
   "subjects": {
     "proof/Argument.md": "3eaf6fffc31e81de78e7a4d9a973f092f8ca1d343f7b19b0e19ccd8221673b0a",
-    "proof/B58.lean": "a7efaf594ca52cea6fe5be6f80333f22b237c083280a670da846563625577b55",
-    "proof/B59.lean": "c0a97bff002dcf2804273b483e0ccf4c7e4b1bfa1ee6f35b4e49c3b002cb53e9",
-    "receipts/originals.json": "2c7f61005050afeb331ba7f1705579997fee95bf64b7ce226a514c47ac1d90b5",
-    "src/kernels.c": "ed3954b669fec50dd8653ffe1dd69cb61dc0958f543677b1a3db91451dc9fdea",
-    "src/oracle.c": "63287f6b0e67b2bbb8e560211cf681308050dfecddee0f2ee53e99b367a68f8a"
+    "proof/B58.lean": "d6a7d3a33cb81f2b7e2c7d3ebcad9b671a3306df885241d8a927c4b31539580d",
+    "proof/B59.lean": "28e4161c66ec550ef3ec287de9ecdd5e712fb2a2b5ae74b27abe6643e32199af",
+    "receipts/originals.json": "cad95a5a78ca6ff7adf86ab07d6acca51f5381ff924eb1052ea42f80b9b6d629",
+    "src/kernels.c": "bb4e9f35a8882ea65eb35d624f17895830eb713834516f47c55f956fec17f1dd",
+    "src/oracle.c": "4218fb9aae3ac4a0f719ebdb0f91f3e1ffc0c71a378313251d3212886ddadab8"
   },
   "version": "1"
 }

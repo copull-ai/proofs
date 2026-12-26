@@ -1,0 +1,48 @@
+{
+  "schema": "copull-edition/2",
+  "id": "lab-m09",
+  "lean": "4.36.0",
+  "author": "Natsuki Yamaguchi",
+  "title": {
+    "de": "Erdős #441 · kgV-Familien",
+    "en": "Erdős #441 · LCM families",
+    "ja": "Erdős #441 · 最小公倍数"
+  },
+  "exercise": {
+    "de": "Je zwei der zwölf positiven Teiler von 60 haben ein kgV von höchstens 60. Die Familie ist größer als die vorgeschlagene Konstruktion.",
+    "en": "Every pair among the twelve positive divisors of 60 has least common multiple at most 60. This family beats the proposed construction.",
+    "ja": "60の正の約数をすべて選ぶと、どの二数の最小公倍数も60以下です。この12個の集合は提案された構成より大きくなります。"
+  },
+  "result": {
+    "de": "Je zwei der zwölf positiven Teiler von 60 haben ein kgV von höchstens 60. Die Familie ist größer als die vorgeschlagene Konstruktion.",
+    "en": "Every pair among the twelve positive divisors of 60 has least common multiple at most 60. This family beats the proposed construction.",
+    "ja": "60の正の約数をすべて選ぶと、どの二数の最小公倍数も60以下です。この12個の集合は提案された構成より大きくなります。"
+  },
+  "boundary": {
+    "de": "Ein Gegenbeispiel zur allgemeinen Optimalität. Das Optimum für jede Schranke wird nicht bestimmt.",
+    "en": "A counterexample to universal optimality, without an optimum for every ceiling.",
+    "ja": "一般の最大性への反例です。各上限での最適値は求めません。"
+  },
+  "sources": [
+    {
+      "filename": "proof/C66.lean",
+      "source_sha256": "71243d95c48236ad4bfe3eee4e921c41bbd8e424d67f7c69ffbb438e7fb2f96d",
+      "signatures": [
+        {
+          "declaration": "theorem erdos_441 :\n    ¬ ∀ N : Nat, 1 ≤ N → ∀ s : List Nat, admissible N s → s.length ≤ (construction N).length",
+          "line": 2151,
+          "name": "LcmFamilies.erdos_441",
+          "type": "¬∀ (N : Nat),\n    1 ≤ N → ∀ (s : List Nat), LcmFamilies.admissible N s → s.length ≤ (LcmFamilies.construction N).length"
+        },
+        {
+          "declaration": "theorem sizeAtSixty : (construction 60).length=8 ∧ divisorsOfSixty.length=12 ∧\n    admissible 60 divisorsOfSixty",
+          "line": 2728,
+          "name": "LcmMonitor.sizeAtSixty",
+          "type": "(LcmFamilies.construction 60).length = 8 ∧\n  LcmFamilies.divisorsOfSixty.length = 12 ∧ LcmFamilies.admissible 60 LcmFamilies.divisorsOfSixty"
+        }
+      ],
+      "imports": 0,
+      "axioms": []
+    }
+  ]
+}

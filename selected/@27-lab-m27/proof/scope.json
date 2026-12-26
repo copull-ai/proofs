@@ -11,13 +11,13 @@
   "level": "archival",
   "limits": "The caller supplies the order of the candidate increments. The Lean result concerns each original module. The separate C99 experiment has finite comparisons only.",
   "original_count": 1,
-  "originals": "fb5f092e7add8273fb3b292197af793d4126c90220e92af8412efd40fcecd20e",
+  "originals": "36dd2f65b9d9bdcaae4cc00582e796c004638e0e4c8ba2cba670af3f5add7d8c",
   "subjects": {
     "proof/Argument.md": "f6f5360db45efabaeb423d3a19d3a52c0972e83e07091569bf1a0739f3d0c9c7",
-    "proof/C58.lean": "098d78c3ed67eb326061649bc2879fa21de0b424dd99ca41c5a0794090c637f4",
-    "receipts/originals.json": "fb5f092e7add8273fb3b292197af793d4126c90220e92af8412efd40fcecd20e",
-    "src/kernels.c": "bd6901be2278af93452f0fa49972e9922c6bacefd8a498640d61ba88eb8b7767",
-    "src/oracle.c": "560c8cff87e829a821c09ea7a0d12dea10e6763c10429e8c9dfce991227bcac7"
+    "proof/C58.lean": "fbb6548f0b6c55585908409be62b392f64f47604db719ec4124cfa55227c77ea",
+    "receipts/originals.json": "36dd2f65b9d9bdcaae4cc00582e796c004638e0e4c8ba2cba670af3f5add7d8c",
+    "src/kernels.c": "895a1c988a86807920c8f8825fdba05732e967ebe9ab758323442f701d3638f8",
+    "src/oracle.c": "0c153727564ce53693e402f26e5a34eb22f18e95b74a07a73365a212296b0431"
   },
   "version": "1"
 }

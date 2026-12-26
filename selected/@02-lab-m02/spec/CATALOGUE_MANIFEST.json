@@ -1,0 +1,48 @@
+{
+  "schema": "copull-edition/2",
+  "id": "lab-m02",
+  "lean": "4.36.0",
+  "author": "Natsuki Yamaguchi",
+  "title": {
+    "de": "Erdős #493 · Produkt minus Summe",
+    "en": "Erdős #493 · Product minus sum",
+    "ja": "Erdős #493 · 積と和の差"
+  },
+  "exercise": {
+    "de": "Zwei Zahlen genügen. Für 2 und n + 2 ist die Differenz aus Produkt und Summe genau n, auch für n = 0.",
+    "en": "Two integers suffice. Choose 2 and n + 2. Their product exceeds their sum by exactly n, including n = 0.",
+    "ja": "積から和を引いて指定した数を作るのに、2以上の整数が2個あれば十分です。2と n＋2 を選べば差は n になります。"
+  },
+  "result": {
+    "de": "Zwei Zahlen genügen. Für 2 und n + 2 ist die Differenz aus Produkt und Summe genau n, auch für n = 0.",
+    "en": "Two integers suffice. Choose 2 and n + 2. Their product exceeds their sum by exactly n, including n = 0.",
+    "ja": "積から和を引いて指定した数を作るのに、2以上の整数が2個あれば十分です。2と n＋2 を選べば差は n になります。"
+  },
+  "boundary": {
+    "de": "Der Existenzsatz gilt über ganzen Zahlen. Für Maschinenwörter gelten zusätzliche Schranken.",
+    "en": "The existence theorem uses integers. Machine representations have additional bounds.",
+    "ja": "整数上の存在証明です。固定幅の演算で同じ構成を使える範囲には別の条件があります。"
+  },
+  "sources": [
+    {
+      "filename": "proof/R71.lean",
+      "source_sha256": "a0104fb5411c49d18d61f6d7d2fb992d41178b9c358cab7fe323ee68864a45ca",
+      "signatures": [
+        {
+          "declaration": "theorem original_goal :\n    ∃ k : Nat, ∃ N : Int, ∀ n : Int, N ≤ n → ∃ a : Fin k → Int,\n      (∀ i, 2 ≤ a i) ∧ ((List.ofFn a).foldr (· * ·) 1) - (List.ofFn a).sum = n",
+          "line": 1193,
+          "name": "Erdos493.Layout.original_goal",
+          "type": "∃ k N,\n  ∀ (n : Int),\n    N ≤ n →\n      ∃ a,\n        (∀ (i : Fin k), 2 ≤ a i) ∧ List.foldr (fun x1 x2 => x1 * x2) 1 (List.ofFn a) - (List.ofFn a).sum = n"
+        },
+        {
+          "declaration": "theorem two_ports_suffice (n : Int) (hn : 0 ≤ n) : ∃ f, Evaluates f n",
+          "line": 1188,
+          "name": "Erdos493.Layout.two_ports_suffice",
+          "type": "∀ (n : Int), 0 ≤ n → ∃ f, Erdos493.Layout.Evaluates f n"
+        }
+      ],
+      "imports": 0,
+      "axioms": []
+    }
+  ]
+}

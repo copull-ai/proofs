@@ -1,10 +1,10 @@
 {
-  "basis": "Summary of recorded checks of the identified source bytes. Each roots list belongs only to its own file. `constants` is the number of constants of the module as compiled by Lean 4.36.0 with `lean -j1 -D Elab.async=false` (synchronous elaboration); the default asynchronous mode generates a different number of auxiliary `match` constants for some files. `scripts/verify_zero_axiom.c` recompiles every file with the same options and compares `sha256`, `bytes`, `lines` and `constants` with this record; the key `constants_elaboration` declares that counting mode to the verifier.",
+  "basis": "These are the v0.27 source hashes and sizes. The counts come from Lean 4.36.0 with synchronous elaboration. The public verifier recompiles each module, checks the count and every constant for axiom dependencies, and queries the named theorems separately. Source comments and licensing changed from v0.26.",
   "constants_elaboration": "lean -j1 -D Elab.async=false",
   "images": [
     {
       "axioms": [],
-      "bytes": 2079,
+      "bytes": 1926,
       "constants": 10,
       "explicit_imports": 0,
       "lines": 50,
@@ -12,11 +12,11 @@
       "roots": [
         "TriangleDegreeSums.erdos_1033_three_halves"
       ],
-      "sha256": "b1d4a07b59517ff85bbfd1dfc8c98bbbfaa3f788aabb53a1c9d5583885e7bf40"
+      "sha256": "f9b862ff36dd13713f5b1804efa6a3354119135994f906f84717b78789d1ec8f"
     },
     {
       "axioms": [],
-      "bytes": 10553,
+      "bytes": 10400,
       "constants": 44,
       "explicit_imports": 0,
       "lines": 259,
@@ -30,11 +30,11 @@
         "Erdos18.practicalH_fiftysix_spec",
         "Erdos18.uncovered_example"
       ],
-      "sha256": "2104409135caf26a3bbdc65f5c947330f9cec66b5838b7a94cdda1994fa5a4b8"
+      "sha256": "227f44ec7efb052921dee2314c19b5dae19194afa699ed34538cd12a7c92eaf9"
     },
     {
       "axioms": [],
-      "bytes": 39955,
+      "bytes": 39802,
       "constants": 119,
       "explicit_imports": 0,
       "lines": 829,
@@ -48,11 +48,11 @@
         "CriticalTriples.m7_properThreeEdge64_on_witness",
         "CriticalTriples.m7_properTwoEdge64_rejects_every_mask"
       ],
-      "sha256": "0fe9e0e94ba66c88982a30e231087ebe006205a63e6eac9c3e773de740364ce4"
+      "sha256": "db5bef21161a2fe528221425f7018db142da703ec20dd95a0da47476055a2cd5"
     },
     {
       "axioms": [],
-      "bytes": 2442,
+      "bytes": 2289,
       "constants": 15,
       "explicit_imports": 0,
       "lines": 73,
@@ -63,11 +63,11 @@
         "TwoReadings.eight",
         "TwoReadings.both_senses_do_not_coincide"
       ],
-      "sha256": "79c108fdf9e345f825830671f05472e69dadca9af0e94963dffb039262d64b74"
+      "sha256": "9862773fe07edad49fc1b8f201762fb8235984204fc4734814c16b1933661f2b"
     },
     {
       "axioms": [],
-      "bytes": 897711,
+      "bytes": 897520,
       "constants": 1818,
       "explicit_imports": 0,
       "lines": 10404,
@@ -112,11 +112,11 @@
         "GrasslF6Mub.f6FieldQ_trichotomy",
         "GrasslF6Mub.no_fourth_mub_symH1_muQ"
       ],
-      "sha256": "9a8ee234e1bd902372e5fbff80ff99342f32faefb82bfe0d58f9e4f8eff04a49"
+      "sha256": "56d153c802f84e367c61928dd23abd3401ee3864609087862686689b58d28585"
     },
     {
       "axioms": [],
-      "bytes": 67027,
+      "bytes": 66874,
       "constants": 193,
       "explicit_imports": 0,
       "lines": 1275,
@@ -130,11 +130,11 @@
         "Crystal.Green14Bounds.m7_tripleZero128_64_zero_on_lower_bound_witnesses",
         "Crystal.Green14Bounds.m7_monoOneRun128_64_zero_on_lower_bound_witnesses"
       ],
-      "sha256": "200dd30216b0cbb0956e4b9b891390b4881799ec09d9b7a244a03d06ffe1e693"
+      "sha256": "f077d13cf3052bedece7077e8d4aaf8a2de36a4ab49488d8fa9242c19166bade"
     },
     {
       "axioms": [],
-      "bytes": 2405,
+      "bytes": 2252,
       "constants": 4,
       "explicit_imports": 0,
       "lines": 57,
@@ -143,11 +143,11 @@
         "Crystal.Green22.LowerNine.green_22_lower_nine",
         "Crystal.Green22.LowerNine.green_22_r1_sharp"
       ],
-      "sha256": "c643ebcb3c40b5ed2e0914d57f500de81bc64a54e135775c69a783936d3b322a"
+      "sha256": "d22931629bf49ee18e5ac2cd7b4f9dc83032f9f6df1d6dbddc1b156f983e3503"
     },
     {
       "axioms": [],
-      "bytes": 39958,
+      "bytes": 39805,
       "constants": 99,
       "explicit_imports": 0,
       "lines": 807,
@@ -160,11 +160,11 @@
         "Crystal.Green22.ThreeColours.m7_colour773_64_eq",
         "Crystal.Green22.ThreeColours.m7_avoidsPair773_64_eq_one"
       ],
-      "sha256": "e67d2fa20f7e267adc186f3eddf9cacdd017e3f82bc215185d985e77e0608f56"
+      "sha256": "acf519af585e53821c94b84e53358a132fe08826ceeebcbc4232c4f2794e766b"
     },
     {
       "axioms": [],
-      "bytes": 32225,
+      "bytes": 32072,
       "constants": 82,
       "explicit_imports": 0,
       "lines": 662,
@@ -178,11 +178,11 @@
         "Crystal.Green22.m7_avoidsPair53_64_iff",
         "Crystal.Green22.m7_forced54Cycle9_64_eq_one"
       ],
-      "sha256": "113c97ec6381beb9de909feccd6440eff3d79161643fc91e9f166e12f113abc8"
+      "sha256": "c5367969858bfa69ffeca94ef641c4e5959553a5771cf6275b411bae67c3b88a"
     },
     {
       "axioms": [],
-      "bytes": 389069,
+      "bytes": 388916,
       "constants": 606,
       "explicit_imports": 0,
       "lines": 6719,
@@ -197,11 +197,11 @@
         "Crystal.KnuthCycles.m7_torusStep64_arc_disjoint",
         "Crystal.KnuthCycles.m7_torusStep64_full_cycle"
       ],
-      "sha256": "74e4f1725ffc1bf5b2d31a90f4c4f7e5a7d2fc23b82939b57af6397f5dbcebcf"
+      "sha256": "32cf1162553d4ae69c912a2239671c03fd0fe396e8abb6b417efdfeb7c21d311"
     },
     {
       "axioms": [],
-      "bytes": 31644,
+      "bytes": 31491,
       "constants": 155,
       "explicit_imports": 0,
       "lines": 713,
@@ -220,11 +220,11 @@
         "Crystal.Order5.Law17260.sz_onto",
         "Crystal.Order5.Law17260.law17260_not_implies_trivial"
       ],
-      "sha256": "e7d19888d41be62e1aee157b1b851a0049db1d54ddc6d969d980c6058b77b782"
+      "sha256": "9f00921a7f23cd5e18d48f90282fa6d19725f05e2d8a47ebce766d9d2b821c17"
     },
     {
       "axioms": [],
-      "bytes": 5744,
+      "bytes": 5591,
       "constants": 26,
       "explicit_imports": 0,
       "lines": 122,
@@ -240,11 +240,11 @@
         "EquationalTheories.Order5NaturalCentralBookProof.Equation26302_not_implies_Equation43",
         "EquationalTheories.Order5NaturalCentralBookProof.Equation26302_not_implies_Equation4512"
       ],
-      "sha256": "caca79bad930c1dba9fb88a1e62491c5ecbe9947cc6131d3853a7807f18b2ebf"
+      "sha256": "4da0394c4cf9c2555d8d8d325ad6fa3c8c4107a13751d18d40ae9aa8f8e60665"
     },
     {
       "axioms": [],
-      "bytes": 5090,
+      "bytes": 4937,
       "constants": 4,
       "explicit_imports": 0,
       "lines": 120,
@@ -254,11 +254,11 @@
         "Crystal.Order5.law5206_iff_subsingleton",
         "Crystal.Order5.finite5206_iff"
       ],
-      "sha256": "5960e7234e3f6e37bea07a4322c49ee3187da823ccda85355a095e2e2b501f3c"
+      "sha256": "52b8d30bc42a6611d658f6a6b0133cd3bd4b2c15a775b5bac193bfa1ded808a3"
     },
     {
       "axioms": [],
-      "bytes": 9258,
+      "bytes": 9105,
       "constants": 12,
       "explicit_imports": 0,
       "lines": 201,
@@ -273,11 +273,11 @@
         "Crystal.Order5.law5359_no_two",
         "Crystal.Order5.law5359_at_three"
       ],
-      "sha256": "01ed72011a5351270758d629ddeb6fc013802096b1a8672a5c2d8fe910ec5878"
+      "sha256": "151916a461510cfe9969ddff5a08da69b3cb8b0b846e292ac17ea031b567cb32"
     },
     {
       "axioms": [],
-      "bytes": 5514,
+      "bytes": 5361,
       "constants": 30,
       "explicit_imports": 0,
       "lines": 126,
@@ -288,11 +288,11 @@
         "Crystal.Order5.law6540_eval",
         "Crystal.Order5.law6540_valid_iff"
       ],
-      "sha256": "82487d8e8c83a2718d5c656be8ae556311a4ab681967095ae0bc3bda305ef3b5"
+      "sha256": "6d02f38b18d1b4096f8d703ad990532e8871e6295374de75fe7ce719cad5e141"
     },
     {
       "axioms": [],
-      "bytes": 19727,
+      "bytes": 19574,
       "constants": 42,
       "explicit_imports": 0,
       "lines": 422,
@@ -324,11 +324,11 @@
         "Crystal.Order5.Law7994.summary",
         "Crystal.Order5.law7994_idempotent"
       ],
-      "sha256": "ff0b6e2bb628126347285fd052fb3db1416e13f347aa1c3d95929d2f51f5a476"
+      "sha256": "2dbacd049d12dd0fbeec34f85c86b00df4f10146d5c069f5619fdcce44103a9b"
     },
     {
       "axioms": [],
-      "bytes": 59115,
+      "bytes": 59075,
       "constants": 378,
       "explicit_imports": 0,
       "lines": 519,
@@ -353,11 +353,11 @@
         "Crystal.Order5.Law9435.summary",
         "Crystal.Order5.Law9435.minimal_model_7"
       ],
-      "sha256": "95d9656ed352201d5c5cd81a83158a05154c57c116052345e93b97d6967e185f"
+      "sha256": "589f5404a4df782a1a6232ec7f4dda8a3ea6d11c73869695175378b8ed4dd5a5"
     },
     {
       "axioms": [],
-      "bytes": 22107,
+      "bytes": 21954,
       "constants": 166,
       "explicit_imports": 0,
       "lines": 359,
@@ -385,11 +385,11 @@
         "MixedProgression27.exists_good_colouring_3_27_769",
         "MixedProgression27.W_3_27_lower"
       ],
-      "sha256": "6fbed53de225476a2721742edfcac1d38ade6b13a648d44380fc5562cc99fde7"
+      "sha256": "ddc3850d1dcf60d31d103838aca09389ea6f5a3df5641a542ebbf4257cdadbeb"
     },
     {
       "axioms": [],
-      "bytes": 21928,
+      "bytes": 21775,
       "constants": 159,
       "explicit_imports": 0,
       "lines": 351,
@@ -414,11 +414,11 @@
         "MixedProgression33.exists_good_colouring_3_33_1063",
         "MixedProgression33.W_3_33_lower_1064"
       ],
-      "sha256": "5290b9d6ef3a93d9cc85d03ea48bcf88b49e61985252ccf9c023d6300914930c"
+      "sha256": "055609e34fa3ad8e5477d48dac29c972ad6fe1bf0152adc076bd341c1924497f"
     },
     {
       "axioms": [],
-      "bytes": 22492,
+      "bytes": 22339,
       "constants": 159,
       "explicit_imports": 0,
       "lines": 355,
@@ -443,11 +443,11 @@
         "MixedProgression39.exists_good_colouring_3_39_1418",
         "MixedProgression39.W_3_39_lower"
       ],
-      "sha256": "723e8a79f5169eb682d5ba7d5b64d4db3bc2d7da3ce4292e2b044a5aa934544c"
+      "sha256": "d8e51b838837bece06ae8e3b0760aad2bc163fef29d7970bff079ad85a83f3bc"
     },
     {
       "axioms": [],
-      "bytes": 23959,
+      "bytes": 23806,
       "constants": 194,
       "explicit_imports": 0,
       "lines": 399,
@@ -487,11 +487,11 @@
         "MixedBound24N592.exists_good_colouring_3_24_592",
         "MixedBound24N592.W_3_24_lower"
       ],
-      "sha256": "30cd9302ccf95f3ed3acd965cfe99df4461af45b7f6c76d656fae7c01d05ba7f"
+      "sha256": "9820a885ee912948421f55ce36dc187edc22d54d52bc3e38c3af48207f8e188a"
     },
     {
       "axioms": [],
-      "bytes": 104085,
+      "bytes": 103932,
       "constants": 495,
       "explicit_imports": 0,
       "lines": 1939,
@@ -523,11 +523,11 @@
         "OpenAiQuarticQuery.search_two_thirds_iff",
         "OpenAiQuarticQuery.search_randomized_query_lower_bound"
       ],
-      "sha256": "a5f10d776519617ab339eb6ba494654fa8a382f14faf866a915cbe6eb332a2e9"
+      "sha256": "22a327b3591543705aa859fb71ec906172bd39051766a645a1fbdbaa75b91a2e"
     },
     {
       "axioms": [],
-      "bytes": 49115,
+      "bytes": 48962,
       "constants": 340,
       "explicit_imports": 0,
       "lines": 465,
@@ -609,11 +609,11 @@
         "Crystal.Order5.SmallModelExclusion.law20911_squares_constant",
         "Crystal.Order5.SmallModelExclusion.law13102_cube_left"
       ],
-      "sha256": "95aa8ea29ff4ff9f9a2e007cae25f6269ea178062cd5c159239831b218b53fad"
+      "sha256": "7b37e89963c422e6792ff72501a6b04587f21f9b30647131d9222419e374a489"
     },
     {
       "axioms": [],
-      "bytes": 2662,
+      "bytes": 2509,
       "constants": 28,
       "explicit_imports": 0,
       "lines": 69,
@@ -626,11 +626,11 @@
         "EquationalTheories.SpectrumN11Quandle.magmaQuandle11_not_eq43",
         "EquationalTheories.SpectrumN11Quandle.LeftDistributive5Torsion_not_implies_Equation5"
       ],
-      "sha256": "aa6c561b1d96ddf2c40235c4673fff773443b1d59ed43314269aad6d3524f35d"
+      "sha256": "23a2d67f107a1113826cbe4133aea7094d60bf455ba835de5842aff4896ea408"
     },
     {
       "axioms": [],
-      "bytes": 3137,
+      "bytes": 2984,
       "constants": 34,
       "explicit_imports": 0,
       "lines": 100,
@@ -640,11 +640,11 @@
         "EquationalTheories.SpectrumN5Eq5099.magma5099_refutes_Equation5",
         "EquationalTheories.SpectrumN5Eq5099.Equation5099_not_implies_Equation5"
       ],
-      "sha256": "ff4f81f93406311be7a5f70d89b17ec812dd2677f4080f2332f4342529950285"
+      "sha256": "8834f6e03f3b7d721680297c7481a69ba8a531469ce59293b1050e1b9f5178e0"
     },
     {
       "axioms": [],
-      "bytes": 3103,
+      "bytes": 2950,
       "constants": 33,
       "explicit_imports": 0,
       "lines": 76,
@@ -654,11 +654,11 @@
         "EquationalTheories.SpectrumN5Eq86082.magmaMod5_refutes_Equation905134",
         "EquationalTheories.SpectrumN5Eq86082.Equation86082_not_implies_Equation905134"
       ],
-      "sha256": "7a9d59b84a4757a090ea94192f75ac36adafccc121e69075508d475a77cf56b0"
+      "sha256": "d4d94cc136460bb5a7d772f8bca1412678671d2e6d04f6156fbfb7d502d9155b"
     },
     {
       "axioms": [],
-      "bytes": 4790,
+      "bytes": 4637,
       "constants": 50,
       "explicit_imports": 0,
       "lines": 123,
@@ -674,11 +674,11 @@
         "EquationalTheories.SpectrumN6WardS3.s3_refutes_Equation16",
         "EquationalTheories.SpectrumN6WardS3.Equation42358811_not_implies_Equation16"
       ],
-      "sha256": "26035f9cc190033c0825a0dd59bc986aa9b0b90eae6ed58ae5b856d857cc7243"
+      "sha256": "27a14a3e4017cfcf78b4daf9a14630e588535fc29ae61e702d83d4549a9f4951"
     },
     {
       "axioms": [],
-      "bytes": 6895,
+      "bytes": 6742,
       "constants": 58,
       "explicit_imports": 0,
       "lines": 178,
@@ -691,11 +691,11 @@
         "EquationalTheories.SpectrumN8BurnBolLoop.Loop_Equation910472_not_implies_Equation914612",
         "EquationalTheories.SpectrumN8BurnBolLoop.Equation910472_not_implies_Equation914612"
       ],
-      "sha256": "e686e2e6d67c63e28d1b91de8f434afdc88f6db9ed1b12a30a2e2cc03ff867bc"
+      "sha256": "c4363f98719c06372f7e4591c43d9988499e4f06dda255359425ea93886b6700"
     },
     {
       "axioms": [],
-      "bytes": 518581,
+      "bytes": 518428,
       "constants": 1787,
       "explicit_imports": 0,
       "lines": 8861,
@@ -720,7 +720,7 @@
         "TaoS6Mub.radFieldQ_trichotomy",
         "TaoS6Mub.h3_tao_no_third_mub_radQ"
       ],
-      "sha256": "56dcc5707e6e7bfb89e5d625c39b31df72534c02bec60bd4175fc23922ea6c96"
+      "sha256": "7c33f6a31f1a29b0ca7ece3b796b589d07e178f4ff7a11ee25a23e29f78a11a9"
     }
   ],
   "lean": "4.36.0"

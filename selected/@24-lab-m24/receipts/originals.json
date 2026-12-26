@@ -30,8 +30,9 @@
       "slots": [
         24
       ],
-      "source": "e8f37ab1d7462f633f8a01181dca632dcc6e4b3e276079d5ecbf1c0b95b52091",
-      "tag": "B49"
+      "source": "8961a212bbbb25ab13e3d25966a2ec7cad3d2efdd845b2dd2ce45e393044a9cf",
+      "tag": "B49",
+      "archived_source": "e8f37ab1d7462f633f8a01181dca632dcc6e4b3e276079d5ecbf1c0b95b52091"
     },
     {
       "archive_id": 2035,
@@ -61,8 +62,9 @@
       "slots": [
         24
       ],
-      "source": "d60cae2c29468917f0875e3c28973822200922c28483c05757d0b92b3b9259fa",
-      "tag": "B50"
+      "source": "8d661193e5d9522e68c279b78743cca08624d88de83d84f9159bee5b69f67a4d",
+      "tag": "B50",
+      "archived_source": "d60cae2c29468917f0875e3c28973822200922c28483c05757d0b92b3b9259fa"
     }
   ],
   "imports": 0,
@@ -75,5 +77,9 @@
     "tag": "B49",
     "theorem": "law_execution"
   },
-  "source_table": "039a1b9698b29aaef03e6cc961763bb308e7ed21b6ff99a3a9d26950823c91ad"
+  "source_table": "039a1b9698b29aaef03e6cc961763bb308e7ed21b6ff99a3a9d26950823c91ad",
+  "provenance": {
+    "commit": "6841051fb583596aa56b5c671d104d9f3c039cc5",
+    "note": "The saved module images, counts, readback and original receipts refer to the archived sources in v0.26. Each archived_source is the original SHA-256. The source field identifies the distributed file after comment and licence edits. CI independently checks these files."
+  }
 }

@@ -1,0 +1,48 @@
+{
+  "schema": "copull-edition/2",
+  "id": "lab-m07",
+  "lean": "4.36.0",
+  "author": "Natsuki Yamaguchi",
+  "title": {
+    "de": "Erdős #878 (iii) · Primzahlpotenzen",
+    "en": "Erdős #878 (iii) · Prime powers",
+    "ja": "Erdős #878 (iii) · 素数べき"
+  },
+  "exercise": {
+    "de": "Bei 210 beträgt das Vergleichsmaximum 383, doch 125 + 128 + 189 = 442. Unterhalb von 210 gilt die Schranke.",
+    "en": "At 210 the reference maximum is 383, yet 125 + 128 + 189 = 442. The bound holds below 210.",
+    "ja": "210で比較値は383。条件を満たす125、128、189の和は442です。210より小さい範囲では上限が成り立ちます。"
+  },
+  "result": {
+    "de": "Bei 210 beträgt das Vergleichsmaximum 383, doch 125 + 128 + 189 = 442. Unterhalb von 210 gilt die Schranke.",
+    "en": "At 210 the reference maximum is 383, yet 125 + 128 + 189 = 442. The bound holds below 210.",
+    "ja": "210で比較値は383。条件を満たす125、128、189の和は442です。210より小さい範囲では上限が成り立ちます。"
+  },
+  "boundary": {
+    "de": "In Teil (iii) müssen die Kandidaten verschieden und paarweise teilerfremd sein. Jeder ihrer Primteiler teilt n.",
+    "en": "Part (iii) concerns distinct, pairwise coprime candidates whose prime divisors divide n.",
+    "ja": "相異なる互いに素な数の各素因数が n を割る、という第3問の条件を使います。"
+  },
+  "sources": [
+    {
+      "filename": "proof/B57.lean",
+      "source_sha256": "3e4ffa0800635d8fb103715baca8f725ddc931ff8c3ca60694525ea4743e0c87",
+      "signatures": [
+        {
+          "declaration": "theorem original_claim : ¬ ∀ x : Nat, ∀ n ≤ x, ∀ s : List Nat,\n    candidate n s → s.sum ≤ maximumTo f x",
+          "line": 2243,
+          "name": "PrimeLedger.original_claim",
+          "type": "¬∀ (x n : Nat),\n    n ≤ x →\n      ∀ (s : List Nat),\n        PrimePowerMaxima.candidate n s → s.sum ≤ PrimePowerMaxima.maximumTo PrimePowerMaxima.f x"
+        },
+        {
+          "declaration": "theorem before_bound (n : Nat) (low : n<210) (x : Nat) (le : n≤x)\n    (xs : List Nat) (ok : candidate n xs) : xs.sum≤maximumTo f x",
+          "line": 2161,
+          "name": "PrimeLedger.before_bound",
+          "type": "∀ (n : Nat),\n  n < 210 →\n    ∀ (x : Nat),\n      n ≤ x →\n        ∀ (xs : List Nat),\n          PrimePowerMaxima.candidate n xs → xs.sum ≤ PrimePowerMaxima.maximumTo PrimePowerMaxima.f x"
+        }
+      ],
+      "imports": 0,
+      "axioms": []
+    }
+  ]
+}

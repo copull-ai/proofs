@@ -1,0 +1,48 @@
+{
+  "schema": "copull-edition/2",
+  "id": "lab-m21",
+  "lean": "4.36.0",
+  "author": "Natsuki Yamaguchi",
+  "title": {
+    "de": "Lorenz-System · Hyperbolische Kegel",
+    "en": "Lorenz · Hyperbolic cones",
+    "ja": "ローレンツ系 · 双曲錐"
+  },
+  "exercise": {
+    "de": "Im rationalen Modell mit Standardparametern erhält ein expliziter Euler-Schritt der Weite 1/q das Ellipsoid genau für q ≥ 38.472.",
+    "en": "For the rational model at the standard parameters, one explicit Euler step of size 1/q preserves the ellipsoid exactly when q ≥ 38,472.",
+    "ja": "標準パラメーターの有理数モデルで、陽的オイラー法の1ステップ後も楕円体内に留まる条件は q ≥ 38,472。刻み幅は 1/q です。"
+  },
+  "result": {
+    "de": "Im rationalen Modell mit Standardparametern erhält ein expliziter Euler-Schritt der Weite 1/q das Ellipsoid genau für q ≥ 38.472.",
+    "en": "For the rational model at the standard parameters, one explicit Euler step of size 1/q preserves the ellipsoid exactly when q ≥ 38,472.",
+    "ja": "標準パラメーターの有理数モデルで、陽的オイラー法の1ステップ後も楕円体内に留まる条件は q ≥ 38,472。刻み幅は 1/q です。"
+  },
+  "boundary": {
+    "de": "Der frühere Kegelsatz verlangt eine Sektorbedingung für jede Matrix. Die diskrete Schwelle beweist kein Chaos in stetiger Zeit.",
+    "en": "The earlier cone theorem assumes a sector condition on each matrix. The discrete threshold does not prove continuous-time chaos.",
+    "ja": "双曲錐の積の評価は先行版で各行列に条件を課します。配布版の境界値から連続時間系のカオスは導きません。"
+  },
+  "sources": [
+    {
+      "filename": "proof/L20.lean",
+      "source_sha256": "dfa1519243d73ae06ce5135302f93a464a87cf7859ed66c3a9eb2737bd2e46c3",
+      "signatures": [
+        {
+          "declaration": "theorem threshold (q : Nat) : Preserves beta q ↔ 38472 ≤ q",
+          "line": 5994,
+          "name": "Lorenz.RationalCase.threshold",
+          "type": "∀ (q : Nat), Lorenz.Sensor.Preserves Lorenz.RationalCase.beta q ↔ 38472 ≤ q"
+        },
+        {
+          "declaration": "theorem sharp : Preserves beta 38472 ∧ ¬ Preserves beta 38471",
+          "line": 5997,
+          "name": "Lorenz.RationalCase.sharp",
+          "type": "Lorenz.Sensor.Preserves Lorenz.RationalCase.beta 38472 ∧\n  ¬Lorenz.Sensor.Preserves Lorenz.RationalCase.beta 38471"
+        }
+      ],
+      "imports": 0,
+      "axioms": []
+    }
+  ]
+}

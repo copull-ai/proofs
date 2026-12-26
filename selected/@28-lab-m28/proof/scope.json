@@ -11,13 +11,13 @@
   "level": "archival",
   "limits": "Positivity and monotone growth over the integers are not assumed. The Lean result concerns each original module. The separate C99 experiment has finite comparisons only.",
   "original_count": 1,
-  "originals": "21ffb7d9b2ea280ec6ae7687613a47cf96ad9ee5b3ae5ef532fa62735d7a255d",
+  "originals": "2f0d26e60c7b10224e080933fb62d9493b48bfd3db8bf6aae974f1022e3fa744",
   "subjects": {
     "proof/Argument.md": "3f70908fbf21c434cd270417e74fab9a9a43fc2a849bb860eb375e946853cd32",
-    "proof/C61.lean": "14347ac52507a5af875397577e820e3255f5f42441fa18a1825ef508047393e6",
-    "receipts/originals.json": "21ffb7d9b2ea280ec6ae7687613a47cf96ad9ee5b3ae5ef532fa62735d7a255d",
-    "src/kernels.c": "e8e46121f4d6d5034db2718bd4542effe403cf6febbb3da860f3de9ce4eac60d",
-    "src/oracle.c": "68f91b243a01a004fd2c3a3459c47c73585998d87c9b395dcfc874cccc99e8fc"
+    "proof/C61.lean": "9cd33a43df06dd8c993e1d31b6e6a72debc4a7c77e5a3fcdf89eb5caf5aaa21f",
+    "receipts/originals.json": "2f0d26e60c7b10224e080933fb62d9493b48bfd3db8bf6aae974f1022e3fa744",
+    "src/kernels.c": "c7ae8404a493abe32894fda0a15a75d1d68f4143cc8f85704e4b5da683d4281f",
+    "src/oracle.c": "108f39d53749e324284f74d66fec6ee2aa01e11ca0817f8166bda4969761deec"
   },
   "version": "1"
 }

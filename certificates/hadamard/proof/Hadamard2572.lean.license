@@ -1,0 +1,5 @@
+SPDX-License-Identifier: Apache-2.0
+SPDX-FileCopyrightText: 2026 Natsuki Yamaguchi <https://copull.ai>
+SPDX-FileComment: https://github.com/copull-ai/proofs
+SPDX-FileCopyrightText: 2026 K. Kumar
+SPDX-FileComment: Order 2572 from K. Kumar, New Hadamard matrices (2026), https://github.com/vatskishan03/Hadamard/tree/d885022144ba6bf4efa8315e14871a3736947527/hadamard/2572. Rows and columns reordered and data repacked as block tables.

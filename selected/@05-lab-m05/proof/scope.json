@@ -11,14 +11,14 @@
   "level": "archival",
   "limits": "Key 0 is invalid. The row bit alone does not establish validity. The Lean result concerns each original module. The separate C99 experiment has finite comparisons only.",
   "original_count": 2,
-  "originals": "db51bcefa277024421fb27ea7a0420cdc12c5eee41187718c1938006b8152637",
+  "originals": "1ff5899c179a3aab7a757cbdeb1ce5d27be30c666af9abc768a1da7e782da90d",
   "subjects": {
     "proof/Argument.md": "121d016046e5c619e9e421fc68922b515fae9c92ae206a99a2f85a8a190ce2a1",
-    "proof/C68.lean": "fbc1565b6123280bfbdaf52a17b1629acc88fc5b7d0edd8ec15261ef4928707e",
-    "proof/C69.lean": "669fa7b217da8a8669c4c3d949cb0b490283801434945e4f1bb30f0b2bcb3439",
-    "receipts/originals.json": "db51bcefa277024421fb27ea7a0420cdc12c5eee41187718c1938006b8152637",
-    "src/kernels.c": "c837f6307151cc87d02339d4db5f9c3323a51108cab2b845c75e667842730738",
-    "src/oracle.c": "e74f8fb1e8b5ad3c6bdd8d3b98ba64ed7912207db5f2279c69ba992619cbe8f0"
+    "proof/C68.lean": "720bc2b95cafb19860f15e132a87843990f0ebb0851a8370ba0b29163770cd8a",
+    "proof/C69.lean": "cc437bf83707f97565514e11653b9a182c280edab7d615036018bd9ed7c572c5",
+    "receipts/originals.json": "1ff5899c179a3aab7a757cbdeb1ce5d27be30c666af9abc768a1da7e782da90d",
+    "src/kernels.c": "0d437b3cd49b36ad789ac07aff2a6e237e696a5286133c199a3d631f0f9d894d",
+    "src/oracle.c": "962c15f7c4e38d5a7697f74af9d40931517009783fca37869c578b29f6660395"
   },
   "version": "1"
 }

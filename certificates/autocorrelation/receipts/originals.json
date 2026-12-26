@@ -1,0 +1,36 @@
+{
+  "lean": "4.36.0",
+  "basis": "Source digests and counts from the original Lean module checks. The module ledger covers all constants including generated declarations. The external count covers the dependency closure of all public theorems in the export, including dependencies from Init. The roots here are entry points for reading and additional axiom reports.",
+  "images": [
+    {
+      "name": "proof/BarnardSteinerbergerLBChecked.lean",
+      "sha256": "132fe9b2ca9c304c9b229cb931d3a8c5d28d044e94dd04245c7ccd936b13c642",
+      "bytes": 164025,
+      "lines": 2079,
+      "explicit_imports": 0,
+      "constants": 387,
+      "axioms": [],
+      "public_theorems": 96,
+      "leanchecker": "pass",
+      "nanoda_declarations": 814,
+      "roots": [
+        "BarnardSteinerbergerLBChecked.autocorrelation_certificates",
+        "BarnardSteinerbergerLBChecked.bound_exceeds_record",
+        "BarnardSteinerbergerLBChecked.shape",
+        "BarnardSteinerbergerLBChecked.toy_certificates",
+        "BarnardSteinerbergerLBChecked.toy_shape",
+        "Core.ChebBound.norm_step",
+        "Core.ChebBound.cheb_nonneg",
+        "Core.ChebBound.envelope_attained",
+        "Core.ChebBound.chebOk_two_iff",
+        "Core.ChebBound.envAcc_step",
+        "Core.ChebBound.envAcc_exact",
+        "Core.ChebBound.envOkWord_one_iff",
+        "Core.ChebBound.envSum_eq_cap",
+        "Core.ChebBound.words_cheb_nonneg",
+        "Core.AcorrCert.matched_nonneg",
+        "Core.AcorrCert.certs_nonneg"
+      ]
+    }
+  ]
+}

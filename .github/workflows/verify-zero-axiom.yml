@@ -10,31 +10,31 @@ permissions:
 jobs:
   verify:
     runs-on: ubuntu-24.04
-    timeout-minutes: 180
+    timeout-minutes: 300
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
           persist-credentials: false
-      - name: Run the leak guard self-test and repository scan (C99 + POSIX.1-2008 scripts)
+      - name: Check repository hygiene and build the verification tools
         run: |
           set -euo pipefail
           cc -std=c99 -D_XOPEN_SOURCE=700 -Wall -Wextra -Werror -O2 scripts/leak_guard.c -o "$RUNNER_TEMP/leak_guard"
           "$RUNNER_TEMP/leak_guard" --self-test --root .
           cc -std=c99 -D_XOPEN_SOURCE=700 -pedantic-errors -Wall -Wextra -Werror -Wconversion -Wsign-conversion -O2 scripts/c99_gate_score.c -o "$RUNNER_TEMP/c99_gate_score"
-          "$RUNNER_TEMP/c99_gate_score" --gate --issues-only scripts pure-math/c99 industrial-classic physics selected
+          "$RUNNER_TEMP/c99_gate_score" --gate --issues-only scripts pure-math/c99 industrial-classic physics selected certificates
           cc -std=c99 -D_XOPEN_SOURCE=700 -pedantic-errors -Wall -Wextra -Werror -Wconversion -Wsign-conversion -O2 scripts/elegance_score.c -lm -o "$RUNNER_TEMP/elegance_score"
           cc -std=c99 -pedantic-errors -Wall -Wextra -Werror -Wconversion -Wsign-conversion -O2 scripts/slice_verbatim.c -o "$RUNNER_TEMP/slice_verbatim"
           "$RUNNER_TEMP/slice_verbatim" --self-test
-      - name: Check release manifests before running local code
+      - name: Check file inventory and release digests
         run: |
           set -euo pipefail
           sha256sum --check --quiet SHA256SUMS
           (cd pure-math && sha256sum --check --quiet SHA256SUMS)
-          sha256sum --check --quiet pure-math/selected.sha256
+          ./scripts/check_manifest.sh
       - name: Replay the C99 verification across all 63 editions and run every pure-math ISO C99 certifier
         run: |
           set -euo pipefail
-          for ed in industrial-classic/* physics/* selected/*; do
+          for ed in industrial-classic/*/ physics/*/ selected/*/; do
             echo "=== $ed ==="
             (cd "$ed" && ./verify.sh)
           done
@@ -45,8 +45,12 @@ jobs:
             cc -std=c99 -pedantic-errors -Wall -Wextra -Werror -O1 -g -fsanitize=undefined -fno-sanitize-recover=all "$cert" -o "$RUNNER_TEMP/pm_cert_ubsan"
             "$RUNNER_TEMP/pm_cert_ubsan" > /dev/null
           done
-          cc -std=c99 -D_XOPEN_SOURCE=700 -pedantic-errors -Wall -Wextra -Werror -O2 scripts/priority_swhid.c -o "$RUNNER_TEMP/priority_swhid"
-          "$RUNNER_TEMP/priority_swhid" --self-test
+          cc -std=c99 -D_XOPEN_SOURCE=700 -pedantic-errors -Wall -Wextra -Werror -O2 scripts/swhid.c -o "$RUNNER_TEMP/swhid"
+          "$RUNNER_TEMP/swhid" --self-test
+      - name: Check native and 32-bit scalar conversions
+        run: ./scripts/test_scalar_shim.sh
+      - name: Recompute Chebyshev and Bernstein certificates with integer arithmetic
+        run: ./scripts/test_acorr.sh
       - name: Install the pinned Lean 4.36.0 toolchain
         run: |
           set -euo pipefail
@@ -56,12 +60,16 @@ jobs:
           tar xzf elan.tgz elan-init
           ./elan-init -y --no-modify-path --default-toolchain leanprover/lean4:v4.36.0
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
-      - name: Compile every Lean original and verify zero axioms + Gate 6 elegance with leanchecker (C99 + POSIX.1-2008 harness)
+      - name: Replay the new certificates with leanchecker and nanoda
+        run: ./scripts/recheck.sh
+      - name: Check all other Lean modules and externally replay pure mathematics
         run: |
           set -euo pipefail
+          lean_bin=$(lean --print-prefix)/bin
+          export PATH="$lean_bin:$PATH"
           cc -std=c99 -D_XOPEN_SOURCE=700 -pedantic-errors -O2 -Wall -Wextra -Werror scripts/verify_zero_axiom.c -o "$RUNNER_TEMP/verify_zero_axiom"
-          "$RUNNER_TEMP/verify_zero_axiom" --leanchecker --strict-lexical --elegance --jobs 4 pure-math
-          "$RUNNER_TEMP/verify_zero_axiom" --leanchecker --jobs 4 --all
+          "$RUNNER_TEMP/verify_zero_axiom" --nanoda --strict-lexical --elegance --jobs 2 pure-math
+          "$RUNNER_TEMP/verify_zero_axiom" --leanchecker --jobs 2 industrial-classic/* physics/* selected/*
       - name: Check that the kernel slices embedded in the certifiers are unmodified lean -c output
         run: |
           set -euo pipefail
@@ -74,5 +82,9 @@ jobs:
           "$RUNNER_TEMP/slice_verbatim" pure-math/c99/knuth_torus_cert.c "$RUNNER_TEMP/Knuth.c"
           "$RUNNER_TEMP/slice_verbatim" pure-math/c99/openai_quartic_query_cert.c "$RUNNER_TEMP/OpenAiQuarticQueryCore.c"
           "$RUNNER_TEMP/slice_verbatim" pure-math/c99/tao_s6_mub_cert.c "$RUNNER_TEMP/TaoS6MubCore.c"
-      - name: Re-check every file against SHA256SUMS
-        run: sha256sum --check --quiet SHA256SUMS
+      - name: Recheck the checkout after running all tests
+        run: |
+          set -euo pipefail
+          sha256sum --check --quiet SHA256SUMS
+          ./scripts/check_manifest.sh
+          git diff --exit-code

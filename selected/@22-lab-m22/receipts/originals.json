@@ -31,8 +31,9 @@
       "slots": [
         22
       ],
-      "source": "342ba2af5bb6c370cd0e3788e965d37f0078c56e040f8bce12b577e47e88f021",
-      "tag": "S61"
+      "source": "409519373a0f69ab064e341dfa423bbff34ba8c5fba635f2a1810739bd969017",
+      "tag": "S61",
+      "archived_source": "342ba2af5bb6c370cd0e3788e965d37f0078c56e040f8bce12b577e47e88f021"
     },
     {
       "archive_id": 2070,
@@ -61,8 +62,9 @@
       "slots": [
         22
       ],
-      "source": "c9675ad47ce005349916b161eacad48bda9b9fc3d006b98095df3ac13699f547",
-      "tag": "S62"
+      "source": "e6716e893d19c27f610cdee3b32b1f928456f1942ad5f61b7ba63a77c09e351a",
+      "tag": "S62",
+      "archived_source": "c9675ad47ce005349916b161eacad48bda9b9fc3d006b98095df3ac13699f547"
     }
   ],
   "imports": 0,
@@ -75,5 +77,9 @@
     "tag": "S61",
     "theorem": "plan_true"
   },
-  "source_table": "039a1b9698b29aaef03e6cc961763bb308e7ed21b6ff99a3a9d26950823c91ad"
+  "source_table": "039a1b9698b29aaef03e6cc961763bb308e7ed21b6ff99a3a9d26950823c91ad",
+  "provenance": {
+    "commit": "6841051fb583596aa56b5c671d104d9f3c039cc5",
+    "note": "The saved module images, counts, readback and original receipts refer to the archived sources in v0.26. Each archived_source is the original SHA-256. The source field identifies the distributed file after comment and licence edits. CI independently checks these files."
+  }
 }

@@ -1,4 +1,4 @@
-# Energy loss in a two-mode shear
+# Clipping and a weighted sum of squares
 
 Track the changes in energy and enstrophy along a single sequence of capped amplitudes.
 

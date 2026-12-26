@@ -11,13 +11,13 @@
   "level": "archival",
   "limits": "Short pulses between samples and asynchronous signals are excluded. The Lean result concerns each original module. The separate C99 experiment has finite comparisons only.",
   "original_count": 1,
-  "originals": "24d78d97aee4dd5cb8516e1e7e122a283b0c4a58384ac0cf90eb6c828281c738",
+  "originals": "c1e44651a685a46f457f9aa6d27f5606e2cbf6eeaeaaa2ba9ed2d110c6f3be84",
   "subjects": {
     "proof/Argument.md": "6f259745d334dd4470c25bdab6b72abc386f4c0598e12fccee413194e316d4d6",
-    "proof/B55.lean": "0e15fd2873b2f225c4175a39b2240f8e8102189a27c8eaf102e582e6d775af51",
-    "receipts/originals.json": "24d78d97aee4dd5cb8516e1e7e122a283b0c4a58384ac0cf90eb6c828281c738",
-    "src/kernels.c": "dac392206ebd66d2dfaaea6cc2946e212bfdd19f3054f28c41800ac47b8f70b3",
-    "src/oracle.c": "94392daf815b0318f496af9f14f7997933d21825c1353eb7f41b1f473ec6d2a7"
+    "proof/B55.lean": "63f9a277eb9735895d4274970abf3a55565f2eea2cf2b13f298272de3ed6c2d2",
+    "receipts/originals.json": "c1e44651a685a46f457f9aa6d27f5606e2cbf6eeaeaaa2ba9ed2d110c6f3be84",
+    "src/kernels.c": "1e67f5041850df96a7c7bf9ab00907dca9cb40a42b7f194b38dbf85c2e53adad",
+    "src/oracle.c": "452ffb01e4701666b15807b26287892ea5333348d37a806f118aa3f4588c923c"
   },
   "version": "1"
 }

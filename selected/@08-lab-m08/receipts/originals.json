@@ -31,8 +31,9 @@
       "slots": [
         8
       ],
-      "source": "a7efaf594ca52cea6fe5be6f80333f22b237c083280a670da846563625577b55",
-      "tag": "B58"
+      "source": "d6a7d3a33cb81f2b7e2c7d3ebcad9b671a3306df885241d8a927c4b31539580d",
+      "tag": "B58",
+      "archived_source": "a7efaf594ca52cea6fe5be6f80333f22b237c083280a670da846563625577b55"
     },
     {
       "archive_id": 2044,
@@ -63,8 +64,9 @@
       "slots": [
         8
       ],
-      "source": "c0a97bff002dcf2804273b483e0ccf4c7e4b1bfa1ee6f35b4e49c3b002cb53e9",
-      "tag": "B59"
+      "source": "28e4161c66ec550ef3ec287de9ecdd5e712fb2a2b5ae74b27abe6643e32199af",
+      "tag": "B59",
+      "archived_source": "c0a97bff002dcf2804273b483e0ccf4c7e4b1bfa1ee6f35b4e49c3b002cb53e9"
     }
   ],
   "imports": 0,
@@ -77,5 +79,9 @@
     "tag": "B58",
     "theorem": "cell_certificate"
   },
-  "source_table": "039a1b9698b29aaef03e6cc961763bb308e7ed21b6ff99a3a9d26950823c91ad"
+  "source_table": "039a1b9698b29aaef03e6cc961763bb308e7ed21b6ff99a3a9d26950823c91ad",
+  "provenance": {
+    "commit": "6841051fb583596aa56b5c671d104d9f3c039cc5",
+    "note": "The saved module images, counts, readback and original receipts refer to the archived sources in v0.26. Each archived_source is the original SHA-256. The source field identifies the distributed file after comment and licence edits. CI independently checks these files."
+  }
 }

@@ -11,14 +11,14 @@
   "level": "archival",
   "limits": "Resetting the visit bit is the caller’s responsibility. The Lean result concerns each original module. The separate C99 experiment has finite comparisons only.",
   "original_count": 2,
-  "originals": "c5784c109a68b25d350aa8b6f90f0bc906ea8ed37096992419ec3b603d351c50",
+  "originals": "3f79861c150cf959a99de36550fe5dcc95705177d4956f87123274a0cbde943f",
   "subjects": {
     "proof/Argument.md": "1b3706d3b89d19fe9f45301ffa42dd58c8c3b1b8227cecefb8c10be02cc78c94",
-    "proof/B53.lean": "f3083931083c7b2b5456766b88d0c8ec860c748f135fa0d72faa393a87ea041f",
-    "proof/B54.lean": "702135ea1cc0678e0dde0cb86bba305b54b848d9bc5c6de6c14091a782cdea62",
-    "receipts/originals.json": "c5784c109a68b25d350aa8b6f90f0bc906ea8ed37096992419ec3b603d351c50",
-    "src/kernels.c": "00cde71335e797732ed6019948b9ed8c2996b61aa68a81c36cc0dc47525d6d8d",
-    "src/oracle.c": "d4a12b5dda640ae46fdab1a660fcb7529864548ff89fdd1fcd4011631fe64090"
+    "proof/B53.lean": "a66731549b0acf4b2a4bf3eec86d029e673b35b32f95e52614bc628cba444c96",
+    "proof/B54.lean": "f1290dbd62bb9ec2eda6b397b549865462dc43f1cb81ebc601fa15b01e3a716d",
+    "receipts/originals.json": "3f79861c150cf959a99de36550fe5dcc95705177d4956f87123274a0cbde943f",
+    "src/kernels.c": "6256bdefd963cf78ee133d987d9c8e250a3e72b9357240a544cd37086553e41f",
+    "src/oracle.c": "119174ec4fe55b8f2a48dcc8074277d6d324d263db778be71de7e54b254e608f"
   },
   "version": "1"
 }

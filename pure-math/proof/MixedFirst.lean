@@ -7,8 +7,8 @@ set_option autoImplicit false
 Copyright (c) 2026 Natsuki Yamaguchi
 Canonical website: https://copull.ai
 Canonical repository: https://github.com/copull-ai/proofs
-SPDX-License-Identifier: LicenseRef-NatsukiYamaguchi-Academic-NC-1.0
-No license or right, express, implied, or by estoppel, is granted under any patent or pending patent application.
+SPDX-License-Identifier: MIT
+
 
 Finite mixed van der Waerden lower bounds W(3, k) > N.
 Each colouring is given by its sorted red list in [0, N); red 3-AP avoidance is

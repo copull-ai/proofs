@@ -2,7 +2,7 @@
 /* Copyright (c) 2026 Natsuki Yamaguchi | https://copull.ai */
 /* Repository & Zero-Axiom Lean 4.36.0 Proofs: https://github.com/copull-ai/proofs */
 /*
- * Trismegistus ISO C99 Gate & 100-Point Elegance/Safety Scorer (`c99_gate_score.c`)
+ * C99 portability and style diagnostics (`c99_gate_score.c`)
  *
  * The scorer itself is ISO C99 + POSIX.1-2008 (fork/exec, poll, dirent); the files it screens
  * are held to strict ISO C99.
@@ -280,7 +280,9 @@ static CStaticMetrics analyze_c_static(const uint8_t *raw, size_t len) {
     size_t idx;
 
     memset(&m, 0, sizeof(m));
+    /* REUSE-IgnoreStart */
     m.has_spdx = (strstr(raw_s, "SPDX-License-Identifier:") != NULL);
+    /* REUSE-IgnoreEnd */
     m.has_author = (strstr(raw_s, "Natsuki Yamaguchi") != NULL);
     m.has_url = (strstr(raw_s, "https://copull.ai") != NULL ||
                  strstr(raw_s, "https://github.com/copull-ai/proofs") != NULL);
@@ -377,16 +379,6 @@ static double clamp_d(double v, double lo, double hi) {
     if (v < lo) return lo;
     if (v > hi) return hi;
     return v;
-}
-
-static const char *c99_rank(double sc, int hard_fail) {
-    if (hard_fail) return "F   [Portability / C99 Compile Error]";
-    if (sc >= 95.0) return "SSS [Diamond C99]";
-    if (sc >= 90.0) return "SS  [Platinum C99]";
-    if (sc >= 85.0) return "S   [Trismegistus C99 Standard]";
-    if (sc >= 75.0) return "A   [Solid - Polishable]";
-    if (sc >= 60.0) return "B   [Needs C99 Hygiene]";
-    return "C   [Fragile C]";
 }
 
 static void collect_auto_c_includes(const char *dir_buf, const StrList *user_inc, StrList *out) {
@@ -514,7 +506,7 @@ static int score_one_c_file(const char *path, const StrList *user_inc, const Str
     if (!quiet_ok || !port_ok || total < 90.0) {
         printf("------------------------------------------------------------------------\n");
         printf("C99_SCORE %5.1f / 100.0  %s  %s (%zu lines%s)\n",
-               total, c99_rank(total, !port_ok), path, sm.lines,
+               total, port_ok ? "compiled" : "compile failed", path, sm.lines,
                sm.is_external_sdk ? ", external-SDK" : "");
         printf("  [P1] De-Fortified Portability : %4.1f / 30.0 | [P2] Zero Narrow/Sign Warn : %4.1f / 25.0 (warns=%zu)\n",
                p1, p2, conv_warns);
@@ -578,7 +570,7 @@ int main(int argc, char **argv) {
     StrList user_inc = {NULL, 0u, 0u};
     StrList user_defs = {NULL, 0u, 0u};
     int i, rc = 0;
-    size_t k, diamond_cnt = 0u, fail_cnt = 0u;
+    size_t k, fail_cnt = 0u;
     double sum = 0.0;
 
     for (i = 1; i < argc; ++i) {
@@ -605,12 +597,11 @@ int main(int argc, char **argv) {
             rc = 1;
             fail_cnt++;
         }
-        if (sc >= 95.0) diamond_cnt++;
         sum += sc;
     }
     printf("========================================================================\n");
-    printf("C99 COHORT SUMMARY: Avg %.1f / 100.0 across %zu files (SSS Diamond: %zu, Gate-Fail: %zu)\n",
-           sum / (double)targets.len, targets.len, diamond_cnt, fail_cnt);
+    printf("C99 checks: mean %.1f / 100.0 across %zu files, %zu failures\n",
+           sum / (double)targets.len, targets.len, fail_cnt);
     sl_free(&targets);
     sl_free(&user_inc);
     sl_free(&user_defs);

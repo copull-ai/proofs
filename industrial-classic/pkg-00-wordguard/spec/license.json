@@ -1,28 +1,5 @@
 {
   "attribution": "keep-copyright-and-permission-notice",
-  "box": {
-    "de": [
-      "Erlaubt: Einbau in kommerzielle Produkte, Serienauslieferung, Änderung, Weitergabe und wissenschaftliche Nutzung, unentgeltlich.",
-      "Bedingung: Urheberrechtsvermerk und Erlaubnistext bleiben bei jeder Kopie erhalten.",
-      "Keine Pflicht: keine Offenlegung eigenen Quelltexts (kein Copyleft). Es ist kein Code der GPL-Familie enthalten.",
-      "MIT gilt für dieses Beispiel. Es werden weder Rechte an anderen Produkten noch gesonderte Patentlizenzen erteilt, auch nicht für angemeldete Erfindungen. Rechte Dritter können bestehen.",
-      "Gewähr: keine (AS IS). Eignungsprüfung und Zulassung für das Zielgerät liegen beim Nutzer."
-    ],
-    "en": [
-      "Permitted: embedding in commercial products, series shipment, modification, redistribution and academic use, free of charge.",
-      "Condition: keep the copyright notice and this permission notice with every copy.",
-      "No obligation: no duty to publish source code (no copyleft). No GPL-family code is included.",
-      "MIT covers this sample only. No rights to other products or separate patent licences, including for pending applications, are granted. Third-party rights have not been cleared.",
-      "Warranty: none (AS IS). Assessing fitness and certification for the target device is the user's responsibility."
-    ],
-    "ja": [
-      "許可：商用製品への組込み、量産出荷、改変、再配布、学術利用を無償で許可します。",
-      "条件：著作権表示とこの許諾文を複製物に残してください。",
-      "義務なし：ソース公開の義務（コピーレフト）はありません。GPL 系のコードを含みません。",
-      "MIT の対象はこのサンプルです。他製品には及びません。出願中の発明を含め、別途の特許実施許諾は行いません。第三者の権利に関する保証はありません。",
-      "保証：無保証（AS IS）です。対象機器での適合性の評価と認証は利用者の責任です。"
-    ]
-  },
   "copyleft": false,
   "grants": {
     "academic_use": "free",
@@ -32,13 +9,13 @@
     "redistribution": "free-with-notice"
   },
   "header": [
-    "SPDX-License-Identifier: MIT",
+    "MIT License",
     "Copyright (c) 2026 Natsuki Yamaguchi"
   ],
   "holder": "Natsuki Yamaguchi",
   "homepage": "https://copull.ai",
   "id": "pkg-00-wordguard",
-  "licence_class": "classic",
+  "licence_class": "open-source",
   "originals": [
     {
       "copyright": [
@@ -48,16 +25,12 @@
       "spdx": "MIT"
     }
   ],
-  "patent": {
-    "basis": "classical-methods",
-    "grant": "no-patent-clause"
-  },
   "release": "final",
   "repository": "https://github.com/copull-ai/proofs",
   "royalty": "none",
   "schema": "trism-license/1",
   "shelves": [
-    "industrial_classic"
+    "industrial-classic"
   ],
   "sidecars": [
     "proof/WordGuard.lean.license"

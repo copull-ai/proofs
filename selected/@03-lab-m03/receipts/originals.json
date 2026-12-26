@@ -30,8 +30,9 @@
       "slots": [
         3
       ],
-      "source": "f3083931083c7b2b5456766b88d0c8ec860c748f135fa0d72faa393a87ea041f",
-      "tag": "B53"
+      "source": "a66731549b0acf4b2a4bf3eec86d029e673b35b32f95e52614bc628cba444c96",
+      "tag": "B53",
+      "archived_source": "f3083931083c7b2b5456766b88d0c8ec860c748f135fa0d72faa393a87ea041f"
     },
     {
       "archive_id": 2039,
@@ -60,8 +61,9 @@
       "slots": [
         3
       ],
-      "source": "702135ea1cc0678e0dde0cb86bba305b54b848d9bc5c6de6c14091a782cdea62",
-      "tag": "B54"
+      "source": "f1290dbd62bb9ec2eda6b397b549865462dc43f1cb81ebc601fa15b01e3a716d",
+      "tag": "B54",
+      "archived_source": "702135ea1cc0678e0dde0cb86bba305b54b848d9bc5c6de6c14091a782cdea62"
     }
   ],
   "imports": 0,
@@ -74,5 +76,9 @@
     "tag": "B53",
     "theorem": "board_actuation"
   },
-  "source_table": "039a1b9698b29aaef03e6cc961763bb308e7ed21b6ff99a3a9d26950823c91ad"
+  "source_table": "039a1b9698b29aaef03e6cc961763bb308e7ed21b6ff99a3a9d26950823c91ad",
+  "provenance": {
+    "commit": "6841051fb583596aa56b5c671d104d9f3c039cc5",
+    "note": "The saved module images, counts, readback and original receipts refer to the archived sources in v0.26. Each archived_source is the original SHA-256. The source field identifies the distributed file after comment and licence edits. CI independently checks these files."
+  }
 }

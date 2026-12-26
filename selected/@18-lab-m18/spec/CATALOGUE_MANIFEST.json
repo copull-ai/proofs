@@ -1,0 +1,60 @@
+{
+  "schema": "copull-edition/2",
+  "id": "lab-m18",
+  "lean": "4.36.0",
+  "author": "Natsuki Yamaguchi",
+  "title": {
+    "en": "Positive radius and contact codes",
+    "de": "Positiver Radius und Kontaktcodes",
+    "ja": "正の半径と接触符号"
+  },
+  "exercise": {
+    "en": "Check equality at positive radius and distinguish the contact code 1 from other markers.",
+    "de": "Gleichheit bei positivem Radius prüfen und den Kontaktcode 1 erkennen.",
+    "ja": "正の半径での一致と、接触を表す符号1を検査します。"
+  },
+  "result": {
+    "de": "Ganzzahlige Koordinaten bestätigen 12 Nachbarn in drei und 24 in vier Dimensionen. Innerhalb der Schalen berühren sich 24 beziehungsweise 96 Paare.",
+    "en": "Integer coordinates certify shells of 12 neighbours in three dimensions and 24 in four. Contacts within the shells number 24 and 96 respectively.",
+    "ja": "同じ半径で中心に接する球を、3次元で12個、4次元で24個置けることを整数座標で検査。周りの球どうしが接する組はそれぞれ24組、96組です。"
+  },
+  "boundary": {
+    "de": "Die Ausgabe prüft Anordnungen und Abstände. Die oberen Schranken gehören zur Vorarbeit mit Ring- und Ordnungsannahmen.",
+    "en": "The download certifies configurations and distances. The upper bounds belong to an earlier development under ring and order assumptions.",
+    "ja": "配布版は配置の実現と距離検査を扱います。上界は別の先行原本で、順序と環の仮定を伴います。"
+  },
+  "sources": [
+    {
+      "filename": "proof/S59.lean",
+      "source_sha256": "ac69234e1734e4eaa8a2352bf93edefc37212dcd8eb76344ab66a27afe199cf5",
+      "signatures": [
+        {
+          "declaration": "theorem cubic_shell_integer : RawConfiguration 3 12 2 (unpackCloud (roots 1))",
+          "line": 2150,
+          "name": "ShellMeter.cubic_shell_integer",
+          "type": "ShellMeter.RawConfiguration 3 12 2 (ShellMeter.unpackCloud (ShellMeter.roots 1))"
+        },
+        {
+          "declaration": "theorem four_shell_integer : RawConfiguration 4 24 2 (unpackCloud (roots 1))",
+          "line": 2153,
+          "name": "ShellMeter.four_shell_integer",
+          "type": "ShellMeter.RawConfiguration 4 24 2 (ShellMeter.unpackCloud (ShellMeter.roots 1))"
+        },
+        {
+          "declaration": "theorem cubic_count : contacts 2 (roots 1) 3 12=24",
+          "line": 2147,
+          "name": "ShellMeter.cubic_count",
+          "type": "ShellMeter.contacts 2 (ShellMeter.roots 1) 3 12 = 24"
+        },
+        {
+          "declaration": "theorem four_count : contacts 2 (roots 1) 4 24=96",
+          "line": 2148,
+          "name": "ShellMeter.four_count",
+          "type": "ShellMeter.contacts 2 (ShellMeter.roots 1) 4 24 = 96"
+        }
+      ],
+      "imports": 0,
+      "axioms": []
+    }
+  ]
+}

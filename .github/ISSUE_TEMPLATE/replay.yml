@@ -1,0 +1,23 @@
+# SPDX-License-Identifier: MIT
+name: "Certificate or implementation"
+description: "Report a reproducible issue with a certificate, checker, or example."
+body:
+  - type: input
+    id: revision
+    attributes:
+      label: Commit and file
+      description: Include a link to the relevant declaration or function if possible.
+    validations:
+      required: true
+  - type: textarea
+    id: question
+    attributes:
+      label: Question or observation
+      description: Describe the specific claim, expected result and what you observed.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Reproduction steps
+      description: Include any commands, tool versions and short output excerpts. Remove private paths and credentials.

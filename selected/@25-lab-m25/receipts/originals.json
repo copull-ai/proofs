@@ -30,8 +30,9 @@
       "slots": [
         25
       ],
-      "source": "f1a96d5753f769702c65d3389e310f40da48172cf13a35badd5cbfae8fc3dc22",
-      "tag": "C65"
+      "source": "61fda73ce2a6fd9be8776fc12855d85400416f2f2cedf731abbbf3078f0ca436",
+      "tag": "C65",
+      "archived_source": "f1a96d5753f769702c65d3389e310f40da48172cf13a35badd5cbfae8fc3dc22"
     }
   ],
   "imports": 0,
@@ -44,5 +45,9 @@
     "tag": "C65",
     "theorem": "invoices_iff"
   },
-  "source_table": "039a1b9698b29aaef03e6cc961763bb308e7ed21b6ff99a3a9d26950823c91ad"
+  "source_table": "039a1b9698b29aaef03e6cc961763bb308e7ed21b6ff99a3a9d26950823c91ad",
+  "provenance": {
+    "commit": "6841051fb583596aa56b5c671d104d9f3c039cc5",
+    "note": "The saved module images, counts, readback and original receipts refer to the archived sources in v0.26. Each archived_source is the original SHA-256. The source field identifies the distributed file after comment and licence edits. CI independently checks these files."
+  }
 }

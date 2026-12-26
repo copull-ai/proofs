@@ -1,0 +1,42 @@
+{
+  "schema": "copull-edition/2",
+  "id": "lab-m16",
+  "lean": "4.36.0",
+  "author": "Natsuki Yamaguchi",
+  "title": {
+    "en": "Recovering the high bit after doubling",
+    "de": "Das verlorene Bit beim Verdoppeln",
+    "ja": "倍増で失う一ビット"
+  },
+  "exercise": {
+    "en": "A word is reconstructed from its double modulo 2^64 and the discarded bit.",
+    "de": "Das doppelte Wort modulo 2^64 und das verlorene Bit bestimmen den Eingang.",
+    "ja": "倍増した下位64ビットと失った1ビットから入力を復元します。"
+  },
+  "result": {
+    "de": "Für einen ruhenden und fünf laufende Teilnehmer entspricht die Existenz einer passenden rationalen Zeit einer endlichen Prüfung von Zahlenpaaren.",
+    "en": "For one stationary and five moving runners, existence of a suitable rational time is equivalent to a finite test of integer pairs.",
+    "ja": "静止した1人と動く5人について、距離条件を同時に満たす有理時刻の存在を、有限個の整数の組を調べる問題に置き換えます。"
+  },
+  "boundary": {
+    "de": "Die Ausgabe liefert eine Äquivalenz für 64-Bit-Geschwindigkeiten. Der Vorgänger beweist die Existenz für beliebige positive ganzzahlige Geschwindigkeiten.",
+    "en": "The download gives an equivalence for 64-bit speeds. Existence for arbitrary positive integer speeds is a separate result of the predecessor.",
+    "ja": "配布版は64ビット速度での必要十分条件です。任意の正整数速度での存在は先行版の別定理です。"
+  },
+  "sources": [
+    {
+      "filename": "proof/S58.lean",
+      "source_sha256": "70da45ef8333b69d6f1ca9ef4462461ee404fb6f3e5fd55735ca30776555d924",
+      "signatures": [
+        {
+          "declaration": "theorem race_six (u x y z w : U) :\n    lonely 6 [u.toNat,x.toNat,y.toNat,z.toNat,w.toNat] ↔ Found 6 [u,x,y,z,w]",
+          "line": 1593,
+          "name": "RaceClock.race_six",
+          "type": "∀ (u x y z w : RaceClock.U),\n  ClockFacts.LonelyRunner.lonely 6\n      [UInt64.toNat u, UInt64.toNat x, UInt64.toNat y, UInt64.toNat z, UInt64.toNat w] ↔\n    RaceClock.Found 6 [u, x, y, z, w]"
+        }
+      ],
+      "imports": 0,
+      "axioms": []
+    }
+  ]
+}

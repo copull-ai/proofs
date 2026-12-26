@@ -7,8 +7,8 @@ set_option autoImplicit false
 Copyright (c) 2026 Natsuki Yamaguchi
 Canonical website: https://copull.ai
 Canonical repository: https://github.com/copull-ai/proofs
-SPDX-License-Identifier: LicenseRef-NatsukiYamaguchi-Academic-NC-1.0
-No license or right, express, implied, or by estoppel, is granted under any patent or pending patent application.
+SPDX-License-Identifier: MIT
+
 
 # Exact Van der Waerden Numbers `W(3, 3..5)` & Lower Bounds for `W(3, 7..10)` (`GreensOpenProblems/14`)
 

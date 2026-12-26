@@ -11,13 +11,13 @@
   "level": "archival",
   "limits": "One bit cannot reconstruct the hit time or count. The Lean result concerns each original module. The separate C99 experiment has finite comparisons only.",
   "original_count": 1,
-  "originals": "c0dd49ffc4ab3da4fff9aa285258b1f8932af5396635daeac55c92952bac68d2",
+  "originals": "cd44cd6850812c0a2d66f9704868708fc610001965b73d8817ec50d390b2147e",
   "subjects": {
     "proof/Argument.md": "17217c16e44221ce6097bd58b2f393b37cf80651e6e5340522a33acc1f0d43cd",
-    "proof/C65.lean": "f1a96d5753f769702c65d3389e310f40da48172cf13a35badd5cbfae8fc3dc22",
-    "receipts/originals.json": "c0dd49ffc4ab3da4fff9aa285258b1f8932af5396635daeac55c92952bac68d2",
-    "src/kernels.c": "f095cc44dbf696324ce33febd0b8b24f7619326bad88ba13083c3a8071da0b9a",
-    "src/oracle.c": "6216c6cb236a169f9b21696c67c5fb758ab821bb37edd39f475167cc527f2d66"
+    "proof/C65.lean": "61fda73ce2a6fd9be8776fc12855d85400416f2f2cedf731abbbf3078f0ca436",
+    "receipts/originals.json": "cd44cd6850812c0a2d66f9704868708fc610001965b73d8817ec50d390b2147e",
+    "src/kernels.c": "c65f47ba1cf0b8f579081b2875847184e7cdf1448202b22ec8cebf8c7bdc7f2e",
+    "src/oracle.c": "7cd5803fb5d1e8a4de831d642eba1c03c6fa16a47b02b77c6f397f09422c6447"
   },
   "version": "1"
 }

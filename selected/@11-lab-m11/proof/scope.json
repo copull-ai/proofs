@@ -11,13 +11,13 @@
   "level": "archival",
   "limits": "Wrapping an intermediate to one word first can change the result. The Lean result concerns each original module. The separate C99 experiment has finite comparisons only.",
   "original_count": 1,
-  "originals": "ba2997140166d72ace893dd5d711dcd3205f02f7979529927e6043585528e990",
+  "originals": "98dde582f275aa1dce7b9183d585d2931491bfdd6c049b957f611ad35c8fb608",
   "subjects": {
     "proof/Argument.md": "b2de327087980d8ed4c153a1e7db1e8fdf51ee8c39ed634c8f37098ad20fc1d4",
-    "proof/B52.lean": "6508d12c5096e3314be572555fa057bdb5f5e19a4e52fdfa199d9734b2f58798",
-    "receipts/originals.json": "ba2997140166d72ace893dd5d711dcd3205f02f7979529927e6043585528e990",
-    "src/kernels.c": "9c0a83b7cfc53d9d91e1de2507e39aee2a1b5801d0e4b05c566cd9b4f52523a4",
-    "src/oracle.c": "1234939ee81b7b625b530f1de237d5492369770958148d8cb1a63da8f2a8aaa6"
+    "proof/B52.lean": "5e2ea6e1718cd5900b8c02bdcab6b720c3dbf4b777e772de34edf3f5c07634c4",
+    "receipts/originals.json": "98dde582f275aa1dce7b9183d585d2931491bfdd6c049b957f611ad35c8fb608",
+    "src/kernels.c": "2f4809aa6c39937b0a1b9b5b6bf5b86ecded5102a63eca0728c28e87494b1950",
+    "src/oracle.c": "67e072cbb833b8e7f123f3cefb6cde4b768d57f8c8fdeec909f4d7b2edd257d8"
   },
   "version": "1"
 }

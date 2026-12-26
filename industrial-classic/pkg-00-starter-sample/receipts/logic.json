@@ -80,7 +80,7 @@
     ],
     "rows": 1832
   },
-  "solver": "S23",
+  "solver": "local CDCL SAT solver",
   "sources": {
     "src/c99/word.c": "e2994f716c0e8426dffc83a782c08123c2d29fcf0fe7e4995c62582cc7627fc8",
     "src/rtl/word.v": "39c5e8a5abb37cb69c1689619d505accd7dcbbba7b5d5c6df9f5a1973a4ff2d4"

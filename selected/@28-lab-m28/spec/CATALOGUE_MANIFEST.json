@@ -1,0 +1,48 @@
+{
+  "schema": "copull-edition/2",
+  "id": "lab-m28",
+  "lean": "4.36.0",
+  "author": "Natsuki Yamaguchi",
+  "title": {
+    "de": "IMO 1988 · P6",
+    "en": "IMO 1988 · P6",
+    "ja": "IMO 1988 · P6"
+  },
+  "exercise": {
+    "de": "Teilt ab+1 die Summe a²+b² für positive ganze a und b, ist der Quotient eine Quadratzahl. Der Vieta-Abstieg verkleinert die Lösung.",
+    "en": "If ab+1 divides a²+b² for positive integers a and b, the quotient is a square. Vieta jumping replaces a solution by a smaller one.",
+    "ja": "正の整数 a, b に対して ab＋1 が a²＋b² を割り切れば、商は平方数です。別の解に移るたびに値を小さくする降下法で示します。"
+  },
+  "result": {
+    "de": "Teilt ab+1 die Summe a²+b² für positive ganze a und b, ist der Quotient eine Quadratzahl. Der Vieta-Abstieg verkleinert die Lösung.",
+    "en": "If ab+1 divides a²+b² for positive integers a and b, the quotient is a square. Vieta jumping replaces a solution by a smaller one.",
+    "ja": "正の整数 a, b に対して ab＋1 が a²＋b² を割り切れば、商は平方数です。別の解に移るたびに値を小さくする降下法で示します。"
+  },
+  "boundary": {
+    "de": "Die Charakterisierung der Eingaben mit Halt bei Schritt 33 bezieht sich allein auf die 64-Bit-Maschine.",
+    "en": "The characterization of inputs halting at 33 steps applies to the 64-bit machine only.",
+    "ja": "33段で止まる入力の特徴付けは64ビット版に固有で、一般の整数に対する回数制限ではありません。"
+  },
+  "sources": [
+    {
+      "filename": "proof/C61.lean",
+      "source_sha256": "9cd33a43df06dd8c993e1d31b6e6a72debc4a7c77e5a3fcdf89eb5caf5aaa21f",
+      "signatures": [
+        {
+          "declaration": "theorem imo1988p6 (a b : Nat) (_ha : 0<a) (_hb : 0<b)\n    (divides : a*b+1 ∣ a^2+b^2) : ∃ t, (a^2+b^2)/(a*b+1)=t^2",
+          "line": 1029,
+          "name": "VietaJumping.imo1988p6",
+          "type": "∀ (a b : Nat), 0 < a → 0 < b → a * b + 1 ∣ a ^ 2 + b ^ 2 → ∃ t, (a ^ 2 + b ^ 2) / (a * b + 1) = t ^ 2"
+        },
+        {
+          "declaration": "theorem word_maximum (k a b : UInt64) :\n    (∃ t, Halt k (a,b) 33 t) ↔\n      k.toNat=4 ∧ decodePair (a,b)=(4322235651404355330,16130803053326616712)",
+          "line": 2462,
+          "name": "VietaEngine.word_maximum",
+          "type": "∀ (k a b : UInt64),\n  (∃ t, VietaEngine.Halt k (a, b) 33 t) ↔\n    k.toNat = 4 ∧ VietaEngine.decodePair (a, b) = (4322235651404355330, 16130803053326616712)"
+        }
+      ],
+      "imports": 0,
+      "axioms": []
+    }
+  ]
+}

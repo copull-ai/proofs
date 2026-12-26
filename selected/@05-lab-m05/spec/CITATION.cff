@@ -1,23 +1,11 @@
 cff-version: 1.2.0
 type: software
-message: "Please cite the statement, source digest and version used in your work."
-title: "Erdős #674 · xˣ yʸ = zᶻ · An infinite family of self-power identities"
-version: "1.2.0"
+message: "Cite the theorem name and source digest listed in spec/CATALOGUE_MANIFEST.json."
+title: "Erdős #674 · xˣ yʸ = zᶻ"
+version: "0.27"
+license: MIT
 authors:
   - family-names: "Yamaguchi"
     given-names: "Natsuki"
-identifiers:
-  - type: other
-    value: "swh:1:cnt:e36d73c8ce3664b1680d8c181c3a74aad808f1e1"
-    description: "proof/C68.lean content identifier"
-  - type: other
-    value: "swh:1:cnt:54e1900c67500cf8771656e9719bc249fcdfbad6"
-    description: "proof/C69.lean content identifier"
-abstract: "PRIORITY & PROVENANCE SEAL\nGoogle DeepMind · Formal Conjectures\nTier III / Benchmark studies\nFor every bound there is an integer solution of xˣ yʸ = zᶻ with all three entries above it and y < x < z.\nThe classification concerns the nontrivial branch with z² = 4xy.\nTiers describe the mathematics. World priority, current open status and external library coverage have not been established.\nLean 4.36.0 / axioms = [] / 0 imports\nUTC is the local receipt file’s modification time. The old receipt contains no export hash. The digest comes from a separate saved module of the same source, read later. No external timestamp or deposit is asserted.\nproof/C68.lean\nSHA-256 fbc1565b6123280bfbdaf52a17b1629acc88fc5b7d0edd8ec15261ef4928707e\nswh:1:cnt:e36d73c8ce3664b1680d8c181c3a74aad808f1e1\nReceipt 2026-12-13T17:07:49.603475Z / SHA-256 9bf3581209cd22e316427632c73de1ad4cd3f7504233791383decd9710a660f0\nHistoric export.ndjson SHA-256 unavailable\nReference image SHA-256 df7806cf00cd77e2958f0d5f821fcdb5ca070d780b77d169c5c0dbc85a9380fe\nReadback image SHA-256 ce48d3e728ea927492f3e3b2803b9a73731c8b7cacdcfb4f6c55baabf5e9e63c\nSaved-image readback 2026-12-22T06:32:28.362372Z / export.ndjson SHA-256 329af98d1f7a476b6ac0aea562e7adefad987f6f3c91985f243ef6ab39498420\nPowerArc.beyond\ntheorem beyond (u : Nat) :\n    ∃ k,Valid (first k) (second k) (goal k) ∧ u<second k ∧ second k<first k ∧ first k<goal k\nproof/C69.lean\nSHA-256 669fa7b217da8a8669c4c3d949cb0b490283801434945e4f1bb30f0b2bcb3439\nswh:1:cnt:54e1900c67500cf8771656e9719bc249fcdfbad6\nReceipt 2026-12-13T17:35:37.504707Z / SHA-256 238f7b7bd6fb6465c57fac1b4c46901ebdc32d075f0afaee810796aa63a28e1d\nHistoric export.ndjson SHA-256 unavailable\nReference image SHA-256 9b1789923c47b872efb3699f8282bb24c61f8a75ae0b183d16b5140e0610f202\nReadback image SHA-256 703493b9ba94e3bad0d8d241fbfe6a35e4a1f5f979ca9e977c64b417d441bf44\nSaved-image readback 2026-12-22T06:32:29.245364Z / export.ndjson SHA-256 0aed317999445f136e237db84a9c017e54684df2c5cb23cb026cd25716d982a2\nPowerClassification.strictIff\ntheorem strictIff (x y z : Nat) : Strict x y z ↔ ∃ k,2≤k ∧ Either k x y z"
-keywords:
-  - "Lean 4.36.0"
-  - "formal proof"
-  - "axioms = []"
-  - "lab-m05"
 url: "https://copull.ai"
 repository-code: "https://github.com/copull-ai/proofs"

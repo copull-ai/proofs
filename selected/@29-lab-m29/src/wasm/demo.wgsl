@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: LicenseRef-NatsukiYamaguchi-Academic-NC-1.0
+// SPDX-License-Identifier: MIT
 // Copyright (c) 2026 Natsuki Yamaguchi
 fn word(i: u32) -> u32 {
     let x = i & 255u;

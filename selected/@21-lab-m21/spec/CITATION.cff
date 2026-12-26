@@ -1,20 +1,11 @@
 cff-version: 1.2.0
 type: software
-message: "Please cite the statement, source digest and version used in your work."
-title: "Lorenz · Hyperbolic cones · A sharp step size for a Lorenz ellipsoid"
-version: "1.2.0"
+message: "Cite the theorem name and source digest listed in spec/CATALOGUE_MANIFEST.json."
+title: "Lorenz · Hyperbolic cones"
+version: "0.27"
+license: MIT
 authors:
   - family-names: "Yamaguchi"
     given-names: "Natsuki"
-identifiers:
-  - type: other
-    value: "swh:1:cnt:f141e09d6ed1194b42daf68b4d2fd4a1ff550048"
-    description: "proof/L20.lean content identifier"
-abstract: "PRIORITY & PROVENANCE SEAL\nLorenz system · Discrete dynamics\nTier II / Major theorem developments\nFor the rational model at the standard parameters, one explicit Euler step of size 1/q preserves the ellipsoid exactly when q ≥ 38,472.\nThe earlier cone theorem assumes a sector condition on each matrix. The discrete threshold does not prove continuous-time chaos.\nTiers describe the mathematics. World priority, current open status and external library coverage have not been established.\nLean 4.36.0 / axioms = [] / 0 imports\nUTC is the local receipt file’s modification time. The old receipt contains no export hash. The digest comes from a separate saved module of the same source, read later. No external timestamp or deposit is asserted.\nproof/L20.lean\nSHA-256 dfa1519243d73ae06ce5135302f93a464a87cf7859ed66c3a9eb2737bd2e46c3\nswh:1:cnt:f141e09d6ed1194b42daf68b4d2fd4a1ff550048\nReceipt 2026-12-13T12:49:05.347746Z / SHA-256 51279566cdc979cf4a8ed75c56778c1d5eb1e3bf134472cedcd7c0b1938d23d5\nHistoric export.ndjson SHA-256 unavailable\nReference image SHA-256 dacf09fbec79c10e6cf1801a2e00253fb5dfa763a0b7b812821568c0b45fb78e\nReadback image SHA-256 23c55dd1a2e43eb5d5a9436cef421ba49e3a857b7495c8a8a520141f467550df\nSaved-image readback 2026-12-22T06:32:30.309355Z / export.ndjson SHA-256 16f4fccc701e6e100df337d7b3cb849cd6d61fdf0bdb6fe9048985100c2baa3c\nLorenz.RationalCase.threshold\ntheorem threshold (q : Nat) : Preserves beta q ↔ 38472 ≤ q\nLorenz.RationalCase.sharp\ntheorem sharp : Preserves beta 38472 ∧ ¬ Preserves beta 38471"
-keywords:
-  - "Lean 4.36.0"
-  - "formal proof"
-  - "axioms = []"
-  - "lab-m21"
 url: "https://copull.ai"
 repository-code: "https://github.com/copull-ai/proofs"

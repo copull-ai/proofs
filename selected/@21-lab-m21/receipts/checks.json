@@ -6,9 +6,9 @@
       "basis": {
         "receipts/experiment.json": "3e399a1d826ddb6a4233e8e8479f2309ad4b5dea353d7c33c52ce68f820d4174",
         "src/api.json": "d231cba5e61ae84df3d0b16d1380bf64672e75e8fb1689d3da0ef81e2cc73e83",
-        "src/kernels.c": "849ed4a1260fd872cc0e42df814b50a1f67004fceee4d3b6c7e7b130bbec954c",
-        "src/oracle.c": "6e610356f30bc7a07df0ad7023f82ca7848573d6f7e7dd872c9a8d06a79a488c",
-        "src/test.c": "69694953d11f170ebadd63aa396d3dc76383756fd464f74e148bd1f4fd83d111"
+        "src/kernels.c": "2e9dc58e2a74f51ca23a48dd926e4772babf00eeeae1e24dbf501b090f300f47",
+        "src/oracle.c": "124228d79f757d5fcb6593e37621570a16b4de99c331974b7f78aa305a6520c1",
+        "src/test.c": "a4d723708ea92c4c443043310ff60fb7e03a94d816322bea3a04b12993d36032"
       },
       "cases": 2184,
       "id": "experiment",
@@ -19,20 +19,20 @@
       "accepted": true,
       "basis": {
         "proof/L20.lean": "dfa1519243d73ae06ce5135302f93a464a87cf7859ed66c3a9eb2737bd2e46c3",
-        "receipts/originals.json": "d25f45bf13b2711f7c8c1114f9de06ea7828a9550c8cae25db2d059ceb35a868"
+        "receipts/originals.json": "70127141e329a926490a2c6a6a927fe294ebb0772445716a3c57b0036e4b71be"
       },
       "cases": 1156,
       "id": "image-readback",
       "kind": "formal",
-      "scope": "Lean 4.36.0 Readback of both saved images per original source. No declaration depends on an axiom. Counted once per source. No renewed gate or universal C equivalence."
+      "scope": "Historical Lean 4.36.0 counts for the archived source images in v0.26, before editorial changes. CI separately audits the distributed sources."
     },
     {
       "accepted": true,
       "basis": {
-        "proof/scope.json": "9e231b80ce08aeac73edbe5fbab730ba5385f3286e12b8f2eacf1b1b6702b234",
+        "proof/scope.json": "5725529ee41d2dce0b609e746dd7e81a7708038dd00568b250f6a3f8ef3d9243",
         "receipts/observations.json": "c38506bde39e1e599ee75365da3da84e3a68971562f3797dcaf97dc38977ff77",
-        "src/kernels.c": "849ed4a1260fd872cc0e42df814b50a1f67004fceee4d3b6c7e7b130bbec954c",
-        "src/oracle.c": "6e610356f30bc7a07df0ad7023f82ca7848573d6f7e7dd872c9a8d06a79a488c"
+        "src/kernels.c": "2e9dc58e2a74f51ca23a48dd926e4772babf00eeeae1e24dbf501b090f300f47",
+        "src/oracle.c": "124228d79f757d5fcb6593e37621570a16b4de99c331974b7f78aa305a6520c1"
       },
       "cases": 11102,
       "id": "reference",
@@ -44,7 +44,7 @@
       "basis": {
         "receipts/measure.json": "93f27ff5bb68ecc17eb9e0018691431b1b384d5358f5aac18a2c5712a2ec78a6",
         "receipts/observations.json": "c38506bde39e1e599ee75365da3da84e3a68971562f3797dcaf97dc38977ff77",
-        "src/kernels.c": "849ed4a1260fd872cc0e42df814b50a1f67004fceee4d3b6c7e7b130bbec954c"
+        "src/kernels.c": "2e9dc58e2a74f51ca23a48dd926e4772babf00eeeae1e24dbf501b090f300f47"
       },
       "cases": 4,
       "id": "compiler",
@@ -52,5 +52,16 @@
       "scope": "Freestanding links on x86-64 at -O0, -Os, -O2 and -O3. The host tests also use ASan and UBSan."
     }
   ],
-  "schema": "trism-checks/1"
+  "schema": "trism-checks/1",
+  "provenance": {
+    "commit": "6841051fb583596aa56b5c671d104d9f3c039cc5",
+    "note": "The observations are historical. The basis hashes identify the corresponding files here. Below are the original digests for files changed since the observations. This revision separately replays the C99 checks in verify.sh.",
+    "original_digests": {
+      "src/kernels.c": "849ed4a1260fd872cc0e42df814b50a1f67004fceee4d3b6c7e7b130bbec954c",
+      "src/oracle.c": "6e610356f30bc7a07df0ad7023f82ca7848573d6f7e7dd872c9a8d06a79a488c",
+      "src/test.c": "69694953d11f170ebadd63aa396d3dc76383756fd464f74e148bd1f4fd83d111",
+      "receipts/originals.json": "d25f45bf13b2711f7c8c1114f9de06ea7828a9550c8cae25db2d059ceb35a868",
+      "proof/scope.json": "9e231b80ce08aeac73edbe5fbab730ba5385f3286e12b8f2eacf1b1b6702b234"
+    }
+  }
 }

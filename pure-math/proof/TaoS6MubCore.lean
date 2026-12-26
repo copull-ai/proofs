@@ -4,10 +4,10 @@ set_option genCtorIdx false
 set_option autoImplicit false
 
 /-!
-SPDX-License-Identifier: LicenseRef-NatsukiYamaguchi-Academic-NC-1.0
+SPDX-License-Identifier: MIT
 Copyright (c) 2026 Natsuki Yamaguchi | https://copull.ai
 Repository & Zero-Axiom Lean 4.36.0 Proofs: https://github.com/copull-ai/proofs
-No license or right, express, implied, or by estoppel, is granted under any patent or pending patent application.
+
 
 # Tao S_6 MUB-6 Full Algebraic Closure (Standalone Zero-Axiom Lean 4.36.0 + Unboxed Kronecker C99 Kernel)
 

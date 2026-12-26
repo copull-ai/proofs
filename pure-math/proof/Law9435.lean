@@ -9,7 +9,7 @@ set_option autoImplicit false
 Copyright (c) 2026 Natsuki Yamaguchi
 Website: https://copull.ai
 Repository: https://github.com/copull-ai/proofs
-SPDX-License-Identifier: LicenseRef-NatsukiYamaguchi-Academic-NC-1.0
+SPDX-License-Identifier: MIT
 
 Law 9435 denotes `x = y · ((y · x) · (x · (x · y)))`. The lower bound applies to
 any carrier `M` with `[DecidableEq M]` and `AtMostSix M`, using left-cancellation

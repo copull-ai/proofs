@@ -1,5 +1,12 @@
 # SHA-256 for streamed files
 
+**Verification scope.** The handwritten C and Rust sources are reference
+implementations tested against arithmetic models and test vectors. Replaying a
+test relies on the harness, toolchain and execution environment. The Lean
+theorems establish arithmetic properties in the model. Equivalence of the
+C or Rust compiler output to that model, hardware constant-time execution
+and physical erasure of memory remain outside the proof.
+
 ## Verify while reading
 Feed each chunk into the same context in arrival order. Finalize once. The bytes a followed by bc give the same digest as abc in one call. The first four output bytes are ba 78 16 bf. Compare all 32 bytes with a value obtained through a trusted channel. A digest alone does not establish who published the file.
 

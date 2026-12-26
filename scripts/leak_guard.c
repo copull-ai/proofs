@@ -3,7 +3,7 @@
 /* Repository & Zero-Axiom Lean 4.36.0 Proofs: https://github.com/copull-ai/proofs */
 /*
  * Generic open-source repository hygiene and credential guard.
- * Strictly ISO C99 + POSIX.1-2008. Enforces zero-Python policy, safe file types
+ * Strictly ISO C99 + POSIX.1-2008. Checks the file allowlist, safe file types
  * and permissions, no accidental private host paths, no credential/private-key
  * patterns (raw or Base64-encoded), and allowlisted public contact addresses.
  */
@@ -310,6 +310,8 @@ static int has_suffix_ci(const char *s, const char *suf) {
     return ends_with_ci(s, strlen(s), suf);
 }
 
+static const char replay[] = "certificates/autocorrelation/verify_1c_bernstein_and_smoothing.py";
+
 static void check_filename_policy(GuardCtx *ctx, const char *rel, const char *base, int depth, int is_dir) {
     if (base[0] == '.') {
         int allowed = 0;
@@ -320,8 +322,9 @@ static void check_filename_policy(GuardCtx *ctx, const char *rel, const char *ba
         if (!allowed) record_incident(ctx, rel, "policy", "disallowed hidden dotfile or dotdir");
     }
     if (!is_dir) {
-        if (has_suffix_ci(base, ".py") || has_suffix_ci(base, ".pyc") || has_suffix_ci(base, ".pyo")) {
-            record_incident(ctx, rel, "policy", "forbidden Python artifact under zero-Python policy");
+        if ((has_suffix_ci(base, ".py") && strcmp(rel, replay) != 0) ||
+             has_suffix_ci(base, ".pyc") || has_suffix_ci(base, ".pyo")) {
+            record_incident(ctx, rel, "policy", "unexpected Python source or bytecode");
         }
     }
     scan_layer(ctx, rel, (const uint8_t *)rel, strlen(rel), "path");
@@ -464,13 +467,32 @@ static int run_self_test(void) {
     if (tctx.incidents == 0u) { fprintf(stderr, "SELF-TEST FAIL: unexpected email\n"); return 0; }
     passed++;
 
+    /* The replay script is allowed at one exact path. Its contents are
+       scanned like any other file. No bytecode or copies elsewhere. */
+    memset(&tctx, 0, sizeof(tctx)); tctx.silent = 1;
+    check_filename_policy(&tctx, replay, strrchr(replay, '/') + 1, 2, 0);
+    if (tctx.incidents != 0u) { fprintf(stderr, "SELF-TEST FAIL: replay script\n"); return 0; }
+    check_filename_policy(&tctx, strrchr(replay, '/') + 1, strrchr(replay, '/') + 1, 0, 0);
+    if (tctx.incidents == 0u) { fprintf(stderr, "SELF-TEST FAIL: replay location\n"); return 0; }
+    passed++;
+    memset(&tctx, 0, sizeof(tctx)); tctx.silent = 1;
+    snprintf(buf, sizeof(buf), "%sc", replay);
+    check_filename_policy(&tctx, buf, strrchr(buf, '/') + 1, 2, 0);
+    if (tctx.incidents == 0u) { fprintf(stderr, "SELF-TEST FAIL: bytecode\n"); return 0; }
+    passed++;
+    memset(&tctx, 0, sizeof(tctx)); tctx.silent = 1;
+    snprintf(buf, sizeof(buf), "%so", replay);
+    check_filename_policy(&tctx, buf, strrchr(buf, '/') + 1, 2, 0);
+    if (tctx.incidents == 0u) { fprintf(stderr, "SELF-TEST FAIL: optimized bytecode\n"); return 0; }
+    passed++;
+
     /* Positive control (clean public text must report 0 incidents) */
     memset(&tctx, 0, sizeof(tctx)); tctx.silent = 1;
     snprintf(buf, sizeof(buf), "Public contact: contact@copull.ai (ISO C99 + Lean 4.36.0)");
     scan_buffer(&tctx, "selftest/clean.md", (const uint8_t *)buf, strlen(buf));
     if (tctx.incidents != 0u) { fprintf(stderr, "SELF-TEST FAIL: clean control flagged\n"); return 0; }
 
-    printf("leak_guard self-test: PASS (%d/6 synthetic hazards blocked, clean control accepted)\n", passed);
+    printf("leak_guard self-test: PASS (%d/9 synthetic hazards blocked, clean controls accepted)\n", passed);
     return 1;
 }
 

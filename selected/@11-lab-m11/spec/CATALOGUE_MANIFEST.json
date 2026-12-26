@@ -1,0 +1,54 @@
+{
+  "schema": "copull-edition/2",
+  "id": "lab-m11",
+  "lean": "4.36.0",
+  "author": "Natsuki Yamaguchi",
+  "title": {
+    "de": "Equational Theories · #677 ⇏ #255",
+    "en": "Equational Theories · #677 ⇏ #255",
+    "ja": "Equational Theories · #677 ⇏ #255"
+  },
+  "exercise": {
+    "de": "Eine Verknüpfung auf Binärbäumen erfüllt Gesetz 677 allgemein und verletzt Gesetz 255.",
+    "en": "An operation on binary trees satisfies law 677 universally while violating law 255.",
+    "ja": "二分木の上に演算を定め、等式677が常に成立しても等式255が破れる例を構成しました。"
+  },
+  "result": {
+    "de": "Eine Verknüpfung auf Binärbäumen erfüllt Gesetz 677 allgemein und verletzt Gesetz 255.",
+    "en": "An operation on binary trees satisfies law 677 universally while violating law 255.",
+    "ja": "二分木の上に演算を定め、等式677が常に成立しても等式255が破れる例を構成しました。"
+  },
+  "boundary": {
+    "de": "Das Gegenmodell verwendet freie Bäume. Die Implementierung mit sieben Elementen erfüllt beide Gesetze.",
+    "en": "The countermodel uses free trees. The seven-element implementation satisfies both laws.",
+    "ja": "反例は自由木です。実行例に使う7要素の演算では両方の等式が成り立ちます。"
+  },
+  "sources": [
+    {
+      "filename": "proof/B52.lean",
+      "source_sha256": "5e2ea6e1718cd5900b8c02bdcab6b720c3dbf4b777e772de34edf3f5c07634c4",
+      "signatures": [
+        {
+          "declaration": "theorem Equation677_not_implies_Equation255 :\n    ∃ (G : Type) (_ : Magma G), Equation677 G ∧ ¬ Equation255 G",
+          "line": 416,
+          "name": "FormalConjectures.EquationalTheories_677_255.Equation677_not_implies_Equation255",
+          "type": "∃ G x,\n  FormalConjectures.EquationalTheories_677_255.Equation677 G ∧\n    ¬FormalConjectures.EquationalTheories_677_255.Equation255 G"
+        },
+        {
+          "declaration": "theorem pin677 : Equation677 Pin",
+          "line": 1467,
+          "name": "Rotor.pin677",
+          "type": "FormalConjectures.EquationalTheories_677_255.Equation677 Rotor.Pin"
+        },
+        {
+          "declaration": "theorem pin255 : Equation255 Pin",
+          "line": 1471,
+          "name": "Rotor.pin255",
+          "type": "FormalConjectures.EquationalTheories_677_255.Equation255 Rotor.Pin"
+        }
+      ],
+      "imports": 0,
+      "axioms": []
+    }
+  ]
+}

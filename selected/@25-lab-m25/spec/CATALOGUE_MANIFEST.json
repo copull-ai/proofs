@@ -1,0 +1,48 @@
+{
+  "schema": "copull-edition/2",
+  "id": "lab-m25",
+  "lean": "4.36.0",
+  "author": "Natsuki Yamaguchi",
+  "title": {
+    "de": "Erdős–Szekeres · Monotone Teilfolgen",
+    "en": "Erdős–Szekeres · Monotone subsequences",
+    "ja": "Erdős–Szekeres · 単調部分列"
+  },
+  "exercise": {
+    "de": "Jede Folge mit mehr als rs Gliedern enthält eine streng steigende Teilfolge mit mehr als r oder eine nicht steigende mit mehr als s Gliedern.",
+    "en": "A sequence longer than rs contains a strictly increasing subsequence longer than r or a nonincreasing one longer than s.",
+    "ja": "長さが rs を超える列には、長さ r＋1 以上の狭義増加部分列か、長さ s＋1 以上の広義減少部分列があります。"
+  },
+  "result": {
+    "de": "Jede Folge mit mehr als rs Gliedern enthält eine streng steigende Teilfolge mit mehr als r oder eine nicht steigende mit mehr als s Gliedern.",
+    "en": "A sequence longer than rs contains a strictly increasing subsequence longer than r or a nonincreasing one longer than s.",
+    "ja": "長さが rs を超える列には、長さ r＋1 以上の狭義増加部分列か、長さ s＋1 以上の広義減少部分列があります。"
+  },
+  "boundary": {
+    "de": "Bei verschiedenen Werten sind beide Alternativen streng. Bei Wiederholungen gilt diese Verschärfung im Allgemeinen nicht.",
+    "en": "With distinct entries both alternatives are strict. Ties preclude that stronger guarantee in general.",
+    "ja": "値に重複がなければ両方を狭義にできます。重複がある列にそのまま適用することはできません。"
+  },
+  "sources": [
+    {
+      "filename": "proof/C65.lean",
+      "source_sha256": "61fda73ce2a6fd9be8776fc12855d85400416f2f2cedf731abbbf3078f0ca436",
+      "signatures": [
+        {
+          "declaration": "theorem erdosSzekeres (xs : List α) (r s : Nat) (long : r*s < xs.length) :\n    ∃ l : List α, l.Sublist xs ∧ ((l.Pairwise (· < ·) ∧ r < l.length) ∨ (l.Pairwise (· ≥ ·) ∧ s < l.length))",
+          "line": 192,
+          "name": "MonotoneSubsequence.erdosSzekeres",
+          "type": "∀ {α : Type u} [inst : LT α] [inst_1 : LE α] [DecidableLT α] [DecidableLE α] [Std.LawfulOrderLT α]\n  [Std.IsLinearOrder α] (xs : List α) (r s : Nat),\n  r * s < xs.length →\n    ∃ l,\n      l.Sublist xs ∧\n        (List.Pairwise (fun x1 x2 => x1 < x2) l ∧ r < l.length ∨\n          List.Pairwise (fun x1 x2 => x1 ≥ x2) l ∧ s < l.length)"
+        },
+        {
+          "declaration": "theorem strict (xs : List α) (nd : xs.Nodup) (r s : Nat) (long : r*s < xs.length) :\n    ∃ l : List α, l.Sublist xs ∧ ((l.Pairwise (· < ·) ∧ r < l.length) ∨ (l.Pairwise (· > ·) ∧ s < l.length))",
+          "line": 216,
+          "name": "MonotoneSubsequence.strict",
+          "type": "∀ {α : Type u} [inst : LT α] [inst_1 : LE α] [DecidableLT α] [DecidableLE α] [Std.LawfulOrderLT α]\n  [Std.IsLinearOrder α] (xs : List α),\n  xs.Nodup →\n    ∀ (r s : Nat),\n      r * s < xs.length →\n        ∃ l,\n          l.Sublist xs ∧\n            (List.Pairwise (fun x1 x2 => x1 < x2) l ∧ r < l.length ∨\n              List.Pairwise (fun x1 x2 => x1 > x2) l ∧ s < l.length)"
+        }
+      ],
+      "imports": 0,
+      "axioms": []
+    }
+  ]
+}

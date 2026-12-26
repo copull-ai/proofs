@@ -1,20 +1,11 @@
 cff-version: 1.2.0
 type: software
-message: "Please cite the statement, source digest and version used in your work."
-title: "Erdős #441 · LCM families · Twelve integers under one LCM ceiling"
-version: "1.2.0"
+message: "Cite the theorem name and source digest listed in spec/CATALOGUE_MANIFEST.json."
+title: "Erdős #441 · LCM families"
+version: "0.27"
+license: MIT
 authors:
   - family-names: "Yamaguchi"
     given-names: "Natsuki"
-identifiers:
-  - type: other
-    value: "swh:1:cnt:03cd12bc0a31ab4eb57f6bfd4aa1c3716f91a630"
-    description: "proof/C66.lean content identifier"
-abstract: "PRIORITY & PROVENANCE SEAL\nGoogle DeepMind · Formal Conjectures\nTier III / Benchmark studies\nEvery pair among the twelve positive divisors of 60 has least common multiple at most 60. This family beats the proposed construction.\nA counterexample to universal optimality, without an optimum for every ceiling.\nTiers describe the mathematics. World priority, current open status and external library coverage have not been established.\nLean 4.36.0 / axioms = [] / 0 imports\nUTC is the local receipt file’s modification time. The old receipt contains no export hash. The digest comes from a separate saved module of the same source, read later. No external timestamp or deposit is asserted.\nproof/C66.lean\nSHA-256 b8d32c3a9372023e7b80991ac30fe56040d6ee081e9905482f7738d7fa32967b\nswh:1:cnt:03cd12bc0a31ab4eb57f6bfd4aa1c3716f91a630\nReceipt 2026-12-13T16:14:17.368854Z / SHA-256 26ce9c7085e5df7ed8fc423bc9b70a4c7f6050601d96c48e03c05dbddf80f2c6\nHistoric export.ndjson SHA-256 unavailable\nReference image SHA-256 48c13682c51095dd88c42a0444cd4e33ce10cc502a9dd588e283852e82ff5071\nReadback image SHA-256 fa583df65f758619ef3b85e02760dcce871d52a1a9aad38c2f8ae30525cb1000\nSaved-image readback 2026-12-22T06:32:27.337381Z / export.ndjson SHA-256 81483151c83c608a61e670887717fe473a01c0e1ccc57ce7baf282c514231080\nLcmFamilies.erdos_441\ntheorem erdos_441 :\n    ¬ ∀ N : Nat, 1 ≤ N → ∀ s : List Nat, admissible N s → s.length ≤ (construction N).length\nLcmMonitor.sizeAtSixty\ntheorem sizeAtSixty : (construction 60).length=8 ∧ divisorsOfSixty.length=12 ∧\n    admissible 60 divisorsOfSixty"
-keywords:
-  - "Lean 4.36.0"
-  - "formal proof"
-  - "axioms = []"
-  - "lab-m09"
 url: "https://copull.ai"
 repository-code: "https://github.com/copull-ai/proofs"

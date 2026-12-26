@@ -1,0 +1,42 @@
+{
+  "schema": "copull-edition/2",
+  "id": "lab-m30",
+  "lean": "4.36.0",
+  "author": "Natsuki Yamaguchi",
+  "title": {
+    "de": "IMO 2001 · P6",
+    "en": "IMO 2001 · P6",
+    "ja": "IMO 2001 · P6"
+  },
+  "exercise": {
+    "de": "Für a > b > c > d > 0 und ac+bd = (b+d)²−(a−c)² hat ab+cd einen Teiler strikt zwischen eins und der Zahl selbst.",
+    "en": "If a > b > c > d > 0 and ac+bd = (b+d)²−(a−c)², then ab+cd has a divisor strictly between one and itself.",
+    "ja": "a > b > c > d > 0 で ac＋bd = (b＋d)²−(a−c)² が成り立つとき、ab＋cd は1と自身の間に約数を持ちます。"
+  },
+  "result": {
+    "de": "Für a > b > c > d > 0 und ac+bd = (b+d)²−(a−c)² hat ab+cd einen Teiler strikt zwischen eins und der Zahl selbst.",
+    "en": "If a > b > c > d > 0 and ac+bd = (b+d)²−(a−c)², then ab+cd has a divisor strictly between one and itself.",
+    "ja": "a > b > c > d > 0 で ac＋bd = (b＋d)²−(a−c)² が成り立つとき、ab＋cd は1と自身の間に約数を持ちます。"
+  },
+  "boundary": {
+    "de": "Der Satz setzt die Ordnung und die Gleichung gemeinsam voraus. Die Differenzen werden ganzzahlig gebildet.",
+    "en": "The ordering and the equality are both assumed. Subtraction is interpreted in the integers.",
+    "ja": "大小関係と等式を同時に仮定します。中間の差は整数として計算します。"
+  },
+  "sources": [
+    {
+      "filename": "proof/C64.lean",
+      "source_sha256": "c44aa6f776db22b103fe0bee4d7ed275390184970afe8a8561034a137b274bf8",
+      "signatures": [
+        {
+          "declaration": "theorem imo2001p6 {a b c d : Nat} (hab : b < a) (hbc : c < b) (hcd : d < c) (hd : 0 < d)\n    (eqn : (a : Int)*c + (b : Int)*d =\n      (b+d+(a : Int)-c)*(b+d-(a : Int)+c)) :\n    ∃ g, 1 < g ∧ g < a*b+c*d ∧ g ∣ a*b+c*d",
+          "line": 635,
+          "name": "Olympiad2001.imo2001p6",
+          "type": "∀ {a b c d : Nat},\n  b < a →\n    c < b →\n      d < c →\n        0 < d →\n          ↑a * ↑c + ↑b * ↑d = (↑b + ↑d + ↑a - ↑c) * (↑b + ↑d - ↑a + ↑c) →\n            ∃ g, 1 < g ∧ g < a * b + c * d ∧ g ∣ a * b + c * d"
+        }
+      ],
+      "imports": 0,
+      "axioms": []
+    }
+  ]
+}

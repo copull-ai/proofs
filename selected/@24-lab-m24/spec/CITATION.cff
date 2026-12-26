@@ -1,23 +1,11 @@
 cff-version: 1.2.0
 type: software
-message: "Please cite the statement, source digest and version used in your work."
-title: "Sylvester · Frobenius coin problem · The last missing amount and the number of gaps"
-version: "1.2.0"
+message: "Cite the theorem name and source digest listed in spec/CATALOGUE_MANIFEST.json."
+title: "Sylvester · Frobenius coin problem"
+version: "0.27"
+license: MIT
 authors:
   - family-names: "Yamaguchi"
     given-names: "Natsuki"
-identifiers:
-  - type: other
-    value: "swh:1:cnt:446e76db09aec358f7e86caf7e71f4478b956855"
-    description: "proof/B49.lean content identifier"
-  - type: other
-    value: "swh:1:cnt:60af36e79b102b152e5c6531e93970bcdd205c9e"
-    description: "proof/B50.lean content identifier"
-abstract: "PRIORITY & PROVENANCE SEAL\nNumerical semigroups · Two generators\nTier IV / Classics and IMO\nFor coprime denominations a, b greater than one the last gap is ab−a−b. Exactly (a−1)(b−1)/2 positive amounts cannot be paid.\nThe formula allows unlimited copies of both coins. A finite budget of moves requires a separate reachability test.\nTiers describe the mathematics. World priority, current open status and external library coverage have not been established.\nLean 4.36.0 / axioms = [] / 0 imports\nUTC is the local receipt file’s modification time. The old receipt contains no export hash. The digest comes from a separate saved module of the same source, read later. No external timestamp or deposit is asserted.\nproof/B49.lean\nSHA-256 e8f37ab1d7462f633f8a01181dca632dcc6e4b3e276079d5ecbf1c0b95b52091\nswh:1:cnt:446e76db09aec358f7e86caf7e71f4478b956855\nReceipt 2026-12-13T11:54:12.819109Z / SHA-256 5852ab1398e869ed855f16590aed1d8bafba019f5ea8e2ba4ee82da18a422b9d\nHistoric export.ndjson SHA-256 unavailable\nReference image SHA-256 74828d65e3408353acf16014515a4a4ecd929bf8daea5d6d2c92a09c2553e914\nReadback image SHA-256 81fbbb5c0f1cec640c026b8afe89baba863ec52a2378bbe2bed8caacdfdf128e\nSaved-image readback 2026-12-22T06:32:09.643533Z / export.ndjson SHA-256 6066db343a4ffa796bb63488dcd956be218d14d53eaaadd2a0e9a2275c7c4865\nFrobenius.sylvester\ntheorem sylvester {a b : Nat} (ha : 1<a) (hb : 1<b) (cop : a.Coprime b) :\n    ¬ Pay a b (a*b-a-b) ∧ ∀ n, a*b-a-b<n → Pay a b n\nproof/B50.lean\nSHA-256 d60cae2c29468917f0875e3c28973822200922c28483c05757d0b92b3b9259fa\nswh:1:cnt:60af36e79b102b152e5c6531e93970bcdd205c9e\nReceipt 2026-12-13T12:30:52.916492Z / SHA-256 d9797ddfdd2a33b5ba3b3e41a9f5993cfe13e03fad3db8deb94d33750f4c0968\nHistoric export.ndjson SHA-256 unavailable\nReference image SHA-256 10fec52d0d7bbe6a0baf5a11c3d85f43fac0e8a4b78d873017e9d57183d2ec30\nReadback image SHA-256 0a03f0bc527a4caf649302ef5e45759c45957a7423bbda749c56a2f177ac1e76\nSaved-image readback 2026-12-22T06:32:10.493526Z / export.ndjson SHA-256 a7dc93098211e6a312161cd4de05edb355b298ea5a1392b941abe7438be8b6a2\nFrobenius.Transfer.Gaps.sylvester_count\ntheorem sylvester_count {a b : Nat} (ha : 1<a) (hb : 1<b) (cop : a.Coprime b) :\n    2*holes a b=(a-1)*(b-1)"
-keywords:
-  - "Lean 4.36.0"
-  - "formal proof"
-  - "axioms = []"
-  - "lab-m24"
 url: "https://copull.ai"
 repository-code: "https://github.com/copull-ai/proofs"

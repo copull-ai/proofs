@@ -1,0 +1,48 @@
+{
+  "schema": "copull-edition/2",
+  "id": "lab-m13",
+  "lean": "4.36.0",
+  "author": "Natsuki Yamaguchi",
+  "title": {
+    "de": "Tao · Explizite analytische Zahlentheorie",
+    "en": "Tao · Explicit analytic number theory",
+    "ja": "Tao · 明示解析的整数論"
+  },
+  "exercise": {
+    "de": "Für jedes n von 0 bis 10.000 sind beide Produkte in der gewählten Darstellung exakt und benötigen höchstens 4.376 Stellen.",
+    "en": "For every n from 0 to 10,000 both product representations are exact and use at most 4,376 digits in the specified encoding.",
+    "ja": "n が0から10,000までの全域で、二つの積の値と桁表現の正しさを証明しました。桁列の長さは4,376以下です。"
+  },
+  "result": {
+    "de": "Für jedes n von 0 bis 10.000 sind beide Produkte in der gewählten Darstellung exakt und benötigen höchstens 4.376 Stellen.",
+    "en": "For every n from 0 to 10,000 both product representations are exact and use at most 4,376 digits in the specified encoding.",
+    "ja": "n が0から10,000までの全域で、二つの積の値と桁表現の正しさを証明しました。桁列の長さは4,376以下です。"
+  },
+  "boundary": {
+    "de": "Die logarithmische Abschätzung setzt die Skalengesetze und Schranken für log 2 voraus. Sie ist keine allgemeine asymptotische Aussage.",
+    "en": "The logarithmic estimate assumes the scale laws and bounds on log 2. It gives no general asymptotic estimate.",
+    "ja": "対数の評価には、対数尺度の法則と log 2 の上下界を仮定します。一般の漸近評価にまでは及びません。"
+  },
+  "sources": [
+    {
+      "filename": "proof/S56.lean",
+      "source_sha256": "dec0dd6c25611b9fc95d658299381435a2e210b9170937b525106cc89977c296",
+      "signatures": [
+        {
+          "declaration": "theorem exact_plain (m : Bool) {n : Nat} (cap : n≤10000) :\n    ExactProduct m n (plain m n)",
+          "line": 3281,
+          "name": "PrimeReadout.exact_plain",
+          "type": "∀ (m : Bool) {n : Nat}, n ≤ 10000 → PrimeReadout.ExactProduct m n (PrimeReadout.plain m n)"
+        },
+        {
+          "declaration": "theorem natural_log_bracket {R : Type} (L : LogScale R) (P : Nat) (pos : 0<P)\n    (lowTwo : L.le (L.scale 693147180559 L.unit) (L.scale (10^12) (L.log 2)))\n    (highTwo : L.lt (L.scale (10^12) (L.log 2)) (L.scale 693147180560 L.unit)) :\n    L.le (L.scale (lowerNumerator P) L.unit) (L.scale 8000000000000 (L.log P)) ∧\n    L.lt (L.scale 8000000000000 (L.log P)) (L.scale (upperNumerator P) L.unit)",
+          "line": 652,
+          "name": "ExplicitANT.natural_log_bracket",
+          "type": "∀ {R : Type} (L : ExplicitANT.LogScale R) (P : Nat),\n  0 < P →\n    L.le (L.scale 693147180559 L.unit) (L.scale (10 ^ 12) (L.log 2)) →\n      L.lt (L.scale (10 ^ 12) (L.log 2)) (L.scale 693147180560 L.unit) →\n        L.le (L.scale (ExplicitANT.lowerNumerator P) L.unit) (L.scale 8000000000000 (L.log P)) ∧\n          L.lt (L.scale 8000000000000 (L.log P)) (L.scale (ExplicitANT.upperNumerator P) L.unit)"
+        }
+      ],
+      "imports": 0,
+      "axioms": []
+    }
+  ]
+}

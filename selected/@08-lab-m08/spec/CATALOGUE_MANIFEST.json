@@ -1,0 +1,56 @@
+{
+  "schema": "copull-edition/2",
+  "id": "lab-m08",
+  "lean": "4.36.0",
+  "author": "Natsuki Yamaguchi",
+  "title": {
+    "de": "Erdős #939 · r = 7, 8",
+    "en": "Erdős #939 · r = 7, 8",
+    "ja": "Erdős #939 · r = 7, 8"
+  },
+  "exercise": {
+    "de": "Fünf Summanden liefern bei r = 7 eine 116-stellige Summe, sechs bei r = 8 eine 107-stellige. Jeder Primteiler tritt in jedem durch ihn teilbaren Wert mindestens r-mal auf.",
+    "en": "Five terms give a 116-digit sum for r = 7. Six give 107 digits for r = 8. In every term and the sum, each prime divisor occurs at least r times.",
+    "ja": "7乗の場合は5項で116桁、8乗の場合は6項で107桁の和を構成。各項と和は、素因数 p を持てば pʳ でも割り切れます。"
+  },
+  "result": {
+    "de": "Fünf Summanden liefern bei r = 7 eine 116-stellige Summe, sechs bei r = 8 eine 107-stellige. Jeder Primteiler tritt in jedem durch ihn teilbaren Wert mindestens r-mal auf.",
+    "en": "Five terms give a 116-digit sum for r = 7. Six give 107 digits for r = 8. In every term and the sum, each prime divisor occurs at least r times.",
+    "ja": "7乗の場合は5項で116桁、8乗の場合は6項で107桁の和を構成。各項と和は、素因数 p を持てば pʳ でも割り切れます。"
+  },
+  "boundary": {
+    "de": "Die positiven Summanden sind verschieden und haben gemeinsam den ggT 1. Für allgemeines r und zur Priorität wird keine Aussage getroffen.",
+    "en": "The positive terms are distinct with collective gcd 1. No general solution for arbitrary r or priority claim is implied.",
+    "ja": "各項は正で相異なり、全項の最大公約数が1です。任意の r に対する解や発見の先取権は主張しません。"
+  },
+  "sources": [
+    {
+      "filename": "proof/B58.lean",
+      "source_sha256": "d6a7d3a33cb81f2b7e2c7d3ebcad9b671a3306df885241d8a927c4b31539580d",
+      "signatures": [
+        {
+          "declaration": "theorem solution_seven : IsSolution 7 (values 7 terms7)",
+          "line": 670,
+          "name": "Crystal.Erdos939.solution_seven",
+          "type": "Crystal.Erdos939.IsSolution 7 (Crystal.Erdos939.values 7 Crystal.Erdos939.terms7)"
+        }
+      ],
+      "imports": 0,
+      "axioms": []
+    },
+    {
+      "filename": "proof/B59.lean",
+      "source_sha256": "28e4161c66ec550ef3ec287de9ecdd5e712fb2a2b5ae74b27abe6643e32199af",
+      "signatures": [
+        {
+          "declaration": "theorem solution_eight : IsSolution 8 (values 8 terms8)",
+          "line": 674,
+          "name": "Crystal.Erdos939.solution_eight",
+          "type": "Crystal.Erdos939.IsSolution 8 (Crystal.Erdos939.values 8 Crystal.Erdos939.terms8)"
+        }
+      ],
+      "imports": 0,
+      "axioms": []
+    }
+  ]
+}

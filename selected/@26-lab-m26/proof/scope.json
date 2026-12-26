@@ -11,14 +11,14 @@
   "level": "archival",
   "limits": "A lower square test is separate. This test alone does not determine the integer root. The Lean result concerns each original module. The separate C99 experiment has finite comparisons only.",
   "original_count": 2,
-  "originals": "c7a29e412c5762037af25d022a7c0604cf9012f136cc6d7ef45576e087b2e146",
+  "originals": "21cf010a48d3fc485aec99fb2001608045a70f16444a1ecdf6c2cd269631ae41",
   "subjects": {
     "proof/Argument.md": "0bb98b76348c83812f352a0184e14d6eb5a5423ac90b6cd11a806ccd2bc46d78",
-    "proof/C59.lean": "41b900ef5b05821b83933a5ecdceb33e407d923858817951a294acfbd4c5d59f",
-    "proof/C60.lean": "939ce5999addee75ebd353e570e5c0a20a0ed1f945bc566ca628e6ab90ae87ee",
-    "receipts/originals.json": "c7a29e412c5762037af25d022a7c0604cf9012f136cc6d7ef45576e087b2e146",
-    "src/kernels.c": "c8e42f789b65a8205b9d53ff4f1fda6dca12f29cb6a29f2995cbe00c7e80a844",
-    "src/oracle.c": "8f420df2449bafcefa676cc793cb388460473106e2817aec8556e865183bbe51"
+    "proof/C59.lean": "7256e8a21f20d0a20618b609f09517b85b2e684428d55e917b4fc4ee77f65c6b",
+    "proof/C60.lean": "47074dd75205df53b4d99c60d2d2684627969608161df3732d345cdde71acff2",
+    "receipts/originals.json": "21cf010a48d3fc485aec99fb2001608045a70f16444a1ecdf6c2cd269631ae41",
+    "src/kernels.c": "a74aea8121e69760af3e00184fe66be9f3d2ad561f52b24a89887a7de0779b86",
+    "src/oracle.c": "865123af82ddf5df384aa4bcd4d7e62380915c50ca793b7d58da80b1db4764d9"
   },
   "version": "1"
 }

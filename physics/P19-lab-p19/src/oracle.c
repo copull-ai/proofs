@@ -1,4 +1,4 @@
-/* SPDX-License-Identifier: LicenseRef-NatsukiYamaguchi-Academic-NC-1.0 */
+/* SPDX-License-Identifier: MIT */
 /* Copyright (c) 2026 Natsuki Yamaguchi | https://copull.ai */
 /* Repository & Zero-Axiom Lean 4.36.0 Proofs: https://github.com/copull-ai/proofs */
 /* Edition oracle; shared exact-integer helpers live in ../../scripts/trism_u128.h */

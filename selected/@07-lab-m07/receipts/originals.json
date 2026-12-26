@@ -31,8 +31,9 @@
       "slots": [
         7
       ],
-      "source": "218043106b9722142fd4feaeaa5c738447c71173745f4efbd7d83d57d872d909",
-      "tag": "B57"
+      "source": "3e4ffa0800635d8fb103715baca8f725ddc931ff8c3ca60694525ea4743e0c87",
+      "tag": "B57",
+      "archived_source": "218043106b9722142fd4feaeaa5c738447c71173745f4efbd7d83d57d872d909"
     }
   ],
   "imports": 0,
@@ -45,5 +46,9 @@
     "tag": "B57",
     "theorem": "two_way"
   },
-  "source_table": "039a1b9698b29aaef03e6cc961763bb308e7ed21b6ff99a3a9d26950823c91ad"
+  "source_table": "039a1b9698b29aaef03e6cc961763bb308e7ed21b6ff99a3a9d26950823c91ad",
+  "provenance": {
+    "commit": "6841051fb583596aa56b5c671d104d9f3c039cc5",
+    "note": "The saved module images, counts, readback and original receipts refer to the archived sources in v0.26. Each archived_source is the original SHA-256. The source field identifies the distributed file after comment and licence edits. CI independently checks these files."
+  }
 }

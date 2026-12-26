@@ -6,9 +6,9 @@
       "basis": {
         "receipts/experiment.json": "a10085d6f0e99750274d118cc8d6176782d3fe9903d78e84f3f29fc9a4fcf698",
         "src/api.json": "1cfc1429d085be5c9a724574f7bdf736fa9908b4c60a346c449d383bc0fdfa08",
-        "src/kernels.c": "21121f7c4336aefbc502b18de84bb890db55ba5d45a54fd820d3acf17f558789",
-        "src/oracle.c": "b10c4cd8d207374346e6b95c0844fa50d1a2676b116c1356c80f19739fecc4f4",
-        "src/test.c": "03ee2023a88c22d0e741b445d1a89eb714bdaba1a97da0c4768c5f5da77d41f6"
+        "src/kernels.c": "96ca11a3ca716e4ea0e56c3265fc740d041bb508a5a634e7f1f26b2a44b257b6",
+        "src/oracle.c": "e9df596ce5ab4b1d227b6f8dcd2ae1348816dcd2769f6948655d4e5e9ab7a7d3",
+        "src/test.c": "2c10a2aeef5b929abf3ddcd721b662e3fa3ea7d0328e765a42e3e2e6c7f27c0d"
       },
       "cases": 2174,
       "id": "experiment",
@@ -42,7 +42,7 @@
       "basis": {
         "receipts/review.json": "fc309ba4a0fd90c2f67f5db1c1b602e44630c3c75dbc00bb4f21cb37cc49f877",
         "src/api.json": "1cfc1429d085be5c9a724574f7bdf736fa9908b4c60a346c449d383bc0fdfa08",
-        "src/kernels.c": "21121f7c4336aefbc502b18de84bb890db55ba5d45a54fd820d3acf17f558789"
+        "src/kernels.c": "96ca11a3ca716e4ea0e56c3265fc740d041bb508a5a634e7f1f26b2a44b257b6"
       },
       "cases": 16842752,
       "id": "integer-check",
@@ -64,7 +64,7 @@
       "accepted": false,
       "basis": {
         "receipts/targets.json": "20fd17bfd8b732239baa5ec95bb9aa8eefe4906c6fa64ba77e54555a154b626c",
-        "spec/manual_EN.md": "0b0722b45b5bb16b8da77b4614a57369a17c654c3cb248126149dc11bf7e8366"
+        "spec/manual_EN.md": "3567b470d9848650cb08b67d8e55ac188c90351c4c3fe1c2673c613f0397642f"
       },
       "cases": 0,
       "id": "hardware",
@@ -72,5 +72,15 @@
       "scope": "No hardware timing or continuous model claim."
     }
   ],
-  "schema": "trism-checks/1"
+  "schema": "trism-checks/1",
+  "provenance": {
+    "commit": "6841051fb583596aa56b5c671d104d9f3c039cc5",
+    "note": "The observations are historical. The basis hashes identify the corresponding files here. Below are the original digests for files changed since the observations. This revision separately replays the C99 checks in verify.sh.",
+    "original_digests": {
+      "src/kernels.c": "21121f7c4336aefbc502b18de84bb890db55ba5d45a54fd820d3acf17f558789",
+      "src/oracle.c": "b10c4cd8d207374346e6b95c0844fa50d1a2676b116c1356c80f19739fecc4f4",
+      "src/test.c": "03ee2023a88c22d0e741b445d1a89eb714bdaba1a97da0c4768c5f5da77d41f6",
+      "spec/manual_EN.md": "0b0722b45b5bb16b8da77b4614a57369a17c654c3cb248126149dc11bf7e8366"
+    }
+  }
 }

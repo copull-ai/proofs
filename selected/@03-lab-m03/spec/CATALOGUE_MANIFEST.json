@@ -1,0 +1,56 @@
+{
+  "schema": "copull-edition/2",
+  "id": "lab-m03",
+  "lean": "4.36.0",
+  "author": "Natsuki Yamaguchi",
+  "title": {
+    "de": "Erdős #619 · Graphendurchmesser",
+    "en": "Erdős #619 · Diameter two",
+    "ja": "Erdős #619 · グラフの直径"
+  },
+  "exercise": {
+    "de": "Jeder endliche einfache dreiecksfreie Graph lässt sich auf denselben Knoten dreiecksfrei erweitern, bis jeder Abstand höchstens zwei beträgt.",
+    "en": "Every finite simple triangle-free graph extends on the same vertices to a triangle-free graph in which any two vertices are at most two edges apart.",
+    "ja": "三角形を含まない有限単純グラフに辺を足し、三角形を避けたまま、どの二頂点も高々2辺で結べることを示しました。"
+  },
+  "result": {
+    "de": "Jeder endliche einfache dreiecksfreie Graph lässt sich auf denselben Knoten dreiecksfrei erweitern, bis jeder Abstand höchstens zwei beträgt.",
+    "en": "Every finite simple triangle-free graph extends on the same vertices to a triangle-free graph in which any two vertices are at most two edges apart.",
+    "ja": "三角形を含まない有限単純グラフに辺を足し、三角形を避けたまま、どの二頂点も高々2辺で結べることを示しました。"
+  },
+  "boundary": {
+    "de": "Die Kostenoptimierung setzt zusätzlich nachgewiesene Distanzen bei gegebenen Kantenkosten und festem Messpunkt voraus.",
+    "en": "The meter-cost optimum separately assumes certified distances to the chosen observer under the given edge tariffs.",
+    "ja": "計測費用の最小値には、観測点と辺の費用に対する距離の証明が別に必要です。"
+  },
+  "sources": [
+    {
+      "filename": "proof/B53.lean",
+      "source_sha256": "a66731549b0acf4b2a4bf3eec86d029e673b35b32f95e52614bc628cba444c96",
+      "signatures": [
+        {
+          "declaration": "theorem erdos_619_diameter {n} (g : Graph n) (s : Simple g) (f : Free g) :\n    ∃ h, Simple h ∧ Free h ∧ Extends g h ∧ ∀ x y, Near h x y",
+          "line": 217,
+          "name": "TriangleFreeExtension.erdos_619_diameter",
+          "type": "∀ {n : Nat} (g : TriangleFreeExtension.Graph n),\n  TriangleFreeExtension.Simple g →\n    TriangleFreeExtension.Free g →\n      ∃ h,\n        TriangleFreeExtension.Simple h ∧\n          TriangleFreeExtension.Free h ∧\n            TriangleFreeExtension.Extends g h ∧ ∀ (x y : Fin n), TriangleFreeExtension.Near h x y"
+        }
+      ],
+      "imports": 0,
+      "axioms": []
+    },
+    {
+      "filename": "proof/B54.lean",
+      "source_sha256": "f1290dbd62bb9ec2eda6b397b549865462dc43f1cb81ebc601fa15b01e3a716d",
+      "signatures": [
+        {
+          "declaration": "theorem adaptive_optimum (dist : Distance g r w d) (budget : Nat) :\n    (∃ P, Solves g r P ∧ Within g r w P budget) ↔ cost d≤budget",
+          "line": 2327,
+          "name": "SingleMeter.adaptive_optimum",
+          "type": "∀ {n : Nat} {g : TriangleFreeExtension.Graph n} {r : Fin n} {w : SingleMeter.Tariff n}\n  {d : SingleMeter.Label n},\n  SingleMeter.Distance g r w d →\n    ∀ (budget : Nat),\n      (∃ P, SingleMeter.Solves g r P ∧ SingleMeter.Within g r w P budget) ↔ SingleMeter.cost d ≤ budget"
+        }
+      ],
+      "imports": 0,
+      "axioms": []
+    }
+  ]
+}

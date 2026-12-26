@@ -11,13 +11,13 @@
   "level": "archival",
   "limits": "The low word alone leaves two possible originals. The Lean result concerns each original module. The separate C99 experiment has finite comparisons only.",
   "original_count": 1,
-  "originals": "d76362f5f1f7a955a44659872f55dd77e17d5f5b831efc3ee2a6d9c5e4aef20a",
+  "originals": "bfbc2a16a6fd2d039a4794e501492479a58c3439b93c2199aa6b8983a7a03c1a",
   "subjects": {
     "proof/Argument.md": "55a17c4512b2731ae80bb53164eaf0ecbc4427d49e06f976b2c0d7e045568e1d",
-    "proof/S58.lean": "c6ea5fccf8a0a2ca4848bbe2e23cabc4b0bd17ffd1119a3141761d1b48b62f58",
-    "receipts/originals.json": "d76362f5f1f7a955a44659872f55dd77e17d5f5b831efc3ee2a6d9c5e4aef20a",
-    "src/kernels.c": "0d13f0b233a85431a7fb33bfd681f23ca3c58fff23294f5a1c1c07da20a66494",
-    "src/oracle.c": "8a41a6804edf9fc0010fdabb3882a8a5035d08acb1993a71172f41756b4a60e6"
+    "proof/S58.lean": "70da45ef8333b69d6f1ca9ef4462461ee404fb6f3e5fd55735ca30776555d924",
+    "receipts/originals.json": "bfbc2a16a6fd2d039a4794e501492479a58c3439b93c2199aa6b8983a7a03c1a",
+    "src/kernels.c": "479b083951af7ae440b4766c93b00e051559683b71907af46013e41fc0258fe3",
+    "src/oracle.c": "bd293cdd12ff37b9692d34aa998dbd9b3eb0af1cd9b68e73a779d66a1e829951"
   },
   "version": "1"
 }

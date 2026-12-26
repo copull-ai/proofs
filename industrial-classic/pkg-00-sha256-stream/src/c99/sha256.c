@@ -2,6 +2,10 @@
 /* Copyright (c) 2026 Natsuki Yamaguchi */
 #include "sha256.h"
 
+/* Handwritten reference implementation for arithmetic model tests.
+   The compiler and harness are trusted for execution. The Lean proof
+   does not certify compiler output equivalence, hardware constant-time
+   behavior or physical memory erasure. */
 /* SHA-256 on whole bytes, FIPS 180-4, sections 4 to 6. */
 static const uint32_t initial[8] = {
     0x6a09e667u, 0xbb67ae85u, 0x3c6ef372u, 0xa54ff53au,

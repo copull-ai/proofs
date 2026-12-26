@@ -11,13 +11,13 @@
   "level": "archival",
   "limits": "The aggregate does not recover the series or the loss. The Lean result concerns each original module. The separate C99 experiment has finite comparisons only.",
   "original_count": 1,
-  "originals": "edd00772cdf647b40f77a8f6a6e612e47e5969cd68802f6c3a82030c963ad676",
+  "originals": "dff18365adea809f331f5aa72c4d856345dad30b5860496f2b4f7fdabf296e36",
   "subjects": {
     "proof/Argument.md": "166532e7cbaf2284858a68afcd30dc79e4d93559e70b11e70a361950a4f2e34b",
-    "proof/B56.lean": "52783303422c35e1dba1cfd81b7549a0279f0942ad4bcdd9f0066c6ee5422980",
-    "receipts/originals.json": "edd00772cdf647b40f77a8f6a6e612e47e5969cd68802f6c3a82030c963ad676",
-    "src/kernels.c": "1dcfd926d1dd116acab7ed8709e407975bf64e37f46869729df3bd499d8325e2",
-    "src/oracle.c": "c6d81079be23cf56b94f30a184e480861814c40dc290d94f5d3d36f1063ba56f"
+    "proof/B56.lean": "1b5bdb68a18d71d337f18ef4f2f9345e7e3ec04bded27f6e74a242ffe68127fb",
+    "receipts/originals.json": "dff18365adea809f331f5aa72c4d856345dad30b5860496f2b4f7fdabf296e36",
+    "src/kernels.c": "6cc2d4897e143e84801b997cd67f3089fdf23834f444222af983431f488ac0d9",
+    "src/oracle.c": "ae026421c3bf60ee8d548f3503dec047d9a7f6ade8ca982574a59dcbf5ffe691"
   },
   "version": "1"
 }

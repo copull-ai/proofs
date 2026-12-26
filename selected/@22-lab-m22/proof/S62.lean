@@ -1,10 +1,10 @@
 set_option genInjectivity false
-/-!
-EXACT DECLARATION-LEVEL EXTRACT of a larger zero-import source (4687 lines; source sha256 prefixes: 956227f17394af73).
-Kept: 295 target theorems and every declaration that their statements and proofs use.
-Removed: all other declarations. The statement fingerprint of every target equals the one in the source.
-Prose below was written for the full source and may mention declarations that are no longer present.
--/
+/- Supporting declarations for the following proofs. -/
+
+
+
+
+
 
 set_option autoImplicit false
 set_option genCtorIdx false

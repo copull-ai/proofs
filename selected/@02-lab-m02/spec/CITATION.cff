@@ -1,20 +1,11 @@
 cff-version: 1.2.0
 type: software
-message: "Please cite the statement, source digest and version used in your work."
-title: "Erdős #493 · Product minus sum · Every nonnegative integer as product minus sum"
-version: "1.2.0"
+message: "Cite the theorem name and source digest listed in spec/CATALOGUE_MANIFEST.json."
+title: "Erdős #493 · Product minus sum"
+version: "0.27"
+license: MIT
 authors:
   - family-names: "Yamaguchi"
     given-names: "Natsuki"
-identifiers:
-  - type: other
-    value: "swh:1:cnt:9c48f719177722ea05f66b07c58c5e4e82d99dfb"
-    description: "proof/R71.lean content identifier"
-abstract: "PRIORITY & PROVENANCE SEAL\nGoogle DeepMind · Formal Conjectures\nTier III / Benchmark studies\nTwo integers suffice. Choose 2 and n + 2. Their product exceeds their sum by exactly n, including n = 0.\nThe existence theorem uses integers. Machine representations have additional bounds.\nTiers describe the mathematics. World priority, current open status and external library coverage have not been established.\nLean 4.36.0 / axioms = [] / 0 imports\nUTC is the local receipt file’s modification time. The old receipt contains no export hash. The digest comes from a separate saved module of the same source, read later. No external timestamp or deposit is asserted.\nproof/R71.lean\nSHA-256 ce2301edf3ddaa6ced108b8fc77a960ae8713c6808e64232a35534f94db8f901\nswh:1:cnt:9c48f719177722ea05f66b07c58c5e4e82d99dfb\nReceipt 2026-12-13T17:05:03.989938Z / SHA-256 ce8381f2fa9660519c8f748d81a6042af42e79b2a31bc143d3cf7a842bf550b9\nHistoric export.ndjson SHA-256 unavailable\nReference image SHA-256 affe6a0b3c8f3386cc87a06e8e5054f0efdb02aede832cec224c5f13b9f71b4d\nReadback image SHA-256 dc9a3a18d8d1e3591ead5a32cc37bd8df03e898af379d2c5ef68919a59818edb\nSaved-image readback 2026-12-22T06:32:35.812307Z / export.ndjson SHA-256 aa1d1ce4e3ed9b54cb09b33261a191197d60633c7ae5fb945da5da91d29bda32\nErdos493.Layout.original_goal\ntheorem original_goal :\n    ∃ k : Nat, ∃ N : Int, ∀ n : Int, N ≤ n → ∃ a : Fin k → Int,\n      (∀ i, 2 ≤ a i) ∧ ((List.ofFn a).foldr (· * ·) 1) - (List.ofFn a).sum = n\nErdos493.Layout.two_ports_suffice\ntheorem two_ports_suffice (n : Int) (hn : 0 ≤ n) : ∃ f, Evaluates f n"
-keywords:
-  - "Lean 4.36.0"
-  - "formal proof"
-  - "axioms = []"
-  - "lab-m02"
 url: "https://copull.ai"
 repository-code: "https://github.com/copull-ai/proofs"

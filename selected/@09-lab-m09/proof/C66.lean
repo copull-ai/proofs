@@ -1,4 +1,4 @@
-/- Copyright (c) 2026 Natsuki Yamaguchi. Licensed under CC BY-NC 4.0 (https://creativecommons.org/licenses/by-nc/4.0/). No license or right, express, implied, or by estoppel, is granted under any patent or pending patent application. -/
+/- SPDX-License-Identifier: MIT | Copyright (c) 2026 Natsuki Yamaguchi | https://copull.ai | https://github.com/copull-ai/proofs -/
 set_option genInjectivity false
 /-!
 # A capacity monitor for pairwise least common multiples

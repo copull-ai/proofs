@@ -1,5 +1,5 @@
-/* SPDX-License-Identifier: LicenseRef-NatsukiYamaguchi-Academic-NC-1.0 */
-/* Copyright (c) 2026 Natsuki Yamaguchi */
+/* SPDX-License-Identifier: MIT */
+/* Copyright (c) 2026 Natsuki Yamaguchi | https://copull.ai | https://github.com/copull-ai/proofs */
 #include <stdint.h>
 
 uint8_t trism_cfl_guard(uint8_t active, uint8_t q, uint8_t k) {

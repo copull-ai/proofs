@@ -1,0 +1,48 @@
+{
+  "schema": "copull-edition/2",
+  "id": "lab-m12",
+  "lean": "4.36.0",
+  "author": "Natsuki Yamaguchi",
+  "title": {
+    "de": "Tao S₆ · Unverzerrte Basen",
+    "en": "Tao S₆ · Mutually unbiased bases",
+    "ja": "Tao S₆ · 不偏基底"
+  },
+  "exercise": {
+    "de": "Vier Messungen bestimmen das Paar unter 45 Kandidatenpaaren. Auch bei adaptiver Wahl genügen drei Messungen nicht immer.",
+    "en": "Four readings identify the pair among 45 pairs of candidates. Even an adaptive strategy with three readings cannot always do so.",
+    "ja": "90個の候補を45組に分け、どの組かを4回で特定します。途中の結果に合わせて次の観測を選んでも3回では足りません。"
+  },
+  "result": {
+    "de": "Vier Messungen bestimmen das Paar unter 45 Kandidatenpaaren. Auch bei adaptiver Wahl genügen drei Messungen nicht immer.",
+    "en": "Four readings identify the pair among 45 pairs of candidates. Even an adaptive strategy with three readings cannot always do so.",
+    "ja": "90個の候補を45組に分け、どの組かを4回で特定します。途中の結果に合わせて次の観測を選んでも3回では足りません。"
+  },
+  "boundary": {
+    "de": "Die Ausgabe verwendet eine endliche Tabelle modulo fünf. Der frühere Ausschluss einer dritten Basis setzt ein bestimmtes Modell der komplexen Operationen voraus.",
+    "en": "The download uses a finite table modulo five. The earlier third-basis obstruction assumes a particular model of the complex operations.",
+    "ja": "配布版は5を法とする有限の観測表を扱います。第3基底を排除する先行版の定理には別途、複素数モデルなどの仮定があります。"
+  },
+  "sources": [
+    {
+      "filename": "proof/S57.lean",
+      "source_sha256": "6b9805ba91e8c08b488b0ffbe9b9de6a3aabd588da3277644c62360743bde9f1",
+      "signatures": [
+        {
+          "declaration": "theorem sharp_cost (a : Q5) (b : U → Q5) (c : U → U → Q5) (h : LegalPlan a b c) :\n    (∀ z, z∈bank → decodeTag (scanWord z)=readTag z) ∧\n    (∀ decode : U × U × U → U, ¬∀ z, z∈bank → decode (reads a b c z)=readTag z)",
+          "line": 2136,
+          "name": "PhaseWitness.sharp_cost",
+          "type": "∀ (a : CyclotomicTable.Q5) (b : PhaseWitness.U → CyclotomicTable.Q5)\n  (c : PhaseWitness.U → PhaseWitness.U → CyclotomicTable.Q5),\n  PhaseWitness.LegalPlan a b c →\n    (∀ (z : CyclotomicTable.Q5),\n        z ∈ CyclotomicTable.bank →\n          PhaseWitness.decodeTag (PhaseWitness.scanWord z) = PhaseWitness.readTag z) ∧\n      ∀ (decode : PhaseWitness.U × PhaseWitness.U × PhaseWitness.U → PhaseWitness.U),\n        ¬∀ (z : CyclotomicTable.Q5),\n            z ∈ CyclotomicTable.bank → decode (PhaseWitness.reads a b c z) = PhaseWitness.readTag z"
+        },
+        {
+          "declaration": "theorem certifies_both {q r : Q5} (x : q∈bank) (y : r∈bank) :\n    (assign q r).toNat=mark (rawDot q r).1.1 ∧ witness (assign q r)=1 ∧\n    mark (rawDot q r).1.1≠0 ∧ rawDot q r≠integer 0",
+          "line": 1037,
+          "name": "PhaseWitness.certifies_both",
+          "type": "∀ {q r : CyclotomicTable.Q5},\n  q ∈ CyclotomicTable.bank →\n    r ∈ CyclotomicTable.bank →\n      UInt64.toNat (PhaseWitness.assign q r) = PhaseWitness.mark (CyclotomicTable.rawDot q r).fst.fst ∧\n        PhaseWitness.witness (PhaseWitness.assign q r) = 1 ∧\n          PhaseWitness.mark (CyclotomicTable.rawDot q r).fst.fst ≠ 0 ∧\n            CyclotomicTable.rawDot q r ≠ CyclotomicTable.integer 0"
+        }
+      ],
+      "imports": 0,
+      "axioms": []
+    }
+  ]
+}

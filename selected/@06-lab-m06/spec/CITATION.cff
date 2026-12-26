@@ -1,20 +1,11 @@
 cff-version: 1.2.0
 type: software
-message: "Please cite the statement, source digest and version used in your work."
-title: "Erdős #794 · Harris hypergraph · A nine-vertex counterexample with 28 triples"
-version: "1.2.0"
+message: "Cite the theorem name and source digest listed in spec/CATALOGUE_MANIFEST.json."
+title: "Erdős #794 · Harris hypergraph"
+version: "0.27"
+license: MIT
 authors:
   - family-names: "Yamaguchi"
     given-names: "Natsuki"
-identifiers:
-  - type: other
-    value: "swh:1:cnt:4e34b756785cfa9d9f2c0c6e0ee6caf89311233e"
-    description: "proof/B56.lean content identifier"
-abstract: "PRIORITY & PROVENANCE SEAL\nGoogle DeepMind · Formal Conjectures\nTier III / Benchmark studies\nTwenty-eight distinct triples on nine vertices avoid both three edges on four vertices and seven edges on five.\nThis refutes the proposed guarantee at n = 3 for n³+1 triples on 3n vertices.\nTiers describe the mathematics. World priority, current open status and external library coverage have not been established.\nLean 4.36.0 / axioms = [] / 0 imports\nUTC is the local receipt file’s modification time. The old receipt contains no export hash. The digest comes from a separate saved module of the same source, read later. No external timestamp or deposit is asserted.\nproof/B56.lean\nSHA-256 52783303422c35e1dba1cfd81b7549a0279f0942ad4bcdd9f0066c6ee5422980\nswh:1:cnt:4e34b756785cfa9d9f2c0c6e0ee6caf89311233e\nReceipt 2026-12-13T16:07:07.201611Z / SHA-256 11a6a5f67028b0988c695b3453def7cb28e361479f786816c4d19c2277366a55\nHistoric export.ndjson SHA-256 unavailable\nReference image SHA-256 c51ca74e1746587fd7c2258ead23db750584bdacd2b6406a1cdb418488d04f7d\nReadback image SHA-256 b04c9000ec607faf81549f49cca6051ffc29f10be6629afdcd253c04e1f97e22\nSaved-image readback 2026-12-22T06:32:15.966479Z / export.ndjson SHA-256 5d4773916eacd25b123e6a7542ece2cf6fdc9e2c538bbf14487d41422f22d3db\nPulseTriples.harris_answer\ntheorem harris_answer : ¬ ∀ n : Nat, ∀ es : List Nat,\n    es.Nodup → (∀ e ∈ es, e < 2^(3*n) ∧ (vertices (3*n) e).length = 3) →\n    n^3 + 1 ≤ es.length → subgraph (3*n) es 4 3 ∨ subgraph (3*n) es 5 7"
-keywords:
-  - "Lean 4.36.0"
-  - "formal proof"
-  - "axioms = []"
-  - "lab-m06"
 url: "https://copull.ai"
 repository-code: "https://github.com/copull-ai/proofs"

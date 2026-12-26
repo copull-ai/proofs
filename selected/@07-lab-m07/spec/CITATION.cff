@@ -1,20 +1,11 @@
 cff-version: 1.2.0
 type: software
-message: "Please cite the statement, source digest and version used in your work."
-title: "Erdős #878 (iii) · Prime powers · The first failure of the prime-power bound"
-version: "1.2.0"
+message: "Cite the theorem name and source digest listed in spec/CATALOGUE_MANIFEST.json."
+title: "Erdős #878 (iii) · Prime powers"
+version: "0.27"
+license: MIT
 authors:
   - family-names: "Yamaguchi"
     given-names: "Natsuki"
-identifiers:
-  - type: other
-    value: "swh:1:cnt:8329bf5c67ef1a1c3ebb84d8c3480aaa5ec782d0"
-    description: "proof/B57.lean content identifier"
-abstract: "PRIORITY & PROVENANCE SEAL\nGoogle DeepMind · Formal Conjectures\nTier III / Benchmark studies\nAt 210 the reference maximum is 383, yet 125 + 128 + 189 = 442. The bound holds below 210.\nPart (iii) concerns distinct, pairwise coprime candidates whose prime divisors divide n.\nTiers describe the mathematics. World priority, current open status and external library coverage have not been established.\nLean 4.36.0 / axioms = [] / 0 imports\nUTC is the local receipt file’s modification time. The old receipt contains no export hash. The digest comes from a separate saved module of the same source, read later. No external timestamp or deposit is asserted.\nproof/B57.lean\nSHA-256 218043106b9722142fd4feaeaa5c738447c71173745f4efbd7d83d57d872d909\nswh:1:cnt:8329bf5c67ef1a1c3ebb84d8c3480aaa5ec782d0\nReceipt 2026-12-13T16:44:51.632666Z / SHA-256 a98ab293ff6c3787244ea2e42c8ec1c2f1e31689a484ed80383154a47cba2de9\nHistoric export.ndjson SHA-256 unavailable\nReference image SHA-256 8409f272f1d1d4a608cabc785bbd8033dd11c86a7a407b2b5ab473477956d07a\nReadback image SHA-256 2a969757a490acf7c1efc125765603e9808337581ff64f3391f25747b4179406\nSaved-image readback 2026-12-22T06:32:16.869471Z / export.ndjson SHA-256 7cb0f88e2f9356b8c281af5735e31337680c7d2974526ae269a21a6b40ce129f\nPrimeLedger.original_claim\ntheorem original_claim : ¬ ∀ x : Nat, ∀ n ≤ x, ∀ s : List Nat,\n    candidate n s → s.sum ≤ maximumTo f x\nPrimeLedger.before_bound\ntheorem before_bound (n : Nat) (low : n<210) (x : Nat) (le : n≤x)\n    (xs : List Nat) (ok : candidate n xs) : xs.sum≤maximumTo f x"
-keywords:
-  - "Lean 4.36.0"
-  - "formal proof"
-  - "axioms = []"
-  - "lab-m07"
 url: "https://copull.ai"
 repository-code: "https://github.com/copull-ai/proofs"

@@ -1,0 +1,48 @@
+{
+  "schema": "copull-edition/2",
+  "id": "lab-m27",
+  "lean": "4.36.0",
+  "author": "Natsuki Yamaguchi",
+  "title": {
+    "de": "Pell-Gleichung und Brahmagupta",
+    "en": "Pell · Brahmagupta",
+    "ja": "ペル方程式とブラーマグプタの恒等式"
+  },
+  "exercise": {
+    "de": "Für eine natürliche Nichtquadratzahl D besitzt x²−Dy² = 1 Lösungen mit positivem y und beliebig großem x.",
+    "en": "For a nonsquare natural number D, the equation x²−Dy² = 1 admits solutions with positive y and arbitrarily large x.",
+    "ja": "平方数でない自然数 D に対して、x²−Dy² = 1 には、正の y を保ちながら x をいくらでも大きくできる整数解があります。"
+  },
+  "result": {
+    "de": "Für eine natürliche Nichtquadratzahl D besitzt x²−Dy² = 1 Lösungen mit positivem y und beliebig großem x.",
+    "en": "For a nonsquare natural number D, the equation x²−Dy² = 1 admits solutions with positive y and arbitrarily large x.",
+    "ja": "平方数でない自然数 D に対して、x²−Dy² = 1 には、正の y を保ちながら x をいくらでも大きくできる整数解があります。"
+  },
+  "boundary": {
+    "de": "Für die angegebene Folge mit D = 2 steht die Maschine nach mehr als 25 Schritten still, obwohl weitere Lösungen existieren.",
+    "en": "For the given update with D = 2 the machine is halted after 25 steps have been exceeded, although solutions still exist.",
+    "ja": "D = 2 の指定した更新では25段を超えると固定幅の装置は停止状態です。数学上の解の存在とは両立します。"
+  },
+  "sources": [
+    {
+      "filename": "proof/C58.lean",
+      "source_sha256": "fbb6548f0b6c55585908409be62b392f64f47604db719ec4124cfa55227c77ea",
+      "signatures": [
+        {
+          "declaration": "theorem infinitude {D : Nat} (ns : ∀ k : Nat,D≠k^2) (N : Nat) :\n    ∃ x y : Nat, N<x ∧ 0<y ∧ x^2=D*y^2+1",
+          "line": 893,
+          "name": "Pell.infinitude",
+          "type": "∀ {D : Nat}, (∀ (k : Nat), D ≠ k ^ 2) → ∀ (N : Nat), ∃ x y, N < x ∧ 0 < y ∧ x ^ 2 = D * y ^ 2 + 1"
+        },
+        {
+          "declaration": "theorem infinite_but_stopped (n : Nat) (h : 25<n) :\n    (∃ x y : Int, n<x ∧ 0<y ∧ Pell.norm 2 x y=1) ∧\n    (run 2 two start n).1=0 ∧ readPoint (run 2 two start n).2 ≠ orbit n ∧\n    energy 2 (readPoint (run 2 two start n).2)=1",
+          "line": 2973,
+          "name": "PellReserve.infinite_but_stopped",
+          "type": "∀ (n : Nat),\n  25 < n →\n    (∃ x y, ↑n < x ∧ 0 < y ∧ Pell.norm 2 x y = 1) ∧\n      (PellReserve.run 2 PellReserve.two PellReserve.start n).fst = 0 ∧\n        PellReserve.readPoint (PellReserve.run 2 PellReserve.two PellReserve.start n).snd ≠\n            PellReserve.orbit n ∧\n          PellReserve.energy 2\n              (PellReserve.readPoint (PellReserve.run 2 PellReserve.two PellReserve.start n).snd) =\n            1"
+        }
+      ],
+      "imports": 0,
+      "axioms": []
+    }
+  ]
+}

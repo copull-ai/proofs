@@ -1,4 +1,3 @@
-SPDX-License-Identifier: CC-BY-NC-4.0 OR LicenseRef-NatsukiYamaguchi-Academic-NC-1.0
-SPDX-FileCopyrightText: Copyright (c) 2026 Natsuki Yamaguchi <https://copull.ai>
-SPDX-FileComment: Repository & Zero-Axiom Lean 4.36.0 Proofs: https://github.com/copull-ai/proofs
-SPDX-FileComment: Historical project placeholder in frozen original header ('Pure Mathematics Formalization Authors') refers to Natsuki Yamaguchi.
+SPDX-License-Identifier: MIT
+SPDX-FileCopyrightText: 2026 Natsuki Yamaguchi <https://copull.ai>
+SPDX-FileComment: https://github.com/copull-ai/proofs

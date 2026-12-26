@@ -5,7 +5,7 @@
       "accepted": true,
       "basis": {
         "receipts/images.json": "958b052b4204d734d3b89a1e79ad4941124996b0f40ec729ac4e88942d20bc96",
-        "src/avr8/sha256.c": "5785ef79344e4a3f7ceb9d6b1024f75df97113cba8bc6afe5dd8bb4d72ac87df",
+        "src/avr8/sha256.c": "2d45834929c667daaecdd4b3b505e683d5cb64b15fed992a4ae37922c94379bc",
         "src/c99/sha256.h": "09bab82d75a63483e091014d3fd557e44837be99940e4a1c46616feaccca99c5"
       },
       "cases": 14,
@@ -17,7 +17,7 @@
       "accepted": true,
       "basis": {
         "receipts/images.json": "958b052b4204d734d3b89a1e79ad4941124996b0f40ec729ac4e88942d20bc96",
-        "src/c99/sha256.c": "e9f9485bcb89b7fe8820f3b6d37d02c95be1205d99144909b16b9d97a46ff798",
+        "src/c99/sha256.c": "181731a7e4408e4e0d2db9eeb8cf1c6fbe1ceccd63ce9c1435a18720fe1249a8",
         "src/c99/sha256.h": "09bab82d75a63483e091014d3fd557e44837be99940e4a1c46616feaccca99c5"
       },
       "cases": 14,
@@ -29,7 +29,7 @@
       "accepted": true,
       "basis": {
         "receipts/images.json": "958b052b4204d734d3b89a1e79ad4941124996b0f40ec729ac4e88942d20bc96",
-        "src/c99/sha256.c": "e9f9485bcb89b7fe8820f3b6d37d02c95be1205d99144909b16b9d97a46ff798",
+        "src/c99/sha256.c": "181731a7e4408e4e0d2db9eeb8cf1c6fbe1ceccd63ce9c1435a18720fe1249a8",
         "src/c99/sha256.h": "09bab82d75a63483e091014d3fd557e44837be99940e4a1c46616feaccca99c5"
       },
       "cases": 14,
@@ -41,7 +41,7 @@
       "accepted": true,
       "basis": {
         "receipts/images.json": "958b052b4204d734d3b89a1e79ad4941124996b0f40ec729ac4e88942d20bc96",
-        "src/c99/sha256.c": "e9f9485bcb89b7fe8820f3b6d37d02c95be1205d99144909b16b9d97a46ff798",
+        "src/c99/sha256.c": "181731a7e4408e4e0d2db9eeb8cf1c6fbe1ceccd63ce9c1435a18720fe1249a8",
         "src/c99/sha256.h": "09bab82d75a63483e091014d3fd557e44837be99940e4a1c46616feaccca99c5"
       },
       "cases": 14,
@@ -53,7 +53,7 @@
       "accepted": true,
       "basis": {
         "receipts/images.json": "958b052b4204d734d3b89a1e79ad4941124996b0f40ec729ac4e88942d20bc96",
-        "src/c99/sha256.c": "e9f9485bcb89b7fe8820f3b6d37d02c95be1205d99144909b16b9d97a46ff798",
+        "src/c99/sha256.c": "181731a7e4408e4e0d2db9eeb8cf1c6fbe1ceccd63ce9c1435a18720fe1249a8",
         "src/c99/sha256.h": "09bab82d75a63483e091014d3fd557e44837be99940e4a1c46616feaccca99c5"
       },
       "cases": 211,
@@ -66,7 +66,7 @@
       "basis": {
         "receipts/images.json": "958b052b4204d734d3b89a1e79ad4941124996b0f40ec729ac4e88942d20bc96",
         "receipts/observations.json": "62cc56290cbdcb5e68266303d2143b8a0130d0d2de9f6b4b48ece4e99293b6b6",
-        "src/avr8/sha256.c": "5785ef79344e4a3f7ceb9d6b1024f75df97113cba8bc6afe5dd8bb4d72ac87df"
+        "src/avr8/sha256.c": "2d45834929c667daaecdd4b3b505e683d5cb64b15fed992a4ae37922c94379bc"
       },
       "cases": 316,
       "id": "cycle-pairs",
@@ -77,12 +77,12 @@
       "accepted": true,
       "basis": {
         "receipts/observations.json": "62cc56290cbdcb5e68266303d2143b8a0130d0d2de9f6b4b48ece4e99293b6b6",
-        "src/c99/sha256.c": "e9f9485bcb89b7fe8820f3b6d37d02c95be1205d99144909b16b9d97a46ff798",
+        "src/c99/sha256.c": "181731a7e4408e4e0d2db9eeb8cf1c6fbe1ceccd63ce9c1435a18720fe1249a8",
         "src/c99/sha256.h": "09bab82d75a63483e091014d3fd557e44837be99940e4a1c46616feaccca99c5",
         "src/cpp20/sha256.hpp": "3d5e1e1c3bcc0847b2cfeeaa303b1d8fbc1412d10f0f0cac3c5ee4d4857680ae",
         "src/plc/sha256.st": "dcaab7caa44e4ba02386461a952b515338830009ae3bb15da4a2af5f7c8c3de8",
         "src/rtl/sha256.v": "8faf63f5d8e6d0a301a0ce6109aed0ec74ad4d2c9b2fe51d071869ab00fd7951",
-        "src/rust/sha256.rs": "e62859f6f2797cd16f3823cca0717bab64c1f577c67243e00c521a7f99719613",
+        "src/rust/sha256.rs": "82ea7ad38eb0682e8abb5db715a2dc3f6f2a44550c68883259e653af94cbfc08",
         "src/wasm/build.c": "8721f3171a8698fb42a7e2fe2a01518129b538ee2e335784a8165ee04ed679c8",
         "src/wasm/sha256.wasm": "26ebca9021d84e4ddc315c49fe43ffe4d04f13b740b95dffc205d572a4e47ecd",
         "src/wasm/sha256.wgsl": "92c1bba6d8cbc5ce622290842cbd6a18e5c70b47d32388077a9fda3117a34fc0",
@@ -97,7 +97,7 @@
       "accepted": true,
       "basis": {
         "receipts/observations.json": "62cc56290cbdcb5e68266303d2143b8a0130d0d2de9f6b4b48ece4e99293b6b6",
-        "src/c99/sha256.c": "e9f9485bcb89b7fe8820f3b6d37d02c95be1205d99144909b16b9d97a46ff798",
+        "src/c99/sha256.c": "181731a7e4408e4e0d2db9eeb8cf1c6fbe1ceccd63ce9c1435a18720fe1249a8",
         "src/plc/sha256.st": "dcaab7caa44e4ba02386461a952b515338830009ae3bb15da4a2af5f7c8c3de8",
         "src/rtl/sha256.v": "8faf63f5d8e6d0a301a0ce6109aed0ec74ad4d2c9b2fe51d071869ab00fd7951"
       },
@@ -110,12 +110,12 @@
       "accepted": true,
       "basis": {
         "receipts/observations.json": "62cc56290cbdcb5e68266303d2143b8a0130d0d2de9f6b4b48ece4e99293b6b6",
-        "src/c99/sha256.c": "e9f9485bcb89b7fe8820f3b6d37d02c95be1205d99144909b16b9d97a46ff798",
+        "src/c99/sha256.c": "181731a7e4408e4e0d2db9eeb8cf1c6fbe1ceccd63ce9c1435a18720fe1249a8",
         "src/c99/sha256.h": "09bab82d75a63483e091014d3fd557e44837be99940e4a1c46616feaccca99c5",
         "src/cpp20/sha256.hpp": "3d5e1e1c3bcc0847b2cfeeaa303b1d8fbc1412d10f0f0cac3c5ee4d4857680ae",
         "src/plc/sha256.st": "dcaab7caa44e4ba02386461a952b515338830009ae3bb15da4a2af5f7c8c3de8",
         "src/rtl/sha256.v": "8faf63f5d8e6d0a301a0ce6109aed0ec74ad4d2c9b2fe51d071869ab00fd7951",
-        "src/rust/sha256.rs": "e62859f6f2797cd16f3823cca0717bab64c1f577c67243e00c521a7f99719613",
+        "src/rust/sha256.rs": "82ea7ad38eb0682e8abb5db715a2dc3f6f2a44550c68883259e653af94cbfc08",
         "src/wasm/build.c": "8721f3171a8698fb42a7e2fe2a01518129b538ee2e335784a8165ee04ed679c8",
         "src/wasm/sha256.wasm": "26ebca9021d84e4ddc315c49fe43ffe4d04f13b740b95dffc205d572a4e47ecd",
         "src/wasm/sha256.wgsl": "92c1bba6d8cbc5ce622290842cbd6a18e5c70b47d32388077a9fda3117a34fc0",
@@ -172,5 +172,14 @@
       "scope": "Unedited generated C, scalar answers per build. 29 entry functions. No compiler equivalence claim."
     }
   ],
-  "schema": "trism-checks/1"
+  "schema": "trism-checks/1",
+  "provenance": {
+    "commit": "6841051fb583596aa56b5c671d104d9f3c039cc5",
+    "note": "The observations are historical. The basis hashes identify the corresponding files here. Below are the original digests for files changed since the observations. This revision separately replays the C99 checks in verify.sh.",
+    "original_digests": {
+      "src/avr8/sha256.c": "5785ef79344e4a3f7ceb9d6b1024f75df97113cba8bc6afe5dd8bb4d72ac87df",
+      "src/c99/sha256.c": "e9f9485bcb89b7fe8820f3b6d37d02c95be1205d99144909b16b9d97a46ff798",
+      "src/rust/sha256.rs": "e62859f6f2797cd16f3823cca0717bab64c1f577c67243e00c521a7f99719613"
+    }
+  }
 }

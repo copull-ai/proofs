@@ -1256,8 +1256,10 @@ static int is_pure_math_folder(const char *edition) {
     return 0;
 }
 
+typedef enum { LEDGER, LEAN_CHECK, EXTERNAL_CHECK } CheckMode;
+
 static void check_one_subject_olean(const char *root, const char *edition, const LeanSubject *subj,
-                                    int use_leanchecker, int run_elegance) {
+                                    CheckMode mode, int run_elegance) {
     char src_path[PATH_MAX];
     char tmp_tpl[PATH_MAX];
     char *work;
@@ -1308,7 +1310,7 @@ static void check_one_subject_olean(const char *root, const char *edition, const
     }
     proc_free(&p1);
 
-    if (use_leanchecker) {
+    if (mode) {
         char *lc_argv[4];
         ProcRes plc;
         lc_argv[0] = "leanchecker";
@@ -1357,7 +1359,7 @@ static void check_one_subject_olean(const char *root, const char *edition, const
     proc_free(&p2);
     free(expected);
 
-    if (subj->rec_constants >= 0L) {
+    {
         char cprobe_path[PATH_MAX], want[64];
         char *c_argv[3];
         ProcRes pc;
@@ -1373,10 +1375,20 @@ static void check_one_subject_olean(const char *root, const char *edition, const
             "  let env <- getEnv\n"
             "  let some idx := env.getModuleIdx? `%s | throwError \"module not found\"\n"
             "  let mut n : Nat := 0\n"
-            "  for (name, _) in env.constants.map\xe2\x82\x81.toList do\n"
-            "    if env.getModuleIdxFor? name == some idx then n := n + 1\n"
+            "  let mut names : Array String := #[]\n"
+            "  for (name, c) in env.constants.map\xe2\x82\x81.toList do\n"
+            "    if env.getModuleIdxFor? name != some idx then continue\n"
+            "    n := n + 1\n"
+            "    let ax <- Lean.collectAxioms name\n"
+            "    unless ax.isEmpty do throwError s!\"axioms for {name}: {ax}\"\n"
+            "    if !isPrivateName name then\n"
+            "      if let .thmInfo _ := c then names := names.push name.toString\n"
+            "  if n == 0 then throwError \"empty module\"\n"
+            "  if %s then\n"
+            "    let some work <- IO.getEnv \"LEAN_PATH\" | throwError \"missing work directory\"\n"
+            "    IO.FS.writeFile (System.FilePath.mk work / \"public.txt\") (String.intercalate \"\\n\" names.toList ++ \"\\n\")\n"
             "  IO.println s!\"CONSTANTS {n}\"\n",
-            stem, stem);
+            stem, stem, mode == EXTERNAL_CHECK ? "true" : "false");
         fclose(cfp);
         c_argv[0] = "lean";
         c_argv[1] = cprobe_path;
@@ -1384,8 +1396,9 @@ static void check_one_subject_olean(const char *root, const char *edition, const
         pc = run_tool(root, c_argv, work);
         unlink(cprobe_path);
         snprintf(want, sizeof(want), "CONSTANTS %ld\n", subj->rec_constants);
-        if (pc.exit_code != 0 || !is_blank_str(pc.err) || strcmp(pc.out, want) != 0) {
-            fprintf(stderr, "STOP module constant count of %s differs from receipts/originals.json "
+        if (pc.exit_code != 0 || !is_blank_str(pc.err) ||
+            (subj->rec_constants >= 0L && strcmp(pc.out, want) != 0)) {
+            fprintf(stderr, "STOP all-constant axiom audit or count mismatch for %s "
                             "(recorded %ld)\n%s%s\n", src_path, subj->rec_constants, pc.out, pc.err);
             proc_free(&pc);
             unlink(olean_path);
@@ -1393,6 +1406,18 @@ static void check_one_subject_olean(const char *root, const char *edition, const
             exit(1);
         }
         proc_free(&pc);
+    }
+
+    if (mode == EXTERNAL_CHECK) {
+        char *export_argv[] = { "bash", "scripts/check_export.sh", stem, NULL };
+        ProcRes result = run_tool(root, export_argv, work);
+        if (result.exit_code != 0 || !is_blank_str(result.err)) {
+            fprintf(stderr, "STOP external replay of %s\n%s%s\n", src_path, result.out, result.err);
+            exit(1);
+        }
+        fputs(result.out, stdout);
+        fflush(stdout);
+        proc_free(&result);
     }
 
     if (run_elegance) {
@@ -1422,11 +1447,11 @@ static void check_one_subject_olean(const char *root, const char *edition, const
 }
 
 static void run_subject_checks(const char *root, const char *edition, const LeanSubject *rows,
-                               size_t n_rows, int use_leanchecker, int run_elegance, int inner_jobs) {
+                               size_t n_rows, CheckMode mode, int run_elegance, int inner_jobs) {
     size_t i;
     if (inner_jobs <= 1 || n_rows <= 1u) {
         for (i = 0u; i < n_rows; ++i) {
-            check_one_subject_olean(root, edition, &rows[i], use_leanchecker, run_elegance);
+            check_one_subject_olean(root, edition, &rows[i], mode, run_elegance);
         }
         return;
     }
@@ -1441,7 +1466,7 @@ static void run_subject_checks(const char *root, const char *edition, const Lean
                 pid_t pid = fork();
                 if (pid < 0) stop_msg("fork failed");
                 if (pid == 0) {
-                    check_one_subject_olean(root, edition, &rows[next_idx], use_leanchecker, run_elegance);
+                    check_one_subject_olean(root, edition, &rows[next_idx], mode, run_elegance);
                     _exit(0);
                 }
                 next_idx++;
@@ -1522,10 +1547,10 @@ static size_t verify_subjects_phase_a(const char *edition, const LeanSubject *ro
     return done;
 }
 
-static size_t examine_edition(const char *root, const char *edition, int use_leanchecker,
+static size_t examine_edition(const char *root, const char *edition, CheckMode mode,
                               int strict_lexical, int use_elegance, int inner_jobs, int *out_ran_elegance) {
-    char p_scope[PATH_MAX], p_orig[PATH_MAX], p_prio[PATH_MAX], p_proof_dir[PATH_MAX];
-    JVal *scope, *orig = NULL, *prio = NULL;
+    char p_scope[PATH_MAX], p_orig[PATH_MAX], p_catalogue[PATH_MAX], p_proof_dir[PATH_MAX];
+    JVal *scope, *orig = NULL, *catalogue = NULL;
     const JVal *subjects, *criteria, *roots, *images, *sources, *level_v;
     int is_archival = 0;
     int run_elegance = 0;
@@ -1556,10 +1581,10 @@ static size_t examine_edition(const char *root, const char *edition, int use_lea
         if (!orig || orig->type != J_OBJ) stop_msg("invalid receipts/originals.json");
     }
     sync_constants = receipt_counts_synchronously(orig);
-    if (snprintf(p_prio, sizeof(p_prio), "%s/spec/PRIORITY_CLAIM.json", edition) < (int)sizeof(p_prio) &&
-        file_exists(p_prio)) {
-        prio = json_parse_file(p_prio);
-        if (!prio || prio->type != J_OBJ) stop_msg("invalid spec/PRIORITY_CLAIM.json");
+    if (snprintf(p_catalogue, sizeof(p_catalogue), "%s/spec/CATALOGUE_MANIFEST.json", edition) < (int)sizeof(p_catalogue) &&
+        file_exists(p_catalogue)) {
+        catalogue = json_parse_file(p_catalogue);
+        if (!catalogue || catalogue->type != J_OBJ) stop_msg("invalid spec/CATALOGUE_MANIFEST.json");
     }
 
     criteria = jobj_get(scope, "criteria");
@@ -1630,7 +1655,7 @@ static size_t examine_edition(const char *root, const char *edition, int use_lea
                     }
                 }
             }
-            sources = prio ? jobj_get(prio, "sources") : NULL;
+            sources = catalogue ? jobj_get(catalogue, "sources") : NULL;
             if (sources && sources->type == J_ARR) {
                 for (j = 0u; j < sources->len; ++j) {
                     const JVal *src = sources->items[j];
@@ -1680,7 +1705,7 @@ static size_t examine_edition(const char *root, const char *edition, int use_lea
     }
 
     done = verify_subjects_phase_a(edition, rows, n_rows, is_archival, strict_lexical, run_elegance);
-    run_subject_checks(root, edition, rows, n_rows, use_leanchecker, run_elegance, inner_jobs);
+    run_subject_checks(root, edition, rows, n_rows, mode, run_elegance, inner_jobs);
 
     for (i = 0u; i < n_rows; ++i) {
         free(rows[i].name);
@@ -1693,7 +1718,7 @@ static size_t examine_edition(const char *root, const char *edition, int use_lea
     sl_free(&disk_lean);
     jfree(scope);
     jfree(orig);
-    jfree(prio);
+    jfree(catalogue);
     return done;
 }
 
@@ -1723,7 +1748,7 @@ static void collect_shelf(const char *root, const char *shelf, StrList *out) {
 
 int main(int argc, char **argv) {
     int check_all = 0;
-    int use_leanchecker = 0;
+    CheckMode mode = LEDGER;
     int strict_lexical = 0;
     int use_elegance = 0;
     int jobs = 1;
@@ -1738,7 +1763,9 @@ int main(int argc, char **argv) {
         if (strcmp(argv[i], "--all") == 0) {
             check_all = 1;
         } else if (strcmp(argv[i], "--leanchecker") == 0) {
-            use_leanchecker = 1;
+            if (mode == LEDGER) mode = LEAN_CHECK;
+        } else if (strcmp(argv[i], "--nanoda") == 0) {
+            mode = EXTERNAL_CHECK;
         } else if (strcmp(argv[i], "--strict-lexical") == 0) {
             strict_lexical = 1;
         } else if (strcmp(argv[i], "--elegance") == 0) {
@@ -1748,7 +1775,7 @@ int main(int argc, char **argv) {
             if (jv < 1L || jv > 64L) stop_msg("invalid --jobs count (expected 1..64)");
             jobs = (int)jv;
         } else if (strcmp(argv[i], "--help") == 0 || strcmp(argv[i], "-h") == 0) {
-            printf("Usage: verify_zero_axiom [--leanchecker] [--strict-lexical] [--elegance] [--jobs N] (--all | FOLDER [FOLDER ...])\n");
+            printf("Usage: verify_zero_axiom [--leanchecker | --nanoda] [--strict-lexical] [--elegance] [--jobs N] (--all | FOLDER [FOLDER ...])\n");
             return 0;
         } else if (argv[i][0] == '-') {
             fprintf(stderr, "Unknown option: %s\n", argv[i]);
@@ -1764,7 +1791,7 @@ int main(int argc, char **argv) {
     }
 
     if ((check_all && folders.len > 0u) || (!check_all && folders.len == 0u)) {
-        fprintf(stderr, "Usage: verify_zero_axiom [--leanchecker] [--strict-lexical] [--elegance] [--jobs N] (--all | FOLDER [FOLDER ...])\n");
+        fprintf(stderr, "Usage: verify_zero_axiom [--leanchecker | --nanoda] [--strict-lexical] [--elegance] [--jobs N] (--all | FOLDER [FOLDER ...])\n");
         sl_free(&folders);
         return 2;
     }
@@ -1783,6 +1810,7 @@ int main(int argc, char **argv) {
 
     if (check_all) {
         char pm[PATH_MAX + 32];
+        collect_shelf(root, "certificates", &folders);
         collect_shelf(root, "industrial-classic", &folders);
         collect_shelf(root, "physics", &folders);
         collect_shelf(root, "selected", &folders);
@@ -1794,14 +1822,14 @@ int main(int argc, char **argv) {
     if (jobs <= 1 || folders.len <= 1u) {
         for (i = 0u; i < folders.len; ++i) {
             int ran_elegance = 0;
-            size_t n = examine_edition(root, folders.items[i], use_leanchecker, strict_lexical, use_elegance, jobs, &ran_elegance);
+            size_t n = examine_edition(root, folders.items[i], mode, strict_lexical, use_elegance, jobs, &ran_elegance);
             const char *disp = folders.items[i];
             size_t rlen = strlen(root);
             if (strncmp(disp, root, rlen) == 0 && disp[rlen] == '/') disp += rlen + 1u;
             total += n;
             printf("ok  %-44s %3zu named theorems, no axiom%s%s\n",
                    disp, n,
-                   use_leanchecker ? " (+leanchecker)" : "",
+                   mode == EXTERNAL_CHECK ? " (+leanchecker +nanoda)" : mode ? " (+leanchecker)" : "",
                    ran_elegance ? " (+elegance)" : "");
             fflush(stdout);
         }
@@ -1826,7 +1854,7 @@ int main(int argc, char **argv) {
                     FILE *rfp;
                     int ran_elegance = 0;
                     int sub_jobs = is_pure_math_folder(folders.items[idx]) ? jobs : 1;
-                    size_t n = examine_edition(root, folders.items[idx], use_leanchecker, strict_lexical, use_elegance, sub_jobs, &ran_elegance);
+                    size_t n = examine_edition(root, folders.items[idx], mode, strict_lexical, use_elegance, sub_jobs, &ran_elegance);
                     snprintf(rpath, sizeof(rpath), "%s/%zu.res", bdir, idx);
                     rfp = fopen(rpath, "wb");
                     if (!rfp) _exit(1);
@@ -1865,7 +1893,7 @@ int main(int argc, char **argv) {
                     total += n;
                     printf("ok  %-44s %3zu named theorems, no axiom%s%s\n",
                            disp, n,
-                           use_leanchecker ? " (+leanchecker)" : "",
+                           mode == EXTERNAL_CHECK ? " (+leanchecker +nanoda)" : mode ? " (+leanchecker)" : "",
                            ran_elegance ? " (+elegance)" : "");
                 }
             }

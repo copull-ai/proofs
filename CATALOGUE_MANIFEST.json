@@ -1,0 +1,501 @@
+{
+  "schema": "copull-catalogue/2",
+  "version": "0.27",
+  "author": "Natsuki Yamaguchi",
+  "lean": "4.36.0",
+  "certificates": [
+    {
+      "lean_path": "certificates/autocorrelation/proof/BarnardSteinerbergerLBChecked.lean",
+      "source_sha256": "132fe9b2ca9c304c9b229cb931d3a8c5d28d044e94dd04245c7ccd936b13c642",
+      "license": "MIT",
+      "theorems": [
+        "BarnardSteinerbergerLBChecked.autocorrelation_certificates",
+        "BarnardSteinerbergerLBChecked.bound_exceeds_record",
+        "BarnardSteinerbergerLBChecked.shape"
+      ]
+    },
+    {
+      "lean_path": "certificates/hadamard/proof/Hadamard2396.lean",
+      "source_sha256": "e1537caa4dee3fc9c31f202afc2fc39ea0351aa63fdd442f3b6cf752e149d238",
+      "license": "CC-BY-4.0",
+      "theorems": [
+        "Hadamard2396.hadamard_exists",
+        "Hadamard2396.norm",
+        "Hadamard2396.orthogonal"
+      ]
+    },
+    {
+      "lean_path": "certificates/hadamard/proof/Hadamard2572.lean",
+      "source_sha256": "c0106192d47d71a8a20b4f7418db29ba460b967dc75a1fe02b54d2b4cd679fa6",
+      "license": "Apache-2.0",
+      "theorems": [
+        "Hadamard2572.hadamard_exists",
+        "Hadamard2572.norm",
+        "Hadamard2572.orthogonal"
+      ]
+    }
+  ],
+  "formal_proof_dispatches": [
+    {
+      "id": "TaoS6MubCore",
+      "lean_path": "pure-math/proof/TaoS6MubCore.lean",
+      "anchor_line": 6969,
+      "anchor_symbol": "h3_tao_orbit_no_third_mub",
+      "target_problem_url": "https://github.com/google-deepmind/formal-conjectures/issues/6918",
+      "scope_note": "Own definitions over ordered fields with sqrt 3 and sqrt 15; in-file model Q(sqrt 3, sqrt 5). No instance for the real numbers and no bridge to the definitions of OIerYangJZ/mub6-triples-lean, so this is not a drop-in proof of its taoNoThird.",
+      "prior_formal_proofs": [],
+      "source_sha256": "7c33f6a31f1a29b0ca7ece3b796b589d07e178f4ff7a11ee25a23e29f78a11a9",
+      "bytes": 518428
+    },
+    {
+      "id": "GrasslF6MubCore",
+      "lean_path": "pure-math/proof/GrasslF6MubCore.lean",
+      "anchor_line": 7113,
+      "anchor_symbol": "no_fourth_mub_scaled_f6_orbit",
+      "target_problem_url": "https://github.com/OIerYangJZ/mub6-triples-lean",
+      "scope_note": "Own definitions over ordered fields with a positive fourth root of 12; in-file model Q(12^(1/4)). Covers the class of F_2 x F_3 only, not the two-parameter Fourier family, so NoQuartetThroughFourierFamily is not discharged. No bridge to external definitions.",
+      "prior_formal_proofs": [],
+      "source_sha256": "56d153c802f84e367c61928dd23abd3401ee3864609087862686689b58d28585",
+      "bytes": 897520
+    },
+    {
+      "id": "E834",
+      "lean_path": "pure-math/proof/E834.lean",
+      "anchor_line": 62,
+      "anchor_symbol": "erdos_834_ii",
+      "target_problem_url": "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/834.lean",
+      "scope_note": "Own bit-mask definitions; no bridge to the Mathlib statement erdos_834.parts.ii, which carried no formal-proof link when read on 2026-12-25.",
+      "prior_formal_proofs": [],
+      "source_sha256": "db5bef21161a2fe528221425f7018db142da703ec20dd95a0da47476055a2cd5",
+      "bytes": 39802
+    },
+    {
+      "id": "Green14Small",
+      "lean_path": "pure-math/proof/Green14Small.lean",
+      "anchor_line": 531,
+      "anchor_symbol": "exact_W_3_3_4_5",
+      "target_problem_url": "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/GreensOpenProblems/14.lean",
+      "scope_note": "Suite Green14Small, MixedFirst, MixedB, MixedC, MixedD with own definitions. The bounds for k = 21..32 and 34..39 (18 values) equal upstream W_3_k_lower statements that carried no formal-proof link on 2026-12-25; for k = 8 and 10..19 only the lower half of the upstream equalities is proved; k = 3, 4, 5, 6, 7, 9, 20, 33 already had linked formal proofs, and the k = 33 bound here (1064) is weaker than the upstream one (1084).",
+      "prior_formal_proofs": [],
+      "source_sha256": "f077d13cf3052bedece7077e8d4aaf8a2de36a4ab49488d8fa9242c19166bade",
+      "bytes": 66874
+    },
+    {
+      "id": "Green22Two",
+      "lean_path": "pure-math/proof/Green22Two.lean",
+      "anchor_line": 187,
+      "anchor_symbol": "forced_two_iff",
+      "target_problem_url": "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/GreensOpenProblems/22.lean",
+      "scope_note": "Suite Green22Formal, Green22Two, Green22Three with own definitions. The growth of N0(r), which is the problem itself, is untouched.",
+      "prior_formal_proofs": [],
+      "source_sha256": "c5367969858bfa69ffeca94ef641c4e5959553a5771cf6275b411bae67c3b88a",
+      "bytes": 32072
+    },
+    {
+      "id": "OpenAiQuarticQueryCore",
+      "lean_path": "pure-math/proof/OpenAiQuarticQueryCore.lean",
+      "anchor_line": 1920,
+      "anchor_symbol": "search_randomized_query_lower_bound",
+      "target_problem_url": "https://github.com/openai/math",
+      "scope_note": "Defines neither a separating function nor R(f), Q(f); states no separation. The source text that motivated the lemmas was not independently checked.",
+      "prior_formal_proofs": [],
+      "source_sha256": "22a327b3591543705aa859fb71ec906172bd39051766a645a1fbdbaa75b91a2e",
+      "bytes": 103932
+    },
+    {
+      "id": "Knuth",
+      "lean_path": "pure-math/proof/Knuth.lean",
+      "anchor_line": 6016,
+      "anchor_symbol": "directed_torus_three_hamiltonian_cycles_iff",
+      "target_problem_url": "https://github.com/google-deepmind/formal-conjectures/tree/main/FormalConjectures/Paper",
+      "scope_note": "Single zero-import file with own definitions; no equivalence with the upstream statements is proved. Earlier formal proofs exist for every case.",
+      "prior_formal_proofs": [
+        "https://api.github.com/repositories/1173344620",
+        "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-29-000139",
+        "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-18-000154"
+      ],
+      "source_sha256": "32cf1162553d4ae69c912a2239671c03fd0fe396e8abb6b417efdfeb7c21d311",
+      "bytes": 388916
+    },
+    {
+      "id": "E1033",
+      "lean_path": "pure-math/proof/E1033.lean",
+      "anchor_line": 36,
+      "anchor_symbol": "erdos_1033_three_halves",
+      "target_problem_url": "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/1033.lean",
+      "scope_note": "Own graph definitions. The upstream variant three_halves already has a linked formal proof.",
+      "prior_formal_proofs": [
+        "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-28-000069"
+      ],
+      "source_sha256": "f9b862ff36dd13713f5b1804efa6a3354119135994f906f84717b78789d1ec8f",
+      "bytes": 1926
+    },
+    {
+      "id": "Law9435",
+      "lean_path": "pure-math/proof/Law9435.lean",
+      "anchor_line": 516,
+      "anchor_symbol": "minimal_model_7",
+      "target_problem_url": "https://teorth.github.io/equational_theories/blueprint/order-5-austin-laws.html",
+      "scope_note": "Suite Law9435, Law7994, Law17260, SmallModelExclusion. No open-problem status is claimed.",
+      "prior_formal_proofs": [],
+      "source_sha256": "589f5404a4df782a1a6232ec7f4dda8a3ea6d11c73869695175378b8ed4dd5a5",
+      "bytes": 59075
+    }
+  ],
+  "selected": [
+    {
+      "id": "lab-m01",
+      "folder": "selected/@01-lab-m01",
+      "title": "Erdős #231 · Abelian squares",
+      "sources": [
+        {
+          "filename": "proof/R70.lean",
+          "source_sha256": "018f7f05b293f117b21cf85f91276e4510f9e8e7a709420ce095b67d0c694925"
+        }
+      ]
+    },
+    {
+      "id": "lab-m02",
+      "folder": "selected/@02-lab-m02",
+      "title": "Erdős #493 · Product minus sum",
+      "sources": [
+        {
+          "filename": "proof/R71.lean",
+          "source_sha256": "a0104fb5411c49d18d61f6d7d2fb992d41178b9c358cab7fe323ee68864a45ca"
+        }
+      ]
+    },
+    {
+      "id": "lab-m03",
+      "folder": "selected/@03-lab-m03",
+      "title": "Erdős #619 · Diameter two",
+      "sources": [
+        {
+          "filename": "proof/B53.lean",
+          "source_sha256": "a66731549b0acf4b2a4bf3eec86d029e673b35b32f95e52614bc628cba444c96"
+        },
+        {
+          "filename": "proof/B54.lean",
+          "source_sha256": "f1290dbd62bb9ec2eda6b397b549865462dc43f1cb81ebc601fa15b01e3a716d"
+        }
+      ]
+    },
+    {
+      "id": "lab-m04",
+      "folder": "selected/@04-lab-m04",
+      "title": "Erdős #645 · Sparse progressions",
+      "sources": [
+        {
+          "filename": "proof/B51.lean",
+          "source_sha256": "2d18a262d9982c71279233fb5a9ce367aca543c907f5f6038559526c4125d89e"
+        }
+      ]
+    },
+    {
+      "id": "lab-m05",
+      "folder": "selected/@05-lab-m05",
+      "title": "Erdős #674 · xˣ yʸ = zᶻ",
+      "sources": [
+        {
+          "filename": "proof/C68.lean",
+          "source_sha256": "720bc2b95cafb19860f15e132a87843990f0ebb0851a8370ba0b29163770cd8a"
+        },
+        {
+          "filename": "proof/C69.lean",
+          "source_sha256": "cc437bf83707f97565514e11653b9a182c280edab7d615036018bd9ed7c572c5"
+        }
+      ]
+    },
+    {
+      "id": "lab-m06",
+      "folder": "selected/@06-lab-m06",
+      "title": "Erdős #794 · Harris hypergraph",
+      "sources": [
+        {
+          "filename": "proof/B56.lean",
+          "source_sha256": "1b5bdb68a18d71d337f18ef4f2f9345e7e3ec04bded27f6e74a242ffe68127fb"
+        }
+      ]
+    },
+    {
+      "id": "lab-m07",
+      "folder": "selected/@07-lab-m07",
+      "title": "Erdős #878 (iii) · Prime powers",
+      "sources": [
+        {
+          "filename": "proof/B57.lean",
+          "source_sha256": "3e4ffa0800635d8fb103715baca8f725ddc931ff8c3ca60694525ea4743e0c87"
+        }
+      ]
+    },
+    {
+      "id": "lab-m08",
+      "folder": "selected/@08-lab-m08",
+      "title": "Erdős #939 · r = 7, 8",
+      "sources": [
+        {
+          "filename": "proof/B58.lean",
+          "source_sha256": "d6a7d3a33cb81f2b7e2c7d3ebcad9b671a3306df885241d8a927c4b31539580d"
+        },
+        {
+          "filename": "proof/B59.lean",
+          "source_sha256": "28e4161c66ec550ef3ec287de9ecdd5e712fb2a2b5ae74b27abe6643e32199af"
+        }
+      ]
+    },
+    {
+      "id": "lab-m09",
+      "folder": "selected/@09-lab-m09",
+      "title": "Erdős #441 · LCM families",
+      "sources": [
+        {
+          "filename": "proof/C66.lean",
+          "source_sha256": "71243d95c48236ad4bfe3eee4e921c41bbd8e424d67f7c69ffbb438e7fb2f96d"
+        }
+      ]
+    },
+    {
+      "id": "lab-m10",
+      "folder": "selected/@10-lab-m10",
+      "title": "Erdős #150 · Erdős–Nešetřil",
+      "sources": [
+        {
+          "filename": "proof/B55.lean",
+          "source_sha256": "63f9a277eb9735895d4274970abf3a55565f2eea2cf2b13f298272de3ed6c2d2"
+        }
+      ]
+    },
+    {
+      "id": "lab-m11",
+      "folder": "selected/@11-lab-m11",
+      "title": "Equational Theories · #677 ⇏ #255",
+      "sources": [
+        {
+          "filename": "proof/B52.lean",
+          "source_sha256": "5e2ea6e1718cd5900b8c02bdcab6b720c3dbf4b777e772de34edf3f5c07634c4"
+        }
+      ]
+    },
+    {
+      "id": "lab-m12",
+      "folder": "selected/@12-lab-m12",
+      "title": "Tao S₆ · Mutually unbiased bases",
+      "sources": [
+        {
+          "filename": "proof/S57.lean",
+          "source_sha256": "6b9805ba91e8c08b488b0ffbe9b9de6a3aabd588da3277644c62360743bde9f1"
+        }
+      ]
+    },
+    {
+      "id": "lab-m13",
+      "folder": "selected/@13-lab-m13",
+      "title": "Tao · Explicit analytic number theory",
+      "sources": [
+        {
+          "filename": "proof/S56.lean",
+          "source_sha256": "dec0dd6c25611b9fc95d658299381435a2e210b9170937b525106cc89977c296"
+        }
+      ]
+    },
+    {
+      "id": "lab-m14",
+      "folder": "selected/@14-lab-m14",
+      "title": "Ben Green #14 · W(3,6) = 32",
+      "sources": [
+        {
+          "filename": "proof/B51.lean",
+          "source_sha256": "2d18a262d9982c71279233fb5a9ce367aca543c907f5f6038559526c4125d89e"
+        }
+      ]
+    },
+    {
+      "id": "lab-m15",
+      "folder": "selected/@15-lab-m15",
+      "title": "MathOverflow #75792 · ‖3ⁿ‖ = 3n",
+      "sources": [
+        {
+          "filename": "proof/R72.lean",
+          "source_sha256": "5f617c833f7e6dfff10e6f3cfeb548577796e7c1118d8dd853d46fc713dfc59c"
+        }
+      ]
+    },
+    {
+      "id": "lab-m16",
+      "folder": "selected/@16-lab-m16",
+      "title": "Recovering the high bit after doubling",
+      "sources": [
+        {
+          "filename": "proof/S58.lean",
+          "source_sha256": "70da45ef8333b69d6f1ca9ef4462461ee404fb6f3e5fd55735ca30776555d924"
+        }
+      ]
+    },
+    {
+      "id": "lab-m17",
+      "folder": "selected/@17-lab-m17",
+      "title": "Lonely Runner · k = 5 (Doubled-Step Subtraction Test)",
+      "sources": [
+        {
+          "filename": "proof/S58.lean",
+          "source_sha256": "70da45ef8333b69d6f1ca9ef4462461ee404fb6f3e5fd55735ca30776555d924"
+        }
+      ]
+    },
+    {
+      "id": "lab-m18",
+      "folder": "selected/@18-lab-m18",
+      "title": "Positive radius and contact codes",
+      "sources": [
+        {
+          "filename": "proof/S59.lean",
+          "source_sha256": "ac69234e1734e4eaa8a2352bf93edefc37212dcd8eb76344ab66a27afe199cf5"
+        }
+      ]
+    },
+    {
+      "id": "lab-m19",
+      "folder": "selected/@19-lab-m19",
+      "title": "Shannon capacity · C₇",
+      "sources": [
+        {
+          "filename": "proof/S60.lean",
+          "source_sha256": "056070bf39e643e80f0339f7252adab4cade5e726301a7916fd25a315e0e92b9"
+        }
+      ]
+    },
+    {
+      "id": "lab-m20",
+      "folder": "selected/@20-lab-m20",
+      "title": "Feigenbaum · Universality",
+      "sources": [
+        {
+          "filename": "proof/R65.lean",
+          "source_sha256": "934a29f65165be9929dca8baa73fb6f030cf157ca355f9b8f8f9f1ff908b35aa"
+        }
+      ]
+    },
+    {
+      "id": "lab-m21",
+      "folder": "selected/@21-lab-m21",
+      "title": "Lorenz · Hyperbolic cones",
+      "sources": [
+        {
+          "filename": "proof/L20.lean",
+          "source_sha256": "dfa1519243d73ae06ce5135302f93a464a87cf7859ed66c3a9eb2737bd2e46c3"
+        }
+      ]
+    },
+    {
+      "id": "lab-m22",
+      "folder": "selected/@22-lab-m22",
+      "title": "Barrington · Razborov–Smolensky",
+      "sources": [
+        {
+          "filename": "proof/S61.lean",
+          "source_sha256": "409519373a0f69ab064e341dfa423bbff34ba8c5fba635f2a1810739bd969017"
+        },
+        {
+          "filename": "proof/S62.lean",
+          "source_sha256": "e6716e893d19c27f610cdee3b32b1f928456f1942ad5f61b7ba63a77c09e351a"
+        }
+      ]
+    },
+    {
+      "id": "lab-m23",
+      "folder": "selected/@23-lab-m23",
+      "title": "Fermat’s two-square theorem",
+      "sources": [
+        {
+          "filename": "proof/C62.lean",
+          "source_sha256": "f9d4faae1269738a14148d8bb9d51322cb9b77a3ff7136e804c0759bc9cbf676"
+        }
+      ]
+    },
+    {
+      "id": "lab-m24",
+      "folder": "selected/@24-lab-m24",
+      "title": "Sylvester · Frobenius coin problem",
+      "sources": [
+        {
+          "filename": "proof/B49.lean",
+          "source_sha256": "8961a212bbbb25ab13e3d25966a2ec7cad3d2efdd845b2dd2ce45e393044a9cf"
+        },
+        {
+          "filename": "proof/B50.lean",
+          "source_sha256": "8d661193e5d9522e68c279b78743cca08624d88de83d84f9159bee5b69f67a4d"
+        }
+      ]
+    },
+    {
+      "id": "lab-m25",
+      "folder": "selected/@25-lab-m25",
+      "title": "Erdős–Szekeres · Monotone subsequences",
+      "sources": [
+        {
+          "filename": "proof/C65.lean",
+          "source_sha256": "61fda73ce2a6fd9be8776fc12855d85400416f2f2cedf731abbbf3078f0ca436"
+        }
+      ]
+    },
+    {
+      "id": "lab-m26",
+      "folder": "selected/@26-lab-m26",
+      "title": "Wilson · Primality",
+      "sources": [
+        {
+          "filename": "proof/C59.lean",
+          "source_sha256": "7256e8a21f20d0a20618b609f09517b85b2e684428d55e917b4fc4ee77f65c6b"
+        },
+        {
+          "filename": "proof/C60.lean",
+          "source_sha256": "47074dd75205df53b4d99c60d2d2684627969608161df3732d345cdde71acff2"
+        }
+      ]
+    },
+    {
+      "id": "lab-m27",
+      "folder": "selected/@27-lab-m27",
+      "title": "Pell · Brahmagupta",
+      "sources": [
+        {
+          "filename": "proof/C58.lean",
+          "source_sha256": "fbb6548f0b6c55585908409be62b392f64f47604db719ec4124cfa55227c77ea"
+        }
+      ]
+    },
+    {
+      "id": "lab-m28",
+      "folder": "selected/@28-lab-m28",
+      "title": "IMO 1988 · P6",
+      "sources": [
+        {
+          "filename": "proof/C61.lean",
+          "source_sha256": "9cd33a43df06dd8c993e1d31b6e6a72debc4a7c77e5a3fcdf89eb5caf5aaa21f"
+        }
+      ]
+    },
+    {
+      "id": "lab-m29",
+      "folder": "selected/@29-lab-m29",
+      "title": "IMO 1977 · P6",
+      "sources": [
+        {
+          "filename": "proof/C63.lean",
+          "source_sha256": "9cd17d611eb536f9b8ee1dc16a8a2ce94f7235e2c7ec4e6c057561092122be8b"
+        }
+      ]
+    },
+    {
+      "id": "lab-m30",
+      "folder": "selected/@30-lab-m30",
+      "title": "IMO 2001 · P6",
+      "sources": [
+        {
+          "filename": "proof/C64.lean",
+          "source_sha256": "c44aa6f776db22b103fe0bee4d7ed275390184970afe8a8561034a137b274bf8"
+        }
+      ]
+    }
+  ]
+}

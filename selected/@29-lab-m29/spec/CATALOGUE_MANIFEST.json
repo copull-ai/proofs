@@ -1,0 +1,42 @@
+{
+  "schema": "copull-edition/2",
+  "id": "lab-m29",
+  "lean": "4.36.0",
+  "author": "Natsuki Yamaguchi",
+  "title": {
+    "de": "IMO 1977 · P6",
+    "en": "IMO 1977 · P6",
+    "ja": "IMO 1977 · P6"
+  },
+  "exercise": {
+    "de": "Erfüllt eine positivwertige Funktion auf den natürlichen Zahlen für alle positiven n die Bedingung f(f(n)) < f(n+1), so gilt dort f(n) = n.",
+    "en": "A positive-valued function on the natural numbers with f(f(n)) < f(n+1) for every positive n must fix every positive integer.",
+    "ja": "自然数上の正の値を取る関数が、すべての正の n で f(f(n)) < f(n＋1) を満たすとき、正の入力では f(n) = n です。"
+  },
+  "result": {
+    "de": "Erfüllt eine positivwertige Funktion auf den natürlichen Zahlen für alle positiven n die Bedingung f(f(n)) < f(n+1), so gilt dort f(n) = n.",
+    "en": "A positive-valued function on the natural numbers with f(f(n)) < f(n+1) for every positive n must fix every positive integer.",
+    "ja": "自然数上の正の値を取る関数が、すべての正の n で f(f(n)) < f(n＋1) を満たすとき、正の入力では f(n) = n です。"
+  },
+  "boundary": {
+    "de": "Ein endlicher Anfang kann die lokalen Prüfungen bestehen, ohne unendlich fortsetzbar zu sein.",
+    "en": "A finite prefix can pass its local tests without admitting an infinite extension.",
+    "ja": "有限個の値だけを検査しても、同じ条件を保ったまま無限に延長できるとは限りません。"
+  },
+  "sources": [
+    {
+      "filename": "proof/C63.lean",
+      "source_sha256": "9cd17d611eb536f9b8ee1dc16a8a2ce94f7235e2c7ec4e6c057561092122be8b",
+      "signatures": [
+        {
+          "declaration": "theorem imo_1977_p6 (f : Nat → Nat) (pos : ∀ n, 0 < f n)\n    (step : ∀ n, 0 < n → f (f n) < f (n+1)) :\n    ∀ n, 0 < n → f n = n",
+          "line": 613,
+          "name": "imo_1977_p6",
+          "type": "∀ (f : Nat → Nat),\n  (∀ (n : Nat), 0 < f n) → (∀ (n : Nat), 0 < n → f (f n) < f (n + 1)) → ∀ (n : Nat), 0 < n → f n = n"
+        }
+      ],
+      "imports": 0,
+      "axioms": []
+    }
+  ]
+}

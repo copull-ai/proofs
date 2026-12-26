@@ -1,5 +1,12 @@
 # WordGuard · 32-bit comparison, selection and clearing
 
+**Verification scope.** The handwritten C and Rust sources are reference
+implementations tested against arithmetic models and test vectors. Replaying a
+test relies on the harness, toolchain and execution environment. The Lean
+theorems establish arithmetic properties in the model. Equivalence of the
+C or Rust compiler output to that model, hardware constant-time execution
+and physical erasure of memory remain outside the proof.
+
 **First run.** Obtain the manifest digest through a separate trusted channel. Run these commands from the package root with an ISO C99 compiler (zero Python required). The third command runs the C99 suite under ASan and UBSan. Use synthetic test inputs only.
 
 ```sh

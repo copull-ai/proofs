@@ -1,5 +1,5 @@
-/* SPDX-License-Identifier: LicenseRef-NatsukiYamaguchi-Academic-NC-1.0 */
-/* Copyright (c) 2026 Natsuki Yamaguchi */
+/* SPDX-License-Identifier: MIT */
+/* Copyright (c) 2026 Natsuki Yamaguchi | https://copull.ai | https://github.com/copull-ai/proofs */
 #include <stdint.h>
 
 /* n and m use a common refractive-index scale. p/d is the incident sine squared. */

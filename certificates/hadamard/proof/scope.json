@@ -1,0 +1,7 @@
+{
+  "lean": "4.36.0",
+  "subjects": {
+    "proof/Hadamard2396.lean": "e1537caa4dee3fc9c31f202afc2fc39ea0351aa63fdd442f3b6cf752e149d238",
+    "proof/Hadamard2572.lean": "c0106192d47d71a8a20b4f7418db29ba460b967dc75a1fe02b54d2b4cd679fa6"
+  }
+}

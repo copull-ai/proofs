@@ -11,13 +11,13 @@
   "level": "archival",
   "limits": "Larger positions also map to the last group. Check the input range separately. The Lean result concerns each original module. The separate C99 experiment has finite comparisons only.",
   "original_count": 1,
-  "originals": "f43ce8d01f4a7d3ce9020cb8d06e1cb32296351b3609c3af9a6d75da2d612e96",
+  "originals": "2158753c2a77c6ca7fe98d6d066c0b0bf0b0d66276162f2505a36b06c7587aaa",
   "subjects": {
     "proof/Argument.md": "c2cbbb286c238c69fde9c2f195053bfd8e8ea0d274a037d2af22614e50b68bc2",
-    "proof/S57.lean": "f977731ef8fb55ea699ee0f8973d0270270cd1bc2f950851e9647baff219e665",
-    "receipts/originals.json": "f43ce8d01f4a7d3ce9020cb8d06e1cb32296351b3609c3af9a6d75da2d612e96",
-    "src/kernels.c": "ac42a074093a157fce84d7ee107c5923cb5361cde2d3aa47043bc9282b030698",
-    "src/oracle.c": "6d4a49de4300928d5b85e79ec60029ae0bde58cda76ccacf1b9f36bfc5cb6d14"
+    "proof/S57.lean": "6b9805ba91e8c08b488b0ffbe9b9de6a3aabd588da3277644c62360743bde9f1",
+    "receipts/originals.json": "2158753c2a77c6ca7fe98d6d066c0b0bf0b0d66276162f2505a36b06c7587aaa",
+    "src/kernels.c": "e246a8bc41dd1c6c0b345256a06d5553e53c38f2f4328b12d27ffb06a3e202ec",
+    "src/oracle.c": "8e1bbba14dc4256593ce31d27ddb4295cb3c66c00ed5cb41361671ed212c02c3"
   },
   "version": "1"
 }

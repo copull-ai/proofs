@@ -2,12 +2,9 @@
 /* Copyright (c) 2026 Natsuki Yamaguchi | https://copull.ai */
 /* Repository & Zero-Axiom Lean 4.36.0 Proofs: https://github.com/copull-ai/proofs */
 /*
- * Trismegistus Crystal Elegance Scorer (ISO C99 + POSIX.1-2008 driver for a Lean 4.36.0 Kernel AST
- * & Generated-C Probe). Temporary directories are created under $TMPDIR (default /tmp).
- *
- * Computes a deterministic, gaming-resistant 100.0-point Elegance Score (SSS / SS / S / A / B / C)
- * directly from the compiled Lean 4.36.0 .olean Expr DAG, generated C99 scalar ABI (`lean -c`),
- * and lexical option hygiene, outputting positive `+X.X pt` distillation quests for agents.
+ * Heuristic diagnostics for Lean 4.36.0 declarations, options and generated C.
+ * The metrics are project-specific. They cannot establish mathematical value
+ * or proof validity. Temporary directories are created under $TMPDIR.
  *
  * Build:
  *   cc -std=c99 -D_XOPEN_SOURCE=700 -pedantic-errors -O2 -Wall -Wextra -Werror \
@@ -724,16 +721,6 @@ static double clamp_d(double v, double lo, double hi) {
     return v;
 }
 
-static const char *rank_badge(double score, unsigned long dirty_ax) {
-    if (dirty_ax > 0ul) return "F   [Axiom Contaminated]";
-    if (score >= 95.0) return "SSS [Diamond Crystal]";
-    if (score >= 90.0) return "SS  [Platinum Crystal]";
-    if (score >= 85.0) return "S   [Trismegistus Standard]";
-    if (score >= 75.0) return "A   [Solid - Distillable]";
-    if (score >= 60.0) return "B   [Heavy - Needs Distillation]";
-    return "C   [Brute-Force Draft]";
-}
-
 typedef struct {
     double p1_cone, p1, p2_hyp, p2_dup, p2_pass, p2;
     double rho, reuse_ratio, p3, p4_once, p4_scalar, p4_speed, p4, p5, total;
@@ -743,13 +730,13 @@ static void print_elegance_report(const char *src_path, size_t lines_cnt, double
                                   const LexMetrics *lm, const CMetrics *cm, const KernelMetrics *km,
                                   const ScoreBreakdown *sb, int json_mode) {
     if (json_mode) {
-        printf("{\"file\":\"%s\",\"lines\":%zu,\"score\":%.2f,\"rank\":\"%s\","
+        printf("{\"file\":\"%s\",\"lines\":%zu,\"score\":%.2f,\"axiom_dependencies\":%lu,"
                "\"p1_cone_header\":%.2f,\"p2_sharp_unique\":%.2f,\"p3_dag_compression\":%.2f,"
                "\"p4_scalar_speed\":%.2f,\"p5_semantic_bridge\":%.2f,"
                "\"total_user\":%lu,\"roots\":%lu,\"dead\":%lu,\"dups\":%lu,\"unused_hyps\":%lu,"
                "\"rho_dag\":%.2f,\"reuse_ratio\":%.2f,\"scalar_clean\":%zu,\"scalar_total\":%zu,"
                "\"once_thunks\":%zu,\"unproved_word\":%lu,\"compile_sec\":%.2f}\n",
-               src_path, lines_cnt, sb->total, rank_badge(sb->total, km->dirty_ax),
+               src_path, lines_cnt, sb->total, km->dirty_ax,
                sb->p1, sb->p2, sb->p3, sb->p4, sb->p5,
                km->total_user, km->roots, km->dead, km->dups, km->unused_hyps,
                sb->rho, sb->reuse_ratio, cm->scalar_clean, cm->scalar_candidates,
@@ -757,7 +744,7 @@ static void print_elegance_report(const char *src_path, size_t lines_cnt, double
         return;
     }
     printf("========================================================================\n");
-    printf("ELEGANCE %5.1f / 100.0  %s\n", sb->total, rank_badge(sb->total, km->dirty_ax));
+    printf("Project diagnostics %5.1f / 100.0  (axiom dependencies=%lu)\n", sb->total, km->dirty_ax);
     printf("Source : %s (%zu lines, %.2fs, %lu decls -> %lu roots)\n",
            src_path, lines_cnt, compile_sec, km->total_user, km->roots);
     printf("------------------------------------------------------------------------\n");
@@ -767,12 +754,12 @@ static void print_elegance_report(const char *src_path, size_t lines_cnt, double
            sb->p2, km->unused_hyps, km->dups, km->pass_through);
     printf("  [P3] Kernel DAG Compression : %5.1f / 20.0  (proof/stmt DAG=%.1fx, reuse=%.2fx, maxThm=%lu)\n",
            sb->p3, sb->rho, sb->reuse_ratio, km->max_thm_dag);
-    printf("  [P4] Scalar M5 & Velocity   : %5.1f / 15.0  (scalarC=%zu/%zu, once=%zu, time=%.2fs)\n",
+    printf("  [P4] Scalar operations       : %5.1f / 15.0  (scalarC=%zu/%zu, once=%zu, time=%.2fs)\n",
            sb->p4, cm->scalar_clean, cm->scalar_candidates, cm->once_thunks, compile_sec);
-    printf("  [P5] Semantic Bridge Unity  : %5.1f / 15.0  (dirtyAx=%lu, disjointAnd=%lu, unprovedM5=%lu)\n",
+    printf("  [P5] Semantic Bridge Unity  : %5.1f / 15.0  (dirtyAx=%lu, disjointAnd=%lu, unprovedWord=%lu)\n",
            sb->p5, km->dirty_ax, km->disjoint_conj, km->unproved_word);
     if (sb->total >= 99.0) return;
-    printf("  --- Positive Upgrade Quests (+pts to reach SSS Diamond) ---\n");
+    printf("  --- Possible changes to inspect ---\n");
     if (lm->has_max_heartbeats || lm->has_max_rec_depth)
         printf("  +%.1f pt: Distill slow steps so default heartbeats (200k) & recDepth suffice\n",
                (lm->has_max_heartbeats ? 5.0 : 0.0) + (lm->has_max_rec_depth ? 2.5 : 0.0));
@@ -791,7 +778,7 @@ static void print_elegance_report(const char *src_path, size_t lines_cnt, double
         printf("  +%.1f pt: Remove %lu unused pass-through parameter(s) from root theorem statements\n",
                5.0 - sb->p2_pass, km->pass_through);
     if (20.0 - sb->p3 >= 0.8)
-        printf("  +%.1f pt: Compress proof DAG (%.1fx -> <=14x) via polymorphic M1 / Collider witness reuse\n",
+        printf("  +%.1f pt: Compress proof DAG (%.1fx -> <=14x) by reusing shared lemmas\n",
                20.0 - sb->p3, sb->rho);
     if (cm->once_thunks > 0u)
         printf("  +%.1f pt: Replace %zu closed function constant(s) with immediate literals + `rfl` (`0` once-thunks)\n",
@@ -1028,7 +1015,7 @@ int main(int argc, char **argv) {
 
     if (!json_mode && files.len > 1u && rc == 0) {
         printf("========================================================================\n");
-        printf("COHORT AVERAGE ELEGANCE: %5.1f / 100.0 across %zu crystals\n",
+        printf("Mean score: %5.1f / 100.0 across %zu files\n",
                sum / (double)files.len, files.len);
     }
 

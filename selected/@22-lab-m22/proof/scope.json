@@ -11,14 +11,14 @@
   "level": "archival",
   "limits": "No involution is claimed for arbitrary words outside the declared alphabet. The Lean result concerns each original module. The separate C99 experiment has finite comparisons only.",
   "original_count": 2,
-  "originals": "11913f68c0c0acb5aaff1234df00613d4a963a74f28a8808635cac6f685a0125",
+  "originals": "b390118a1f2c2cdf21c7c29d5c9d94cc7f3a63ff5f1a7ab9d67598bf7d8ccd97",
   "subjects": {
     "proof/Argument.md": "d214662c65b72f5cf6b5b12ffe7e093a96312ee9b380de60dd75eca8ff931f79",
-    "proof/S61.lean": "342ba2af5bb6c370cd0e3788e965d37f0078c56e040f8bce12b577e47e88f021",
-    "proof/S62.lean": "c9675ad47ce005349916b161eacad48bda9b9fc3d006b98095df3ac13699f547",
-    "receipts/originals.json": "11913f68c0c0acb5aaff1234df00613d4a963a74f28a8808635cac6f685a0125",
-    "src/kernels.c": "8058730df46a5d541ac3bb2153c44c698ce0f3bc8579c8a471d9eb3254f85ea1",
-    "src/oracle.c": "b938718dd69f30ca6d2d117a1fe4f3ea30a7320a7c6c571d36bfa0a875b05ddf"
+    "proof/S61.lean": "409519373a0f69ab064e341dfa423bbff34ba8c5fba635f2a1810739bd969017",
+    "proof/S62.lean": "e6716e893d19c27f610cdee3b32b1f928456f1942ad5f61b7ba63a77c09e351a",
+    "receipts/originals.json": "b390118a1f2c2cdf21c7c29d5c9d94cc7f3a63ff5f1a7ab9d67598bf7d8ccd97",
+    "src/kernels.c": "560f0ec9a123b980576b97ab66acb79ff474765fb22a4fa63acc4b0567994934",
+    "src/oracle.c": "236a8bf9c43d998065bb7453c3f91ffb611678b824d163d8ec19e8d33265326d"
   },
   "version": "1"
 }

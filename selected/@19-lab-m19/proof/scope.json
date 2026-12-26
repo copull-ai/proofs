@@ -11,13 +11,13 @@
   "level": "archival",
   "limits": "A wrapped result need not recover the original string uniquely. The Lean result concerns each original module. The separate C99 experiment has finite comparisons only.",
   "original_count": 1,
-  "originals": "c26ff25384bb8e8077103b741c07ba5c61247a96f197ed7b54765ee57a0530b9",
+  "originals": "827c1f86879d3789773b247829a3f54c06788d526607f2140d3fa1c1f1f6e9e3",
   "subjects": {
     "proof/Argument.md": "16350172bc042f8860987b294c2c29ba9716963ff72c01b1d949d61b46e6dc61",
-    "proof/S60.lean": "fb855513d3944e837c2a8d13aa824ecfa044e8545890aedd1a3e688671c4eec0",
-    "receipts/originals.json": "c26ff25384bb8e8077103b741c07ba5c61247a96f197ed7b54765ee57a0530b9",
-    "src/kernels.c": "d178672d1729cf43f71f837d6edf268d3d3dfd6682b901e5c5b63b89f6cc7bf1",
-    "src/oracle.c": "0da2c7ca4c9fec16956efabebc59b1f6dacf3f33fe5b4b0b31dcec7e7c4665a2"
+    "proof/S60.lean": "056070bf39e643e80f0339f7252adab4cade5e726301a7916fd25a315e0e92b9",
+    "receipts/originals.json": "827c1f86879d3789773b247829a3f54c06788d526607f2140d3fa1c1f1f6e9e3",
+    "src/kernels.c": "dbdd887953cf73d3763b48ea2d0b028c00308a3385de155b9181616e1ea82e5e",
+    "src/oracle.c": "7b26cfc07154bef7ca10cc769f9306b834c492e587dedda125f1d7a4e273875d"
   },
   "version": "1"
 }

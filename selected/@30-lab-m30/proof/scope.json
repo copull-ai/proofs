@@ -11,13 +11,13 @@
   "level": "archival",
   "limits": "Only a residue of a difference is observed. The pair of inputs is not identifiable. The Lean result concerns each original module. The separate C99 experiment has finite comparisons only.",
   "original_count": 1,
-  "originals": "d344dff99343e1d9dc9ea9cfd07736587e2d5e73c95fec798c81f126e8090ed6",
+  "originals": "ea98f62a0e7207bb8eee82c79aa9a375fdd1b95e5764266940df7b11fa35847c",
   "subjects": {
     "proof/Argument.md": "607b08bdb94739d54e598ac0f49e3cf0782060b34781b572d3a500e972d070d8",
-    "proof/C64.lean": "d62cdff1ff747f8ab434cff54b07932dc1a260e8c41d629beb002b59792520be",
-    "receipts/originals.json": "d344dff99343e1d9dc9ea9cfd07736587e2d5e73c95fec798c81f126e8090ed6",
-    "src/kernels.c": "3fc8691ab690faf37c2e6e49ed75598f86f1c28bba0490b61a415dcf9bc1853a",
-    "src/oracle.c": "1011d1ce9776771b544ea79eb91656ec7cc6fbaca91685d48926d6c551af046b"
+    "proof/C64.lean": "c44aa6f776db22b103fe0bee4d7ed275390184970afe8a8561034a137b274bf8",
+    "receipts/originals.json": "ea98f62a0e7207bb8eee82c79aa9a375fdd1b95e5764266940df7b11fa35847c",
+    "src/kernels.c": "386e824671a93568461442c81da60077ac5a2e8596ad18dc70550987ab47be6b",
+    "src/oracle.c": "8c4ceebab0d6e570e4a7132adcd6eca0e9c0b22902e3c700b45d7450856bc91b"
   },
   "version": "1"
 }

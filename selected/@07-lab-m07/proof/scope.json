@@ -11,13 +11,13 @@
   "level": "archival",
   "limits": "Rollover and intermediate changes are outside the observation. The Lean result concerns each original module. The separate C99 experiment has finite comparisons only.",
   "original_count": 1,
-  "originals": "b30dd0a4bcca3c27d1f39384d565e0bd52445631a0636522a2663fad3d901cd8",
+  "originals": "95d2e5d7cc1db9cc0b54c483c869b31a7e0ddbe6cfdbec82c0eb4e92168f84fa",
   "subjects": {
     "proof/Argument.md": "af98ddba4d3b66e9c636fa10f4d50f0e0241fa5602cc6f672f61fe9b1fe1a103",
-    "proof/B57.lean": "218043106b9722142fd4feaeaa5c738447c71173745f4efbd7d83d57d872d909",
-    "receipts/originals.json": "b30dd0a4bcca3c27d1f39384d565e0bd52445631a0636522a2663fad3d901cd8",
-    "src/kernels.c": "58d0e9beeff95e680642233c4e3ec600a0955ff44b0b7bba2a1b856b4357200d",
-    "src/oracle.c": "3dc7b9b00d8479950465db3e507d5beb047320766e199422bff39c923821bd2a"
+    "proof/B57.lean": "3e4ffa0800635d8fb103715baca8f725ddc931ff8c3ca60694525ea4743e0c87",
+    "receipts/originals.json": "95d2e5d7cc1db9cc0b54c483c869b31a7e0ddbe6cfdbec82c0eb4e92168f84fa",
+    "src/kernels.c": "badbf1067717420ee0708e9dca3a46c839427a6494c894c2602986c11acd1f43",
+    "src/oracle.c": "9404a5ef1b64b59b2e31fd1db24311da3a27e9a596697d7a8d006b86cd8edb50"
   },
   "version": "1"
 }

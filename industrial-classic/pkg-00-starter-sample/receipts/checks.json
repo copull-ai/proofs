@@ -6,9 +6,9 @@
       "basis": {
         "receipts/models.json": "c28010adde00d995b36a6d5bd70e512f5e057e20eb68a3136dae1738fd41e64b",
         "receipts/portable.json": "66792d8011908859df53a3bc6a155b5c1a82db632bb423120453bc9f270efd6b",
-        "src/c99/word.c": "e2994f716c0e8426dffc83a782c08123c2d29fcf0fe7e4995c62582cc7627fc8",
+        "src/c99/word.c": "30a2862cb7ea3ff4732642df761e9141ab029e85e65e41c22ad81de1d72ad1f1",
         "src/cpp20/ramp.hpp": "63d052e70cb65d3455ac0b88cf02a8785ba95204a1b07ce1fa8e492e939670ec",
-        "src/rust/ramp.rs": "7e13f565312e8db6ecaccfcaf44db8734109fc70a776ca71e07c7e0e8354f175"
+        "src/rust/ramp.rs": "fe34eb16ffe47e2db2542a2b6027df3018571bb34c00590b9c1906d6099b099b"
       },
       "cases": 48,
       "id": "cpu-images",
@@ -19,7 +19,7 @@
       "accepted": true,
       "basis": {
         "receipts/sm75.json": "6fcd4a748fef638d992e673efb3177e82a811b95e9d46b96cf1b95a1287621c9",
-        "src/c99/word.c": "e2994f716c0e8426dffc83a782c08123c2d29fcf0fe7e4995c62582cc7627fc8"
+        "src/c99/word.c": "30a2862cb7ea3ff4732642df761e9141ab029e85e65e41c22ad81de1d72ad1f1"
       },
       "cases": 3,
       "id": "sm-device",
@@ -30,7 +30,7 @@
       "accepted": true,
       "basis": {
         "receipts/sm75.json": "6fcd4a748fef638d992e673efb3177e82a811b95e9d46b96cf1b95a1287621c9",
-        "src/c99/word.c": "e2994f716c0e8426dffc83a782c08123c2d29fcf0fe7e4995c62582cc7627fc8",
+        "src/c99/word.c": "30a2862cb7ea3ff4732642df761e9141ab029e85e65e41c22ad81de1d72ad1f1",
         "src/oracle.c": "e153b8b206c5d83ffb2e11121e04ddbf928e359c60ef5cd8af952de4d03115ba"
       },
       "cases": 680,
@@ -44,7 +44,7 @@
         "receipts/functions.json": "18e7caeab6d93c98fcfcd67f22fb1d33e8b620969cd5048164e2779ac4f7eaa6",
         "receipts/generated.json": "aa2ef602433e1478f9c0c1c81da2811925f5dc009bff5f766383ec5acbc84e05",
         "receipts/laws.json": "081c132f026f2266a37be6d29c92453c2fc5bfb0ab247f50782e26ee130dc91f",
-        "receipts/logic.json": "d10b207de8c17c57bebf53e7752d098d61e6cb08e141fcdccb3bce0f60e4ebff"
+        "receipts/logic.json": "0ddace0a73746efd6c5b074ee3c5e959ab348a4ccf752ed51894bce5693d39ed"
       },
       "cases": 4,
       "id": "associated",
@@ -55,7 +55,7 @@
       "accepted": true,
       "basis": {
         "receipts/vectors.json": "f0a6bba25eb261a9c559ef7fb63e6b3fa50f89722cbf4dd3458fc947e352a287",
-        "src/c99/word.c": "e2994f716c0e8426dffc83a782c08123c2d29fcf0fe7e4995c62582cc7627fc8",
+        "src/c99/word.c": "30a2862cb7ea3ff4732642df761e9141ab029e85e65e41c22ad81de1d72ad1f1",
         "src/c99/word.h": "8226c35f60a540796f4de7aee6139273887ce8f8ffee8a2d0f634a515826a734",
         "src/check.c": "7e9a837cb039f654fcceff443a7f9ab7aa730054bb03b0a1138f99b0aefc7664",
         "src/cpp20/ramp.hpp": "63d052e70cb65d3455ac0b88cf02a8785ba95204a1b07ce1fa8e492e939670ec",
@@ -67,7 +67,7 @@
         "src/rtl/check.v": "880a56e9384bbbebfb5eaaf20da92edcb3f66e88ef11fe9d8ed564680001731b",
         "src/rtl/word.v": "39c5e8a5abb37cb69c1689619d505accd7dcbbba7b5d5c6df9f5a1973a4ff2d4",
         "src/rust/check.rs": "7a5283437c4090ad60d7982a5bf752be51bebca0f5f70e3e93411f240c274df8",
-        "src/rust/ramp.rs": "7e13f565312e8db6ecaccfcaf44db8734109fc70a776ca71e07c7e0e8354f175",
+        "src/rust/ramp.rs": "fe34eb16ffe47e2db2542a2b6027df3018571bb34c00590b9c1906d6099b099b",
         "src/test.c": "36b1d067d58beb5771e7d1462ebccbe21f6d7a33e323858121616001a8cd89a4",
         "src/wasm/build.c": "46b7a0a74d06a4ccb8a04edefdf6503de2dd329a22315e659d47d5dd7bc8bb30",
         "src/wasm/check.mjs": "c28038715af9c6b9f108b1ab5481057eab90482f6c6db1abb3b57963fd7aeebe",
@@ -94,7 +94,7 @@
       "accepted": true,
       "basis": {
         "receipts/circuit.json": "df7dfd96a1d3ce46aab0f0767c4d22a73371b7716930db88ff32af8d76850565",
-        "src/c99/word.c": "e2994f716c0e8426dffc83a782c08123c2d29fcf0fe7e4995c62582cc7627fc8",
+        "src/c99/word.c": "30a2862cb7ea3ff4732642df761e9141ab029e85e65e41c22ad81de1d72ad1f1",
         "src/rtl/word.v": "39c5e8a5abb37cb69c1689619d505accd7dcbbba7b5d5c6df9f5a1973a4ff2d4"
       },
       "cases": 1,
@@ -106,7 +106,7 @@
       "accepted": true,
       "basis": {
         "receipts/footprint.json": "b720f9f1558ff5af0e38a6b2249100092ffd515abe3908d82c08ea0a4285267d",
-        "src/c99/word.c": "e2994f716c0e8426dffc83a782c08123c2d29fcf0fe7e4995c62582cc7627fc8"
+        "src/c99/word.c": "30a2862cb7ea3ff4732642df761e9141ab029e85e65e41c22ad81de1d72ad1f1"
       },
       "cases": 8,
       "id": "footprint",
@@ -117,7 +117,7 @@
       "accepted": true,
       "basis": {
         "receipts/avr.json": "7b164cb92842182ae806da333fea8cf5e205a1d0256f89f4b62a22f4651fffc7",
-        "src/c99/word.c": "e2994f716c0e8426dffc83a782c08123c2d29fcf0fe7e4995c62582cc7627fc8"
+        "src/c99/word.c": "30a2862cb7ea3ff4732642df761e9141ab029e85e65e41c22ad81de1d72ad1f1"
       },
       "cases": 161832,
       "id": "avr-path",
@@ -127,8 +127,8 @@
     {
       "accepted": false,
       "basis": {
-        "spec/manual_EN.md": "0e6bd534b96bd40d984854e369b7d4e7b036a6ea0f161887bf867cfc1c7b83a8",
-        "src/c99/word.c": "e2994f716c0e8426dffc83a782c08123c2d29fcf0fe7e4995c62582cc7627fc8"
+        "spec/manual_EN.md": "350c8097fabfe7ae088791a851fb2e397d542f43508a1eebb3cc0a9f3c11951b",
+        "src/c99/word.c": "30a2862cb7ea3ff4732642df761e9141ab029e85e65e41c22ad81de1d72ad1f1"
       },
       "cases": 0,
       "id": "hardware",
@@ -136,5 +136,15 @@
       "scope": "No hardware time, closed-loop stability or certification claim."
     }
   ],
-  "schema": "trism-checks/1"
+  "schema": "trism-checks/1",
+  "provenance": {
+    "commit": "6841051fb583596aa56b5c671d104d9f3c039cc5",
+    "note": "The observations are historical. The basis hashes identify the corresponding files here. Below are the original digests for files changed since the observations. This revision separately replays the C99 checks in verify.sh.",
+    "original_digests": {
+      "src/c99/word.c": "e2994f716c0e8426dffc83a782c08123c2d29fcf0fe7e4995c62582cc7627fc8",
+      "src/rust/ramp.rs": "7e13f565312e8db6ecaccfcaf44db8734109fc70a776ca71e07c7e0e8354f175",
+      "receipts/logic.json": "d10b207de8c17c57bebf53e7752d098d61e6cb08e141fcdccb3bce0f60e4ebff",
+      "spec/manual_EN.md": "0e6bd534b96bd40d984854e369b7d4e7b036a6ea0f161887bf867cfc1c7b83a8"
+    }
+  }
 }

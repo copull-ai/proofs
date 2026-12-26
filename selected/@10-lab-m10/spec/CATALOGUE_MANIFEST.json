@@ -1,0 +1,48 @@
+{
+  "schema": "copull-edition/2",
+  "id": "lab-m10",
+  "lean": "4.36.0",
+  "author": "Natsuki Yamaguchi",
+  "title": {
+    "de": "Erdős #150 · Erdős–Nešetřil",
+    "en": "Erdős #150 · Erdős–Nešetřil",
+    "ja": "Erdős #150 · Erdős–Nešetřil"
+  },
+  "exercise": {
+    "de": "Entfernt man zwei nicht benachbarte Knoten eines Fünfecks, zerfällt der Graph. Es gibt fünf minimale Schnitte statt der vermuteten drei.",
+    "en": "Removing two nonadjacent vertices disconnects a pentagon. Its five minimal cuts exceed the proposed three.",
+    "ja": "五角形で隣り合わない二頂点を除くと、グラフは切り離されます。極小カットは5通りあり、予想値の3を超えます。"
+  },
+  "result": {
+    "de": "Entfernt man zwei nicht benachbarte Knoten eines Fünfecks, zerfällt der Graph. Es gibt fünf minimale Schnitte statt der vermuteten drei.",
+    "en": "Removing two nonadjacent vertices disconnects a pentagon. Its five minimal cuts exceed the proposed three.",
+    "ja": "五角形で隣り合わない二頂点を除くと、グラフは切り離されます。極小カットは5通りあり、予想値の3を超えます。"
+  },
+  "boundary": {
+    "de": "Der Fall m = 1 widerlegt die vermutete Höchstzahl 3ᵐ für 3m+2 Knoten.",
+    "en": "The case m = 1 refutes the proposed maximum 3ᵐ on 3m+2 vertices.",
+    "ja": "頂点数3m＋2で最大値が常に3ᵐという式を m = 1 で否定します。"
+  },
+  "sources": [
+    {
+      "filename": "proof/B55.lean",
+      "source_sha256": "63f9a277eb9735895d4274970abf3a55565f2eea2cf2b13f298272de3ed6c2d2",
+      "signatures": [
+        {
+          "declaration": "theorem original_answer : ¬ ∀ m, PentagonCuts.IsMaximum (3*m+2) (3^m)",
+          "line": 3484,
+          "name": "ResilientCuts.original_answer",
+          "type": "¬∀ (m : Nat), PentagonCuts.IsMaximum (3 * m + 2) (3 ^ m)"
+        },
+        {
+          "declaration": "theorem five_count : number 5 PentagonCuts.pentagon=5",
+          "line": 3478,
+          "name": "ResilientCuts.five_count",
+          "type": "ResilientCuts.number 5 PentagonCuts.pentagon = 5"
+        }
+      ],
+      "imports": 0,
+      "axioms": []
+    }
+  ]
+}

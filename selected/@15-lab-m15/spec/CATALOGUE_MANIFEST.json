@@ -1,0 +1,42 @@
+{
+  "schema": "copull-edition/2",
+  "id": "lab-m15",
+  "lean": "4.36.0",
+  "author": "Natsuki Yamaguchi",
+  "title": {
+    "de": "MathOverflow #75792 · ‖3ⁿ‖ = 3n",
+    "en": "MathOverflow #75792 · ‖3ⁿ‖ = 3n",
+    "ja": "MathOverflow #75792 · ‖3ⁿ‖ = 3n"
+  },
+  "exercise": {
+    "de": "Um 3ⁿ durch Addition und Multiplikation aus Einsen zu bilden, braucht man mindestens 3n Einsen. Eine Konstruktion genügt mit genau dieser Zahl.",
+    "en": "Building 3ⁿ from ones by addition and multiplication requires at least 3n ones. An expression attains that count.",
+    "ja": "足し算と掛け算だけで3ⁿを作る式には、少なくとも3n個の1が必要です。3n個で足りる構成も示します。"
+  },
+  "result": {
+    "de": "Um 3ⁿ durch Addition und Multiplikation aus Einsen zu bilden, braucht man mindestens 3n Einsen. Eine Konstruktion genügt mit genau dieser Zahl.",
+    "en": "Building 3ⁿ from ones by addition and multiplication requires at least 3n ones. An expression attains that count.",
+    "ja": "足し算と掛け算だけで3ⁿを作る式には、少なくとも3n個の1が必要です。3n個で足りる構成も示します。"
+  },
+  "boundary": {
+    "de": "Der Exponent ist positiv und ganzzahlig. Ob die Auswertung in ein Maschinenwort passt, wird gesondert geprüft.",
+    "en": "The exponent is a positive integer. Representability during word-sized evaluation is a separate question.",
+    "ja": "n は正の整数です。式を固定幅で評価したときの桁あふれは別の判定です。"
+  },
+  "sources": [
+    {
+      "filename": "proof/R72.lean",
+      "source_sha256": "5f617c833f7e6dfff10e6f3cfeb548577796e7c1118d8dd853d46fc713dfc59c",
+      "signatures": [
+        {
+          "declaration": "theorem complexity_three_pow (n : Nat) (hn : 0 < n) :\n    Reachable (3 ^ n) (3 * n) ∧ ∀ c, Reachable (3 ^ n) c → 3 * n ≤ c",
+          "line": 706,
+          "name": "Crystal.IntegerComplexity.complexity_three_pow",
+          "type": "∀ (n : Nat),\n  0 < n →\n    Crystal.IntegerComplexity.Reachable (3 ^ n) (3 * n) ∧\n      ∀ (c : Nat), Crystal.IntegerComplexity.Reachable (3 ^ n) c → 3 * n ≤ c"
+        }
+      ],
+      "imports": 0,
+      "axioms": []
+    }
+  ]
+}

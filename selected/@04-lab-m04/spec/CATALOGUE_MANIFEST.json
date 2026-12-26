@@ -1,0 +1,48 @@
+{
+  "schema": "copull-edition/2",
+  "id": "lab-m04",
+  "lean": "4.36.0",
+  "author": "Natsuki Yamaguchi",
+  "title": {
+    "de": "Erdős #645 · Arithmetische Folgen",
+    "en": "Erdős #645 · Sparse progressions",
+    "ja": "Erdős #645 · 等差数列"
+  },
+  "exercise": {
+    "de": "Bei jeder Zweifärbung gibt es ein einfarbiges Tripel x, x+d, x+2d mit 0 < x < d und letztem Glied höchstens 46.",
+    "en": "Every two-colouring admits a monochromatic triple x, x+d, x+2d with 0 < x < d and last term at most 46.",
+    "ja": "二色で塗ると、0 < x < d を満たす同色の x, x+d, x+2d が46までに現れます。"
+  },
+  "result": {
+    "de": "Bei jeder Zweifärbung gibt es ein einfarbiges Tripel x, x+d, x+2d mit 0 < x < d und letztem Glied höchstens 46.",
+    "en": "Every two-colouring admits a monochromatic triple x, x+d, x+2d with 0 < x < d and last term at most 46.",
+    "ja": "二色で塗ると、0 < x < d を満たす同色の x, x+d, x+2d が46までに現れます。"
+  },
+  "boundary": {
+    "de": "Für zwei verschiedene Messwerte ist das Fenster von 46 scharf. In @14 geht es bei 32 Schritten um ein anderes Muster.",
+    "en": "For two distinct readouts the window of 46 is sharp. The 32-step result in @14 concerns a different pattern.",
+    "ja": "異なる二つの値を観測するモデルでは、46拍で保証でき、45拍では足りません。@14の32拍とは条件が異なります。"
+  },
+  "sources": [
+    {
+      "filename": "proof/B51.lean",
+      "source_sha256": "2d18a262d9982c71279233fb5a9ce367aca543c907f5f6038559526c4125d89e",
+      "signatures": [
+        {
+          "declaration": "theorem until_46 (c : Nat → Bool) : ∃ x d, 0 < x ∧ x < d ∧ x+2*d ≤ 46 ∧\n    (∃ C, c x = C ∧ c (x+d) = C ∧ c (x+2*d) = C)",
+          "line": 1058,
+          "name": "Erdos645.Bounded.until_46",
+          "type": "∀ (c : Nat → Bool), ∃ x d, 0 < x ∧ x < d ∧ x + 2 * d ≤ 46 ∧ ∃ C, c x = C ∧ c (x + d) = C ∧ c (x + 2 * d) = C"
+        },
+        {
+          "declaration": "theorem sharp_46 (z : UInt64 × UInt64) (ne : z.1 ≠ z.2) (s n : Nat) :\n    (∀ u, Sparse n (sample z u s)) ↔ 46≤n",
+          "line": 2158,
+          "name": "PulseWindow.sharp_46",
+          "type": "∀ (z : UInt64 × UInt64),\n  z.fst ≠ z.snd →\n    ∀ (s n : Nat), (∀ (u : Nat → UInt64), PulseWindow.Sparse n (PulseWindow.sample z u s)) ↔ 46 ≤ n"
+        }
+      ],
+      "imports": 0,
+      "axioms": []
+    }
+  ]
+}

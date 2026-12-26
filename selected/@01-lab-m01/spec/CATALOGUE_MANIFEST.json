@@ -1,0 +1,48 @@
+{
+  "schema": "copull-edition/2",
+  "id": "lab-m01",
+  "lean": "4.36.0",
+  "author": "Natsuki Yamaguchi",
+  "title": {
+    "de": "Erdős #231 · Abelsche Quadrate",
+    "en": "Erdős #231 · Abelian squares",
+    "ja": "Erdős #231 · アーベル平方"
+  },
+  "exercise": {
+    "de": "Ein Wort der Länge 15 über vier Zeichen hat keine benachbarten, gleich langen nichtleeren Blöcke mit denselben Buchstabenhäufigkeiten.",
+    "en": "A four-letter word of length 15 has no adjacent, equally long nonempty blocks with identical letter counts.",
+    "ja": "4文字で長さ15の列を構成。隣り合う同じ長さの二つの区間で、文字ごとの個数がすべて一致する箇所はありません。"
+  },
+  "result": {
+    "de": "Ein Wort der Länge 15 über vier Zeichen hat keine benachbarten, gleich langen nichtleeren Blöcke mit denselben Buchstabenhäufigkeiten.",
+    "en": "A four-letter word of length 15 has no adjacent, equally long nonempty blocks with identical letter counts.",
+    "ja": "4文字で長さ15の列を構成。隣り合う同じ長さの二つの区間で、文字ごとの個数がすべて一致する箇所はありません。"
+  },
+  "boundary": {
+    "de": "Der Fall k = 4 widerlegt die allgemeine Behauptung zur Länge 2ᵏ−1. Die Maximallängen für beliebige k werden nicht bestimmt.",
+    "en": "A counterexample at k = 4 refutes the proposed universal length 2ᵏ−1. It does not determine all extremal lengths.",
+    "ja": "長さ2ᵏ−1で必ず現れるという全称命題への反例です。任意の文字数での最長記録は求めません。"
+  },
+  "sources": [
+    {
+      "filename": "proof/R70.lean",
+      "source_sha256": "018f7f05b293f117b21cf85f91276e4510f9e8e7a709420ce095b67d0c694925",
+      "signatures": [
+        {
+          "declaration": "theorem wired_statement :\n    ¬ ∀ k : Nat, 2 ≤ k → ∀ w : List (Fin k), w.length = 2^k-1 → ContainsAbelianSquare w",
+          "line": 2181,
+          "name": "Erdos231.Cube.wired_statement",
+          "type": "¬∀ (k : Nat), 2 ≤ k → ∀ (w : List (Fin k)), w.length = 2 ^ k - 1 → Erdos231.ContainsAbelianSquare w"
+        },
+        {
+          "declaration": "theorem old_instrument :\n    let p:=simple 4\n    let a:=tagAt (by decide : 4≤64)\n    let w:=initial (Nat.le_refl 4)\n    Readable (reports a p) (fun _ => True) w ∧\n      w.length=2^4-1 ∧ ¬ContainsAbelianSquare w",
+          "line": 2168,
+          "name": "Erdos231.Cube.old_instrument",
+          "type": "have p := Erdos231.Cube.simple 4;\nhave a := Erdos231.Cube.tagAt (of_decide_eq_true (id (Eq.refl true)));\nhave w := Erdos231.Cube.initial (Nat.le_refl 4);\nErdos231.Cube.Readable (Erdos231.Cube.reports a p) (fun x => True) w ∧\n  List.length w = 2 ^ 4 - 1 ∧ ¬Erdos231.ContainsAbelianSquare w"
+        }
+      ],
+      "imports": 0,
+      "axioms": []
+    }
+  ]
+}

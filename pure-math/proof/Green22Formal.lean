@@ -7,8 +7,8 @@ set_option autoImplicit false
 Copyright (c) 2026 Natsuki Yamaguchi
 Canonical website: https://copull.ai
 Canonical repository: https://github.com/copull-ai/proofs
-SPDX-License-Identifier: LicenseRef-NatsukiYamaguchi-Academic-NC-1.0
-No license or right, express, implied, or by estoppel, is granted under any patent or pending patent application.
+SPDX-License-Identifier: MIT
+
 
 # Ben Green's Open Problem 22: Sharp Lower Bound `9 ≤ N` (`GreensOpenProblems/22.lean`)
 

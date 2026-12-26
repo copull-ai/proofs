@@ -1,0 +1,56 @@
+{
+  "schema": "copull-edition/2",
+  "id": "lab-m24",
+  "lean": "4.36.0",
+  "author": "Natsuki Yamaguchi",
+  "title": {
+    "de": "Sylvester · Münzproblem",
+    "en": "Sylvester · Frobenius coin problem",
+    "ja": "Sylvester · フロベニウスの硬貨問題"
+  },
+  "exercise": {
+    "de": "Für teilerfremde Nennwerte a, b größer als eins ist ab−a−b die größte Lücke. Genau (a−1)(b−1)/2 positive Beträge sind nicht darstellbar.",
+    "en": "For coprime denominations a, b greater than one the last gap is ab−a−b. Exactly (a−1)(b−1)/2 positive amounts cannot be paid.",
+    "ja": "額面 a, b が1より大きく互いに素なら、払えない最大額は ab−a−b。払えない正の金額は全部で (a−1)(b−1)/2 個です。"
+  },
+  "result": {
+    "de": "Für teilerfremde Nennwerte a, b größer als eins ist ab−a−b die größte Lücke. Genau (a−1)(b−1)/2 positive Beträge sind nicht darstellbar.",
+    "en": "For coprime denominations a, b greater than one the last gap is ab−a−b. Exactly (a−1)(b−1)/2 positive amounts cannot be paid.",
+    "ja": "額面 a, b が1より大きく互いに素なら、払えない最大額は ab−a−b。払えない正の金額は全部で (a−1)(b−1)/2 個です。"
+  },
+  "boundary": {
+    "de": "Beide Münzen dürfen beliebig oft vorkommen. Für eine begrenzte Zugzahl gilt eine eigene Erreichbarkeitsprüfung.",
+    "en": "The formula allows unlimited copies of both coins. A finite budget of moves requires a separate reachability test.",
+    "ja": "両方を何枚でも使える場合の結論です。枚数や操作回数に上限があるときは、別の到達判定が必要です。"
+  },
+  "sources": [
+    {
+      "filename": "proof/B49.lean",
+      "source_sha256": "8961a212bbbb25ab13e3d25966a2ec7cad3d2efdd845b2dd2ce45e393044a9cf",
+      "signatures": [
+        {
+          "declaration": "theorem sylvester {a b : Nat} (ha : 1<a) (hb : 1<b) (cop : a.Coprime b) :\n    ¬ Pay a b (a*b-a-b) ∧ ∀ n, a*b-a-b<n → Pay a b n",
+          "line": 714,
+          "name": "Frobenius.sylvester",
+          "type": "∀ {a b : Nat},\n  1 < a →\n    1 < b →\n      a.Coprime b → ¬Frobenius.Pay a b (a * b - a - b) ∧ ∀ (n : Nat), a * b - a - b < n → Frobenius.Pay a b n"
+        }
+      ],
+      "imports": 0,
+      "axioms": []
+    },
+    {
+      "filename": "proof/B50.lean",
+      "source_sha256": "8d661193e5d9522e68c279b78743cca08624d88de83d84f9159bee5b69f67a4d",
+      "signatures": [
+        {
+          "declaration": "theorem sylvester_count {a b : Nat} (ha : 1<a) (hb : 1<b) (cop : a.Coprime b) :\n    2*holes a b=(a-1)*(b-1)",
+          "line": 2138,
+          "name": "Frobenius.Transfer.Gaps.sylvester_count",
+          "type": "∀ {a b : Nat}, 1 < a → 1 < b → a.Coprime b → 2 * Frobenius.Transfer.Gaps.holes a b = (a - 1) * (b - 1)"
+        }
+      ],
+      "imports": 0,
+      "axioms": []
+    }
+  ]
+}

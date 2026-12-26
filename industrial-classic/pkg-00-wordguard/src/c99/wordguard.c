@@ -1,5 +1,9 @@
 /* SPDX-License-Identifier: MIT */
 /* Copyright (c) 2026 Natsuki Yamaguchi */
+/* Handwritten reference implementation for arithmetic model tests.
+   The compiler and harness are trusted for execution. The Lean proof
+   does not certify compiler output equivalence, hardware constant-time
+   behavior or physical memory erasure. */
 #include "wordguard.h"
 
 uint32_t wg_equal_mask(uint32_t a, uint32_t b) {

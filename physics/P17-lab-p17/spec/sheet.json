@@ -28,9 +28,9 @@
   },
   "id": "lab-p17",
   "license": {
-    "document": "1a0c9d3a57707de67706df10f8e410c0966a1b2c3df75818b6710a235a2b421a",
+    "document": "b9cc63386a6699267c74446de3b04b525da89e26cc33a70efa96fcb543ab32e6",
     "draft": false,
-    "patent_grant": false
+    "spdx": "MIT"
   },
   "limits": {
     "de": "Das Abstandsquadratgesetz verlangt r²=b·b, r>0 und kr³=dμh²D³. Der Flächensatz allein bestimmt die Bahn nicht.",

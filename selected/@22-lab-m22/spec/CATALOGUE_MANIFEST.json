@@ -1,0 +1,62 @@
+{
+  "schema": "copull-edition/2",
+  "id": "lab-m22",
+  "lean": "4.36.0",
+  "author": "Natsuki Yamaguchi",
+  "title": {
+    "de": "Barrington · Razborov–Smolensky",
+    "en": "Barrington · Razborov–Smolensky",
+    "ja": "Barrington · Razborov–Smolensky"
+  },
+  "exercise": {
+    "de": "Eine Quelle übersetzt Schaltungen in Programme der Breite fünf mit Länge höchstens vier hoch Schaltungshöhe. Die andere begrenzt die Paritätsfehler ternärer Polynome von unten.",
+    "en": "One source compiles Boolean circuits to width-five programs of length at most four to the power of their height. Another bounds the errors of ternary polynomials on parity.",
+    "ja": "論理回路を5状態の命令列に変換し、長さを高さの関数で抑えます。別の原本では、三値多項式が偶奇を誤る入力の個数に下界を与えます。"
+  },
+  "result": {
+    "de": "Eine Quelle übersetzt Schaltungen in Programme der Breite fünf mit Länge höchstens vier hoch Schaltungshöhe. Die andere begrenzt die Paritätsfehler ternärer Polynome von unten.",
+    "en": "One source compiles Boolean circuits to width-five programs of length at most four to the power of their height. Another bounds the errors of ternary polynomials on parity.",
+    "ja": "論理回路を5状態の命令列に変換し、長さを高さの関数で抑えます。別の原本では、三値多項式が偶奇を誤る入力の個数に下界を与えます。"
+  },
+  "boundary": {
+    "de": "Die Schranke dieser Ausgabe setzt eine Gradgrenze voraus. Die frühere Aussage über Schaltungsfamilien hat einen anderen Geltungsbereich.",
+    "en": "The bound in this edition assumes a polynomial degree limit. The earlier circuit-family statement has a different scope.",
+    "ja": "配布版の下界は多項式の次数を仮定します。回路族全体に関する先行版の結論とは区別します。"
+  },
+  "sources": [
+    {
+      "filename": "proof/S61.lean",
+      "source_sha256": "409519373a0f69ab064e341dfa423bbff34ba8c5fba635f2a1810739bd969017",
+      "signatures": [
+        {
+          "declaration": "theorem compile_exact {I : Type} (x : I → Bool) (c : Circuit I) (r : Switch) :\n    run x (build c r)=select (evaluate x c) (label r) noop",
+          "line": 1740,
+          "name": "CircuitMeter.compile_exact",
+          "type": "∀ {I : Type} (x : I → Bool) (c : CircuitMeter.Circuit I) (r : CircuitMeter.Switch),\n  CircuitMeter.run x (CircuitMeter.build c r) =\n    CircuitMeter.select (CircuitMeter.evaluate x c) (CircuitMeter.label r) CircuitMeter.noop"
+        },
+        {
+          "declaration": "theorem cost_bound {I : Type} (c : Circuit I) : cost c≤4^height c",
+          "line": 1803,
+          "name": "CircuitMeter.cost_bound",
+          "type": "∀ {I : Type} (c : CircuitMeter.Circuit I), CircuitMeter.cost c ≤ 4 ^ CircuitMeter.height c"
+        }
+      ],
+      "imports": 0,
+      "axioms": []
+    },
+    {
+      "filename": "proof/S62.lean",
+      "source_sha256": "e6716e893d19c27f610cdee3b32b1f928456f1942ad5f61b7ba63a77c09e351a",
+      "signatures": [
+        {
+          "declaration": "theorem error_tail_all {n : Nat} (d : Nat) (p : Polynomial n) (hp : DegreeLE d p) :\n    (agreement p).length+lowerTail n d≤2^n",
+          "line": 1182,
+          "name": "CubeFacts.Smolensky.error_tail_all",
+          "type": "∀ {n : Nat} (d : Nat) (p : CubeFacts.Smolensky.Polynomial n),\n  CubeFacts.Smolensky.DegreeLE d p →\n    (CubeFacts.Smolensky.agreement p).length + CubeFacts.Smolensky.lowerTail n d ≤ 2 ^ n"
+        }
+      ],
+      "imports": 0,
+      "axioms": []
+    }
+  ]
+}

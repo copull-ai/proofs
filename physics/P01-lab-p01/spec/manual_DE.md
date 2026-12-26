@@ -1,4 +1,4 @@
-# Energiebilanz zweier Schermoden
+# Begrenzung und gewichtete Quadratsumme
 
 Energie und Enstrophie werden entlang derselben Folge begrenzter Amplituden bilanziert.
 

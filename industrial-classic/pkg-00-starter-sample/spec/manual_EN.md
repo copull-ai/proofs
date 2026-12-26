@@ -1,5 +1,12 @@
 # One-count rate limiter
 
+**Verification scope.** The handwritten C and Rust sources are reference
+implementations tested against arithmetic models and test vectors. Replaying a
+test relies on the harness, toolchain and execution environment. The Lean
+theorems establish arithmetic properties in the model. Equivalence of the
+C or Rust compiler output to that model, hardware constant-time execution
+and physical erasure of memory remain outside the proof.
+
 Use this function to move a digital setpoint toward a target in whole counts. Call it once per update. Keep the returned code and supply it as the first argument on the next call.
 
 ```c

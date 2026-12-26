@@ -6,9 +6,9 @@
       "basis": {
         "receipts/experiment.json": "363416a5861ce4bde7e32a33e17744748c688bacef0551b8b16d2b64765da46f",
         "src/api.json": "d94ae223c05061fe8946af0ffe06970a3631be14470967c8b9ac038e84a91cee",
-        "src/kernels.c": "38cbbfd1e46e361d835b6dc58e0396cf1d0b80b7989a5c499d91e218160fb44f",
-        "src/oracle.c": "edb0165a547b9ca0e5c7b5b3235dba7e79106448006917bb08c0e4d930545d1c",
-        "src/test.c": "2d8b1a92eea662d5b69c0aab02ad97eb3f2bc6ed66e855f5ad09da1a811f4c23"
+        "src/kernels.c": "4efbf0cb36ef99e95be713dc4ab3a966b32c4ee736df192d96074391910080c5",
+        "src/oracle.c": "e46fb56baa0c79dfbc12799569fcd04e9b8de0ea49359985a69dcacc26a61248",
+        "src/test.c": "7b9dc85423daba87ef9ac426898522de163c301792e7fa5766207627dd631c74"
       },
       "cases": 2138,
       "id": "experiment",
@@ -18,21 +18,21 @@
     {
       "accepted": true,
       "basis": {
-        "proof/S56.lean": "1610a8f7dcb6d94721eeea8670c4d6ae9ca61770c4f834994ab13e9304105927",
-        "receipts/originals.json": "ecbb7144810d63e09de5724f10aea0273f511dba1b42d8d1a3f6cc30c72202f2"
+        "proof/S56.lean": "dec0dd6c25611b9fc95d658299381435a2e210b9170937b525106cc89977c296",
+        "receipts/originals.json": "3b3475879af2636809fbbda195f395de077e6d61060aa0a9fcdb73690eed8166"
       },
       "cases": 656,
       "id": "image-readback",
       "kind": "formal",
-      "scope": "Lean 4.36.0 Readback of both saved images per original source. No declaration depends on an axiom. Counted once per source. No renewed gate or universal C equivalence."
+      "scope": "Historical Lean 4.36.0 counts for the archived source images in v0.26, before editorial changes. CI separately audits the distributed sources."
     },
     {
       "accepted": true,
       "basis": {
-        "proof/scope.json": "20c69f84051fe6634650d76e4599db8afffba3d3da44181e39ba2187824814cc",
+        "proof/scope.json": "f731aa86d61cb313d7ba29cfa10142f756b73d3b01e4bff974fb75c63580a28a",
         "receipts/observations.json": "e7a282bd54bb4c3e042469c27d665ac6cfc2cf2144f10273e71faa5ba9dc7096",
-        "src/kernels.c": "38cbbfd1e46e361d835b6dc58e0396cf1d0b80b7989a5c499d91e218160fb44f",
-        "src/oracle.c": "edb0165a547b9ca0e5c7b5b3235dba7e79106448006917bb08c0e4d930545d1c"
+        "src/kernels.c": "4efbf0cb36ef99e95be713dc4ab3a966b32c4ee736df192d96074391910080c5",
+        "src/oracle.c": "e46fb56baa0c79dfbc12799569fcd04e9b8de0ea49359985a69dcacc26a61248"
       },
       "cases": 9274,
       "id": "reference",
@@ -44,7 +44,7 @@
       "basis": {
         "receipts/measure.json": "aea76ecba2425213acea77bc885dd0ef674fe74d3e7d6bd30c5516fbc2d3ec7e",
         "receipts/observations.json": "e7a282bd54bb4c3e042469c27d665ac6cfc2cf2144f10273e71faa5ba9dc7096",
-        "src/kernels.c": "38cbbfd1e46e361d835b6dc58e0396cf1d0b80b7989a5c499d91e218160fb44f"
+        "src/kernels.c": "4efbf0cb36ef99e95be713dc4ab3a966b32c4ee736df192d96074391910080c5"
       },
       "cases": 4,
       "id": "compiler",
@@ -52,5 +52,17 @@
       "scope": "Freestanding links on x86-64 at -O0, -Os, -O2 and -O3. The host tests also use ASan and UBSan."
     }
   ],
-  "schema": "trism-checks/1"
+  "schema": "trism-checks/1",
+  "provenance": {
+    "commit": "6841051fb583596aa56b5c671d104d9f3c039cc5",
+    "note": "The observations are historical. The basis hashes identify the corresponding files here. Below are the original digests for files changed since the observations. This revision separately replays the C99 checks in verify.sh.",
+    "original_digests": {
+      "src/kernels.c": "38cbbfd1e46e361d835b6dc58e0396cf1d0b80b7989a5c499d91e218160fb44f",
+      "src/oracle.c": "edb0165a547b9ca0e5c7b5b3235dba7e79106448006917bb08c0e4d930545d1c",
+      "src/test.c": "2d8b1a92eea662d5b69c0aab02ad97eb3f2bc6ed66e855f5ad09da1a811f4c23",
+      "proof/S56.lean": "1610a8f7dcb6d94721eeea8670c4d6ae9ca61770c4f834994ab13e9304105927",
+      "receipts/originals.json": "ecbb7144810d63e09de5724f10aea0273f511dba1b42d8d1a3f6cc30c72202f2",
+      "proof/scope.json": "20c69f84051fe6634650d76e4599db8afffba3d3da44181e39ba2187824814cc"
+    }
+  }
 }

@@ -1,13 +1,14 @@
 cff-version: 1.2.0
 type: software
-message: "Please cite the edition you used with its version and archive digest."
-title: "Zero-axiom proof crystals"
+message: "Cite the exact Git revision and file. Please also credit the matrix authors when using their data."
+title: "Lean formalizations and exact certificates"
+version: "0.27"
 authors:
   - family-names: "Yamaguchi"
     given-names: "Natsuki"
 keywords:
   - "Lean 4.36.0"
   - "formal proof"
-  - "axioms = []"
+  - "certificate verification"
 url: "https://copull.ai"
 repository-code: "https://github.com/copull-ai/proofs"

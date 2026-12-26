@@ -11,13 +11,13 @@
   "level": "archival",
   "limits": "A geometric derivation of the contact code is outside the exercise. The Lean result concerns each original module. The separate C99 experiment has finite comparisons only.",
   "original_count": 1,
-  "originals": "ae53a9689b2d933371373cbd0008b618f091f66e92738bb8b0c01c4c9fb5eb59",
+  "originals": "f5bfe13af6d5b8aa345a3d469f01c50efee48cfe6f03f67b72d169cdb26fdbfc",
   "subjects": {
     "proof/Argument.md": "8563240a6efe8e6dadbf1558db349ba95713554be40a4a6f916fd4030f40b8b1",
-    "proof/S59.lean": "dfb3f49a6a32a565a1ac85dc423f56e13e27bed75fd660770e2c0ef73df74d60",
-    "receipts/originals.json": "ae53a9689b2d933371373cbd0008b618f091f66e92738bb8b0c01c4c9fb5eb59",
-    "src/kernels.c": "3241a9a7e8039273930c23126d4e50551d96a7ed7c15ecaa0302614709064582",
-    "src/oracle.c": "79407aac28c2573b0203a7e283140c97c1414e83211990882eba3c514ea6e789"
+    "proof/S59.lean": "ac69234e1734e4eaa8a2352bf93edefc37212dcd8eb76344ab66a27afe199cf5",
+    "receipts/originals.json": "f5bfe13af6d5b8aa345a3d469f01c50efee48cfe6f03f67b72d169cdb26fdbfc",
+    "src/kernels.c": "94245d8c991f4c5e073191220fe750a71599eb6381f69df601e353ab6b4aa462",
+    "src/oracle.c": "0b87460aee95e588be6a9a25a734e4f69b145d2d8ff309064212d96d27736811"
   },
   "version": "1"
 }

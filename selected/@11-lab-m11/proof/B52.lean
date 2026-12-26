@@ -1,4 +1,4 @@
-/- Copyright (c) 2026 Natsuki Yamaguchi. Licensed under CC BY-NC 4.0 (https://creativecommons.org/licenses/by-nc/4.0/). No license or right, express, implied, or by estoppel, is granted under any patent or pending patent application. -/
+/- SPDX-License-Identifier: MIT | Copyright (c) 2026 Natsuki Yamaguchi | https://copull.ai | https://github.com/copull-ai/proofs -/
 set_option genInjectivity false
 /-!
 # Reversible labels and routing by the original equation
@@ -6,7 +6,7 @@ set_option genInjectivity false
 set_option genCtorIdx false
 set_option backward.match.sparseCases false
 set_option genInjectivity false
-/- Copyright (c) 2026 Pure Mathematics Formalization Authors. See the source provenance in the verification report. -/
+/- Copyright (c) 2026 Natsuki Yamaguchi. -/
 
 namespace FormalConjectures.EquationalTheories_677_255
 

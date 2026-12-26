@@ -1,5 +1,12 @@
 # WordGuard · Vergleich, Auswahl und Löschen von 32-Bit-Wörtern
 
+**Umfang der Prüfung.** Der von Hand geschriebene C- und Rust-Code
+dient als Referenz für Tests mit arithmetischen Modellen und Testvektoren.
+Die Tests setzen Prüfprogramm, Werkzeugkette und Laufzeitumgebung voraus.
+Die Lean-Beweise betreffen die Arithmetik im Modell. Die Äquivalenz des
+übersetzten C- oder Rust-Codes mit dem Modell, konstante Laufzeit auf
+Hardware und das physische Löschen von Speicher sind nicht formal bewiesen.
+
 **Erster Test.** Beschaffen Sie den SHA-256-Wert der Manifestdatei auf einem getrennten, vertrauenswürdigen Weg. Die folgenden Befehle benötigen lediglich einen ISO-C99-Compiler (kein Python erforderlich). Der dritte Befehl nutzt zusätzlich ASan und UBSan. Starten Sie im Paketverzeichnis und verwenden Sie ausschließlich synthetische Testdaten.
 
 ```sh

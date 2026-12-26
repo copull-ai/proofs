@@ -1,20 +1,11 @@
 cff-version: 1.2.0
 type: software
-message: "Please cite the statement, source digest and version used in your work."
-title: "Tao S₆ · Mutually unbiased bases · Four observations in the six-dimensional basis problem"
-version: "1.2.0"
+message: "Cite the theorem name and source digest listed in spec/CATALOGUE_MANIFEST.json."
+title: "Tao S₆ · Mutually unbiased bases"
+version: "0.27"
+license: MIT
 authors:
   - family-names: "Yamaguchi"
     given-names: "Natsuki"
-identifiers:
-  - type: other
-    value: "swh:1:cnt:f55deff941e359cf5e84450e8d3ed38f1859faef"
-    description: "proof/S57.lean content identifier"
-abstract: "PRIORITY & PROVENANCE SEAL\nTerence Tao · Complex Hadamard matrices\nTier III / Benchmark studies\nFour readings identify the pair among 45 pairs of candidates. Even an adaptive strategy with three readings cannot always do so.\nThe download uses a finite table modulo five. The earlier third-basis obstruction assumes a particular model of the complex operations.\nTiers describe the mathematics. World priority, current open status and external library coverage have not been established.\nLean 4.36.0 / axioms = [] / 0 imports\nUTC is the local receipt file’s modification time. The old receipt contains no export hash. The digest comes from a separate saved module of the same source, read later. No external timestamp or deposit is asserted.\nproof/S57.lean\nSHA-256 f977731ef8fb55ea699ee0f8973d0270270cd1bc2f950851e9647baff219e665\nswh:1:cnt:f55deff941e359cf5e84450e8d3ed38f1859faef\nReceipt 2026-12-13T13:53:59.520212Z / SHA-256 08d6e91548c517b9d516ebabfe7e061e993fc4bcbe5783cd18b01d875a5ef879\nHistoric export.ndjson SHA-256 unavailable\nReference image SHA-256 1e5c82989591c3cba40aeeeeea4f0c57f969ee8ab9ef471a713603dc63bd5da6\nReadback image SHA-256 d73876d35e3e5c0a39c1c635b95b9ac77e62a29c371b40aaef0bd8d978ebcf92\nSaved-image readback 2026-12-22T06:32:38.490284Z / export.ndjson SHA-256 3045bf64fb4d65a4fdf6e2d5cb037a620f7b8e1f8c7a5e6efd7c3041b058778d\nPhaseWitness.sharp_cost\ntheorem sharp_cost (a : Q5) (b : U → Q5) (c : U → U → Q5) (h : LegalPlan a b c) :\n    (∀ z, z∈bank → decodeTag (scanWord z)=readTag z) ∧\n    (∀ decode : U × U × U → U, ¬∀ z, z∈bank → decode (reads a b c z)=readTag z)\nPhaseWitness.certifies_both\ntheorem certifies_both {q r : Q5} (x : q∈bank) (y : r∈bank) :\n    (assign q r).toNat=mark (rawDot q r).1.1 ∧ witness (assign q r)=1 ∧\n    mark (rawDot q r).1.1≠0 ∧ rawDot q r≠integer 0"
-keywords:
-  - "Lean 4.36.0"
-  - "formal proof"
-  - "axioms = []"
-  - "lab-m12"
 url: "https://copull.ai"
 repository-code: "https://github.com/copull-ai/proofs"

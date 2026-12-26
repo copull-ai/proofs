@@ -51,9 +51,9 @@
   },
   "id": "pkg-00-starter-sample",
   "license": {
-    "document": "e8f156f00d67f5f206b0581b73b4e31233861811435d90bc54b805f080dd7cd3",
+    "document": "b9cc63386a6699267c74446de3b04b525da89e26cc33a70efa96fcb543ab32e6",
     "draft": false,
-    "patent_grant": false
+    "spdx": "MIT"
   },
   "limits": {
     "de": "Zustand und Takt liegen beim Aufrufer. Regelstrecke, zeitliche Verzögerungen und Simulink-Host sind nicht geprüft.",

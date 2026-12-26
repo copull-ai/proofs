@@ -11,13 +11,13 @@
   "level": "archival",
   "limits": "This discrete comparison gives no continuous turnaround time. The Lean result concerns each original module. The separate C99 experiment has finite comparisons only.",
   "original_count": 1,
-  "originals": "972201b7776e88adec2a088817d2d832a1f2a2ed956170bd2ff415c77b595593",
+  "originals": "3bf372710941c5cebdd92a61338babf0d3789d80c898b87607e2b880086b6ac1",
   "subjects": {
     "proof/Argument.md": "edba4d34739acb4dcd4c6d409c55eebddf47f297b44f4458c8811a0d42e0534c",
-    "proof/S58.lean": "c6ea5fccf8a0a2ca4848bbe2e23cabc4b0bd17ffd1119a3141761d1b48b62f58",
-    "receipts/originals.json": "972201b7776e88adec2a088817d2d832a1f2a2ed956170bd2ff415c77b595593",
-    "src/kernels.c": "0d13f0b233a85431a7fb33bfd681f23ca3c58fff23294f5a1c1c07da20a66494",
-    "src/oracle.c": "8a41a6804edf9fc0010fdabb3882a8a5035d08acb1993a71172f41756b4a60e6"
+    "proof/S58.lean": "70da45ef8333b69d6f1ca9ef4462461ee404fb6f3e5fd55735ca30776555d924",
+    "receipts/originals.json": "3bf372710941c5cebdd92a61338babf0d3789d80c898b87607e2b880086b6ac1",
+    "src/kernels.c": "479b083951af7ae440b4766c93b00e051559683b71907af46013e41fc0258fe3",
+    "src/oracle.c": "bd293cdd12ff37b9692d34aa998dbd9b3eb0af1cd9b68e73a779d66a1e829951"
   },
   "version": "1"
 }

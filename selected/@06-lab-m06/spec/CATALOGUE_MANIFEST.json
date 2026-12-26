@@ -1,0 +1,42 @@
+{
+  "schema": "copull-edition/2",
+  "id": "lab-m06",
+  "lean": "4.36.0",
+  "author": "Natsuki Yamaguchi",
+  "title": {
+    "de": "Erdős #794 · Hypergraphen",
+    "en": "Erdős #794 · Harris hypergraph",
+    "ja": "Erdős #794 · ハイパーグラフ"
+  },
+  "exercise": {
+    "de": "28 verschiedene Tripel auf neun Knoten vermeiden sowohl drei Kanten auf vier als auch sieben Kanten auf fünf Knoten.",
+    "en": "Twenty-eight distinct triples on nine vertices avoid both three edges on four vertices and seven edges on five.",
+    "ja": "9頂点に28本の三つ組を配置しました。どの4頂点を選んでも内部の辺は高々2本、どの5頂点でも高々6本です。"
+  },
+  "result": {
+    "de": "28 verschiedene Tripel auf neun Knoten vermeiden sowohl drei Kanten auf vier als auch sieben Kanten auf fünf Knoten.",
+    "en": "Twenty-eight distinct triples on nine vertices avoid both three edges on four vertices and seven edges on five.",
+    "ja": "9頂点に28本の三つ組を配置しました。どの4頂点を選んでも内部の辺は高々2本、どの5頂点でも高々6本です。"
+  },
+  "boundary": {
+    "de": "Für n = 3 scheitert damit die vermutete Garantie für n³+1 Tripel auf 3n Knoten.",
+    "en": "This refutes the proposed guarantee at n = 3 for n³+1 triples on 3n vertices.",
+    "ja": "3n点に n³＋1 本あれば必ずどちらかが現れるという命題を n = 3 で否定します。"
+  },
+  "sources": [
+    {
+      "filename": "proof/B56.lean",
+      "source_sha256": "1b5bdb68a18d71d337f18ef4f2f9345e7e3ec04bded27f6e74a242ffe68127fb",
+      "signatures": [
+        {
+          "declaration": "theorem harris_answer : ¬ ∀ n : Nat, ∀ es : List Nat,\n    es.Nodup → (∀ e ∈ es, e < 2^(3*n) ∧ (vertices (3*n) e).length = 3) →\n    n^3 + 1 ≤ es.length → subgraph (3*n) es 4 3 ∨ subgraph (3*n) es 5 7",
+          "line": 2586,
+          "name": "PulseTriples.harris_answer",
+          "type": "¬∀ (n : Nat) (es : List Nat),\n    es.Nodup →\n      (∀ (e : Nat), e ∈ es → e < 2 ^ (3 * n) ∧ (HarrisHypergraph.vertices (3 * n) e).length = 3) →\n        n ^ 3 + 1 ≤ es.length →\n          HarrisHypergraph.subgraph (3 * n) es 4 3 ∨ HarrisHypergraph.subgraph (3 * n) es 5 7"
+        }
+      ],
+      "imports": 0,
+      "axioms": []
+    }
+  ]
+}

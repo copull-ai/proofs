@@ -1,5 +1,12 @@
 # SHA-256 für Dateien in Teilstücken
 
+**Umfang der Prüfung.** Der von Hand geschriebene C- und Rust-Code
+dient als Referenz für Tests mit arithmetischen Modellen und Testvektoren.
+Die Tests setzen Prüfprogramm, Werkzeugkette und Laufzeitumgebung voraus.
+Die Lean-Beweise betreffen die Arithmetik im Modell. Die Äquivalenz des
+übersetzten C- oder Rust-Codes mit dem Modell, konstante Laufzeit auf
+Hardware und das physische Löschen von Speicher sind nicht formal bewiesen.
+
 ## Schon beim Empfang prüfen
 Alle Abschnitte einer Datei gehen in derselben Reihenfolge in denselben Zustand ein. Den Abschluss führen Sie genau einmal aus. Die Abschnitte a und bc ergeben denselben Wert wie abc in einem Aufruf. Die ersten vier Ausgabebytes lauten ba 78 16 bf. Prüfen Sie alle 32 Bytes anhand eines vertrauenswürdig übermittelten Vergleichswerts. Der Hashwert allein weist den Herausgeber nicht nach.
 

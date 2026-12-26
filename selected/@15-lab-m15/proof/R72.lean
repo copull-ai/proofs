@@ -1,11 +1,11 @@
 set_option genInjectivity false
-/- Copyright (c) 2026 Natsuki Yamaguchi. Licensed under CC BY-NC 4.0 (https://creativecommons.org/licenses/by-nc/4.0/). No license or right, express, implied, or by estoppel, is granted under any patent or pending patent application. -/
-/-!
-EXACT DECLARATION-LEVEL EXTRACT of a larger zero-import source (3269 lines; source sha256 prefixes: ac80fed1f60360d9).
-Kept: 186 target theorems and every declaration that their statements and proofs use.
-Removed: all other declarations. The statement fingerprint of every target equals the one in the source.
-Prose below was written for the full source and may mention declarations that are no longer present.
--/
+/- SPDX-License-Identifier: MIT | Copyright (c) 2026 Natsuki Yamaguchi | https://copull.ai | https://github.com/copull-ai/proofs -/
+/- Supporting declarations for the following proofs. -/
+
+
+
+
+
 
 set_option autoImplicit false
 set_option maxRecDepth 100000

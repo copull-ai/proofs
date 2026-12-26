@@ -4,12 +4,12 @@ set_option genCtorIdx false
 set_option autoImplicit false
 
 /-!
-SPDX-License-Identifier: LicenseRef-NatsukiYamaguchi-Academic-NC-1.0
+SPDX-License-Identifier: MIT
 Copyright (c) 2026 Natsuki Yamaguchi | https://copull.ai
 Repository & Zero-Axiom Lean 4.36.0 Proofs: https://github.com/copull-ai/proofs
-No license or right, express, implied, or by estoppel, is granted under any patent or pending patent application.
 
-# Grassl F_6 = F_2 ⊗ F_3 MUB-6 Fourth-Basis & Nineteenth-State Impossibility (Perfect Lean 4.36.0 Congruent Proof)
+
+# Grassl F_6 = F_2 ⊗ F_3 MUB-6 Fourth-Basis & Nineteenth-State Impossibility
 
 Standalone zero-axiom, zero-import Lean 4.36.0 formalization of the analysis of mutually unbiased
 bases in dimension 6 containing the Fourier matrix, which goes back to M. Grassl (2004), stated with

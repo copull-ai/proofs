@@ -1,5 +1,5 @@
 set_option genInjectivity false
-/- Copyright (c) 2026 Natsuki Yamaguchi. Licensed under CC BY-NC 4.0 (https://creativecommons.org/licenses/by-nc/4.0/). No license or right, express, implied, or by estoppel, is granted under any patent or pending patent application. -/
+/- SPDX-License-Identifier: MIT | Copyright (c) 2026 Natsuki Yamaguchi | https://copull.ai | https://github.com/copull-ai/proofs -/
 /- Constructive completion of dyadic polynomials and certified coefficient bounds for
    Feigenbaum renormalization. A geometric inverse defines the normalized operator on the
    completion. Exact secants, a coupled eigenpair and a finite-plus-tail Schur estimate
@@ -20708,12 +20708,12 @@ end Feigenbaum
 
 end
 
-/-!
-EXACT DECLARATION-LEVEL EXTRACT of a larger zero-import source (1485 lines; source sha256 prefixes: 6482887265fabbe2).
-Kept: 131 target theorems and every declaration that their statements and proofs use.
-Removed: all other declarations. The statement fingerprint of every target equals the one in the source.
-Prose below was written for the full source and may mention declarations that are no longer present.
--/
+/- Supporting declarations for the following proofs. -/
+
+
+
+
+
 
 set_option autoImplicit false
 set_option maxRecDepth 100000

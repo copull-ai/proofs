@@ -1,22 +1,26 @@
 version = 1
 
 [[annotations]]
-path = ["physics/**", "selected/**"]
+path = [
+  ".github/**", "CATALOGUE_MANIFEST.json", "CITATION.cff", "LICENSE",
+  "README.md", "REUSE.toml", "SECURITY.md", "SHA256SUMS", "lean-toolchain",
+  "docs/**", "scripts/**", "industrial-classic/**", "physics/**", "selected/**",
+  "pure-math/**", "certificates/autocorrelation/**",
+  "certificates/hadamard/README.md", "certificates/hadamard/receipts/**",
+  "certificates/hadamard/proof/scope.json"
+]
 precedence = "closest"
-SPDX-FileCopyrightText = "Copyright (c) 2026 Natsuki Yamaguchi (https://copull.ai)"
-SPDX-FileComment = "https://github.com/copull-ai/proofs"
-SPDX-License-Identifier = "LicenseRef-NatsukiYamaguchi-Academic-NC-1.0"
-
-[[annotations]]
-path = ["industrial-classic/**", ".github/**", "CITATION.cff", "LICENSE", "PRIORITY_CLAIM.json", "README.md", "REUSE.toml", "SECURITY.md", "SHA256SUMS", "lean-toolchain", "scripts/**"]
-precedence = "closest"
-SPDX-FileCopyrightText = "Copyright (c) 2026 Natsuki Yamaguchi (https://copull.ai)"
-SPDX-FileComment = "https://github.com/copull-ai/proofs"
+SPDX-FileCopyrightText = "2026 Natsuki Yamaguchi (https://copull.ai)"
 SPDX-License-Identifier = "MIT"
 
 [[annotations]]
-path = ["pure-math/*.md", "pure-math/selected.sha256", "pure-math/SHA256SUMS", "pure-math/proof/scope.json", "pure-math/receipts/originals.json", "pure-math/receipts/c99_slices.json", "pure-math/c99/**"]
+path = "certificates/hadamard/proof/Hadamard2396.lean"
 precedence = "closest"
-SPDX-FileCopyrightText = "Copyright (c) 2026 Natsuki Yamaguchi (https://copull.ai)"
-SPDX-FileComment = "https://github.com/copull-ai/proofs"
-SPDX-License-Identifier = "LicenseRef-NatsukiYamaguchi-Academic-NC-1.0"
+SPDX-FileCopyrightText = ["2026 Robert Hanson", "2026 Natsuki Yamaguchi"]
+SPDX-License-Identifier = "CC-BY-4.0"
+
+[[annotations]]
+path = "certificates/hadamard/proof/Hadamard2572.lean"
+precedence = "closest"
+SPDX-FileCopyrightText = ["2026 K. Kumar", "2026 Natsuki Yamaguchi"]
+SPDX-License-Identifier = "Apache-2.0"

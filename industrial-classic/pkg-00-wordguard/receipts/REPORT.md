@@ -1,5 +1,12 @@
 # WordGuard verification report
 
+**Verification scope.** The handwritten C and Rust sources are reference
+implementations tested against arithmetic models and test vectors. Replaying a
+test relies on the harness, toolchain and execution environment. The Lean
+theorems establish arithmetic properties in the model. Equivalence of the
+C or Rust compiler output to that model, hardware constant-time execution
+and physical erasure of memory remain outside the proof.
+
 All six implementations returned the expected mask, selected word and erased
 value on the same 6,561 inputs. The Verilog miter also ruled out mismatches
 against its specification over all combinations of its 129 input bits. The results below

@@ -1,0 +1,42 @@
+{
+  "schema": "copull-edition/2",
+  "id": "lab-m23",
+  "lean": "4.36.0",
+  "author": "Natsuki Yamaguchi",
+  "title": {
+    "de": "Fermats Zwei-Quadrate-Satz",
+    "en": "Fermat’s two-square theorem",
+    "ja": "フェルマーの二平方和定理"
+  },
+  "exercise": {
+    "de": "Jede Primzahl p mit Rest eins modulo vier hat die Form a² + b² für natürliche Zahlen a und b.",
+    "en": "Every prime p congruent to one modulo four can be written as a² + b² with natural numbers a and b.",
+    "ja": "素数 p が4で割って1余るとき、p = a²＋b² を満たす自然数 a, b が存在します。"
+  },
+  "result": {
+    "de": "Jede Primzahl p mit Rest eins modulo vier hat die Form a² + b² für natürliche Zahlen a und b.",
+    "en": "Every prime p congruent to one modulo four can be written as a² + b² with natural numbers a and b.",
+    "ja": "素数 p が4で割って1余るとき、p = a²＋b² を満たす自然数 a, b が存在します。"
+  },
+  "boundary": {
+    "de": "Für den Existenzsatz und das abgekürzte Durchlaufen der Bahn mit Maschinenwörtern gelten unterschiedliche Voraussetzungen.",
+    "en": "The existence theorem and the word-sized shortcut along the orbit have different hypotheses.",
+    "ja": "存在定理と、軌道の一部をまとめて進める固定幅の計算法には、それぞれ別の前提があります。"
+  },
+  "sources": [
+    {
+      "filename": "proof/C62.lean",
+      "source_sha256": "f9d4faae1269738a14148d8bb9d51322cb9b77a3ff7136e804c0759bc9cbf676",
+      "signatures": [
+        {
+          "declaration": "theorem fermatTwoSquares {p : Nat} (hp : Prime p) (mod4 : p % 4 = 1) : ∃ a b : Nat, p = a^2+b^2",
+          "line": 1007,
+          "name": "Zagier.fermatTwoSquares",
+          "type": "∀ {p : Nat}, Zagier.Prime p → p % 4 = 1 → ∃ a b, p = a ^ 2 + b ^ 2"
+        }
+      ],
+      "imports": 0,
+      "axioms": []
+    }
+  ]
+}

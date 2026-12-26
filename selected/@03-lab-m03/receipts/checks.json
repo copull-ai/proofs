@@ -6,9 +6,9 @@
       "basis": {
         "receipts/experiment.json": "07a040ffcd42727e82bab49d17d766cb07f4001b1ce8d3309b876594ba05cdfb",
         "src/api.json": "0d63467ae8c300d2a0e5e97df646d111b71a5b90bfaafebfa24106fdbf1bf1b5",
-        "src/kernels.c": "00cde71335e797732ed6019948b9ed8c2996b61aa68a81c36cc0dc47525d6d8d",
-        "src/oracle.c": "d4a12b5dda640ae46fdab1a660fcb7529864548ff89fdd1fcd4011631fe64090",
-        "src/test.c": "b8bd236f7dc657559a5238390e0af97c73f2a08f2e0c9bc7fe317b292888a810"
+        "src/kernels.c": "6256bdefd963cf78ee133d987d9c8e250a3e72b9357240a544cd37086553e41f",
+        "src/oracle.c": "119174ec4fe55b8f2a48dcc8074277d6d324d263db778be71de7e54b254e608f",
+        "src/test.c": "c3743926767f710da8eaed0099a7276bc306f06f759a1ebf79972dc815e3dc1d"
       },
       "cases": 5415,
       "id": "experiment",
@@ -18,22 +18,22 @@
     {
       "accepted": true,
       "basis": {
-        "proof/B53.lean": "f3083931083c7b2b5456766b88d0c8ec860c748f135fa0d72faa393a87ea041f",
-        "proof/B54.lean": "702135ea1cc0678e0dde0cb86bba305b54b848d9bc5c6de6c14091a782cdea62",
-        "receipts/originals.json": "c5784c109a68b25d350aa8b6f90f0bc906ea8ed37096992419ec3b603d351c50"
+        "proof/B53.lean": "a66731549b0acf4b2a4bf3eec86d029e673b35b32f95e52614bc628cba444c96",
+        "proof/B54.lean": "f1290dbd62bb9ec2eda6b397b549865462dc43f1cb81ebc601fa15b01e3a716d",
+        "receipts/originals.json": "3f79861c150cf959a99de36550fe5dcc95705177d4956f87123274a0cbde943f"
       },
       "cases": 1090,
       "id": "image-readback",
       "kind": "formal",
-      "scope": "Lean 4.36.0 Readback of both saved images per original source. No declaration depends on an axiom. Counted once per source. No renewed gate or universal C equivalence."
+      "scope": "Historical Lean 4.36.0 counts for the archived source images in v0.26, before editorial changes. CI separately audits the distributed sources."
     },
     {
       "accepted": true,
       "basis": {
-        "proof/scope.json": "92eb25d60394c6ad051e2614f3a1b70f62ebc36ede77ba22822be1e0704377cd",
+        "proof/scope.json": "352e7d7b8bc65c1c10bc382c9bbdb79928f24e3187d3542be33ccb3b8136a939",
         "receipts/observations.json": "5b9ec48c480d548b5abf78ba4bb10ff9eab19ae5afd226748c6ba95c87f6f3de",
-        "src/kernels.c": "00cde71335e797732ed6019948b9ed8c2996b61aa68a81c36cc0dc47525d6d8d",
-        "src/oracle.c": "d4a12b5dda640ae46fdab1a660fcb7529864548ff89fdd1fcd4011631fe64090"
+        "src/kernels.c": "6256bdefd963cf78ee133d987d9c8e250a3e72b9357240a544cd37086553e41f",
+        "src/oracle.c": "119174ec4fe55b8f2a48dcc8074277d6d324d263db778be71de7e54b254e608f"
       },
       "cases": 26473,
       "id": "reference",
@@ -45,7 +45,7 @@
       "basis": {
         "receipts/measure.json": "f22aa906d00d8d830b5772d2c076c4839a883a26c64f594d55c48b06ee68d29f",
         "receipts/observations.json": "5b9ec48c480d548b5abf78ba4bb10ff9eab19ae5afd226748c6ba95c87f6f3de",
-        "src/kernels.c": "00cde71335e797732ed6019948b9ed8c2996b61aa68a81c36cc0dc47525d6d8d"
+        "src/kernels.c": "6256bdefd963cf78ee133d987d9c8e250a3e72b9357240a544cd37086553e41f"
       },
       "cases": 4,
       "id": "compiler",
@@ -53,5 +53,18 @@
       "scope": "Freestanding links on x86-64 at -O0, -Os, -O2 and -O3. The host tests also use ASan and UBSan."
     }
   ],
-  "schema": "trism-checks/1"
+  "schema": "trism-checks/1",
+  "provenance": {
+    "commit": "6841051fb583596aa56b5c671d104d9f3c039cc5",
+    "note": "The observations are historical. The basis hashes identify the corresponding files here. Below are the original digests for files changed since the observations. This revision separately replays the C99 checks in verify.sh.",
+    "original_digests": {
+      "src/kernels.c": "00cde71335e797732ed6019948b9ed8c2996b61aa68a81c36cc0dc47525d6d8d",
+      "src/oracle.c": "d4a12b5dda640ae46fdab1a660fcb7529864548ff89fdd1fcd4011631fe64090",
+      "src/test.c": "b8bd236f7dc657559a5238390e0af97c73f2a08f2e0c9bc7fe317b292888a810",
+      "proof/B53.lean": "f3083931083c7b2b5456766b88d0c8ec860c748f135fa0d72faa393a87ea041f",
+      "proof/B54.lean": "702135ea1cc0678e0dde0cb86bba305b54b848d9bc5c6de6c14091a782cdea62",
+      "receipts/originals.json": "c5784c109a68b25d350aa8b6f90f0bc906ea8ed37096992419ec3b603d351c50",
+      "proof/scope.json": "92eb25d60394c6ad051e2614f3a1b70f62ebc36ede77ba22822be1e0704377cd"
+    }
+  }
 }

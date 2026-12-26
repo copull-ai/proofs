@@ -6,9 +6,9 @@
       "basis": {
         "receipts/experiment.json": "7884c29409df9ea864fde56a653faf5128a76e830687b6b26e68324084e7acab",
         "src/api.json": "a5554572ce3ce820a4c6b3b0c2a2089109e99c8971349379dea7410af2407543",
-        "src/kernels.c": "a854a538132635e859110a884866167fa57c5ea664e75c1067f74973fbdb6fcd",
-        "src/oracle.c": "583ad5efa545268edced771c78490560e261781cb548e140d2dbd51229a7f435",
-        "src/test.c": "00a8a70162e2c44206f6def4ebe55f06dd51f842998832006e97f26b293afe80"
+        "src/kernels.c": "fe01b4a476b9fc139ba3158f24a2f5d8766835a370b641764bd0b7c94a18b92f",
+        "src/oracle.c": "33bbbdae63818cd95c5b671adccd30535ae2bf6825aacb826689ffdc902904c1",
+        "src/test.c": "d7c430067619d566c0cfaabf044f800ca3d155e0a11a287cb7e093919d3e1a93"
       },
       "cases": 6582,
       "id": "experiment",
@@ -42,7 +42,7 @@
       "basis": {
         "receipts/review.json": "a28a4804d916dc838dc836d5dd264bb06347202d2f7b02e2f14235ebe4312878",
         "src/api.json": "a5554572ce3ce820a4c6b3b0c2a2089109e99c8971349379dea7410af2407543",
-        "src/kernels.c": "a854a538132635e859110a884866167fa57c5ea664e75c1067f74973fbdb6fcd"
+        "src/kernels.c": "fe01b4a476b9fc139ba3158f24a2f5d8766835a370b641764bd0b7c94a18b92f"
       },
       "cases": 100663296,
       "id": "integer-check",
@@ -72,5 +72,14 @@
       "scope": "No hardware timing or continuous model claim."
     }
   ],
-  "schema": "trism-checks/1"
+  "schema": "trism-checks/1",
+  "provenance": {
+    "commit": "6841051fb583596aa56b5c671d104d9f3c039cc5",
+    "note": "The observations are historical. The basis hashes identify the corresponding files here. Below are the original digests for files changed since the observations. This revision separately replays the C99 checks in verify.sh.",
+    "original_digests": {
+      "src/kernels.c": "a854a538132635e859110a884866167fa57c5ea664e75c1067f74973fbdb6fcd",
+      "src/oracle.c": "583ad5efa545268edced771c78490560e261781cb548e140d2dbd51229a7f435",
+      "src/test.c": "00a8a70162e2c44206f6def4ebe55f06dd51f842998832006e97f26b293afe80"
+    }
+  }
 }
