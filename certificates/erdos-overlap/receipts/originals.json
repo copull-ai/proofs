@@ -1,0 +1,28 @@
+{
+  "lean": "4.36.0",
+  "basis": "Source digests and counts from the original Lean module checks. The module ledger covers all constants including generated declarations. The external count covers the dependency closure of all public theorems in the export, including dependencies from Init. The roots here are entry points for reading and additional axiom reports.",
+  "images": [
+    {
+      "name": "proof/ErdosOverlapPure.lean",
+      "sha256": "8afb651bc82ccaafd707313ae7d73b706aad70ca956ef6cccef9bf321360758a",
+      "bytes": 335381,
+      "lines": 2472,
+      "explicit_imports": 0,
+      "constants": 495,
+      "axioms": [],
+      "public_theorems": 243,
+      "leanchecker": "pass",
+      "nanoda_declarations": 966,
+      "roots": [
+        "ErdosOverlapPure.bound_attained",
+        "ErdosOverlapPure.erdos_overlap_bound",
+        "ErdosOverlapPure.erdos_overlap_decimal",
+        "ErdosOverlapPure.heights_in_box",
+        "ErdosOverlapPure.peak_is_least",
+        "ErdosOverlapPure.unit_mass",
+        "Core.CrossConv.overlap_words_every_shift",
+        "Core.CrossConv.overlap_every_shift"
+      ]
+    }
+  ]
+}

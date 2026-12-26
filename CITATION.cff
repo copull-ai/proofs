@@ -2,7 +2,7 @@ cff-version: 1.2.0
 type: software
 message: "Cite the exact Git revision and file. Please also credit the matrix authors when using their data."
 title: "Lean formalizations and exact certificates"
-version: "0.27"
+version: "0.28"
 authors:
   - family-names: "Yamaguchi"
     given-names: "Natsuki"

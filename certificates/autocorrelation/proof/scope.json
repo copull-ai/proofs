@@ -1,6 +1,7 @@
 {
   "lean": "4.36.0",
   "subjects": {
-    "proof/BarnardSteinerbergerLBChecked.lean": "132fe9b2ca9c304c9b229cb931d3a8c5d28d044e94dd04245c7ccd936b13c642"
+    "proof/BarnardSteinerbergerLBChecked.lean": "132fe9b2ca9c304c9b229cb931d3a8c5d28d044e94dd04245c7ccd936b13c642",
+    "proof/BarnardSteinerbergerComplete.lean": "2f8eb92da96a508e7dffc1c69bcbfb4e316d12737f4d59ba6ec94e51770e563f"
   }
 }

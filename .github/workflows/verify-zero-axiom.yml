@@ -51,6 +51,11 @@ jobs:
         run: ./scripts/test_scalar_shim.sh
       - name: Recompute Chebyshev and Bernstein certificates with integer arithmetic
         run: ./scripts/test_acorr.sh
+      - name: Replay the fixed autocorrelation input and three more integer checks
+        run: |
+          set -euo pipefail
+          bash certificates/autocorrelation/test_complete.sh
+          ./scripts/test_certificates.sh
       - name: Install the pinned Lean 4.36.0 toolchain
         run: |
           set -euo pipefail
@@ -82,6 +87,12 @@ jobs:
           "$RUNNER_TEMP/slice_verbatim" pure-math/c99/knuth_torus_cert.c "$RUNNER_TEMP/Knuth.c"
           "$RUNNER_TEMP/slice_verbatim" pure-math/c99/openai_quartic_query_cert.c "$RUNNER_TEMP/OpenAiQuarticQueryCore.c"
           "$RUNNER_TEMP/slice_verbatim" pure-math/c99/tao_s6_mub_cert.c "$RUNNER_TEMP/TaoS6MubCore.c"
+          hermite=certificates/sign-uncertainty
+          overlap=certificates/erdos-overlap
+          lean --root="$hermite/proof" -o "$RUNNER_TEMP/SignUncertaintyHermiteFull.olean" -c "$RUNNER_TEMP/SignUncertaintyHermiteFull.c" "$hermite/proof/SignUncertaintyHermiteFull.lean"
+          "$RUNNER_TEMP/slice_verbatim" "$hermite/SignUncertaintyHermiteFull_kernel.c" "$RUNNER_TEMP/SignUncertaintyHermiteFull.c"
+          lean --root="$overlap/proof" -o "$RUNNER_TEMP/ErdosOverlapPure.olean" -c "$RUNNER_TEMP/ErdosOverlapPure.c" "$overlap/proof/ErdosOverlapPure.lean"
+          "$RUNNER_TEMP/slice_verbatim" "$overlap/overlap_check.c" "$RUNNER_TEMP/ErdosOverlapPure.c"
       - name: Recheck the checkout after running all tests
         run: |
           set -euo pipefail

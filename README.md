@@ -1,23 +1,28 @@
 # Lean formalizations and exact certificates
 
-**Version 0.27 · Lean 4.36.0** · [Verification workflow](.github/workflows/verify-zero-axiom.yml) · [Catalogue](CATALOGUE_MANIFEST.json) · [Licenses](LICENSE)
+**Version 0.28 · Lean 4.36.0** · [Verification workflow](.github/workflows/verify-zero-axiom.yml) · [Catalogue](CATALOGUE_MANIFEST.json) · [Licenses](LICENSE)
 
 This collection contains standalone Lean proofs and reproducible finite
 calculations. Each proof file states its own definitions and hypotheses.
 The files have no explicit imports and use Lean's implicit `Init` prelude.
-We check all module constants for axiom dependencies. For the new
-certificates and the [pure mathematics collection](pure-math/), CI also
+We check all module constants for axiom dependencies. For the files in `certificates/` and the [pure mathematics collection](pure-math/), CI also
 replays the public theorem closures in the independent Rust kernel
 `nanoda_bin`.
 
-## New certificates
+## Certificates
 
 | Result | Where to start | Scope |
 | --- | --- | --- |
+| [Barnard–Steinerberger autocorrelation](certificates/autocorrelation/) | [All shifts](certificates/autocorrelation/proof/BarnardSteinerbergerComplete.lean#L11946) · [Witness](certificates/autocorrelation/witness.json) · [Bernstein check](certificates/autocorrelation/verify_1c_bernstein_and_smoothing.py) | A continuous probability density improves [Du's stated lower bound](https://github.com/teorth/optimizationproblems/pull/1438) by more than $2.63\times10^{-44}$. Lean checks one piecewise polynomial at every shift in a formal integral model. The [real interpretation](certificates/autocorrelation/#interpretation-over-the-reals) is given separately. |
+| [Dense polynomial with a sparse square](certificates/dense-polynomial/) | [Exact construction](certificates/dense-polynomial/proof/DensePolynomial.lean#L2717) | All coefficients through degree $n$ are nonzero integers. The square has at most $M=24743548048837$ nonzero coefficients, with $M^2<n$. |
+| [Erdős minimum overlap](certificates/erdos-overlap/) | [Every shift](certificates/erdos-overlap/proof/ErdosOverlapPure.lean#L2445) | A 768-cell example has maximum overlap below $0.3808713669$. Linear interpolation reduces the calculation to 1,535 knots. |
+| [Sign uncertainty in one dimension](certificates/sign-uncertainty/) | [Hermite sign proof](certificates/sign-uncertainty/proof/SignUncertaintyHermiteFull.lean#L5623) | A degree-48 polynomial has the required sign on a half-line. The accompanying Fourier argument gives an upper bound of $0.3194510401$. |
 | [Hadamard matrices of orders 2396 and 2572](certificates/hadamard/) | [2396](certificates/hadamard/proof/Hadamard2396.lean#L2451) · [2572](certificates/hadamard/proof/Hadamard2572.lean#L2210) | Lean checks the arrays of Robert Hanson and K. Kumar and proves existence and the row Gram identities over any commutative ring. Order 2676 is outside their scope. |
-| [Barnard–Steinerberger autocorrelation bound](certificates/autocorrelation/) | [Witness](certificates/autocorrelation/witness.json) · [Lean theorem](certificates/autocorrelation/proof/BarnardSteinerbergerLBChecked.lean#L2043) · [Bernstein replay](certificates/autocorrelation/verify_1c_bernstein_and_smoothing.py) | A continuous probability density gives a strict improvement of more than $2.63\times10^{-44}$ over [Du's stated bound](https://github.com/teorth/optimizationproblems/pull/1438). Lean proves a finite polynomial certificate. The integral and smoothing argument is written out separately. |
 
-The exact 79-place lower bound for [problem 1c](https://github.com/teorth/optimizationproblems/blob/ad40c0f897cec38762d6f4980717d9ea52bd9bce/constants/1c.md) is
+The overlap and sign uncertainty examples illustrate verification methods.
+Stronger bounds appear on the linked problem pages.
+
+The exact 79-place lower bound for [problem 1c](https://github.com/teorth/optimizationproblems/blob/ce3f5bfc89f32f8264a8f468eabc867f92e5a777/constants/1c.md) is
 
 ```text
 0.4103781957225154566209597054434251857438050263112890056497048678810129421334635
@@ -34,9 +39,9 @@ python3 -IB certificates/autocorrelation/verify_1c_bernstein_and_smoothing.py
 ## Other proofs to read
 
 * **Mutually unbiased bases in dimension six.** The
-  [Tao $S_6$ proof](pure-math/proof/TaoS6MubCore.lean#L6969) excludes a
+  [Tao S₆ proof](pure-math/proof/TaoS6MubCore.lean#L6969) excludes a
   third basis through the indicated orbit. The
-  [Grassl $F_6$ proof](pure-math/proof/GrasslF6MubCore.lean#L7113)
+  [Grassl F₆ proof](pure-math/proof/GrasslF6MubCore.lean#L7113)
   excludes a fourth basis through the Fourier matrix class. Both files
   construct examples of their ordered fields. Connections to Mathlib
   `ℝ` and `ℂ`, and the general two-parameter Fourier family, are outside
@@ -66,7 +71,7 @@ includes `leanchecker`, `leanexport` (lean4export 3.1.0) and
 [`nanoda_bin` 0.4.17](https://github.com/ammkrn/nanoda_lib/tree/4c544ed4099c8227f07d5de77ad1e69fb0740a27).
 No separate Rust build or Mathlib download is required.
 
-From a checkout, the command for **all three new Lean files** is
+From a checkout, the command for **all seven Lean files in `certificates/`** is
 
 ```sh
 ./scripts/recheck.sh
@@ -91,16 +96,34 @@ and requires `nanoda_bin` to accept it with `permitted_axioms = []`.
 The number of named entry points, the module constant count and the
 number of declarations in the export measure different things.
 
-CI applies the external replay to the 32 files in `certificates/` and
+CI applies the external replay to the 36 files in `certificates/` and
 `pure-math/`. The 63 archived editions also receive the full module axiom
 audit and `leanchecker` in CI. The optional `--all` command additionally
 requests external replay for these editions. Counts and measurements
 retained from earlier revisions are identified in the records.
 
+## Run the C99 checks
+
+With the same compiler, GNU coreutils, Python 3.10+ and support for
+undefined-behavior sanitization, run the following from the repository root.
+
+```sh
+./scripts/test_acorr.sh
+bash certificates/autocorrelation/test_complete.sh
+./scripts/test_certificates.sh
+```
+
+The two autocorrelation programs and the dense polynomial checker
+are handwritten. The overlap and Hermite programs contain small
+Lean-generated functions. CI compares these slices byte for byte
+with freshly generated C. Parsers, arithmetic adapters and the other
+handwritten calculations remain part of the trust assumptions for the
+C checks. Lean verification runs independently of the C outputs.
+
 ## Archive and implementation examples
 
-The repository has 101 Lean files with 99 distinct file digests. Shared
-material and variants mean that these counts measure files, not results.
+The repository has 105 Lean files with 103 distinct file digests. Shared
+material and variants mean that these counts measure files.
 The [edition guide](docs/editions.md) describes the small examples,
 the supported tests and their limits.
 

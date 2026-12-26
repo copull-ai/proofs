@@ -6,6 +6,8 @@ path = [
   "README.md", "REUSE.toml", "SECURITY.md", "SHA256SUMS", "lean-toolchain",
   "docs/**", "scripts/**", "industrial-classic/**", "physics/**", "selected/**",
   "pure-math/**", "certificates/autocorrelation/**",
+  "certificates/dense-polynomial/**", "certificates/erdos-overlap/**",
+  "certificates/sign-uncertainty/**",
   "certificates/hadamard/README.md", "certificates/hadamard/receipts/**",
   "certificates/hadamard/proof/scope.json"
 ]

@@ -1,0 +1,21 @@
+{
+  "lean": "4.36.0",
+  "basis": "Source digests and counts from the original Lean module checks. The module ledger covers all constants including generated declarations. The external count covers the dependency closure of all public theorems in the export, including dependencies from Init. The roots here are entry points for reading and additional axiom reports.",
+  "images": [
+    {
+      "name": "proof/DensePolynomial.lean",
+      "sha256": "010a838d34182d099fa5332554ef2c2d34e3ec22135e81c1cc0b8780772e4c3a",
+      "bytes": 102397,
+      "lines": 2723,
+      "explicit_imports": 0,
+      "constants": 632,
+      "axioms": [],
+      "public_theorems": 347,
+      "leanchecker": "pass",
+      "nanoda_declarations": 1039,
+      "roots": [
+        "DenseSquare.finiteExample"
+      ]
+    }
+  ]
+}

@@ -1,9 +1,22 @@
 {
   "schema": "copull-catalogue/2",
-  "version": "0.27",
+  "version": "0.28",
   "author": "Natsuki Yamaguchi",
   "lean": "4.36.0",
   "certificates": [
+    {
+      "lean_path": "certificates/autocorrelation/proof/BarnardSteinerbergerComplete.lean",
+      "source_sha256": "2f8eb92da96a508e7dffc1c69bcbfb4e316d12737f4d59ba6ec94e51770e563f",
+      "license": "MIT",
+      "theorems": [
+        "BarnardSteinerbergerComplete.barnard_steinerberger_complete",
+        "BarnardSteinerbergerComplete.integrand",
+        "BarnardSteinerbergerComplete.regular",
+        "BarnardSteinerbergerComplete.bound_improves",
+        "BarnardSteinerbergerComplete.kronecker_bridge",
+        "BarnardSteinerbergerComplete.integral_bridge"
+      ]
+    },
     {
       "lean_path": "certificates/autocorrelation/proof/BarnardSteinerbergerLBChecked.lean",
       "source_sha256": "132fe9b2ca9c304c9b229cb931d3a8c5d28d044e94dd04245c7ccd936b13c642",
@@ -12,6 +25,24 @@
         "BarnardSteinerbergerLBChecked.autocorrelation_certificates",
         "BarnardSteinerbergerLBChecked.bound_exceeds_record",
         "BarnardSteinerbergerLBChecked.shape"
+      ]
+    },
+    {
+      "lean_path": "certificates/dense-polynomial/proof/DensePolynomial.lean",
+      "source_sha256": "010a838d34182d099fa5332554ef2c2d34e3ec22135e81c1cc0b8780772e4c3a",
+      "license": "MIT",
+      "theorems": [
+        "DenseSquare.finiteExample"
+      ]
+    },
+    {
+      "lean_path": "certificates/erdos-overlap/proof/ErdosOverlapPure.lean",
+      "source_sha256": "8afb651bc82ccaafd707313ae7d73b706aad70ca956ef6cccef9bf321360758a",
+      "license": "MIT",
+      "theorems": [
+        "ErdosOverlapPure.erdos_overlap_bound",
+        "ErdosOverlapPure.erdos_overlap_decimal",
+        "ErdosOverlapPure.bound_attained"
       ]
     },
     {
@@ -32,6 +63,17 @@
         "Hadamard2572.hadamard_exists",
         "Hadamard2572.norm",
         "Hadamard2572.orthogonal"
+      ]
+    },
+    {
+      "lean_path": "certificates/sign-uncertainty/proof/SignUncertaintyHermiteFull.lean",
+      "source_sha256": "bf184e50a0d4b7a12358682be2d179617a7710d9e1a18a622714b353c7927bcc",
+      "license": "MIT",
+      "theorems": [
+        "SignUncertaintyHermiteFull.poly_is_hermite",
+        "SignUncertaintyHermiteFull.origin_negative",
+        "SignUncertaintyHermiteFull.nonneg_beyond_threshold",
+        "SignUncertaintyHermiteFull.bound_decimal"
       ]
     }
   ],

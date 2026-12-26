@@ -19,12 +19,16 @@ unknown. Earlier one-spike constructions and refinements include
 and Du. See also [Barnard and Steinerberger](https://arxiv.org/abs/1903.08731).
 
 **Proof status.** This is a computer-assisted bound with a written
-analysis argument. [Lean](proof/BarnardSteinerbergerLBChecked.lean#L2032)
+analysis argument. [The original Lean file](proof/BarnardSteinerbergerLBChecked.lean#L2032)
 proves nonnegativity of the 52 Chebyshev polynomials returned by a specific
 integer program and proves $c>D$. The [independent Bernstein replay](verify_1c_bernstein_and_smoothing.py)
 reconstructs the integrals directly at a slightly stronger threshold.
-The passage from integrals to polynomials, and from a measure to a continuous
-function, is given below. The full real-analysis statement remains outside Lean.
+A [second Lean file](#a-fixed-piecewise-polynomial-at-every-shift) constructs the pieces of
+one function and proves an autocorrelation inequality for every shift in the
+closed interval. The [real interpretation](#interpretation-over-the-reals) identifies
+the ordinary integrals, normalizes the mass and justifies taking the
+minimum. See the [width correction](#correction-to-the-source-comments-about-the-width)
+for a limitation of the comparison in the source comments.
 
 ## Reproduce the calculation
 
@@ -35,7 +39,7 @@ All decisions use integers or fractions. Decimal arithmetic is for display.
 python3 -IB verify_1c_bernstein_and_smoothing.py --self-test
 ```
 
-The script checks the hashes of the [witness](witness.json) and Lean file,
+The script checks the hashes of the [witness](witness.json) and original Lean file,
 matches the integer literals, integrates 636 nonempty piece overlaps on the
 shift intervals, and certifies 71 final subintervals at depth at most two.
 The self-test also compares 2,100 small overlaps with a direct antiderivative,
@@ -61,7 +65,66 @@ at $q=c+10^{-80}$. The comparison checks the exponents and all 2,706
 leading words at $c$ against Lean's literal table. The C program uses
 neither floating point nor Lean's packed arithmetic.
 
-For the Lean part, run the following from the **repository root** with
+### Replaying the second certificate
+
+The second [C99 checker](acorr_complete_check.c) checks the stronger
+threshold $q=c+10^{-80}$, its own set of leading words and the final
+scalar comparisons. The following commands still run in this directory.
+
+```sh
+python3 -IB verify_1c_bernstein_and_smoothing.py --check-complete
+work=$(mktemp -d)
+cc -std=c99 -pedantic-errors -O2 -Wall -Wextra -Werror acorr_complete_check.c -o "$work/complete"
+"$work/complete" complete-input.txt
+```
+
+The expected last line starts with
+`ACORR_COMPLETE_ACCEPT lists=52 words=2706 pairs=171`.
+The [test script](test_complete.sh) repeats the calculation with undefined
+behavior sanitization, checks the output of `-p` and runs four negative
+controls. Run `bash test_complete.sh` on Linux with Bash, a C compiler
+supporting the sanitizer, Python 3.10+ and standard shell tools.
+
+**Input and scope.** Use only the [fixed input](complete-input.txt) with
+this program. It is a single-instance numerical check. Its token reader
+assumes the declared dimensions and format. The Python option reconstructs
+the entire file and compares it byte for byte before the C test runs.
+It checks both Lean source hashes, matches the two sets of witness literals
+to `witness.json`, accounts for the changed threshold and reads all 52
+exponents and 2,706 words from the
+[second table](proof/BarnardSteinerbergerComplete.lean#L11161).
+
+The first line gives the knot exponent, degree, coefficient exponent,
+counts of knots, pieces, differences and lists, followed by the decimal
+exponents of the width, the target denominator and the previous bound's
+denominator. Lines 2 and 3 give the two bound numerators, then `T0`,
+`A` and the numerator and denominator of $q$. The next 19, 18 and 32
+lines encode `lat`, `pieces` and `deltas` in row order. Each remaining
+line gives an exponent, a word count and those words. The first line
+and the exponent and count of each table row are in decimal. Other tokens
+are hexadecimal integers with a leading minus sign when negative.
+
+For each Chebyshev list the C program checks exact dominance of the
+constant coefficient. It separately checks the lower bound on that
+coefficient and upper bounds on all other magnitudes supplied by the
+leading words. It uses 32-bit limbs and 64-bit products. The optional
+`-p` output gives each list's length, constant term and sum of coefficients,
+with the latter two values reduced modulo $2^{61}-1$. These residues are
+regression checks only. The inequalities use the full integers.
+
+**Trust assumptions.** The two C programs are handwritten reference
+implementations. Their numerical results depend on the source, compiler,
+standard library and hardware. The comparison with the literal data also
+uses Python and its standard library. The C programs share polynomial
+arithmetic and use a different representation from Lean. Neither program
+is generated from Lean or has its correctness proved by the Lean files.
+The second C program checks the numerical premises and the scalar loss
+from smoothing. The proof that one function works at every shift is in
+the second Lean file. The Lean proofs do not call the C or Python programs.
+
+### Checking both Lean files
+
+Run the following from the **repository root** with
 the [pinned Linux tools](../../README.md#reproduce-the-lean-checks).
 
 ```sh
@@ -167,7 +230,7 @@ denominator of $q$ cleared.
 
 For each of 18 density pieces and 33 correlation intervals, translate to
 a local variable and scale to $[0,1]$. For $\sum_{k=0}^n d_k u^k$, its
-degree-$n$ Bernstein coefficient at index $j$ is
+Bernstein coefficient at index $j$ in degree $n$ is
 $\sum_{k=0}^j d_k\binom{j}{k}/\binom{n}{k}$. Nonnegative coefficients
 suffice because the Bernstein basis is nonnegative and sums to one.
 Subdivide inconclusive cells at the midpoint by de Casteljau's algorithm.
@@ -175,7 +238,7 @@ The script fails on a negative endpoint or an unresolved cell at its
 depth limit. As a control, the last constant plateau falls below
 $D+3\times10^{-44}$ for this witness.
 
-## Exact scope of the Lean proof
+## Exact scope of the original Lean proof
 
 [`shape`, `leads_pass` and `certificates_match`](proof/BarnardSteinerbergerLBChecked.lean#L2032)
 are closed kernel computations. In particular `matchAll (certsOf wit) leads = true`
@@ -194,7 +257,73 @@ The largest coefficient observed in the C check at $c$ uses 12,005 bits.
 This observation alone does not establish a carry bound for every
 intermediate expression. The general packing and decoding argument,
 identification of those polynomials with the overlap integrals, and
-smoothing are outside the Lean theorem. The direct calculation above
+smoothing are outside the original Lean theorem. The direct calculation above
 avoids packing and uses a different polynomial basis at $q$.
 
-[Source record](receipts/originals.json) · [MIT license](../../LICENSES/MIT.txt)
+## A fixed piecewise polynomial at every shift
+
+The [packing theorem](proof/BarnardSteinerbergerComplete.lean#L11893)
+identifies the packed computation with a list calculation for this witness.
+The [integral theorem](proof/BarnardSteinerbergerComplete.lean#L11899)
+works in scaled coordinates, for shifts strictly inside the interval and
+away from knot differences. The final theorem includes all excluded shifts.
+
+The second Lean file uses ordered fields with a Boolean comparison agreeing
+with the field order. [`barnard_steinerberger_complete`](proof/BarnardSteinerbergerComplete.lean#L11946) uses one fixed
+function $h$ for every shift. Here $h$ is the function before mass normalization.
+The theorem establishes pointwise nonnegativity,
+strict positivity of its formal integral $A$, and the following inequality
+for all $0\le t\le 1$, including the two endpoints.
+
+$$
+\mathrm{lowNum}\thinspace{}A^2 \le \mathrm{lowDen}\thinspace{}R_h(t),
+\qquad \frac{\mathrm{lowNum}}{\mathrm{lowDen}}
+=(1-\varepsilon)(c+\varepsilon),\quad \varepsilon=10^{-80}.
+$$
+
+Here the integral defining $R_h$ is also a finite sum of antiderivative
+values. [`integrand`](proof/BarnardSteinerbergerComplete.lean#L11966) identifies the integrand at each point
+as $h(x)h(x+t)$. The theorem [`bound_improves`](proof/BarnardSteinerbergerComplete.lean#L11984) checks the
+strict margin over $c$ by cross multiplication. The knots, coefficients and point mass match
+[the witness](witness.json). The second file uses $c+\varepsilon$ as
+the threshold before smoothing.
+
+### Interpretation over the reals
+
+The following steps are written mathematical arguments. Instantiate the
+ordered field with the reals and compare $x$ and $y$ by the Boolean truth
+value of $x\le y$. The second file does not construct this real instance.
+For a polynomial piece $P(x-a)$ on $[a,b)$ with $a<b$, the integral is
+$\sum_j P_j(b-a)^{j+1}/(j+1)$. An empty piece contributes zero. This
+identifies the formal integral with the ordinary integral by linearity.
+It applies equally to the translated products, whose pieces are taken
+on the intersections of the respective intervals.
+
+The theorem [`regular`](proof/BarnardSteinerbergerComplete.lean#L11974) bounds $h$ from above and proves that
+it vanishes for negative arguments and from a finite cutoff onward.
+It also proves two inequalities equivalent over the reals to
+$|h(y)-h(x)|\le L(y-x)$ for $x\le y$. The constant
+$L=\mathrm{bsLip}$ is fixed independently of the points.
+Thus $h$ is continuous with compact support, and $h(0)=0$ by continuity
+from the left.
+
+Now $p=h/A$ is a continuous probability density. Its autocorrelation
+is continuous since
+$|R_p(t)-R_p(s)|\le (L/A)|t-s|\int_{\mathbb R}p(x)\thinspace{}dx$.
+It has a minimum on $[0,1]$, and $R_p=R_h/A^2$ gives the lower bound
+for the constant by applying its defining inequality to this $p$.
+The 79-place threshold $c$ is unchanged from the earlier certificate.
+
+### Correction to the source comments about the width
+
+The [overview](proof/BarnardSteinerbergerComplete.lean#L10907) and
+[local comment](proof/BarnardSteinerbergerComplete.lean#L11986)
+overstate the effect of increasing the width by a factor of ten. The theorem
+[`wider_tent_falls_short`](proof/BarnardSteinerbergerComplete.lean#L11989) compares lower estimates.
+With $q=c+10^{-80}$ held fixed it establishes
+$(1-10^{-79})q<c$. A lower estimate below $c$ tells us nothing
+about whether the actual autocorrelation falls below $c$. Only that
+particular estimate falls short. The proof of the advertised bound uses
+the original width and makes no optimality claim.
+
+[Source records](receipts/originals.json) · [MIT license](../../LICENSES/MIT.txt)

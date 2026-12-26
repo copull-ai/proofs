@@ -3,7 +3,7 @@
 /* Repository & Zero-Axiom Lean 4.36.0 Proofs: https://github.com/copull-ai/proofs */
 /*
  * Portable ISO C99 checker for the Lean-generated kernel slices embedded in the
- * pure-math C99 certifiers (pure-math/c99/<name>_cert.c). Standard C library only.
+ * C99 programs in certificates/ and pure-math/c99/. Standard C library only.
  *
  * An embedded slice starts at the marker line
  *   / * Lean 4.36.0 Unmodified Scalar Slice (lean -c verbatim function bodies) * /

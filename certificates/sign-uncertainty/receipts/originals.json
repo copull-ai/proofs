@@ -1,0 +1,39 @@
+{
+  "lean": "4.36.0",
+  "basis": "Source digests and counts from the original Lean module checks. The module ledger covers all constants including generated declarations. The external count covers the dependency closure of all public theorems in the export, including dependencies from Init. The roots here are entry points for reading and additional axiom reports.",
+  "images": [
+    {
+      "name": "proof/SignUncertaintyHermiteFull.lean",
+      "sha256": "bf184e50a0d4b7a12358682be2d179617a7710d9e1a18a622714b353c7927bcc",
+      "bytes": 344070,
+      "lines": 5628,
+      "explicit_imports": 0,
+      "constants": 1028,
+      "axioms": [],
+      "public_theorems": 444,
+      "leanchecker": "pass",
+      "nanoda_declarations": 1389,
+      "roots": [
+        "SignUncertaintyHermiteFull.allNat_one_iff",
+        "SignUncertaintyHermiteFull.below_threshold",
+        "SignUncertaintyHermiteFull.bound_decimal",
+        "SignUncertaintyHermiteFull.nonneg_beyond_threshold",
+        "SignUncertaintyHermiteFull.origin_negative",
+        "SignUncertaintyHermiteFull.poly_is_hermite",
+        "Core.ChebBound.norm_step",
+        "Core.ChebBound.cheb_nonneg",
+        "Core.ChebBound.envelope_attained",
+        "Core.ChebBound.chebOk_two_iff",
+        "Core.ChebBound.envAcc_step",
+        "Core.ChebBound.envAcc_exact",
+        "Core.ChebBound.envOkWord_one_iff",
+        "Core.ChebBound.envSum_eq_cap",
+        "Core.ChebBound.words_cheb_nonneg",
+        "Core.AcorrCert.matched_nonneg",
+        "Core.Kron.shiftP_eq",
+        "Core.Kron.chebH_eq",
+        "Core.ChebSem.cert_right"
+      ]
+    }
+  ]
+}

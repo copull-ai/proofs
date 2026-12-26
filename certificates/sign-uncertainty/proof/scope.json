@@ -1,0 +1,6 @@
+{
+  "lean": "4.36.0",
+  "subjects": {
+    "proof/SignUncertaintyHermiteFull.lean": "bf184e50a0d4b7a12358682be2d179617a7710d9e1a18a622714b353c7927bcc"
+  }
+}

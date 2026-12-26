@@ -7,7 +7,7 @@
 This replay uses Bernstein coefficients. It needs no Lean installation, compiled
 code, data from the search, network connection or third-party packages.
 The last step checks the arithmetic in the smoothing argument in README.md.
-Run with python3 -IB verify_1c_bernstein_and_smoothing.py [--self-test].
+Run with python3 -IB verify_1c_bernstein_and_smoothing.py [--self-test] [--check-complete].
 """
 
 import argparse
@@ -23,6 +23,8 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 LEAN = HERE / "proof" / "BarnardSteinerbergerLBChecked.lean"
+COMPLETE = HERE / "proof" / "BarnardSteinerbergerComplete.lean"
+COMPLETE_SHA256 = "2f8eb92da96a508e7dffc1c69bcbfb4e316d12737f4d59ba6ec94e51770e563f"
 WITNESS = HERE / "witness.json"
 LEAN_SHA256 = "132fe9b2ca9c304c9b229cb931d3a8c5d28d044e94dd04245c7ccd936b13c642"
 WITNESS_SHA256 = "06a50a96968b21360595af5dbe0a90c8f92a09227d8b105a08d5dfea45f4469a"
@@ -45,10 +47,11 @@ def display(rational, digits=90):
         return str(Decimal(rational.numerator) / rational.denominator)
 
 
-def read_data():
-    raw, source = WITNESS.read_bytes(), LEAN.read_bytes()
+def read_data(*, complete=False):
+    proof, fingerprint = (COMPLETE, COMPLETE_SHA256) if complete else (LEAN, LEAN_SHA256)
+    raw, source = WITNESS.read_bytes(), proof.read_bytes()
     require(hashlib.sha256(raw).hexdigest() == WITNESS_SHA256, "changed witness")
-    require(hashlib.sha256(source).hexdigest() == LEAN_SHA256, "changed Lean source")
+    require(hashlib.sha256(source).hexdigest() == fingerprint, "changed Lean source")
     w = json.loads(raw)
     require(set(w) == set("D QB BC T0 A lat pieces deltas cnum cden".split()), "keys")
     require((w["D"], w["QB"], w["BC"]) == (32, 158, 320), "degree or scale")
@@ -77,21 +80,58 @@ def read_data():
         # Lean's pairs are represented as two-element arrays in JSON.
         require(json.loads(json.dumps(value)) == w[key], "different Lean field " + field)
     require(fields["wd"].strip() == "12096", "digit width")
-    require(fields["cnum"].strip() == "Int.ofNat boundNum", "Lean bound")
-    require(fields["cden"].strip() == "Int.ofNat (10 ^ 79)", "Lean denominator")
+    numerator = "Int.ofNat (10 * boundNum + 1)" if complete else "Int.ofNat boundNum"
+    denominator = "Int.ofNat (10 ^ 80)" if complete else "Int.ofNat (10 ^ 79)"
+    require(fields["cnum"].strip() == numerator, "Lean bound")
+    require(fields["cden"].strip() == denominator, "Lean denominator")
     return w, text
 
 
-def compare_leads(text, path):
-    """Optional check of the C program's --leads output against the Lean table."""
+def leading_words(text):
+    """Read the leading-word table in either of the two pinned proof files."""
     block = text.split("noncomputable def leads : List Lead := [", 1)[1]
-    block = block.split("/-- The witness has", 1)[0]
+    block = block.split("]\n\n", 1)[0]
     rows = []
     for exp, head, tail in re.findall(r"⟨(\d+), nat_lit (\d+),\s*\[([^\]]*)\]\s*⟩", block):
         rows.append([int(exp), int(head)] + list(map(int, re.findall(r"nat_lit (\d+)", tail))))
     require(len(rows) == 52 and sum(len(r) - 1 for r in rows) == 2706, "Lean table shape")
+    return rows
+
+
+def compare_leads(text, path):
+    """Compare the original C program's --leads output with the original Lean table."""
+    rows = leading_words(text)
     require(rows == [list(map(int, x.split())) for x in path.read_text().splitlines()],
             "C output differs from Lean envelopes")
+
+
+def complete_input(w, text):
+    """Encode the fixed data for acorr_complete_check.c, with one final LF."""
+    def hexes(values):
+        return " ".join(format(value, "x") for value in values)
+
+    # Metadata and the exponent and length of each table row are decimal.
+    # All other tokens are signed hexadecimal integers, without a prefix.
+    rows = leading_words(text)
+    qnum, qden = 10 * w["cnum"] + 1, 10 * w["cden"]
+    require(Q(qnum, qden) == TARGET + EPSILON, "pre-smoothing threshold")
+    meta = [w["QB"], w["D"], w["BC"], len(w["lat"]), len(w["pieces"]),
+            len(w["deltas"]), len(rows), 80, 79, 42]
+    lines = [" ".join(map(str, meta)), hexes([w["cnum"], int(PREVIOUS * 10**42)]),
+             hexes([w["T0"], w["A"], qnum, qden])]
+    for field in ("lat", "pieces", "deltas"):
+        lines.extend(hexes(row) for row in w[field])
+    for exponent, *words in rows:
+        lines.append(f"{exponent} {len(words)} " + hexes(words))
+    return ("\n".join(lines) + "\n").encode("ascii")
+
+
+def check_complete():
+    """Compare every byte of the C input with the witness and second Lean file."""
+    w, text = read_data(complete=True)
+    expected = complete_input(w, text)
+    require((HERE / "complete-input.txt").read_bytes() == expected, "different complete C input")
+    return hashlib.sha256(expected).hexdigest()
 
 
 def translate(p, offset):
@@ -303,13 +343,19 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--compare-leads", type=Path, help="text output of acorr_check --leads")
     parser.add_argument("--self-test", action="store_true", help="also check small rational cases")
+    parser.add_argument("--check-complete", action="store_true",
+                        help="also check the second Lean file and the complete C input")
     args = parser.parse_args()
     if args.self_test:
         self_test()
     data, lean = read_data()
     if args.compare_leads:
         compare_leads(lean, args.compare_leads)
+    if args.check_complete:
+        input_digest = check_complete()
     report = verify(data)
+    if args.check_complete:
+        report["complete_input_sha256"] = input_digest
     if args.compare_leads:
         report["c_leading_words_matched"] = 2706
     if args.self_test:

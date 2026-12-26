@@ -31,6 +31,37 @@
         "Core.AcorrCert.matched_nonneg",
         "Core.AcorrCert.certs_nonneg"
       ]
+    },
+    {
+      "name": "proof/BarnardSteinerbergerComplete.lean",
+      "sha256": "2f8eb92da96a508e7dffc1c69bcbfb4e316d12737f4d59ba6ec94e51770e563f",
+      "bytes": 764896,
+      "lines": 11998,
+      "explicit_imports": 0,
+      "constants": 2369,
+      "axioms": [],
+      "public_theorems": 1057,
+      "leanchecker": "pass",
+      "nanoda_declarations": 2554,
+      "roots": [
+        "BarnardSteinerbergerComplete.kronecker_bridge",
+        "BarnardSteinerbergerComplete.integral_bridge",
+        "BarnardSteinerbergerComplete.density_nonneg",
+        "BarnardSteinerbergerComplete.barnard_steinerberger_complete",
+        "BarnardSteinerbergerComplete.integrand",
+        "BarnardSteinerbergerComplete.regular",
+        "BarnardSteinerbergerComplete.bound_improves",
+        "BarnardSteinerbergerComplete.wider_tent_falls_short",
+        "BarnardSteinerbergerComplete.bound_exceeds_record",
+        "BarnardSteinerbergerComplete.integral_additive",
+        "BarnardSteinerbergerComplete.overlap_integral",
+        "BarnardSteinerbergerComplete.every_measure",
+        "BarnardSteinerbergerComplete.every_measure_regular",
+        "Core.AcorrList.kron_bridge",
+        "BarnardSteinerbergerComplete.every_witness_integral",
+        "BarnardSteinerbergerComplete.every_witness",
+        "BarnardSteinerbergerComplete.every_witness_regular"
+      ]
     }
   ]
 }
