@@ -5,6 +5,8 @@
 /*
  * Verify one local edition envelope, manifest, metadata, and bundled C99 test.
  * First authenticate the manifest SHA-256 via an independent channel.
+ * Language level: ISO C99 + POSIX.1-2008. The scratch directory for the bundled test is
+ * created under $TMPDIR (default /tmp).
  */
 
 #ifndef _XOPEN_SOURCE
@@ -1398,8 +1400,8 @@ int main(int argc, char **argv) {
     r1 = verify_envelope(abs_root, manifest_wanted);
 
     if (!inventory_only) {
-        char tmp_tpl[] = "/tmp/local-product-XXXXXX";
-        char *work = mkdtemp(tmp_tpl);
+        char tmp_tpl[PATH_MAX];
+        char *work;
         char abs_work[PATH_MAX];
         char bin_path[PATH_MAX + 64];
         char src_dir[PATH_MAX + 64];
@@ -1414,6 +1416,17 @@ int main(int argc, char **argv) {
         ProcRes cp, rp;
         EnvelopeResult r2;
 
+        {
+            const char *tmp_base = getenv("TMPDIR");
+            size_t bl;
+            int tn;
+            if (tmp_base == NULL || tmp_base[0] != '/') tmp_base = "/tmp";
+            bl = strlen(tmp_base);
+            while (bl > 1u && tmp_base[bl - 1u] == '/') bl--;
+            tn = snprintf(tmp_tpl, sizeof(tmp_tpl), "%.*s/local-product-XXXXXX", (int)bl, tmp_base);
+            check(tn > 0 && (size_t)tn < sizeof(tmp_tpl), "temporary directory path too long");
+        }
+        work = mkdtemp(tmp_tpl);
         check(work != NULL && realpath(work, abs_work) != NULL, "OSError");
         check(!is_relative_to(abs_work, abs_root), "use a separate temporary directory");
 

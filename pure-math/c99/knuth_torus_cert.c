@@ -8,27 +8,38 @@
  * Strictly portable ISO C99 (-std=c99 -pedantic-errors -Wall -Wextra -Werror).
  * ZERO floating-point types, ZERO math.h, ZERO external libraries, ZERO division
  * or modulo operators inside the unmodified Lean 4.36.0 (`lean -c`) 64-bit router kernel.
+ * Language level: ISO C99 only (standard headers, no POSIX). The embedded Lean-generated
+ * kernel slice is freestanding: it includes only <limits.h>, <stdbool.h>, <stddef.h>,
+ * <stdint.h> and makes no library call.
  *
  * Companion to the zero-axiom Lean 4.36.0 proof (`pure-math/proof/Knuth.lean`,
- * theorem `directed_torus_three_hamiltonian_cycles_iff`) resolving Donald E. Knuth's
- * 2026 problem on decomposing all 3*m^3 directed edges of the 3D directed torus
- * (Z / mZ)^3 into three arc-disjoint directed Hamiltonian cycles of length m^3:
+ * theorem `directed_torus_three_hamiltonian_cycles_iff`), an independent zero-import
+ * formalization of the solved classification for Donald E. Knuth's 2026 problem on
+ * decomposing all 3*m^3 directed edges of the 3D directed torus (Z / mZ)^3 into three
+ * arc-disjoint directed Hamiltonian cycles of length m^3:
  *
  *   HasThreeHamiltonianCycles(m)  <==>  m >= 3   (for all integers m >= 2).
  *
+ * The classification was already known and earlier formal proofs of its three parts
+ * (odd m, even m, m = 2) exist; see the repository README for references.
+ *
  * Independently certifies:
+ *   Part 0 (Permutation Table):
+ *     - Checks that the 6 rows used by Part 1 are pairwise distinct permutations of
+ *       {0, 1, 2}, i.e. that the sweep really ranges over all of S_3 at every vertex.
  *   Part 1 (Exhaustive m = 2 Impossibility):
  *     - Sweeps all (3!)^8 = 1,679,616 local arc-colour permutations on (Z / 2Z)^3
  *       with zero symmetry reductions and confirms 0 valid decompositions.
  *   Part 2 (Division-Free Lean 4.36.0 Router across Odd AND Even m >= 3):
  *     - Executes the unmodified Lean 4.36.0 (`lean -c`) division-free 64-bit scalar router
- *       `l_FormalConjectures_KnuthCycles_torusStep64` (`torusStep64` in `Knuth.lean`) across odd moduli (m = 3, 5, 7, 9, 11) and
- *       previously-open even moduli (m = 4, 6, 8, 10, 12, 16, 24, 32), verifying:
+ *       `l_Crystal_KnuthCycles_torusStep64` (`torusStep64` in `Knuth.lean`) across odd moduli (m = 3, 5, 7, 9, 11) and
+ *       even moduli (m = 4, 6, 8, 10, 12, 16, 24, 32), verifying:
  *         (a) Bijective local dispatch of {+e_0, +e_1, +e_2} at all m^3 vertices
  *             (exact partition of all 3*m^3 directed torus arcs);
  *         (b) Single-orbit period-m^3 Hamiltonian cycle for each colour c in {0,1,2}.
- *   Part 3 (Interactive CLI):
- *     - Run `./knuth_torus_cert [m1 m2 ...]` to certify any custom modulus m >= 3.
+ *   Part 3 (Command Line):
+ *     - Run `./knuth_torus_cert [m1 m2 ...]` to certify custom moduli 3 <= m <= 512
+ *       (plain decimal digits only; anything else is rejected with exit code 1).
  *
  * Build & Run:
  *   cc -std=c99 -pedantic-errors -O2 -Wall -Wextra -Werror knuth_torus_cert.c -o knuth_torus_cert
@@ -41,6 +52,12 @@
 
 /* ==================== Unmodified Lean 4.36.0 (`lean -c`) Division-Free 64-bit Router ==================== */
 
+/* The slice below is byte-verbatim tool output. Its shim defines `static inline` primitives
+   that a given slice need not use; clang reports those under -Wunused-function. */
+#if defined(__clang__)
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-Wunused-function"
+#endif
 /* Lean 4.36.0 Unmodified Scalar Slice (lean -c verbatim function bodies) */
 #ifndef TRISM_SCALAR_SHIM_V2_H
 #define TRISM_SCALAR_SHIM_V2_H
@@ -171,60 +188,60 @@ TRISM_PRIM uint64_t lean_bool_to_uint64(uint8_t a) { return (uint64_t)(a & 1U); 
 #define TRISM_LOCAL_THRESHOLD 64
 #endif
 #if 8 > TRISM_LOCAL_THRESHOLD
-#define TRISM_Q_l___private_Knuth_0__FormalConjectures_KnuthCycles_addMod64 TRISM_SCALAR_EXPORT_LARGE
+#define TRISM_Q_l___private_Knuth_0__Crystal_KnuthCycles_addMod64 TRISM_SCALAR_EXPORT_LARGE
 #else
-#define TRISM_Q_l___private_Knuth_0__FormalConjectures_KnuthCycles_addMod64 TRISM_SCALAR_EXPORT_INLINE
+#define TRISM_Q_l___private_Knuth_0__Crystal_KnuthCycles_addMod64 TRISM_SCALAR_EXPORT_INLINE
 #endif
-TRISM_Q_l___private_Knuth_0__FormalConjectures_KnuthCycles_addMod64 uint64_t l___private_Knuth_0__FormalConjectures_KnuthCycles_addMod64(uint64_t v_m_1787_, uint64_t v_a_1788_, uint64_t v_b_1789_);
+TRISM_Q_l___private_Knuth_0__Crystal_KnuthCycles_addMod64 uint64_t l___private_Knuth_0__Crystal_KnuthCycles_addMod64(uint64_t v_m_1787_, uint64_t v_a_1788_, uint64_t v_b_1789_);
 #if 9 > TRISM_LOCAL_THRESHOLD
-#define TRISM_Q_l___private_Knuth_0__FormalConjectures_KnuthCycles_u64IsOdd TRISM_SCALAR_EXPORT_LARGE
+#define TRISM_Q_l___private_Knuth_0__Crystal_KnuthCycles_u64IsOdd TRISM_SCALAR_EXPORT_LARGE
 #else
-#define TRISM_Q_l___private_Knuth_0__FormalConjectures_KnuthCycles_u64IsOdd TRISM_SCALAR_EXPORT_INLINE
+#define TRISM_Q_l___private_Knuth_0__Crystal_KnuthCycles_u64IsOdd TRISM_SCALAR_EXPORT_INLINE
 #endif
-TRISM_Q_l___private_Knuth_0__FormalConjectures_KnuthCycles_u64IsOdd uint8_t l___private_Knuth_0__FormalConjectures_KnuthCycles_u64IsOdd(uint64_t v_m_1766_);
+TRISM_Q_l___private_Knuth_0__Crystal_KnuthCycles_u64IsOdd uint8_t l___private_Knuth_0__Crystal_KnuthCycles_u64IsOdd(uint64_t v_m_1766_);
 #if 11 > TRISM_LOCAL_THRESHOLD
-#define TRISM_Q_l___private_Knuth_0__FormalConjectures_KnuthCycles_u64Eq TRISM_SCALAR_EXPORT_LARGE
+#define TRISM_Q_l___private_Knuth_0__Crystal_KnuthCycles_u64Eq TRISM_SCALAR_EXPORT_LARGE
 #else
-#define TRISM_Q_l___private_Knuth_0__FormalConjectures_KnuthCycles_u64Eq TRISM_SCALAR_EXPORT_INLINE
+#define TRISM_Q_l___private_Knuth_0__Crystal_KnuthCycles_u64Eq TRISM_SCALAR_EXPORT_INLINE
 #endif
-TRISM_Q_l___private_Knuth_0__FormalConjectures_KnuthCycles_u64Eq uint8_t l___private_Knuth_0__FormalConjectures_KnuthCycles_u64Eq(uint64_t v_a_1754_, uint64_t v_b_1755_);
+TRISM_Q_l___private_Knuth_0__Crystal_KnuthCycles_u64Eq uint8_t l___private_Knuth_0__Crystal_KnuthCycles_u64Eq(uint64_t v_a_1754_, uint64_t v_b_1755_);
 #if 53 > TRISM_LOCAL_THRESHOLD
-#define TRISM_Q_l___private_Knuth_0__FormalConjectures_KnuthCycles_lStarPerm64 TRISM_SCALAR_EXPORT_LARGE
+#define TRISM_Q_l___private_Knuth_0__Crystal_KnuthCycles_lStarPerm64 TRISM_SCALAR_EXPORT_LARGE
 #else
-#define TRISM_Q_l___private_Knuth_0__FormalConjectures_KnuthCycles_lStarPerm64 TRISM_SCALAR_EXPORT_INLINE
+#define TRISM_Q_l___private_Knuth_0__Crystal_KnuthCycles_lStarPerm64 TRISM_SCALAR_EXPORT_INLINE
 #endif
-TRISM_Q_l___private_Knuth_0__FormalConjectures_KnuthCycles_lStarPerm64 uint64_t l___private_Knuth_0__FormalConjectures_KnuthCycles_lStarPerm64(uint64_t v_m_1850_, uint64_t v_i_1851_, uint64_t v_j_1852_);
+TRISM_Q_l___private_Knuth_0__Crystal_KnuthCycles_lStarPerm64 uint64_t l___private_Knuth_0__Crystal_KnuthCycles_lStarPerm64(uint64_t v_m_1850_, uint64_t v_i_1851_, uint64_t v_j_1852_);
 #if 92 > TRISM_LOCAL_THRESHOLD
-#define TRISM_Q_l___private_Knuth_0__FormalConjectures_KnuthCycles_routePerm64 TRISM_SCALAR_EXPORT_LARGE
+#define TRISM_Q_l___private_Knuth_0__Crystal_KnuthCycles_routePerm64 TRISM_SCALAR_EXPORT_LARGE
 #else
-#define TRISM_Q_l___private_Knuth_0__FormalConjectures_KnuthCycles_routePerm64 TRISM_SCALAR_EXPORT_INLINE
+#define TRISM_Q_l___private_Knuth_0__Crystal_KnuthCycles_routePerm64 TRISM_SCALAR_EXPORT_INLINE
 #endif
-TRISM_Q_l___private_Knuth_0__FormalConjectures_KnuthCycles_routePerm64 uint64_t l___private_Knuth_0__FormalConjectures_KnuthCycles_routePerm64(uint64_t v_m_1883_, uint64_t v_i_1884_, uint64_t v_j_1885_, uint64_t v_k_1886_);
+TRISM_Q_l___private_Knuth_0__Crystal_KnuthCycles_routePerm64 uint64_t l___private_Knuth_0__Crystal_KnuthCycles_routePerm64(uint64_t v_m_1883_, uint64_t v_i_1884_, uint64_t v_j_1885_, uint64_t v_k_1886_);
 #if 11 > TRISM_LOCAL_THRESHOLD
-#define TRISM_Q_l___private_Knuth_0__FormalConjectures_KnuthCycles_pick3 TRISM_SCALAR_EXPORT_LARGE
+#define TRISM_Q_l___private_Knuth_0__Crystal_KnuthCycles_pick3 TRISM_SCALAR_EXPORT_LARGE
 #else
-#define TRISM_Q_l___private_Knuth_0__FormalConjectures_KnuthCycles_pick3 TRISM_SCALAR_EXPORT_INLINE
+#define TRISM_Q_l___private_Knuth_0__Crystal_KnuthCycles_pick3 TRISM_SCALAR_EXPORT_INLINE
 #endif
-TRISM_Q_l___private_Knuth_0__FormalConjectures_KnuthCycles_pick3 uint64_t l___private_Knuth_0__FormalConjectures_KnuthCycles_pick3(uint64_t v_c_1801_, uint64_t v_d0_1802_, uint64_t v_d1_1803_, uint64_t v_d2_1804_);
+TRISM_Q_l___private_Knuth_0__Crystal_KnuthCycles_pick3 uint64_t l___private_Knuth_0__Crystal_KnuthCycles_pick3(uint64_t v_c_1801_, uint64_t v_d0_1802_, uint64_t v_d1_1803_, uint64_t v_d2_1804_);
 #if 52 > TRISM_LOCAL_THRESHOLD
-#define TRISM_Q_l___private_Knuth_0__FormalConjectures_KnuthCycles_permDir64 TRISM_SCALAR_EXPORT_LARGE
+#define TRISM_Q_l___private_Knuth_0__Crystal_KnuthCycles_permDir64 TRISM_SCALAR_EXPORT_LARGE
 #else
-#define TRISM_Q_l___private_Knuth_0__FormalConjectures_KnuthCycles_permDir64 TRISM_SCALAR_EXPORT_INLINE
+#define TRISM_Q_l___private_Knuth_0__Crystal_KnuthCycles_permDir64 TRISM_SCALAR_EXPORT_INLINE
 #endif
-TRISM_Q_l___private_Knuth_0__FormalConjectures_KnuthCycles_permDir64 uint64_t l___private_Knuth_0__FormalConjectures_KnuthCycles_permDir64(uint64_t v_p_1819_, uint64_t v_c_1820_);
+TRISM_Q_l___private_Knuth_0__Crystal_KnuthCycles_permDir64 uint64_t l___private_Knuth_0__Crystal_KnuthCycles_permDir64(uint64_t v_p_1819_, uint64_t v_c_1820_);
 #if 10 > TRISM_LOCAL_THRESHOLD
-#define TRISM_Q_l___private_Knuth_0__FormalConjectures_KnuthCycles_incMod64 TRISM_SCALAR_EXPORT_LARGE
+#define TRISM_Q_l___private_Knuth_0__Crystal_KnuthCycles_incMod64 TRISM_SCALAR_EXPORT_LARGE
 #else
-#define TRISM_Q_l___private_Knuth_0__FormalConjectures_KnuthCycles_incMod64 TRISM_SCALAR_EXPORT_INLINE
+#define TRISM_Q_l___private_Knuth_0__Crystal_KnuthCycles_incMod64 TRISM_SCALAR_EXPORT_INLINE
 #endif
-TRISM_Q_l___private_Knuth_0__FormalConjectures_KnuthCycles_incMod64 uint64_t l___private_Knuth_0__FormalConjectures_KnuthCycles_incMod64(uint64_t v_m_1775_, uint64_t v_x_1776_);
+TRISM_Q_l___private_Knuth_0__Crystal_KnuthCycles_incMod64 uint64_t l___private_Knuth_0__Crystal_KnuthCycles_incMod64(uint64_t v_m_1775_, uint64_t v_x_1776_);
 #if 57 > TRISM_LOCAL_THRESHOLD
-#define TRISM_Q_l_FormalConjectures_KnuthCycles_torusStep64 TRISM_SCALAR_EXPORT_LARGE
+#define TRISM_Q_l_Crystal_KnuthCycles_torusStep64 TRISM_SCALAR_EXPORT_LARGE
 #else
-#define TRISM_Q_l_FormalConjectures_KnuthCycles_torusStep64 TRISM_SCALAR_EXPORT_INLINE
+#define TRISM_Q_l_Crystal_KnuthCycles_torusStep64 TRISM_SCALAR_EXPORT_INLINE
 #endif
-TRISM_Q_l_FormalConjectures_KnuthCycles_torusStep64 uint64_t l_FormalConjectures_KnuthCycles_torusStep64(uint64_t v_m_1934_, uint64_t v_c_1935_, uint64_t v_i_1936_, uint64_t v_j_1937_, uint64_t v_k_1938_);
-TRISM_Q_l___private_Knuth_0__FormalConjectures_KnuthCycles_addMod64 uint64_t l___private_Knuth_0__FormalConjectures_KnuthCycles_addMod64(uint64_t v_m_1787_, uint64_t v_a_1788_, uint64_t v_b_1789_){
+TRISM_Q_l_Crystal_KnuthCycles_torusStep64 uint64_t l_Crystal_KnuthCycles_torusStep64(uint64_t v_m_1934_, uint64_t v_c_1935_, uint64_t v_i_1936_, uint64_t v_j_1937_, uint64_t v_k_1938_);
+TRISM_Q_l___private_Knuth_0__Crystal_KnuthCycles_addMod64 uint64_t l___private_Knuth_0__Crystal_KnuthCycles_addMod64(uint64_t v_m_1787_, uint64_t v_a_1788_, uint64_t v_b_1789_){
 _start:
 {
 uint64_t v_ab_1790_; uint8_t v___x_1791_; 
@@ -242,7 +259,7 @@ return v_ab_1790_;
 }
 }
 }
-TRISM_Q_l___private_Knuth_0__FormalConjectures_KnuthCycles_u64IsOdd uint8_t l___private_Knuth_0__FormalConjectures_KnuthCycles_u64IsOdd(uint64_t v_m_1766_){
+TRISM_Q_l___private_Knuth_0__Crystal_KnuthCycles_u64IsOdd uint8_t l___private_Knuth_0__Crystal_KnuthCycles_u64IsOdd(uint64_t v_m_1766_){
 _start:
 {
 uint64_t v___x_1767_; uint64_t v___x_1768_; uint64_t v___x_1769_; uint8_t v___x_1770_; 
@@ -253,7 +270,7 @@ v___x_1770_ = lean_uint64_dec_lt(v___x_1767_, v___x_1769_);
 return v___x_1770_;
 }
 }
-TRISM_Q_l___private_Knuth_0__FormalConjectures_KnuthCycles_u64Eq uint8_t l___private_Knuth_0__FormalConjectures_KnuthCycles_u64Eq(uint64_t v_a_1754_, uint64_t v_b_1755_){
+TRISM_Q_l___private_Knuth_0__Crystal_KnuthCycles_u64Eq uint8_t l___private_Knuth_0__Crystal_KnuthCycles_u64Eq(uint64_t v_a_1754_, uint64_t v_b_1755_){
 _start:
 {
 uint8_t v___x_1756_; 
@@ -281,24 +298,24 @@ return v___x_1759_;
 }
 }
 }
-TRISM_Q_l___private_Knuth_0__FormalConjectures_KnuthCycles_lStarPerm64 uint64_t l___private_Knuth_0__FormalConjectures_KnuthCycles_lStarPerm64(uint64_t v_m_1850_, uint64_t v_i_1851_, uint64_t v_j_1852_){
+TRISM_Q_l___private_Knuth_0__Crystal_KnuthCycles_lStarPerm64 uint64_t l___private_Knuth_0__Crystal_KnuthCycles_lStarPerm64(uint64_t v_m_1850_, uint64_t v_i_1851_, uint64_t v_j_1852_){
 _start:
 {
 uint64_t v___x_1853_; uint64_t v_m1_1854_; uint8_t v___x_1855_; 
 v___x_1853_ = 1ULL;
 v_m1_1854_ = lean_uint64_sub(v_m_1850_, v___x_1853_);
-v___x_1855_ = l___private_Knuth_0__FormalConjectures_KnuthCycles_u64Eq(v_i_1851_, v_m1_1854_);
+v___x_1855_ = l___private_Knuth_0__Crystal_KnuthCycles_u64Eq(v_i_1851_, v_m1_1854_);
 if (v___x_1855_ == 0)
 {
 uint64_t v___x_1856_; uint64_t v_m2_1857_; uint8_t v___x_1858_; 
 v___x_1856_ = 2ULL;
 v_m2_1857_ = lean_uint64_sub(v_m_1850_, v___x_1856_);
-v___x_1858_ = l___private_Knuth_0__FormalConjectures_KnuthCycles_u64Eq(v_j_1852_, v_m1_1854_);
+v___x_1858_ = l___private_Knuth_0__Crystal_KnuthCycles_u64Eq(v_j_1852_, v_m1_1854_);
 if (v___x_1858_ == 0)
 {
 uint64_t v___x_1859_; uint8_t v___x_1860_; 
 v___x_1859_ = lean_uint64_add(v_i_1851_, v_j_1852_);
-v___x_1860_ = l___private_Knuth_0__FormalConjectures_KnuthCycles_u64Eq(v___x_1859_, v_m2_1857_);
+v___x_1860_ = l___private_Knuth_0__Crystal_KnuthCycles_u64Eq(v___x_1859_, v_m2_1857_);
 if (v___x_1860_ == 0)
 {
 uint64_t v___x_1861_; 
@@ -308,7 +325,7 @@ return v___x_1861_;
 else
 {
 uint8_t v___x_1862_; 
-v___x_1862_ = l___private_Knuth_0__FormalConjectures_KnuthCycles_u64Eq(v_i_1851_, v_m2_1857_);
+v___x_1862_ = l___private_Knuth_0__Crystal_KnuthCycles_u64Eq(v_i_1851_, v_m2_1857_);
 if (v___x_1862_ == 0)
 {
 return v___x_1856_;
@@ -325,11 +342,11 @@ else
 {
 uint64_t v___x_1864_; uint8_t v___x_1865_; 
 v___x_1864_ = 0ULL;
-v___x_1865_ = l___private_Knuth_0__FormalConjectures_KnuthCycles_u64Eq(v_i_1851_, v___x_1864_);
+v___x_1865_ = l___private_Knuth_0__Crystal_KnuthCycles_u64Eq(v_i_1851_, v___x_1864_);
 if (v___x_1865_ == 0)
 {
 uint8_t v___x_1866_; 
-v___x_1866_ = l___private_Knuth_0__FormalConjectures_KnuthCycles_u64Eq(v_i_1851_, v_m2_1857_);
+v___x_1866_ = l___private_Knuth_0__Crystal_KnuthCycles_u64Eq(v_i_1851_, v_m2_1857_);
 if (v___x_1866_ == 0)
 {
 uint64_t v___x_1867_; 
@@ -355,11 +372,11 @@ else
 {
 uint64_t v___x_1870_; uint8_t v___x_1871_; 
 v___x_1870_ = 0ULL;
-v___x_1871_ = l___private_Knuth_0__FormalConjectures_KnuthCycles_u64Eq(v_j_1852_, v___x_1870_);
+v___x_1871_ = l___private_Knuth_0__Crystal_KnuthCycles_u64Eq(v_j_1852_, v___x_1870_);
 if (v___x_1871_ == 0)
 {
 uint8_t v___x_1872_; 
-v___x_1872_ = l___private_Knuth_0__FormalConjectures_KnuthCycles_u64Eq(v_j_1852_, v_m1_1854_);
+v___x_1872_ = l___private_Knuth_0__Crystal_KnuthCycles_u64Eq(v_j_1852_, v_m1_1854_);
 if (v___x_1872_ == 0)
 {
 return v___x_1853_;
@@ -380,44 +397,44 @@ return v___x_1874_;
 }
 }
 }
-TRISM_Q_l___private_Knuth_0__FormalConjectures_KnuthCycles_routePerm64 uint64_t l___private_Knuth_0__FormalConjectures_KnuthCycles_routePerm64(uint64_t v_m_1883_, uint64_t v_i_1884_, uint64_t v_j_1885_, uint64_t v_k_1886_){
+TRISM_Q_l___private_Knuth_0__Crystal_KnuthCycles_routePerm64 uint64_t l___private_Knuth_0__Crystal_KnuthCycles_routePerm64(uint64_t v_m_1883_, uint64_t v_i_1884_, uint64_t v_j_1885_, uint64_t v_k_1886_){
 _start:
 {
 uint64_t v___x_1887_; uint64_t v_s_1888_; uint64_t v___x_1889_; uint64_t v_m1_1890_; uint8_t v___x_1891_; 
-v___x_1887_ = l___private_Knuth_0__FormalConjectures_KnuthCycles_addMod64(v_m_1883_, v_i_1884_, v_j_1885_);
-v_s_1888_ = l___private_Knuth_0__FormalConjectures_KnuthCycles_addMod64(v_m_1883_, v___x_1887_, v_k_1886_);
+v___x_1887_ = l___private_Knuth_0__Crystal_KnuthCycles_addMod64(v_m_1883_, v_i_1884_, v_j_1885_);
+v_s_1888_ = l___private_Knuth_0__Crystal_KnuthCycles_addMod64(v_m_1883_, v___x_1887_, v_k_1886_);
 v___x_1889_ = 1ULL;
 v_m1_1890_ = lean_uint64_sub(v_m_1883_, v___x_1889_);
-v___x_1891_ = l___private_Knuth_0__FormalConjectures_KnuthCycles_u64IsOdd(v_m_1883_);
+v___x_1891_ = l___private_Knuth_0__Crystal_KnuthCycles_u64IsOdd(v_m_1883_);
 if (v___x_1891_ == 0)
 {
 uint64_t v___x_1892_; uint8_t v___x_1893_; 
 v___x_1892_ = 4ULL;
-v___x_1893_ = l___private_Knuth_0__FormalConjectures_KnuthCycles_u64Eq(v_m_1883_, v___x_1892_);
+v___x_1893_ = l___private_Knuth_0__Crystal_KnuthCycles_u64Eq(v_m_1883_, v___x_1892_);
 if (v___x_1893_ == 0)
 {
 uint64_t v___x_1894_; uint8_t v___x_1895_; 
 v___x_1894_ = 0ULL;
-v___x_1895_ = l___private_Knuth_0__FormalConjectures_KnuthCycles_u64Eq(v_s_1888_, v___x_1894_);
+v___x_1895_ = l___private_Knuth_0__Crystal_KnuthCycles_u64Eq(v_s_1888_, v___x_1894_);
 if (v___x_1895_ == 0)
 {
 uint64_t v___x_1896_; uint8_t v___x_1897_; 
 v___x_1896_ = 2ULL;
-v___x_1897_ = l___private_Knuth_0__FormalConjectures_KnuthCycles_u64Eq(v_s_1888_, v___x_1889_);
+v___x_1897_ = l___private_Knuth_0__Crystal_KnuthCycles_u64Eq(v_s_1888_, v___x_1889_);
 if (v___x_1897_ == 0)
 {
 uint64_t v_m2_1898_; uint8_t v___x_1899_; 
 v_m2_1898_ = lean_uint64_sub(v_m_1883_, v___x_1896_);
-v___x_1899_ = l___private_Knuth_0__FormalConjectures_KnuthCycles_u64Eq(v_s_1888_, v___x_1896_);
+v___x_1899_ = l___private_Knuth_0__Crystal_KnuthCycles_u64Eq(v_s_1888_, v___x_1896_);
 if (v___x_1899_ == 0)
 {
 uint64_t v___x_1900_; uint8_t v___x_1901_; 
 v___x_1900_ = 3ULL;
-v___x_1901_ = l___private_Knuth_0__FormalConjectures_KnuthCycles_u64Eq(v_s_1888_, v___x_1900_);
+v___x_1901_ = l___private_Knuth_0__Crystal_KnuthCycles_u64Eq(v_s_1888_, v___x_1900_);
 if (v___x_1901_ == 0)
 {
 uint8_t v___x_1902_; 
-v___x_1902_ = l___private_Knuth_0__FormalConjectures_KnuthCycles_u64Eq(v_s_1888_, v___x_1892_);
+v___x_1902_ = l___private_Knuth_0__Crystal_KnuthCycles_u64Eq(v_s_1888_, v___x_1892_);
 if (v___x_1902_ == 0)
 {
 return v___x_1894_;
@@ -425,7 +442,7 @@ return v___x_1894_;
 else
 {
 uint8_t v___x_1903_; 
-v___x_1903_ = l___private_Knuth_0__FormalConjectures_KnuthCycles_u64Eq(v_i_1884_, v___x_1894_);
+v___x_1903_ = l___private_Knuth_0__Crystal_KnuthCycles_u64Eq(v_i_1884_, v___x_1894_);
 if (v___x_1903_ == 0)
 {
 return v___x_1894_;
@@ -439,7 +456,7 @@ return v___x_1889_;
 else
 {
 uint8_t v___x_1904_; 
-v___x_1904_ = l___private_Knuth_0__FormalConjectures_KnuthCycles_u64Eq(v_j_1885_, v_m2_1898_);
+v___x_1904_ = l___private_Knuth_0__Crystal_KnuthCycles_u64Eq(v_j_1885_, v_m2_1898_);
 if (v___x_1904_ == 0)
 {
 return v___x_1894_;
@@ -455,7 +472,7 @@ return v___x_1905_;
 else
 {
 uint8_t v___x_1906_; 
-v___x_1906_ = l___private_Knuth_0__FormalConjectures_KnuthCycles_u64Eq(v_i_1884_, v_m2_1898_);
+v___x_1906_ = l___private_Knuth_0__Crystal_KnuthCycles_u64Eq(v_i_1884_, v_m2_1898_);
 if (v___x_1906_ == 0)
 {
 return v___x_1894_;
@@ -469,7 +486,7 @@ return v___x_1889_;
 else
 {
 uint8_t v___x_1907_; 
-v___x_1907_ = l___private_Knuth_0__FormalConjectures_KnuthCycles_u64Eq(v_k_1886_, v___x_1896_);
+v___x_1907_ = l___private_Knuth_0__Crystal_KnuthCycles_u64Eq(v_k_1886_, v___x_1896_);
 if (v___x_1907_ == 0)
 {
 uint64_t v___x_1908_; 
@@ -485,7 +502,7 @@ return v___x_1889_;
 else
 {
 uint64_t v___x_1909_; 
-v___x_1909_ = l___private_Knuth_0__FormalConjectures_KnuthCycles_lStarPerm64(v_m_1883_, v_i_1884_, v_j_1885_);
+v___x_1909_ = l___private_Knuth_0__Crystal_KnuthCycles_lStarPerm64(v_m_1883_, v_i_1884_, v_j_1885_);
 return v___x_1909_;
 }
 }
@@ -493,11 +510,11 @@ else
 {
 uint64_t v___x_1910_; uint8_t v___x_1911_; 
 v___x_1910_ = 0ULL;
-v___x_1911_ = l___private_Knuth_0__FormalConjectures_KnuthCycles_u64Eq(v_s_1888_, v___x_1910_);
+v___x_1911_ = l___private_Knuth_0__Crystal_KnuthCycles_u64Eq(v_s_1888_, v___x_1910_);
 if (v___x_1911_ == 0)
 {
 uint8_t v___x_1912_; 
-v___x_1912_ = l___private_Knuth_0__FormalConjectures_KnuthCycles_u64Eq(v_s_1888_, v___x_1889_);
+v___x_1912_ = l___private_Knuth_0__Crystal_KnuthCycles_u64Eq(v_s_1888_, v___x_1889_);
 if (v___x_1912_ == 0)
 {
 return v___x_1892_;
@@ -512,7 +529,7 @@ return v___x_1913_;
 else
 {
 uint64_t v___x_1914_; 
-v___x_1914_ = l___private_Knuth_0__FormalConjectures_KnuthCycles_lStarPerm64(v_m_1883_, v_i_1884_, v_j_1885_);
+v___x_1914_ = l___private_Knuth_0__Crystal_KnuthCycles_lStarPerm64(v_m_1883_, v_i_1884_, v_j_1885_);
 return v___x_1914_;
 }
 }
@@ -521,15 +538,15 @@ else
 {
 uint64_t v___x_1915_; uint8_t v___x_1916_; 
 v___x_1915_ = 0ULL;
-v___x_1916_ = l___private_Knuth_0__FormalConjectures_KnuthCycles_u64Eq(v_s_1888_, v___x_1915_);
+v___x_1916_ = l___private_Knuth_0__Crystal_KnuthCycles_u64Eq(v_s_1888_, v___x_1915_);
 if (v___x_1916_ == 0)
 {
 uint8_t v___x_1917_; 
-v___x_1917_ = l___private_Knuth_0__FormalConjectures_KnuthCycles_u64Eq(v_s_1888_, v_m1_1890_);
+v___x_1917_ = l___private_Knuth_0__Crystal_KnuthCycles_u64Eq(v_s_1888_, v_m1_1890_);
 if (v___x_1917_ == 0)
 {
 uint8_t v___x_1918_; 
-v___x_1918_ = l___private_Knuth_0__FormalConjectures_KnuthCycles_u64Eq(v_i_1884_, v_m1_1890_);
+v___x_1918_ = l___private_Knuth_0__Crystal_KnuthCycles_u64Eq(v_i_1884_, v_m1_1890_);
 if (v___x_1918_ == 0)
 {
 uint64_t v___x_1919_; 
@@ -546,7 +563,7 @@ return v___x_1920_;
 else
 {
 uint8_t v___x_1921_; 
-v___x_1921_ = l___private_Knuth_0__FormalConjectures_KnuthCycles_u64Eq(v_i_1884_, v___x_1915_);
+v___x_1921_ = l___private_Knuth_0__Crystal_KnuthCycles_u64Eq(v_i_1884_, v___x_1915_);
 if (v___x_1921_ == 0)
 {
 uint64_t v___x_1922_; 
@@ -568,7 +585,7 @@ return v___x_1915_;
 }
 }
 }
-TRISM_Q_l___private_Knuth_0__FormalConjectures_KnuthCycles_pick3 uint64_t l___private_Knuth_0__FormalConjectures_KnuthCycles_pick3(uint64_t v_c_1801_, uint64_t v_d0_1802_, uint64_t v_d1_1803_, uint64_t v_d2_1804_){
+TRISM_Q_l___private_Knuth_0__Crystal_KnuthCycles_pick3 uint64_t l___private_Knuth_0__Crystal_KnuthCycles_pick3(uint64_t v_c_1801_, uint64_t v_d0_1802_, uint64_t v_d1_1803_, uint64_t v_d2_1804_){
 _start:
 {
 uint64_t v___x_1805_; uint8_t v___x_1806_; 
@@ -594,7 +611,7 @@ return v_d0_1802_;
 }
 }
 }
-TRISM_Q_l___private_Knuth_0__FormalConjectures_KnuthCycles_permDir64 uint64_t l___private_Knuth_0__FormalConjectures_KnuthCycles_permDir64(uint64_t v_p_1819_, uint64_t v_c_1820_){
+TRISM_Q_l___private_Knuth_0__Crystal_KnuthCycles_permDir64 uint64_t l___private_Knuth_0__Crystal_KnuthCycles_permDir64(uint64_t v_p_1819_, uint64_t v_c_1820_){
 _start:
 {
 uint64_t v___x_1821_; uint8_t v___x_1822_; 
@@ -624,14 +641,14 @@ if (v___x_1830_ == 0)
 {
 uint64_t v___x_1831_; uint64_t v___x_1832_; 
 v___x_1831_ = 0ULL;
-v___x_1832_ = l___private_Knuth_0__FormalConjectures_KnuthCycles_pick3(v_c_1820_, v___x_1823_, v___x_1821_, v___x_1831_);
+v___x_1832_ = l___private_Knuth_0__Crystal_KnuthCycles_pick3(v_c_1820_, v___x_1823_, v___x_1821_, v___x_1831_);
 return v___x_1832_;
 }
 else
 {
 uint64_t v___x_1833_; uint64_t v___x_1834_; 
 v___x_1833_ = 0ULL;
-v___x_1834_ = l___private_Knuth_0__FormalConjectures_KnuthCycles_pick3(v_c_1820_, v___x_1823_, v___x_1833_, v___x_1821_);
+v___x_1834_ = l___private_Knuth_0__Crystal_KnuthCycles_pick3(v_c_1820_, v___x_1823_, v___x_1833_, v___x_1821_);
 return v___x_1834_;
 }
 }
@@ -639,7 +656,7 @@ else
 {
 uint64_t v___x_1835_; uint64_t v___x_1836_; 
 v___x_1835_ = 0ULL;
-v___x_1836_ = l___private_Knuth_0__FormalConjectures_KnuthCycles_pick3(v_c_1820_, v___x_1821_, v___x_1823_, v___x_1835_);
+v___x_1836_ = l___private_Knuth_0__Crystal_KnuthCycles_pick3(v_c_1820_, v___x_1821_, v___x_1823_, v___x_1835_);
 return v___x_1836_;
 }
 }
@@ -647,7 +664,7 @@ else
 {
 uint64_t v___x_1837_; uint64_t v___x_1838_; 
 v___x_1837_ = 0ULL;
-v___x_1838_ = l___private_Knuth_0__FormalConjectures_KnuthCycles_pick3(v_c_1820_, v___x_1821_, v___x_1837_, v___x_1823_);
+v___x_1838_ = l___private_Knuth_0__Crystal_KnuthCycles_pick3(v_c_1820_, v___x_1821_, v___x_1837_, v___x_1823_);
 return v___x_1838_;
 }
 }
@@ -655,7 +672,7 @@ else
 {
 uint64_t v___x_1839_; uint64_t v___x_1840_; 
 v___x_1839_ = 0ULL;
-v___x_1840_ = l___private_Knuth_0__FormalConjectures_KnuthCycles_pick3(v_c_1820_, v___x_1839_, v___x_1823_, v___x_1821_);
+v___x_1840_ = l___private_Knuth_0__Crystal_KnuthCycles_pick3(v_c_1820_, v___x_1839_, v___x_1823_, v___x_1821_);
 return v___x_1840_;
 }
 }
@@ -664,18 +681,18 @@ else
 uint64_t v___x_1841_; uint64_t v___x_1842_; uint64_t v___x_1843_; 
 v___x_1841_ = 0ULL;
 v___x_1842_ = 2ULL;
-v___x_1843_ = l___private_Knuth_0__FormalConjectures_KnuthCycles_pick3(v_c_1820_, v___x_1841_, v___x_1821_, v___x_1842_);
+v___x_1843_ = l___private_Knuth_0__Crystal_KnuthCycles_pick3(v_c_1820_, v___x_1841_, v___x_1821_, v___x_1842_);
 return v___x_1843_;
 }
 }
 }
-TRISM_Q_l___private_Knuth_0__FormalConjectures_KnuthCycles_incMod64 uint64_t l___private_Knuth_0__FormalConjectures_KnuthCycles_incMod64(uint64_t v_m_1775_, uint64_t v_x_1776_){
+TRISM_Q_l___private_Knuth_0__Crystal_KnuthCycles_incMod64 uint64_t l___private_Knuth_0__Crystal_KnuthCycles_incMod64(uint64_t v_m_1775_, uint64_t v_x_1776_){
 _start:
 {
 uint64_t v___x_1777_; uint64_t v_x1_1778_; uint8_t v___x_1779_; 
 v___x_1777_ = 1ULL;
 v_x1_1778_ = lean_uint64_add(v_x_1776_, v___x_1777_);
-v___x_1779_ = l___private_Knuth_0__FormalConjectures_KnuthCycles_u64Eq(v_x1_1778_, v_m_1775_);
+v___x_1779_ = l___private_Knuth_0__Crystal_KnuthCycles_u64Eq(v_x1_1778_, v_m_1775_);
 if (v___x_1779_ == 0)
 {
 return v_x1_1778_;
@@ -688,12 +705,12 @@ return v___x_1780_;
 }
 }
 }
-TRISM_Q_l_FormalConjectures_KnuthCycles_torusStep64 uint64_t l_FormalConjectures_KnuthCycles_torusStep64(uint64_t v_m_1934_, uint64_t v_c_1935_, uint64_t v_i_1936_, uint64_t v_j_1937_, uint64_t v_k_1938_){
+TRISM_Q_l_Crystal_KnuthCycles_torusStep64 uint64_t l_Crystal_KnuthCycles_torusStep64(uint64_t v_m_1934_, uint64_t v_c_1935_, uint64_t v_i_1936_, uint64_t v_j_1937_, uint64_t v_k_1938_){
 _start:
 {
 uint64_t v___y_1940_; uint64_t v___y_1941_; uint64_t v___y_1942_; uint64_t v___x_1949_; uint64_t v_a_1950_; uint64_t v___y_1952_; uint64_t v___y_1953_; uint64_t v___x_1957_; uint64_t v___y_1959_; uint8_t v___x_1962_; 
-v___x_1949_ = l___private_Knuth_0__FormalConjectures_KnuthCycles_routePerm64(v_m_1934_, v_i_1936_, v_j_1937_, v_k_1938_);
-v_a_1950_ = l___private_Knuth_0__FormalConjectures_KnuthCycles_permDir64(v___x_1949_, v_c_1935_);
+v___x_1949_ = l___private_Knuth_0__Crystal_KnuthCycles_routePerm64(v_m_1934_, v_i_1936_, v_j_1937_, v_k_1938_);
+v_a_1950_ = l___private_Knuth_0__Crystal_KnuthCycles_permDir64(v___x_1949_, v_c_1935_);
 v___x_1957_ = 1ULL;
 v___x_1962_ = lean_uint64_dec_lt(v_a_1950_, v___x_1957_);
 if (v___x_1962_ == 0)
@@ -704,7 +721,7 @@ goto v___jp_1958_;
 else
 {
 uint64_t v___x_1963_; 
-v___x_1963_ = l___private_Knuth_0__FormalConjectures_KnuthCycles_incMod64(v_m_1934_, v_i_1936_);
+v___x_1963_ = l___private_Knuth_0__Crystal_KnuthCycles_incMod64(v_m_1934_, v_i_1936_);
 v___y_1959_ = v___x_1963_;
 goto v___jp_1958_;
 }
@@ -723,7 +740,7 @@ v___jp_1951_:
 {
 uint64_t v___x_1954_; uint8_t v___x_1955_; 
 v___x_1954_ = 2ULL;
-v___x_1955_ = l___private_Knuth_0__FormalConjectures_KnuthCycles_u64Eq(v_a_1950_, v___x_1954_);
+v___x_1955_ = l___private_Knuth_0__Crystal_KnuthCycles_u64Eq(v_a_1950_, v___x_1954_);
 if (v___x_1955_ == 0)
 {
 v___y_1940_ = v___y_1952_;
@@ -734,7 +751,7 @@ goto v___jp_1939_;
 else
 {
 uint64_t v___x_1956_; 
-v___x_1956_ = l___private_Knuth_0__FormalConjectures_KnuthCycles_incMod64(v_m_1934_, v_k_1938_);
+v___x_1956_ = l___private_Knuth_0__Crystal_KnuthCycles_incMod64(v_m_1934_, v_k_1938_);
 v___y_1940_ = v___y_1952_;
 v___y_1941_ = v___y_1953_;
 v___y_1942_ = v___x_1956_;
@@ -744,7 +761,7 @@ goto v___jp_1939_;
 v___jp_1958_:
 {
 uint8_t v___x_1960_; 
-v___x_1960_ = l___private_Knuth_0__FormalConjectures_KnuthCycles_u64Eq(v_a_1950_, v___x_1957_);
+v___x_1960_ = l___private_Knuth_0__Crystal_KnuthCycles_u64Eq(v_a_1950_, v___x_1957_);
 if (v___x_1960_ == 0)
 {
 v___y_1952_ = v___y_1959_;
@@ -754,7 +771,7 @@ goto v___jp_1951_;
 else
 {
 uint64_t v___x_1961_; 
-v___x_1961_ = l___private_Knuth_0__FormalConjectures_KnuthCycles_incMod64(v_m_1934_, v_j_1937_);
+v___x_1961_ = l___private_Knuth_0__Crystal_KnuthCycles_incMod64(v_m_1934_, v_j_1937_);
 v___y_1952_ = v___y_1959_;
 v___y_1953_ = v___x_1961_;
 goto v___jp_1951_;
@@ -762,27 +779,49 @@ goto v___jp_1951_;
 }
 }
 }
-#undef TRISM_Q_l___private_Knuth_0__FormalConjectures_KnuthCycles_addMod64
-#undef TRISM_Q_l___private_Knuth_0__FormalConjectures_KnuthCycles_u64IsOdd
-#undef TRISM_Q_l___private_Knuth_0__FormalConjectures_KnuthCycles_u64Eq
-#undef TRISM_Q_l___private_Knuth_0__FormalConjectures_KnuthCycles_lStarPerm64
-#undef TRISM_Q_l___private_Knuth_0__FormalConjectures_KnuthCycles_routePerm64
-#undef TRISM_Q_l___private_Knuth_0__FormalConjectures_KnuthCycles_pick3
-#undef TRISM_Q_l___private_Knuth_0__FormalConjectures_KnuthCycles_permDir64
-#undef TRISM_Q_l___private_Knuth_0__FormalConjectures_KnuthCycles_incMod64
-#undef TRISM_Q_l_FormalConjectures_KnuthCycles_torusStep64
+#undef TRISM_Q_l___private_Knuth_0__Crystal_KnuthCycles_addMod64
+#undef TRISM_Q_l___private_Knuth_0__Crystal_KnuthCycles_u64IsOdd
+#undef TRISM_Q_l___private_Knuth_0__Crystal_KnuthCycles_u64Eq
+#undef TRISM_Q_l___private_Knuth_0__Crystal_KnuthCycles_lStarPerm64
+#undef TRISM_Q_l___private_Knuth_0__Crystal_KnuthCycles_routePerm64
+#undef TRISM_Q_l___private_Knuth_0__Crystal_KnuthCycles_pick3
+#undef TRISM_Q_l___private_Knuth_0__Crystal_KnuthCycles_permDir64
+#undef TRISM_Q_l___private_Knuth_0__Crystal_KnuthCycles_incMod64
+#undef TRISM_Q_l_Crystal_KnuthCycles_torusStep64
 #undef TRISM_LOCAL_THRESHOLD
 #if defined(__GNUC__)
 #pragma GCC diagnostic pop
 #endif
+#if defined(__clang__)
+#pragma clang diagnostic pop
+#endif
 
 /* ==================== Part 1: Exhaustive m = 2 Refutation ((3!)^8 = 1,679,616) ==================== */
 
+static const uint8_t PERM_TABLE[6][3] = {
+    {0u, 1u, 2u}, {0u, 2u, 1u}, {1u, 0u, 2u},
+    {1u, 2u, 0u}, {2u, 0u, 1u}, {2u, 1u, 0u}
+};
+
+/* Part 0: the table must list every permutation of {0,1,2} exactly once (|S_3| = 6). */
+static int perm_table_is_s3(void) {
+    for (uint32_t r = 0u; r < 6u; ++r) {
+        uint32_t mask = 0u;
+        for (uint32_t c = 0u; c < 3u; ++c) {
+            if (PERM_TABLE[r][c] > 2u) return 0;
+            mask |= (1u << PERM_TABLE[r][c]);
+        }
+        if (mask != 7u) return 0;
+        for (uint32_t q = 0u; q < r; ++q) {
+            if (PERM_TABLE[q][0] == PERM_TABLE[r][0] &&
+                PERM_TABLE[q][1] == PERM_TABLE[r][1] &&
+                PERM_TABLE[q][2] == PERM_TABLE[r][2]) return 0;
+        }
+    }
+    return 1;
+}
+
 static int m2_colour_is_8cycle(const uint8_t perm_at[8], uint32_t c) {
-    static const uint8_t PERM_TABLE[6][3] = {
-        {0u, 1u, 2u}, {0u, 2u, 1u}, {1u, 0u, 2u},
-        {1u, 2u, 0u}, {2u, 0u, 1u}, {2u, 1u, 0u}
-    };
     uint32_t cur = 0u;
     uint32_t visited = 0u;
     for (uint32_t step = 0u; step < 8u; ++step) {
@@ -827,7 +866,7 @@ static int certify_m2_impossible(uint32_t *tested_out) {
 static int certify_local_arc_partition(uint64_t m) {
     for (uint64_t i = 0ULL; i < m; ++i) {
         uint64_t ni = (i + 1ULL == m) ? 0ULL : (i + 1ULL);
-        if (l___private_Knuth_0__FormalConjectures_KnuthCycles_incMod64(m, i) != ni) return 0;
+        if (l___private_Knuth_0__Crystal_KnuthCycles_incMod64(m, i) != ni) return 0;
         for (uint64_t j = 0ULL; j < m; ++j) {
             uint64_t nj = (j + 1ULL == m) ? 0ULL : (j + 1ULL);
             for (uint64_t k = 0ULL; k < m; ++k) {
@@ -837,7 +876,7 @@ static int certify_local_arc_partition(uint64_t m) {
                 uint64_t exp_k = (i << 40u) + (j << 20u) + nk;
                 uint32_t axis_mask = 0u;
                 for (uint64_t c = 0ULL; c < 3ULL; ++c) {
-                    uint64_t nxt = l_FormalConjectures_KnuthCycles_torusStep64(m, c, i, j, k);
+                    uint64_t nxt = l_Crystal_KnuthCycles_torusStep64(m, c, i, j, k);
                     if (nxt == exp_i) axis_mask |= 1u;
                     else if (nxt == exp_j) axis_mask |= 2u;
                     else if (nxt == exp_k) axis_mask |= 4u;
@@ -869,7 +908,7 @@ static int certify_single_orbit_cycles(uint64_t m) {
                 return 0;
             }
             seen[idx] = 1u;
-            packed = l_FormalConjectures_KnuthCycles_torusStep64(m, c, ci, cj, ck);
+            packed = l_Crystal_KnuthCycles_torusStep64(m, c, ci, cj, ck);
             ci = (packed >> 40u) & 0xFFFFFULL;
             cj = (packed >> 20u) & 0xFFFFFULL;
             ck = packed & 0xFFFFFULL;
@@ -893,6 +932,23 @@ static int certify_modulus(uint64_t m) {
     return 1;
 }
 
+/* Strict decimal parser for the command line: digits only, value in 3..512. */
+static int parse_modulus(const char *s, uint64_t *out) {
+    uint64_t v = 0ULL;
+    size_t n = 0u;
+    if (s == NULL || s[0] == '\0') return 0;
+    for (; s[n] != '\0'; ++n) {
+        unsigned digit;
+        if (s[n] < '0' || s[n] > '9') return 0;
+        digit = (unsigned)(s[n] - '0');
+        v = v * 10u + digit;
+        if (v > 512u) return 0;
+    }
+    if (v < 3ULL) return 0;
+    *out = v;
+    return 1;
+}
+
 int main(int argc, char **argv) {
     static const uint64_t DEFAULT_MODULI[13] = {
         3ULL, 4ULL, 5ULL, 6ULL, 7ULL, 8ULL, 9ULL, 10ULL, 11ULL, 12ULL, 16ULL, 24ULL, 32ULL
@@ -901,6 +957,11 @@ int main(int argc, char **argv) {
     uint64_t total_arcs = 0ULL;
 
     printf("=== Pure-Integer ISO C99 Certifier: Knuth Directed 3D Torus Cycles ===\n");
+    if (!perm_table_is_s3()) {
+        fprintf(stderr, "FAIL: permutation table is not the full symmetric group S_3!\n");
+        return 1;
+    }
+    printf("[PASS] Part 0 (Permutation Table): 6 pairwise distinct permutations of {0,1,2} = all of S_3.\n");
     if (!certify_m2_impossible(&m2_tested)) {
         fprintf(stderr, "FAIL: m = 2 exhaustive refutation check failed!\n");
         return 1;
@@ -921,10 +982,14 @@ int main(int argc, char **argv) {
            (unsigned long long)total_arcs);
 
     for (int a = 1; a < argc; ++a) {
-        unsigned long raw = strtoul(argv[a], NULL, 10);
-        uint64_t m = (uint64_t)raw;
-        if (m < 3ULL || m > 512ULL || !certify_modulus(m)) {
-            fprintf(stderr, "FAIL: CLI modulus m = %lu invalid or failed (supported: 3..512)\n", raw);
+        uint64_t m = 0ULL;
+        if (!parse_modulus(argv[a], &m)) {
+            fprintf(stderr, "FAIL: CLI modulus \"%s\" is not a decimal integer in 3..512\n", argv[a]);
+            return 1;
+        }
+        if (!certify_modulus(m)) {
+            fprintf(stderr, "FAIL: Hamiltonian decomposition failed for CLI modulus m = %llu\n",
+                    (unsigned long long)m);
             return 1;
         }
         printf("[PASS] CLI Custom Modulus m = %llu (%s): 3 x %llu-vertex directed Hamiltonian cycles verified.\n",

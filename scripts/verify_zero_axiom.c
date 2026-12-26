@@ -10,10 +10,22 @@
  *   6d: zero unused propositional hypotheses (proof-term forallTelescope X-Ray)
  *   6e: zero axioms across ALL module constants (full StatementLedgerStrict)
  *
+ * Receipt cross-check: when an image of receipts/originals.json records `sha256`, `bytes`
+ * or `lines`, each recorded value must equal the value recomputed here. Every source is
+ * compiled with `lean -j1 -D Elab.async=false` (synchronous elaboration). When the receipt
+ * declares "constants_elaboration": "lean -j1 -D Elab.async=false", the recorded `constants`
+ * of every image must also equal the number of declarations that the compiled module adds
+ * to the environment. Receipts without that declaration (the sealed editions, whose counts
+ * were taken with Lean's default asynchronous elaboration, which generates a different
+ * number of auxiliary declarations) are not compared on `constants`.
+ *
+ * Language level: ISO C99 + POSIX.1-2008 (fork/exec, poll, mkdtemp, realpath).
+ * Temporary directories are created under $TMPDIR (default /tmp).
+ *
  *   cc -std=c99 -D_XOPEN_SOURCE=700 -O2 -Wall -Wextra -Werror \
- *      scripts/verify_zero_axiom.c -o /tmp/verify_zero_axiom
- *   /tmp/verify_zero_axiom --leanchecker --strict-lexical --elegance pure-math
- *   /tmp/verify_zero_axiom --leanchecker --all
+ *      scripts/verify_zero_axiom.c -o verify_zero_axiom
+ *   ./verify_zero_axiom --leanchecker --strict-lexical --elegance pure-math
+ *   ./verify_zero_axiom --leanchecker --all
  */
 
 #ifndef _XOPEN_SOURCE
@@ -231,6 +243,19 @@ static int file_exists(const char *path) {
 static int dir_exists(const char *path) {
     struct stat st;
     return stat(path, &st) == 0 && S_ISDIR(st.st_mode);
+}
+
+/* Build a mkdtemp() template `<dir>/<leaf>` with <dir> = $TMPDIR when it is an absolute path,
+ * else /tmp. */
+static void make_tmp_template(char *out, size_t cap, const char *leaf) {
+    const char *base = getenv("TMPDIR");
+    size_t bl;
+    int n;
+    if (base == NULL || base[0] != '/') base = "/tmp";
+    bl = strlen(base);
+    while (bl > 1u && base[bl - 1u] == '/') bl--;
+    n = snprintf(out, cap, "%.*s/%s", (int)bl, base, leaf);
+    if (n < 0 || (size_t)n >= cap) stop_msg("temporary directory path too long");
 }
 
 /* ==================== Strict JSON Parser ==================== */
@@ -1160,7 +1185,44 @@ typedef struct {
     char *name;
     char *digest;
     StrList theorems;
+    char *rec_sha256;     /* receipts/originals.json values; NULL / -1 when not recorded */
+    long rec_bytes;
+    long rec_lines;
+    long rec_constants;
 } LeanSubject;
+
+/* A recorded count must be a plain non-negative decimal integer. */
+static long json_count(const JVal *v, const char *what) {
+    const char *t;
+    long acc = 0L;
+    if (!v) return -1L;
+    if (v->type != J_NUM || v->sval[0] == '\0') {
+        fprintf(stderr, "STOP receipts/originals.json: %s is not a number\n", what);
+        exit(1);
+    }
+    for (t = v->sval; *t; ++t) {
+        if (*t < '0' || *t > '9' || acc > 100000000L) {
+            fprintf(stderr, "STOP receipts/originals.json: %s is not a small non-negative integer\n", what);
+            exit(1);
+        }
+        acc = acc * 10L + (long)(*t - '0');
+    }
+    return acc;
+}
+
+#define SYNC_ELABORATION "lean -j1 -D Elab.async=false"
+
+/* Is `constants` in this receipt declared to be the synchronous-elaboration count? */
+static int receipt_counts_synchronously(const JVal *orig) {
+    const JVal *mode = orig ? jobj_get(orig, "constants_elaboration") : NULL;
+    if (!mode) return 0;
+    if (mode->type != J_STR || strcmp(mode->sval, SYNC_ELABORATION) != 0) {
+        fprintf(stderr, "STOP receipts/originals.json: unsupported constants_elaboration "
+                        "(expected \"" SYNC_ELABORATION "\")\n");
+        exit(1);
+    }
+    return 1;
+}
 
 static int cmp_subj(const void *a, const void *b) {
     const LeanSubject *sa = (const LeanSubject *)a;
@@ -1197,13 +1259,13 @@ static int is_pure_math_folder(const char *edition) {
 static void check_one_subject_olean(const char *root, const char *edition, const LeanSubject *subj,
                                     int use_leanchecker, int run_elegance) {
     char src_path[PATH_MAX];
-    char tmp_tpl[] = "/tmp/trism-vza-XXXXXX";
+    char tmp_tpl[PATH_MAX];
     char *work;
     char olean_path[PATH_MAX], probe_path[PATH_MAX], eprobe_path[PATH_MAX];
     const char *base, *dot;
     char stem[256];
     FILE *pfp;
-    char *lean_argv1[5];
+    char *lean_argv1[8];
     char *lean_argv2[3];
     ProcRes p1, p2;
     char *expected = NULL;
@@ -1219,17 +1281,23 @@ static void check_one_subject_olean(const char *root, const char *edition, const
     memcpy(stem, base, (size_t)(dot - base));
     stem[dot - base] = '\0';
 
+    make_tmp_template(tmp_tpl, sizeof(tmp_tpl), "trism-vza-XXXXXX");
     work = mkdtemp(tmp_tpl);
     if (!work) stop_msg("mkdtemp failed");
     snprintf(olean_path, sizeof(olean_path), "%s/%s.olean", work, stem);
     snprintf(probe_path, sizeof(probe_path), "%s/Probe.lean", work);
     snprintf(eprobe_path, sizeof(eprobe_path), "%s/EleganceProbe.lean", work);
 
+    /* Synchronous single-threaded elaboration: the set of module constants is then the one
+     * recorded in receipts/originals.json. */
     lean_argv1[0] = "lean";
-    lean_argv1[1] = "-o";
-    lean_argv1[2] = olean_path;
-    lean_argv1[3] = src_path;
-    lean_argv1[4] = NULL;
+    lean_argv1[1] = "-j1";
+    lean_argv1[2] = "-D";
+    lean_argv1[3] = "Elab.async=false";
+    lean_argv1[4] = "-o";
+    lean_argv1[5] = olean_path;
+    lean_argv1[6] = src_path;
+    lean_argv1[7] = NULL;
     p1 = run_tool(root, lean_argv1, NULL);
     if (p1.exit_code != 0 || !is_blank_str(p1.out) || !is_blank_str(p1.err)) {
         fprintf(stderr, "STOP diagnostics for %s\n%s%s\n", src_path, p1.out, p1.err);
@@ -1289,6 +1357,44 @@ static void check_one_subject_olean(const char *root, const char *edition, const
     proc_free(&p2);
     free(expected);
 
+    if (subj->rec_constants >= 0L) {
+        char cprobe_path[PATH_MAX], want[64];
+        char *c_argv[3];
+        ProcRes pc;
+        FILE *cfp;
+        snprintf(cprobe_path, sizeof(cprobe_path), "%s/CountProbe.lean", work);
+        cfp = fopen(cprobe_path, "wb");
+        if (!cfp) stop_msg("cannot write CountProbe.lean");
+        fprintf(cfp,
+            "import Lean\n"
+            "import %s\n"
+            "open Lean\n\n"
+            "#eval show CoreM Unit from do\n"
+            "  let env <- getEnv\n"
+            "  let some idx := env.getModuleIdx? `%s | throwError \"module not found\"\n"
+            "  let mut n : Nat := 0\n"
+            "  for (name, _) in env.constants.map\xe2\x82\x81.toList do\n"
+            "    if env.getModuleIdxFor? name == some idx then n := n + 1\n"
+            "  IO.println s!\"CONSTANTS {n}\"\n",
+            stem, stem);
+        fclose(cfp);
+        c_argv[0] = "lean";
+        c_argv[1] = cprobe_path;
+        c_argv[2] = NULL;
+        pc = run_tool(root, c_argv, work);
+        unlink(cprobe_path);
+        snprintf(want, sizeof(want), "CONSTANTS %ld\n", subj->rec_constants);
+        if (pc.exit_code != 0 || !is_blank_str(pc.err) || strcmp(pc.out, want) != 0) {
+            fprintf(stderr, "STOP module constant count of %s differs from receipts/originals.json "
+                            "(recorded %ld)\n%s%s\n", src_path, subj->rec_constants, pc.out, pc.err);
+            proc_free(&pc);
+            unlink(olean_path);
+            rmdir(work);
+            exit(1);
+        }
+        proc_free(&pc);
+    }
+
     if (run_elegance) {
         FILE *efp = fopen(eprobe_path, "wb");
         char *e_argv[3];
@@ -1329,7 +1435,8 @@ static void run_subject_checks(const char *root, const char *edition, const Lean
         int failed = 0;
         fflush(stdout);
         fflush(stderr);
-        while (next_idx < n_rows || active > 0u) {
+        /* After a failure nothing new is started; the loop ends when the running children do. */
+        while ((!failed && next_idx < n_rows) || active > 0u) {
             while (!failed && next_idx < n_rows && active < (size_t)inner_jobs) {
                 pid_t pid = fork();
                 if (pid < 0) stop_msg("fork failed");
@@ -1373,6 +1480,24 @@ static size_t verify_subjects_phase_a(const char *edition, const LeanSubject *ro
             fprintf(stderr, "STOP %s differs from its recorded digest\n", src_path);
             exit(1);
         }
+        if (rows[i].rec_sha256 && strcmp(hex, rows[i].rec_sha256) != 0) {
+            fprintf(stderr, "STOP %s differs from the sha256 in receipts/originals.json\n", src_path);
+            exit(1);
+        }
+        if (rows[i].rec_bytes >= 0L && (size_t)rows[i].rec_bytes != slen) {
+            fprintf(stderr, "STOP %s has %zu bytes, receipts/originals.json records %ld\n",
+                    src_path, slen, rows[i].rec_bytes);
+            exit(1);
+        }
+        if (rows[i].rec_lines >= 0L) {
+            size_t k, nl = 0u;
+            for (k = 0u; k < slen; ++k) if (raw[k] == (uint8_t)'\n') nl++;
+            if ((size_t)rows[i].rec_lines != nl) {
+                fprintf(stderr, "STOP %s has %zu lines, receipts/originals.json records %ld\n",
+                        src_path, nl, rows[i].rec_lines);
+                exit(1);
+            }
+        }
         {
             char bad_tok[64];
             if (!check_lean_lexical_hygiene(raw, slen, is_archival && !strict_lexical, bad_tok)) {
@@ -1408,6 +1533,7 @@ static size_t examine_edition(const char *root, const char *edition, int use_lea
     StrList disk_lean = {NULL, 0u, 0u};
     LeanSubject *rows = NULL;
     size_t n_rows = 0u, i, j, done = 0u;
+    int sync_constants = 0;
     DIR *d;
     struct dirent *ent;
 
@@ -1429,6 +1555,7 @@ static size_t examine_edition(const char *root, const char *edition, int use_lea
         orig = json_parse_file(p_orig);
         if (!orig || orig->type != J_OBJ) stop_msg("invalid receipts/originals.json");
     }
+    sync_constants = receipt_counts_synchronously(orig);
     if (snprintf(p_prio, sizeof(p_prio), "%s/spec/PRIORITY_CLAIM.json", edition) < (int)sizeof(p_prio) &&
         file_exists(p_prio)) {
         prio = json_parse_file(p_prio);
@@ -1470,6 +1597,10 @@ static size_t examine_edition(const char *root, const char *edition, int use_lea
             rows[n_rows].name = xstrdup(name);
             rows[n_rows].digest = xstrdup(val->sval);
             memset(&rows[n_rows].theorems, 0, sizeof(StrList));
+            rows[n_rows].rec_sha256 = NULL;
+            rows[n_rows].rec_bytes = -1L;
+            rows[n_rows].rec_lines = -1L;
+            rows[n_rows].rec_constants = -1L;
 
             images = orig ? jobj_get(orig, "images") : NULL;
             if (images && images->type == J_ARR) {
@@ -1478,7 +1609,17 @@ static size_t examine_edition(const char *root, const char *edition, int use_lea
                     const JVal *im_name = jobj_get(im, "name");
                     const JVal *im_roots = jobj_get(im, "roots");
                     if (im_name && im_name->type == J_STR && strcmp(im_name->sval, name) == 0) {
+                        const JVal *im_sha = jobj_get(im, "sha256");
                         found_in_orig = 1;
+                        if (im_sha) {
+                            if (im_sha->type != J_STR) stop_msg("non-string sha256 in receipts/originals.json");
+                            free(rows[n_rows].rec_sha256);
+                            rows[n_rows].rec_sha256 = xstrdup(im_sha->sval);
+                        }
+                        rows[n_rows].rec_bytes = json_count(jobj_get(im, "bytes"), "bytes");
+                        rows[n_rows].rec_lines = json_count(jobj_get(im, "lines"), "lines");
+                        if (sync_constants)
+                            rows[n_rows].rec_constants = json_count(jobj_get(im, "constants"), "constants");
                         if (im_roots && im_roots->type == J_ARR) {
                             size_t k;
                             for (k = 0u; k < im_roots->len; ++k) {
@@ -1544,6 +1685,7 @@ static size_t examine_edition(const char *root, const char *edition, int use_lea
     for (i = 0u; i < n_rows; ++i) {
         free(rows[i].name);
         free(rows[i].digest);
+        free(rows[i].rec_sha256);
         sl_free(&rows[i].theorems);
     }
     free(rows);
@@ -1664,14 +1806,17 @@ int main(int argc, char **argv) {
             fflush(stdout);
         }
     } else {
-        char batch_tpl[] = "/tmp/trism-vzab-XXXXXX";
-        char *bdir = mkdtemp(batch_tpl);
+        char batch_tpl[PATH_MAX];
+        char *bdir;
         size_t active = 0u, next_idx = 0u;
         int failed = 0;
+        make_tmp_template(batch_tpl, sizeof(batch_tpl), "trism-vzab-XXXXXX");
+        bdir = mkdtemp(batch_tpl);
         if (!bdir) stop_msg("mkdtemp failed");
         fflush(stdout);
         fflush(stderr);
-        while (next_idx < folders.len || active > 0u) {
+        /* After a failure nothing new is started; the loop ends when the running children do. */
+        while ((!failed && next_idx < folders.len) || active > 0u) {
             while (!failed && next_idx < folders.len && active < (size_t)jobs) {
                 size_t idx = next_idx++;
                 pid_t pid = fork();

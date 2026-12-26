@@ -15,7 +15,7 @@ Every lower-bound proof operates over an arbitrary carrier `M` with `[DecidableE
 and `AtMostFour M`, discharged by an axiom-free symbolic refutation-tree verifier.
 -/
 
-namespace Crystal.Order5.OpenLaws
+namespace Crystal.Order5.SmallModelExclusion
 
 /-- In a carrier of this size any list of 5 distinct elements is impossible. -/
 def AtMostFour (M : Type) : Prop :=
@@ -462,4 +462,4 @@ theorem law13102_cube_left {M : Type} (op : M → M → M)
   have l55 : ∀ x : M, op (op x x) x = x := fun x => ((congrArg (fun t => op t x) (l54 x).symm).trans (congrArg (fun t => op (op (op x x) t) x) (l54 x).symm)).trans (l16 (op x x) x)
   fun x => (l55 x).symm
 
-end Crystal.Order5.OpenLaws
+end Crystal.Order5.SmallModelExclusion

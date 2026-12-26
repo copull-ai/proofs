@@ -346,5 +346,6 @@ def paint : Nat → Bool := memList reds
 private theorem cert : certOK 1063 33 33 reds = true := by decide +kernel
 theorem good_colouring_3_33_1063 : GoodColouring 1063 33 (translated paint) := translateGood cert
 theorem exists_good_colouring_3_33_1063 : ∃ c : Nat → Bool, GoodColouring 1063 33 c := ⟨translated paint, good_colouring_3_33_1063⟩
-theorem W_3_33_lower (n : Nat) (h : ∀ c, Mono c true 3 n ∨ Mono c false 33 n) : 1064 ≤ n := lowerBound cert n h
+-- The certified value 1064 is weaker than the best published bound for `k = 33` (1084); the name records the proved value.
+theorem W_3_33_lower_1064 (n : Nat) (h : ∀ c, Mono c true 3 n ∨ Mono c false 33 n) : 1064 ≤ n := lowerBound cert n h
 end MixedProgression33

@@ -47,6 +47,17 @@ end CriticalTriples
 
 namespace CriticalTriples
 
+/-- Every edge is a 3-element subset of the nine vertices. -/
+theorem edges_three_uniform :
+    edges.all (fun e => e < 2^9 && ((List.range 9).filter (marked e)).length == 3) = true := by
+  decide +kernel
+
+/-- The colour classes `a = 1`, `b = 30` (and the rest) properly 3-colour the hypergraph. -/
+theorem witness_proper_three : properThree edges 1 30 = true := by decide +kernel
+
+/-- No vertex 2-colouring of the nine vertices is proper. -/
+theorem not_colorable_two : colorableTwo 9 edges = false := by decide +kernel
+
 /-- Each deleted edge and each deleted vertex admits its own two-colouring. -/
 theorem erdos_834_ii : ∃ (n : Nat) (es : List Nat),
     es.Nodup ∧ es.all (fun e => e < 2^n && ((List.range n).filter (marked e)).length == 3) = true ∧
@@ -54,9 +65,9 @@ theorem erdos_834_ii : ∃ (n : Nat) (es : List Nat),
     es.all (fun e => colorableTwo n (es.erase e)) = true ∧
     (List.range n).all (fun v => colorableTwo n (es.filter (fun e => !marked e v))) = true ∧
     (List.range n).all (fun v => 7 ≤ degree es v) = true := by
-  refine ⟨9,edges,by decide +kernel,by decide +kernel,?_,by decide +kernel,
+  refine ⟨9,edges,by decide +kernel,edges_three_uniform,?_,not_colorable_two,
     by decide +kernel,by decide +kernel,by decide +kernel⟩
-  exact ⟨⟨1, by decide⟩, ⟨30, by decide⟩, by decide⟩
+  exact ⟨⟨1, by decide⟩, ⟨30, by decide⟩, witness_proper_three⟩
 
 
 /-! ## Division-Free `UInt64` 9-Bit Hypergraph M5 Word Kernels & M7 Soundness Bridges -/
@@ -713,5 +724,106 @@ theorem m7_properThreeEdge64_iff (edgeMask aMask bMask : UInt64)
         have ht := (u64Ne_iff (a := inter9_64 edgeMask (aMask + bMask)) (b := 0)).2
           (by rw [hcab, show (0 : UInt64).toNat = 0 by decide]; exact (bne_nat_iff _ _).1 hb3)
         rw [h3] at ht; exact Bool.noConfusion ht
+
+/-! ## The Kernels on the Actual Hypergraph and its Witness Colouring (M6) -/
+
+private theorem and_split {a b : Bool} (h : (a && b) = true) : a = true ∧ b = true := by
+  cases a with
+  | false => exact False.elim (Bool.noConfusion h)
+  | true => exact ⟨rfl, h⟩
+
+private theorem all_true_of_mem {α : Type} (p : α → Bool) :
+    (l : List α) → l.all p = true → ∀ x, x ∈ l → p x = true
+  | [], _, _, hx => nomatch hx
+  | a :: as, h, x, hx => by
+    have ⟨h1, h2⟩ := and_split (a := p a) (b := as.all p) h
+    cases hx with
+    | head => exact h1
+    | tail _ hx' => exact all_true_of_mem p as h2 x hx'
+
+private theorem exists_false_of_all_false {α : Type} (p : α → Bool) :
+    (l : List α) → l.all p = false → ∃ x, x ∈ l ∧ p x = false
+  | [], h => Bool.noConfusion (show true = false from h)
+  | a :: as, h => by
+    cases hpa : p a with
+    | false => exact ⟨a, List.Mem.head as, hpa⟩
+    | true =>
+      have h2 : as.all p = false := by
+        have h' : (p a && as.all p) = false := h
+        rw [hpa] at h'; exact h'
+      have ⟨x, hx, hpx⟩ := exists_false_of_all_false p as h2
+      exact ⟨x, List.Mem.tail a hx, hpx⟩
+
+private theorem any_false_of_mem {α : Type} (p : α → Bool) :
+    (l : List α) → l.any p = false → ∀ x, x ∈ l → p x = false
+  | [], _, _, hx => nomatch hx
+  | a :: as, h, x, hx => by
+    have h' : (p a || as.any p) = false := h
+    cases hpa : p a with
+    | true => rw [hpa] at h'; exact Bool.noConfusion (show true = false from h')
+    | false =>
+      rw [hpa] at h'
+      cases hx with
+      | head => exact hpa
+      | tail _ hx' => exact any_false_of_mem p as h' x hx'
+
+private theorem mem_range_loop : (n : Nat) → (ns : List Nat) → (b : Nat) → (b < n ∨ b ∈ ns) →
+    b ∈ List.range.loop n ns
+  | 0, _, b, h => h.elim (fun hb => False.elim (Nat.not_lt_zero b hb)) id
+  | n + 1, ns, b, h =>
+    mem_range_loop n (n :: ns) b (h.elim
+      (fun hb => (Nat.lt_or_ge b n).elim Or.inl
+        (fun hge => Or.inr (Nat.le_antisymm (Nat.le_of_lt_succ hb) hge ▸ List.Mem.head ns)))
+      (fun hm => Or.inr (List.Mem.tail n hm)))
+
+private theorem edge_lt_512 {e : Nat} (he : e ∈ edges) : e < 512 :=
+  of_decide_eq_true (and_split (all_true_of_mem _ edges edges_three_uniform e he)).1
+
+/-- **M6 (witness colour classes).** The disjointness kernel accepts the colour classes `a = 1`,
+    `b = 30` of `erdos_834_ii`. -/
+theorem m7_disjoint9_64_on_witness : disjoint9_64 1 30 = 1 := by
+  have h1 : (1 : UInt64).toNat = 1 := by decide
+  have h30 : (30 : UInt64).toNat = 30 := by decide
+  have hd := m7_disjoint9_64_iff 1 30 (by decide)
+  rw [h1, h30] at hd
+  exact hd.2 (and_split witness_proper_three).1
+
+/-- **M6 (witness 3-colouring).** The three-colour kernel accepts the colour classes `a = 1`,
+    `b = 30` of `erdos_834_ii` on every edge word of the hypergraph. -/
+theorem m7_properThreeEdge64_on_witness (eW : UInt64) (he : eW.toNat ∈ edges) :
+    properThreeEdge64 eW 1 30 = 1 := by
+  have h1 : (1 : UInt64).toNat = 1 := by decide
+  have h30 : (30 : UInt64).toNat = 30 := by decide
+  have ht := m7_properThreeEdge64_iff eW 1 30 (edge_lt_512 he) (by decide)
+  rw [h1, h30] at ht
+  exact ht.2 (all_true_of_mem _ edges (and_split witness_proper_three).2 _ he)
+
+private theorem properTwoEdge64_zero_or_one (e b : UInt64) :
+    properTwoEdge64 e b = 0 ∨ properTwoEdge64 e b = 1 := by
+  unfold properTwoEdge64
+  dsimp only
+  cases u64Ne (inter9_64 e b) 0 with
+  | false => exact Or.inl rfl
+  | true =>
+    cases u64Ne (inter9_64 e b) e with
+    | false => exact Or.inl rfl
+    | true => exact Or.inr rfl
+
+/-- **M6 (no proper 2-colouring).** For every blue-mask word below `2^9`, some edge of the
+    hypergraph is rejected by the two-colour kernel: the word-level form of
+    `colorableTwo 9 edges = false` in `erdos_834_ii`. -/
+theorem m7_properTwoEdge64_rejects_every_mask (blue : UInt64) (hb : blue.toNat < 512) :
+    ∃ e, e ∈ edges ∧ ∀ eW : UInt64, eW.toNat = e → properTwoEdge64 eW blue = 0 := by
+  have hfalse : properTwo edges blue.toNat = false :=
+    any_false_of_mem _ (List.range (2^9)) not_colorable_two _
+      (mem_range_loop (2^9) [] blue.toNat (Or.inl hb))
+  have ⟨e, he, hbody⟩ := exists_false_of_all_false _ edges hfalse
+  refine ⟨e, he, fun eW heW => ?_⟩
+  subst heW
+  cases properTwoEdge64_zero_or_one eW blue with
+  | inl h0 => exact h0
+  | inr h1 =>
+    exact Bool.noConfusion
+      (((m7_properTwoEdge64_iff eW blue (edge_lt_512 he)).1 h1).symm.trans hbody)
 
 end CriticalTriples

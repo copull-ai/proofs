@@ -15,7 +15,7 @@ SPDX-FileComment = "https://github.com/copull-ai/proofs"
 SPDX-License-Identifier = "MIT"
 
 [[annotations]]
-path = ["pure-math/*.md", "pure-math/selected.sha256", "pure-math/SHA256SUMS", "pure-math/proof/scope.json", "pure-math/receipts/originals.json", "pure-math/c99/**"]
+path = ["pure-math/*.md", "pure-math/selected.sha256", "pure-math/SHA256SUMS", "pure-math/proof/scope.json", "pure-math/receipts/originals.json", "pure-math/receipts/c99_slices.json", "pure-math/c99/**"]
 precedence = "closest"
 SPDX-FileCopyrightText = "Copyright (c) 2026 Natsuki Yamaguchi (https://copull.ai)"
 SPDX-FileComment = "https://github.com/copull-ai/proofs"

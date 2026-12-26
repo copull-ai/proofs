@@ -10,15 +10,16 @@ Canonical repository: https://github.com/copull-ai/proofs
 SPDX-License-Identifier: LicenseRef-NatsukiYamaguchi-Academic-NC-1.0
 No license or right, express, implied, or by estoppel, is granted under any patent or pending patent application.
 
-# Exact Van der Waerden Numbers `W(3, 3..5)` & Sharp Lower Bounds `W(3, 7..10)` (`GreensOpenProblems/14`)
+# Exact Van der Waerden Numbers `W(3, 3..5)` & Lower Bounds for `W(3, 7..10)` (`GreensOpenProblems/14`)
 
-Benchmark provenance:
-  `FormalConjectures/GreensOpenProblems/14.lean :: Green14.W_3_3`, `W_3_4`, `W_3_5`,
-  and constructive lower-bound certificates matching `W_3_7 = 46`, `W_3_8 = 58`,
-  `W_3_9 = 77`, and `W_3_10 = 97` (`@[category research solved, AMS 5 11]`).
+Benchmark provenance (statements of the upstream project, restated here with this file's own definitions):
+  `FormalConjectures/GreensOpenProblems/14.lean :: Green14.W_3_3`, `W_3_4`, `W_3_5`
+  (`@[category research solved, AMS 5 11]`). For `k = 7, 8, 9, 10` this file proves only the
+  lower-bound half of the known values `46`, `58`, `77`, `97` (explicit colourings of
+  `{1..45}`, `{1..57}`, `{1..76}`, `{1..96}`); the matching upper bounds are not proved here.
 -/
 
-namespace FormalConjectures.Green14Bounds
+namespace Crystal.Green14Bounds
 
 def IsMonoAP : Nat → Nat → Nat → Bool → (Nat → Bool) → Prop
   | 0, _, _, _, _ => True
@@ -45,9 +46,9 @@ def allBit (b mulD : Nat) : Nat → Nat → Bool
 def maskColor (C x : Nat) : Bool :=
   Nat.beq (Nat.mod (Nat.div C (Nat.pow 2 (Nat.sub x 1))) 2) 1
 
-end FormalConjectures.Green14Bounds
+end Crystal.Green14Bounds
 
-namespace FormalConjectures.Green14Bounds
+namespace Crystal.Green14Bounds
 
 private abbrev pos2 : 0 < 2 := Nat.succ_pos 1
 private theorem pow2_pos (k : Nat) : 0 < 2 ^ k := Nat.pow_pos pos2
@@ -268,33 +269,40 @@ theorem noAPScan_sound {b k : Nat} (hk : 1 ≤ k) :
 def avoidsVdWMask (r M C : Nat) : Bool :=
   noAPScan 0 2 M C && noAPScan 1 (Nat.sub r 1) M C
 
+/-- A colouring accepted by `avoidsVdWMask` has no colour-`0` progression of length 3 inside `{1..M}`. -/
+theorem mask_no_ap3 {r M C : Nat} (hw : avoidsVdWMask r M C = true) {i d : Nat} (hd1 : 1 ≤ d)
+    (hlt : i + 2 * d < M) : ¬ IsMonoAP 3 (i + 1) d false (maskColor C) := fun hm3 => by
+  have htrue := allBit_of_monoAP C false d (2 + 1) i hm3
+  dsimp [bitVal] at htrue
+  have hfalse := noAPScan_sound (Nat.le_of_ble_eq_true rfl : 1 ≤ 2) M C i d hd1 hlt (splitBoth hw).1
+  rw [hfalse] at htrue; nomatch htrue
+
+/-- A colouring accepted by `avoidsVdWMask` has no colour-`1` progression of length `r` inside `{1..M}`. -/
+theorem mask_no_apr {r M C : Nat} (hr : 2 ≤ r) (hw : avoidsVdWMask r M C = true) {i d : Nat}
+    (hd1 : 1 ≤ d) (hlt : i + (r - 1) * d < M) : ¬ IsMonoAP r (i + 1) d true (maskColor C) := fun hmr => by
+  have hk1 : 1 ≤ r - 1 := Nat.sub_le_sub_right hr 1
+  have hk_eq : (r - 1) + 1 = r := refill (Nat.le_trans (Nat.le_succ 1) hr)
+  have hmr' : IsMonoAP ((r - 1) + 1) (i + 1) d true (maskColor C) := by rw [hk_eq]; exact hmr
+  have htrue := allBit_of_monoAP C true d ((r - 1) + 1) i hmr'
+  dsimp [bitVal] at htrue
+  have hfalse := noAPScan_sound hk1 M C i d hd1 hlt (splitBoth hw).2
+  rw [hfalse] at htrue; nomatch htrue
+
 theorem not_vdw_of_mask {r M C : Nat} (hr : 2 ≤ r)
     (hw : avoidsVdWMask r M C = true) : ¬ VdWGuarantee3 r M := by
-  have ⟨hno3, hnor⟩ := splitBoth hw
   intro hg
   rcases hg (maskColor C) with ⟨a, d, ha1, hd1, hfit, hm3⟩ | ⟨a, d, ha1, hd1, hfit, hmr⟩
-  · let i := a - 1
-    have hi_eq : i + 1 = a := refill ha1
-    have hlt : i + 2 * d < M := by
-      have ha : (i + 2 * d) + 1 = a + 2 * d := by rw [Nat.add_right_comm i _ 1, hi_eq]
+  · have hi_eq : (a - 1) + 1 = a := refill ha1
+    have hlt : (a - 1) + 2 * d < M := by
+      have ha : ((a - 1) + 2 * d) + 1 = a + 2 * d := by rw [Nat.add_right_comm (a - 1) _ 1, hi_eq]
       exact Nat.lt_of_succ_le (by rw [Nat.succ_eq_add_one, ha]; exact hfit)
-    have hm3' : IsMonoAP 3 (i + 1) d false (maskColor C) := by rw [hi_eq]; exact hm3
-    have htrue := allBit_of_monoAP C false d (2 + 1) i hm3'
-    dsimp [bitVal] at htrue
-    have hfalse := noAPScan_sound (Nat.le_of_ble_eq_true rfl : 1 ≤ 2) M C i d hd1 hlt hno3
-    rw [hfalse] at htrue; nomatch htrue
-  · let i := a - 1; let k := r - 1
-    have hi_eq : i + 1 = a := refill ha1
-    have hk1 : 1 ≤ k := Nat.sub_le_sub_right hr 1
-    have hk_eq : k + 1 = r := refill (Nat.le_trans (Nat.le_succ 1) hr)
-    have hlt : i + k * d < M := by
-      have ha : (i + k * d) + 1 = a + k * d := by rw [Nat.add_right_comm i _ 1, hi_eq]
+    exact mask_no_ap3 hw hd1 hlt (by rw [hi_eq]; exact hm3)
+  · have hi_eq : (a - 1) + 1 = a := refill ha1
+    have hlt : (a - 1) + (r - 1) * d < M := by
+      have ha : ((a - 1) + (r - 1) * d) + 1 = a + (r - 1) * d := by
+        rw [Nat.add_right_comm (a - 1) _ 1, hi_eq]
       exact Nat.lt_of_succ_le (by rw [Nat.succ_eq_add_one, ha]; exact hfit)
-    have hmr' : IsMonoAP (k + 1) (i + 1) d true (maskColor C) := by rw [hk_eq, hi_eq]; exact hmr
-    have htrue := allBit_of_monoAP C true d (k + 1) i hmr'
-    dsimp [bitVal] at htrue
-    have hfalse := noAPScan_sound hk1 M C i d hd1 hlt hnor
-    rw [hfalse] at htrue; nomatch htrue
+    exact mask_no_apr hr hw hd1 hlt (by rw [hi_eq]; exact hmr)
 
 /-! ## Constructive 5-Opcode Unit-Propagation DPLL Bit-Stream Verifier -/
 
@@ -534,7 +542,7 @@ theorem exact_W_3_3_4_5 :
    ⟨Nat.le_of_ble_eq_true rfl, not_vdw_of_mask (Nat.le_of_ble_eq_true rfl) c_l21,
     vdw_upper_of_packed c_u22⟩⟩
 
-theorem sharp_lower_bounds_W_3_7_to_10 :
+theorem lower_bounds_W_3_7_to_10 :
     ¬ VdWGuarantee3 7 45 ∧
     ¬ VdWGuarantee3 8 57 ∧
     ¬ VdWGuarantee3 9 76 ∧
@@ -1138,11 +1146,10 @@ private theorem le_pred_of_lt_pos {k r : Nat} (hk : k < r) : k ≤ r - 1 := by
   | zero => exact False.elim (Nat.not_lt_zero k hk)
   | succ r' => exact Nat.le_of_lt_succ hk
 
-theorem m7_monoOneRun128_64_iff_monoAP (hi lo a0 d r : UInt64)
-    (hr128 : r.toNat ≤ 128)
+private theorem monoOneRun128_64_spec (hi lo a0 d r : UInt64)
     (hfit : a0.toNat + (r.toNat - 1) * d.toNat < 128) :
-    monoOneRun128_64 hi lo a0 d r = 1 ↔
-      IsMonoAP r.toNat (a0.toNat + 1) d.toNat true (maskColor (mask128Nat hi lo)) := by
+    (monoOneRun128_64 hi lo a0 d r = 0 ∨ monoOneRun128_64 hi lo a0 d r = 1) ∧
+    (monoOneRun128_64 hi lo a0 d r = 1 ↔ ∀ j, j < 64 + 64 → TermOne hi lo a0 d r (0 + j)) := by
   have hbound : ∀ k, k < r.toNat → a0.toNat + k * d.toNat < 128 := fun k hk =>
     Nat.lt_of_le_of_lt
       (Nat.add_le_add_left (Nat.mul_le_mul_right d.toNat (le_pred_of_lt_pos hk)) a0.toNat)
@@ -1153,8 +1160,14 @@ theorem m7_monoOneRun128_64_iff_monoAP (hi lo a0 d r : UInt64)
   have h64 : (64 : UInt64).toNat = 0 + 64 := by decide
   rw [h0] at s1
   rw [h64] at s2
-  have htop := (combine_run s1.1 s2.1 s1.2 s2.2).2
-  change monoOneRun128_64 hi lo a0 d r = 1 ↔ _ at htop
+  exact combine_run s1.1 s2.1 s1.2 s2.2
+
+theorem m7_monoOneRun128_64_iff_monoAP (hi lo a0 d r : UInt64)
+    (hr128 : r.toNat ≤ 128)
+    (hfit : a0.toNat + (r.toNat - 1) * d.toNat < 128) :
+    monoOneRun128_64 hi lo a0 d r = 1 ↔
+      IsMonoAP r.toNat (a0.toNat + 1) d.toNat true (maskColor (mask128Nat hi lo)) := by
+  have htop := (monoOneRun128_64_spec hi lo a0 d r hfit).2
   have hap := isMonoAP_iff_forall r.toNat (a0.toNat + 1) d.toNat true (maskColor (mask128Nat hi lo))
   refine htop.trans (Iff.trans ?_ hap.symm)
   constructor
@@ -1170,4 +1183,93 @@ theorem m7_monoOneRun128_64_iff_monoAP (hi lo a0 d r : UInt64)
     intro hjr
     exact hall j hjr
 
-end FormalConjectures.Green14Bounds
+/-! ## The Kernels on Checked Colourings and on the Lower-Bound Witnesses (M6) -/
+
+private theorem ite_one_zero_of_ne_one {P : Prop} [Decidable P]
+    (h : (if P then (1 : UInt64) else 0) ≠ 1) : (if P then (1 : UInt64) else 0) = 0 := by
+  cases ‹Decidable P› with
+  | isFalse _ => rfl
+  | isTrue _ => exact False.elim (h rfl)
+
+/-- **M6 on checked colourings (colour `0`).** If the two-limb word pair `(hi, lo)` packs a
+    colouring accepted by `avoidsVdWMask r M` with `M ≤ 128`, the 3-progression kernel returns `0`
+    on every progression that stays inside `{1..M}`. -/
+theorem m7_tripleZero128_64_zero_on_checked_mask (hi lo : UInt64) {r M : Nat} (hM : M ≤ 128)
+    (hw : avoidsVdWMask r M (mask128Nat hi lo) = true) (a0 d : UInt64) (hd : 1 ≤ d.toNat)
+    (hfit : a0.toNat + 2 * d.toNat < M) : tripleZero128_64 hi lo a0 d = 0 :=
+  ite_one_zero_of_ne_one (fun h1 => mask_no_ap3 hw hd hfit
+    ((m7_tripleZero128_64_iff_monoAP3 hi lo a0 d (Nat.lt_of_lt_of_le hfit hM)).1 h1))
+
+/-- **M6 on checked colourings (colour `1`).** Under the same hypothesis the run kernel returns `0`
+    on every `r`-term progression that stays inside `{1..M}` (`rr` is the word holding `r`). -/
+theorem m7_monoOneRun128_64_zero_on_checked_mask (hi lo : UInt64) {r M : Nat} (hr : 2 ≤ r)
+    (hM : M ≤ 128) (hw : avoidsVdWMask r M (mask128Nat hi lo) = true) (a0 d rr : UInt64)
+    (hd : 1 ≤ d.toNat) (hrr : rr.toNat = r) (hfit : a0.toNat + (r - 1) * d.toNat < M) :
+    monoOneRun128_64 hi lo a0 d rr = 0 := by
+  subst hrr
+  have hfit128 : a0.toNat + (rr.toNat - 1) * d.toNat < 128 := Nat.lt_of_lt_of_le hfit hM
+  have hk : rr.toNat - 1 ≤ (rr.toNat - 1) * d.toNat := by
+    have h := Nat.mul_le_mul_left (rr.toNat - 1) hd
+    rw [Nat.mul_one] at h; exact h
+  have hk128 : rr.toNat - 1 < 128 :=
+    Nat.lt_of_le_of_lt (Nat.le_trans hk (Nat.le_add_left _ _)) hfit128
+  have hr128 : rr.toNat ≤ 128 :=
+    refill (Nat.le_trans (Nat.le_succ 1) hr) ▸ Nat.succ_le_of_lt hk128
+  cases (monoOneRun128_64_spec hi lo a0 d rr hfit128).1 with
+  | inl h0 => exact h0
+  | inr h1 =>
+    exact False.elim (mask_no_apr hr hw hd hfit
+      ((m7_monoOneRun128_64_iff_monoAP hi lo a0 d rr hr128 hfit128).1 h1))
+
+private theorem lower_witness_words :
+    mask128Nat 0 0x00000fdbe77e5ebf = 17437156073151 ∧
+    mask128Nat 0 0x016f5eef9f77af6f = 103405699718426479 ∧
+    mask128Nat 0x0000000000000fdf 0x7aebdf6fbd75efbf = 74957978590245075414975 ∧
+    mask128Nat 0x00000000fef6f99f 0xdeff5fef3f33edff = 78907767064602055971192434175 := by decide
+
+/-- The four colourings behind `lower_bounds_W_3_7_to_10`, read as the two-limb words replayed by
+    the C99 certifier, are accepted by the checker. -/
+private theorem lower_witness_checks :
+    avoidsVdWMask 7 45 (mask128Nat 0 0x00000fdbe77e5ebf) = true ∧
+    avoidsVdWMask 8 57 (mask128Nat 0 0x016f5eef9f77af6f) = true ∧
+    avoidsVdWMask 9 76 (mask128Nat 0x0000000000000fdf 0x7aebdf6fbd75efbf) = true ∧
+    avoidsVdWMask 10 96 (mask128Nat 0x00000000fef6f99f 0xdeff5fef3f33edff) = true := by
+  have ⟨h13, c96⟩ := splitBoth cert_lower_7_to_10
+  have ⟨h12, c76⟩ := splitBoth h13
+  have ⟨c45, c57⟩ := splitBoth h12
+  have ⟨w45, w57, w76, w96⟩ := lower_witness_words
+  exact ⟨w45 ▸ c45, w57 ▸ c57, w76 ▸ c76, w96 ▸ c96⟩
+
+/-- **M6 on the lower-bound witnesses (colour `0`).** On the four witness words of
+    `lower_bounds_W_3_7_to_10`, the unmodified 3-progression kernel returns `0` for every start `a0`
+    and every step `d ≥ 1` whose progression stays inside the coloured range. -/
+theorem m7_tripleZero128_64_zero_on_lower_bound_witnesses (a0 d : UInt64) (hd : 1 ≤ d.toNat) :
+    (a0.toNat + 2 * d.toNat < 45 → tripleZero128_64 0 0x00000fdbe77e5ebf a0 d = 0) ∧
+    (a0.toNat + 2 * d.toNat < 57 → tripleZero128_64 0 0x016f5eef9f77af6f a0 d = 0) ∧
+    (a0.toNat + 2 * d.toNat < 76 →
+      tripleZero128_64 0x0000000000000fdf 0x7aebdf6fbd75efbf a0 d = 0) ∧
+    (a0.toNat + 2 * d.toNat < 96 →
+      tripleZero128_64 0x00000000fef6f99f 0xdeff5fef3f33edff a0 d = 0) :=
+  have ⟨c45, c57, c76, c96⟩ := lower_witness_checks
+  ⟨m7_tripleZero128_64_zero_on_checked_mask _ _ (by decide) c45 a0 d hd,
+   m7_tripleZero128_64_zero_on_checked_mask _ _ (by decide) c57 a0 d hd,
+   m7_tripleZero128_64_zero_on_checked_mask _ _ (by decide) c76 a0 d hd,
+   m7_tripleZero128_64_zero_on_checked_mask _ _ (by decide) c96 a0 d hd⟩
+
+/-- **M6 on the lower-bound witnesses (colour `1`).** On the same four witness words, the
+    unmodified run kernel returns `0` for every in-range progression of length `7`, `8`, `9`, `10`
+    respectively. -/
+theorem m7_monoOneRun128_64_zero_on_lower_bound_witnesses (a0 d : UInt64) (hd : 1 ≤ d.toNat) :
+    (a0.toNat + 6 * d.toNat < 45 → monoOneRun128_64 0 0x00000fdbe77e5ebf a0 d 7 = 0) ∧
+    (a0.toNat + 7 * d.toNat < 57 → monoOneRun128_64 0 0x016f5eef9f77af6f a0 d 8 = 0) ∧
+    (a0.toNat + 8 * d.toNat < 76 →
+      monoOneRun128_64 0x0000000000000fdf 0x7aebdf6fbd75efbf a0 d 9 = 0) ∧
+    (a0.toNat + 9 * d.toNat < 96 →
+      monoOneRun128_64 0x00000000fef6f99f 0xdeff5fef3f33edff a0 d 10 = 0) :=
+  have ⟨c45, c57, c76, c96⟩ := lower_witness_checks
+  ⟨m7_monoOneRun128_64_zero_on_checked_mask _ _ (by decide) (by decide) c45 a0 d 7 hd (by decide),
+   m7_monoOneRun128_64_zero_on_checked_mask _ _ (by decide) (by decide) c57 a0 d 8 hd (by decide),
+   m7_monoOneRun128_64_zero_on_checked_mask _ _ (by decide) (by decide) c76 a0 d 9 hd (by decide),
+   m7_monoOneRun128_64_zero_on_checked_mask _ _ (by decide) (by decide) c96 a0 d 10 hd (by decide)⟩
+
+end Crystal.Green14Bounds

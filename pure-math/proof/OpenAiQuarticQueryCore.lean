@@ -9,10 +9,12 @@ Copyright (c) 2026 Natsuki Yamaguchi | https://copull.ai
 Repository & Zero-Axiom Lean 4.36.0 Proofs: https://github.com/copull-ai/proofs
 No license or right, express, implied, or by estoppel, is granted under any patent or pending patent application.
 
-# Quartic Randomized-vs-Quantum Query Separation Core (Zero-Axiom Lean 4.36.0 + Unboxed C99 Kernels)
+# Quartic Randomized-vs-Quantum Query Separation: Discrete Lemma Core (Zero-Axiom Lean 4.36.0 + Unboxed C99 Kernels)
 
-Clean-room, zero-import, zero-axiom Lean 4.36.0 formalization of the discrete, algebraic,
-combinatorial, and exact finite-Markov-tree core of Family 284 (Sections 2, 3.2, 4.1, 4.2, and 6.3):
+Clean-room, zero-import, zero-axiom Lean 4.36.0 formalization of discrete, algebraic,
+combinatorial, and exact finite-Markov-tree lemmas used in the argument of Family 284
+(Sections 2, 3.2, 4.1, 4.2, and 6.3), together with one self-contained query-complexity theorem
+(Pillar 6):
 1. **M1 Polymorphic Complementary Tournament Drift** (`CommSemiringOps`, `m1_polymorphic_tournament_drift`).
 2. **Pillar 1 — Outward-Pointer Unique Winner, Topological Circuit Soundness, Integer Walsh–Hadamard Forrelation**:
    `winner_unique`, `nonunique_without_pointers`, `transcript_soundness_iff`, `forrelation_promise_disjoint`,
@@ -28,11 +30,21 @@ combinatorial, and exact finite-Markov-tree core of Family 284 (Sections 2, 3.2,
    `forrelationBothCheck64_always_false`, `m7_forrelation_wht_check64_sound`,
    `classicalMarginCheck64_always_true`, `driftIdentity4Check64_always_true`,
    `m7_markov_decay_horizon64_sound`.
+7. **Pillar 6 — Exact Decision-Tree Cost of Unique Search (Classical Linear Query Lower Bound)**:
+   `search_tree_correct_weight_le`, `search_bellmanVal_eq`, `search_two_thirds_iff`,
+   `search_randomized_query_lower_bound` (a bounded-error randomized decision tree for `n`-bit
+   unique search makes at least `n / 3` queries).
 
 ## Honest Scope Boundary
-Continuous Hilbert-space quantum amplitude amplification (Lemma 3.1), real-simplex Yao minimax,
-the imported Bansal–Sinha analytic lower bound on `R(P_{k,m})` (Lemma 2.1(1)), and real-valued
-spectral operator-norm inequalities (Lemmas 6.1–6.2) lie outside this discrete zero-axiom scope.
+This file is a lemma core, not a formalization of the separation theorem: it defines neither the
+separating function nor the complexity measures `R(f)` and `Q(f)`, and it does not state the
+quartic separation. Continuous Hilbert-space quantum amplitude amplification (Lemma 3.1),
+real-simplex Yao minimax, the imported Bansal–Sinha analytic lower bound on `R(P_{k,m})`
+(Lemma 2.1(1)), and real-valued spectral operator-norm inequalities (Lemmas 6.1–6.2) lie outside
+this discrete zero-axiom scope. The `UInt64` kernels of Pillar 5 are checkers: their soundness
+theorems assume that the word inputs equal the mathematical quantities without overflow.
+Pillar 6 is the textbook classical lower bound for search, proved here end to end with the
+decision-tree machinery of Pillar 3; the matching quantum upper bound is not formalized.
 -/
 
 namespace OpenAiQuarticQuery
@@ -1643,5 +1655,285 @@ theorem m7_markov_decay_horizon64_sound
     fun (hlt : (w064 * den64).toNat < (scalePow2Word64 pow2T64 num64).toNat) =>
       Nat.not_le_of_gt (by rw [u64_mul_chain rfl rfl hCap, hW0, hDen, hExact] at hlt; exact hlt) hm4
   exact ite_eq_right hNotLt
+
+/-! ## 8. Pillar 6: Exact Decision-Tree Cost of Unique Search (Classical Linear Query Lower Bound) -/
+
+theorem sumRange_add_fn : (n : Nat) → (f g : Nat → Nat) →
+    sumRange n (fun i => f i + g i) = sumRange n f + sumRange n g
+  | 0, _, _ => rfl
+  | n + 1, f, g => (congrArg (· + (f n + g n)) (sumRange_add_fn n f g)).trans
+      (Nat.add_add_add_comm (sumRange n f) (sumRange n g) (f n) (g n))
+
+theorem sumRange_mono : (n : Nat) → {f g : Nat → Nat} →
+    (∀ i, i < n → f i ≤ g i) → sumRange n f ≤ sumRange n g
+  | 0, _, _, _ => Nat.le_refl 0
+  | n + 1, _, _, h =>
+    Nat.add_le_add (sumRange_mono n fun i hi => h i (Nat.lt_succ_of_lt hi)) (h n (Nat.lt_succ_self n))
+
+theorem sumRange_swap : (m n : Nat) → (f : Nat → Nat → Nat) →
+    sumRange m (fun i => sumRange n (fun j => f i j)) =
+    sumRange n (fun j => sumRange m (fun i => f i j))
+  | 0, n, _ => ((sumRange_const 0 n).trans (Nat.mul_zero n)).symm
+  | m + 1, n, f => (congrArg (· + sumRange n (fun j => f m j)) (sumRange_swap m n f)).trans
+      (sumRange_add_fn n (fun j => sumRange m (fun i => f i j)) (fun j => f m j)).symm
+
+/-- Bit `q` of input `u`: inputs `u < n` are the one-hot strings `e_u`, input `u = n` is the
+    all-zero string. -/
+def searchBit (u q : Nat) : Bool := natEq u q
+
+/-- `OR` of the input: `true` exactly on the one-hot strings `u ≠ n`. -/
+def searchTgt (n u : Nat) : Bool := boolNot (natEq u n)
+
+/-- Hard distribution: weight `n` on the all-zero string and weight `1` on each one-hot string. -/
+def searchW (n u : Nat) : Nat := condVal (natEq u n) n 1
+
+def hotCount (n : Nat) (m : Nat → Bool) : Nat := sumRange n (fun u => condVal (m u) 1 0)
+
+def zeroWeight (n : Nat) (m : Nat → Bool) : Nat := condVal (m n) n 0
+
+theorem searchLeafTrue (n : Nat) (m : Nat → Bool) :
+    maskWeight (n + 1) (searchW n) (maskAnd m (fun u => boolEq (searchTgt n u) true)) = hotCount n m := by
+  dsimp only [maskWeight, sumRange]
+  refine (congr2 Nat.add (sumRange_congr n fun u hu => ?_) ?_).trans (Nat.add_zero (hotCount n m))
+  · dsimp only [maskAnd, searchTgt, searchW]
+    rw [natEq_false_of_ne (Nat.ne_of_lt hu)]
+    cases m u <;> rfl
+  · dsimp only [maskAnd, searchTgt]
+    rw [natEq_refl n]
+    cases m n <;> rfl
+
+theorem searchLeafFalse (n : Nat) (m : Nat → Bool) :
+    maskWeight (n + 1) (searchW n) (maskAnd m (fun u => boolEq (searchTgt n u) false)) = zeroWeight n m := by
+  dsimp only [maskWeight, sumRange]
+  refine (congr2 Nat.add ((sumRange_congr n fun u hu => ?_).trans
+    ((sumRange_const 0 n).trans (Nat.mul_zero n))) ?_).trans (Nat.zero_add (zeroWeight n m))
+  · dsimp only [maskAnd, searchTgt]
+    rw [natEq_false_of_ne (Nat.ne_of_lt hu)]
+    cases m u <;> rfl
+  · dsimp only [maskAnd, searchTgt, searchW, zeroWeight]
+    rw [natEq_refl n]
+    cases m n <;> rfl
+
+theorem zeroWeight_branch0 {n q : Nat} (hq : q < n) (m : Nat → Bool) :
+    zeroWeight n (maskAnd m (fun u => boolNot (searchBit u q))) = zeroWeight n m := by
+  dsimp only [zeroWeight, maskAnd, searchBit]
+  rw [natEq_false_of_ne (Nat.ne_of_gt hq)]
+  cases m n <;> rfl
+
+theorem zeroWeight_branch1 {n q : Nat} (hq : q < n) (m : Nat → Bool) :
+    zeroWeight n (maskAnd m (fun u => searchBit u q)) = 0 := by
+  dsimp only [zeroWeight, maskAnd, searchBit]
+  rw [natEq_false_of_ne (Nat.ne_of_gt hq)]
+  cases m n <;> rfl
+
+theorem hotCount_split (n q : Nat) (m : Nat → Bool) :
+    hotCount n (maskAnd m (fun u => boolNot (searchBit u q))) +
+    hotCount n (maskAnd m (fun u => searchBit u q)) = hotCount n m :=
+  (sumRange_add_fn n _ _).symm.trans (sumRange_congr n fun u _ => by
+    dsimp only [maskAnd]
+    cases m u <;> cases searchBit u q <;> rfl)
+
+theorem hotCount_branch1 {n q : Nat} (hq : q < n) (m : Nat → Bool) :
+    hotCount n (maskAnd m (fun u => searchBit u q)) = condVal (m q) 1 0 := by
+  have h1 : hotCount n (maskAnd m (fun u => searchBit u q)) =
+      sumRange n (fun u => condVal (natEq u q) (condVal (m u) 1 0) 0) :=
+    sumRange_congr n fun u _ => by
+      dsimp only [maskAnd, searchBit]
+      cases m u <;> cases natEq u q <;> rfl
+  have h2 : sumRangeR natSemiring n (fun u => condVal (natEq u q) (condVal (m u) 1 0) 0) =
+      condVal (m q) 1 0 :=
+    sumRangeR_single_diag natSemiring n (fun u => condVal (m u) 1 0) q hq
+  exact h1.trans ((sumRangeR_nat_eq n _).symm.trans h2)
+
+theorem condVal_le_one (b : Bool) : condVal b 1 0 ≤ 1 := by
+  cases b
+  · exact Nat.zero_le 1
+  · exact Nat.le_refl 1
+
+/-- Invariant of every decision tree with at most `b` queries on a sub-population `m`:
+    the correct weight is at most the total weight, and it is either at most the number of
+    one-hot strings left, or at most the all-zero weight plus the number of queries. -/
+theorem search_tree_invariant (n : Nat) : (b : Nat) → (t : SingleTree) → (m : Nat → Bool) →
+    SingleWithin n b t →
+    singleCorrectWeight (n + 1) (searchW n) searchBit (searchTgt n) m t ≤ hotCount n m + zeroWeight n m ∧
+    (singleCorrectWeight (n + 1) (searchW n) searchBit (searchTgt n) m t ≤ hotCount n m ∨
+     singleCorrectWeight (n + 1) (searchW n) searchBit (searchTgt n) m t ≤ zeroWeight n m + b)
+  | b, SingleTree.leaf g, m, _ => by
+    cases g with
+    | false =>
+      have h : singleCorrectWeight (n + 1) (searchW n) searchBit (searchTgt n) m (SingleTree.leaf false) =
+          zeroWeight n m := searchLeafFalse n m
+      rw [h]
+      exact ⟨Nat.le_add_left _ _, Or.inr (Nat.le_add_right _ _)⟩
+    | true =>
+      have h : singleCorrectWeight (n + 1) (searchW n) searchBit (searchTgt n) m (SingleTree.leaf true) =
+          hotCount n m := searchLeafTrue n m
+      rw [h]
+      exact ⟨Nat.le_add_right _ _, Or.inl (Nat.le_refl _)⟩
+  | 0, SingleTree.query _ _ _, _, h => False.elim h
+  | b + 1, SingleTree.query q t0 t1, m, ⟨hq, h0, h1⟩ => by
+    have i0 := search_tree_invariant n b t0 (maskAnd m (fun u => boolNot (searchBit u q))) h0
+    have i1 := search_tree_invariant n b t1 (maskAnd m (fun u => searchBit u q)) h1
+    rw [zeroWeight_branch0 hq m] at i0
+    rw [zeroWeight_branch1 hq m] at i1
+    have hsplit := hotCount_split n q m
+    have hH1 : hotCount n (maskAnd m (fun u => searchBit u q)) ≤ 1 :=
+      (hotCount_branch1 hq m).symm ▸ condVal_le_one (m q)
+    refine ⟨?_, ?_⟩
+    · exact Nat.le_trans (Nat.add_le_add i0.1 i1.1)
+        (Nat.le_of_eq ((Nat.add_right_comm _ _ _).trans (congrArg (· + zeroWeight n m) hsplit)))
+    · cases i0.2 with
+      | inl hA => exact Or.inl (hsplit ▸ Nat.add_le_add hA i1.1)
+      | inr hB => exact Or.inr (Nat.le_trans (Nat.add_le_add hB i1.1) (Nat.add_le_add_left hH1 _))
+
+theorem hotCount_full (n : Nat) : hotCount n (fun _ => true) = n :=
+  (sumRange_const 1 n).trans (Nat.mul_one n)
+
+/-- **Distributional decision-tree bound for unique search.** Under the hard distribution
+    (weight `n` on the all-zero string, weight `1` on each of the `n` one-hot strings), every
+    decision tree with at most `L` queries is correct on weight at most `n + L` out of `2 n`. -/
+theorem search_tree_correct_weight_le (n L : Nat) (t : SingleTree) (ht : SingleWithin n L t) :
+    singleCorrectWeight (n + 1) (searchW n) searchBit (searchTgt n) (fun _ => true) t ≤ n + L := by
+  have h := (search_tree_invariant n L t (fun _ => true) ht).2
+  rw [hotCount_full] at h
+  cases h with
+  | inl hA => exact Nat.le_trans hA (Nat.le_add_right n L)
+  | inr hB => exact hB
+
+/-- Query positions `k - 1, ..., 0` in turn; answer `true` at the first hit and `false` otherwise. -/
+def searchChain : Nat → SingleTree
+  | 0 => SingleTree.leaf false
+  | k + 1 => SingleTree.query k (searchChain k) (SingleTree.leaf true)
+
+theorem singleWithin_leaf (numQ b : Nat) (g : Bool) : SingleWithin numQ b (SingleTree.leaf g) := by
+  cases b <;> exact True.intro
+
+theorem searchChain_within (n : Nat) : (k : Nat) → k ≤ n → SingleWithin n k (searchChain k)
+  | 0, _ => True.intro
+  | k + 1, h => ⟨h, searchChain_within n k (Nat.le_of_succ_le h), singleWithin_leaf n k true⟩
+
+theorem maskAnd_true {m c : Nat → Bool} {u : Nat} (h1 : m u = true) (h2 : c u = true) :
+    maskAnd m c u = true := by
+  unfold maskAnd
+  rw [h1]
+  exact h2
+
+theorem searchChain_weight (n : Nat) : (k : Nat) → k ≤ n → (m : Nat → Bool) → m n = true →
+    (∀ u, u < k → m u = true) →
+    singleCorrectWeight (n + 1) (searchW n) searchBit (searchTgt n) m (searchChain k) = n + k
+  | 0, _, m, hn, _ => by
+    have h : singleCorrectWeight (n + 1) (searchW n) searchBit (searchTgt n) m (searchChain 0) =
+        zeroWeight n m := searchLeafFalse n m
+    exact h.trans (congrArg (fun b => condVal b n 0) hn)
+  | k + 1, hk, m, hn, hall => by
+    have hq : k < n := hk
+    have ih := searchChain_weight n k (Nat.le_of_succ_le hk)
+      (maskAnd m (fun u => boolNot (searchBit u k)))
+      (maskAnd_true hn (congrArg boolNot (natEq_false_of_ne (Nat.ne_of_gt hq))))
+      (fun u hu => maskAnd_true (hall u (Nat.lt_succ_of_lt hu))
+        (congrArg boolNot (natEq_false_of_ne (Nat.ne_of_lt hu))))
+    have h1 : singleCorrectWeight (n + 1) (searchW n) searchBit (searchTgt n)
+        (maskAnd m (fun u => searchBit u k)) (SingleTree.leaf true) = 1 :=
+      ((searchLeafTrue n (maskAnd m (fun u => searchBit u k))).trans (hotCount_branch1 hq m)).trans
+        (congrArg (fun b => condVal b 1 0) (hall k (Nat.lt_succ_self k)))
+    show _ = (n + k) + 1
+    exact congr2 Nat.add ih h1
+
+theorem search_bellmanVal_le (n L : Nat) :
+    bellmanVal (n + 1) n (searchW n) searchBit (searchTgt n) L (fun _ => true) ≤ n + L :=
+  (bellmanVal_iff_single_bound (n + 1) n L (n + L) (searchW n) searchBit (searchTgt n) (fun _ => true)).1
+    (fun t ht => search_tree_correct_weight_le n L t ht)
+
+/-- **Exact optimal value (sharpness).** With `L ≤ n` queries the best decision tree is correct on
+    weight exactly `n + L`: the bound of `search_tree_correct_weight_le` is attained by `searchChain L`. -/
+theorem search_bellmanVal_eq (n L : Nat) (hL : L ≤ n) :
+    bellmanVal (n + 1) n (searchW n) searchBit (searchTgt n) L (fun _ => true) = n + L :=
+  Nat.le_antisymm (search_bellmanVal_le n L)
+    (searchChain_weight n L hL (fun _ => true) rfl (fun _ _ => rfl) ▸
+      singleCorrectWeight_le_bellman (n + 1) n (searchW n) searchBit (searchTgt n) L (searchChain L)
+        (fun _ => true) (searchChain_within n L hL))
+
+theorem two_thirds_arith (n L : Nat) : 2 * (n + n) ≤ 3 * (n + L) ↔ n ≤ 3 * L := by
+  have e1 : 2 * (n + n) = (n + n + n) + n := (Nat.two_mul (n + n)).trans (Nat.add_assoc (n + n) n n).symm
+  have e2 : 3 * (n + L) = (n + n + n) + 3 * L := by
+    rw [Nat.mul_add, Nat.succ_mul 2 n, Nat.two_mul]
+  rw [e1, e2]
+  exact ⟨fun h => natLeOfAddLeAddLeft (n + n + n) n (3 * L) h, fun h => Nat.add_le_add_left h (n + n + n)⟩
+
+/-- **Two-thirds threshold (necessary and sufficient).** For `L ≤ n`, some decision tree with `L`
+    queries is correct on at least `2/3` of the total weight `2 n` exactly when `n ≤ 3 L`. -/
+theorem search_two_thirds_iff (n L : Nat) (hL : L ≤ n) :
+    2 * (n + n) ≤ 3 * bellmanVal (n + 1) n (searchW n) searchBit (searchTgt n) L (fun _ => true) ↔
+    n ≤ 3 * L := by
+  rw [search_bellmanVal_eq n L hL]
+  exact two_thirds_arith n L
+
+/-- The answer of a decision tree on input `u`. -/
+def singleRun (qb : Nat → Nat → Bool) (u : Nat) : SingleTree → Bool
+  | SingleTree.leaf g => g
+  | SingleTree.query q t0 t1 => condVal (qb u q) (singleRun qb u t1) (singleRun qb u t0)
+
+theorem boolWeight_eq (c : Bool) (x : Nat) :
+    (match c with | false => 0 | true => x) = x * condVal c 1 0 := by
+  cases c
+  · rfl
+  · exact (Nat.mul_one x).symm
+
+/-- The correct weight of a tree is the weight of the inputs on which its answer is correct. -/
+theorem singleCorrectWeight_eq_run (dom : Nat) (w : Nat → Nat) (qb : Nat → Nat → Bool)
+    (tgt : Nat → Bool) : (t : SingleTree) → (mask : Nat → Bool) →
+    singleCorrectWeight dom w qb tgt mask t =
+    maskWeight dom w (maskAnd mask (fun u => boolEq (tgt u) (singleRun qb u t)))
+  | SingleTree.leaf _, _ => rfl
+  | SingleTree.query q t0 t1, mask =>
+    (congr2 Nat.add
+      (singleCorrectWeight_eq_run dom w qb tgt t0 (maskAnd mask (fun u => boolNot (qb u q))))
+      (singleCorrectWeight_eq_run dom w qb tgt t1 (maskAnd mask (fun u => qb u q)))).trans
+    ((sumRange_add_fn dom _ _).symm.trans (sumRange_congr dom fun u _ => by
+      dsimp only [maskAnd, boolNot, singleRun, condVal]
+      cases mask u <;> cases qb u q <;> first | rfl | exact Nat.zero_add _))
+
+/-- Averaging identity behind the easy direction of Yao's principle: the total correct weight of
+    `k` trees equals the weighted number of (tree, input) pairs answered correctly. -/
+theorem mixture_correct_weight (dom : Nat) (w : Nat → Nat) (qb : Nat → Nat → Bool)
+    (tgt : Nat → Bool) (k : Nat) (ts : Nat → SingleTree) :
+    sumRange k (fun i => singleCorrectWeight dom w qb tgt (fun _ => true) (ts i)) =
+    sumRange dom (fun u => w u *
+      sumRange k (fun i => condVal (boolEq (tgt u) (singleRun qb u (ts i))) 1 0)) :=
+  (sumRange_congr k fun i _ =>
+    (singleCorrectWeight_eq_run dom w qb tgt (ts i) (fun _ => true)).trans
+      (sumRange_congr dom fun u _ =>
+        boolWeight_eq (boolEq (tgt u) (singleRun qb u (ts i))) (w u))).trans
+  ((sumRange_swap k dom _).trans (sumRange_congr dom fun u _ => (sumRange_mul_left (w u) k _).symm))
+
+theorem searchW_total (n : Nat) : sumRange (n + 1) (searchW n) = n + n :=
+  congr2 Nat.add
+    ((sumRange_congr n fun _ hu =>
+        congrArg (fun b => condVal b n 1) (natEq_false_of_ne (Nat.ne_of_lt hu))).trans
+      ((sumRange_const 1 n).trans (Nat.mul_one n)))
+    (congrArg (fun b => condVal b n 1) (natEq_refl n))
+
+/-- **Randomized query lower bound for unique search (classical side of the Grover separation).**
+    Let a randomized algorithm be a uniform mixture of `k` deterministic decision trees (repetition
+    allowed), each with at most `L` queries to an `n`-bit input promised to be all-zero or one-hot.
+    If on every such input at least `2/3` of the trees decide `OR` correctly, then `n ≤ 3 L`. -/
+theorem search_randomized_query_lower_bound (n L k : Nat) (hk : 0 < k) (ts : Nat → SingleTree)
+    (hdepth : ∀ i, i < k → SingleWithin n L (ts i))
+    (hcorrect : ∀ u, u < n + 1 →
+      2 * k ≤ 3 * sumRange k (fun i => condVal (boolEq (searchTgt n u) (singleRun searchBit u (ts i))) 1 0)) :
+    n ≤ 3 * L := by
+  have hup : sumRange k (fun i =>
+      singleCorrectWeight (n + 1) (searchW n) searchBit (searchTgt n) (fun _ => true) (ts i)) ≤ k * (n + L) :=
+    Nat.le_trans (sumRange_mono k fun i hi => search_tree_correct_weight_le n L (ts i) (hdepth i hi))
+      (Nat.le_of_eq (sumRange_const (n + L) k))
+  have hlow : (2 * k) * (n + n) ≤ 3 * sumRange k (fun i =>
+      singleCorrectWeight (n + 1) (searchW n) searchBit (searchTgt n) (fun _ => true) (ts i)) := by
+    rw [mixture_correct_weight, sumRange_mul_left 3, ← searchW_total n, sumRange_mul_left (2 * k)]
+    exact sumRange_mono (n + 1) fun u hu => by
+      rw [Nat.mul_comm (2 * k) (searchW n u), ← mulLeftComm (searchW n u) 3]
+      exact Nat.mul_le_mul_left (searchW n u) (hcorrect u hu)
+  have h := Nat.le_trans hlow (Nat.mul_le_mul_left 3 hup)
+  rw [Nat.mul_comm 2 k, natMulAssoc k 2 (n + n), mulLeftComm 3 k (n + L)] at h
+  exact (two_thirds_arith n L).1 (Nat.le_of_mul_le_mul_left h hk)
 
 end OpenAiQuarticQuery

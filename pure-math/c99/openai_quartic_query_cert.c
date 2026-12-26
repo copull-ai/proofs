@@ -7,6 +7,13 @@
  * Motivated by public problem statement in openai/math (Apache-2.0), Family 284:
  *   "The optimal quartic separation between randomized and quantum queries"
  *   (unformalized in openai/math as of commit 25d68c07).
+ * The Lean file is a discrete lemma core: it does not define the separating function or the
+ * measures R(f), Q(f) and does not state the separation theorem; this certifier replays its
+ * lemmas on finite instances.
+ *
+ * Language level: ISO C99 only (standard headers, no POSIX). The embedded Lean-generated
+ * kernel slice is freestanding: it includes only <limits.h>, <stdbool.h>, <stddef.h>,
+ * <stdint.h> and makes no library call.
  *
  * Independently certifies (strict pure-integer ISO C99, zero floats, zero external deps):
  *   1. Outward-pointer unique-winner invariant & fan-in-2 topological circuit transcript check
@@ -22,6 +29,9 @@
  *      hypercube-edge support for all j = 1..8 (up to 256x256, Lemma 6.3)
  *   6. Direct execution of all four unmodified Lean 4.36.0 (`lean -c`) unboxed uint64_t M5 scalar kernels
  *      (`driftIdentity4Check64`, `forrelationBothCheck64`, `classicalMarginCheck64`, `verifyMarkovDecayHorizon64`).
+ *   7. Exact decision-tree cost of unique search (Pillar 6, `search_bellmanVal_eq`,
+ *      `search_two_thirds_iff`): for n = 1..10 the Bellman optimum with L queries under the hard
+ *      distribution equals n + min(L, n), and reaches 2/3 of the total weight 2n exactly when n <= 3L.
  *
  * Build:
  *   cc -std=c99 -pedantic-errors -Wall -Wextra -Werror -O3 \
@@ -120,6 +130,12 @@ static int q64_le(Q64 x, Q64 y) {
 
 /* ==================== Unmodified Lean 4.36.0 (`lean -c`) Unboxed uint64_t M5 Kernels ==================== */
 
+/* The slice below is byte-verbatim tool output. Its shim defines `static inline` primitives
+   that a given slice need not use; clang reports those under -Wunused-function. */
+#if defined(__clang__)
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-Wunused-function"
+#endif
 /* Lean 4.36.0 Unmodified Scalar Slice (lean -c verbatim function bodies) */
 #ifndef TRISM_SCALAR_SHIM_V2_H
 #define TRISM_SCALAR_SHIM_V2_H
@@ -465,6 +481,9 @@ return v___x_1073_;
 #undef TRISM_LOCAL_THRESHOLD
 #if defined(__GNUC__)
 #pragma GCC diagnostic pop
+#endif
+#if defined(__clang__)
+#pragma clang diagnostic pop
 #endif
 
 /* ==================== Pillar 1: Outward Pointers, Circuit Transcripts, Integer Forrelation ==================== */
@@ -932,8 +951,53 @@ static int certify_pillar4_huang_cubes(unsigned *max_dim_verified) {
     return 1;
 }
 
+/* ==================== Pillar 6: Exact Decision-Tree Cost of Unique Search ==================== */
+
+/* Inputs u < n are the one-hot strings e_u and input u = n is the all-zero string; query q reads
+ * bit q (answer 1 iff u == q); the target is OR (1 iff u != n); the hard distribution puts weight n
+ * on the all-zero string and weight 1 on each one-hot string.  The table below is the Bellman
+ * recursion of `bellmanVal` in the Lean file, computed over all 2^(n+1) sub-populations. */
+static int certify_pillar6_unique_search(unsigned *search_checks) {
+    static unsigned val[2][2048];
+    unsigned cnt = 0u;
+    for (unsigned n = 1u; n <= 10u; ++n) {
+        unsigned n_masks = 1u << (n + 1u);
+        unsigned full = n_masks - 1u;
+        unsigned *prev = val[0];
+        unsigned *cur = val[1];
+        for (unsigned mask = 0u; mask < n_masks; ++mask) {
+            unsigned hot = 0u, zero;
+            for (unsigned u = 0u; u < n; ++u) hot += (mask >> u) & 1u;
+            zero = ((mask >> n) & 1u) ? n : 0u;
+            prev[mask] = (hot > zero) ? hot : zero;
+        }
+        for (unsigned L = 0u; L <= n + 2u; ++L) {
+            unsigned expect = n + ((L < n) ? L : n);
+            if (L > 0u) {
+                unsigned *tmp;
+                for (unsigned mask = 0u; mask < n_masks; ++mask) {
+                    unsigned best = prev[mask];
+                    for (unsigned q = 0u; q < n; ++q) {
+                        unsigned bit = 1u << q;
+                        unsigned s = prev[mask & ~bit] + prev[mask & bit];
+                        if (s > best) best = s;
+                    }
+                    cur[mask] = best;
+                }
+                tmp = prev; prev = cur; cur = tmp;
+            }
+            if (prev[full] != expect) return 0;
+            if (L <= n && ((3u * prev[full] >= 4u * n) != (n <= 3u * L))) return 0;
+            cnt++;
+        }
+    }
+    *search_checks = cnt;
+    return 1;
+}
+
 int main(void) {
     unsigned forr_cases = 0u, drift_checks = 0u, tree_checks = 0u, dp_checks = 0u, max_dim = 0u;
+    unsigned search_checks = 0u;
 
     if (!certify_pillar1_pointers_and_circuits()) {
         fprintf(stderr, "FAIL: Pillar 1 (outward pointers / topological circuits)\n");
@@ -955,6 +1019,10 @@ int main(void) {
         fprintf(stderr, "FAIL: Pillar 4 (Huang signed-cube identity Lemma 6.3)\n");
         return 1;
     }
+    if (!certify_pillar6_unique_search(&search_checks)) {
+        fprintf(stderr, "FAIL: Pillar 6 (exact decision-tree cost of unique search)\n");
+        return 1;
+    }
 
     printf("{\n");
     printf("  \"certifier\": \"openai_quartic_query_cert\",\n");
@@ -964,7 +1032,8 @@ int main(void) {
     printf("  \"pillar2_drift_kernel_checks\": %u,\n", drift_checks);
     printf("  \"pillar2_exact_markov_tree_depths\": %u,\n", tree_checks);
     printf("  \"pillar3_adaptive_dp_and_margin_checks\": %u,\n", dp_checks);
-    printf("  \"pillar4_huang_max_dim\": %u\n", max_dim);
+    printf("  \"pillar4_huang_max_dim\": %u,\n", max_dim);
+    printf("  \"pillar6_unique_search_checks\": %u\n", search_checks);
     printf("}\n");
     return 0;
 }

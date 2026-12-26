@@ -17,9 +17,14 @@ arc-disjoint directed Hamiltonian cycles if and only if `3 ≤ m`:
   - odd `m = 2k + 1 ≥ 3`: explicit layer-fiber odometer construction,
   - even `m = 2k ≥ 4`: explicit low-layer odd-sign staircase + Kempe splice odometer construction,
   - division-free unboxed `UInt64` router kernel `torusStep64` with soundness for all `3 ≤ m < 2^20`.
+
+Status: the classification is a solved problem and earlier formal proofs of its three parts exist
+(see the repository README for references). This file is an independent zero-import, zero-axiom
+formalization that states the result with its own definitions (`IsDirectedHamiltonianCycle`,
+`HasThreeHamiltonianCycles`); no equivalence with other formal statements is proved here.
 -/
 
-namespace FormalConjectures.KnuthCycles
+namespace Crystal.KnuthCycles
 
 /-! ## 0. Zero-Axiom Natural-Number & Modular Arithmetic Micro-Library -/
 
@@ -6711,4 +6716,4 @@ theorem m7_torusStep64_full_cycle (m c : UInt64)
   rw [iterN_succ_right, ← hv_eq]
   exact hs
 
-end FormalConjectures.KnuthCycles
+end Crystal.KnuthCycles

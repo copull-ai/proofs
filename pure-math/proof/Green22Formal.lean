@@ -18,7 +18,7 @@ colour. We prove that forcing requires N at least 9 for every positive number
 of colours and that N = 9 already suffices with one colour.
 -/
 
-namespace FormalConjectures.Green22
+namespace Crystal.Green22.LowerNine
 
 abbrev Icc1 (N : Nat) : Type := { k : Nat // 1 ≤ k ∧ k ≤ N }
 
@@ -28,9 +28,9 @@ def HasMonochromaticSumProduct (N r : Nat) (coloring : Icc1 N → Fin r) : Prop 
     ∃ h_prod : 1 ≤ x * y ∧ x * y ≤ N,
       coloring ⟨x + y, h_sum⟩ = coloring ⟨x * y, h_prod⟩
 
-end FormalConjectures.Green22
+end Crystal.Green22.LowerNine
 
-namespace FormalConjectures.Green22
+namespace Crystal.Green22.LowerNine
 
 /-- Constructive proof of `Green22.green_22.variants.lower_nine`:
     since `r ≠ 0`, the constant `0` colouring exists, and any witness `x, y ≥ 3`
@@ -54,4 +54,4 @@ theorem green_22_r1_sharp :
     fun u => Nat.le_antisymm (Nat.le_of_lt_succ u.isLt) (Nat.zero_le _)
   exact Fin.eq_of_val_eq ((unique _).trans (unique _).symm)
 
-end FormalConjectures.Green22
+end Crystal.Green22.LowerNine

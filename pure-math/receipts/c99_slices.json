@@ -1,0 +1,434 @@
+{
+  "basis": "Record of the Lean-generated kernel slices embedded in the C99 certifiers. `generated_c_sha256` is the digest of the output of `lean --root=pure-math/proof -o X.olean -c X.c pure-math/proof/X.lean`, run from the repository root with Lean 4.36.0 and default options, for the identified source; the module name fixed by `--root` enters the generated names of private functions. `embedded_sha256` covers the embedded region of the certifier, from its marker line through the `#endif` after `#pragma GCC diagnostic pop`, each line terminated by a newline. `definitions` function definitions (`definition_lines` lines) of that region are line-for-line identical to the generated C apart from the linkage macro; `scripts/slice_verbatim.c` re-checks this. The prolog of the region replaces the Lean runtime header by freestanding fixed-width primitives; `word_operations` lists the ones the kernels call. `isa_probe` is a recorded measurement made with a cross-toolchain that is not part of this repository: the region was compiled with `-std=c99 -ffreestanding -fno-builtin -Os -Wall -Wextra -Werror` for x86_64, AVR8 (ATmega328P), ARM Cortex-M0, ARM Cortex-M4 and RISC-V RV32IM, linked without a C library (the compiler's own integer helpers only), and every kernel was run on `vectors_per_kernel` fixed argument tuples natively (x86_64), in simavr (AVR8) and under QEMU user-mode emulation (the other three); the FNV-1a digest of the outputs was the same on all five targets. `text_bytes` is the code size (of the object file on x86_64, of the freestanding linked image including the compiler's integer helpers on the other targets) and `max_frame_bytes` the largest stack frame reported by the compiler (`-fstack-usage`). The probe is a portability smoke test and makes no statement about inputs outside the probe set.",
+  "lean": "4.36.0",
+  "schema": "copull-c99-slices/1",
+  "slices": [
+    {
+      "certifier": "c99/erdos834_hypergraph_cert.c",
+      "definition_lines": 342,
+      "definitions": 7,
+      "embedded_lines": 524,
+      "embedded_sha256": "2ef1500a410eac4b2178d486a5c32cbd2bd33cf24b34be80bbb2f018dbeda568",
+      "generated_c_bytes": 65523,
+      "generated_c_sha256": "d4e4713def6d8ac9c769dbc881c7ecfaf29bafb42268005a1810999e4edbd038",
+      "isa_probe": {
+        "digest_fnv1a32": "0x921530a5",
+        "targets": [
+          {
+            "isa": "x86_64",
+            "max_frame_bytes": 32,
+            "text_bytes": 975
+          },
+          {
+            "isa": "avr8",
+            "max_frame_bytes": 60,
+            "text_bytes": 3452
+          },
+          {
+            "isa": "cortex_m0",
+            "max_frame_bytes": 64,
+            "text_bytes": 968
+          },
+          {
+            "isa": "cortex_m4",
+            "max_frame_bytes": 56,
+            "text_bytes": 936
+          },
+          {
+            "isa": "rv32im",
+            "max_frame_bytes": 64,
+            "text_bytes": 1944
+          }
+        ],
+        "vectors_per_kernel": 8
+      },
+      "kernels": [
+        "l_CriticalTriples_disjoint9__64",
+        "l_CriticalTriples_properTwoEdge64",
+        "l_CriticalTriples_properThreeEdge64"
+      ],
+      "lean_source": "proof/E834.lean",
+      "lean_source_sha256": "0fe9e0e94ba66c88982a30e231087ebe006205a63e6eac9c3e773de740364ce4",
+      "word_operations": [
+        "lean_uint64_add",
+        "lean_uint64_dec_lt",
+        "lean_uint64_mul",
+        "lean_uint64_shift_left",
+        "lean_uint64_sub"
+      ]
+    },
+    {
+      "certifier": "c99/grassl_f6_mub_cert.c",
+      "definition_lines": 919,
+      "definitions": 16,
+      "embedded_lines": 1164,
+      "embedded_sha256": "b9d066e04fd507225a6021e79798ab28ae5e40666b86450aecd6b489e95868eb",
+      "generated_c_bytes": 956908,
+      "generated_c_sha256": "b895dbf966165f3300beecfa47f134e2599a7d08d262ef6efc7a119e35b88f58",
+      "isa_probe": {
+        "digest_fnv1a32": "0xc6c5a85f",
+        "targets": [
+          {
+            "isa": "x86_64",
+            "max_frame_bytes": 152,
+            "text_bytes": 9331
+          },
+          {
+            "isa": "avr8",
+            "max_frame_bytes": 204,
+            "text_bytes": 26868
+          },
+          {
+            "isa": "cortex_m0",
+            "max_frame_bytes": 144,
+            "text_bytes": 9416
+          },
+          {
+            "isa": "cortex_m4",
+            "max_frame_bytes": 200,
+            "text_bytes": 10560
+          },
+          {
+            "isa": "rv32im",
+            "max_frame_bytes": 160,
+            "text_bytes": 14368
+          }
+        ],
+        "vectors_per_kernel": 8
+      },
+      "kernels": [
+        "l_GrasslF6Mub_grasslInnerRe64",
+        "l_GrasslF6Mub_grasslInnerIm64",
+        "l_GrasslF6Mub_grasslIsOrth64",
+        "l_GrasslF6Mub_grasslIsUnbiased64"
+      ],
+      "lean_source": "proof/GrasslF6MubCore.lean",
+      "lean_source_sha256": "9a8ee234e1bd902372e5fbff80ff99342f32faefb82bfe0d58f9e4f8eff04a49",
+      "word_operations": [
+        "lean_uint64_add",
+        "lean_uint64_dec_le",
+        "lean_uint64_dec_lt",
+        "lean_uint64_mul",
+        "lean_uint64_shift_left",
+        "lean_uint64_sub"
+      ]
+    },
+    {
+      "certifier": "c99/green14_vdw_cert.c",
+      "definition_lines": 412,
+      "definitions": 12,
+      "embedded_lines": 629,
+      "embedded_sha256": "8af956624dcf88ff490456e1140e6e2f51bd9374b294b5c62e3607ad45b2d933",
+      "generated_c_bytes": 102782,
+      "generated_c_sha256": "05fbba53ffc9ccd11439d9ccee085ef605840bf723304a15bd1002596a5f4b7e",
+      "isa_probe": {
+        "digest_fnv1a32": "0xc9829424",
+        "targets": [
+          {
+            "isa": "x86_64",
+            "max_frame_bytes": 48,
+            "text_bytes": 1266
+          },
+          {
+            "isa": "avr8",
+            "max_frame_bytes": 92,
+            "text_bytes": 7398
+          },
+          {
+            "isa": "cortex_m0",
+            "max_frame_bytes": 56,
+            "text_bytes": 1348
+          },
+          {
+            "isa": "cortex_m4",
+            "max_frame_bytes": 96,
+            "text_bytes": 1310
+          },
+          {
+            "isa": "rv32im",
+            "max_frame_bytes": 80,
+            "text_bytes": 3092
+          }
+        ],
+        "vectors_per_kernel": 8
+      },
+      "kernels": [
+        "l_Crystal_Green14Bounds_bit128__64",
+        "l_Crystal_Green14Bounds_tripleZero128__64",
+        "l_Crystal_Green14Bounds_monoOneRun128__64"
+      ],
+      "lean_source": "proof/Green14Small.lean",
+      "lean_source_sha256": "200dd30216b0cbb0956e4b9b891390b4881799ec09d9b7a244a03d06ffe1e693",
+      "word_operations": [
+        "lean_uint64_add",
+        "lean_uint64_dec_lt",
+        "lean_uint64_mul",
+        "lean_uint64_shift_left",
+        "lean_uint64_sub"
+      ]
+    },
+    {
+      "certifier": "c99/green22_sumprod_cert.c",
+      "definition_lines": 324,
+      "definitions": 5,
+      "embedded_lines": 492,
+      "embedded_sha256": "f6f7e03778daa4b7513525e9666ef456ac8f1728426e5a218e99b3a7f2cdd330",
+      "generated_c_bytes": 18615,
+      "generated_c_sha256": "ce5b313e3fc612a862290fd709fd755e660c6c0d4da0e711daa0a6e5e205ae80",
+      "isa_probe": {
+        "digest_fnv1a32": "0x6c1412c4",
+        "targets": [
+          {
+            "isa": "x86_64",
+            "max_frame_bytes": 32,
+            "text_bytes": 777
+          },
+          {
+            "isa": "avr8",
+            "max_frame_bytes": 44,
+            "text_bytes": 2200
+          },
+          {
+            "isa": "cortex_m0",
+            "max_frame_bytes": 32,
+            "text_bytes": 668
+          },
+          {
+            "isa": "cortex_m4",
+            "max_frame_bytes": 40,
+            "text_bytes": 524
+          },
+          {
+            "isa": "rv32im",
+            "max_frame_bytes": 48,
+            "text_bytes": 1120
+          }
+        ],
+        "vectors_per_kernel": 8
+      },
+      "kernels": [
+        "l_Crystal_Green22_avoidsPair53__64",
+        "l_Crystal_Green22_forced54Cycle9__64"
+      ],
+      "lean_source": "proof/Green22Two.lean",
+      "lean_source_sha256": "113c97ec6381beb9de909feccd6440eff3d79161643fc91e9f166e12f113abc8",
+      "word_operations": [
+        "lean_uint64_add",
+        "lean_uint64_dec_lt",
+        "lean_uint64_mul",
+        "lean_uint64_shift_left",
+        "lean_uint64_sub"
+      ]
+    },
+    {
+      "certifier": "c99/green22_sumprod_cert.c",
+      "definition_lines": 384,
+      "definitions": 5,
+      "embedded_lines": 552,
+      "embedded_sha256": "e2897e7743f25a9af07688d5a227319d8c68242c0e13f1b84b9297e1862ee0fa",
+      "generated_c_bytes": 24586,
+      "generated_c_sha256": "744a2bb979203d0e2416d952454aa4c5e6cfb5c18f999873a997a36d02f2b6aa",
+      "isa_probe": {
+        "digest_fnv1a32": "0x75a104c5",
+        "targets": [
+          {
+            "isa": "x86_64",
+            "max_frame_bytes": 32,
+            "text_bytes": 687
+          },
+          {
+            "isa": "avr8",
+            "max_frame_bytes": 36,
+            "text_bytes": 1988
+          },
+          {
+            "isa": "cortex_m0",
+            "max_frame_bytes": 32,
+            "text_bytes": 640
+          },
+          {
+            "isa": "cortex_m4",
+            "max_frame_bytes": 32,
+            "text_bytes": 524
+          },
+          {
+            "isa": "rv32im",
+            "max_frame_bytes": 32,
+            "text_bytes": 1092
+          }
+        ],
+        "vectors_per_kernel": 8
+      },
+      "kernels": [
+        "l_Crystal_Green22_ThreeColours_decodeBase4Mod3__64",
+        "l_Crystal_Green22_ThreeColours_colour773__64",
+        "l_Crystal_Green22_ThreeColours_avoidsPair773__64"
+      ],
+      "lean_source": "proof/Green22Three.lean",
+      "lean_source_sha256": "e67d2fa20f7e267adc186f3eddf9cacdd017e3f82bc215185d985e77e0608f56",
+      "word_operations": [
+        "lean_uint64_add",
+        "lean_uint64_dec_lt",
+        "lean_uint64_mul",
+        "lean_uint64_shift_left",
+        "lean_uint64_sub"
+      ]
+    },
+    {
+      "certifier": "c99/knuth_torus_cert.c",
+      "definition_lines": 538,
+      "definitions": 9,
+      "embedded_lines": 734,
+      "embedded_sha256": "27dc948c3400710c4eabb13d55a345a45d471b7b9e130cafabcc9da1b0874a58",
+      "generated_c_bytes": 208671,
+      "generated_c_sha256": "04d667165ada605690002b990e9126e3e4551624124d311f3a5155d2200fe477",
+      "isa_probe": {
+        "digest_fnv1a32": "0x05153ed7",
+        "targets": [
+          {
+            "isa": "x86_64",
+            "max_frame_bytes": 48,
+            "text_bytes": 1215
+          },
+          {
+            "isa": "avr8",
+            "max_frame_bytes": 68,
+            "text_bytes": 3766
+          },
+          {
+            "isa": "cortex_m0",
+            "max_frame_bytes": 48,
+            "text_bytes": 960
+          },
+          {
+            "isa": "cortex_m4",
+            "max_frame_bytes": 64,
+            "text_bytes": 796
+          },
+          {
+            "isa": "rv32im",
+            "max_frame_bytes": 48,
+            "text_bytes": 1488
+          }
+        ],
+        "vectors_per_kernel": 8
+      },
+      "kernels": [
+        "l_Crystal_KnuthCycles_torusStep64"
+      ],
+      "lean_source": "proof/Knuth.lean",
+      "lean_source_sha256": "74e4f1725ffc1bf5b2d31a90f4c4f7e5a7d2fc23b82939b57af6397f5dbcebcf",
+      "word_operations": [
+        "lean_uint64_add",
+        "lean_uint64_dec_lt",
+        "lean_uint64_shift_left",
+        "lean_uint64_sub"
+      ]
+    },
+    {
+      "certifier": "c99/openai_quartic_query_cert.c",
+      "definition_lines": 171,
+      "definitions": 6,
+      "embedded_lines": 346,
+      "embedded_sha256": "40804dfea46e00d2ff5f99d00f352b0ae899ca1fd850dd743dd5fde9d3ea4d4e",
+      "generated_c_bytes": 117707,
+      "generated_c_sha256": "4312f80dca346568b06d506d56c9879c7192867cee744098ddc9dd82dbbba448",
+      "isa_probe": {
+        "digest_fnv1a32": "0xc7eb43c4",
+        "targets": [
+          {
+            "isa": "x86_64",
+            "max_frame_bytes": 16,
+            "text_bytes": 527
+          },
+          {
+            "isa": "avr8",
+            "max_frame_bytes": 140,
+            "text_bytes": 4970
+          },
+          {
+            "isa": "cortex_m0",
+            "max_frame_bytes": 48,
+            "text_bytes": 820
+          },
+          {
+            "isa": "cortex_m4",
+            "max_frame_bytes": 36,
+            "text_bytes": 836
+          },
+          {
+            "isa": "rv32im",
+            "max_frame_bytes": 32,
+            "text_bytes": 1528
+          }
+        ],
+        "vectors_per_kernel": 8
+      },
+      "kernels": [
+        "l_OpenAiQuarticQuery_driftIdentity4Check64",
+        "l_OpenAiQuarticQuery_forrelationBothCheck64",
+        "l_OpenAiQuarticQuery_classicalMarginCheck64",
+        "l_OpenAiQuarticQuery_verifyMarkovDecayHorizon64"
+      ],
+      "lean_source": "proof/OpenAiQuarticQueryCore.lean",
+      "lean_source_sha256": "a5f10d776519617ab339eb6ba494654fa8a382f14faf866a915cbe6eb332a2e9",
+      "word_operations": [
+        "lean_uint64_add",
+        "lean_uint64_dec_lt",
+        "lean_uint64_mul"
+      ]
+    },
+    {
+      "certifier": "c99/tao_s6_mub_cert.c",
+      "definition_lines": 423,
+      "definitions": 8,
+      "embedded_lines": 612,
+      "embedded_sha256": "11abffb15747d7c48539ea46b7f82e46f4485466b15cf4a3018e03b35df510ea",
+      "generated_c_bytes": 835688,
+      "generated_c_sha256": "ebfb169e33d99fc9f926edb67feb1a7c95cfc51de8453876332321a8745e8b31",
+      "isa_probe": {
+        "digest_fnv1a32": "0xa409d15e",
+        "targets": [
+          {
+            "isa": "x86_64",
+            "max_frame_bytes": 40,
+            "text_bytes": 1000
+          },
+          {
+            "isa": "avr8",
+            "max_frame_bytes": 136,
+            "text_bytes": 3872
+          },
+          {
+            "isa": "cortex_m0",
+            "max_frame_bytes": 80,
+            "text_bytes": 992
+          },
+          {
+            "isa": "cortex_m4",
+            "max_frame_bytes": 80,
+            "text_bytes": 956
+          },
+          {
+            "isa": "rv32im",
+            "max_frame_bytes": 64,
+            "text_bytes": 1808
+          }
+        ],
+        "vectors_per_kernel": 8
+      },
+      "kernels": [
+        "l_TaoS6Mub_kroneckerPair64",
+        "l_TaoS6Mub_kroneckerInner64",
+        "l_TaoS6Mub_kroneckerNonOrth64"
+      ],
+      "lean_source": "proof/TaoS6MubCore.lean",
+      "lean_source_sha256": "56dcc5707e6e7bfb89e5d625c39b31df72534c02bec60bd4175fc23922ea6c96",
+      "word_operations": [
+        "lean_uint64_add",
+        "lean_uint64_dec_lt",
+        "lean_uint64_shift_left"
+      ]
+    }
+  ]
+}

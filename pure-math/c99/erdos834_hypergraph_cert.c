@@ -7,6 +7,9 @@
  *
  * Strictly portable ISO C99 (-std=c99 -pedantic-errors -Wall -Wextra -Werror).
  * ZERO floating-point types, ZERO math.h, ZERO external libraries.
+ * Language level: ISO C99 only (standard headers, no POSIX). The embedded Lean-generated
+ * kernel slice is freestanding: it includes only <limits.h>, <stdbool.h>, <stddef.h>,
+ * <stdint.h> and makes no library call.
  *
  * Companion to the zero-axiom Lean 4.36.0 proof (`pure-math/proof/E834.lean`,
  * theorems `CriticalTriples.erdos_834_ii`, `m7_disjoint9_64_iff`, `m7_properTwoEdge64_iff`,
@@ -73,6 +76,12 @@ static int certify_structure_and_degrees(uint32_t *min_deg_out) {
 
 /* ==================== Unmodified Lean 4.36.0 (`lean -c`) Division-Free 64-bit M5 Kernels ==================== */
 
+/* The slice below is byte-verbatim tool output. Its shim defines `static inline` primitives
+   that a given slice need not use; clang reports those under -Wunused-function. */
+#if defined(__clang__)
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-Wunused-function"
+#endif
 /* Lean 4.36.0 Unmodified Scalar Slice (lean -c verbatim function bodies) */
 #ifndef TRISM_SCALAR_SHIM_V2_H
 #define TRISM_SCALAR_SHIM_V2_H
@@ -596,6 +605,9 @@ return v___x_494_;
 #undef TRISM_LOCAL_THRESHOLD
 #if defined(__GNUC__)
 #pragma GCC diagnostic pop
+#endif
+#if defined(__clang__)
+#pragma clang diagnostic pop
 #endif
 /* ==================== Independent C99 Bitwise Oracles & Two-Way Parity ==================== */
 

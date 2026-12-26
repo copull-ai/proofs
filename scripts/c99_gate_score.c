@@ -2,7 +2,10 @@
 /* Copyright (c) 2026 Natsuki Yamaguchi | https://copull.ai */
 /* Repository & Zero-Axiom Lean 4.36.0 Proofs: https://github.com/copull-ai/proofs */
 /*
- * Trismegistus Pure ISO C99 Gate & 100-Point Elegance/Safety Scorer (`c99_gate_score.c`)
+ * Trismegistus ISO C99 Gate & 100-Point Elegance/Safety Scorer (`c99_gate_score.c`)
+ *
+ * The scorer itself is ISO C99 + POSIX.1-2008 (fork/exec, poll, dirent); the files it screens
+ * are held to strict ISO C99.
  *
  * Screens handwritten and generated C99 (.c / .h) files across 5 orthogonal axes:
  *   [P1] De-Fortified Strict ISO C99 & Cross-OS Portability (30 pts: catches _XOPEN_SOURCE/realpath, GNUisms)
@@ -427,6 +430,7 @@ static int score_one_c_file(const char *path, const StrList *user_inc, const Str
         const char *slash = strrchr(path, '/');
         StrList incs = {NULL, 0u, 0u};
         char **argv1, **argv2;
+        char *path_arg;
         size_t a1 = 0u, a2 = 0u, j, cap;
         ProcRes r1, r2;
         if (slash) {
@@ -441,6 +445,8 @@ static int score_one_c_file(const char *path, const StrList *user_inc, const Str
         cap = 24u + 2u * incs.len + 2u * user_defs->len;
         argv1 = (char **)xmalloc(cap * sizeof(char *));
         argv2 = (char **)xmalloc(cap * sizeof(char *));
+        /* exec() takes mutable argv strings: pass a private copy instead of casting away const. */
+        path_arg = xstrdup(path);
 
         /* Pass 1: De-Fortified Strict ISO C99 Portability Gate (catches missing _XOPEN_SOURCE / realpath!) */
         argv1[a1++] = "cc";
@@ -454,7 +460,7 @@ static int score_one_c_file(const char *path, const StrList *user_inc, const Str
         for (j = 0u; j < incs.len; ++j) { argv1[a1++] = "-I"; argv1[a1++] = incs.items[j]; }
         for (j = 0u; j < user_defs->len; ++j) { argv1[a1++] = "-D"; argv1[a1++] = user_defs->items[j]; }
         argv1[a1++] = "-fsyntax-only";
-        argv1[a1++] = (char *)path;
+        argv1[a1++] = path_arg;
         argv1[a1] = NULL;
         r1 = run_cc(argv1);
         if (r1.exit_code != 0) {
@@ -478,7 +484,7 @@ static int score_one_c_file(const char *path, const StrList *user_inc, const Str
         for (j = 0u; j < incs.len; ++j) { argv2[a2++] = "-I"; argv2[a2++] = incs.items[j]; }
         for (j = 0u; j < user_defs->len; ++j) { argv2[a2++] = "-D"; argv2[a2++] = user_defs->items[j]; }
         argv2[a2++] = "-fsyntax-only";
-        argv2[a2++] = (char *)path;
+        argv2[a2++] = path_arg;
         argv2[a2] = NULL;
         r2 = run_cc(argv2);
         conv_warns = count_substr(r2.err, "warning:");
@@ -486,6 +492,7 @@ static int score_one_c_file(const char *path, const StrList *user_inc, const Str
         free(r2.err);
         free(argv1);
         free(argv2);
+        free(path_arg);
         sl_free(&incs);
     }
 

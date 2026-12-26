@@ -7,8 +7,14 @@
  *
  * Strictly portable ISO C99 (-std=c99 -pedantic-errors -Wall -Wextra -Werror).
  * ZERO floating-point types (no float/double), ZERO math.h (-lm not used), ZERO external libs.
+ * Language level: ISO C99 only (standard headers, no POSIX). The embedded Lean-generated
+ * kernel slice is freestanding: it includes only <limits.h>, <stdbool.h>, <stddef.h>,
+ * <stdint.h> and makes no library call.
  *
  * Certifies three coupled facts for OpenQuantumProblems/13 (MUBs in dimension 6, Hypothesis H3):
+ *   Part 0 (Table Domains):
+ *     - Every entry of the exponent table `TAO_E` lies in {0,1,2} and every symbol of `CODES90`
+ *       lies in {0..8}, so that no later table lookup can leave its array.
  *   Part 1 (Exact Algebraic Variety in O = Z[omega, v] / (omega^2+omega+1, v^2-2v+16)):
  *     - S_6 * S_6^* = 6 * I_6 and S_6^* * S_6 = 6 * I_6.
  *     - All 90 Brierley-Weigert scaled vectors Z_k in O^6 are pairwise distinct,
@@ -23,9 +29,10 @@
  *       with the 90 exact Brierley-Weigert roots, each below the sqrt(2) single-ball
  *       orthogonality barrier) with 0 surviving orthogonality edges (max_clique = 1 < 6).
  *   Part 3 (Exact 64-bit Lean 4.36.0 M5 SWAR Kronecker Inner-Product Parity):
- *     - Executes the unboxed 64-bit SWAR C99 mirror `tao_kronecker_non_orth64` of the
- *       Lean 4.36.0 M5 kernel (`kroneckerNonOrth64` in `TaoS6MubCore.lean`) across all 8,100 pairs and verifies bit-exact
- *       agreement of all four unpacked 16-bit limbs with the Z[omega, v] inner product.
+ *     - Executes the unmodified Lean 4.36.0 (`lean -c`) kernels `l_TaoS6Mub_kroneckerInner64` and
+ *       `l_TaoS6Mub_kroneckerNonOrth64` (`kroneckerInner64`, `kroneckerNonOrth64` in
+ *       `TaoS6MubCore.lean`) across all 8,100 pairs and verifies bit-exact agreement of all four
+ *       unpacked 16-bit limbs with the Z[omega, v] inner product.
  */
 
 #include <stdio.h>
@@ -112,12 +119,29 @@ static const uint8_t CODES90[90][5] = {
     {8,2,8,2,6}, {8,3,0,8,3}, {8,5,0,8,5}, {8,6,2,6,0}, {8,8,2,6,2}
 };
 
+/* Part 0: every table entry must lie in its index domain before any lookup is made. */
+static int verify_table_domains(void) {
+    for (int i = 0; i < 6; i++) {
+        for (int j = 0; j < 6; j++) {
+            if (TAO_E[i][j] < 0 || TAO_E[i][j] > 2) return 0;
+        }
+    }
+    for (int i = 0; i < 90; i++) {
+        for (int k = 0; k < 5; k++) {
+            if (CODES90[i][k] > 8u) return 0;
+        }
+    }
+    return 1;
+}
+
+/* Total on uint8_t: an out-of-range symbol maps to 0, which can never satisfy |z|^2 = 16. */
 static ZOV sym9_val(uint8_t code) {
     static const int32_t T[9][4] = {
         { 4,  0,  0,  0}, { 0,  0,  1,  0}, { 2,  0, -1,  0},
         { 0,  4,  0,  0}, { 0,  0,  0,  1}, { 0,  2,  0, -1},
         {-4, -4,  0,  0}, { 0,  0, -1, -1}, {-2, -2,  1,  1}
     };
+    if (code > 8u) return zov_make(0, 0, 0, 0);
     return zov_make(T[code][0], T[code][1], T[code][2], T[code][3]);
 }
 
@@ -571,6 +595,12 @@ static int count_orthogonality_edges(int m, const LabelBall *labels, int n_label
 
 /* ============= PART 3: UNMODIFIED LEAN 4.36.0 (`lean -c`) M5 SWAR KERNEL SLICE ============= */
 
+/* The slice below is byte-verbatim tool output. Its shim defines `static inline` primitives
+   that a given slice need not use; clang reports those under -Wunused-function. */
+#if defined(__clang__)
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-Wunused-function"
+#endif
 /* Lean 4.36.0 Unmodified Scalar Slice (lean -c verbatim function bodies) */
 #ifndef TRISM_SCALAR_SHIM_V2_H
 #define TRISM_SCALAR_SHIM_V2_H
@@ -1183,6 +1213,9 @@ return v___x_1627_;
 #if defined(__GNUC__)
 #pragma GCC diagnostic pop
 #endif
+#if defined(__clang__)
+#pragma clang diagnostic pop
+#endif
 
 static int verify_lean_m5_swar_parity(void) {
     for (int i = 0; i < 90; i++) {
@@ -1220,6 +1253,11 @@ int main(void) {
     int n_labels = 0, surviving_edges = 0;
 
     printf("=== Pure-Integer ISO C99 Certifier: Tao S_6 MUB-6 Core ===\n");
+    if (!verify_table_domains()) {
+        fprintf(stderr, "FAIL: a table entry lies outside its index domain!\n");
+        return 1;
+    }
+    printf("[PASS] Part 0 (Table Domains): TAO_E entries in {0,1,2}, CODES90 symbols in {0..8}.\n");
     if (!verify_exact_algebra()) {
         fprintf(stderr, "FAIL: exact Z[omega, v] algebra verification failed!\n");
         return 1;

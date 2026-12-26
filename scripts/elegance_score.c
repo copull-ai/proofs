@@ -2,7 +2,8 @@
 /* Copyright (c) 2026 Natsuki Yamaguchi | https://copull.ai */
 /* Repository & Zero-Axiom Lean 4.36.0 Proofs: https://github.com/copull-ai/proofs */
 /*
- * Trismegistus Crystal Elegance Scorer (Pure ISO C99 + Lean 4.36.0 Kernel AST & Generated-C Probe)
+ * Trismegistus Crystal Elegance Scorer (ISO C99 + POSIX.1-2008 driver for a Lean 4.36.0 Kernel AST
+ * & Generated-C Probe). Temporary directories are created under $TMPDIR (default /tmp).
  *
  * Computes a deterministic, gaming-resistant 100.0-point Elegance Score (SSS / SS / S / A / B / C)
  * directly from the compiled Lean 4.36.0 .olean Expr DAG, generated C99 scalar ABI (`lean -c`),
@@ -56,6 +57,19 @@ static char *xstrdup(const char *s) {
     char *p = (char *)xmalloc(n);
     memcpy(p, s, n);
     return p;
+}
+
+/* Build a mkdtemp() template `<dir>/<leaf>` with <dir> = $TMPDIR when it is an absolute path,
+ * else /tmp. */
+static void make_tmp_template(char *out, size_t cap, const char *leaf) {
+    const char *base = getenv("TMPDIR");
+    size_t bl;
+    int n;
+    if (base == NULL || base[0] != '/') base = "/tmp";
+    bl = strlen(base);
+    while (bl > 1u && base[bl - 1u] == '/') bl--;
+    n = snprintf(out, cap, "%.*s/%s", (int)bl, base, leaf);
+    if (n < 0 || (size_t)n >= cap) die_msg("temporary directory path too long");
 }
 
 static uint8_t *read_file_all(const char *path, size_t *out_len) {
@@ -806,8 +820,9 @@ static int score_one_lean_file(const char *lean_bin, const char *src_path,
     CMetrics cm;
     KernelMetrics km;
     ScoreBreakdown sb;
-    char tmp_tpl[] = "/tmp/trism-escore-XXXXXX";
+    char tmp_tpl[PATH_MAX];
     char *work;
+    char *lean_arg, *src_arg;
     const char *base, *dot;
     char stem[256];
     char olean_p[PATH_MAX], c_p[PATH_MAX], probe_p[PATH_MAX];
@@ -834,19 +849,23 @@ static int score_one_lean_file(const char *lean_bin, const char *src_path,
     memcpy(stem, base, (size_t)(dot - base));
     stem[dot - base] = '\0';
 
+    make_tmp_template(tmp_tpl, sizeof(tmp_tpl), "trism-escore-XXXXXX");
     work = mkdtemp(tmp_tpl);
     if (!work) die_msg("mkdtemp failed");
     snprintf(olean_p, sizeof(olean_p), "%s/%s.olean", work, stem);
     snprintf(c_p, sizeof(c_p), "%s/%s.c", work, stem);
     snprintf(probe_p, sizeof(probe_p), "%s/ScoreProbe.lean", work);
 
-    argv_c[0] = (char *)lean_bin;
+    /* exec() takes mutable argv strings: pass private copies instead of casting away const. */
+    lean_arg = xstrdup(lean_bin);
+    src_arg = xstrdup(src_path);
+    argv_c[0] = lean_arg;
     argv_c[1] = "-j1";
     argv_c[2] = "-o";
     argv_c[3] = olean_p;
     argv_c[4] = "-c";
     argv_c[5] = c_p;
-    argv_c[6] = (char *)src_path;
+    argv_c[6] = src_arg;
     argv_c[7] = NULL;
 
     t0 = now_monotonic_sec();
@@ -855,6 +874,8 @@ static int score_one_lean_file(const char *lean_bin, const char *src_path,
     if (pc.exit_code != 0) {
         fprintf(stderr, "STOP Lean 4.36.0 compile failed for %s:\n%s%s\n", src_path, pc.out, pc.err);
         proc_free(&pc);
+        free(lean_arg);
+        free(src_arg);
         unlink(olean_p);
         unlink(c_p);
         rmdir(work);
@@ -874,10 +895,12 @@ static int score_one_lean_file(const char *lean_bin, const char *src_path,
     write_score_probe(pfp, stem, explicit_roots);
     fclose(pfp);
 
-    argv_p[0] = (char *)lean_bin;
+    argv_p[0] = lean_arg;
     argv_p[1] = probe_p;
     argv_p[2] = NULL;
     pp = run_cmd(argv_p, work);
+    free(lean_arg);
+    free(src_arg);
 
     unlink(probe_p);
     unlink(olean_p);

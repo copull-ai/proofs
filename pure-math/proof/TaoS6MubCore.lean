@@ -11,26 +11,38 @@ No license or right, express, implied, or by estoppel, is granted under any pate
 
 # Tao S_6 MUB-6 Full Algebraic Closure (Standalone Zero-Axiom Lean 4.36.0 + Unboxed Kronecker C99 Kernel)
 
-Standalone zero-axiom, zero-import Lean 4.36.0 proof crystal closing Hypothesis `(H3) taoNoThird`
+Standalone zero-axiom, zero-import Lean 4.36.0 proof crystal for Hypothesis `(H3) taoNoThird`
 on Terence Tao's isolated 6x6 complex Hadamard matrix `S_6` (`OpenQuantumProblems/13`,
-mutually unbiased bases in dimension 6) completely over the continuous complex 5-torus and the
-full monomial + Gamma (`id`, `conj`, `transpose`, `dagger`) equivalence orbit of `S_6`:
+mutually unbiased bases in dimension 6): no third mutually unbiased basis extends `{I_6, H}` for
+any `H` in the full monomial + Gamma (`id`, `conj`, `transpose`, `dagger`) equivalence orbit of
+`S_6`. The statements are uniform over every `OrderedRadField R` (an ordered field with square
+roots of `3` and `15`) and quantify over all vectors of `(ComplexOver R)^6`, with no
+discretisation of the phase torus:
 - Sections 1-7: Exact ring `O = Z[omega, v] / (omega^2 + omega + 1, v^2 - 2v + 16)`,
   unitarity `S_6^* * S_6 = 6 * I_6`, M2 sharpness witness `F_2 ⊗ F_3` permitting a certified 3-MUB
   triplet, all 90 Brierley-Weigert vectors certified pairwise distinct and unbiased to `{I_6, S_6}`,
   and all `90 x 90 = 8,100` pairs proved non-orthogonal via the unboxed zero-runtime-call `uint64_t`
   4-lane Kronecker SWAR C99 scalar kernel `kroneckerNonOrth64`.
-- Sections 8-10 (`brierley_weigert_completeness`): Over ANY ordered radical field `R` containing
-  `sqrt(3)` and `sqrt(15)` (including the real numbers `R`, so `ComplexOver R` covers `C`),
-  every vector `u` in `(ComplexOver R)^6` unbiased to `{I_6, S_6}` lies in the exact projective
-  phase orbit of one of the 90 Brierley-Weigert codes `codes90`, proved by exact Walsh-Hadamard
-  collinearity collapse and complete algebraic case analysis (Branches 1A-i, 1A-ii, 1A-iii, 1B-ii, 1B-i).
+- Sections 8-10 (`brierley_weigert_completeness`): Over every `OrderedRadField R`, every vector
+  `u` in `(ComplexOver R)^6` unbiased to `{I_6, S_6}` lies in the exact projective phase orbit of
+  one of the 90 Brierley-Weigert codes `codes90`, proved by exact Walsh-Hadamard collinearity
+  collapse and complete algebraic case analysis (Branches 1A-i, 1A-ii, 1A-iii, 1B-ii, 1B-i).
 - Section 11 (`h3_tao_orbit_no_orthogonal_pair`, `h3_tao_orbit_no_third_mub`): Full monomial and
   Gamma-orbit invariance proving that for ANY matrix `H` in the equivalence orbit of Tao's `S_6`,
   no two vectors unbiased to `{I_6, H}` are orthogonal, and no third mutually unbiased basis
   extending `{I_6, H}` exists over `ComplexOver R`.
-- Scope boundary: this crystal completely closes `(H3) taoNoThird` for the entire equivalence orbit
-  of Tao's `S_6`; the general dimension-6 MUB problem over arbitrary complex Hadamard families remains open.
+- Section 12 (`orderedRadField_nonvacuous`, `taoS6C_in_orbit`, `h3_tao_no_third_mub_radQ`):
+  Non-vacuity. The totally ordered field `Q(sqrt 3)(sqrt 5)` is constructed in this file without
+  axioms (canonical rationals, then two ordered quadratic extensions) and shown to be an
+  `OrderedRadField` with `s3 = sqrt 3` and `s15 = sqrt 3 * sqrt 5`; `S_6` lies in its own orbit;
+  and the flagship theorem is instantiated at this explicit model.
+- Scope boundary: this crystal proves `(H3) taoNoThird` for the entire equivalence orbit of Tao's
+  `S_6` in the form stated here, with this file's own definitions; no equivalence with other
+  formal statements of `(H3)` is proved in this file. The real numbers satisfy the
+  `OrderedRadField` hypotheses in classical mathematics (`ComplexOver R` is then the field of
+  complex numbers), but no real-number instance is constructed here: the in-file model is
+  `Q(sqrt 3)(sqrt 5)`. The general dimension-6 MUB problem over arbitrary complex Hadamard
+  families remains open.
 -/
 
 namespace TaoS6Mub
@@ -1433,9 +1445,10 @@ def ringNat {R : Type} (z o : R) (add : R → R → R) : Nat → R
   | 1 => o
   | n + 1 => add (ringNat z o add n) o
 
-/-- Minimal ordered field containing `sqrt(3)` and `sqrt(15)` (satisfied by R and Q(sqrt 3, sqrt 15)).
-    Uses an explicit positive cone `Pos` and equality dichotomy `eq_zero_or_ne`, keeping every
-    proof 100% constructive and completely axiom-free. -/
+/-- Ordered field containing `sqrt(3)` and `sqrt(15)`, presented by an explicit positive cone `Pos`
+    and the equality dichotomy `eq_zero_or_ne`, so that no proof needs excluded middle.
+    Non-vacuity: Section 12 constructs the model `radFieldQ` on `Q(sqrt 3)(sqrt 5)` without axioms.
+    The real numbers satisfy these hypotheses classically; that instance is not constructed here. -/
 structure OrderedRadField (R : Type) where
   zero : R
   one  : R
@@ -6570,10 +6583,10 @@ theorem bw_scale_unbiased {R : Type} (F : OrderedRadField R) {d : R} (hd : F.Pos
      col_scale _ hu.2.2.2.2.1, col_scale _ hu.2.2.2.2.2.1, col_scale _ hu.2.2.2.2.2.2⟩⟩
 
 /-- **Flagship Algebraic Completeness Theorem (Brierley–Weigert Variety Exhaustion)**:
-    Over ANY ordered field `R` containing `sqrt(3)` and `sqrt(15)` (including `R = ℝ`, `K = ℂ`)
-    and ANY positive scale `d > 0`, EVERY vector `u ∈ (ComplexOver R)^6` unbiased to `{I_6, S_6}`
-    belongs to the complex phase-orbit of one of the 90 Brierley–Weigert vectors in `codes90`:
-    `4 * u = u.x0 * embedVec6 (codeToVec c)`. -/
+    Over every `OrderedRadField R` (in-file model: `radFieldQ`, Section 12) and every positive
+    scale `d` (the common squared modulus of the entries of `u`), EVERY vector
+    `u ∈ (ComplexOver R)^6` unbiased to `{I_6, S_6}` belongs to the complex phase-orbit of one of
+    the 90 Brierley–Weigert vectors in `codes90`: `4 * u = u.x0 * embedVec6 (codeToVec c)`. -/
 theorem brierley_weigert_completeness {R : Type} (F : OrderedRadField R)
     {d : R} (hd : F.Pos d) {u : Vec6 (ComplexOver R)}
     (hu : IsUnbiasedToPair (complexOps F) (taoS6C F)
@@ -6912,9 +6925,10 @@ theorem mem_listMap {α β : Type} (f : α → β) {x : α} {l : List α} (hm : 
     | inr ht => exact Or.inr (ih ht)
 
 /-- **Flagship `(H3) taoNoThird` Pairwise Non-Orthogonality on the Full Monomial-Gamma Orbit of `S_6`**:
-    Over ANY ordered field `R` with `sqrt(3)` and `sqrt(15)` (including `R = ℝ`, `K = ℂ`),
-    for ANY matrix `H` in the monomial + `Γ = {id, conj, T, †}` equivalence orbit of Tao's `S_6`
-    and ANY positive scale `d > 0`, NO two vectors unbiased to `{I_6, H}` are orthogonal. -/
+    Over every `OrderedRadField R` (in-file model: `radFieldQ`, Section 12), for ANY matrix `H` in
+    the monomial + `Γ = {id, conj, T, †}` equivalence orbit of Tao's `S_6` and every positive scale
+    `d` (the common squared modulus of the entries of `u` and `w`), NO two vectors unbiased to
+    `{I_6, H}` are orthogonal. -/
 theorem h3_tao_orbit_no_orthogonal_pair {R : Type} (F : OrderedRadField R)
     {H : Mat6 (ComplexOver R)} (hOrb : InTaoOrbit F H)
     {d : R} (hd : F.Pos d) {u w : Vec6 (ComplexOver R)}
@@ -6945,15 +6959,1903 @@ theorem h3_tao_orbit_no_orthogonal_pair {R : Type} (F : OrderedRadField R)
   exact taoVariety90_no_orthogonal_pair (codeToVec c1) (mem_listMap codeToVec hm1)
     (codeToVec c2) (mem_listMap codeToVec hm2) (embedZov_eq_zero F hem0)
 
-/-- **Flagship `(H3) taoNoThird` Full Continuous Theorem**:
-    Over ANY ordered field `R` with `sqrt(3)` and `sqrt(15)` (including `R = ℝ`, `K = ℂ`),
-    for ANY matrix `H` in the full monomial + `Γ = {id, conj, T, †}` equivalence orbit of Tao's `S_6`
-    and ANY positive scale `d > 0`, NO third mutually unbiased basis `M` extending `{I_6, H}` exists. -/
+/-- **Flagship `(H3) taoNoThird` Theorem**:
+    Over every `OrderedRadField R` (in-file model: `radFieldQ`, Section 12), for ANY matrix `H` in
+    the full monomial + `Γ = {id, conj, T, †}` equivalence orbit of Tao's `S_6`, NO third mutually
+    unbiased basis `M` extending `{I_6, H}` exists. The parameter `d` is the squared modulus
+    required of the entries of both `H` and `M`; orbit matrices have unit-modulus entries, so the
+    hypothesis can only hold at `d = 1` (`h3_tao_no_third_mub_radQ` is the unit-scale instance over
+    the explicit model), and `d` is kept only for uniformity with `h3_tao_orbit_no_orthogonal_pair`. -/
 theorem h3_tao_orbit_no_third_mub {R : Type} (F : OrderedRadField R)
     {H : Mat6 (ComplexOver R)} (hOrb : InTaoOrbit F H)
     {d : R} (hd : F.Pos d) (M : Mat6 (ComplexOver R)) :
     ¬ IsCertifiedThreeMubSystem (complexOps F) H M
         (cReal F d) (cReal F (F.mul (rNat F 6) d)) (cReal F (F.mul (rNat F 6) d)) := fun hsys =>
   h3_tao_orbit_no_orthogonal_pair F hOrb hd hsys.2.2.2.2.2.2.2.2.1 hsys.2.2.2.2.2.2.2.2.2.1 hsys.2.2.2.2.2.2.2.1.2.2.2.2.2.2.1
+
+/-! ## 12. Non-Vacuity of `OrderedRadField`: the Explicit Totally Ordered Field `Q(sqrt 3)(sqrt 5)` -/
+
+/-! ### Reflective commutative-semiring normaliser (sparse monomial lists, `rfl`-checked) -/
+
+structure SemiLaws (A : Type) where
+  zero : A
+  one  : A
+  add  : A → A → A
+  mul  : A → A → A
+  add_assoc    : ∀ a b c, add (add a b) c = add a (add b c)
+  add_comm     : ∀ a b, add a b = add b a
+  zero_add     : ∀ a, add zero a = a
+  mul_assoc    : ∀ a b c, mul (mul a b) c = mul a (mul b c)
+  mul_comm     : ∀ a b, mul a b = mul b a
+  one_mul      : ∀ a, mul one a = a
+  left_distrib : ∀ a b c, mul a (add b c) = add (mul a b) (mul a c)
+  mul_zero     : ∀ a, mul a zero = zero
+
+theorem slAdd_zero {A : Type} (S : SemiLaws A) (a : A) : S.add a S.zero = a :=
+  (S.add_comm a S.zero).trans (S.zero_add a)
+
+theorem slMul_one {A : Type} (S : SemiLaws A) (a : A) : S.mul a S.one = a :=
+  (S.mul_comm a S.one).trans (S.one_mul a)
+
+theorem slZero_mul {A : Type} (S : SemiLaws A) (a : A) : S.mul S.zero a = S.zero :=
+  (S.mul_comm S.zero a).trans (S.mul_zero a)
+
+theorem slRight_distrib {A : Type} (S : SemiLaws A) (a b c : A) :
+    S.mul (S.add a b) c = S.add (S.mul a c) (S.mul b c) := by
+  rw [S.mul_comm (S.add a b) c, S.left_distrib, S.mul_comm c a, S.mul_comm c b]
+
+theorem slAdd_left_comm {A : Type} (S : SemiLaws A) (a b c : A) :
+    S.add a (S.add b c) = S.add b (S.add a c) := by
+  rw [← S.add_assoc, S.add_comm a b, S.add_assoc]
+
+theorem slMul_left_comm {A : Type} (S : SemiLaws A) (a b c : A) :
+    S.mul a (S.mul b c) = S.mul b (S.mul a c) := by
+  rw [← S.mul_assoc, S.mul_comm a b, S.mul_assoc]
+
+theorem slMul4 {A : Type} (S : SemiLaws A) (a b c d : A) :
+    S.mul (S.mul a b) (S.mul c d) = S.mul (S.mul a c) (S.mul b d) := by
+  rw [S.mul_assoc a b, S.mul_assoc a c, slMul_left_comm S b c d]
+
+def slNat {A : Type} (S : SemiLaws A) (n : Nat) : A := ringNat S.zero S.one S.add n
+
+theorem slNat_succ {A : Type} (S : SemiLaws A) : (n : Nat) → slNat S (n + 1) = S.add (slNat S n) S.one
+  | 0 => (S.zero_add S.one).symm
+  | _ + 1 => rfl
+
+theorem slNat_add {A : Type} (S : SemiLaws A) (a : Nat) :
+    (b : Nat) → slNat S (a + b) = S.add (slNat S a) (slNat S b)
+  | 0 => (slAdd_zero S (slNat S a)).symm
+  | b + 1 => by
+    change slNat S ((a + b) + 1) = S.add (slNat S a) (slNat S (b + 1))
+    rw [slNat_succ, slNat_succ, slNat_add S a b, S.add_assoc]
+
+theorem slNat_mul {A : Type} (S : SemiLaws A) (a : Nat) :
+    (b : Nat) → slNat S (a * b) = S.mul (slNat S a) (slNat S b)
+  | 0 => (S.mul_zero (slNat S a)).symm
+  | b + 1 => by
+    have hmul : a * (b + 1) = a * b + a := rfl
+    rw [hmul, slNat_add, slNat_succ, S.left_distrib, slMul_one, slNat_mul S a b]
+
+inductive PExpr where
+  | var (i : Nat)
+  | nat (n : Nat)
+  | add (a b : PExpr)
+  | mul (a b : PExpr)
+
+def envGet {A : Type} (dflt : A) : List A → Nat → A
+  | [] => fun _ => dflt
+  | x :: xs => fun i => match i with
+    | 0 => x
+    | k + 1 => envGet dflt xs k
+
+def pEval {A : Type} (S : SemiLaws A) (env : Nat → A) : PExpr → A
+  | .var i => env i
+  | .nat n => slNat S n
+  | .add a b => S.add (pEval S env a) (pEval S env b)
+  | .mul a b => S.mul (pEval S env a) (pEval S env b)
+
+def insVar (v : Nat) : List Nat → List Nat
+  | [] => [v]
+  | w :: ws => match Nat.ble v w with
+    | true => v :: w :: ws
+    | false => w :: insVar v ws
+
+def mulVars : List Nat → List Nat → List Nat
+  | [], ws => ws
+  | v :: vs, ws => insVar v (mulVars vs ws)
+
+def varsEval {A : Type} (S : SemiLaws A) (env : Nat → A) : List Nat → A
+  | [] => S.one
+  | v :: vs => S.mul (env v) (varsEval S env vs)
+
+theorem varsEval_ins {A : Type} (S : SemiLaws A) (env : Nat → A) (v : Nat) :
+    (ws : List Nat) → varsEval S env (insVar v ws) = S.mul (env v) (varsEval S env ws)
+  | [] => rfl
+  | w :: ws => by
+    unfold insVar
+    cases Nat.ble v w with
+    | true => rfl
+    | false =>
+      change S.mul (env w) (varsEval S env (insVar v ws)) = S.mul (env v) (S.mul (env w) (varsEval S env ws))
+      rw [varsEval_ins S env v ws, slMul_left_comm]
+
+theorem varsEval_mul {A : Type} (S : SemiLaws A) (env : Nat → A) :
+    (vs ws : List Nat) → varsEval S env (mulVars vs ws) = S.mul (varsEval S env vs) (varsEval S env ws)
+  | [], ws => (S.one_mul (varsEval S env ws)).symm
+  | v :: vs, ws => by
+    change varsEval S env (insVar v (mulVars vs ws)) = S.mul (S.mul (env v) (varsEval S env vs)) (varsEval S env ws)
+    rw [varsEval_ins, varsEval_mul S env vs ws, S.mul_assoc]
+
+def eqVars : List Nat → List Nat → Bool
+  | [] => fun ws => match ws with
+    | [] => true
+    | _ :: _ => false
+  | v :: vs => fun ws => match ws with
+    | [] => false
+    | w :: ws' => match Nat.beq v w with
+      | true => eqVars vs ws'
+      | false => false
+
+theorem eqVars_true : (vs ws : List Nat) → eqVars vs ws = true → vs = ws
+  | [], [], _ => rfl
+  | [], _ :: _, h => Bool.noConfusion h
+  | _ :: _, [], h => Bool.noConfusion h
+  | v :: vs, w :: ws, h => by
+    change (match Nat.beq v w with | true => eqVars vs ws | false => false) = true at h
+    cases hb : Nat.beq v w with
+    | false => rw [hb] at h; exact Bool.noConfusion h
+    | true =>
+      rw [hb] at h
+      rw [natBeq_true v w hb, eqVars_true vs ws h]
+
+def ltVars : List Nat → List Nat → Bool
+  | [] => fun ws => match ws with
+    | [] => false
+    | _ :: _ => true
+  | v :: vs => fun ws => match ws with
+    | [] => false
+    | w :: ws' => match Nat.ble (v + 1) w with
+      | true => true
+      | false => match Nat.beq v w with
+        | true => ltVars vs ws'
+        | false => false
+
+def insMono (c : Nat) (vs : List Nat) : List (Nat × List Nat) → List (Nat × List Nat)
+  | [] => [(c, vs)]
+  | (d, ws) :: rest => match eqVars vs ws with
+    | true => (c + d, ws) :: rest
+    | false => match ltVars vs ws with
+      | true => (c, vs) :: (d, ws) :: rest
+      | false => (d, ws) :: insMono c vs rest
+
+def monoEval {A : Type} (S : SemiLaws A) (env : Nat → A) (c : Nat) (vs : List Nat) : A :=
+  S.mul (slNat S c) (varsEval S env vs)
+
+def polyEval {A : Type} (S : SemiLaws A) (env : Nat → A) : List (Nat × List Nat) → A
+  | [] => S.zero
+  | (c, vs) :: rest => S.add (monoEval S env c vs) (polyEval S env rest)
+
+theorem polyEval_ins {A : Type} (S : SemiLaws A) (env : Nat → A) (c : Nat) (vs : List Nat) :
+    (p : List (Nat × List Nat)) →
+    polyEval S env (insMono c vs p) = S.add (monoEval S env c vs) (polyEval S env p)
+  | [] => rfl
+  | (d, ws) :: rest => by
+    unfold insMono
+    cases he : eqVars vs ws with
+    | true =>
+      have hv : vs = ws := eqVars_true vs ws he
+      change S.add (monoEval S env (c + d) ws) (polyEval S env rest) =
+             S.add (monoEval S env c vs) (S.add (monoEval S env d ws) (polyEval S env rest))
+      unfold monoEval
+      rw [hv, slNat_add, slRight_distrib, S.add_assoc]
+    | false =>
+      cases ltVars vs ws with
+      | true => rfl
+      | false =>
+        change S.add (monoEval S env d ws) (polyEval S env (insMono c vs rest)) =
+               S.add (monoEval S env c vs) (S.add (monoEval S env d ws) (polyEval S env rest))
+        rw [polyEval_ins S env c vs rest, slAdd_left_comm]
+
+def polyAdd : List (Nat × List Nat) → List (Nat × List Nat) → List (Nat × List Nat)
+  | [], q => q
+  | (c, vs) :: rest, q => insMono c vs (polyAdd rest q)
+
+theorem polyEval_add {A : Type} (S : SemiLaws A) (env : Nat → A) :
+    (p q : List (Nat × List Nat)) →
+    polyEval S env (polyAdd p q) = S.add (polyEval S env p) (polyEval S env q)
+  | [], q => (S.zero_add (polyEval S env q)).symm
+  | (c, vs) :: rest, q => by
+    change polyEval S env (insMono c vs (polyAdd rest q)) =
+           S.add (S.add (monoEval S env c vs) (polyEval S env rest)) (polyEval S env q)
+    rw [polyEval_ins, polyEval_add S env rest q, S.add_assoc]
+
+def mulMonoPoly (c : Nat) (vs : List Nat) : List (Nat × List Nat) → List (Nat × List Nat)
+  | [] => []
+  | (d, ws) :: rest => insMono (c * d) (mulVars vs ws) (mulMonoPoly c vs rest)
+
+theorem polyEval_mulMono {A : Type} (S : SemiLaws A) (env : Nat → A) (c : Nat) (vs : List Nat) :
+    (q : List (Nat × List Nat)) →
+    polyEval S env (mulMonoPoly c vs q) = S.mul (monoEval S env c vs) (polyEval S env q)
+  | [] => (S.mul_zero (monoEval S env c vs)).symm
+  | (d, ws) :: rest => by
+    change polyEval S env (insMono (c * d) (mulVars vs ws) (mulMonoPoly c vs rest)) =
+           S.mul (monoEval S env c vs) (S.add (monoEval S env d ws) (polyEval S env rest))
+    rw [polyEval_ins, polyEval_mulMono S env c vs rest, S.left_distrib]
+    unfold monoEval
+    rw [slNat_mul, varsEval_mul,
+        slMul4 S (slNat S c) (slNat S d) (varsEval S env vs) (varsEval S env ws)]
+
+def polyMul : List (Nat × List Nat) → List (Nat × List Nat) → List (Nat × List Nat)
+  | [], _ => []
+  | (c, vs) :: rest, q => polyAdd (mulMonoPoly c vs q) (polyMul rest q)
+
+theorem polyEval_mul {A : Type} (S : SemiLaws A) (env : Nat → A) :
+    (p q : List (Nat × List Nat)) →
+    polyEval S env (polyMul p q) = S.mul (polyEval S env p) (polyEval S env q)
+  | [], q => (slZero_mul S (polyEval S env q)).symm
+  | (c, vs) :: rest, q => by
+    change polyEval S env (polyAdd (mulMonoPoly c vs q) (polyMul rest q)) =
+           S.mul (S.add (monoEval S env c vs) (polyEval S env rest)) (polyEval S env q)
+    rw [polyEval_add, polyEval_mulMono, polyEval_mul S env rest q, slRight_distrib]
+
+def pNorm : PExpr → List (Nat × List Nat)
+  | .var i => [(1, [i])]
+  | .nat n => match n with
+    | 0 => []
+    | k + 1 => [(k + 1, [])]
+  | .add a b => polyAdd (pNorm a) (pNorm b)
+  | .mul a b => polyMul (pNorm a) (pNorm b)
+
+theorem pNorm_sound {A : Type} (S : SemiLaws A) (env : Nat → A) :
+    (e : PExpr) → polyEval S env (pNorm e) = pEval S env e
+  | .var i => by
+    change S.add (S.mul (slNat S 1) (S.mul (env i) S.one)) S.zero = env i
+    rw [slAdd_zero, slMul_one]
+    exact S.one_mul (env i)
+  | .nat 0 => rfl
+  | .nat (k + 1) => by
+    change S.add (S.mul (slNat S (k + 1)) S.one) S.zero = slNat S (k + 1)
+    rw [slAdd_zero, slMul_one]
+  | .add a b => by
+    change polyEval S env (polyAdd (pNorm a) (pNorm b)) = S.add (pEval S env a) (pEval S env b)
+    rw [polyEval_add, pNorm_sound S env a, pNorm_sound S env b]
+  | .mul a b => by
+    change polyEval S env (polyMul (pNorm a) (pNorm b)) = S.mul (pEval S env a) (pEval S env b)
+    rw [polyEval_mul, pNorm_sound S env a, pNorm_sound S env b]
+
+/-- Two semiring expressions with the same normal form evaluate to the same value. -/
+theorem semi_eq {A : Type} (S : SemiLaws A) (env : Nat → A) (a b : PExpr)
+    (h : pNorm a = pNorm b) : pEval S env a = pEval S env b := by
+  rw [← pNorm_sound S env a, ← pNorm_sound S env b, h]
+
+theorem natMulAssoc (a b : Nat) : (c : Nat) → a * b * c = a * (b * c)
+  | 0 => rfl
+  | c + 1 => (congrArg (fun t => t + a * b) (natMulAssoc a b c)).trans (natMulAdd a (b * c) b).symm
+
+def natLaws : SemiLaws Nat :=
+  ⟨0, 1, Nat.add, Nat.mul, Nat.add_assoc, Nat.add_comm, Nat.zero_add, natMulAssoc, Nat.mul_comm,
+   Nat.one_mul, natMulAdd, Nat.mul_zero⟩
+
+/-! ### Raw fractions `(p - m) / (d + 1)` over `Nat` and their reflected polynomial laws -/
+
+structure AOps (A : Type) where
+  zero : A
+  one  : A
+  add  : A → A → A
+  mul  : A → A → A
+  neg  : A → A
+
+def natOps : AOps Nat := ⟨0, 1, Nat.add, Nat.mul, fun x => x⟩
+def pOps : AOps PExpr := ⟨.nat 0, .nat 1, .add, .mul, fun x => x⟩
+
+structure Raw (A : Type) where
+  p : A
+  m : A
+  d : A
+
+def rawDen {A : Type} (O : AOps A) (x : Raw A) : A := O.add x.d O.one
+
+def rawAdd {A : Type} (O : AOps A) (x y : Raw A) : Raw A :=
+  ⟨O.add (O.mul x.p (rawDen O y)) (O.mul y.p (rawDen O x)),
+   O.add (O.mul x.m (rawDen O y)) (O.mul y.m (rawDen O x)),
+   O.add (O.add (O.mul x.d y.d) x.d) y.d⟩
+
+def rawNeg {A : Type} (x : Raw A) : Raw A := ⟨x.m, x.p, x.d⟩
+
+def rawMul {A : Type} (O : AOps A) (x y : Raw A) : Raw A :=
+  ⟨O.add (O.mul x.p y.p) (O.mul x.m y.m),
+   O.add (O.mul x.p y.m) (O.mul x.m y.p),
+   O.add (O.add (O.mul x.d y.d) x.d) y.d⟩
+
+def rawL {A : Type} (O : AOps A) (x y : Raw A) : A :=
+  O.add (O.mul x.p (rawDen O y)) (O.mul y.m (rawDen O x))
+
+def rawR {A : Type} (O : AOps A) (x y : Raw A) : A :=
+  O.add (O.mul y.p (rawDen O x)) (O.mul x.m (rawDen O y))
+
+/-- Equality of the represented rationals by cross-multiplication. -/
+def qEqv (x y : Raw Nat) : Prop := rawL natOps x y = rawR natOps x y
+
+def vX : Raw PExpr := ⟨.var 0, .var 1, .var 2⟩
+def vY : Raw PExpr := ⟨.var 3, .var 4, .var 5⟩
+def vZ : Raw PExpr := ⟨.var 6, .var 7, .var 8⟩
+
+def env3 (x y z : Raw Nat) : Nat → Nat :=
+  envGet 0 [x.p, x.m, x.d, y.p, y.m, y.d, z.p, z.m, z.d]
+
+def raw0 : Raw Nat := ⟨0, 0, 0⟩
+def raw1 : Raw Nat := ⟨1, 0, 0⟩
+def pRaw0 : Raw PExpr := ⟨.nat 0, .nat 0, .nat 0⟩
+def pRaw1 : Raw PExpr := ⟨.nat 1, .nat 0, .nat 0⟩
+
+theorem raw_add_assoc (x y z : Raw Nat) :
+    qEqv (rawAdd natOps (rawAdd natOps x y) z) (rawAdd natOps x (rawAdd natOps y z)) :=
+  semi_eq natLaws (env3 x y z)
+    (rawL pOps (rawAdd pOps (rawAdd pOps vX vY) vZ) (rawAdd pOps vX (rawAdd pOps vY vZ)))
+    (rawR pOps (rawAdd pOps (rawAdd pOps vX vY) vZ) (rawAdd pOps vX (rawAdd pOps vY vZ))) rfl
+
+theorem raw_add_comm (x y : Raw Nat) : qEqv (rawAdd natOps x y) (rawAdd natOps y x) :=
+  semi_eq natLaws (env3 x y raw0)
+    (rawL pOps (rawAdd pOps vX vY) (rawAdd pOps vY vX))
+    (rawR pOps (rawAdd pOps vX vY) (rawAdd pOps vY vX)) rfl
+
+theorem raw_zero_add (x : Raw Nat) : qEqv (rawAdd natOps raw0 x) x :=
+  semi_eq natLaws (env3 x raw0 raw0)
+    (rawL pOps (rawAdd pOps pRaw0 vX) vX) (rawR pOps (rawAdd pOps pRaw0 vX) vX) rfl
+
+theorem raw_add_neg (x : Raw Nat) : qEqv (rawAdd natOps x (rawNeg x)) raw0 :=
+  semi_eq natLaws (env3 x raw0 raw0)
+    (rawL pOps (rawAdd pOps vX (rawNeg vX)) pRaw0) (rawR pOps (rawAdd pOps vX (rawNeg vX)) pRaw0) rfl
+
+theorem raw_mul_assoc (x y z : Raw Nat) :
+    qEqv (rawMul natOps (rawMul natOps x y) z) (rawMul natOps x (rawMul natOps y z)) :=
+  semi_eq natLaws (env3 x y z)
+    (rawL pOps (rawMul pOps (rawMul pOps vX vY) vZ) (rawMul pOps vX (rawMul pOps vY vZ)))
+    (rawR pOps (rawMul pOps (rawMul pOps vX vY) vZ) (rawMul pOps vX (rawMul pOps vY vZ))) rfl
+
+theorem raw_mul_comm (x y : Raw Nat) : qEqv (rawMul natOps x y) (rawMul natOps y x) :=
+  semi_eq natLaws (env3 x y raw0)
+    (rawL pOps (rawMul pOps vX vY) (rawMul pOps vY vX))
+    (rawR pOps (rawMul pOps vX vY) (rawMul pOps vY vX)) rfl
+
+theorem raw_one_mul (x : Raw Nat) : qEqv (rawMul natOps raw1 x) x :=
+  semi_eq natLaws (env3 x raw0 raw0)
+    (rawL pOps (rawMul pOps pRaw1 vX) vX) (rawR pOps (rawMul pOps pRaw1 vX) vX) rfl
+
+theorem raw_left_distrib (x y z : Raw Nat) :
+    qEqv (rawMul natOps x (rawAdd natOps y z))
+         (rawAdd natOps (rawMul natOps x y) (rawMul natOps x z)) :=
+  semi_eq natLaws (env3 x y z)
+    (rawL pOps (rawMul pOps vX (rawAdd pOps vY vZ)) (rawAdd pOps (rawMul pOps vX vY) (rawMul pOps vX vZ)))
+    (rawR pOps (rawMul pOps vX (rawAdd pOps vY vZ)) (rawAdd pOps (rawMul pOps vX vY) (rawMul pOps vX vZ))) rfl
+
+
+/-! ### Equivalence, congruence and order of raw fractions -/
+
+theorem qEqv_refl (x : Raw Nat) : qEqv x x := rfl
+
+theorem qEqv_symm {x y : Raw Nat} (h : qEqv x y) : qEqv y x := Eq.symm h
+
+def transC {A : Type} (O : AOps A) (x y z : Raw A) : A :=
+  O.add (O.mul (O.mul y.m (rawDen O x)) (rawDen O z)) (O.mul (O.mul y.p (rawDen O z)) (rawDen O x))
+
+theorem qEqv_trans {x y z : Raw Nat} (h1 : qEqv x y) (h2 : qEqv y z) : qEqv x z := by
+  have i1 : Nat.add (Nat.mul (rawL natOps x y) (rawDen natOps z)) (Nat.mul (rawL natOps y z) (rawDen natOps x)) =
+      Nat.add (Nat.mul (rawL natOps x z) (rawDen natOps y)) (transC natOps x y z) :=
+    semi_eq natLaws (env3 x y z)
+      (.add (.mul (rawL pOps vX vY) (rawDen pOps vZ)) (.mul (rawL pOps vY vZ) (rawDen pOps vX)))
+      (.add (.mul (rawL pOps vX vZ) (rawDen pOps vY)) (transC pOps vX vY vZ)) rfl
+  have i2 : Nat.add (Nat.mul (rawR natOps x y) (rawDen natOps z)) (Nat.mul (rawR natOps y z) (rawDen natOps x)) =
+      Nat.add (Nat.mul (rawR natOps x z) (rawDen natOps y)) (transC natOps x y z) :=
+    semi_eq natLaws (env3 x y z)
+      (.add (.mul (rawR pOps vX vY) (rawDen pOps vZ)) (.mul (rawR pOps vY vZ) (rawDen pOps vX)))
+      (.add (.mul (rawR pOps vX vZ) (rawDen pOps vY)) (transC pOps vX vY vZ)) rfl
+  have e1 : rawL natOps x y = rawR natOps x y := h1
+  have e2 : rawL natOps y z = rawR natOps y z := h2
+  rw [e1, e2] at i1
+  exact Nat.eq_of_mul_eq_mul_right (Nat.succ_pos y.d) (natAddRightCancel _ _ _ (i1.symm.trans i2))
+
+def vW : Raw PExpr := ⟨.var 9, .var 10, .var 11⟩
+
+def env4 (x y z w : Raw Nat) : Nat → Nat :=
+  envGet 0 [x.p, x.m, x.d, y.p, y.m, y.d, z.p, z.m, z.d, w.p, w.m, w.d]
+
+theorem raw_add_congr {x y x' y' : Raw Nat} (hx : qEqv x x') (hy : qEqv y y') :
+    qEqv (rawAdd natOps x y) (rawAdd natOps x' y') := by
+  have i1 : rawL natOps (rawAdd natOps x y) (rawAdd natOps x' y') =
+      Nat.add (Nat.mul (rawL natOps x x') (Nat.mul (rawDen natOps y) (rawDen natOps y')))
+              (Nat.mul (rawL natOps y y') (Nat.mul (rawDen natOps x) (rawDen natOps x'))) :=
+    semi_eq natLaws (env4 x y x' y')
+      (rawL pOps (rawAdd pOps vX vY) (rawAdd pOps vZ vW))
+      (.add (.mul (rawL pOps vX vZ) (.mul (rawDen pOps vY) (rawDen pOps vW)))
+            (.mul (rawL pOps vY vW) (.mul (rawDen pOps vX) (rawDen pOps vZ)))) rfl
+  have i2 : rawR natOps (rawAdd natOps x y) (rawAdd natOps x' y') =
+      Nat.add (Nat.mul (rawR natOps x x') (Nat.mul (rawDen natOps y) (rawDen natOps y')))
+              (Nat.mul (rawR natOps y y') (Nat.mul (rawDen natOps x) (rawDen natOps x'))) :=
+    semi_eq natLaws (env4 x y x' y')
+      (rawR pOps (rawAdd pOps vX vY) (rawAdd pOps vZ vW))
+      (.add (.mul (rawR pOps vX vZ) (.mul (rawDen pOps vY) (rawDen pOps vW)))
+            (.mul (rawR pOps vY vW) (.mul (rawDen pOps vX) (rawDen pOps vZ)))) rfl
+  have e1 : rawL natOps x x' = rawR natOps x x' := hx
+  have e2 : rawL natOps y y' = rawR natOps y y' := hy
+  rw [e1, e2] at i1
+  exact i1.trans i2.symm
+
+theorem raw_mul_congr_left {x x' : Raw Nat} (y : Raw Nat) (hx : qEqv x x') :
+    qEqv (rawMul natOps x y) (rawMul natOps x' y) := by
+  have i1 : rawL natOps (rawMul natOps x y) (rawMul natOps x' y) =
+      Nat.add (Nat.mul (Nat.mul y.p (rawDen natOps y)) (rawL natOps x x'))
+              (Nat.mul (Nat.mul y.m (rawDen natOps y)) (rawR natOps x x')) :=
+    semi_eq natLaws (env3 x y x')
+      (rawL pOps (rawMul pOps vX vY) (rawMul pOps vZ vY))
+      (.add (.mul (.mul vY.p (rawDen pOps vY)) (rawL pOps vX vZ))
+            (.mul (.mul vY.m (rawDen pOps vY)) (rawR pOps vX vZ))) rfl
+  have i2 : rawR natOps (rawMul natOps x y) (rawMul natOps x' y) =
+      Nat.add (Nat.mul (Nat.mul y.p (rawDen natOps y)) (rawR natOps x x'))
+              (Nat.mul (Nat.mul y.m (rawDen natOps y)) (rawL natOps x x')) :=
+    semi_eq natLaws (env3 x y x')
+      (rawR pOps (rawMul pOps vX vY) (rawMul pOps vZ vY))
+      (.add (.mul (.mul vY.p (rawDen pOps vY)) (rawR pOps vX vZ))
+            (.mul (.mul vY.m (rawDen pOps vY)) (rawL pOps vX vZ))) rfl
+  have e1 : rawL natOps x x' = rawR natOps x x' := hx
+  rw [e1] at i1 i2
+  exact i1.trans i2.symm
+
+theorem raw_mul_congr {x y x' y' : Raw Nat} (hx : qEqv x x') (hy : qEqv y y') :
+    qEqv (rawMul natOps x y) (rawMul natOps x' y') :=
+  qEqv_trans (raw_mul_congr_left y hx)
+    (qEqv_trans (raw_mul_comm x' y)
+      (qEqv_trans (raw_mul_congr_left x' hy) (raw_mul_comm y' x')))
+
+def qPos (x : Raw Nat) : Prop := x.m < x.p
+
+theorem qPos_congr {x y : Raw Nat} (h : qEqv x y) (hx : qPos x) : qPos y := by
+  cases Nat.lt_or_ge y.m y.p with
+  | inl hlt => exact hlt
+  | inr hge =>
+    have e : x.p * (y.d + 1) + y.m * (x.d + 1) = y.p * (x.d + 1) + x.m * (y.d + 1) := h
+    have h1 : y.p * (x.d + 1) ≤ y.m * (x.d + 1) := Nat.mul_le_mul_right (x.d + 1) hge
+    have h2 : x.m * (y.d + 1) < x.p * (y.d + 1) := Nat.mul_lt_mul_of_pos_right hx (Nat.succ_pos y.d)
+    have h3 : y.p * (x.d + 1) + x.m * (y.d + 1) < y.m * (x.d + 1) + x.p * (y.d + 1) :=
+      Nat.lt_of_le_of_lt (Nat.add_le_add_right h1 _) (Nat.add_lt_add_left h2 _)
+    rw [Nat.add_comm (y.m * (x.d + 1)), e] at h3
+    exact False.elim (Nat.lt_irrefl _ h3)
+
+theorem raw_pos_add {x y : Raw Nat} (hx : qPos x) (hy : qPos y) : qPos (rawAdd natOps x y) :=
+  Nat.add_lt_add (Nat.mul_lt_mul_of_pos_right hx (Nat.succ_pos y.d))
+    (Nat.mul_lt_mul_of_pos_right hy (Nat.succ_pos x.d))
+
+theorem raw_pos_mul {x y : Raw Nat} (hx : qPos x) (hy : qPos y) : qPos (rawMul natOps x y) := by
+  cases x with
+  | mk p m d =>
+    cases y with
+    | mk p' m' d' =>
+      have ⟨a, ha⟩ := Nat.le.dest hx
+      have ⟨b, hb⟩ := Nat.le.dest hy
+      have ha' : m + 1 + a = p := ha
+      have hb' : m' + 1 + b = p' := hb
+      subst ha'
+      subst hb'
+      have id1 : (m + 1 + a) * (m' + 1 + b) + m * m' =
+          ((m + 1 + a) * m' + m * (m' + 1 + b)) + (a + 1) * (b + 1) :=
+        semi_eq natLaws (envGet 0 [m, a, m', b])
+          (.add (.mul (.add (.add (.var 0) (.nat 1)) (.var 1)) (.add (.add (.var 2) (.nat 1)) (.var 3)))
+                (.mul (.var 0) (.var 2)))
+          (.add (.add (.mul (.add (.add (.var 0) (.nat 1)) (.var 1)) (.var 2))
+                      (.mul (.var 0) (.add (.add (.var 2) (.nat 1)) (.var 3))))
+                (.mul (.add (.var 1) (.nat 1)) (.add (.var 3) (.nat 1)))) rfl
+      show (m + 1 + a) * m' + m * (m' + 1 + b) < (m + 1 + a) * (m' + 1 + b) + m * m'
+      rw [id1]
+      exact Nat.lt_add_of_pos_right (Nat.mul_pos (Nat.succ_pos a) (Nat.succ_pos b))
+
+theorem natSubEq {a b k : Nat} (h : a + k = b) : b - a = k := by
+  have h1 : a + (b - a) = b := nat_add_sub_of_le (Nat.le.intro h)
+  have h2 : (b - a) + a = k + a := by rw [Nat.add_comm (b - a) a, Nat.add_comm k a, h1, h]
+  exact natAddRightCancel a _ _ h2
+
+def rawInv (x : Raw Nat) : Raw Nat :=
+  if x.m < x.p then ⟨x.d + 1, 0, x.p - x.m - 1⟩
+  else if x.p < x.m then ⟨0, x.d + 1, x.m - x.p - 1⟩
+  else ⟨0, 0, 0⟩
+
+theorem raw_mul_inv {x : Raw Nat} (h : x.p ≠ x.m) : qEqv (rawMul natOps x (rawInv x)) raw1 := by
+  cases x with
+  | mk p m d =>
+    have hne : p ≠ m := h
+    cases Nat.lt_trichotomy m p with
+    | inl hlt =>
+      have ⟨j, hj⟩ := Nat.le.dest hlt
+      have hj' : m + 1 + j = p := hj
+      subst hj'
+      have hlt' : m < m + 1 + j := hlt
+      have hs : m + 1 + j - m - 1 = j := by
+        rw [natSubEq (Nat.add_assoc m 1 j).symm, natSubEq (rfl : 1 + j = 1 + j)]
+      show qEqv (rawMul natOps ⟨m + 1 + j, m, d⟩
+        (if m < m + 1 + j then ⟨d + 1, 0, m + 1 + j - m - 1⟩
+         else if m + 1 + j < m then ⟨0, d + 1, m - (m + 1 + j) - 1⟩ else ⟨0, 0, 0⟩)) raw1
+      rw [iteTrue0 hlt', hs]
+      exact semi_eq natLaws (envGet 0 [m, j, d])
+        (rawL pOps (rawMul pOps ⟨.add (.add (.var 0) (.nat 1)) (.var 1), .var 0, .var 2⟩
+                                ⟨.add (.var 2) (.nat 1), .nat 0, .var 1⟩) pRaw1)
+        (rawR pOps (rawMul pOps ⟨.add (.add (.var 0) (.nat 1)) (.var 1), .var 0, .var 2⟩
+                                ⟨.add (.var 2) (.nat 1), .nat 0, .var 1⟩) pRaw1) rfl
+    | inr hrest =>
+      cases hrest with
+      | inl heq => exact False.elim (hne heq.symm)
+      | inr hgt =>
+        have ⟨j, hj⟩ := Nat.le.dest hgt
+        have hj' : p + 1 + j = m := hj
+        subst hj'
+        have hgt' : p < p + 1 + j := hgt
+        have hs : p + 1 + j - p - 1 = j := by
+          rw [natSubEq (Nat.add_assoc p 1 j).symm, natSubEq (rfl : 1 + j = 1 + j)]
+        show qEqv (rawMul natOps ⟨p, p + 1 + j, d⟩
+          (if p + 1 + j < p then ⟨d + 1, 0, p - (p + 1 + j) - 1⟩
+           else if p < p + 1 + j then ⟨0, d + 1, p + 1 + j - p - 1⟩ else ⟨0, 0, 0⟩)) raw1
+        rw [iteFalse0 (Nat.lt_asymm hgt'), iteTrue0 hgt', hs]
+        exact semi_eq natLaws (envGet 0 [p, j, d])
+          (rawL pOps (rawMul pOps ⟨.var 0, .add (.add (.var 0) (.nat 1)) (.var 1), .var 2⟩
+                                  ⟨.nat 0, .add (.var 2) (.nat 1), .var 1⟩) pRaw1)
+          (rawR pOps (rawMul pOps ⟨.var 0, .add (.add (.var 0) (.nat 1)) (.var 1), .var 2⟩
+                                  ⟨.nat 0, .add (.var 2) (.nat 1), .var 1⟩) pRaw1) rfl
+
+/-! ### Canonical representatives: subtractive Stern–Brocot reduction (no `gcd`, no division) -/
+
+def sbReduce : Nat → Nat → Nat → Nat × Nat
+  | 0, _, _ => (1, 1)
+  | f + 1, n, d =>
+    if n = d then (1, 1)
+    else if n < d then
+      match sbReduce f n (d - n) with
+      | (a, b) => (a, b + a)
+    else
+      match sbReduce f (n - d) d with
+      | (a, b) => (a + b, b)
+
+theorem sbReduce_diag : (f n : Nat) → sbReduce f n n = (1, 1)
+  | 0, _ => rfl
+  | f + 1, n => by
+    unfold sbReduce
+    exact iteTrue0 rfl _ _
+
+theorem natSubPos {a b : Nat} (h : a < b) : 0 < b - a :=
+  Nat.pos_of_ne_zero (fun h0 => by
+    have hk := nat_add_sub_of_le (Nat.le_of_lt h)
+    rw [h0] at hk
+    have hab : a = b := hk
+    exact Nat.ne_of_lt h hab)
+
+theorem natLeOfAddLe {n d f : Nat} (hn : 0 < n) (h : n + d ≤ f + 3) : d ≤ f + 2 := by
+  have h1 : 1 + d ≤ n + d := Nat.add_le_add_right hn d
+  have h2 : d + 1 ≤ f + 3 := Nat.add_comm 1 d ▸ Nat.le_trans h1 h
+  exact Nat.le_of_succ_le_succ h2
+
+theorem sbReduce_sound : (f n d : Nat) → 0 < n → 0 < d → n + d ≤ f + 2 →
+    0 < (sbReduce f n d).1 ∧ 0 < (sbReduce f n d).2 ∧
+    (sbReduce f n d).1 * d = n * (sbReduce f n d).2
+  | 0, n, d, hn, hd, hf => by
+    have hn1 : n = 1 :=
+      Nat.le_antisymm (Nat.le_of_succ_le_succ (Nat.le_trans (Nat.add_le_add_left hd n) hf)) hn
+    have hd1 : d = 1 := by
+      have h1 : 1 + d ≤ 0 + 2 := Nat.le_trans (Nat.add_le_add_right hn d) hf
+      rw [Nat.add_comm 1 d] at h1
+      exact Nat.le_antisymm (Nat.le_of_succ_le_succ h1) hd
+    subst hn1
+    subst hd1
+    exact ⟨Nat.succ_pos 0, Nat.succ_pos 0, rfl⟩
+  | f + 1, n, d, hn, hd, hf => by
+    unfold sbReduce
+    cases Nat.decEq n d with
+    | isTrue h =>
+      rw [iteTrue0 h]
+      exact ⟨Nat.succ_pos 0, Nat.succ_pos 0, by rw [h, Nat.one_mul, Nat.mul_one]⟩
+    | isFalse h =>
+      rw [iteFalse0 h]
+      cases Nat.lt_or_ge n d with
+      | inl hlt =>
+        rw [iteTrue0 hlt]
+        have hk : n + (d - n) = d := nat_add_sub_of_le (Nat.le_of_lt hlt)
+        have ih := sbReduce_sound f n (d - n) hn (natSubPos hlt)
+          (by rw [hk]; exact natLeOfAddLe hn hf)
+        cases hr : sbReduce f n (d - n) with
+        | mk a b =>
+          rw [hr] at ih
+          have h3 : a * (d - n) = n * b := ih.2.2
+          have e1 : a * n + a * (d - n) = a * d := by rw [← Nat.mul_add, hk]
+          refine ⟨ih.1, Nat.lt_of_lt_of_le ih.2.1 (Nat.le_add_right b a), ?_⟩
+          show a * d = n * (b + a)
+          rw [← e1, h3, Nat.mul_add n b a, Nat.mul_comm a n]
+          exact Nat.add_comm _ _
+      | inr hge =>
+        rw [iteFalse0 (Nat.not_lt_of_ge hge)]
+        have hdn : d < n := Nat.lt_of_le_of_ne hge (fun e => h e.symm)
+        have hk : d + (n - d) = n := nat_add_sub_of_le hge
+        have ih := sbReduce_sound f (n - d) d (natSubPos hdn) hd
+          (by rw [Nat.add_comm, hk]; exact natLeOfAddLe hd (Nat.add_comm n d ▸ hf))
+        cases hr : sbReduce f (n - d) d with
+        | mk a b =>
+          rw [hr] at ih
+          have h3 : a * d = (n - d) * b := ih.2.2
+          refine ⟨Nat.lt_of_lt_of_le ih.1 (Nat.le_add_right a b), ih.2.1, ?_⟩
+          show (a + b) * d = n * b
+          rw [natAddMul, h3, Nat.mul_comm b d, ← natAddMul, Nat.add_comm (n - d) d, hk]
+
+theorem sbCross {n d n' d' k k' : Nat} (h : n * d' = n' * d) (hk : n + k = d) (hk' : n' + k' = d') :
+    n * k' = n' * k := by
+  rw [← hk, ← hk', Nat.mul_add, Nat.mul_add, Nat.mul_comm n' n] at h
+  exact natAddRightCancel (n * n') _ _
+    (by rw [Nat.add_comm (n * k'), Nat.add_comm (n' * k)]; exact h)
+
+theorem sbLt {n d n' d' : Nat} (h : n * d' = n' * d) (hn' : 0 < n') (hlt : n < d) : n' < d' := by
+  cases Nat.lt_or_ge n' d' with
+  | inl h1 => exact h1
+  | inr h1 =>
+    have h2 : n * d' ≤ n * n' := Nat.mul_le_mul_left n h1
+    have h3 : n' * n < n' * d := Nat.mul_lt_mul_of_pos_left hlt hn'
+    have h4 : n * d' < n' * d := Nat.lt_of_le_of_lt h2 (Nat.mul_comm n n' ▸ h3)
+    rw [h] at h4
+    exact False.elim (Nat.lt_irrefl _ h4)
+
+theorem sbReduce_canon : (f f' n d n' d' : Nat) → 0 < n → 0 < d → 0 < n' → 0 < d' →
+    n + d ≤ f + 2 → n' + d' ≤ f' + 2 → n * d' = n' * d → sbReduce f n d = sbReduce f' n' d'
+  | 0, f', n, d, n', d', hn, hd, _, _, hf, _, h => by
+    have hn1 : n = 1 :=
+      Nat.le_antisymm (Nat.le_of_succ_le_succ (Nat.le_trans (Nat.add_le_add_left hd n) hf)) hn
+    have hd1 : d = 1 := by
+      have h1 : 1 + d ≤ 0 + 2 := Nat.le_trans (Nat.add_le_add_right hn d) hf
+      rw [Nat.add_comm 1 d] at h1
+      exact Nat.le_antisymm (Nat.le_of_succ_le_succ h1) hd
+    subst hn1
+    subst hd1
+    rw [Nat.one_mul, Nat.mul_one] at h
+    rw [h, sbReduce_diag f' n']
+    rfl
+  | f + 1, f', n, d, n', d', hn, hd, hn', hd', hf, hf', h => by
+    cases Nat.lt_trichotomy n d with
+    | inl hlt =>
+      have hlt' : n' < d' := sbLt h hn' hlt
+      cases f' with
+      | zero =>
+        have h3 : 1 + 2 ≤ 0 + 2 :=
+          Nat.le_trans (Nat.add_le_add hn' (Nat.le_trans (Nat.succ_le_succ hn') (Nat.succ_le_of_lt hlt'))) hf'
+        exact absurd h3 (by decide)
+      | succ g =>
+        have hk : n + (d - n) = d := nat_add_sub_of_le (Nat.le_of_lt hlt)
+        have hk' : n' + (d' - n') = d' := nat_add_sub_of_le (Nat.le_of_lt hlt')
+        have ih := sbReduce_canon f g n (d - n) n' (d' - n') hn (natSubPos hlt) hn' (natSubPos hlt')
+          (by rw [hk]; exact natLeOfAddLe hn hf) (by rw [hk']; exact natLeOfAddLe hn' hf')
+          (sbCross h hk hk')
+        unfold sbReduce
+        rw [iteFalse0 (Nat.ne_of_lt hlt), iteTrue0 hlt, iteFalse0 (Nat.ne_of_lt hlt'), iteTrue0 hlt', ih]
+    | inr hrest =>
+      cases hrest with
+      | inl heq =>
+        subst heq
+        have he : d' = n' := Nat.eq_of_mul_eq_mul_left hn (h.trans (Nat.mul_comm n' n))
+        rw [he, sbReduce_diag, sbReduce_diag]
+      | inr hgt =>
+        have h' : d * n' = d' * n := (Nat.mul_comm d n').trans (h.symm.trans (Nat.mul_comm n d'))
+        have hgt' : d' < n' := sbLt h' hd' hgt
+        cases f' with
+        | zero =>
+          have h3 : 1 + 2 ≤ 0 + 2 :=
+            Nat.le_trans (Nat.add_le_add hd' (Nat.le_trans (Nat.succ_le_succ hd') (Nat.succ_le_of_lt hgt')))
+              (Nat.add_comm n' d' ▸ hf')
+          exact absurd h3 (by decide)
+        | succ g =>
+          have hk : d + (n - d) = n := nat_add_sub_of_le (Nat.le_of_lt hgt)
+          have hk' : d' + (n' - d') = n' := nat_add_sub_of_le (Nat.le_of_lt hgt')
+          have hx : (n - d) * d' = (n' - d') * d :=
+            (Nat.mul_comm (n - d) d').trans ((sbCross h' hk hk').symm.trans (Nat.mul_comm d (n' - d')))
+          have ih := sbReduce_canon f g (n - d) d (n' - d') d' (natSubPos hgt) hd (natSubPos hgt') hd'
+            (by rw [Nat.add_comm, hk]; exact natLeOfAddLe hd (Nat.add_comm n d ▸ hf))
+            (by rw [Nat.add_comm, hk']; exact natLeOfAddLe hd' (Nat.add_comm n' d' ▸ hf'))
+            hx
+          unfold sbReduce
+          rw [iteFalse0 (Nat.ne_of_gt hgt), iteFalse0 (Nat.lt_asymm hgt),
+              iteFalse0 (Nat.ne_of_gt hgt'), iteFalse0 (Nat.lt_asymm hgt'), ih]
+
+def qNormPMD (p m d : Nat) : Raw Nat :=
+  if p = m then ⟨0, 0, 0⟩
+  else if m < p then
+    match sbReduce (p + d) (p - m) (d + 1) with
+    | (a, b) => ⟨a, 0, b - 1⟩
+  else
+    match sbReduce (m + d) (m - p) (d + 1) with
+    | (a, b) => ⟨0, a, b - 1⟩
+
+/-- Canonical representative of a raw fraction: sign-normalised and in lowest terms. -/
+def qNormRaw (x : Raw Nat) : Raw Nat := qNormPMD x.p x.m x.d
+
+theorem sbFuel (p m d : Nat) : (p - m) + (d + 1) ≤ (p + d) + 2 :=
+  Nat.le_trans (Nat.add_le_add_right (Nat.sub_le p m) (d + 1)) (Nat.le_succ (p + d + 1))
+
+theorem sbFuelAdd (m k d : Nat) : k + (d + 1) ≤ (m + k + d) + 2 :=
+  Nat.le_trans (Nat.add_le_add_right (Nat.le_add_left k m) (d + 1)) (Nat.le_succ (m + k + d + 1))
+
+theorem qNorm_eqv (x : Raw Nat) : qEqv (qNormRaw x) x := by
+  cases x with
+  | mk p m d =>
+    show qEqv (qNormPMD p m d) ⟨p, m, d⟩
+    unfold qNormPMD
+    cases Nat.lt_trichotomy m p with
+    | inl hlt =>
+      rw [iteFalse0 (Nat.ne_of_gt hlt), iteTrue0 hlt]
+      have hk : m + (p - m) = p := nat_add_sub_of_le (Nat.le_of_lt hlt)
+      have hs := sbReduce_sound (p + d) (p - m) (d + 1) (natSubPos hlt) (Nat.succ_pos d) (sbFuel p m d)
+      cases hr : sbReduce (p + d) (p - m) (d + 1) with
+      | mk a b =>
+        rw [hr] at hs
+        have hb : b - 1 + 1 = b := (Nat.add_comm (b - 1) 1).trans (nat_add_sub_of_le hs.2.1)
+        have h3 : a * (d + 1) = (p - m) * b := hs.2.2
+        show a * (d + 1) + m * (b - 1 + 1) = p * (b - 1 + 1) + 0 * (d + 1)
+        rw [hb, h3, Nat.zero_mul, Nat.add_zero, ← natAddMul, Nat.add_comm (p - m) m, hk]
+    | inr hrest =>
+      cases hrest with
+      | inl heq =>
+        rw [iteTrue0 heq.symm]
+        show 0 * (d + 1) + m * (0 + 1) = p * (0 + 1) + 0 * (d + 1)
+        rw [heq]
+        exact Nat.add_comm _ _
+      | inr hgt =>
+        rw [iteFalse0 (Nat.ne_of_lt hgt), iteFalse0 (Nat.lt_asymm hgt)]
+        have hk : p + (m - p) = m := nat_add_sub_of_le (Nat.le_of_lt hgt)
+        have hs := sbReduce_sound (m + d) (m - p) (d + 1) (natSubPos hgt) (Nat.succ_pos d) (sbFuel m p d)
+        cases hr : sbReduce (m + d) (m - p) (d + 1) with
+        | mk a b =>
+          rw [hr] at hs
+          have hb : b - 1 + 1 = b := (Nat.add_comm (b - 1) 1).trans (nat_add_sub_of_le hs.2.1)
+          have h3 : a * (d + 1) = (m - p) * b := hs.2.2
+          show 0 * (d + 1) + m * (b - 1 + 1) = p * (b - 1 + 1) + a * (d + 1)
+          rw [hb, h3, Nat.zero_mul, Nat.zero_add, ← natAddMul, hk]
+
+theorem qNorm_canon {x y : Raw Nat} (h : qEqv x y) : qNormRaw x = qNormRaw y := by
+  cases x with
+  | mk p m d =>
+    cases y with
+    | mk p' m' d' =>
+      have e : p * (d' + 1) + m' * (d + 1) = p' * (d + 1) + m * (d' + 1) := h
+      show qNormPMD p m d = qNormPMD p' m' d'
+      unfold qNormPMD
+      cases Nat.lt_trichotomy m p with
+      | inl hlt =>
+        have ⟨k, hk⟩ := Nat.le.dest (Nat.le_of_lt hlt)
+        subst hk
+        have hkpos : 0 < k := Nat.pos_of_ne_zero (fun h0 => by
+          rw [h0] at hlt; exact Nat.lt_irrefl m hlt)
+        rw [natAddMul, Nat.add_assoc, Nat.add_comm (m * (d' + 1))] at e
+        have star : k * (d' + 1) + m' * (d + 1) = p' * (d + 1) := natAddRightCancel (m * (d' + 1)) _ _ e
+        have hlt' : m' < p' := by
+          cases Nat.lt_or_ge m' p' with
+          | inl h1 => exact h1
+          | inr h1 =>
+            have h2 : p' * (d + 1) ≤ m' * (d + 1) := Nat.mul_le_mul_right (d + 1) h1
+            have h3 : m' * (d + 1) < k * (d' + 1) + m' * (d + 1) :=
+              Nat.lt_add_of_pos_left (Nat.mul_pos hkpos (Nat.succ_pos d'))
+            rw [star] at h3
+            exact False.elim (Nat.lt_irrefl _ (Nat.lt_of_lt_of_le h3 h2))
+        have ⟨k', hk'⟩ := Nat.le.dest (Nat.le_of_lt hlt')
+        subst hk'
+        rw [natAddMul, Nat.add_comm (m' * (d + 1)) (k' * (d + 1))] at star
+        have hx : k * (d' + 1) = k' * (d + 1) := natAddRightCancel (m' * (d + 1)) _ _ star
+        have hk'pos : 0 < k' := Nat.pos_of_ne_zero (fun h0 => by
+          rw [h0] at hlt'; exact Nat.lt_irrefl m' hlt')
+        have hs1 : m + k - m = k := natSubEq rfl
+        have hs2 : m' + k' - m' = k' := natSubEq rfl
+        rw [iteFalse0 (Nat.ne_of_gt hlt), iteTrue0 hlt, iteFalse0 (Nat.ne_of_gt hlt'), iteTrue0 hlt', hs1, hs2,
+            sbReduce_canon (m + k + d) (m' + k' + d') k (d + 1) k' (d' + 1) hkpos (Nat.succ_pos d)
+              hk'pos (Nat.succ_pos d') (sbFuelAdd m k d) (sbFuelAdd m' k' d') hx]
+      | inr hrest =>
+        cases hrest with
+        | inl heq =>
+          subst heq
+          have e2 : m' * (d + 1) + m * (d' + 1) = p' * (d + 1) + m * (d' + 1) :=
+            (Nat.add_comm _ _).trans e
+          have e3 : m' = p' :=
+            Nat.eq_of_mul_eq_mul_right (Nat.succ_pos d) (natAddRightCancel (m * (d' + 1)) _ _ e2)
+          rw [iteTrue0 rfl, iteTrue0 e3.symm]
+        | inr hgt =>
+          have ⟨k, hk⟩ := Nat.le.dest (Nat.le_of_lt hgt)
+          subst hk
+          have hkpos : 0 < k := Nat.pos_of_ne_zero (fun h0 => by
+            rw [h0] at hgt; exact Nat.lt_irrefl p hgt)
+          rw [natAddMul, ← Nat.add_assoc, Nat.add_comm (p * (d' + 1)) (m' * (d + 1)),
+              Nat.add_comm (p' * (d + 1)) (p * (d' + 1)), Nat.add_assoc (p * (d' + 1)),
+              Nat.add_comm (p * (d' + 1)) (p' * (d + 1) + k * (d' + 1))] at e
+          have star : m' * (d + 1) = p' * (d + 1) + k * (d' + 1) := natAddRightCancel (p * (d' + 1)) _ _ e
+          have hgt' : p' < m' := by
+            cases Nat.lt_or_ge p' m' with
+            | inl h1 => exact h1
+            | inr h1 =>
+              have h2 : m' * (d + 1) ≤ p' * (d + 1) := Nat.mul_le_mul_right (d + 1) h1
+              have h3 : p' * (d + 1) < p' * (d + 1) + k * (d' + 1) :=
+                Nat.lt_add_of_pos_right (Nat.mul_pos hkpos (Nat.succ_pos d'))
+              rw [← star] at h3
+              exact False.elim (Nat.lt_irrefl _ (Nat.lt_of_lt_of_le h3 h2))
+          have ⟨k', hk'⟩ := Nat.le.dest (Nat.le_of_lt hgt')
+          subst hk'
+          rw [natAddMul, Nat.add_comm (p' * (d + 1)) (k' * (d + 1)),
+              Nat.add_comm (p' * (d + 1)) (k * (d' + 1))] at star
+          have hx : k * (d' + 1) = k' * (d + 1) := (natAddRightCancel (p' * (d + 1)) _ _ star).symm
+          have hk'pos : 0 < k' := Nat.pos_of_ne_zero (fun h0 => by
+            rw [h0] at hgt'; exact Nat.lt_irrefl p' hgt')
+          have hs1 : p + k - p = k := natSubEq rfl
+          have hs2 : p' + k' - p' = k' := natSubEq rfl
+          rw [iteFalse0 (Nat.ne_of_lt hgt), iteFalse0 (Nat.lt_asymm hgt),
+              iteFalse0 (Nat.ne_of_lt hgt'), iteFalse0 (Nat.lt_asymm hgt'), hs1, hs2,
+              sbReduce_canon (p + k + d) (p' + k' + d') k (d + 1) k' (d' + 1) hkpos (Nat.succ_pos d)
+                hk'pos (Nat.succ_pos d') (sbFuelAdd p k d) (sbFuelAdd p' k' d') hx]
+
+theorem qNorm_idem (x : Raw Nat) : qNormRaw (qNormRaw x) = qNormRaw x :=
+  qNorm_canon (qNorm_eqv x)
+
+/-! ### The canonical totally ordered field of rationals `Qc` -/
+
+abbrev Qc : Type := { x : Raw Nat // qNormRaw x = x }
+
+def qcOf (x : Raw Nat) : Qc := ⟨qNormRaw x, qNorm_idem x⟩
+
+theorem qcOf_congr {x y : Raw Nat} (h : qEqv x y) : qcOf x = qcOf y := Subtype.ext (qNorm_canon h)
+
+theorem qcOf_val (a : Qc) : qcOf a.1 = a := Subtype.ext a.2
+
+theorem qEqv_of_qcOf_eq {x y : Raw Nat} (h : qcOf x = qcOf y) : qEqv x y := by
+  have hv : qNormRaw x = qNormRaw y := congrArg Subtype.val h
+  have h2 : qEqv (qNormRaw x) y := by rw [hv]; exact qNorm_eqv y
+  exact qEqv_trans (qEqv_symm (qNorm_eqv x)) h2
+
+theorem qNorm_zero_of_eq {x : Raw Nat} (h : x.p = x.m) : qNormRaw x = raw0 := by
+  cases x with
+  | mk p m d =>
+    have h' : p = m := h
+    show qNormPMD p m d = raw0
+    unfold qNormPMD
+    rw [iteTrue0 h']
+    rfl
+
+def qcZero : Qc := qcOf raw0
+def qcOne : Qc := qcOf raw1
+def qcAdd (a b : Qc) : Qc := qcOf (rawAdd natOps a.1 b.1)
+def qcNeg (a : Qc) : Qc := qcOf (rawNeg a.1)
+def qcMul (a b : Qc) : Qc := qcOf (rawMul natOps a.1 b.1)
+def qcInv (a : Qc) : Qc := qcOf (rawInv a.1)
+def qcPos (a : Qc) : Prop := qPos a.1
+
+theorem qc_add_assoc (a b c : Qc) : qcAdd (qcAdd a b) c = qcAdd a (qcAdd b c) :=
+  qcOf_congr (qEqv_trans (raw_add_congr (qNorm_eqv (rawAdd natOps a.1 b.1)) (qEqv_refl c.1))
+    (qEqv_trans (raw_add_assoc a.1 b.1 c.1)
+      (raw_add_congr (qEqv_refl a.1) (qEqv_symm (qNorm_eqv (rawAdd natOps b.1 c.1))))))
+
+theorem qc_add_comm (a b : Qc) : qcAdd a b = qcAdd b a := qcOf_congr (raw_add_comm a.1 b.1)
+
+theorem qc_zero_add (a : Qc) : qcAdd qcZero a = a :=
+  (qcOf_congr (qEqv_trans (raw_add_congr (qNorm_eqv raw0) (qEqv_refl a.1)) (raw_zero_add a.1))).trans
+    (qcOf_val a)
+
+theorem qc_add_neg (a : Qc) : qcAdd a (qcNeg a) = qcZero :=
+  qcOf_congr (qEqv_trans (raw_add_congr (qEqv_refl a.1) (qNorm_eqv (rawNeg a.1))) (raw_add_neg a.1))
+
+theorem qc_mul_assoc (a b c : Qc) : qcMul (qcMul a b) c = qcMul a (qcMul b c) :=
+  qcOf_congr (qEqv_trans (raw_mul_congr (qNorm_eqv (rawMul natOps a.1 b.1)) (qEqv_refl c.1))
+    (qEqv_trans (raw_mul_assoc a.1 b.1 c.1)
+      (raw_mul_congr (qEqv_refl a.1) (qEqv_symm (qNorm_eqv (rawMul natOps b.1 c.1))))))
+
+theorem qc_mul_comm (a b : Qc) : qcMul a b = qcMul b a := qcOf_congr (raw_mul_comm a.1 b.1)
+
+theorem qc_one_mul (a : Qc) : qcMul qcOne a = a :=
+  (qcOf_congr (qEqv_trans (raw_mul_congr (qNorm_eqv raw1) (qEqv_refl a.1)) (raw_one_mul a.1))).trans
+    (qcOf_val a)
+
+theorem qc_left_distrib (a b c : Qc) : qcMul a (qcAdd b c) = qcAdd (qcMul a b) (qcMul a c) :=
+  qcOf_congr (qEqv_trans (raw_mul_congr (qEqv_refl a.1) (qNorm_eqv (rawAdd natOps b.1 c.1)))
+    (qEqv_trans (raw_left_distrib a.1 b.1 c.1)
+      (raw_add_congr (qEqv_symm (qNorm_eqv (rawMul natOps a.1 b.1)))
+                     (qEqv_symm (qNorm_eqv (rawMul natOps a.1 c.1))))))
+
+theorem qc_eq_zero_of_raw {a : Qc} (h : a.1.p = a.1.m) : a = qcZero :=
+  Subtype.ext ((a.2.symm.trans (qNorm_zero_of_eq h)).trans (qNorm_zero_of_eq (x := raw0) rfl).symm)
+
+theorem qc_mul_inv {a : Qc} (h : a ≠ qcZero) : qcMul a (qcInv a) = qcOne :=
+  qcOf_congr (qEqv_trans (raw_mul_congr (qEqv_refl a.1) (qNorm_eqv (rawInv a.1)))
+    (raw_mul_inv (fun he => h (qc_eq_zero_of_raw he))))
+
+theorem qc_pos_one : qcPos qcOne := qPos_congr (qEqv_symm (qNorm_eqv raw1)) (Nat.succ_pos 0)
+
+theorem qc_not_pos_zero : ¬ qcPos qcZero :=
+  fun h => Nat.lt_irrefl 0 (qPos_congr (qNorm_eqv raw0) h)
+
+theorem qc_pos_add {a b : Qc} (ha : qcPos a) (hb : qcPos b) : qcPos (qcAdd a b) :=
+  qPos_congr (qEqv_symm (qNorm_eqv (rawAdd natOps a.1 b.1))) (raw_pos_add ha hb)
+
+theorem qc_pos_mul {a b : Qc} (ha : qcPos a) (hb : qcPos b) : qcPos (qcMul a b) :=
+  qPos_congr (qEqv_symm (qNorm_eqv (rawMul natOps a.1 b.1))) (raw_pos_mul ha hb)
+
+theorem qc_trichotomy (a : Qc) : a = qcZero ∨ qcPos a ∨ qcPos (qcNeg a) :=
+  match Nat.lt_trichotomy a.1.m a.1.p with
+  | Or.inl hlt => Or.inr (Or.inl hlt)
+  | Or.inr (Or.inl heq) => Or.inl (qc_eq_zero_of_raw heq.symm)
+  | Or.inr (Or.inr hgt) => Or.inr (Or.inr (qPos_congr (qEqv_symm (qNorm_eqv (rawNeg a.1))) hgt))
+
+/-! ### Totally ordered fields presented by a positive cone -/
+
+/-- A totally ordered field: commutative field laws, a positive cone closed under `+` and `*`,
+    and trichotomy `a = 0 ∨ 0 < a ∨ 0 < -a`. -/
+structure OrdField (K : Type) where
+  zero : K
+  one  : K
+  add  : K → K → K
+  neg  : K → K
+  mul  : K → K → K
+  inv  : K → K
+  Pos  : K → Prop
+  add_assoc    : ∀ a b c, add (add a b) c = add a (add b c)
+  add_comm     : ∀ a b, add a b = add b a
+  zero_add     : ∀ a, add zero a = a
+  add_neg      : ∀ a, add a (neg a) = zero
+  mul_assoc    : ∀ a b c, mul (mul a b) c = mul a (mul b c)
+  mul_comm     : ∀ a b, mul a b = mul b a
+  one_mul      : ∀ a, mul one a = a
+  left_distrib : ∀ a b c, mul a (add b c) = add (mul a b) (mul a c)
+  mul_inv      : ∀ {a}, a ≠ zero → mul a (inv a) = one
+  pos_one      : Pos one
+  not_pos_zero : ¬ Pos zero
+  pos_add      : ∀ {a b}, Pos a → Pos b → Pos (add a b)
+  pos_mul      : ∀ {a b}, Pos a → Pos b → Pos (mul a b)
+  trichotomy   : ∀ a, a = zero ∨ Pos a ∨ Pos (neg a)
+
+def qcField : OrdField Qc where
+  zero := qcZero
+  one := qcOne
+  add := qcAdd
+  neg := qcNeg
+  mul := qcMul
+  inv := qcInv
+  Pos := qcPos
+  add_assoc := qc_add_assoc
+  add_comm := qc_add_comm
+  zero_add := qc_zero_add
+  add_neg := qc_add_neg
+  mul_assoc := qc_mul_assoc
+  mul_comm := qc_mul_comm
+  one_mul := qc_one_mul
+  left_distrib := qc_left_distrib
+  mul_inv := fun h => qc_mul_inv h
+  pos_one := qc_pos_one
+  not_pos_zero := qc_not_pos_zero
+  pos_add := fun ha hb => qc_pos_add ha hb
+  pos_mul := fun ha hb => qc_pos_mul ha hb
+  trichotomy := qc_trichotomy
+
+/-! ### Ordered-field lemma library and reflective ring identities -/
+
+def ofSub {K : Type} (F : OrdField K) (a b : K) : K := F.add a (F.neg b)
+
+def ofNat {K : Type} (F : OrdField K) (n : Nat) : K := ringNat F.zero F.one F.add n
+
+theorem ofAdd_zero {K : Type} (F : OrdField K) (a : K) : F.add a F.zero = a :=
+  (F.add_comm a F.zero).trans (F.zero_add a)
+
+theorem ofNeg_add {K : Type} (F : OrdField K) (a : K) : F.add (F.neg a) a = F.zero :=
+  (F.add_comm (F.neg a) a).trans (F.add_neg a)
+
+theorem ofRight_distrib {K : Type} (F : OrdField K) (a b c : K) :
+    F.mul (F.add a b) c = F.add (F.mul a c) (F.mul b c) := by
+  rw [F.mul_comm (F.add a b) c, F.left_distrib, F.mul_comm c a, F.mul_comm c b]
+
+theorem ofAdd_left_cancel {K : Type} (F : OrdField K) {a b c : K}
+    (h : F.add a b = F.add a c) : b = c := by
+  have h1 := congrArg (F.add (F.neg a)) h
+  rw [← F.add_assoc, ← F.add_assoc, ofNeg_add, F.zero_add, F.zero_add] at h1
+  exact h1
+
+theorem ofAdd_right_cancel {K : Type} (F : OrdField K) {a b c : K}
+    (h : F.add a c = F.add b c) : a = b := by
+  rw [F.add_comm a c, F.add_comm b c] at h
+  exact ofAdd_left_cancel F h
+
+theorem ofMul_zero {K : Type} (F : OrdField K) (a : K) : F.mul a F.zero = F.zero := by
+  have h : F.add (F.mul a F.zero) (F.mul a F.zero) = F.add (F.mul a F.zero) F.zero := by
+    rw [← F.left_distrib, F.zero_add, ofAdd_zero]
+  exact ofAdd_left_cancel F h
+
+theorem ofZero_mul {K : Type} (F : OrdField K) (a : K) : F.mul F.zero a = F.zero :=
+  (F.mul_comm F.zero a).trans (ofMul_zero F a)
+
+theorem ofNeg_unique {K : Type} (F : OrdField K) {a b : K}
+    (h : F.add a b = F.zero) : b = F.neg a :=
+  ofAdd_left_cancel F (h.trans (F.add_neg a).symm)
+
+theorem ofNeg_zero {K : Type} (F : OrdField K) : F.neg F.zero = F.zero :=
+  (ofNeg_unique F (F.zero_add F.zero)).symm
+
+theorem ofNeg_neg {K : Type} (F : OrdField K) (a : K) : F.neg (F.neg a) = a :=
+  (ofNeg_unique F (ofNeg_add F a)).symm
+
+theorem ofNeg_add_distrib {K : Type} (F : OrdField K) (a b : K) :
+    F.neg (F.add a b) = F.add (F.neg a) (F.neg b) := by
+  symm; apply ofNeg_unique F
+  rw [F.add_assoc, ← F.add_assoc b (F.neg a) (F.neg b), F.add_comm b (F.neg a),
+      F.add_assoc (F.neg a) b (F.neg b), F.add_neg, ofAdd_zero, F.add_neg]
+
+theorem ofMul_neg {K : Type} (F : OrdField K) (a b : K) :
+    F.mul a (F.neg b) = F.neg (F.mul a b) := by
+  apply ofNeg_unique F
+  rw [← F.left_distrib, F.add_neg, ofMul_zero]
+
+theorem ofNeg_mul {K : Type} (F : OrdField K) (a b : K) :
+    F.mul (F.neg a) b = F.neg (F.mul a b) := by
+  rw [F.mul_comm (F.neg a) b, ofMul_neg, F.mul_comm]
+
+theorem ofNeg_mul_neg {K : Type} (F : OrdField K) (a b : K) :
+    F.mul (F.neg a) (F.neg b) = F.mul a b := by
+  rw [ofNeg_mul, ofMul_neg, ofNeg_neg]
+
+theorem ofSub_eq_zero {K : Type} (F : OrdField K) {a b : K} (h : ofSub F a b = F.zero) : a = b :=
+  ofAdd_right_cancel F (h.trans (F.add_neg b).symm)
+
+theorem ofAdd4 {K : Type} (F : OrdField K) (a b c d : K) :
+    F.add (F.add a b) (F.add c d) = F.add (F.add a c) (F.add b d) := by
+  rw [F.add_assoc a b, F.add_assoc a c]
+  apply congrArg (F.add a)
+  rw [← F.add_assoc b c d, F.add_comm b c, F.add_assoc c b d]
+
+def ofSemi {K : Type} (F : OrdField K) : SemiLaws K :=
+  ⟨F.zero, F.one, F.add, F.mul, F.add_assoc, F.add_comm, F.zero_add, F.mul_assoc, F.mul_comm,
+   F.one_mul, F.left_distrib, ofMul_zero F⟩
+
+theorem ofSub_add {K : Type} (F : OrdField K) (a b c d : K) :
+    F.add (ofSub F a b) (ofSub F c d) = ofSub F (F.add a c) (F.add b d) := by
+  unfold ofSub
+  rw [ofNeg_add_distrib, ofAdd4]
+
+theorem ofSub_neg {K : Type} (F : OrdField K) (a b : K) : F.neg (ofSub F a b) = ofSub F b a := by
+  unfold ofSub
+  rw [ofNeg_add_distrib, ofNeg_neg, F.add_comm]
+
+theorem ofSub_mul {K : Type} (F : OrdField K) (a b c d : K) :
+    F.mul (ofSub F a b) (ofSub F c d) =
+    ofSub F (F.add (F.mul a c) (F.mul b d)) (F.add (F.mul a d) (F.mul b c)) := by
+  unfold ofSub
+  rw [ofRight_distrib, F.left_distrib, F.left_distrib, ofMul_neg, ofNeg_mul, ofNeg_mul_neg,
+      ofNeg_add_distrib, F.add_comm (F.neg (F.mul b c)) (F.mul b d),
+      ofAdd4 F (F.mul a c) (F.neg (F.mul a d)) (F.mul b d) (F.neg (F.mul b c))]
+
+theorem ofSub_congr {K : Type} (F : OrdField K) {p n p' n' : K}
+    (h : F.add p n' = F.add p' n) : ofSub F p n = ofSub F p' n' := by
+  apply ofAdd_right_cancel F (c := F.add n n')
+  have e1 : F.add (ofSub F p n) (F.add n n') = F.add p n' := by
+    unfold ofSub
+    rw [F.add_assoc, ← F.add_assoc (F.neg n), ofNeg_add, F.zero_add]
+  have e2 : F.add (ofSub F p' n') (F.add n n') = F.add p' n := by
+    unfold ofSub
+    rw [F.add_assoc, F.add_comm n n', ← F.add_assoc (F.neg n'), ofNeg_add, F.zero_add]
+  rw [e1, e2, h]
+
+inductive RExpr where
+  | var (i : Nat)
+  | nat (n : Nat)
+  | add (a b : RExpr)
+  | mul (a b : RExpr)
+  | neg (a : RExpr)
+
+def rOps : AOps RExpr := ⟨.nat 0, .nat 1, .add, .mul, .neg⟩
+
+def ofOps {K : Type} (F : OrdField K) : AOps K := ⟨F.zero, F.one, F.add, F.mul, F.neg⟩
+
+def rEval {K : Type} (F : OrdField K) (env : Nat → K) : RExpr → K
+  | .var i => env i
+  | .nat n => ofNat F n
+  | .add a b => F.add (rEval F env a) (rEval F env b)
+  | .mul a b => F.mul (rEval F env a) (rEval F env b)
+  | .neg a => F.neg (rEval F env a)
+
+/-- Positive and negative parts of a ring expression as semiring expressions. -/
+def rSplit : RExpr → PExpr × PExpr
+  | .var i => (.var i, .nat 0)
+  | .nat n => (.nat n, .nat 0)
+  | .add a b => (.add (rSplit a).1 (rSplit b).1, .add (rSplit a).2 (rSplit b).2)
+  | .mul a b => (.add (.mul (rSplit a).1 (rSplit b).1) (.mul (rSplit a).2 (rSplit b).2),
+                 .add (.mul (rSplit a).1 (rSplit b).2) (.mul (rSplit a).2 (rSplit b).1))
+  | .neg a => ((rSplit a).2, (rSplit a).1)
+
+theorem rSplit_sound {K : Type} (F : OrdField K) (env : Nat → K) :
+    (e : RExpr) → rEval F env e =
+      ofSub F (pEval (ofSemi F) env (rSplit e).1) (pEval (ofSemi F) env (rSplit e).2)
+  | .var i => by
+    change env i = F.add (env i) (F.neg F.zero)
+    rw [ofNeg_zero, ofAdd_zero]
+  | .nat n => by
+    change ofNat F n = F.add (ofNat F n) (F.neg F.zero)
+    rw [ofNeg_zero, ofAdd_zero]
+  | .add a b => by
+    change F.add (rEval F env a) (rEval F env b) =
+      ofSub F (F.add (pEval (ofSemi F) env (rSplit a).1) (pEval (ofSemi F) env (rSplit b).1))
+              (F.add (pEval (ofSemi F) env (rSplit a).2) (pEval (ofSemi F) env (rSplit b).2))
+    rw [rSplit_sound F env a, rSplit_sound F env b, ofSub_add]
+  | .mul a b => by
+    change F.mul (rEval F env a) (rEval F env b) =
+      ofSub F (F.add (F.mul (pEval (ofSemi F) env (rSplit a).1) (pEval (ofSemi F) env (rSplit b).1))
+                     (F.mul (pEval (ofSemi F) env (rSplit a).2) (pEval (ofSemi F) env (rSplit b).2)))
+              (F.add (F.mul (pEval (ofSemi F) env (rSplit a).1) (pEval (ofSemi F) env (rSplit b).2))
+                     (F.mul (pEval (ofSemi F) env (rSplit a).2) (pEval (ofSemi F) env (rSplit b).1)))
+    rw [rSplit_sound F env a, rSplit_sound F env b, ofSub_mul]
+  | .neg a => by
+    change F.neg (rEval F env a) =
+      ofSub F (pEval (ofSemi F) env (rSplit a).2) (pEval (ofSemi F) env (rSplit a).1)
+    rw [rSplit_sound F env a, ofSub_neg]
+
+/-- Two ring expressions agree as soon as `a⁺ + b⁻` and `b⁺ + a⁻` have the same semiring normal form. -/
+theorem ring_eq {K : Type} (F : OrdField K) (env : Nat → K) (a b : RExpr)
+    (h : pNorm (.add (rSplit a).1 (rSplit b).2) = pNorm (.add (rSplit b).1 (rSplit a).2)) :
+    rEval F env a = rEval F env b := by
+  rw [rSplit_sound F env a, rSplit_sound F env b]
+  exact ofSub_congr F (semi_eq (ofSemi F) env _ _ h)
+
+theorem ofPos_ne_zero {K : Type} (F : OrdField K) {a : K} (h : F.Pos a) : a ≠ F.zero :=
+  fun e => F.not_pos_zero (e ▸ h)
+
+theorem ofNot_pos_neg {K : Type} (F : OrdField K) {a : K} (h : F.Pos a) (hn : F.Pos (F.neg a)) : False :=
+  F.not_pos_zero (F.add_neg a ▸ F.pos_add h hn)
+
+theorem ofPos_sq {K : Type} (F : OrdField K) {a : K} (h : a ≠ F.zero) : F.Pos (F.mul a a) :=
+  match F.trichotomy a with
+  | Or.inl h0 => False.elim (h h0)
+  | Or.inr (Or.inl hp) => F.pos_mul hp hp
+  | Or.inr (Or.inr hn) => ofNeg_mul_neg F a a ▸ F.pos_mul hn hn
+
+theorem ofEq_zero_or_ne {K : Type} (F : OrdField K) (a : K) : a = F.zero ∨ a ≠ F.zero :=
+  match F.trichotomy a with
+  | Or.inl h0 => Or.inl h0
+  | Or.inr (Or.inl hp) => Or.inr (ofPos_ne_zero F hp)
+  | Or.inr (Or.inr hn) => Or.inr (fun e => F.not_pos_zero (by
+      rw [e, ofNeg_zero] at hn; exact hn))
+
+theorem ofInv_mul {K : Type} (F : OrdField K) {a : K} (ha : a ≠ F.zero) : F.mul (F.inv a) a = F.one :=
+  (F.mul_comm (F.inv a) a).trans (F.mul_inv ha)
+
+theorem ofMul_eq_zero {K : Type} (F : OrdField K) {a b : K}
+    (h : F.mul a b = F.zero) : a = F.zero ∨ b = F.zero :=
+  match ofEq_zero_or_ne F a with
+  | Or.inl ha => Or.inl ha
+  | Or.inr ha =>
+    Or.inr (by
+      have h1 := congrArg (F.mul (F.inv a)) h
+      rw [← F.mul_assoc, ofInv_mul F ha, F.one_mul, ofMul_zero] at h1
+      exact h1)
+
+theorem ofMul_left_cancel {K : Type} (F : OrdField K) {a b c : K}
+    (ha : a ≠ F.zero) (h : F.mul a b = F.mul a c) : b = c := by
+  have h1 := congrArg (F.mul (F.inv a)) h
+  rw [← F.mul_assoc, ← F.mul_assoc, ofInv_mul F ha, F.one_mul, F.one_mul] at h1
+  exact h1
+
+theorem ofInv_ne_zero {K : Type} (F : OrdField K) {a : K} (ha : a ≠ F.zero) : F.inv a ≠ F.zero :=
+  fun e => ofPos_ne_zero F F.pos_one (by
+    have h := F.mul_inv ha
+    rw [e, ofMul_zero] at h
+    exact h.symm)
+
+theorem ofPos_inv {K : Type} (F : OrdField K) {a : K} (h : F.Pos a) : F.Pos (F.inv a) := by
+  have hne := ofPos_ne_zero F h
+  have hp := F.pos_mul h (ofPos_sq F (ofInv_ne_zero F hne))
+  rw [← F.mul_assoc, F.mul_inv hne, F.one_mul] at hp
+  exact hp
+
+theorem ofPos_of_mul_pos {K : Type} (F : OrdField K) {a b : K}
+    (hab : F.Pos (F.mul a b)) (ha : F.Pos a) : F.Pos b := by
+  have hp := F.pos_mul (ofPos_inv F ha) hab
+  rw [← F.mul_assoc, ofInv_mul F (ofPos_ne_zero F ha), F.one_mul] at hp
+  exact hp
+
+/-- If `u * v` and `u + v` are both positive then `u` is positive. -/
+theorem ofPos_of_mul_add {K : Type} (F : OrdField K) {u v : K}
+    (hm : F.Pos (F.mul u v)) (hs : F.Pos (F.add u v)) : F.Pos u :=
+  match F.trichotomy u with
+  | Or.inl h0 => False.elim (F.not_pos_zero (by
+      rw [h0, ofZero_mul] at hm; exact hm))
+  | Or.inr (Or.inl hp) => hp
+  | Or.inr (Or.inr hn) => False.elim (by
+      have hnv : F.Pos (F.neg v) := ofPos_of_mul_pos F (by rw [ofNeg_mul_neg]; exact hm) hn
+      have hsum := F.pos_add hn hnv
+      rw [← ofNeg_add_distrib] at hsum
+      exact ofNot_pos_neg F hs hsum)
+
+theorem ofSq_eq_sq {K : Type} (F : OrdField K) {a b : K}
+    (h : F.mul a a = F.mul b b) : a = b ∨ a = F.neg b := by
+  have h0 : F.mul (ofSub F a b) (F.add a b) = F.zero := by
+    unfold ofSub
+    rw [ofRight_distrib, F.left_distrib, F.left_distrib, ofNeg_mul, ofNeg_mul,
+        F.mul_comm b a, h, F.add_assoc, ← F.add_assoc (F.mul a b),
+        F.add_neg, F.zero_add, F.add_neg]
+  match ofMul_eq_zero F h0 with
+  | Or.inl h1 => exact Or.inl (ofSub_eq_zero F h1)
+  | Or.inr h2 => exact Or.inr (ofNeg_unique F ((F.add_comm b a).trans h2))
+
+/-! ### Quadratic extension `K(sqrt e)` of a totally ordered field by a positive non-square `e` -/
+
+theorem pairExt {A B : Type} {a c : A} {b d : B} (h1 : a = c) (h2 : b = d) : (a, b) = (c, d) := by
+  rw [h1, h2]
+
+def qdAdd {A : Type} (O : AOps A) (x y : A × A) : A × A := (O.add x.1 y.1, O.add x.2 y.2)
+
+def qdNeg {A : Type} (O : AOps A) (x : A × A) : A × A := (O.neg x.1, O.neg x.2)
+
+/-- `(p + q sqrt e) (r + s sqrt e) = (p r + e q s) + (p s + q r) sqrt e`. -/
+def qdMul {A : Type} (O : AOps A) (e : A) (x y : A × A) : A × A :=
+  (O.add (O.mul x.1 y.1) (O.mul e (O.mul x.2 y.2)), O.add (O.mul x.1 y.2) (O.mul x.2 y.1))
+
+/-- The norm `p^2 - e q^2` of `p + q sqrt e`. -/
+def qdNorm {A : Type} (O : AOps A) (e : A) (x : A × A) : A :=
+  O.add (O.mul x.1 x.1) (O.neg (O.mul e (O.mul x.2 x.2)))
+
+def qdV1 {A : Type} (O : AOps A) (e : A) (x y : A × A) : A :=
+  O.add (O.mul x.1 y.1) (O.neg (O.mul e (O.mul x.2 y.2)))
+
+def qdV2 {A : Type} (O : AOps A) (x y : A × A) : A :=
+  O.add (O.mul x.1 y.2) (O.neg (O.mul x.2 y.1))
+
+def qdW1 {A : Type} (O : AOps A) (e : A) (x y : A × A) : A :=
+  O.add (O.mul e (O.mul x.2 y.2)) (O.neg (O.mul x.1 y.1))
+
+def qdInv {K : Type} (F : OrdField K) (e : K) (x : K × K) : K × K :=
+  (F.mul x.1 (F.inv (qdNorm (ofOps F) e x)), F.mul (F.neg x.2) (F.inv (qdNorm (ofOps F) e x)))
+
+/-- Positivity in `K(sqrt e)` with `sqrt e > 0`: both conjugates positive, or the norm negative and
+    the `sqrt e` coefficient positive. -/
+def qdPos {K : Type} (F : OrdField K) (e : K) (x : K × K) : Prop :=
+  (F.Pos (qdNorm (ofOps F) e x) ∧ F.Pos x.1) ∨ (F.Pos (F.neg (qdNorm (ofOps F) e x)) ∧ F.Pos x.2)
+
+def rE : RExpr := .var 0
+def rX : RExpr × RExpr := (.var 1, .var 2)
+def rY : RExpr × RExpr := (.var 3, .var 4)
+def rZ : RExpr × RExpr := (.var 5, .var 6)
+
+def envQ {K : Type} (F : OrdField K) (e : K) (x y z : K × K) : Nat → K :=
+  envGet F.zero [e, x.1, x.2, y.1, y.2, z.1, z.2]
+
+theorem qd_mul_comm {K : Type} (F : OrdField K) (e : K) (x y : K × K) :
+    qdMul (ofOps F) e x y = qdMul (ofOps F) e y x :=
+  pairExt (ring_eq F (envQ F e x y x) (qdMul rOps rE rX rY).1 (qdMul rOps rE rY rX).1 rfl)
+          (ring_eq F (envQ F e x y x) (qdMul rOps rE rX rY).2 (qdMul rOps rE rY rX).2 rfl)
+
+theorem qd_mul_assoc {K : Type} (F : OrdField K) (e : K) (x y z : K × K) :
+    qdMul (ofOps F) e (qdMul (ofOps F) e x y) z = qdMul (ofOps F) e x (qdMul (ofOps F) e y z) :=
+  pairExt
+    (ring_eq F (envQ F e x y z) (qdMul rOps rE (qdMul rOps rE rX rY) rZ).1
+      (qdMul rOps rE rX (qdMul rOps rE rY rZ)).1 rfl)
+    (ring_eq F (envQ F e x y z) (qdMul rOps rE (qdMul rOps rE rX rY) rZ).2
+      (qdMul rOps rE rX (qdMul rOps rE rY rZ)).2 rfl)
+
+theorem qd_one_mul {K : Type} (F : OrdField K) (e : K) (x : K × K) :
+    qdMul (ofOps F) e (F.one, F.zero) x = x :=
+  pairExt (ring_eq F (envQ F e x x x) (qdMul rOps rE (.nat 1, .nat 0) rX).1 rX.1 rfl)
+          (ring_eq F (envQ F e x x x) (qdMul rOps rE (.nat 1, .nat 0) rX).2 rX.2 rfl)
+
+theorem qd_left_distrib {K : Type} (F : OrdField K) (e : K) (x y z : K × K) :
+    qdMul (ofOps F) e x (qdAdd (ofOps F) y z) =
+    qdAdd (ofOps F) (qdMul (ofOps F) e x y) (qdMul (ofOps F) e x z) :=
+  pairExt
+    (ring_eq F (envQ F e x y z) (qdMul rOps rE rX (qdAdd rOps rY rZ)).1
+      (qdAdd rOps (qdMul rOps rE rX rY) (qdMul rOps rE rX rZ)).1 rfl)
+    (ring_eq F (envQ F e x y z) (qdMul rOps rE rX (qdAdd rOps rY rZ)).2
+      (qdAdd rOps (qdMul rOps rE rX rY) (qdMul rOps rE rX rZ)).2 rfl)
+
+theorem qdNorm_mul {K : Type} (F : OrdField K) (e : K) (x y : K × K) :
+    qdNorm (ofOps F) e (qdMul (ofOps F) e x y) =
+    F.mul (qdNorm (ofOps F) e x) (qdNorm (ofOps F) e y) :=
+  ring_eq F (envQ F e x y x) (qdNorm rOps rE (qdMul rOps rE rX rY))
+    (.mul (qdNorm rOps rE rX) (qdNorm rOps rE rY)) rfl
+
+theorem qdNorm_neg {K : Type} (F : OrdField K) (e : K) (x : K × K) :
+    qdNorm (ofOps F) e (qdNeg (ofOps F) x) = qdNorm (ofOps F) e x :=
+  ring_eq F (envQ F e x x x) (qdNorm rOps rE (qdNeg rOps rX)) (qdNorm rOps rE rX) rfl
+
+/-- Anisotropy of the norm form: this is exactly where `e` being a non-square is used. -/
+theorem qdNorm_eq_zero {K : Type} (F : OrdField K) (e : K)
+    (hns : ∀ a b : K, F.mul a a = F.mul e (F.mul b b) → b = F.zero)
+    {x : K × K} (h : qdNorm (ofOps F) e x = F.zero) : x = (F.zero, F.zero) := by
+  have h1 : F.mul x.1 x.1 = F.mul e (F.mul x.2 x.2) := ofSub_eq_zero F h
+  have hq : x.2 = F.zero := hns x.1 x.2 h1
+  rw [hq, ofMul_zero, ofMul_zero] at h1
+  exact pairExt ((ofMul_eq_zero F h1).elim id id) hq
+
+theorem qd_mul_inv {K : Type} (F : OrdField K) (e : K)
+    (hns : ∀ a b : K, F.mul a a = F.mul e (F.mul b b) → b = F.zero)
+    {x : K × K} (hx : x ≠ (F.zero, F.zero)) :
+    qdMul (ofOps F) e x (qdInv F e x) = (F.one, F.zero) := by
+  have hN : qdNorm (ofOps F) e x ≠ F.zero := fun h => hx (qdNorm_eq_zero F e hns h)
+  have c1 : (qdMul (ofOps F) e x (qdInv F e x)).1 =
+      F.mul (qdNorm (ofOps F) e x) (F.inv (qdNorm (ofOps F) e x)) :=
+    ring_eq F (envGet F.zero [e, x.1, x.2, F.inv (qdNorm (ofOps F) e x)])
+      (qdMul rOps rE rX (.mul rX.1 (.var 3), .mul (.neg rX.2) (.var 3))).1
+      (.mul (qdNorm rOps rE rX) (.var 3)) rfl
+  have c2 : (qdMul (ofOps F) e x (qdInv F e x)).2 = F.zero :=
+    ring_eq F (envGet F.zero [e, x.1, x.2, F.inv (qdNorm (ofOps F) e x)])
+      (qdMul rOps rE rX (.mul rX.1 (.var 3), .mul (.neg rX.2) (.var 3))).2 (.nat 0) rfl
+  exact pairExt (c1.trans (F.mul_inv hN)) c2
+
+theorem qdNorm_inv {K : Type} (F : OrdField K) (e : K) {x : K × K}
+    (hN : qdNorm (ofOps F) e x ≠ F.zero) :
+    qdNorm (ofOps F) e (qdInv F e x) = F.inv (qdNorm (ofOps F) e x) := by
+  have c : qdNorm (ofOps F) e (qdInv F e x) =
+      F.mul (qdNorm (ofOps F) e x)
+        (F.mul (F.inv (qdNorm (ofOps F) e x)) (F.inv (qdNorm (ofOps F) e x))) :=
+    ring_eq F (envGet F.zero [e, x.1, x.2, F.inv (qdNorm (ofOps F) e x)])
+      (qdNorm rOps rE (.mul rX.1 (.var 3), .mul (.neg rX.2) (.var 3)))
+      (.mul (qdNorm rOps rE rX) (.mul (.var 3) (.var 3))) rfl
+  rw [c, ← F.mul_assoc, F.mul_inv hN, F.one_mul]
+
+theorem qd_not_pos_zero {K : Type} (F : OrdField K) (e : K) : ¬ qdPos F e (F.zero, F.zero) :=
+  fun h => match h with
+  | Or.inl h1 => F.not_pos_zero h1.2
+  | Or.inr h2 => F.not_pos_zero h2.2
+
+theorem qd_pos_one {K : Type} (F : OrdField K) (e : K) : qdPos F e (F.one, F.zero) :=
+  Or.inl ⟨by
+    show F.Pos (F.add (F.mul F.one F.one) (F.neg (F.mul e (F.mul F.zero F.zero))))
+    rw [F.one_mul, ofMul_zero, ofMul_zero, ofNeg_zero, ofAdd_zero]
+    exact F.pos_one, F.pos_one⟩
+
+theorem qdPos_I_I {K : Type} (F : OrdField K) (e : K) (he : F.Pos e) {x y : K × K}
+    (hx : F.Pos (qdNorm (ofOps F) e x) ∧ F.Pos x.1)
+    (hy : F.Pos (qdNorm (ofOps F) e y) ∧ F.Pos y.1) :
+    qdPos F e (qdMul (ofOps F) e x y) := by
+  refine Or.inl ⟨by rw [qdNorm_mul]; exact F.pos_mul hx.1 hy.1, ?_⟩
+  show F.Pos (F.add (F.mul x.1 y.1) (F.mul e (F.mul x.2 y.2)))
+  cases ofEq_zero_or_ne F x.2 with
+  | inl hq =>
+    rw [hq, ofZero_mul, ofMul_zero, ofAdd_zero]
+    exact F.pos_mul hx.2 hy.2
+  | inr hq =>
+    have hm : F.mul (qdMul (ofOps F) e x y).1 (qdV1 (ofOps F) e x y) =
+        F.add (F.mul (qdNorm (ofOps F) e x) (F.mul y.1 y.1))
+              (F.mul (F.mul e (F.mul x.2 x.2)) (qdNorm (ofOps F) e y)) :=
+      ring_eq F (envQ F e x y x) (.mul (qdMul rOps rE rX rY).1 (qdV1 rOps rE rX rY))
+        (.add (.mul (qdNorm rOps rE rX) (.mul rY.1 rY.1))
+              (.mul (.mul rE (.mul rX.2 rX.2)) (qdNorm rOps rE rY))) rfl
+    have hs : F.add (qdMul (ofOps F) e x y).1 (qdV1 (ofOps F) e x y) =
+        F.add (F.mul x.1 y.1) (F.mul x.1 y.1) :=
+      ring_eq F (envQ F e x y x) (.add (qdMul rOps rE rX rY).1 (qdV1 rOps rE rX rY))
+        (.add (.mul rX.1 rY.1) (.mul rX.1 rY.1)) rfl
+    exact ofPos_of_mul_add F
+      (hm ▸ F.pos_add (F.pos_mul hx.1 (ofPos_sq F (ofPos_ne_zero F hy.2)))
+                      (F.pos_mul (F.pos_mul he (ofPos_sq F hq)) hy.1))
+      (hs ▸ F.pos_add (F.pos_mul hx.2 hy.2) (F.pos_mul hx.2 hy.2))
+
+theorem qdPos_I_II {K : Type} (F : OrdField K) (e : K) (he : F.Pos e) {x y : K × K}
+    (hx : F.Pos (qdNorm (ofOps F) e x) ∧ F.Pos x.1)
+    (hy : F.Pos (F.neg (qdNorm (ofOps F) e y)) ∧ F.Pos y.2) :
+    qdPos F e (qdMul (ofOps F) e x y) := by
+  refine Or.inr ⟨by rw [qdNorm_mul, ← ofMul_neg]; exact F.pos_mul hx.1 hy.1, ?_⟩
+  show F.Pos (F.add (F.mul x.1 y.2) (F.mul x.2 y.1))
+  cases ofEq_zero_or_ne F x.2 with
+  | inl hq =>
+    rw [hq, ofZero_mul, ofAdd_zero]
+    exact F.pos_mul hx.2 hy.2
+  | inr hq =>
+    have hm : F.mul e (F.mul (qdMul (ofOps F) e x y).2 (qdV2 (ofOps F) x y)) =
+        F.add (F.mul (qdNorm (ofOps F) e x) (F.mul e (F.mul y.2 y.2)))
+              (F.mul (F.mul e (F.mul x.2 x.2)) (F.neg (qdNorm (ofOps F) e y))) :=
+      ring_eq F (envQ F e x y x) (.mul rE (.mul (qdMul rOps rE rX rY).2 (qdV2 rOps rX rY)))
+        (.add (.mul (qdNorm rOps rE rX) (.mul rE (.mul rY.2 rY.2)))
+              (.mul (.mul rE (.mul rX.2 rX.2)) (.neg (qdNorm rOps rE rY)))) rfl
+    have hs : F.add (qdMul (ofOps F) e x y).2 (qdV2 (ofOps F) x y) =
+        F.add (F.mul x.1 y.2) (F.mul x.1 y.2) :=
+      ring_eq F (envQ F e x y x) (.add (qdMul rOps rE rX rY).2 (qdV2 rOps rX rY))
+        (.add (.mul rX.1 rY.2) (.mul rX.1 rY.2)) rfl
+    exact ofPos_of_mul_add F
+      (ofPos_of_mul_pos F
+        (hm ▸ F.pos_add (F.pos_mul hx.1 (F.pos_mul he (ofPos_sq F (ofPos_ne_zero F hy.2))))
+                        (F.pos_mul (F.pos_mul he (ofPos_sq F hq)) hy.1)) he)
+      (hs ▸ F.pos_add (F.pos_mul hx.2 hy.2) (F.pos_mul hx.2 hy.2))
+
+theorem qdPos_II_II {K : Type} (F : OrdField K) (e : K) (he : F.Pos e) {x y : K × K}
+    (hx : F.Pos (F.neg (qdNorm (ofOps F) e x)) ∧ F.Pos x.2)
+    (hy : F.Pos (F.neg (qdNorm (ofOps F) e y)) ∧ F.Pos y.2) :
+    qdPos F e (qdMul (ofOps F) e x y) := by
+  refine Or.inl ⟨by rw [qdNorm_mul, ← ofNeg_mul_neg]; exact F.pos_mul hx.1 hy.1, ?_⟩
+  show F.Pos (F.add (F.mul x.1 y.1) (F.mul e (F.mul x.2 y.2)))
+  cases ofEq_zero_or_ne F x.1 with
+  | inl hp =>
+    rw [hp, ofZero_mul, F.zero_add]
+    exact F.pos_mul he (F.pos_mul hx.2 hy.2)
+  | inr hp =>
+    have hm : F.mul (qdMul (ofOps F) e x y).1 (qdW1 (ofOps F) e x y) =
+        F.add (F.mul (F.neg (qdNorm (ofOps F) e x)) (F.mul e (F.mul y.2 y.2)))
+              (F.mul (F.mul x.1 x.1) (F.neg (qdNorm (ofOps F) e y))) :=
+      ring_eq F (envQ F e x y x) (.mul (qdMul rOps rE rX rY).1 (qdW1 rOps rE rX rY))
+        (.add (.mul (.neg (qdNorm rOps rE rX)) (.mul rE (.mul rY.2 rY.2)))
+              (.mul (.mul rX.1 rX.1) (.neg (qdNorm rOps rE rY)))) rfl
+    have hs : F.add (qdMul (ofOps F) e x y).1 (qdW1 (ofOps F) e x y) =
+        F.add (F.mul e (F.mul x.2 y.2)) (F.mul e (F.mul x.2 y.2)) :=
+      ring_eq F (envQ F e x y x) (.add (qdMul rOps rE rX rY).1 (qdW1 rOps rE rX rY))
+        (.add (.mul rE (.mul rX.2 rY.2)) (.mul rE (.mul rX.2 rY.2))) rfl
+    exact ofPos_of_mul_add F
+      (hm ▸ F.pos_add (F.pos_mul hx.1 (F.pos_mul he (ofPos_sq F (ofPos_ne_zero F hy.2))))
+                      (F.pos_mul (ofPos_sq F hp) hy.1))
+      (hs ▸ F.pos_add (F.pos_mul he (F.pos_mul hx.2 hy.2)) (F.pos_mul he (F.pos_mul hx.2 hy.2)))
+
+theorem qdPos_mul {K : Type} (F : OrdField K) (e : K) (he : F.Pos e) {x y : K × K}
+    (hx : qdPos F e x) (hy : qdPos F e y) : qdPos F e (qdMul (ofOps F) e x y) :=
+  match hx with
+  | Or.inl h1 =>
+    match hy with
+    | Or.inl h2 => qdPos_I_I F e he h1 h2
+    | Or.inr h2 => qdPos_I_II F e he h1 h2
+  | Or.inr h1 =>
+    match hy with
+    | Or.inl h2 => qd_mul_comm F e y x ▸ qdPos_I_II F e he h2 h1
+    | Or.inr h2 => qdPos_II_II F e he h1 h2
+
+theorem qdPos_inv {K : Type} (F : OrdField K) (e : K) {x : K × K}
+    (hx : qdPos F e x) : qdPos F e (qdInv F e x) :=
+  match hx with
+  | Or.inl h1 =>
+    Or.inl ⟨by rw [qdNorm_inv F e (ofPos_ne_zero F h1.1)]; exact ofPos_inv F h1.1,
+            F.pos_mul h1.2 (ofPos_inv F h1.1)⟩
+  | Or.inr h2 => by
+    have hne : qdNorm (ofOps F) e x ≠ F.zero := fun h0 => F.not_pos_zero (by
+      have h3 := h2.1
+      rw [h0, ofNeg_zero] at h3
+      exact h3)
+    have hnn : F.Pos (F.neg (F.inv (qdNorm (ofOps F) e x))) :=
+      ofPos_of_mul_pos F (by rw [ofNeg_mul_neg, F.mul_inv hne]; exact F.pos_one) h2.1
+    refine Or.inr ⟨by rw [qdNorm_inv F e hne]; exact hnn, ?_⟩
+    show F.Pos (F.mul (F.neg x.2) (F.inv (qdNorm (ofOps F) e x)))
+    rw [ofNeg_mul, ← ofMul_neg]
+    exact F.pos_mul h2.2 hnn
+
+theorem qdPos_one_add {K : Type} (F : OrdField K) (e : K) (he : F.Pos e)
+    (hns : ∀ a b : K, F.mul a a = F.mul e (F.mul b b) → b = F.zero)
+    {z : K × K} (hz : qdPos F e z) : qdPos F e (F.add F.one z.1, z.2) :=
+  match hz with
+  | Or.inl h1 => by
+    have idI : qdNorm (ofOps F) e (F.add F.one z.1, z.2) =
+        F.add (qdNorm (ofOps F) e z) (F.add (F.add z.1 z.1) F.one) :=
+      ring_eq F (envQ F e z z z) (qdNorm rOps rE (.add (.nat 1) rX.1, rX.2))
+        (.add (qdNorm rOps rE rX) (.add (.add rX.1 rX.1) (.nat 1))) rfl
+    exact Or.inl ⟨idI ▸ F.pos_add h1.1 (F.pos_add (F.pos_add h1.2 h1.2) F.pos_one),
+                  F.pos_add F.pos_one h1.2⟩
+  | Or.inr h2 =>
+    match F.trichotomy (qdNorm (ofOps F) e (F.add F.one z.1, z.2)) with
+    | Or.inl h0 =>
+      False.elim (ofPos_ne_zero F h2.2 (congrArg Prod.snd (qdNorm_eq_zero F e hns h0)))
+    | Or.inr (Or.inr hneg) => Or.inr ⟨hneg, h2.2⟩
+    | Or.inr (Or.inl hpos) =>
+      match F.trichotomy (F.add F.one z.1) with
+      | Or.inl h1 => False.elim (by
+          have hpos' : F.Pos (F.add (F.mul (F.add F.one z.1) (F.add F.one z.1))
+              (F.neg (F.mul e (F.mul z.2 z.2)))) := hpos
+          rw [h1, ofMul_zero, F.zero_add] at hpos'
+          exact ofNot_pos_neg F (F.pos_mul he (ofPos_sq F (ofPos_ne_zero F h2.2))) hpos')
+      | Or.inr (Or.inl h1) => Or.inl ⟨hpos, h1⟩
+      | Or.inr (Or.inr h1) => False.elim (by
+          have idII : qdNorm (ofOps F) e z =
+              F.add (qdNorm (ofOps F) e (F.add F.one z.1, z.2))
+                    (F.add F.one (F.add (F.neg (F.add F.one z.1)) (F.neg (F.add F.one z.1)))) :=
+            ring_eq F (envQ F e z z z) (qdNorm rOps rE rX)
+              (.add (qdNorm rOps rE (.add (.nat 1) rX.1, rX.2))
+                    (.add (.nat 1) (.add (.neg (.add (.nat 1) rX.1)) (.neg (.add (.nat 1) rX.1))))) rfl
+          exact ofNot_pos_neg F
+            (idII ▸ F.pos_add hpos (F.pos_add F.pos_one (F.pos_add h1 h1))) h2.1)
+
+theorem qdPos_add {K : Type} (F : OrdField K) (e : K) (he : F.Pos e)
+    (hns : ∀ a b : K, F.mul a a = F.mul e (F.mul b b) → b = F.zero)
+    {x y : K × K} (hx : qdPos F e x) (hy : qdPos F e y) : qdPos F e (qdAdd (ofOps F) x y) := by
+  have hx0 : x ≠ (F.zero, F.zero) := fun h0 => qd_not_pos_zero F e (h0 ▸ hx)
+  have hw := qdPos_one_add F e he hns (qdPos_mul F e he hy (qdPos_inv F e hx))
+  have e0 : (F.add F.one (qdMul (ofOps F) e y (qdInv F e x)).1, (qdMul (ofOps F) e y (qdInv F e x)).2) =
+      qdAdd (ofOps F) (F.one, F.zero) (qdMul (ofOps F) e y (qdInv F e x)) :=
+    pairExt rfl (F.zero_add _).symm
+  have key : qdMul (ofOps F) e x
+      (qdAdd (ofOps F) (F.one, F.zero) (qdMul (ofOps F) e y (qdInv F e x))) = qdAdd (ofOps F) x y := by
+    rw [qd_left_distrib, qd_mul_comm F e x (F.one, F.zero), qd_one_mul, ← qd_mul_assoc,
+        qd_mul_comm F e x y, qd_mul_assoc, qd_mul_inv F e hns hx0,
+        qd_mul_comm F e y (F.one, F.zero), qd_one_mul]
+  exact key ▸ qdPos_mul F e he hx (e0 ▸ hw)
+
+theorem qd_trichotomy {K : Type} (F : OrdField K) (e : K) (he : F.Pos e)
+    (hns : ∀ a b : K, F.mul a a = F.mul e (F.mul b b) → b = F.zero) (x : K × K) :
+    x = (F.zero, F.zero) ∨ qdPos F e x ∨ qdPos F e (qdNeg (ofOps F) x) :=
+  match F.trichotomy (qdNorm (ofOps F) e x) with
+  | Or.inl h0 => Or.inl (qdNorm_eq_zero F e hns h0)
+  | Or.inr (Or.inl hN) =>
+    match F.trichotomy x.1 with
+    | Or.inl hp => False.elim (by
+        have hN' : F.Pos (F.add (F.mul x.1 x.1) (F.neg (F.mul e (F.mul x.2 x.2)))) := hN
+        rw [hp, ofMul_zero, F.zero_add] at hN'
+        cases ofEq_zero_or_ne F x.2 with
+        | inl hq =>
+          rw [hq, ofMul_zero, ofMul_zero, ofNeg_zero] at hN'
+          exact F.not_pos_zero hN'
+        | inr hq => exact ofNot_pos_neg F (F.pos_mul he (ofPos_sq F hq)) hN')
+    | Or.inr (Or.inl hp) => Or.inr (Or.inl (Or.inl ⟨hN, hp⟩))
+    | Or.inr (Or.inr hp) => Or.inr (Or.inr (Or.inl ⟨(qdNorm_neg F e x).symm ▸ hN, hp⟩))
+  | Or.inr (Or.inr hN) =>
+    match F.trichotomy x.2 with
+    | Or.inl hq => False.elim (by
+        have hN' : F.Pos (F.neg (F.add (F.mul x.1 x.1) (F.neg (F.mul e (F.mul x.2 x.2))))) := hN
+        rw [hq, ofMul_zero, ofMul_zero, ofNeg_zero, ofAdd_zero] at hN'
+        cases ofEq_zero_or_ne F x.1 with
+        | inl hp =>
+          rw [hp, ofMul_zero, ofNeg_zero] at hN'
+          exact F.not_pos_zero hN'
+        | inr hp => exact ofNot_pos_neg F (ofPos_sq F hp) hN')
+    | Or.inr (Or.inl hq) => Or.inr (Or.inl (Or.inr ⟨hN, hq⟩))
+    | Or.inr (Or.inr hq) => Or.inr (Or.inr (Or.inr ⟨(qdNorm_neg F e x).symm ▸ hN, hq⟩))
+
+/-- The totally ordered field `K(sqrt e)` with `sqrt e > 0`. -/
+def quadExt {K : Type} (F : OrdField K) (e : K) (he : F.Pos e)
+    (hns : ∀ a b : K, F.mul a a = F.mul e (F.mul b b) → b = F.zero) : OrdField (K × K) where
+  zero := (F.zero, F.zero)
+  one := (F.one, F.zero)
+  add := qdAdd (ofOps F)
+  neg := qdNeg (ofOps F)
+  mul := qdMul (ofOps F) e
+  inv := qdInv F e
+  Pos := qdPos F e
+  add_assoc := fun x y z => pairExt (F.add_assoc x.1 y.1 z.1) (F.add_assoc x.2 y.2 z.2)
+  add_comm := fun x y => pairExt (F.add_comm x.1 y.1) (F.add_comm x.2 y.2)
+  zero_add := fun x => pairExt (F.zero_add x.1) (F.zero_add x.2)
+  add_neg := fun x => pairExt (F.add_neg x.1) (F.add_neg x.2)
+  mul_assoc := qd_mul_assoc F e
+  mul_comm := qd_mul_comm F e
+  one_mul := qd_one_mul F e
+  left_distrib := qd_left_distrib F e
+  mul_inv := fun hx => qd_mul_inv F e hns hx
+  pos_one := qd_pos_one F e
+  not_pos_zero := qd_not_pos_zero F e
+  pos_add := fun hx hy => qdPos_add F e he hns hx hy
+  pos_mul := fun hx hy => qdPos_mul F e he hx hy
+  trichotomy := qd_trichotomy F e he hns
+/-! ### Irrationality by descent: `m^2 = k n^2` forces `n = 0` when `a^2 < k < (a + 1)^2` -/
+
+theorem natLtOfSqLt {x y : Nat} (h : x * x < y * y) : x < y :=
+  Nat.lt_of_not_ge (fun hge => Nat.lt_irrefl _ (Nat.lt_of_lt_of_le h (Nat.mul_le_mul hge hge)))
+
+theorem natMul4 (x y : Nat) : (x * y) * (x * y) = (x * x) * (y * y) :=
+  semi_eq natLaws (envGet 0 [x, y]) (.mul (.mul (.var 0) (.var 1)) (.mul (.var 0) (.var 1)))
+    (.mul (.mul (.var 0) (.var 0)) (.mul (.var 1) (.var 1))) rfl
+
+theorem nat_nonsquare_aux (k a : Nat) (hlo : a * a < k) (hhi : k < (a + 1) * (a + 1)) :
+    (b : Nat) → ∀ n m : Nat, n ≤ b → m * m = k * (n * n) → n = 0
+  | 0, n, _, hle, _ => Nat.le_antisymm hle (Nat.zero_le n)
+  | b + 1, n, m, hle, h => by
+    cases Nat.eq_zero_or_pos n with
+    | inl h0 => exact h0
+    | inr hN =>
+      have h1 : (a * n) * (a * n) < m * m := by
+        rw [natMul4 a n, h]
+        exact Nat.mul_lt_mul_of_pos_right hlo (Nat.mul_pos hN hN)
+      have haN : a * n < m := natLtOfSqLt h1
+      have h2 : m * m < ((a + 1) * n) * ((a + 1) * n) := by
+        rw [natMul4 (a + 1) n, h]
+        exact Nat.mul_lt_mul_of_pos_right hhi (Nat.mul_pos hN hN)
+      have hmN : m < (a + 1) * n := natLtOfSqLt h2
+      have hm : 0 < m := Nat.lt_of_le_of_lt (Nat.zero_le _) haN
+      have ⟨t, ht⟩ := Nat.le.dest (Nat.le_of_lt haN)
+      have htpos : 0 < t := Nat.pos_of_ne_zero (fun h0 => by
+        rw [h0] at ht
+        exact Nat.ne_of_lt haN ht)
+      have htlt : t < n := Nat.lt_of_not_ge (fun hge => by
+        rw [← ht, Nat.succ_mul] at hmN
+        exact Nat.lt_irrefl _ (Nat.lt_of_lt_of_le hmN (Nat.add_le_add_left hge _)))
+      have eC : k * (k * (n * n)) = (k * n) * (k * n) :=
+        semi_eq natLaws (envGet 0 [k, n]) (.mul (.var 0) (.mul (.var 0) (.mul (.var 1) (.var 1))))
+          (.mul (.mul (.var 0) (.var 1)) (.mul (.var 0) (.var 1))) rfl
+      have h3 : (a * m) * (a * m) < (k * n) * (k * n) := by
+        rw [natMul4 a m, ← eC, ← h]
+        exact Nat.mul_lt_mul_of_pos_right hlo (Nat.mul_pos hm hm)
+      have ⟨s, hs⟩ := Nat.le.dest (Nat.le_of_lt (natLtOfSqLt h3))
+      have e1 : (a * m + s) * n = (a * n + t) * m := by
+        rw [hs, ht, natMulAssoc]
+        exact h.symm
+      have iL : (a * m + s) * n = s * n + a * m * n :=
+        semi_eq natLaws (envGet 0 [a, m, s, n])
+          (.mul (.add (.mul (.var 0) (.var 1)) (.var 2)) (.var 3))
+          (.add (.mul (.var 2) (.var 3)) (.mul (.mul (.var 0) (.var 1)) (.var 3))) rfl
+      have iR : (a * n + t) * m = t * m + a * m * n :=
+        semi_eq natLaws (envGet 0 [a, m, t, n])
+          (.mul (.add (.mul (.var 0) (.var 3)) (.var 2)) (.var 1))
+          (.add (.mul (.var 2) (.var 1)) (.mul (.mul (.var 0) (.var 1)) (.var 3))) rfl
+      have star3 : s * n = t * m := natAddRightCancel (a * m * n) _ _ (iL.symm.trans (e1.trans iR))
+      have e2 : (a * m + s) * m = (k * n) * (a * n + t) := by rw [hs, ht]
+      have iL2 : (a * m + s) * m = s * m + a * (m * m) :=
+        semi_eq natLaws (envGet 0 [a, m, s])
+          (.mul (.add (.mul (.var 0) (.var 1)) (.var 2)) (.var 1))
+          (.add (.mul (.var 2) (.var 1)) (.mul (.var 0) (.mul (.var 1) (.var 1)))) rfl
+      have iR2 : (k * n) * (a * n + t) = k * n * t + a * (k * (n * n)) :=
+        semi_eq natLaws (envGet 0 [k, n, a, t])
+          (.mul (.mul (.var 0) (.var 1)) (.add (.mul (.var 2) (.var 1)) (.var 3)))
+          (.add (.mul (.mul (.var 0) (.var 1)) (.var 3))
+                (.mul (.var 2) (.mul (.var 0) (.mul (.var 1) (.var 1))))) rfl
+      rw [h] at iL2
+      have star6 : s * m = k * n * t :=
+        natAddRightCancel (a * (k * (n * n))) _ _ (iL2.symm.trans (e2.trans iR2))
+      have e3 : s * s * n = k * (t * t) * n := by
+        rw [natMulAssoc s s n, star3, ← natMulAssoc s t m, Nat.mul_comm s t, natMulAssoc t s m, star6]
+        exact semi_eq natLaws (envGet 0 [t, k, n])
+          (.mul (.var 0) (.mul (.mul (.var 1) (.var 2)) (.var 0)))
+          (.mul (.mul (.var 1) (.mul (.var 0) (.var 0))) (.var 2)) rfl
+      have hss : s * s = k * (t * t) := Nat.eq_of_mul_eq_mul_right hN e3
+      have ht0 : t = 0 :=
+        nat_nonsquare_aux k a hlo hhi b t s (Nat.le_of_lt_succ (Nat.lt_of_lt_of_le htlt hle)) hss
+      exact absurd ht0 (Nat.ne_of_gt htpos)
+
+theorem nat_nonsquare (k a : Nat) (hlo : a * a < k) (hhi : k < (a + 1) * (a + 1)) {m n : Nat}
+    (h : m * m = k * (n * n)) : n = 0 :=
+  nat_nonsquare_aux k a hlo hhi n n m (Nat.le_refl n) h
+
+/-! ### Non-squares in `Qc` and in a quadratic extension -/
+
+def qcNat (k : Nat) : Qc := qcOf ⟨k, 0, 0⟩
+
+/-- The square of a raw fraction only depends on `|p - m|`. -/
+theorem raw_sq_abs (x : Raw Nat) : ∃ m u : Nat,
+    qEqv (rawMul natOps x x) (rawMul natOps ⟨m + u, m, x.d⟩ ⟨m + u, m, x.d⟩) ∧ (u = 0 → x.p = x.m) := by
+  cases x with
+  | mk p m d =>
+    cases Nat.le_total m p with
+    | inl hle =>
+      have ⟨u, hu⟩ := Nat.le.dest hle
+      subst hu
+      exact ⟨m, u, qEqv_refl _, fun h0 => by rw [h0]; rfl⟩
+    | inr hle =>
+      have ⟨u, hu⟩ := Nat.le.dest hle
+      subst hu
+      exact ⟨p, u,
+        semi_eq natLaws (envGet 0 [p, u, d])
+          (rawL pOps (rawMul pOps ⟨.var 0, .add (.var 0) (.var 1), .var 2⟩ ⟨.var 0, .add (.var 0) (.var 1), .var 2⟩)
+                     (rawMul pOps ⟨.add (.var 0) (.var 1), .var 0, .var 2⟩ ⟨.add (.var 0) (.var 1), .var 0, .var 2⟩))
+          (rawR pOps (rawMul pOps ⟨.var 0, .add (.var 0) (.var 1), .var 2⟩ ⟨.var 0, .add (.var 0) (.var 1), .var 2⟩)
+                     (rawMul pOps ⟨.add (.var 0) (.var 1), .var 0, .var 2⟩ ⟨.add (.var 0) (.var 1), .var 0, .var 2⟩)) rfl,
+        fun h0 => by rw [h0]; rfl⟩
+
+def nsqSq {A : Type} (O : AOps A) (u d : A) : A :=
+  O.mul (O.mul u (O.add d O.one)) (O.mul u (O.add d O.one))
+
+def nsqC {A : Type} (O : AOps A) (k m u d m' v d' : A) : A :=
+  O.add (O.mul (O.add (O.mul (O.add m u) m) (O.mul m (O.add m u)))
+               (O.mul (O.add d' O.one) (O.add d' O.one)))
+        (O.mul (O.mul k (O.add (O.mul (O.add m' v) m') (O.mul m' (O.add m' v))))
+               (O.mul (O.add d O.one) (O.add d O.one)))
+
+def nsX : Raw PExpr := ⟨.add (.var 1) (.var 2), .var 1, .var 3⟩
+def nsY : Raw PExpr := ⟨.add (.var 4) (.var 5), .var 4, .var 6⟩
+def nsK : Raw PExpr := ⟨.var 0, .nat 0, .nat 0⟩
+
+theorem raw_nonsquare_core (k a : Nat) (hlo : a * a < k) (hhi : k < (a + 1) * (a + 1))
+    (m u d m' v d' : Nat)
+    (h : qEqv (rawMul natOps ⟨m + u, m, d⟩ ⟨m + u, m, d⟩)
+              (rawMul natOps ⟨k, 0, 0⟩ (rawMul natOps ⟨m' + v, m', d'⟩ ⟨m' + v, m', d'⟩))) : v = 0 := by
+  have iL : rawL natOps (rawMul natOps ⟨m + u, m, d⟩ ⟨m + u, m, d⟩)
+        (rawMul natOps ⟨k, 0, 0⟩ (rawMul natOps ⟨m' + v, m', d'⟩ ⟨m' + v, m', d'⟩)) =
+      Nat.add (nsqSq natOps u d') (nsqC natOps k m u d m' v d') :=
+    semi_eq natLaws (envGet 0 [k, m, u, d, m', v, d'])
+      (rawL pOps (rawMul pOps nsX nsX) (rawMul pOps nsK (rawMul pOps nsY nsY)))
+      (.add (nsqSq pOps (.var 2) (.var 6))
+            (nsqC pOps (.var 0) (.var 1) (.var 2) (.var 3) (.var 4) (.var 5) (.var 6))) rfl
+  have iR : rawR natOps (rawMul natOps ⟨m + u, m, d⟩ ⟨m + u, m, d⟩)
+        (rawMul natOps ⟨k, 0, 0⟩ (rawMul natOps ⟨m' + v, m', d'⟩ ⟨m' + v, m', d'⟩)) =
+      Nat.add (Nat.mul k (nsqSq natOps v d)) (nsqC natOps k m u d m' v d') :=
+    semi_eq natLaws (envGet 0 [k, m, u, d, m', v, d'])
+      (rawR pOps (rawMul pOps nsX nsX) (rawMul pOps nsK (rawMul pOps nsY nsY)))
+      (.add (.mul (.var 0) (nsqSq pOps (.var 5) (.var 3)))
+            (nsqC pOps (.var 0) (.var 1) (.var 2) (.var 3) (.var 4) (.var 5) (.var 6))) rfl
+  have h2 : nsqSq natOps u d' = Nat.mul k (nsqSq natOps v d) :=
+    natAddRightCancel _ _ _ (iL.symm.trans (Eq.trans h iR))
+  have h3 : v * (d + 1) = 0 := nat_nonsquare k a hlo hhi (m := u * (d' + 1)) (n := v * (d + 1)) h2
+  cases Nat.eq_zero_or_pos v with
+  | inl h0 => exact h0
+  | inr hv =>
+    have hp := Nat.mul_pos hv (Nat.succ_pos d)
+    rw [h3] at hp
+    exact False.elim (Nat.lt_irrefl 0 hp)
+
+theorem qc_nonsquare (k a : Nat) (hlo : a * a < k) (hhi : k < (a + 1) * (a + 1)) (x y : Qc)
+    (h : qcMul x x = qcMul (qcNat k) (qcMul y y)) : y = qcZero := by
+  have h1 : qEqv (rawMul natOps x.1 x.1)
+      (rawMul natOps (qNormRaw ⟨k, 0, 0⟩) (qNormRaw (rawMul natOps y.1 y.1))) := qEqv_of_qcOf_eq h
+  have h2 : qEqv (rawMul natOps x.1 x.1) (rawMul natOps ⟨k, 0, 0⟩ (rawMul natOps y.1 y.1)) :=
+    qEqv_trans h1 (raw_mul_congr (qNorm_eqv ⟨k, 0, 0⟩) (qNorm_eqv (rawMul natOps y.1 y.1)))
+  have ⟨m, u, hxu, _⟩ := raw_sq_abs x.1
+  have ⟨m', v, hyv, hv0⟩ := raw_sq_abs y.1
+  have h3 := qEqv_trans (qEqv_symm hxu)
+    (qEqv_trans h2 (raw_mul_congr (qEqv_refl ⟨k, 0, 0⟩) hyv))
+  exact qc_eq_zero_of_raw (hv0 (raw_nonsquare_core k a hlo hhi m u x.1.d m' v y.1.d h3))
+
+theorem ofDouble_cancel {K : Type} (F : OrdField K) {u v : K} (h : F.add u u = F.add v v) : u = v := by
+  have e : ∀ w : K, F.add w w = F.mul (F.add F.one F.one) w := fun w => by
+    rw [ofRight_distrib, F.one_mul]
+  rw [e u, e v] at h
+  exact ofMul_left_cancel F (ofPos_ne_zero F (F.pos_add F.pos_one F.pos_one)) h
+
+def env6 {K : Type} (F : OrdField K) (e1 e2 : K) (X Y : K × K) : Nat → K :=
+  envGet F.zero [e1, X.1, X.2, Y.1, Y.2, e2]
+
+/-- If neither `e2` nor `e1 * e2` is a square in `K`, then `e2` is not a square in `K(sqrt e1)`. -/
+theorem quad_nonsquare {K : Type} (F : OrdField K) (e1 e2 : K) (he1 : F.Pos e1)
+    (h5 : ∀ a b : K, F.mul a a = F.mul e2 (F.mul b b) → b = F.zero)
+    (h15 : ∀ a b : K, F.mul a a = F.mul (F.mul e1 e2) (F.mul b b) → b = F.zero)
+    (X Y : K × K)
+    (h : qdMul (ofOps F) e1 X X = qdMul (ofOps F) e1 (e2, F.zero) (qdMul (ofOps F) e1 Y Y)) :
+    Y = (F.zero, F.zero) := by
+  have hP : (qdMul (ofOps F) e1 X X).1 =
+      (qdMul (ofOps F) e1 (e2, F.zero) (qdMul (ofOps F) e1 Y Y)).1 := congrArg Prod.fst h
+  have hNN : F.mul (qdNorm (ofOps F) e1 X) (qdNorm (ofOps F) e1 X) =
+      F.mul (F.mul e2 (qdNorm (ofOps F) e1 Y)) (F.mul e2 (qdNorm (ofOps F) e1 Y)) := by
+    have i2 : qdNorm (ofOps F) e1 (qdMul (ofOps F) e1 (e2, F.zero) (qdMul (ofOps F) e1 Y Y)) =
+        F.mul (F.mul e2 (qdNorm (ofOps F) e1 Y)) (F.mul e2 (qdNorm (ofOps F) e1 Y)) :=
+      ring_eq F (env6 F e1 e2 X Y)
+        (qdNorm rOps rE (qdMul rOps rE (.var 5, .nat 0) (qdMul rOps rE rY rY)))
+        (.mul (.mul (.var 5) (qdNorm rOps rE rY)) (.mul (.var 5) (qdNorm rOps rE rY))) rfl
+    rw [← qdNorm_mul, h, i2]
+  have i3 : F.add (qdNorm (ofOps F) e1 X) (qdMul (ofOps F) e1 X X).1 =
+      F.add (F.mul X.1 X.1) (F.mul X.1 X.1) :=
+    ring_eq F (env6 F e1 e2 X Y) (.add (qdNorm rOps rE rX) (qdMul rOps rE rX rX).1)
+      (.add (.mul rX.1 rX.1) (.mul rX.1 rX.1)) rfl
+  have i5 : F.add (qdMul (ofOps F) e1 X X).1 (F.neg (qdNorm (ofOps F) e1 X)) =
+      F.add (F.mul e1 (F.mul X.2 X.2)) (F.mul e1 (F.mul X.2 X.2)) :=
+    ring_eq F (env6 F e1 e2 X Y) (.add (qdMul rOps rE rX rX).1 (.neg (qdNorm rOps rE rX)))
+      (.add (.mul rE (.mul rX.2 rX.2)) (.mul rE (.mul rX.2 rX.2))) rfl
+  cases ofSq_eq_sq F hNN with
+  | inl hS =>
+    have i4 : F.add (F.mul e2 (qdNorm (ofOps F) e1 Y))
+          (qdMul (ofOps F) e1 (e2, F.zero) (qdMul (ofOps F) e1 Y Y)).1 =
+        F.add (F.mul e2 (F.mul Y.1 Y.1)) (F.mul e2 (F.mul Y.1 Y.1)) :=
+      ring_eq F (env6 F e1 e2 X Y)
+        (.add (.mul (.var 5) (qdNorm rOps rE rY))
+              (qdMul rOps rE (.var 5, .nat 0) (qdMul rOps rE rY rY)).1)
+        (.add (.mul (.var 5) (.mul rY.1 rY.1)) (.mul (.var 5) (.mul rY.1 rY.1))) rfl
+    have i6 : F.add (qdMul (ofOps F) e1 (e2, F.zero) (qdMul (ofOps F) e1 Y Y)).1
+          (F.neg (F.mul e2 (qdNorm (ofOps F) e1 Y))) =
+        F.add (F.mul e1 (F.mul e2 (F.mul Y.2 Y.2))) (F.mul e1 (F.mul e2 (F.mul Y.2 Y.2))) :=
+      ring_eq F (env6 F e1 e2 X Y)
+        (.add (qdMul rOps rE (.var 5, .nat 0) (qdMul rOps rE rY rY)).1
+              (.neg (.mul (.var 5) (qdNorm rOps rE rY))))
+        (.add (.mul rE (.mul (.var 5) (.mul rY.2 rY.2))) (.mul rE (.mul (.var 5) (.mul rY.2 rY.2)))) rfl
+    have haa : F.mul X.1 X.1 = F.mul e2 (F.mul Y.1 Y.1) :=
+      ofDouble_cancel F (by rw [← i3, ← i4, hS, hP])
+    have hbb : F.mul X.2 X.2 = F.mul e2 (F.mul Y.2 Y.2) :=
+      ofMul_left_cancel F (ofPos_ne_zero F he1) (ofDouble_cancel F (by rw [← i5, ← i6, hS, hP]))
+    exact pairExt (h5 X.1 Y.1 haa) (h5 X.2 Y.2 hbb)
+  | inr hS =>
+    have i4 : F.add (F.neg (F.mul e2 (qdNorm (ofOps F) e1 Y)))
+          (qdMul (ofOps F) e1 (e2, F.zero) (qdMul (ofOps F) e1 Y Y)).1 =
+        F.add (F.mul (F.mul e1 e2) (F.mul Y.2 Y.2)) (F.mul (F.mul e1 e2) (F.mul Y.2 Y.2)) :=
+      ring_eq F (env6 F e1 e2 X Y)
+        (.add (.neg (.mul (.var 5) (qdNorm rOps rE rY)))
+              (qdMul rOps rE (.var 5, .nat 0) (qdMul rOps rE rY rY)).1)
+        (.add (.mul (.mul rE (.var 5)) (.mul rY.2 rY.2)) (.mul (.mul rE (.var 5)) (.mul rY.2 rY.2))) rfl
+    have i6 : F.add (qdMul (ofOps F) e1 (e2, F.zero) (qdMul (ofOps F) e1 Y Y)).1
+          (F.neg (F.neg (F.mul e2 (qdNorm (ofOps F) e1 Y)))) =
+        F.add (F.mul e2 (F.mul Y.1 Y.1)) (F.mul e2 (F.mul Y.1 Y.1)) :=
+      ring_eq F (env6 F e1 e2 X Y)
+        (.add (qdMul rOps rE (.var 5, .nat 0) (qdMul rOps rE rY rY)).1
+              (.neg (.neg (.mul (.var 5) (qdNorm rOps rE rY)))))
+        (.add (.mul (.var 5) (.mul rY.1 rY.1)) (.mul (.var 5) (.mul rY.1 rY.1))) rfl
+    have haa : F.mul X.1 X.1 = F.mul (F.mul e1 e2) (F.mul Y.2 Y.2) :=
+      ofDouble_cancel F (by rw [← i3, ← i4, hS, hP])
+    have hbb : F.mul e1 (F.mul X.2 X.2) = F.mul e2 (F.mul Y.1 Y.1) :=
+      ofDouble_cancel F (by rw [← i5, ← i6, hS, hP])
+    have hcc : F.mul (F.mul e1 X.2) (F.mul e1 X.2) = F.mul (F.mul e1 e2) (F.mul Y.1 Y.1) := by
+      have i7 : F.mul (F.mul e1 X.2) (F.mul e1 X.2) = F.mul e1 (F.mul e1 (F.mul X.2 X.2)) :=
+        ring_eq F (env6 F e1 e2 X Y) (.mul (.mul rE rX.2) (.mul rE rX.2))
+          (.mul rE (.mul rE (.mul rX.2 rX.2))) rfl
+      rw [i7, hbb, F.mul_assoc]
+    exact pairExt (h15 (F.mul e1 X.2) Y.1 hcc) (h15 X.1 Y.2 haa)
+
+theorem qdPos_emb {K : Type} (F : OrdField K) (e : K) {a : K} (ha : F.Pos a) : qdPos F e (a, F.zero) :=
+  Or.inl ⟨by
+    show F.Pos (F.add (F.mul a a) (F.neg (F.mul e (F.mul F.zero F.zero))))
+    rw [ofMul_zero, ofMul_zero, ofNeg_zero, ofAdd_zero]
+    exact F.pos_mul ha ha, ha⟩
+
+/-! ### The explicit field `Q(sqrt 3)(sqrt 5)` and the non-vacuity theorem -/
+
+theorem qcNat_pos (k : Nat) : qcPos (qcNat (k + 1)) :=
+  qPos_congr (qEqv_symm (qNorm_eqv ⟨k + 1, 0, 0⟩)) (Nat.succ_pos k)
+
+theorem qc_three_five : qcMul (qcNat 3) (qcNat 5) = qcNat 15 :=
+  qcOf_congr (qEqv_trans (raw_mul_congr (qNorm_eqv ⟨3, 0, 0⟩) (qNorm_eqv ⟨5, 0, 0⟩))
+    (qEqv_refl ⟨15, 0, 0⟩))
+
+/-- `Q(sqrt 3)` as pairs `a + b sqrt 3` of canonical rationals, ordered with `sqrt 3 > 0`. -/
+def fieldQ3 : OrdField (Qc × Qc) :=
+  quadExt qcField (qcNat 3) (qcNat_pos 2)
+    (fun a b h => qc_nonsquare 3 1 (by decide) (by decide) a b h)
+
+/-- `Q(sqrt 3)(sqrt 5)` as pairs `p + q sqrt 5` over `Q(sqrt 3)`, ordered with `sqrt 5 > 0`. -/
+def fieldQ35 : OrdField ((Qc × Qc) × (Qc × Qc)) :=
+  quadExt fieldQ3 (qcNat 5, qcZero) (qdPos_emb qcField (qcNat 3) (qcNat_pos 4))
+    (fun X Y h => quad_nonsquare qcField (qcNat 3) (qcNat 5) (qcNat_pos 2)
+      (fun a b h5 => qc_nonsquare 5 2 (by decide) (by decide) a b h5)
+      (fun a b h15 => qc_nonsquare 15 3 (by decide) (by decide) a b (qc_three_five ▸ h15)) X Y h)
+
+/-- Any totally ordered field with square roots of `3` and `15` is an `OrderedRadField`. -/
+def radOfOrd {K : Type} (F : OrdField K) (s3 s15 : K)
+    (h3 : F.mul s3 s3 = ofNat F 3) (h15 : F.mul s15 s15 = ofNat F 15) : OrderedRadField K where
+  zero := F.zero
+  one := F.one
+  add := F.add
+  neg := F.neg
+  mul := F.mul
+  inv := F.inv
+  s3 := s3
+  s15 := s15
+  Pos := F.Pos
+  add_assoc := F.add_assoc
+  add_comm := F.add_comm
+  zero_add := F.zero_add
+  add_neg := F.add_neg
+  mul_assoc := F.mul_assoc
+  mul_comm := F.mul_comm
+  one_mul := F.one_mul
+  left_distrib := F.left_distrib
+  mul_inv := fun h => F.mul_inv h
+  s3_sq := h3
+  s15_sq := h15
+  pos_one := F.pos_one
+  not_pos_zero := F.not_pos_zero
+  pos_add := fun ha hb => F.pos_add ha hb
+  pos_mul := fun ha hb => F.pos_mul ha hb
+  pos_sq := fun h => ofPos_sq F h
+  eq_zero_or_ne := ofEq_zero_or_ne F
+
+abbrev RadQ : Type := (Qc × Qc) × (Qc × Qc)
+
+/-- The explicit model: `sqrt 3 = ((0, 1), (0, 0))` and `sqrt 15 = sqrt 3 * sqrt 5 = ((0, 0), (0, 1))`. -/
+def radFieldQ : OrderedRadField RadQ :=
+  radOfOrd fieldQ35 ((qcZero, qcOne), (qcZero, qcZero)) ((qcZero, qcZero), (qcZero, qcOne)) rfl rfl
+
+/-- **Non-vacuity.** The hypotheses of `OrderedRadField` are satisfied by the explicit field
+    `Q(sqrt 3)(sqrt 5)`, constructed above without any axiom. -/
+theorem orderedRadField_nonvacuous : Nonempty (OrderedRadField RadQ) := ⟨radFieldQ⟩
+
+/-- The explicit model is a genuinely (totally) ordered field. -/
+theorem radFieldQ_trichotomy (a : RadQ) :
+    a = radFieldQ.zero ∨ radFieldQ.Pos a ∨ radFieldQ.Pos (radFieldQ.neg a) :=
+  fieldQ35.trichotomy a
+
+/-! ### The flagship hypotheses are inhabited: `S_6` over the explicit model -/
+
+def perm6Id : Perm6 := ⟨fun i => i, fun i => i, fun _ => rfl, fun _ => rfl⟩
+
+def onesVec6 {R : Type} (F : OrderedRadField R) : Vec6 (ComplexOver R) :=
+  ⟨cOne F, cOne F, cOne F, cOne F, cOne F, cOne F⟩
+
+theorem vecAt6_ones {R : Type} (F : OrderedRadField R) (i : Fin6) : vecAt6 (onesVec6 F) i = cOne F := by
+  cases i <;> rfl
+
+theorem normSqElem_cOne {R : Type} (F : OrderedRadField R) :
+    normSqElem (complexOps F) (cOne F) = cReal F F.one := by
+  rw [cNormSq_eq_elem]
+  apply congrArg (cReal F)
+  show F.add (F.mul F.one F.one) (F.mul F.zero F.zero) = F.one
+  rw [F.one_mul, rMul_zero, rAdd_zero]
+
+/-- The orbit hypothesis `InTaoOrbit` is inhabited over every `OrderedRadField`:
+    `S_6` itself lies in its orbit (identity permutations, unit diagonals, `γ = id`). -/
+theorem taoS6C_in_orbit {R : Type} (F : OrderedRadField R) : InTaoOrbit F (taoS6C F) :=
+  ⟨.id, perm6Id, perm6Id, onesVec6 F, onesVec6 F,
+   ⟨normSqElem_cOne F, normSqElem_cOne F, normSqElem_cOne F,
+    normSqElem_cOne F, normSqElem_cOne F, normSqElem_cOne F⟩,
+   ⟨normSqElem_cOne F, normSqElem_cOne F, normSqElem_cOne F,
+    normSqElem_cOne F, normSqElem_cOne F, normSqElem_cOne F⟩,
+   fun r c => by
+     show matAt6 (taoS6C F) r c =
+       cMul F (vecAt6 (onesVec6 F) r) (cMul F (matAt6 (taoS6C F) r c) (vecAt6 (onesVec6 F) c))
+     rw [vecAt6_ones, vecAt6_ones, cMul_one, cOne_mul]⟩
+
+/-- **`(H3) taoNoThird` over the explicit field `Q(sqrt 3, sqrt 5)`.** With the field instantiated by
+    the axiom-free model `radFieldQ` and the orbit hypothesis discharged by `taoS6C_in_orbit`, no
+    matrix `M` over `Q(sqrt 3, sqrt 5)(i)` completes `{I_6, S_6}` to three mutually unbiased bases
+    (unit scale: entries of squared modulus `1`, columns of squared norm `6`). -/
+theorem h3_tao_no_third_mub_radQ (M : Mat6 (ComplexOver RadQ)) :
+    ¬ IsCertifiedThreeMubSystem (complexOps radFieldQ) (taoS6C radFieldQ) M
+        (cReal radFieldQ radFieldQ.one)
+        (cReal radFieldQ (radFieldQ.mul (rNat radFieldQ 6) radFieldQ.one))
+        (cReal radFieldQ (radFieldQ.mul (rNat radFieldQ 6) radFieldQ.one)) :=
+  h3_tao_orbit_no_third_mub radFieldQ (taoS6C_in_orbit radFieldQ) radFieldQ.pos_one M
 
 end TaoS6Mub

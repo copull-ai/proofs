@@ -18,6 +18,6 @@ These 13 rows identify exact byte matches by SHA-256. They point to 14 files bec
 | B52.lean | Equation 677 does not imply Equation 255 | [@11-lab-m11](../selected/@11-lab-m11/proof/B52.lean) | `6508d12c5096e3314be572555fa057bdb5f5e19a4e52fdfa199d9734b2f58798` |
 | R72.lean | MathOverflow 75792, integer complexity of powers of 3 | [@15-lab-m15](../selected/@15-lab-m15/proof/R72.lean) | `63fd96b047fcb159e76c7bcf6850bd0cd4de1a811200b6cab819e8cff3355dfd` |
 
-The two readings of `B51.lean` have different hypotheses. Among the Erdős 939 files, [E939.lean](proof/E939.lean) adds a separate check on the meaning of coprimality. It is included among the 28 files in this collection. Likewise, [TaoS6MubCore.lean](proof/TaoS6MubCore.lean) formalizes the full 90-vector Brierley–Weigert variety for Tao's `S₆`, whereas [@12-lab-m12](../selected/@12-lab-m12/proof/S57.lean) is a distinct 9-position reduced slab.
+The two readings of `B51.lean` have different hypotheses. Among the Erdős 939 files, [E939.lean](proof/E939.lean) adds a separate check on the meaning of coprimality. It is included among the 29 files in this collection. Likewise, [TaoS6MubCore.lean](proof/TaoS6MubCore.lean) formalizes the full 90-vector Brierley–Weigert variety for Tao's `S₆`, whereas [@12-lab-m12](../selected/@12-lab-m12/proof/S57.lean) is a distinct 9-position reduced slab.
 
 For a machine-readable list of the expected digests and their paths, see [selected.sha256](selected.sha256). Run `sha256sum --check --quiet pure-math/selected.sha256` from the repository root.
