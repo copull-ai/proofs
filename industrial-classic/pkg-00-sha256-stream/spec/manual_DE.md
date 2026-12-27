@@ -32,16 +32,18 @@ WGSL arbeitet mit einer Arbeitsgruppe pro Aufruf. Auf die 32-Bit-Anzahl in Bindu
 Nach dem Rücksetzen nehmen RTL und SPS jeweils bei Bereitschaft ein Byte an. Signalisieren Sie den Abschluss in einem eigenen Bereitschaftstakt ohne gültiges Eingabebyte. Fertig- und Fehleranzeige bleiben bis zum Rücksetzen bestehen. Lesen Sie die acht Wörter ab dem höchstwertigen Wort.
 
 ## Eigene Prüfung
-Führen Sie im entpackten Verzeichnis ./verify.sh aus. Es prüft die Dateiliste, übersetzt die C99-Fassung mit einem ISO-C99-Compiler und vergleicht 1.661 Eingaben und Aufteilungen mit dem unabhängigen C99-Referenzorakel (kein Python erforderlich). Ein unabhängig gesicherter Hashwert der Liste lässt sich mit --manifest übergeben. Für den direkten C99-Lauf mit ASan und UBSan verwenden Sie:
+Führen Sie `./verify.sh` im Paketverzeichnis auf einem POSIX-System mit `cc` und `gcc` aus. Das Skript prüft den Dateibestand und vergleicht 1.661 Eingaben und Aufteilungen mit einer unabhängigen C99-Referenz. Mit `--manifest` können Sie den separat beschafften Hashwert der Dateiliste angeben. Für ASan und UBSan verwenden Sie folgende Befehle.
 ```sh
-cc -std=c99 -D_XOPEN_SOURCE=700 -O2 -Wall -Wextra -Werror src/test.c -o /tmp/sha_test && /tmp/sha_test --sanitize
+build=$(mktemp -d) && \
+  cc -std=c99 -D_XOPEN_SOURCE=700 -O2 -Wall -Wextra -Werror src/test.c \
+    -o "$build/sha_test" && COPULL_EDITION_ROOT="$(pwd -P)" "$build/sha_test" --sanitize
 ```
-Im AVR8-Simulator ergaben 316 Datenpaare gleicher Länge und Teilungsstelle jeweils dieselbe Taktzahl. Dies galt für das SDK allein und den gesamten Aufruf. Die ursprünglichen 24 Paare sind darin enthalten. Der Test liefert keine Zeitschranke für reale Geräte. Für SM75 wurden Zwischenbefehle auf der CPU interpretiert.
-Die Nutzungsbedingungen stehen in spec/LICENSE.txt. Die externen Prüfwerkzeuge sind separat zu beziehen.
+Die frühere AVR8-Simulation in `receipts/observations.json` ergab für 316 Paare unterschiedlicher Daten mit gleicher Länge und Teilungsstelle jeweils gleiche Taktzahlen für das SDK und für den gesamten Testaufruf. Die Laufzeit auf Hardware wurde nicht gemessen. Der SPS-Test benötigt MatIEC und die daraus erzeugten C-Dateien.
+Es gilt die [MIT-Lizenz](../../../LICENSES/MIT.txt). Die externen Prüfwerkzeuge sind separat zu beziehen.
 
 ## Einbau auf dem ATmega328P
 
-Ersetzen Sie src/c99/sha256.c durch src/avr8/sha256.c. Die Headerdatei bleibt gleich. Alle 288 Tabellenbytes werden direkt aus dem Flash gelesen und belegen kein statisches SRAM. Mit -Os braucht das SDK 3.248 Byte, mit Prüfroutine 3.540 Byte. Der Stapelzeiger wich im Versuch um höchstens 511 Byte ab. Reservieren Sie für Ausgabe und Interrupts zusätzlichen Platz. Das Testabbild enthält keinen Startcode für den Reset.
+Übersetzen Sie `src/avr8/sha256.c` anstelle von `src/c99/sha256.c` mit der gemeinsamen Headerdatei und avr-libc. Laut `receipts/images.json` belegte der frühere `-Os`-Build 3.248 Byte Flash für das SDK und 3.540 Byte mit Prüfroutine. Die 288 Tabellenbytes belegten kein statisches SRAM. Der Stapelzeiger wich im Versuch um höchstens 511 Byte ab. Reservieren Sie für Ausgabe und Interrupts zusätzlichen Platz. Das Testabbild enthielt keinen Startcode.
 
 ```sh
 avr-gcc -mmcu=atmega328p -std=c99 -Os -fno-tree-forwprop -Isrc/c99 -c src/avr8/sha256.c

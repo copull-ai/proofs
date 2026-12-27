@@ -608,60 +608,60 @@ static int count_orthogonality_edges(int m, const LabelBall *labels, int n_label
 #pragma GCC diagnostic ignored "-Wunused-label"
 #pragma GCC diagnostic ignored "-Wunused-but-set-variable"
 #endif
-#ifdef TRISM_SCALAR_INLINE_THRESHOLD
-#define TRISM_LOCAL_THRESHOLD TRISM_SCALAR_INLINE_THRESHOLD
+#ifdef COPULL_SCALAR_INLINE_THRESHOLD
+#define COPULL_LOCAL_THRESHOLD COPULL_SCALAR_INLINE_THRESHOLD
 #else
-#define TRISM_LOCAL_THRESHOLD 64
+#define COPULL_LOCAL_THRESHOLD 64
 #endif
-#if 17 > TRISM_LOCAL_THRESHOLD
-#define TRISM_Q_l_TaoS6Mub_scalarPhase64 TRISM_SCALAR_EXPORT_LARGE
+#if 17 > COPULL_LOCAL_THRESHOLD
+#define COPULL_Q_l_TaoS6Mub_scalarPhase64 COPULL_SCALAR_EXPORT_LARGE
 #else
-#define TRISM_Q_l_TaoS6Mub_scalarPhase64 TRISM_SCALAR_EXPORT_INLINE
+#define COPULL_Q_l_TaoS6Mub_scalarPhase64 COPULL_SCALAR_EXPORT_INLINE
 #endif
-TRISM_Q_l_TaoS6Mub_scalarPhase64 uint64_t l_TaoS6Mub_scalarPhase64(uint64_t v_s_1422_);
-#if 27 > TRISM_LOCAL_THRESHOLD
-#define TRISM_Q_l_TaoS6Mub_scalarPhaseDiff64 TRISM_SCALAR_EXPORT_LARGE
+COPULL_Q_l_TaoS6Mub_scalarPhase64 uint64_t l_TaoS6Mub_scalarPhase64(uint64_t v_s_1422_);
+#if 27 > COPULL_LOCAL_THRESHOLD
+#define COPULL_Q_l_TaoS6Mub_scalarPhaseDiff64 COPULL_SCALAR_EXPORT_LARGE
 #else
-#define TRISM_Q_l_TaoS6Mub_scalarPhaseDiff64 TRISM_SCALAR_EXPORT_INLINE
+#define COPULL_Q_l_TaoS6Mub_scalarPhaseDiff64 COPULL_SCALAR_EXPORT_INLINE
 #endif
-TRISM_Q_l_TaoS6Mub_scalarPhaseDiff64 uint64_t l_TaoS6Mub_scalarPhaseDiff64(uint64_t v_p_1458_, uint64_t v_q_1459_);
-#if 47 > TRISM_LOCAL_THRESHOLD
-#define TRISM_Q_l_TaoS6Mub_scalarRad64 TRISM_SCALAR_EXPORT_LARGE
+COPULL_Q_l_TaoS6Mub_scalarPhaseDiff64 uint64_t l_TaoS6Mub_scalarPhaseDiff64(uint64_t v_p_1458_, uint64_t v_q_1459_);
+#if 47 > COPULL_LOCAL_THRESHOLD
+#define COPULL_Q_l_TaoS6Mub_scalarRad64 COPULL_SCALAR_EXPORT_LARGE
 #else
-#define TRISM_Q_l_TaoS6Mub_scalarRad64 TRISM_SCALAR_EXPORT_INLINE
+#define COPULL_Q_l_TaoS6Mub_scalarRad64 COPULL_SCALAR_EXPORT_INLINE
 #endif
-TRISM_Q_l_TaoS6Mub_scalarRad64 uint64_t l_TaoS6Mub_scalarRad64(uint64_t v_s_1434_);
-#if 15 > TRISM_LOCAL_THRESHOLD
-#define TRISM_Q_l_TaoS6Mub_pack4__64 TRISM_SCALAR_EXPORT_LARGE
+COPULL_Q_l_TaoS6Mub_scalarRad64 uint64_t l_TaoS6Mub_scalarRad64(uint64_t v_s_1434_);
+#if 15 > COPULL_LOCAL_THRESHOLD
+#define COPULL_Q_l_TaoS6Mub_pack4__64 COPULL_SCALAR_EXPORT_LARGE
 #else
-#define TRISM_Q_l_TaoS6Mub_pack4__64 TRISM_SCALAR_EXPORT_INLINE
+#define COPULL_Q_l_TaoS6Mub_pack4__64 COPULL_SCALAR_EXPORT_INLINE
 #endif
-TRISM_Q_l_TaoS6Mub_pack4__64 uint64_t l_TaoS6Mub_pack4__64(uint64_t v_la_1401_, uint64_t v_lb_1402_, uint64_t v_lc_1403_, uint64_t v_ld_1404_);
-#if 21 > TRISM_LOCAL_THRESHOLD
-#define TRISM_Q_l_TaoS6Mub_radLiftPack64 TRISM_SCALAR_EXPORT_LARGE
+COPULL_Q_l_TaoS6Mub_pack4__64 uint64_t l_TaoS6Mub_pack4__64(uint64_t v_la_1401_, uint64_t v_lb_1402_, uint64_t v_lc_1403_, uint64_t v_ld_1404_);
+#if 21 > COPULL_LOCAL_THRESHOLD
+#define COPULL_Q_l_TaoS6Mub_radLiftPack64 COPULL_SCALAR_EXPORT_LARGE
 #else
-#define TRISM_Q_l_TaoS6Mub_radLiftPack64 TRISM_SCALAR_EXPORT_INLINE
+#define COPULL_Q_l_TaoS6Mub_radLiftPack64 COPULL_SCALAR_EXPORT_INLINE
 #endif
-TRISM_Q_l_TaoS6Mub_radLiftPack64 uint64_t l_TaoS6Mub_radLiftPack64(uint64_t v_dp_1476_, uint64_t v_ba_1477_, uint64_t v_mga_1478_, uint64_t v_bc_1479_, uint64_t v_mgc_1480_);
-#if 121 > TRISM_LOCAL_THRESHOLD
-#define TRISM_Q_l_TaoS6Mub_kroneckerPair64 TRISM_SCALAR_EXPORT_LARGE
+COPULL_Q_l_TaoS6Mub_radLiftPack64 uint64_t l_TaoS6Mub_radLiftPack64(uint64_t v_dp_1476_, uint64_t v_ba_1477_, uint64_t v_mga_1478_, uint64_t v_bc_1479_, uint64_t v_mgc_1480_);
+#if 121 > COPULL_LOCAL_THRESHOLD
+#define COPULL_Q_l_TaoS6Mub_kroneckerPair64 COPULL_SCALAR_EXPORT_LARGE
 #else
-#define TRISM_Q_l_TaoS6Mub_kroneckerPair64 TRISM_SCALAR_EXPORT_INLINE
+#define COPULL_Q_l_TaoS6Mub_kroneckerPair64 COPULL_SCALAR_EXPORT_INLINE
 #endif
-TRISM_Q_l_TaoS6Mub_kroneckerPair64 uint64_t l_TaoS6Mub_kroneckerPair64(uint64_t v_x_1502_, uint64_t v_y_1503_);
-#if 23 > TRISM_LOCAL_THRESHOLD
-#define TRISM_Q_l_TaoS6Mub_kroneckerInner64 TRISM_SCALAR_EXPORT_LARGE
+COPULL_Q_l_TaoS6Mub_kroneckerPair64 uint64_t l_TaoS6Mub_kroneckerPair64(uint64_t v_x_1502_, uint64_t v_y_1503_);
+#if 23 > COPULL_LOCAL_THRESHOLD
+#define COPULL_Q_l_TaoS6Mub_kroneckerInner64 COPULL_SCALAR_EXPORT_LARGE
 #else
-#define TRISM_Q_l_TaoS6Mub_kroneckerInner64 TRISM_SCALAR_EXPORT_INLINE
+#define COPULL_Q_l_TaoS6Mub_kroneckerInner64 COPULL_SCALAR_EXPORT_INLINE
 #endif
-TRISM_Q_l_TaoS6Mub_kroneckerInner64 uint64_t l_TaoS6Mub_kroneckerInner64(uint64_t v_u1_1567_, uint64_t v_u2_1568_, uint64_t v_u3_1569_, uint64_t v_u4_1570_, uint64_t v_u5_1571_, uint64_t v_w1_1572_, uint64_t v_w2_1573_, uint64_t v_w3_1574_, uint64_t v_w4_1575_, uint64_t v_w5_1576_);
-#if 17 > TRISM_LOCAL_THRESHOLD
-#define TRISM_Q_l_TaoS6Mub_kroneckerNonOrth64 TRISM_SCALAR_EXPORT_LARGE
+COPULL_Q_l_TaoS6Mub_kroneckerInner64 uint64_t l_TaoS6Mub_kroneckerInner64(uint64_t v_u1_1567_, uint64_t v_u2_1568_, uint64_t v_u3_1569_, uint64_t v_u4_1570_, uint64_t v_u5_1571_, uint64_t v_w1_1572_, uint64_t v_w2_1573_, uint64_t v_w3_1574_, uint64_t v_w4_1575_, uint64_t v_w5_1576_);
+#if 17 > COPULL_LOCAL_THRESHOLD
+#define COPULL_Q_l_TaoS6Mub_kroneckerNonOrth64 COPULL_SCALAR_EXPORT_LARGE
 #else
-#define TRISM_Q_l_TaoS6Mub_kroneckerNonOrth64 TRISM_SCALAR_EXPORT_INLINE
+#define COPULL_Q_l_TaoS6Mub_kroneckerNonOrth64 COPULL_SCALAR_EXPORT_INLINE
 #endif
-TRISM_Q_l_TaoS6Mub_kroneckerNonOrth64 uint64_t l_TaoS6Mub_kroneckerNonOrth64(uint64_t v_u1_1611_, uint64_t v_u2_1612_, uint64_t v_u3_1613_, uint64_t v_u4_1614_, uint64_t v_u5_1615_, uint64_t v_w1_1616_, uint64_t v_w2_1617_, uint64_t v_w3_1618_, uint64_t v_w4_1619_, uint64_t v_w5_1620_);
-TRISM_Q_l_TaoS6Mub_scalarPhase64 uint64_t l_TaoS6Mub_scalarPhase64(uint64_t v_s_1422_){
+COPULL_Q_l_TaoS6Mub_kroneckerNonOrth64 uint64_t l_TaoS6Mub_kroneckerNonOrth64(uint64_t v_u1_1611_, uint64_t v_u2_1612_, uint64_t v_u3_1613_, uint64_t v_u4_1614_, uint64_t v_u5_1615_, uint64_t v_w1_1616_, uint64_t v_w2_1617_, uint64_t v_w3_1618_, uint64_t v_w4_1619_, uint64_t v_w5_1620_);
+COPULL_Q_l_TaoS6Mub_scalarPhase64 uint64_t l_TaoS6Mub_scalarPhase64(uint64_t v_s_1422_){
 _start:
 {
 uint64_t v___x_1423_; uint8_t v___x_1424_; 
@@ -693,7 +693,7 @@ return v___x_1429_;
 }
 }
 }
-TRISM_Q_l_TaoS6Mub_scalarPhaseDiff64 uint64_t l_TaoS6Mub_scalarPhaseDiff64(uint64_t v_p_1458_, uint64_t v_q_1459_){
+COPULL_Q_l_TaoS6Mub_scalarPhaseDiff64 uint64_t l_TaoS6Mub_scalarPhaseDiff64(uint64_t v_p_1458_, uint64_t v_q_1459_){
 _start:
 {
 uint64_t v___x_1460_; uint8_t v___x_1461_; 
@@ -759,7 +759,7 @@ return v_q_1459_;
 }
 }
 }
-TRISM_Q_l_TaoS6Mub_scalarRad64 uint64_t l_TaoS6Mub_scalarRad64(uint64_t v_s_1434_){
+COPULL_Q_l_TaoS6Mub_scalarRad64 uint64_t l_TaoS6Mub_scalarRad64(uint64_t v_s_1434_){
 _start:
 {
 uint64_t v___x_1435_; uint8_t v___x_1436_; 
@@ -851,7 +851,7 @@ return v___x_1453_;
 }
 }
 }
-TRISM_Q_l_TaoS6Mub_pack4__64 uint64_t l_TaoS6Mub_pack4__64(uint64_t v_la_1401_, uint64_t v_lb_1402_, uint64_t v_lc_1403_, uint64_t v_ld_1404_){
+COPULL_Q_l_TaoS6Mub_pack4__64 uint64_t l_TaoS6Mub_pack4__64(uint64_t v_la_1401_, uint64_t v_lb_1402_, uint64_t v_lc_1403_, uint64_t v_ld_1404_){
 _start:
 {
 uint64_t v___x_1405_; uint64_t v___x_1406_; uint64_t v___x_1407_; uint64_t v___x_1408_; uint64_t v___x_1409_; uint64_t v___x_1410_; uint64_t v___x_1411_; 
@@ -865,7 +865,7 @@ v___x_1411_ = lean_uint64_add(v_la_1401_, v___x_1410_);
 return v___x_1411_;
 }
 }
-TRISM_Q_l_TaoS6Mub_radLiftPack64 uint64_t l_TaoS6Mub_radLiftPack64(uint64_t v_dp_1476_, uint64_t v_ba_1477_, uint64_t v_mga_1478_, uint64_t v_bc_1479_, uint64_t v_mgc_1480_){
+COPULL_Q_l_TaoS6Mub_radLiftPack64 uint64_t l_TaoS6Mub_radLiftPack64(uint64_t v_dp_1476_, uint64_t v_ba_1477_, uint64_t v_mga_1478_, uint64_t v_bc_1479_, uint64_t v_mgc_1480_){
 _start:
 {
 uint64_t v___x_1481_; uint8_t v___x_1482_; 
@@ -899,7 +899,7 @@ return v___x_1489_;
 }
 }
 }
-TRISM_Q_l_TaoS6Mub_kroneckerPair64 uint64_t l_TaoS6Mub_kroneckerPair64(uint64_t v_x_1502_, uint64_t v_y_1503_){
+COPULL_Q_l_TaoS6Mub_kroneckerPair64 uint64_t l_TaoS6Mub_kroneckerPair64(uint64_t v_x_1502_, uint64_t v_y_1503_){
 _start:
 {
 uint64_t v___x_1504_; uint64_t v___x_1505_; uint64_t v_dp_1506_; uint64_t v_ra_1507_; uint64_t v_rb_1508_; uint64_t v___x_1509_; uint8_t v___x_1510_; 
@@ -1034,7 +1034,7 @@ return v___x_1559_;
 }
 }
 }
-TRISM_Q_l_TaoS6Mub_kroneckerInner64 uint64_t l_TaoS6Mub_kroneckerInner64(uint64_t v_u1_1567_, uint64_t v_u2_1568_, uint64_t v_u3_1569_, uint64_t v_u4_1570_, uint64_t v_u5_1571_, uint64_t v_w1_1572_, uint64_t v_w2_1573_, uint64_t v_w3_1574_, uint64_t v_w4_1575_, uint64_t v_w5_1576_){
+COPULL_Q_l_TaoS6Mub_kroneckerInner64 uint64_t l_TaoS6Mub_kroneckerInner64(uint64_t v_u1_1567_, uint64_t v_u2_1568_, uint64_t v_u3_1569_, uint64_t v_u4_1570_, uint64_t v_u5_1571_, uint64_t v_w1_1572_, uint64_t v_w2_1573_, uint64_t v_w3_1574_, uint64_t v_w4_1575_, uint64_t v_w5_1576_){
 _start:
 {
 uint64_t v___x_1577_; uint64_t v___x_1578_; uint64_t v___x_1579_; uint64_t v___x_1580_; uint64_t v___x_1581_; uint64_t v___x_1582_; uint64_t v___x_1583_; uint64_t v___x_1584_; uint64_t v___x_1585_; uint64_t v___x_1586_; uint64_t v___x_1587_; 
@@ -1052,7 +1052,7 @@ v___x_1587_ = lean_uint64_add(v___x_1585_, v___x_1586_);
 return v___x_1587_;
 }
 }
-TRISM_Q_l_TaoS6Mub_kroneckerNonOrth64 uint64_t l_TaoS6Mub_kroneckerNonOrth64(uint64_t v_u1_1611_, uint64_t v_u2_1612_, uint64_t v_u3_1613_, uint64_t v_u4_1614_, uint64_t v_u5_1615_, uint64_t v_w1_1616_, uint64_t v_w2_1617_, uint64_t v_w3_1618_, uint64_t v_w4_1619_, uint64_t v_w5_1620_){
+COPULL_Q_l_TaoS6Mub_kroneckerNonOrth64 uint64_t l_TaoS6Mub_kroneckerNonOrth64(uint64_t v_u1_1611_, uint64_t v_u2_1612_, uint64_t v_u3_1613_, uint64_t v_u4_1614_, uint64_t v_u5_1615_, uint64_t v_w1_1616_, uint64_t v_w2_1617_, uint64_t v_w3_1618_, uint64_t v_w4_1619_, uint64_t v_w5_1620_){
 _start:
 {
 uint64_t v_s_1621_; uint64_t v___x_1622_; uint8_t v___x_1623_; 
@@ -1084,15 +1084,15 @@ return v___x_1627_;
 }
 }
 }
-#undef TRISM_Q_l_TaoS6Mub_scalarPhase64
-#undef TRISM_Q_l_TaoS6Mub_scalarPhaseDiff64
-#undef TRISM_Q_l_TaoS6Mub_scalarRad64
-#undef TRISM_Q_l_TaoS6Mub_pack4__64
-#undef TRISM_Q_l_TaoS6Mub_radLiftPack64
-#undef TRISM_Q_l_TaoS6Mub_kroneckerPair64
-#undef TRISM_Q_l_TaoS6Mub_kroneckerInner64
-#undef TRISM_Q_l_TaoS6Mub_kroneckerNonOrth64
-#undef TRISM_LOCAL_THRESHOLD
+#undef COPULL_Q_l_TaoS6Mub_scalarPhase64
+#undef COPULL_Q_l_TaoS6Mub_scalarPhaseDiff64
+#undef COPULL_Q_l_TaoS6Mub_scalarRad64
+#undef COPULL_Q_l_TaoS6Mub_pack4__64
+#undef COPULL_Q_l_TaoS6Mub_radLiftPack64
+#undef COPULL_Q_l_TaoS6Mub_kroneckerPair64
+#undef COPULL_Q_l_TaoS6Mub_kroneckerInner64
+#undef COPULL_Q_l_TaoS6Mub_kroneckerNonOrth64
+#undef COPULL_LOCAL_THRESHOLD
 #if defined(__GNUC__)
 #pragma GCC diagnostic pop
 #endif

@@ -16,6 +16,7 @@ cc -std=c99 -D_XOPEN_SOURCE=700 -pedantic-errors -O2 -Wall -Wextra -Werror \
 if (( $# == 0 )); then
     set -- --strict-lexical --elegance certificates/hadamard certificates/autocorrelation \
         certificates/dense-polynomial certificates/erdos-overlap certificates/sign-uncertainty \
-        certificates/rocket-landing
+        certificates/rocket-landing certificates/epfl certificates/degree-sensitivity \
+        certificates/lieb-oxford certificates/sum-product certificates/class-group
 fi
 "$work/verify" --nanoda "$@"

@@ -7,15 +7,17 @@ Die Lean-Beweise betreffen die Arithmetik im Modell. Die Äquivalenz des
 übersetzten C- oder Rust-Codes mit dem Modell, konstante Laufzeit auf
 Hardware und das physische Löschen von Speicher sind nicht formal bewiesen.
 
-**Erster Test.** Beschaffen Sie den SHA-256-Wert der Manifestdatei auf einem getrennten, vertrauenswürdigen Weg. Die folgenden Befehle benötigen lediglich einen ISO-C99-Compiler (kein Python erforderlich). Der dritte Befehl nutzt zusätzlich ASan und UBSan. Starten Sie im Paketverzeichnis und verwenden Sie ausschließlich synthetische Testdaten.
+**Erster Test.** Beschaffen Sie den SHA-256-Wert der Manifestdatei auf einem getrennten, vertrauenswürdigen Weg. Starten Sie im Paketverzeichnis auf einem POSIX-System mit `cc`. Der letzte Test verwendet ASan und UBSan. Verwenden Sie nur synthetische Testdaten.
 
 ```sh
 ./verify.sh --inventory
 ./verify.sh
-cc -std=c99 -D_XOPEN_SOURCE=700 -O2 -Wall -Wextra -Werror src/test.c -o /tmp/wg_test && /tmp/wg_test --sanitize
+build=$(mktemp -d) && \
+  cc -std=c99 -D_XOPEN_SOURCE=700 -O2 -Wall -Wextra -Werror src/test.c \
+    -o "$build/wg_test" && COPULL_EDITION_ROOT="$(pwd -P)" "$build/wg_test" --sanitize
 ```
 
-Der erste Befehl prüft die Dateien. Der zweite prüft alle Prüfsummen und die 6.561 C99-Fälle (65.610 Präfixläufe und 32.805 Löschläufe). Der dritte prüft die C99-Fassung mit Sanitizern. Mit `--manifest` legen Sie den erwarteten SHA-256-Wert der Manifestdatei fest.
+Der erste Befehl prüft die Dateiliste und die Prüfsummen. Der zweite prüft zusätzlich 6.561 C99-Fälle mit 65.610 Präfixläufen und 32.805 Löschläufen. Mit `--manifest` legen Sie den erwarteten SHA-256-Wert der Manifestdatei fest.
 
 ## Schnittstelle
 
@@ -40,13 +42,13 @@ Das Ergebnis ist 9. Die Löschfunktion schreibt null in beide Wörter von `a`. D
 
 | Fassung | Prüfung beim Einbau |
 |---|---|
-| C99 und C++20 | Die Löschfunktion verwendet volatile Schreibzugriffe. Der optionale Simulationsbaustein besitzt vier skalare Eingänge und drei Ausgänge. Übersetzen Sie ihn mit den Headern des Zielsystems. |
+| C99 und C++20 | Die Löschfunktion verwendet volatile Schreibzugriffe. Der C++-Baustein hat vier skalare Eingänge und drei Ausgänge. Der C99-Baustein liest einen Vektor mit vier Wörtern und liefert nur das ausgewählte Wort. Frühere Tests verwendeten simulierte Rückrufe. Die Simulink-Integration ist ungeprüft. |
 | Safe Rust | Bei ungleichen Längen liefert scan den Wert None. Unbeobachtbare gewöhnliche Schreibzugriffe können entfallen. Für Ziele mit 32-Bit-Atomoperationen erwartet wipe_atomic Einträge vom Typ AtomicU32. Die einzelnen Zugriffe erfolgen mit Relaxed. Sie bieten weder eine atomare Gesamtoperation noch eine Synchronisation zwischen Threads. |
-| Verilog und PLC ST | In Verilog setzt clear den Folgewert auf null. In der SPS wirkt ClearEn bei aktiviertem Aufruf. Registerfreigabe, Takt und Zuordnung der physischen Ein- und Ausgänge liegen beim Anwender. |
+| Verilog und PLC ST | In Verilog setzt clear den Folgewert auf null. In der SPS wirkt ClearEn bei aktiviertem Aufruf. Registerfreigabe, Takt und Zuordnung der physischen Ein- und Ausgänge liegen beim Anwender. Der frühere SPS-Test führte den von MatIEC erzeugten C-Code aus. |
 | WebAssembly | Die Schnittstelle prüft Ganzzahlbereiche und Längen. Sie schreibt nur in den gewählten Bereich des linearen Speichers. |
 
 ## Prüfnachweise
 
 `proof/scope.json` beschreibt die Wertaussagen. `receipts/checks.json` weist Messungen aus. Wertgleichheit, gleicher Befehlspfad im gebundenen Programm und gleiche physische Dauer sind gesondert nachzuweisen. Ein beobachtetes ΔC von null gilt nur für das angegebene Programm, die Zählweise, die öffentliche Länge und die Messbedingungen. Andere Adressen, Unterbrechungen, Zwischenspeicher, Leistungsaufnahme und Übersetzerversionen liegen außerhalb dieser Aussage.
 
-Prüfen Sie Löschbereich, Erhalt der Schreibzugriffe und Abschlusszeit einzeln. Register, Kopien, Protokolle, Caches und Sicherungsmedien sind ausgenommen. Prüfen Sie vor der Integration das endgültig gebundene Programm, tatsächliche Schreibzugriffe, maximale Stapelbelegung und das Zeitbudget für Unterbrechungen erneut. Die Nutzungsbedingungen stehen in `spec/LICENSE.txt`.
+Prüfen Sie Löschbereich, Erhalt der Schreibzugriffe und Abschlusszeit einzeln. Register, Kopien, Protokolle, Caches und Sicherungsmedien sind ausgenommen. Prüfen Sie vor der Integration das endgültig gebundene Programm, tatsächliche Schreibzugriffe, maximale Stapelbelegung und das Zeitbudget für Unterbrechungen erneut. Die Nutzungsbedingungen stehen in der [MIT-Lizenz](../../../LICENSES/MIT.txt).

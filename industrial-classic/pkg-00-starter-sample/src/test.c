@@ -401,10 +401,10 @@ static void build_fixtures(FixtureCtx *fx) {
 }
 
 int main(int argc, char **argv) {
-    const char *root = getenv("TRISM_EDITION_ROOT");
+    const char *root = getenv("COPULL_EDITION_ROOT");
     const char *cc = "cc";
     int sanitize = 0;
-    char tmp_tpl[] = "/tmp/trism-starter-XXXXXX";
+    char tmp_tpl[] = "/tmp/copull-starter-XXXXXX";
     char *work;
     char target[PATH_MAX + 32], prog[PATH_MAX + 64], in_p[PATH_MAX + 64], exp_p[PATH_MAX + 64];
     char word_h[PATH_MAX + 64], word_c[PATH_MAX + 64], check_c[PATH_MAX + 64];

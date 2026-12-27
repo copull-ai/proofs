@@ -1,137 +1,72 @@
 # A rational lower bound for the Barnard–Steinerberger autocorrelation constant
 
-For $f\ge 0$ of integral one put $R_f(t)=\int_{\mathbb R} f(x)f(x+t)\thinspace{}dx$.
-We give a bounded, continuous, compactly supported $f$ for which
-$\min_{0\le t\le 1}R_f(t)>c$, with the following **exact rational** $c$.
+For a nonnegative continuous probability density $F$ of compact support, put
+$R_F(t)=\int_{\mathbb R}F(x)F(x+t)\,dx$. The certificate gives a single $F$
+satisfying $R_F(t)\ge(1-\varepsilon)(c+\varepsilon)>c$ for **every**
+$t\in[0,1]$, including both endpoints. Here $\varepsilon=10^{-80}$ and
+$c$ is the following exact rational number with 79 decimal places.
 
 ```text
 c = 0.4103781957225154566209597054434251857438050263112890056497048678810129421334635
-D = 0.410378195722515456620959705443425185743805
-c − D = 2.63112890056497048678810129421334635 × 10⁻⁴⁴
 ```
 
-Here $D$ is the 42-place lower bound stated by [G. Du](https://github.com/teorth/optimizationproblems/pull/1438)
-for [problem 1c](https://github.com/teorth/optimizationproblems/blob/ce3f5bfc89f32f8264a8f468eabc867f92e5a777/constants/1c.md).
-The difference above compares the two stated thresholds.
-[PR #1547](https://github.com/teorth/optimizationproblems/pull/1547)
-proposed the 79-place lower bound on 26 December 2026.
-The optimal value remains unknown. Earlier one-spike constructions and refinements include
-[SeanSagait](https://github.com/teorth/optimizationproblems/pull/354),
-[Peter Seelman](https://github.com/teorth/optimizationproblems/pull/1184)
-and Du. See also [Barnard and Steinerberger](https://arxiv.org/abs/1903.08731).
+Natsuki Yamaguchi (Copull) · [Problem 1c, entry Yam2026-1c79](https://github.com/teorth/optimizationproblems/blob/11cf7119eac93d6ca01a5cd52a331b3bba815fd6/constants/1c.md) ·
+[PR #1547](https://github.com/teorth/optimizationproblems/pull/1547) merged on 27 December 2026.
+This is a lower bound. Optimality is open.
+See [Barnard and Steinerberger](https://arxiv.org/abs/1903.08731) for the problem.
 
-**Proof status.** This is a computer-assisted bound with a written
-analysis argument. [The original Lean file](proof/BarnardSteinerbergerLBChecked.lean#L2032)
-proves nonnegativity of the 52 Chebyshev polynomials returned by a specific
-integer program and proves $c>D$. The [independent Bernstein replay](verify_1c_bernstein_and_smoothing.py)
-reconstructs the integrals directly at a slightly stronger threshold.
-A [second Lean file](#a-fixed-piecewise-polynomial-at-every-shift) constructs the pieces of
-one function and proves an autocorrelation inequality for every shift in the
-closed interval. The [real interpretation](#interpretation-over-the-reals) identifies
-the ordinary integrals, normalizes the mass and justifies taking the
-minimum. See the [width correction](#correction-to-the-source-comments-about-the-width)
-for a limitation of the comparison in the source comments.
+The [witness](witness.json) has one atom at the origin and 18 polynomial
+pieces of degree at most 32. Smoothing yields the continuous density.
+The [full Lean theorem](proof/BarnardSteinerbergerComplete.lean#L11946)
+uses formal integrals over ordered fields with a compatible comparison.
+The [interpretation over the reals](#interpretation-over-the-reals) and
+normalization are given below. The [width qualification](#correction-to-the-source-comments-about-the-width)
+concerns a separate estimate.
 
 ## Reproduce the calculation
 
-From this directory, Python 3.10 or later suffices for the direct check.
-All decisions use integers or fractions. Decimal arithmetic is for display.
+From the repository root on Linux with a C99 compiler, Bash and the
+[pinned Lean tools](../../README.md#reproduce-the-lean-checks), run
 
 ```sh
-python3 -IB verify_1c_bernstein_and_smoothing.py --self-test
+./scripts/test_acorr.sh
+bash certificates/autocorrelation/test_complete.sh
+./scripts/recheck.sh --strict-lexical --elegance certificates/autocorrelation
 ```
 
-The script checks the hashes of the [witness](witness.json) and original Lean file,
-matches the integer literals, integrates 636 nonempty piece overlaps on the
-shift intervals, and certifies 71 final subintervals at depth at most two.
-The self-test also compares 2,100 small overlaps with a direct antiderivative,
-checks 315 translations and tests rejection of negative or inconclusive inputs.
-
-For an additional, coefficient-by-coefficient ISO C99 calculation, run
+For the three integer calculations alone, run the following in this directory.
 
 ```sh
 work=$(mktemp -d)
-cc -std=c99 -pedantic-errors -O2 -Wall -Wextra -Werror acorr_check.c -o "$work/acorr_check"
+for name in acorr_check acorr_complete_check verify_1c_bernstein_and_smoothing; do
+    cc -std=c99 -pedantic-errors -O2 -Wall -Wextra -Werror "$name.c" -o "$work/$name" || exit 1
+done
 "$work/acorr_check" witness.json
 "$work/acorr_check" witness.json --strengthened
 "$work/acorr_check" witness.json --leads > "$work/leads"
-python3 -IB verify_1c_bernstein_and_smoothing.py --compare-leads "$work/leads"
+"$work/verify_1c_bernstein_and_smoothing" --self-test --compare-leads "$work/leads" --check-complete
+"$work/acorr_complete_check" complete-input.txt
 ```
 
-The [C program](acorr_check.c) accepts the fixed key order and dimensions
-of this witness. It uses signed multiword integers, 32-bit limbs and 64-bit
-products. It groups the 171 pairs of distinct knots by difference, builds
-Chebyshev coefficients from polynomial jumps and checks dominance of the
-constant term. Both runs check 52 lists. The first runs at $c$, the second
-at $q=c+10^{-80}$. The comparison checks the exponents and all 2,706
-leading words at $c$ against Lean's literal table. The C program uses
-neither floating point nor Lean's packed arithmetic.
+* [Bernstein verification](verify_1c_bernstein_and_smoothing.c) checks the source
+  digests and the literal tables in both Lean files against the fixed witness.
+  It integrates 636 nonempty overlaps and verifies 18 density and 53 correlation
+  subintervals at depth at most two. The self-test covers 2,100 small overlaps,
+  315 translations, an interior zero and four rejections.
+* [Chebyshev verification](acorr_check.c) checks 52 lists at $c$ and again at
+  $q=c+10^{-80}$. The comparison at $c$ covers the exponents and all 2,706
+  leading words. This program expects the fixed layout of the witness.
+* [The complete check](acorr_complete_check.c) verifies 52 lists, 2,706 words,
+  171 knot pairs and the final smoothing inequality at $q$. Use the
+  [fixed input](complete-input.txt) only. Its first row gives the knot exponent,
+  degree, coefficient exponent, four counts and two decimal exponents.
+  Its second row is the numerator of $c$. The Bernstein program checks
+  the entire input against the second Lean source and the shared data.
 
-### Replaying the second certificate
-
-The second [C99 checker](acorr_complete_check.c) checks the stronger
-threshold $q=c+10^{-80}$, its own set of leading words and the final
-scalar comparisons. The following commands still run in this directory.
-
-```sh
-python3 -IB verify_1c_bernstein_and_smoothing.py --check-complete
-work=$(mktemp -d)
-cc -std=c99 -pedantic-errors -O2 -Wall -Wextra -Werror acorr_complete_check.c -o "$work/complete"
-"$work/complete" complete-input.txt
-```
-
-The expected last line starts with
-`ACORR_COMPLETE_ACCEPT lists=52 words=2706 pairs=171`.
-The [test script](test_complete.sh) repeats the calculation with undefined
-behavior sanitization, checks the output of `-p` and runs four negative
-controls. Run `bash test_complete.sh` on Linux with Bash, a C compiler
-supporting the sanitizer, Python 3.10+ and standard shell tools.
-
-**Input and scope.** Use only the [fixed input](complete-input.txt) with
-this program. It is a single-instance numerical check. Its token reader
-assumes the declared dimensions and format. The Python option reconstructs
-the entire file and compares it byte for byte before the C test runs.
-It checks both Lean source hashes, matches the two sets of witness literals
-to `witness.json`, accounts for the changed threshold and reads all 52
-exponents and 2,706 words from the
-[second table](proof/BarnardSteinerbergerComplete.lean#L11161).
-
-The first line gives the knot exponent, degree, coefficient exponent,
-counts of knots, pieces, differences and lists, followed by the decimal
-exponents of the width, the target denominator and the previous bound's
-denominator. Lines 2 and 3 give the two bound numerators, then `T0`,
-`A` and the numerator and denominator of $q$. The next 19, 18 and 32
-lines encode `lat`, `pieces` and `deltas` in row order. Each remaining
-line gives an exponent, a word count and those words. The first line
-and the exponent and count of each table row are in decimal. Other tokens
-are hexadecimal integers with a leading minus sign when negative.
-
-For each Chebyshev list the C program checks exact dominance of the
-constant coefficient. It separately checks the lower bound on that
-coefficient and upper bounds on all other magnitudes supplied by the
-leading words. It uses 32-bit limbs and 64-bit products. The optional
-`-p` output gives each list's length, constant term and sum of coefficients,
-with the latter two values reduced modulo $2^{61}-1$. These residues are
-regression checks only. The inequalities use the full integers.
-
-**Trust assumptions.** The two C programs are handwritten reference
-implementations. Their numerical results depend on the source, compiler,
-standard library and hardware. The comparison with the literal data also
-uses Python and its standard library. The C programs share polynomial
-arithmetic and use a different representation from Lean. Neither program
-is generated from Lean or has its correctness proved by the Lean files.
-The second C program checks the numerical premises and the scalar loss
-from smoothing. The proof that one function works at every shift is in
-the second Lean file. The Lean proofs do not call the C or Python programs.
-
-### Checking both Lean files
-
-Run the following from the **repository root** with
-the [pinned Linux tools](../../README.md#reproduce-the-lean-checks).
-
-```sh
-./scripts/recheck.sh --strict-lexical --elegance certificates/autocorrelation
-```
+These are handwritten checks. They use signed integers with 32-bit limbs and
+64-bit products and share some arithmetic routines. Their results rely on the
+readers, arithmetic, toolchain and hardware. The Lean proofs are independent
+of these programs. [File digests](../../SHA256SUMS) identify the exact inputs.
 
 ## The witness
 
@@ -194,11 +129,11 @@ now gives, **for every** $0\le t\le1$ including both endpoints,
 
 $$
 R_f(t)=\lambda R_g(\lambda t)\ge (1-\varepsilon)(c+\varepsilon)
-=c+\varepsilon(1-c-\varepsilon)>c>D.
+=c+\varepsilon(1-c-\varepsilon)>c.
 $$
 
 The last strict margin over $c$ is about $5.8962\times10^{-81}$. The
-Python replay checks this inequality exactly. The convolution identities
+C99 replay checks this inequality exactly. The convolution identities
 and the use of Tonelli's theorem are mathematical steps in this argument.
 
 ## Direct polynomial calculation
@@ -236,9 +171,9 @@ Bernstein coefficient at index $j$ in degree $n$ is
 $\sum_{k=0}^j d_k\binom{j}{k}/\binom{n}{k}$. Nonnegative coefficients
 suffice because the Bernstein basis is nonnegative and sums to one.
 Subdivide inconclusive cells at the midpoint by de Casteljau's algorithm.
-The script fails on a negative endpoint or an unresolved cell at its
+The checker fails on a negative endpoint or an unresolved cell at its
 depth limit. As a control, the last constant plateau falls below
-$D+3\times10^{-44}$ for this witness.
+$c+10^{-40}$ for this witness.
 
 ## Exact scope of the original Lean proof
 
@@ -251,8 +186,7 @@ for the returned Chebyshev lists over the file's linearly ordered
 commutative rings with $0\le1$. The argument uses $|T_k(z)|\le 1$ and
 a constant coefficient dominating the sum of the remaining magnitudes.
 One correlation cell is split into two certificate tests, giving
-$18+33+1=52$. [`bound_exceeds_record`](proof/BarnardSteinerbergerLBChecked.lean#L2049)
-compares the two rational numbers by cross multiplication.
+$18+33+1=52$.
 
 The Lean computation uses Kronecker packing with 12,096-bit digits.
 The largest coefficient observed in the C check at $c$ uses 12,005 bits.
@@ -314,7 +248,7 @@ is continuous since
 $|R_p(t)-R_p(s)|\le (L/A)|t-s|\int_{\mathbb R}p(x)\thinspace{}dx$.
 It has a minimum on $[0,1]$, and $R_p=R_h/A^2$ gives the lower bound
 for the constant by applying its defining inequality to this $p$.
-The 79-place threshold $c$ is unchanged from the earlier certificate.
+
 
 ### Correction to the source comments about the width
 

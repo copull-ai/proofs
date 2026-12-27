@@ -1,0 +1,16 @@
+.model cut
+.inputs asquared[104] m_1176 m_1292 m_1316 m_1399
+.outputs asquared[106]
+.names m_1176 m_1316 m_1343
+10 1
+01 1
+.names m_1292 m_1343 m_1399 asquared[104] asquared[106]
+1100 1
+0010 1
+1010 1
+0110 1
+0011 1
+1011 1
+0111 1
+1111 1
+.end

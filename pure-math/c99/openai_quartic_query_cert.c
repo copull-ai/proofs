@@ -143,48 +143,48 @@ static int q64_le(Q64 x, Q64 y) {
 #pragma GCC diagnostic ignored "-Wunused-label"
 #pragma GCC diagnostic ignored "-Wunused-but-set-variable"
 #endif
-#ifdef TRISM_SCALAR_INLINE_THRESHOLD
-#define TRISM_LOCAL_THRESHOLD TRISM_SCALAR_INLINE_THRESHOLD
+#ifdef COPULL_SCALAR_INLINE_THRESHOLD
+#define COPULL_LOCAL_THRESHOLD COPULL_SCALAR_INLINE_THRESHOLD
 #else
-#define TRISM_LOCAL_THRESHOLD 64
+#define COPULL_LOCAL_THRESHOLD 64
 #endif
-#if 11 > TRISM_LOCAL_THRESHOLD
-#define TRISM_Q_l_OpenAiQuarticQuery_u64Eq TRISM_SCALAR_EXPORT_LARGE
+#if 11 > COPULL_LOCAL_THRESHOLD
+#define COPULL_Q_l_OpenAiQuarticQuery_u64Eq COPULL_SCALAR_EXPORT_LARGE
 #else
-#define TRISM_Q_l_OpenAiQuarticQuery_u64Eq TRISM_SCALAR_EXPORT_INLINE
+#define COPULL_Q_l_OpenAiQuarticQuery_u64Eq COPULL_SCALAR_EXPORT_INLINE
 #endif
-TRISM_Q_l_OpenAiQuarticQuery_u64Eq uint8_t l_OpenAiQuarticQuery_u64Eq(uint64_t v_x_874_, uint64_t v_y_875_);
-#if 79 > TRISM_LOCAL_THRESHOLD
-#define TRISM_Q_l_OpenAiQuarticQuery_driftIdentity4Check64 TRISM_SCALAR_EXPORT_LARGE
+COPULL_Q_l_OpenAiQuarticQuery_u64Eq uint8_t l_OpenAiQuarticQuery_u64Eq(uint64_t v_x_874_, uint64_t v_y_875_);
+#if 79 > COPULL_LOCAL_THRESHOLD
+#define COPULL_Q_l_OpenAiQuarticQuery_driftIdentity4Check64 COPULL_SCALAR_EXPORT_LARGE
 #else
-#define TRISM_Q_l_OpenAiQuarticQuery_driftIdentity4Check64 TRISM_SCALAR_EXPORT_INLINE
+#define COPULL_Q_l_OpenAiQuarticQuery_driftIdentity4Check64 COPULL_SCALAR_EXPORT_INLINE
 #endif
-TRISM_Q_l_OpenAiQuarticQuery_driftIdentity4Check64 uint8_t l_OpenAiQuarticQuery_driftIdentity4Check64(uint64_t v_w0_906_, uint64_t v_w1_907_, uint64_t v_w2_908_, uint64_t v_w3_909_, uint64_t v_a01_910_, uint64_t v_a10_911_, uint64_t v_a02_912_, uint64_t v_a20_913_, uint64_t v_a03_914_, uint64_t v_a30_915_, uint64_t v_a12_916_, uint64_t v_a21_917_, uint64_t v_a13_918_, uint64_t v_a31_919_, uint64_t v_a23_920_, uint64_t v_a32_921_, uint64_t v_d_922_);
-#if 8 > TRISM_LOCAL_THRESHOLD
-#define TRISM_Q_l_OpenAiQuarticQuery_u64Le TRISM_SCALAR_EXPORT_LARGE
+COPULL_Q_l_OpenAiQuarticQuery_driftIdentity4Check64 uint8_t l_OpenAiQuarticQuery_driftIdentity4Check64(uint64_t v_w0_906_, uint64_t v_w1_907_, uint64_t v_w2_908_, uint64_t v_w3_909_, uint64_t v_a01_910_, uint64_t v_a10_911_, uint64_t v_a02_912_, uint64_t v_a20_913_, uint64_t v_a03_914_, uint64_t v_a30_915_, uint64_t v_a12_916_, uint64_t v_a21_917_, uint64_t v_a13_918_, uint64_t v_a31_919_, uint64_t v_a23_920_, uint64_t v_a32_921_, uint64_t v_d_922_);
+#if 8 > COPULL_LOCAL_THRESHOLD
+#define COPULL_Q_l_OpenAiQuarticQuery_u64Le COPULL_SCALAR_EXPORT_LARGE
 #else
-#define TRISM_Q_l_OpenAiQuarticQuery_u64Le TRISM_SCALAR_EXPORT_INLINE
+#define COPULL_Q_l_OpenAiQuarticQuery_u64Le COPULL_SCALAR_EXPORT_INLINE
 #endif
-TRISM_Q_l_OpenAiQuarticQuery_u64Le uint8_t l_OpenAiQuarticQuery_u64Le(uint64_t v_x_886_, uint64_t v_y_887_);
-#if 23 > TRISM_LOCAL_THRESHOLD
-#define TRISM_Q_l_OpenAiQuarticQuery_forrelationBothCheck64 TRISM_SCALAR_EXPORT_LARGE
+COPULL_Q_l_OpenAiQuarticQuery_u64Le uint8_t l_OpenAiQuarticQuery_u64Le(uint64_t v_x_886_, uint64_t v_y_887_);
+#if 23 > COPULL_LOCAL_THRESHOLD
+#define COPULL_Q_l_OpenAiQuarticQuery_forrelationBothCheck64 COPULL_SCALAR_EXPORT_LARGE
 #else
-#define TRISM_Q_l_OpenAiQuarticQuery_forrelationBothCheck64 TRISM_SCALAR_EXPORT_INLINE
+#define COPULL_Q_l_OpenAiQuarticQuery_forrelationBothCheck64 COPULL_SCALAR_EXPORT_INLINE
 #endif
-TRISM_Q_l_OpenAiQuarticQuery_forrelationBothCheck64 uint8_t l_OpenAiQuarticQuery_forrelationBothCheck64(uint64_t v_nPos_998_, uint64_t v_nNeg_999_, uint64_t v_mDen_1000_, uint64_t v_pow5k_1001_);
-#if 35 > TRISM_LOCAL_THRESHOLD
-#define TRISM_Q_l_OpenAiQuarticQuery_classicalMarginCheck64 TRISM_SCALAR_EXPORT_LARGE
+COPULL_Q_l_OpenAiQuarticQuery_forrelationBothCheck64 uint8_t l_OpenAiQuarticQuery_forrelationBothCheck64(uint64_t v_nPos_998_, uint64_t v_nNeg_999_, uint64_t v_mDen_1000_, uint64_t v_pow5k_1001_);
+#if 35 > COPULL_LOCAL_THRESHOLD
+#define COPULL_Q_l_OpenAiQuarticQuery_classicalMarginCheck64 COPULL_SCALAR_EXPORT_LARGE
 #else
-#define TRISM_Q_l_OpenAiQuarticQuery_classicalMarginCheck64 TRISM_SCALAR_EXPORT_INLINE
+#define COPULL_Q_l_OpenAiQuarticQuery_classicalMarginCheck64 COPULL_SCALAR_EXPORT_INLINE
 #endif
-TRISM_Q_l_OpenAiQuarticQuery_classicalMarginCheck64 uint8_t l_OpenAiQuarticQuery_classicalMarginCheck64(uint64_t v_m_1022_, uint64_t v_L_1023_, uint64_t v_G_1024_, uint64_t v_pow2r_1025_, uint64_t v_pow3r_1026_);
-#if 12 > TRISM_LOCAL_THRESHOLD
-#define TRISM_Q_l_OpenAiQuarticQuery_verifyMarkovDecayHorizon64 TRISM_SCALAR_EXPORT_LARGE
+COPULL_Q_l_OpenAiQuarticQuery_classicalMarginCheck64 uint8_t l_OpenAiQuarticQuery_classicalMarginCheck64(uint64_t v_m_1022_, uint64_t v_L_1023_, uint64_t v_G_1024_, uint64_t v_pow2r_1025_, uint64_t v_pow3r_1026_);
+#if 12 > COPULL_LOCAL_THRESHOLD
+#define COPULL_Q_l_OpenAiQuarticQuery_verifyMarkovDecayHorizon64 COPULL_SCALAR_EXPORT_LARGE
 #else
-#define TRISM_Q_l_OpenAiQuarticQuery_verifyMarkovDecayHorizon64 TRISM_SCALAR_EXPORT_INLINE
+#define COPULL_Q_l_OpenAiQuarticQuery_verifyMarkovDecayHorizon64 COPULL_SCALAR_EXPORT_INLINE
 #endif
-TRISM_Q_l_OpenAiQuarticQuery_verifyMarkovDecayHorizon64 uint64_t l_OpenAiQuarticQuery_verifyMarkovDecayHorizon64(uint64_t v_pow2T64_1065_, uint64_t v_num64_1066_, uint64_t v_den64_1067_, uint64_t v_w064_1068_);
-TRISM_Q_l_OpenAiQuarticQuery_u64Eq uint8_t l_OpenAiQuarticQuery_u64Eq(uint64_t v_x_874_, uint64_t v_y_875_){
+COPULL_Q_l_OpenAiQuarticQuery_verifyMarkovDecayHorizon64 uint64_t l_OpenAiQuarticQuery_verifyMarkovDecayHorizon64(uint64_t v_pow2T64_1065_, uint64_t v_num64_1066_, uint64_t v_den64_1067_, uint64_t v_w064_1068_);
+COPULL_Q_l_OpenAiQuarticQuery_u64Eq uint8_t l_OpenAiQuarticQuery_u64Eq(uint64_t v_x_874_, uint64_t v_y_875_){
 _start:
 {
 uint8_t v___x_876_; 
@@ -212,7 +212,7 @@ return v___x_879_;
 }
 }
 }
-TRISM_Q_l_OpenAiQuarticQuery_driftIdentity4Check64 uint8_t l_OpenAiQuarticQuery_driftIdentity4Check64(uint64_t v_w0_906_, uint64_t v_w1_907_, uint64_t v_w2_908_, uint64_t v_w3_909_, uint64_t v_a01_910_, uint64_t v_a10_911_, uint64_t v_a02_912_, uint64_t v_a20_913_, uint64_t v_a03_914_, uint64_t v_a30_915_, uint64_t v_a12_916_, uint64_t v_a21_917_, uint64_t v_a13_918_, uint64_t v_a31_919_, uint64_t v_a23_920_, uint64_t v_a32_921_, uint64_t v_d_922_){
+COPULL_Q_l_OpenAiQuarticQuery_driftIdentity4Check64 uint8_t l_OpenAiQuarticQuery_driftIdentity4Check64(uint64_t v_w0_906_, uint64_t v_w1_907_, uint64_t v_w2_908_, uint64_t v_w3_909_, uint64_t v_a01_910_, uint64_t v_a10_911_, uint64_t v_a02_912_, uint64_t v_a20_913_, uint64_t v_a03_914_, uint64_t v_a30_915_, uint64_t v_a12_916_, uint64_t v_a21_917_, uint64_t v_a13_918_, uint64_t v_a31_919_, uint64_t v_a23_920_, uint64_t v_a32_921_, uint64_t v_d_922_){
 _start:
 {
 uint64_t v___x_923_; uint64_t v___x_924_; uint64_t v___x_925_; uint64_t v___x_926_; uint64_t v___x_927_; uint64_t v___x_928_; uint64_t v___x_929_; uint64_t v___x_930_; uint64_t v___x_931_; uint64_t v___x_932_; uint64_t v___x_933_; uint64_t v___x_934_; uint64_t v___x_935_; uint64_t v___x_936_; uint64_t v___x_937_; uint64_t v___x_938_; uint64_t v___x_939_; uint64_t v___x_940_; uint64_t v___x_941_; uint64_t v___x_942_; uint64_t v___x_943_; uint64_t v___x_944_; uint64_t v_sumQ_945_; uint64_t v_twoQ_946_; uint64_t v___x_947_; uint64_t v___x_948_; uint64_t v___x_949_; uint64_t v___x_950_; uint64_t v___x_951_; uint64_t v___x_952_; uint64_t v_sumSq_953_; uint64_t v___x_954_; uint64_t v_lhs_955_; uint64_t v___x_956_; uint64_t v___x_957_; uint64_t v_wSum_958_; uint64_t v___x_959_; uint64_t v_rhs_960_; uint8_t v___x_961_; 
@@ -258,7 +258,7 @@ v___x_961_ = l_OpenAiQuarticQuery_u64Eq(v_lhs_955_, v_rhs_960_);
 return v___x_961_;
 }
 }
-TRISM_Q_l_OpenAiQuarticQuery_u64Le uint8_t l_OpenAiQuarticQuery_u64Le(uint64_t v_x_886_, uint64_t v_y_887_){
+COPULL_Q_l_OpenAiQuarticQuery_u64Le uint8_t l_OpenAiQuarticQuery_u64Le(uint64_t v_x_886_, uint64_t v_y_887_){
 _start:
 {
 uint8_t v___x_888_; 
@@ -277,7 +277,7 @@ return v___x_890_;
 }
 }
 }
-TRISM_Q_l_OpenAiQuarticQuery_forrelationBothCheck64 uint8_t l_OpenAiQuarticQuery_forrelationBothCheck64(uint64_t v_nPos_998_, uint64_t v_nNeg_999_, uint64_t v_mDen_1000_, uint64_t v_pow5k_1001_){
+COPULL_Q_l_OpenAiQuarticQuery_forrelationBothCheck64 uint8_t l_OpenAiQuarticQuery_forrelationBothCheck64(uint64_t v_nPos_998_, uint64_t v_nNeg_999_, uint64_t v_mDen_1000_, uint64_t v_pow5k_1001_){
 _start:
 {
 uint64_t v_pPos_1002_; uint64_t v_pNeg_1003_; uint64_t v___x_1004_; uint8_t v_yesCond_1005_; uint64_t v_p2Pos_1006_; uint64_t v_p2Neg_1007_; 
@@ -310,7 +310,7 @@ return v_noCond2_1011_;
 }
 }
 }
-TRISM_Q_l_OpenAiQuarticQuery_classicalMarginCheck64 uint8_t l_OpenAiQuarticQuery_classicalMarginCheck64(uint64_t v_m_1022_, uint64_t v_L_1023_, uint64_t v_G_1024_, uint64_t v_pow2r_1025_, uint64_t v_pow3r_1026_){
+COPULL_Q_l_OpenAiQuarticQuery_classicalMarginCheck64 uint8_t l_OpenAiQuarticQuery_classicalMarginCheck64(uint64_t v_m_1022_, uint64_t v_L_1023_, uint64_t v_G_1024_, uint64_t v_pow2r_1025_, uint64_t v_pow3r_1026_){
 _start:
 {
 uint64_t v_m2_1027_; uint64_t v___x_1028_; uint64_t v___x_1029_; uint64_t v___x_1030_; uint64_t v_t1_1031_; uint64_t v___x_1032_; uint64_t v___x_1033_; uint64_t v___x_1034_; uint64_t v_t2_1035_; uint64_t v___x_1036_; uint64_t v___x_1037_; uint64_t v_t3_1038_; uint64_t v___x_1039_; uint64_t v_lhs_1040_; uint64_t v___x_1041_; uint64_t v_rhs_1042_; uint8_t v___x_1043_; 
@@ -334,7 +334,7 @@ v___x_1043_ = lean_uint64_dec_lt(v_lhs_1040_, v_rhs_1042_);
 return v___x_1043_;
 }
 }
-TRISM_Q_l_OpenAiQuarticQuery_verifyMarkovDecayHorizon64 uint64_t l_OpenAiQuarticQuery_verifyMarkovDecayHorizon64(uint64_t v_pow2T64_1065_, uint64_t v_num64_1066_, uint64_t v_den64_1067_, uint64_t v_w064_1068_){
+COPULL_Q_l_OpenAiQuarticQuery_verifyMarkovDecayHorizon64 uint64_t l_OpenAiQuarticQuery_verifyMarkovDecayHorizon64(uint64_t v_pow2T64_1065_, uint64_t v_num64_1066_, uint64_t v_den64_1067_, uint64_t v_w064_1068_){
 _start:
 {
 uint64_t v___x_1069_; uint64_t v___x_1070_; uint8_t v___x_1071_; 
@@ -355,13 +355,13 @@ return v___x_1073_;
 }
 }
 }
-#undef TRISM_Q_l_OpenAiQuarticQuery_u64Eq
-#undef TRISM_Q_l_OpenAiQuarticQuery_driftIdentity4Check64
-#undef TRISM_Q_l_OpenAiQuarticQuery_u64Le
-#undef TRISM_Q_l_OpenAiQuarticQuery_forrelationBothCheck64
-#undef TRISM_Q_l_OpenAiQuarticQuery_classicalMarginCheck64
-#undef TRISM_Q_l_OpenAiQuarticQuery_verifyMarkovDecayHorizon64
-#undef TRISM_LOCAL_THRESHOLD
+#undef COPULL_Q_l_OpenAiQuarticQuery_u64Eq
+#undef COPULL_Q_l_OpenAiQuarticQuery_driftIdentity4Check64
+#undef COPULL_Q_l_OpenAiQuarticQuery_u64Le
+#undef COPULL_Q_l_OpenAiQuarticQuery_forrelationBothCheck64
+#undef COPULL_Q_l_OpenAiQuarticQuery_classicalMarginCheck64
+#undef COPULL_Q_l_OpenAiQuarticQuery_verifyMarkovDecayHorizon64
+#undef COPULL_LOCAL_THRESHOLD
 #if defined(__GNUC__)
 #pragma GCC diagnostic pop
 #endif

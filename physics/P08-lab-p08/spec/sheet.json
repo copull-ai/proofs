@@ -39,8 +39,8 @@
   },
   "name": {
     "de": "Advektion und ihr Kausalbereich",
-    "en": "Advection and its causal cone",
-    "ja": "移流の一歩と因果円錐"
+    "en": "Advection and its domain of dependence",
+    "ja": "移流の一歩と依存領域"
   },
   "revision": "1.0.3",
   "schema": "trism-sheet/1",

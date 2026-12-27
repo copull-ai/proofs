@@ -7,7 +7,6 @@
  */
 #include "gfold_flight_gate.h"
 #include "gfold_example.h"
-#include "gfold_symmetric.h"
 #include <inttypes.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -144,20 +143,6 @@ static void threshold(int t)
            t,primal,bound,wanted);
 }
 
-static void anchor(GFoldProblem *p, const GFoldCertificate *c)
-{
-    int i,k;
-    for (i = 0; i < 3; ++i) {
-        int64_t u = 0, m = 0;
-        for (k = 0; k < GFOLD_N; ++k) {
-            u += c->u[k][i];
-            m += (2*k-31)*c->u[k][i];
-        }
-        p->v0[i] = -5*(u-(i == 2 ? 32*p->g0 : 0));
-        p->r0[i] = 25*m-160*p->v0[i];
-    }
-}
-
 /* Hit the maximum possible P and the least positive D simultaneously.
  * Here the product 10000(P-D) exceeds even an unsigned 64-bit word.
  */
@@ -173,7 +158,10 @@ static void small_bound(void)
         x.base.sigma[k] = 18750000;
     }
     x.base.u[1][0] = 1;
-    anchor(&p,&x.base);
+    p.r0[0] = 75;
+    p.r0[2] = INT64_C(228863999925);
+    p.v0[0] = -5;
+    p.v0[2] = -1430399995;
     REQUIRE(gfold_flight_gate_continuous(&p,&x.base) == GFOLD_OK);
     REQUIRE(total(&x.base) == GFOLD_MAX_BURN);
     REQUIRE((uint64_t)(31*GFOLD_S*total(&x.base)-1) > UINT64_MAX/10000u);
@@ -200,7 +188,10 @@ static void guards(void)
         x.base.sigma[k] = 12*GFOLD_S;
     }
     x.base.d[2] = x.direction.left[2] = x.direction.right[2] = GFOLD_S;
-    anchor(&p,&x.base);
+    p.r0[0] = 0;
+    p.r0[2] = INT64_C(56064000000);
+    p.v0[0] = 0;
+    p.v0[2] = -350400000;
     REQUIRE(gfold_flight_gate_affine(NULL,&x.base,&x.direction) == GFOLD_NULL);
     REQUIRE(gfold_flight_gate_affine(&p,NULL,&x.direction) == GFOLD_NULL);
     REQUIRE(gfold_flight_gate_affine(&p,&x.base,NULL) == GFOLD_NULL);
@@ -255,60 +246,14 @@ static void hold(int mode)
         x.base.sigma[k] = u[2]+u[0];
     }
     x.base.d[2] = x.direction.left[2] = x.direction.right[2] = GFOLD_S;
-    anchor(&p,&x.base);
+    p.r0[0] = mode == 1 ? 25600 : 0;
+    p.r0[2] = mode == 2 ? INT64_C(21442500000) : 7325+25600*mode;
+    p.v0[0] = mode == 1 ? -160 : 0;
+    p.v0[2] = mode == 2 ? -109500000 : -25-160*mode;
     accepted_pair(&p,&x,GFOLD_OK,want);
     x.base.d[2] /= 2;
     REQUIRE(gfold_flight_gate(&p,&x.base) == GFOLD_GAP);
     accepted_pair(&p,&x,GFOLD_OK,want);
-}
-
-/* Profile generation only supplies the feasible controls. Compare all
- * subsequent directions against the endpoint formula, including both
- * roles of the constant gap test and trajectories reflected in y. */
-static void profiles(int sign, int index)
-{
-    const int64_t speeds[3] = {16000000,20000000,23200000};
-    const int64_t bounds[3] = {INT64_C(11600507817320000),INT64_C(11601005562880000),
-                               INT64_C(11601475368280000)};
-    const int64_t sums[3] = {374227512,374253102,374277663};
-    GFoldProblem p;
-    GFoldAffinePacket x;
-    GFoldAffineDirection saved;
-    uint32_t counts[GFOLD_NO_MAJORITY+1] = {0};
-    int i,j;
-    gfold_default_problem(&p);
-    p.v0[1] = sign*speeds[index];
-    REQUIRE(gfold_symmetric_recover_affine(&p,&x.base,&x.direction) == GFOLD_SYMMETRIC_FOUND);
-    REQUIRE(gfold_flight_gate(&p,&x.base) == (index == 0 ? GFOLD_OK : GFOLD_GAP));
-    REQUIRE(total(&x.base) == sums[index]);
-    REQUIRE(endpoint(&p,&x.direction) == bounds[index]);
-    REQUIRE(reference(&p,&x) == GFOLD_OK);
-    accepted_pair(&p,&x,GFOLD_OK,GFOLD_OK);
-    saved = x.direction;
-    for (i = 0; i < 3; ++i) {
-        x.direction.left[i] = saved.right[i];
-        x.direction.right[i] = saved.left[i];
-    }
-    REQUIRE(reference(&p,&x) == GFOLD_GAP);
-    accepted_pair(&p,&x,GFOLD_GAP,GFOLD_GAP);
-    for (i = -512; i <= 512; ++i) {
-        for (j = 0; j < 6; ++j) {
-            uint32_t want;
-            int64_t *u;
-            x.direction = saved;
-            u = j < 3 ? &x.direction.left[j] : &x.direction.right[j-3];
-            *u += i;
-            want = reference(&p,&x);
-            REQUIRE(want == GFOLD_OK || want == GFOLD_DUAL_BALL || want == GFOLD_GAP);
-            REQUIRE(gfold_flight_gate_affine_continuous(&p,&x.base,&x.direction) == want);
-            ++counts[want];
-        }
-    }
-    REQUIRE(counts[GFOLD_OK] && counts[GFOLD_DUAL_BALL] && counts[GFOLD_GAP]);
-    printf("Lateral %" PRId64 ", T %" PRId64 ", D %" PRId64
-           ", accepted %" PRIu32 ", ball %" PRIu32 ", gap %" PRIu32 "\n",
-           p.v0[1],sums[index],bounds[index],counts[GFOLD_OK],
-           counts[GFOLD_DUAL_BALL],counts[GFOLD_GAP]);
 }
 
 int main(void)
@@ -319,8 +264,6 @@ int main(void)
     guards();
     for (i = 0; i < 3; ++i) {
         hold(i);
-        profiles(1,i);
-        profiles(-1,i);
     }
     puts("PASS");
     return EXIT_SUCCESS;

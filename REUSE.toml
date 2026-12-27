@@ -8,6 +8,8 @@ path = [
   "pure-math/**", "certificates/autocorrelation/**",
   "certificates/dense-polynomial/**", "certificates/erdos-overlap/**",
   "certificates/sign-uncertainty/**", "certificates/rocket-landing/**",
+  "certificates/class-group/**", "certificates/degree-sensitivity/**",
+  "certificates/lieb-oxford/**", "certificates/sum-product/**",
   "certificates/hadamard/README.md", "certificates/hadamard/receipts/**",
   "certificates/hadamard/proof/scope.json"
 ]
@@ -26,3 +28,72 @@ path = "certificates/hadamard/proof/Hadamard2572.lean"
 precedence = "closest"
 SPDX-FileCopyrightText = ["2026 K. Kumar", "2026 Natsuki Yamaguchi"]
 SPDX-License-Identifier = "Apache-2.0"
+
+# Local verification material and circuit proposals. The independent
+# decoder witnesses retain their original credits in the files and README.
+[[annotations]]
+path = [
+  "certificates/epfl/LICENSE", "certificates/epfl/README.md",
+  "certificates/epfl/SHA256SUMS", "certificates/epfl/verify.sh",
+  "certificates/epfl/circuits/**", "certificates/epfl/formal/**",
+  "certificates/epfl/proof/**", "certificates/epfl/proofs/**",
+  "certificates/epfl/receipts/**", "certificates/epfl/review/**",
+  "certificates/epfl/reference/dec258.blif",
+  "certificates/epfl/reference/dec260.blif"
+]
+precedence = "closest"
+SPDX-FileCopyrightText = "2026 Natsuki Yamaguchi (https://copull.ai)"
+SPDX-License-Identifier = "MIT"
+
+# Original EPFL circuits and their unmodified upstream license notice.
+[[annotations]]
+path = ["certificates/epfl/reference/epfl/**", "certificates/epfl/LICENSE.epfl"]
+precedence = "override"
+SPDX-FileCopyrightText = "2018 EPFL benchmark contributors"
+SPDX-License-Identifier = "MIT"
+
+# Unmodified upstream mappings. Group only files with the same attribution.
+[[annotations]]
+path = "certificates/epfl/reference/pr103.blif"
+precedence = "override"
+SPDX-FileCopyrightText = ["2018 EPFL benchmark contributors", "2026 lmtlssss (lsils/benchmarks PR 103)"]
+SPDX-License-Identifier = "MIT"
+
+[[annotations]]
+path = "certificates/epfl/reference/pr157.blif"
+precedence = "override"
+SPDX-FileCopyrightText = ["2018 EPFL benchmark contributors", "2026 Chad Barb (lsils/benchmarks PR 157)"]
+SPDX-License-Identifier = "MIT"
+
+[[annotations]]
+path = ["certificates/epfl/reference/upper/adder_d.blif", "certificates/epfl/reference/upper/i2c.blif"]
+precedence = "override"
+SPDX-FileCopyrightText = [
+  "2018 EPFL benchmark contributors",
+  "2026 Alexandra Perebikovsky / Kvanta (lsils/benchmarks PR 155)"
+]
+SPDX-License-Identifier = "MIT"
+
+[[annotations]]
+path = ["certificates/epfl/reference/upper/adder_s.blif", "certificates/epfl/reference/upper/router.blif"]
+precedence = "override"
+SPDX-FileCopyrightText = ["2018 EPFL benchmark contributors", "2022 T. Besson"]
+SPDX-License-Identifier = "MIT"
+
+[[annotations]]
+path = "certificates/epfl/reference/upper/cavlc.blif"
+precedence = "override"
+SPDX-FileCopyrightText = ["2018 EPFL benchmark contributors", "2026 ChenYin31 (lsils/benchmarks PR 125)"]
+SPDX-License-Identifier = "MIT"
+
+[[annotations]]
+path = "certificates/epfl/reference/upper/ctrl.blif"
+precedence = "override"
+SPDX-FileCopyrightText = ["2018 EPFL benchmark contributors", "2023 A. Grosnit, C. Feng, X. Li, et al."]
+SPDX-License-Identifier = "MIT"
+
+[[annotations]]
+path = "certificates/epfl/reference/upper/int2float.blif"
+precedence = "override"
+SPDX-FileCopyrightText = ["2018 EPFL benchmark contributors", "2026 F.-X. Reichl and F. Slivovsky"]
+SPDX-License-Identifier = "MIT"

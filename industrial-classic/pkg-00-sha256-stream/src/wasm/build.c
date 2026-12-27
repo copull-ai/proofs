@@ -128,8 +128,8 @@ int main(int argc, char **argv) {
     const char *out_path = NULL;
     const char *clang = "clang";
     const char *linker = "wasm-ld";
-    const char *root = getenv("TRISM_EDITION_ROOT");
-    char tmp_tpl[] = "/tmp/trism-sha-wasm-XXXXXX", *work;
+    const char *root = getenv("COPULL_EDITION_ROOT");
+    char tmp_tpl[] = "/tmp/copull-sha-wasm-XXXXXX", *work;
     char inc_c99[PATH_MAX + 64], p_hdr[PATH_MAX + 64];
     char src0[PATH_MAX + 64], src1[PATH_MAX + 64], obj0[PATH_MAX + 64], obj1[PATH_MAX + 64];
     char mod_p[PATH_MAX + 64];

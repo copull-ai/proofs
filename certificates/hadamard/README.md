@@ -92,11 +92,7 @@ runs `leanchecker --fresh` and sends the public theorem closures to
 222 and 205 public theorem roots, respectively, and the external checker
 reports 929 and 888 declarations. These counts include dependencies.
 
-For scale, the individual `decide +kernel` checks of the packed
-certificates took about 1.3 and 39 seconds in development. The second
-used about 8.4 GB of resident memory. Full file elaboration, fresh checking
-and export add substantial time. The replay runs the two modules serially
-by default.
+The two modules are checked serially by default.
 
 ## Attribution
 

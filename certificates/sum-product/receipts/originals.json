@@ -1,0 +1,29 @@
+{
+  "lean": "4.36.0",
+  "basis": "Extract from the original module checks. The module ledger covers all constants including generated declarations. The external count covers the dependency closure of all public theorems including dependencies from Init. Roots are reading entry points.",
+  "images": [
+    {
+      "name": "proof/SolymosiSumProduct.lean",
+      "sha256": "95e6afd9276d23fcfa4ce66621a85ceb3ca870e0beac2c9161e1891027f85a4d",
+      "bytes": 51574,
+      "lines": 1194,
+      "explicit_imports": 0,
+      "constants": 212,
+      "axioms": [],
+      "public_theorems": 117,
+      "leanchecker": "pass",
+      "nanoda_declarations": 640,
+      "roots": [
+        "SumProduct.solymosi_energy_bound",
+        "SumProduct.solymosi_sum_product",
+        "SumProduct.solymosi_dyadic_sum_product",
+        "SumProduct.solymosi_four_thirds",
+        "SumProduct.solymosi_sets",
+        "SumProduct.example_sharp",
+        "SumProduct.boundary_zero",
+        "SumProduct.example_ap",
+        "SumProduct.example_gp"
+      ]
+    }
+  ]
+}

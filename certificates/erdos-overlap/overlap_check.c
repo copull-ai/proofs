@@ -4,8 +4,8 @@
 /* Lean 4.36.0 Unmodified Scalar Slice (lean -c verbatim function bodies) */
 /* Handwritten adapter for these fixed-width expressions only. */
 #include <stdint.h>
-#define TRISM_SCALAR_EXPORT_INLINE static inline
-#define TRISM_SCALAR_EXPORT_LARGE static
+#define COPULL_SCALAR_EXPORT_INLINE static inline
+#define COPULL_SCALAR_EXPORT_LARGE static
 #define lean_uint64_add(a, b) ((uint64_t)(a) + (uint64_t)(b))
 #define lean_uint64_dec_le(a, b) ((uint8_t)((uint64_t)(a) <= (uint64_t)(b)))
 #define lean_uint64_mul(a, b) ((uint64_t)(a) * (uint64_t)(b))
@@ -15,24 +15,24 @@
 #pragma GCC diagnostic ignored "-Wunused-label"
 #pragma GCC diagnostic ignored "-Wunused-but-set-variable"
 #endif
-#ifdef TRISM_SCALAR_INLINE_THRESHOLD
-#define TRISM_LOCAL_THRESHOLD TRISM_SCALAR_INLINE_THRESHOLD
+#ifdef COPULL_SCALAR_INLINE_THRESHOLD
+#define COPULL_LOCAL_THRESHOLD COPULL_SCALAR_INLINE_THRESHOLD
 #else
-#define TRISM_LOCAL_THRESHOLD 64
+#define COPULL_LOCAL_THRESHOLD 64
 #endif
-#if 9 > TRISM_LOCAL_THRESHOLD
-#define TRISM_Q_l_Core_StepConv_knotStepWord TRISM_SCALAR_EXPORT_LARGE
+#if 9 > COPULL_LOCAL_THRESHOLD
+#define COPULL_Q_l_Core_StepConv_knotStepWord COPULL_SCALAR_EXPORT_LARGE
 #else
-#define TRISM_Q_l_Core_StepConv_knotStepWord TRISM_SCALAR_EXPORT_INLINE
+#define COPULL_Q_l_Core_StepConv_knotStepWord COPULL_SCALAR_EXPORT_INLINE
 #endif
-TRISM_Q_l_Core_StepConv_knotStepWord uint64_t l_Core_StepConv_knotStepWord(uint64_t v_acc_211_, uint64_t v_a_212_, uint64_t v_b_213_, uint64_t v_c_214_, uint64_t v_d_215_);
-#if 17 > TRISM_LOCAL_THRESHOLD
-#define TRISM_Q_l_Core_StepConv_knotInsideWord TRISM_SCALAR_EXPORT_LARGE
+COPULL_Q_l_Core_StepConv_knotStepWord uint64_t l_Core_StepConv_knotStepWord(uint64_t v_acc_211_, uint64_t v_a_212_, uint64_t v_b_213_, uint64_t v_c_214_, uint64_t v_d_215_);
+#if 17 > COPULL_LOCAL_THRESHOLD
+#define COPULL_Q_l_Core_StepConv_knotInsideWord COPULL_SCALAR_EXPORT_LARGE
 #else
-#define TRISM_Q_l_Core_StepConv_knotInsideWord TRISM_SCALAR_EXPORT_INLINE
+#define COPULL_Q_l_Core_StepConv_knotInsideWord COPULL_SCALAR_EXPORT_INLINE
 #endif
-TRISM_Q_l_Core_StepConv_knotInsideWord uint64_t l_Core_StepConv_knotInsideWord(uint64_t v_same_232_, uint64_t v_cross_233_, uint64_t v_peak_234_);
-TRISM_Q_l_Core_StepConv_knotStepWord uint64_t l_Core_StepConv_knotStepWord(uint64_t v_acc_211_, uint64_t v_a_212_, uint64_t v_b_213_, uint64_t v_c_214_, uint64_t v_d_215_){
+COPULL_Q_l_Core_StepConv_knotInsideWord uint64_t l_Core_StepConv_knotInsideWord(uint64_t v_same_232_, uint64_t v_cross_233_, uint64_t v_peak_234_);
+COPULL_Q_l_Core_StepConv_knotStepWord uint64_t l_Core_StepConv_knotStepWord(uint64_t v_acc_211_, uint64_t v_a_212_, uint64_t v_b_213_, uint64_t v_c_214_, uint64_t v_d_215_){
 _start:
 {
 uint64_t v___x_216_; uint64_t v___x_217_; uint64_t v___x_218_; uint64_t v___x_219_; 
@@ -43,7 +43,7 @@ v___x_219_ = lean_uint64_add(v___x_217_, v___x_218_);
 return v___x_219_;
 }
 }
-TRISM_Q_l_Core_StepConv_knotInsideWord uint64_t l_Core_StepConv_knotInsideWord(uint64_t v_same_232_, uint64_t v_cross_233_, uint64_t v_peak_234_){
+COPULL_Q_l_Core_StepConv_knotInsideWord uint64_t l_Core_StepConv_knotInsideWord(uint64_t v_same_232_, uint64_t v_cross_233_, uint64_t v_peak_234_){
 _start:
 {
 uint64_t v___x_235_; uint8_t v___x_236_; 
@@ -75,9 +75,9 @@ return v___x_241_;
 }
 }
 }
-#undef TRISM_Q_l_Core_StepConv_knotStepWord
-#undef TRISM_Q_l_Core_StepConv_knotInsideWord
-#undef TRISM_LOCAL_THRESHOLD
+#undef COPULL_Q_l_Core_StepConv_knotStepWord
+#undef COPULL_Q_l_Core_StepConv_knotInsideWord
+#undef COPULL_LOCAL_THRESHOLD
 #if defined(__GNUC__)
 #pragma GCC diagnostic pop
 #endif

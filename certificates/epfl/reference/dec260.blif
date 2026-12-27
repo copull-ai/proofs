@@ -1,0 +1,636 @@
+# Natsuki Yamaguchi, Copull - 8-to-256 decoder with shared weight predicates
+.model dec
+.inputs count[0] count[1] count[2] count[3] count[4] count[5] count[6] count[7]
+.outputs selectp1[0] selectp1[1] selectp1[2] selectp1[3] selectp1[4] \
+ selectp1[5] selectp1[6] selectp1[7] selectp1[8] selectp1[9] \
+ selectp1[10] selectp1[11] selectp1[12] selectp1[13] selectp1[14] \
+ selectp1[15] selectp1[16] selectp1[17] selectp1[18] selectp1[19] \
+ selectp1[20] selectp1[21] selectp1[22] selectp1[23] selectp1[24] \
+ selectp1[25] selectp1[26] selectp1[27] selectp1[28] selectp1[29] \
+ selectp1[30] selectp1[31] selectp1[32] selectp1[33] selectp1[34] \
+ selectp1[35] selectp1[36] selectp1[37] selectp1[38] selectp1[39] \
+ selectp1[40] selectp1[41] selectp1[42] selectp1[43] selectp1[44] \
+ selectp1[45] selectp1[46] selectp1[47] selectp1[48] selectp1[49] \
+ selectp1[50] selectp1[51] selectp1[52] selectp1[53] selectp1[54] \
+ selectp1[55] selectp1[56] selectp1[57] selectp1[58] selectp1[59] \
+ selectp1[60] selectp1[61] selectp1[62] selectp1[63] selectp1[64] \
+ selectp1[65] selectp1[66] selectp1[67] selectp1[68] selectp1[69] \
+ selectp1[70] selectp1[71] selectp1[72] selectp1[73] selectp1[74] \
+ selectp1[75] selectp1[76] selectp1[77] selectp1[78] selectp1[79] \
+ selectp1[80] selectp1[81] selectp1[82] selectp1[83] selectp1[84] \
+ selectp1[85] selectp1[86] selectp1[87] selectp1[88] selectp1[89] \
+ selectp1[90] selectp1[91] selectp1[92] selectp1[93] selectp1[94] \
+ selectp1[95] selectp1[96] selectp1[97] selectp1[98] selectp1[99] \
+ selectp1[100] selectp1[101] selectp1[102] selectp1[103] selectp1[104] \
+ selectp1[105] selectp1[106] selectp1[107] selectp1[108] selectp1[109] \
+ selectp1[110] selectp1[111] selectp1[112] selectp1[113] selectp1[114] \
+ selectp1[115] selectp1[116] selectp1[117] selectp1[118] selectp1[119] \
+ selectp1[120] selectp1[121] selectp1[122] selectp1[123] selectp1[124] \
+ selectp1[125] selectp1[126] selectp1[127] selectp2[0] selectp2[1] \
+ selectp2[2] selectp2[3] selectp2[4] selectp2[5] selectp2[6] \
+ selectp2[7] selectp2[8] selectp2[9] selectp2[10] selectp2[11] \
+ selectp2[12] selectp2[13] selectp2[14] selectp2[15] selectp2[16] \
+ selectp2[17] selectp2[18] selectp2[19] selectp2[20] selectp2[21] \
+ selectp2[22] selectp2[23] selectp2[24] selectp2[25] selectp2[26] \
+ selectp2[27] selectp2[28] selectp2[29] selectp2[30] selectp2[31] \
+ selectp2[32] selectp2[33] selectp2[34] selectp2[35] selectp2[36] \
+ selectp2[37] selectp2[38] selectp2[39] selectp2[40] selectp2[41] \
+ selectp2[42] selectp2[43] selectp2[44] selectp2[45] selectp2[46] \
+ selectp2[47] selectp2[48] selectp2[49] selectp2[50] selectp2[51] \
+ selectp2[52] selectp2[53] selectp2[54] selectp2[55] selectp2[56] \
+ selectp2[57] selectp2[58] selectp2[59] selectp2[60] selectp2[61] \
+ selectp2[62] selectp2[63] selectp2[64] selectp2[65] selectp2[66] \
+ selectp2[67] selectp2[68] selectp2[69] selectp2[70] selectp2[71] \
+ selectp2[72] selectp2[73] selectp2[74] selectp2[75] selectp2[76] \
+ selectp2[77] selectp2[78] selectp2[79] selectp2[80] selectp2[81] \
+ selectp2[82] selectp2[83] selectp2[84] selectp2[85] selectp2[86] \
+ selectp2[87] selectp2[88] selectp2[89] selectp2[90] selectp2[91] \
+ selectp2[92] selectp2[93] selectp2[94] selectp2[95] selectp2[96] \
+ selectp2[97] selectp2[98] selectp2[99] selectp2[100] selectp2[101] \
+ selectp2[102] selectp2[103] selectp2[104] selectp2[105] selectp2[106] \
+ selectp2[107] selectp2[108] selectp2[109] selectp2[110] selectp2[111] \
+ selectp2[112] selectp2[113] selectp2[114] selectp2[115] selectp2[116] \
+ selectp2[117] selectp2[118] selectp2[119] selectp2[120] selectp2[121] \
+ selectp2[122] selectp2[123] selectp2[124] selectp2[125] selectp2[126] \
+ selectp2[127]
+.names count[0] count[1] count[2] count[3] count[4] count[5] w0
+000000 1
+111100 1
+111010 1
+110110 1
+101110 1
+011110 1
+111001 1
+110101 1
+101101 1
+011101 1
+110011 1
+101011 1
+011011 1
+100111 1
+010111 1
+001111 1
+.names count[0] count[1] count[2] count[3] count[4] count[5] w1
+100000 1
+010000 1
+001000 1
+000100 1
+000010 1
+111110 1
+000001 1
+111101 1
+111011 1
+110111 1
+101111 1
+011111 1
+.names count[0] count[1] count[2] count[3] count[4] count[5] w2
+110000 1
+101000 1
+011000 1
+100100 1
+010100 1
+001100 1
+100010 1
+010010 1
+001010 1
+000110 1
+100001 1
+010001 1
+001001 1
+000101 1
+000011 1
+111111 1
+.names count[0] count[1] count[2] count[3] count[4] count[5] w3
+111000 1
+110100 1
+101100 1
+011100 1
+110010 1
+101010 1
+011010 1
+100110 1
+010110 1
+001110 1
+110001 1
+101001 1
+011001 1
+100101 1
+010101 1
+001101 1
+100011 1
+010011 1
+001011 1
+000111 1
+.names count[3] count[4] count[5] count[6] count[7] w0 selectp1[0]
+000011 1
+.names count[0] count[4] count[5] count[6] count[7] w1 selectp1[1]
+100011 1
+.names count[1] count[4] count[5] count[6] count[7] w1 selectp1[2]
+100011 1
+.names count[0] count[1] count[5] count[6] count[7] w2 selectp1[3]
+110011 1
+.names count[2] count[4] count[5] count[6] count[7] w1 selectp1[4]
+100011 1
+.names count[0] count[2] count[5] count[6] count[7] w2 selectp1[5]
+110011 1
+.names count[1] count[2] count[5] count[6] count[7] w2 selectp1[6]
+110011 1
+.names count[3] count[4] count[5] count[6] count[7] w3 selectp1[7]
+000011 1
+.names count[3] count[4] count[5] count[6] count[7] w1 selectp1[8]
+100011 1
+.names count[0] count[3] count[5] count[6] count[7] w2 selectp1[9]
+110011 1
+.names count[1] count[3] count[5] count[6] count[7] w2 selectp1[10]
+110011 1
+.names count[2] count[4] count[5] count[6] count[7] w3 selectp1[11]
+000011 1
+.names count[2] count[3] count[5] count[6] count[7] w2 selectp1[12]
+110011 1
+.names count[1] count[4] count[5] count[6] count[7] w3 selectp1[13]
+000011 1
+.names count[0] count[4] count[5] count[6] count[7] w3 selectp1[14]
+000011 1
+.names count[3] count[4] count[5] count[6] count[7] w0 selectp1[15]
+100011 1
+.names count[3] count[4] count[5] count[6] count[7] w1 selectp1[16]
+010011 1
+.names count[0] count[4] count[5] count[6] count[7] w2 selectp1[17]
+110011 1
+.names count[1] count[4] count[5] count[6] count[7] w2 selectp1[18]
+110011 1
+.names count[2] count[3] count[5] count[6] count[7] w3 selectp1[19]
+000011 1
+.names count[2] count[4] count[5] count[6] count[7] w2 selectp1[20]
+110011 1
+.names count[1] count[3] count[5] count[6] count[7] w3 selectp1[21]
+000011 1
+.names count[0] count[3] count[5] count[6] count[7] w3 selectp1[22]
+000011 1
+.names count[3] count[4] count[5] count[6] count[7] w0 selectp1[23]
+010011 1
+.names count[3] count[4] count[5] count[6] count[7] w2 selectp1[24]
+110011 1
+.names count[1] count[2] count[5] count[6] count[7] w3 selectp1[25]
+000011 1
+.names count[0] count[2] count[5] count[6] count[7] w3 selectp1[26]
+000011 1
+.names count[2] count[4] count[5] count[6] count[7] w0 selectp1[27]
+010011 1
+.names count[0] count[1] count[5] count[6] count[7] w3 selectp1[28]
+000011 1
+.names count[1] count[4] count[5] count[6] count[7] w0 selectp1[29]
+010011 1
+.names count[0] count[4] count[5] count[6] count[7] w0 selectp1[30]
+010011 1
+.names count[3] count[4] count[5] count[6] count[7] w1 selectp1[31]
+110011 1
+.names count[3] count[4] count[5] count[6] count[7] w1 selectp1[32]
+001011 1
+.names count[0] count[4] count[5] count[6] count[7] w2 selectp1[33]
+101011 1
+.names count[1] count[4] count[5] count[6] count[7] w2 selectp1[34]
+101011 1
+.names count[2] count[3] count[4] count[6] count[7] w3 selectp1[35]
+000011 1
+.names count[2] count[4] count[5] count[6] count[7] w2 selectp1[36]
+101011 1
+.names count[1] count[3] count[4] count[6] count[7] w3 selectp1[37]
+000011 1
+.names count[0] count[3] count[4] count[6] count[7] w3 selectp1[38]
+000011 1
+.names count[3] count[4] count[5] count[6] count[7] w0 selectp1[39]
+001011 1
+.names count[3] count[4] count[5] count[6] count[7] w2 selectp1[40]
+101011 1
+.names count[1] count[2] count[4] count[6] count[7] w3 selectp1[41]
+000011 1
+.names count[0] count[2] count[4] count[6] count[7] w3 selectp1[42]
+000011 1
+.names count[2] count[4] count[5] count[6] count[7] w0 selectp1[43]
+001011 1
+.names count[0] count[1] count[4] count[6] count[7] w3 selectp1[44]
+000011 1
+.names count[1] count[4] count[5] count[6] count[7] w0 selectp1[45]
+001011 1
+.names count[0] count[4] count[5] count[6] count[7] w0 selectp1[46]
+001011 1
+.names count[3] count[4] count[5] count[6] count[7] w1 selectp1[47]
+101011 1
+.names count[3] count[4] count[5] count[6] count[7] w2 selectp1[48]
+011011 1
+.names count[1] count[2] count[3] count[6] count[7] w3 selectp1[49]
+000011 1
+.names count[0] count[2] count[3] count[6] count[7] w3 selectp1[50]
+000011 1
+.names count[2] count[3] count[5] count[6] count[7] w0 selectp1[51]
+001011 1
+.names count[0] count[1] count[3] count[6] count[7] w3 selectp1[52]
+000011 1
+.names count[1] count[3] count[5] count[6] count[7] w0 selectp1[53]
+001011 1
+.names count[0] count[3] count[5] count[6] count[7] w0 selectp1[54]
+001011 1
+.names count[3] count[4] count[5] count[6] count[7] w1 selectp1[55]
+011011 1
+.names count[0] count[1] count[2] count[6] count[7] w3 selectp1[56]
+000011 1
+.names count[1] count[2] count[5] count[6] count[7] w0 selectp1[57]
+001011 1
+.names count[0] count[2] count[5] count[6] count[7] w0 selectp1[58]
+001011 1
+.names count[2] count[4] count[5] count[6] count[7] w1 selectp1[59]
+011011 1
+.names count[0] count[1] count[5] count[6] count[7] w0 selectp1[60]
+001011 1
+.names count[1] count[4] count[5] count[6] count[7] w1 selectp1[61]
+011011 1
+.names count[0] count[4] count[5] count[6] count[7] w1 selectp1[62]
+011011 1
+.names count[3] count[4] count[5] count[6] count[7] w2 selectp1[63]
+111011 1
+.names count[3] count[4] count[5] count[6] count[7] w0 selectp1[64]
+000111 1
+.names count[0] count[4] count[5] count[6] count[7] w1 selectp1[65]
+100111 1
+.names count[1] count[4] count[5] count[6] count[7] w1 selectp1[66]
+100111 1
+.names count[0] count[1] count[5] count[6] count[7] w2 selectp1[67]
+110111 1
+.names count[2] count[4] count[5] count[6] count[7] w1 selectp1[68]
+100111 1
+.names count[0] count[2] count[5] count[6] count[7] w2 selectp1[69]
+110111 1
+.names count[1] count[2] count[5] count[6] count[7] w2 selectp1[70]
+110111 1
+.names count[3] count[4] count[5] count[6] count[7] w3 selectp1[71]
+000111 1
+.names count[3] count[4] count[5] count[6] count[7] w1 selectp1[72]
+100111 1
+.names count[0] count[3] count[5] count[6] count[7] w2 selectp1[73]
+110111 1
+.names count[1] count[3] count[5] count[6] count[7] w2 selectp1[74]
+110111 1
+.names count[2] count[4] count[5] count[6] count[7] w3 selectp1[75]
+000111 1
+.names count[2] count[3] count[5] count[6] count[7] w2 selectp1[76]
+110111 1
+.names count[1] count[4] count[5] count[6] count[7] w3 selectp1[77]
+000111 1
+.names count[0] count[4] count[5] count[6] count[7] w3 selectp1[78]
+000111 1
+.names count[3] count[4] count[5] count[6] count[7] w0 selectp1[79]
+100111 1
+.names count[3] count[4] count[5] count[6] count[7] w1 selectp1[80]
+010111 1
+.names count[0] count[4] count[5] count[6] count[7] w2 selectp1[81]
+110111 1
+.names count[1] count[4] count[5] count[6] count[7] w2 selectp1[82]
+110111 1
+.names count[2] count[3] count[5] count[6] count[7] w3 selectp1[83]
+000111 1
+.names count[2] count[4] count[5] count[6] count[7] w2 selectp1[84]
+110111 1
+.names count[1] count[3] count[5] count[6] count[7] w3 selectp1[85]
+000111 1
+.names count[0] count[3] count[5] count[6] count[7] w3 selectp1[86]
+000111 1
+.names count[3] count[4] count[5] count[6] count[7] w0 selectp1[87]
+010111 1
+.names count[3] count[4] count[5] count[6] count[7] w2 selectp1[88]
+110111 1
+.names count[1] count[2] count[5] count[6] count[7] w3 selectp1[89]
+000111 1
+.names count[0] count[2] count[5] count[6] count[7] w3 selectp1[90]
+000111 1
+.names count[2] count[4] count[5] count[6] count[7] w0 selectp1[91]
+010111 1
+.names count[0] count[1] count[5] count[6] count[7] w3 selectp1[92]
+000111 1
+.names count[1] count[4] count[5] count[6] count[7] w0 selectp1[93]
+010111 1
+.names count[0] count[4] count[5] count[6] count[7] w0 selectp1[94]
+010111 1
+.names count[3] count[4] count[5] count[6] count[7] w1 selectp1[95]
+110111 1
+.names count[3] count[4] count[5] count[6] count[7] w1 selectp1[96]
+001111 1
+.names count[0] count[4] count[5] count[6] count[7] w2 selectp1[97]
+101111 1
+.names count[1] count[4] count[5] count[6] count[7] w2 selectp1[98]
+101111 1
+.names count[2] count[3] count[4] count[6] count[7] w3 selectp1[99]
+000111 1
+.names count[2] count[4] count[5] count[6] count[7] w2 selectp1[100]
+101111 1
+.names count[1] count[3] count[4] count[6] count[7] w3 selectp1[101]
+000111 1
+.names count[0] count[3] count[4] count[6] count[7] w3 selectp1[102]
+000111 1
+.names count[3] count[4] count[5] count[6] count[7] w0 selectp1[103]
+001111 1
+.names count[3] count[4] count[5] count[6] count[7] w2 selectp1[104]
+101111 1
+.names count[1] count[2] count[4] count[6] count[7] w3 selectp1[105]
+000111 1
+.names count[0] count[2] count[4] count[6] count[7] w3 selectp1[106]
+000111 1
+.names count[2] count[4] count[5] count[6] count[7] w0 selectp1[107]
+001111 1
+.names count[0] count[1] count[4] count[6] count[7] w3 selectp1[108]
+000111 1
+.names count[1] count[4] count[5] count[6] count[7] w0 selectp1[109]
+001111 1
+.names count[0] count[4] count[5] count[6] count[7] w0 selectp1[110]
+001111 1
+.names count[3] count[4] count[5] count[6] count[7] w1 selectp1[111]
+101111 1
+.names count[3] count[4] count[5] count[6] count[7] w2 selectp1[112]
+011111 1
+.names count[1] count[2] count[3] count[6] count[7] w3 selectp1[113]
+000111 1
+.names count[0] count[2] count[3] count[6] count[7] w3 selectp1[114]
+000111 1
+.names count[2] count[3] count[5] count[6] count[7] w0 selectp1[115]
+001111 1
+.names count[0] count[1] count[3] count[6] count[7] w3 selectp1[116]
+000111 1
+.names count[1] count[3] count[5] count[6] count[7] w0 selectp1[117]
+001111 1
+.names count[0] count[3] count[5] count[6] count[7] w0 selectp1[118]
+001111 1
+.names count[3] count[4] count[5] count[6] count[7] w1 selectp1[119]
+011111 1
+.names count[0] count[1] count[2] count[6] count[7] w3 selectp1[120]
+000111 1
+.names count[1] count[2] count[5] count[6] count[7] w0 selectp1[121]
+001111 1
+.names count[0] count[2] count[5] count[6] count[7] w0 selectp1[122]
+001111 1
+.names count[2] count[4] count[5] count[6] count[7] w1 selectp1[123]
+011111 1
+.names count[0] count[1] count[5] count[6] count[7] w0 selectp1[124]
+001111 1
+.names count[1] count[4] count[5] count[6] count[7] w1 selectp1[125]
+011111 1
+.names count[0] count[4] count[5] count[6] count[7] w1 selectp1[126]
+011111 1
+.names count[3] count[4] count[5] count[6] count[7] w2 selectp1[127]
+111111 1
+.names count[3] count[4] count[5] count[6] count[7] w0 selectp2[0]
+000001 1
+.names count[0] count[4] count[5] count[6] count[7] w1 selectp2[1]
+100001 1
+.names count[1] count[4] count[5] count[6] count[7] w1 selectp2[2]
+100001 1
+.names count[0] count[1] count[5] count[6] count[7] w2 selectp2[3]
+110001 1
+.names count[2] count[4] count[5] count[6] count[7] w1 selectp2[4]
+100001 1
+.names count[0] count[2] count[5] count[6] count[7] w2 selectp2[5]
+110001 1
+.names count[1] count[2] count[5] count[6] count[7] w2 selectp2[6]
+110001 1
+.names count[3] count[4] count[5] count[6] count[7] w3 selectp2[7]
+000001 1
+.names count[3] count[4] count[5] count[6] count[7] w1 selectp2[8]
+100001 1
+.names count[0] count[3] count[5] count[6] count[7] w2 selectp2[9]
+110001 1
+.names count[1] count[3] count[5] count[6] count[7] w2 selectp2[10]
+110001 1
+.names count[2] count[4] count[5] count[6] count[7] w3 selectp2[11]
+000001 1
+.names count[2] count[3] count[5] count[6] count[7] w2 selectp2[12]
+110001 1
+.names count[1] count[4] count[5] count[6] count[7] w3 selectp2[13]
+000001 1
+.names count[0] count[4] count[5] count[6] count[7] w3 selectp2[14]
+000001 1
+.names count[3] count[4] count[5] count[6] count[7] w0 selectp2[15]
+100001 1
+.names count[3] count[4] count[5] count[6] count[7] w1 selectp2[16]
+010001 1
+.names count[0] count[4] count[5] count[6] count[7] w2 selectp2[17]
+110001 1
+.names count[1] count[4] count[5] count[6] count[7] w2 selectp2[18]
+110001 1
+.names count[2] count[3] count[5] count[6] count[7] w3 selectp2[19]
+000001 1
+.names count[2] count[4] count[5] count[6] count[7] w2 selectp2[20]
+110001 1
+.names count[1] count[3] count[5] count[6] count[7] w3 selectp2[21]
+000001 1
+.names count[0] count[3] count[5] count[6] count[7] w3 selectp2[22]
+000001 1
+.names count[3] count[4] count[5] count[6] count[7] w0 selectp2[23]
+010001 1
+.names count[3] count[4] count[5] count[6] count[7] w2 selectp2[24]
+110001 1
+.names count[1] count[2] count[5] count[6] count[7] w3 selectp2[25]
+000001 1
+.names count[0] count[2] count[5] count[6] count[7] w3 selectp2[26]
+000001 1
+.names count[2] count[4] count[5] count[6] count[7] w0 selectp2[27]
+010001 1
+.names count[0] count[1] count[5] count[6] count[7] w3 selectp2[28]
+000001 1
+.names count[1] count[4] count[5] count[6] count[7] w0 selectp2[29]
+010001 1
+.names count[0] count[4] count[5] count[6] count[7] w0 selectp2[30]
+010001 1
+.names count[3] count[4] count[5] count[6] count[7] w1 selectp2[31]
+110001 1
+.names count[3] count[4] count[5] count[6] count[7] w1 selectp2[32]
+001001 1
+.names count[0] count[4] count[5] count[6] count[7] w2 selectp2[33]
+101001 1
+.names count[1] count[4] count[5] count[6] count[7] w2 selectp2[34]
+101001 1
+.names count[2] count[3] count[4] count[6] count[7] w3 selectp2[35]
+000001 1
+.names count[2] count[4] count[5] count[6] count[7] w2 selectp2[36]
+101001 1
+.names count[1] count[3] count[4] count[6] count[7] w3 selectp2[37]
+000001 1
+.names count[0] count[3] count[4] count[6] count[7] w3 selectp2[38]
+000001 1
+.names count[3] count[4] count[5] count[6] count[7] w0 selectp2[39]
+001001 1
+.names count[3] count[4] count[5] count[6] count[7] w2 selectp2[40]
+101001 1
+.names count[1] count[2] count[4] count[6] count[7] w3 selectp2[41]
+000001 1
+.names count[0] count[2] count[4] count[6] count[7] w3 selectp2[42]
+000001 1
+.names count[2] count[4] count[5] count[6] count[7] w0 selectp2[43]
+001001 1
+.names count[0] count[1] count[4] count[6] count[7] w3 selectp2[44]
+000001 1
+.names count[1] count[4] count[5] count[6] count[7] w0 selectp2[45]
+001001 1
+.names count[0] count[4] count[5] count[6] count[7] w0 selectp2[46]
+001001 1
+.names count[3] count[4] count[5] count[6] count[7] w1 selectp2[47]
+101001 1
+.names count[3] count[4] count[5] count[6] count[7] w2 selectp2[48]
+011001 1
+.names count[1] count[2] count[3] count[6] count[7] w3 selectp2[49]
+000001 1
+.names count[0] count[2] count[3] count[6] count[7] w3 selectp2[50]
+000001 1
+.names count[2] count[3] count[5] count[6] count[7] w0 selectp2[51]
+001001 1
+.names count[0] count[1] count[3] count[6] count[7] w3 selectp2[52]
+000001 1
+.names count[1] count[3] count[5] count[6] count[7] w0 selectp2[53]
+001001 1
+.names count[0] count[3] count[5] count[6] count[7] w0 selectp2[54]
+001001 1
+.names count[3] count[4] count[5] count[6] count[7] w1 selectp2[55]
+011001 1
+.names count[0] count[1] count[2] count[6] count[7] w3 selectp2[56]
+000001 1
+.names count[1] count[2] count[5] count[6] count[7] w0 selectp2[57]
+001001 1
+.names count[0] count[2] count[5] count[6] count[7] w0 selectp2[58]
+001001 1
+.names count[2] count[4] count[5] count[6] count[7] w1 selectp2[59]
+011001 1
+.names count[0] count[1] count[5] count[6] count[7] w0 selectp2[60]
+001001 1
+.names count[1] count[4] count[5] count[6] count[7] w1 selectp2[61]
+011001 1
+.names count[0] count[4] count[5] count[6] count[7] w1 selectp2[62]
+011001 1
+.names count[3] count[4] count[5] count[6] count[7] w2 selectp2[63]
+111001 1
+.names count[3] count[4] count[5] count[6] count[7] w0 selectp2[64]
+000101 1
+.names count[0] count[4] count[5] count[6] count[7] w1 selectp2[65]
+100101 1
+.names count[1] count[4] count[5] count[6] count[7] w1 selectp2[66]
+100101 1
+.names count[0] count[1] count[5] count[6] count[7] w2 selectp2[67]
+110101 1
+.names count[2] count[4] count[5] count[6] count[7] w1 selectp2[68]
+100101 1
+.names count[0] count[2] count[5] count[6] count[7] w2 selectp2[69]
+110101 1
+.names count[1] count[2] count[5] count[6] count[7] w2 selectp2[70]
+110101 1
+.names count[3] count[4] count[5] count[6] count[7] w3 selectp2[71]
+000101 1
+.names count[3] count[4] count[5] count[6] count[7] w1 selectp2[72]
+100101 1
+.names count[0] count[3] count[5] count[6] count[7] w2 selectp2[73]
+110101 1
+.names count[1] count[3] count[5] count[6] count[7] w2 selectp2[74]
+110101 1
+.names count[2] count[4] count[5] count[6] count[7] w3 selectp2[75]
+000101 1
+.names count[2] count[3] count[5] count[6] count[7] w2 selectp2[76]
+110101 1
+.names count[1] count[4] count[5] count[6] count[7] w3 selectp2[77]
+000101 1
+.names count[0] count[4] count[5] count[6] count[7] w3 selectp2[78]
+000101 1
+.names count[3] count[4] count[5] count[6] count[7] w0 selectp2[79]
+100101 1
+.names count[3] count[4] count[5] count[6] count[7] w1 selectp2[80]
+010101 1
+.names count[0] count[4] count[5] count[6] count[7] w2 selectp2[81]
+110101 1
+.names count[1] count[4] count[5] count[6] count[7] w2 selectp2[82]
+110101 1
+.names count[2] count[3] count[5] count[6] count[7] w3 selectp2[83]
+000101 1
+.names count[2] count[4] count[5] count[6] count[7] w2 selectp2[84]
+110101 1
+.names count[1] count[3] count[5] count[6] count[7] w3 selectp2[85]
+000101 1
+.names count[0] count[3] count[5] count[6] count[7] w3 selectp2[86]
+000101 1
+.names count[3] count[4] count[5] count[6] count[7] w0 selectp2[87]
+010101 1
+.names count[3] count[4] count[5] count[6] count[7] w2 selectp2[88]
+110101 1
+.names count[1] count[2] count[5] count[6] count[7] w3 selectp2[89]
+000101 1
+.names count[0] count[2] count[5] count[6] count[7] w3 selectp2[90]
+000101 1
+.names count[2] count[4] count[5] count[6] count[7] w0 selectp2[91]
+010101 1
+.names count[0] count[1] count[5] count[6] count[7] w3 selectp2[92]
+000101 1
+.names count[1] count[4] count[5] count[6] count[7] w0 selectp2[93]
+010101 1
+.names count[0] count[4] count[5] count[6] count[7] w0 selectp2[94]
+010101 1
+.names count[3] count[4] count[5] count[6] count[7] w1 selectp2[95]
+110101 1
+.names count[3] count[4] count[5] count[6] count[7] w1 selectp2[96]
+001101 1
+.names count[0] count[4] count[5] count[6] count[7] w2 selectp2[97]
+101101 1
+.names count[1] count[4] count[5] count[6] count[7] w2 selectp2[98]
+101101 1
+.names count[2] count[3] count[4] count[6] count[7] w3 selectp2[99]
+000101 1
+.names count[2] count[4] count[5] count[6] count[7] w2 selectp2[100]
+101101 1
+.names count[1] count[3] count[4] count[6] count[7] w3 selectp2[101]
+000101 1
+.names count[0] count[3] count[4] count[6] count[7] w3 selectp2[102]
+000101 1
+.names count[3] count[4] count[5] count[6] count[7] w0 selectp2[103]
+001101 1
+.names count[3] count[4] count[5] count[6] count[7] w2 selectp2[104]
+101101 1
+.names count[1] count[2] count[4] count[6] count[7] w3 selectp2[105]
+000101 1
+.names count[0] count[2] count[4] count[6] count[7] w3 selectp2[106]
+000101 1
+.names count[2] count[4] count[5] count[6] count[7] w0 selectp2[107]
+001101 1
+.names count[0] count[1] count[4] count[6] count[7] w3 selectp2[108]
+000101 1
+.names count[1] count[4] count[5] count[6] count[7] w0 selectp2[109]
+001101 1
+.names count[0] count[4] count[5] count[6] count[7] w0 selectp2[110]
+001101 1
+.names count[3] count[4] count[5] count[6] count[7] w1 selectp2[111]
+101101 1
+.names count[3] count[4] count[5] count[6] count[7] w2 selectp2[112]
+011101 1
+.names count[1] count[2] count[3] count[6] count[7] w3 selectp2[113]
+000101 1
+.names count[0] count[2] count[3] count[6] count[7] w3 selectp2[114]
+000101 1
+.names count[2] count[3] count[5] count[6] count[7] w0 selectp2[115]
+001101 1
+.names count[0] count[1] count[3] count[6] count[7] w3 selectp2[116]
+000101 1
+.names count[1] count[3] count[5] count[6] count[7] w0 selectp2[117]
+001101 1
+.names count[0] count[3] count[5] count[6] count[7] w0 selectp2[118]
+001101 1
+.names count[3] count[4] count[5] count[6] count[7] w1 selectp2[119]
+011101 1
+.names count[0] count[1] count[2] count[6] count[7] w3 selectp2[120]
+000101 1
+.names count[1] count[2] count[5] count[6] count[7] w0 selectp2[121]
+001101 1
+.names count[0] count[2] count[5] count[6] count[7] w0 selectp2[122]
+001101 1
+.names count[2] count[4] count[5] count[6] count[7] w1 selectp2[123]
+011101 1
+.names count[0] count[1] count[5] count[6] count[7] w0 selectp2[124]
+001101 1
+.names count[1] count[4] count[5] count[6] count[7] w1 selectp2[125]
+011101 1
+.names count[0] count[4] count[5] count[6] count[7] w1 selectp2[126]
+011101 1
+.names count[3] count[4] count[5] count[6] count[7] w2 selectp2[127]
+111101 1
+.end

@@ -7,7 +7,7 @@
 
 #include "gfold_flight_gate.h"
 
-/* A test fixture for a forty-second descent. No solver code depends on it. */
+/* A test fixture for a forty-second descent. */
 static inline void gfold_default_problem(GFoldProblem *p)
 {
     p->r0[0] = 32 * GFOLD_S * 350;

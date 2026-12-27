@@ -18,12 +18,12 @@
  * Independently certifies on the explicit 9-vertex, 22-edge 3-uniform hypergraph H:
  *   1. Pairwise distinctness of all 22 hyperedges and exact 3-uniformity on {0..8}.
  *   2. Minimum vertex degree >= 7 across all 9 vertices.
- *   3. Two-way bit-exact parity between all three unmodified Lean 4.36.0 (`lean -c`) division-free
- *      64-bit M5 kernels (`disjoint9_64`, `properTwoEdge64`, `properThreeEdge64`) and independent
- *      C99 bitwise (`&`, `|`) hypergraph oracles across all 22 x 512 edge-colouring pairs.
+ *   3. Agreement of the three Lean word functions with independent C99 predicates.
+ *      The two-colour predicate covers all 22 x 512 edge-colouring pairs.
+ *      The disjointness and three-colour tests use fixed samples.
  *   4. Proper 3-colourability via the exact Lean witness masks (a = 1, b = 30) and non-2-colourability
  *      across all 2^9 = 512 vertex 2-colourings.
- *   5. Full edge-criticality (all 22 single-edge deletions) and vertex-criticality (all 9 single-vertex deletions).
+ *   5. One fixed proper two-colouring for each of the 22 edge and 9 vertex deletions.
  *
  * Build & Run:
  *   cc -std=c99 -pedantic-errors -O2 -Wall -Wextra -Werror erdos834_hypergraph_cert.c -o erdos834_hypergraph_cert
@@ -89,54 +89,54 @@ static int certify_structure_and_degrees(uint32_t *min_deg_out) {
 #pragma GCC diagnostic ignored "-Wunused-label"
 #pragma GCC diagnostic ignored "-Wunused-but-set-variable"
 #endif
-#ifdef TRISM_SCALAR_INLINE_THRESHOLD
-#define TRISM_LOCAL_THRESHOLD TRISM_SCALAR_INLINE_THRESHOLD
+#ifdef COPULL_SCALAR_INLINE_THRESHOLD
+#define COPULL_LOCAL_THRESHOLD COPULL_SCALAR_INLINE_THRESHOLD
 #else
-#define TRISM_LOCAL_THRESHOLD 64
+#define COPULL_LOCAL_THRESHOLD 64
 #endif
-#if 95 > TRISM_LOCAL_THRESHOLD
-#define TRISM_Q_l_CriticalTriples_pow2__64 TRISM_SCALAR_EXPORT_LARGE
+#if 95 > COPULL_LOCAL_THRESHOLD
+#define COPULL_Q_l_CriticalTriples_pow2__64 COPULL_SCALAR_EXPORT_LARGE
 #else
-#define TRISM_Q_l_CriticalTriples_pow2__64 TRISM_SCALAR_EXPORT_INLINE
+#define COPULL_Q_l_CriticalTriples_pow2__64 COPULL_SCALAR_EXPORT_INLINE
 #endif
-TRISM_Q_l_CriticalTriples_pow2__64 uint64_t l_CriticalTriples_pow2__64(uint64_t v_k_321_);
-#if 25 > TRISM_LOCAL_THRESHOLD
-#define TRISM_Q_l_CriticalTriples_u64Bit TRISM_SCALAR_EXPORT_LARGE
+COPULL_Q_l_CriticalTriples_pow2__64 uint64_t l_CriticalTriples_pow2__64(uint64_t v_k_321_);
+#if 25 > COPULL_LOCAL_THRESHOLD
+#define COPULL_Q_l_CriticalTriples_u64Bit COPULL_SCALAR_EXPORT_LARGE
 #else
-#define TRISM_Q_l_CriticalTriples_u64Bit TRISM_SCALAR_EXPORT_INLINE
+#define COPULL_Q_l_CriticalTriples_u64Bit COPULL_SCALAR_EXPORT_INLINE
 #endif
-TRISM_Q_l_CriticalTriples_u64Bit uint64_t l_CriticalTriples_u64Bit(uint64_t v_w_367_, uint64_t v_idx_368_);
-#if 105 > TRISM_LOCAL_THRESHOLD
-#define TRISM_Q_l_CriticalTriples_inter9__64 TRISM_SCALAR_EXPORT_LARGE
+COPULL_Q_l_CriticalTriples_u64Bit uint64_t l_CriticalTriples_u64Bit(uint64_t v_w_367_, uint64_t v_idx_368_);
+#if 105 > COPULL_LOCAL_THRESHOLD
+#define COPULL_Q_l_CriticalTriples_inter9__64 COPULL_SCALAR_EXPORT_LARGE
 #else
-#define TRISM_Q_l_CriticalTriples_inter9__64 TRISM_SCALAR_EXPORT_INLINE
+#define COPULL_Q_l_CriticalTriples_inter9__64 COPULL_SCALAR_EXPORT_INLINE
 #endif
-TRISM_Q_l_CriticalTriples_inter9__64 uint64_t l_CriticalTriples_inter9__64(uint64_t v_m_386_, uint64_t v_n_387_);
-#if 6 > TRISM_LOCAL_THRESHOLD
-#define TRISM_Q_l_CriticalTriples_u64Ne TRISM_SCALAR_EXPORT_LARGE
+COPULL_Q_l_CriticalTriples_inter9__64 uint64_t l_CriticalTriples_inter9__64(uint64_t v_m_386_, uint64_t v_n_387_);
+#if 6 > COPULL_LOCAL_THRESHOLD
+#define COPULL_Q_l_CriticalTriples_u64Ne COPULL_SCALAR_EXPORT_LARGE
 #else
-#define TRISM_Q_l_CriticalTriples_u64Ne TRISM_SCALAR_EXPORT_INLINE
+#define COPULL_Q_l_CriticalTriples_u64Ne COPULL_SCALAR_EXPORT_INLINE
 #endif
-TRISM_Q_l_CriticalTriples_u64Ne uint8_t l_CriticalTriples_u64Ne(uint64_t v_a_446_, uint64_t v_b_447_);
-#if 10 > TRISM_LOCAL_THRESHOLD
-#define TRISM_Q_l_CriticalTriples_disjoint9__64 TRISM_SCALAR_EXPORT_LARGE
+COPULL_Q_l_CriticalTriples_u64Ne uint8_t l_CriticalTriples_u64Ne(uint64_t v_a_446_, uint64_t v_b_447_);
+#if 10 > COPULL_LOCAL_THRESHOLD
+#define COPULL_Q_l_CriticalTriples_disjoint9__64 COPULL_SCALAR_EXPORT_LARGE
 #else
-#define TRISM_Q_l_CriticalTriples_disjoint9__64 TRISM_SCALAR_EXPORT_INLINE
+#define COPULL_Q_l_CriticalTriples_disjoint9__64 COPULL_SCALAR_EXPORT_INLINE
 #endif
-TRISM_Q_l_CriticalTriples_disjoint9__64 uint64_t l_CriticalTriples_disjoint9__64(uint64_t v_aMask_456_, uint64_t v_bMask_457_);
-#if 13 > TRISM_LOCAL_THRESHOLD
-#define TRISM_Q_l_CriticalTriples_properTwoEdge64 TRISM_SCALAR_EXPORT_LARGE
+COPULL_Q_l_CriticalTriples_disjoint9__64 uint64_t l_CriticalTriples_disjoint9__64(uint64_t v_aMask_456_, uint64_t v_bMask_457_);
+#if 13 > COPULL_LOCAL_THRESHOLD
+#define COPULL_Q_l_CriticalTriples_properTwoEdge64 COPULL_SCALAR_EXPORT_LARGE
 #else
-#define TRISM_Q_l_CriticalTriples_properTwoEdge64 TRISM_SCALAR_EXPORT_INLINE
+#define COPULL_Q_l_CriticalTriples_properTwoEdge64 COPULL_SCALAR_EXPORT_INLINE
 #endif
-TRISM_Q_l_CriticalTriples_properTwoEdge64 uint64_t l_CriticalTriples_properTwoEdge64(uint64_t v_edgeMask_468_, uint64_t v_blueMask_469_);
-#if 26 > TRISM_LOCAL_THRESHOLD
-#define TRISM_Q_l_CriticalTriples_properThreeEdge64 TRISM_SCALAR_EXPORT_LARGE
+COPULL_Q_l_CriticalTriples_properTwoEdge64 uint64_t l_CriticalTriples_properTwoEdge64(uint64_t v_edgeMask_468_, uint64_t v_blueMask_469_);
+#if 26 > COPULL_LOCAL_THRESHOLD
+#define COPULL_Q_l_CriticalTriples_properThreeEdge64 COPULL_SCALAR_EXPORT_LARGE
 #else
-#define TRISM_Q_l_CriticalTriples_properThreeEdge64 TRISM_SCALAR_EXPORT_INLINE
+#define COPULL_Q_l_CriticalTriples_properThreeEdge64 COPULL_SCALAR_EXPORT_INLINE
 #endif
-TRISM_Q_l_CriticalTriples_properThreeEdge64 uint64_t l_CriticalTriples_properThreeEdge64(uint64_t v_edgeMask_481_, uint64_t v_aMask_482_, uint64_t v_bMask_483_);
-TRISM_Q_l_CriticalTriples_pow2__64 uint64_t l_CriticalTriples_pow2__64(uint64_t v_k_321_){
+COPULL_Q_l_CriticalTriples_properThreeEdge64 uint64_t l_CriticalTriples_properThreeEdge64(uint64_t v_edgeMask_481_, uint64_t v_aMask_482_, uint64_t v_bMask_483_);
+COPULL_Q_l_CriticalTriples_pow2__64 uint64_t l_CriticalTriples_pow2__64(uint64_t v_k_321_){
 _start:
 {
 uint64_t v___y_323_; uint64_t v___y_324_; uint64_t v___y_329_; uint64_t v___y_330_; uint64_t v___y_336_; uint64_t v___y_337_; uint64_t v___y_343_; uint64_t v___y_344_; uint64_t v___y_350_; uint64_t v___y_351_; uint64_t v___x_356_; uint8_t v___x_357_; uint64_t v___y_359_; 
@@ -275,7 +275,7 @@ goto v___jp_349_;
 }
 }
 }
-TRISM_Q_l_CriticalTriples_u64Bit uint64_t l_CriticalTriples_u64Bit(uint64_t v_w_367_, uint64_t v_idx_368_){
+COPULL_Q_l_CriticalTriples_u64Bit uint64_t l_CriticalTriples_u64Bit(uint64_t v_w_367_, uint64_t v_idx_368_){
 _start:
 {
 uint64_t v___x_369_; uint8_t v___x_370_; 
@@ -311,7 +311,7 @@ return v___x_379_;
 }
 }
 }
-TRISM_Q_l_CriticalTriples_inter9__64 uint64_t l_CriticalTriples_inter9__64(uint64_t v_m_386_, uint64_t v_n_387_){
+COPULL_Q_l_CriticalTriples_inter9__64 uint64_t l_CriticalTriples_inter9__64(uint64_t v_m_386_, uint64_t v_n_387_){
 _start:
 {
 uint64_t v___x_388_; uint64_t v___x_389_; uint64_t v___x_390_; uint64_t v___x_391_; uint64_t v___x_392_; uint64_t v___x_393_; uint64_t v___x_394_; uint64_t v___x_395_; uint64_t v___x_396_; uint64_t v___x_397_; uint64_t v___x_398_; uint64_t v___x_399_; uint64_t v___x_400_; uint64_t v___x_401_; uint64_t v___x_402_; uint64_t v___x_403_; uint64_t v___x_404_; uint64_t v___x_405_; uint64_t v___x_406_; uint64_t v___x_407_; uint64_t v___x_408_; uint64_t v___x_409_; uint64_t v___x_410_; uint64_t v___x_411_; uint64_t v___x_412_; uint64_t v___x_413_; uint64_t v___x_414_; uint64_t v___x_415_; uint64_t v___x_416_; uint64_t v___x_417_; uint64_t v___x_418_; uint64_t v___x_419_; uint64_t v___x_420_; uint64_t v___x_421_; uint64_t v___x_422_; uint64_t v___x_423_; uint64_t v___x_424_; uint64_t v___x_425_; uint64_t v___x_426_; uint64_t v___x_427_; uint64_t v___x_428_; uint64_t v___x_429_; uint64_t v___x_430_; uint64_t v___x_431_; uint64_t v___x_432_; uint64_t v___x_433_; uint64_t v___x_434_; uint64_t v___x_435_; uint64_t v___x_436_; uint64_t v___x_437_; uint64_t v___x_438_; uint64_t v___x_439_; 
@@ -370,7 +370,7 @@ v___x_439_ = lean_uint64_add(v___x_434_, v___x_438_);
 return v___x_439_;
 }
 }
-TRISM_Q_l_CriticalTriples_u64Ne uint8_t l_CriticalTriples_u64Ne(uint64_t v_a_446_, uint64_t v_b_447_){
+COPULL_Q_l_CriticalTriples_u64Ne uint8_t l_CriticalTriples_u64Ne(uint64_t v_a_446_, uint64_t v_b_447_){
 _start:
 {
 uint8_t v___x_448_; 
@@ -387,7 +387,7 @@ return v___x_448_;
 }
 }
 }
-TRISM_Q_l_CriticalTriples_disjoint9__64 uint64_t l_CriticalTriples_disjoint9__64(uint64_t v_aMask_456_, uint64_t v_bMask_457_){
+COPULL_Q_l_CriticalTriples_disjoint9__64 uint64_t l_CriticalTriples_disjoint9__64(uint64_t v_aMask_456_, uint64_t v_bMask_457_){
 _start:
 {
 uint64_t v___x_458_; uint64_t v___x_459_; uint8_t v___x_460_; 
@@ -406,7 +406,7 @@ return v___x_459_;
 }
 }
 }
-TRISM_Q_l_CriticalTriples_properTwoEdge64 uint64_t l_CriticalTriples_properTwoEdge64(uint64_t v_edgeMask_468_, uint64_t v_blueMask_469_){
+COPULL_Q_l_CriticalTriples_properTwoEdge64 uint64_t l_CriticalTriples_properTwoEdge64(uint64_t v_edgeMask_468_, uint64_t v_blueMask_469_){
 _start:
 {
 uint64_t v_c_470_; uint64_t v___x_471_; uint8_t v___x_472_; 
@@ -434,7 +434,7 @@ return v___x_474_;
 }
 }
 }
-TRISM_Q_l_CriticalTriples_properThreeEdge64 uint64_t l_CriticalTriples_properThreeEdge64(uint64_t v_edgeMask_481_, uint64_t v_aMask_482_, uint64_t v_bMask_483_){
+COPULL_Q_l_CriticalTriples_properThreeEdge64 uint64_t l_CriticalTriples_properThreeEdge64(uint64_t v_edgeMask_481_, uint64_t v_aMask_482_, uint64_t v_bMask_483_){
 _start:
 {
 uint64_t v___x_484_; uint8_t v___x_485_; 
@@ -478,14 +478,14 @@ return v___x_494_;
 }
 }
 }
-#undef TRISM_Q_l_CriticalTriples_pow2__64
-#undef TRISM_Q_l_CriticalTriples_u64Bit
-#undef TRISM_Q_l_CriticalTriples_inter9__64
-#undef TRISM_Q_l_CriticalTriples_u64Ne
-#undef TRISM_Q_l_CriticalTriples_disjoint9__64
-#undef TRISM_Q_l_CriticalTriples_properTwoEdge64
-#undef TRISM_Q_l_CriticalTriples_properThreeEdge64
-#undef TRISM_LOCAL_THRESHOLD
+#undef COPULL_Q_l_CriticalTriples_pow2__64
+#undef COPULL_Q_l_CriticalTriples_u64Bit
+#undef COPULL_Q_l_CriticalTriples_inter9__64
+#undef COPULL_Q_l_CriticalTriples_u64Ne
+#undef COPULL_Q_l_CriticalTriples_disjoint9__64
+#undef COPULL_Q_l_CriticalTriples_properTwoEdge64
+#undef COPULL_Q_l_CriticalTriples_properThreeEdge64
+#undef COPULL_LOCAL_THRESHOLD
 #if defined(__GNUC__)
 #pragma GCC diagnostic pop
 #endif
@@ -544,6 +544,7 @@ static int certify_m5_two_way_parity(uint32_t *checks_out) {
 }
 
 static int is_proper_two_sub(uint32_t active_edge_mask, uint32_t blue) {
+    if (blue >= (1u << E834_NV)) return 0;
     for (uint32_t i = 0u; i < E834_NE; ++i) {
         if ((active_edge_mask & (1u << i)) != 0u) {
             uint32_t e = E834_EDGES[i];
@@ -555,14 +556,12 @@ static int is_proper_two_sub(uint32_t active_edge_mask, uint32_t blue) {
     return 1;
 }
 
-static int find_two_colouring(uint32_t active_edge_mask, uint32_t *witness_out) {
+static int certify_no_two_colouring(void) {
+    const uint32_t all_edges = (1u << E834_NE) - 1u;
     for (uint32_t blue = 0u; blue < (1u << E834_NV); ++blue) {
-        if (is_proper_two_sub(active_edge_mask, blue)) {
-            if (witness_out) *witness_out = blue;
-            return 1;
-        }
+        if (is_proper_two_sub(all_edges, blue)) return 0;
     }
-    return 0;
+    return 1;
 }
 
 static int certify_proper_three_witness(uint32_t a, uint32_t b) {
@@ -578,18 +577,30 @@ static int certify_proper_three_witness(uint32_t a, uint32_t b) {
     return 1;
 }
 
-static int certify_edge_and_vertex_criticality(void) {
+/* Bit j is the colour at vertex j+1. The first list follows E834_EDGES.
+ * The second follows the vertex numbers, with the omitted bit set to zero. */
+static const uint32_t EDGE_BLUE[E834_NE] = {
+    31u, 60u, 58u, 59u, 203u, 178u, 91u, 179u, 202u, 30u, 62u,
+    94u, 53u, 77u, 29u, 51u, 75u, 27u, 186u, 195u, 218u, 163u
+};
+static const uint32_t VERTEX_BLUE[E834_NV] = {
+    30u, 29u, 27u, 51u, 75u, 27u, 27u, 51u, 53u
+};
+
+static int certify_edge_and_vertex_criticality(const uint32_t edge_blue[E834_NE],
+                                                const uint32_t vertex_blue[E834_NV]) {
     uint32_t all_edges = (1u << E834_NE) - 1u;
     for (uint32_t i = 0u; i < E834_NE; ++i) {
         uint32_t sub = all_edges & ~(1u << i);
-        if (!find_two_colouring(sub, NULL)) return 0;
+        if (!is_proper_two_sub(sub, edge_blue[i])) return 0;
     }
     for (uint32_t v = 0u; v < E834_NV; ++v) {
         uint32_t sub = 0u;
         for (uint32_t i = 0u; i < E834_NE; ++i) {
             if ((E834_EDGES[i] & (1u << v)) == 0u) sub |= (1u << i);
         }
-        if (!find_two_colouring(sub, NULL)) return 0;
+        if ((vertex_blue[v] & (1u << v)) != 0u) return 0;
+        if (!is_proper_two_sub(sub, vertex_blue[v])) return 0;
     }
     return 1;
 }
@@ -597,8 +608,6 @@ static int certify_edge_and_vertex_criticality(void) {
 int main(void) {
     uint32_t min_deg = 0u;
     uint32_t parity_checks = 0u;
-    uint32_t all_edges = (1u << E834_NE) - 1u;
-
     printf("=== Pure-Integer ISO C99 Certifier: Erdos Problem #834(ii) 3-Critical Hypergraph ===\n");
     if (!certify_structure_and_degrees(&min_deg)) {
         fprintf(stderr, "FAIL: 3-uniformity, distinctness, or min-degree >= 7 check failed!\n");
@@ -615,17 +624,17 @@ int main(void) {
         fprintf(stderr, "FAIL: 3-colouring witness (a=1, b=30) failed!\n");
         return 1;
     }
-    if (find_two_colouring(all_edges, NULL)) {
+    if (!certify_no_two_colouring()) {
         fprintf(stderr, "FAIL: hypergraph unexpectedly admits a 2-colouring!\n");
         return 1;
     }
-    printf("[PASS] Part 2 (Chromatic Number chi(H) = 3 & M5 Parity): witness (a=1, b=30) valid; 0 / 512 proper 2-colourings (%u M5-vs-oracle checks).\n",
+    printf("[PASS] Part 2 (Chromatic Number chi(H) = 3 & M5 Parity): fixed 3-colouring valid; 0 / 512 proper 2-colourings (%u M5-vs-oracle checks).\n",
            parity_checks);
 
-    if (!certify_edge_and_vertex_criticality()) {
+    if (!certify_edge_and_vertex_criticality(EDGE_BLUE, VERTEX_BLUE)) {
         fprintf(stderr, "FAIL: edge- or vertex-criticality failed!\n");
         return 1;
     }
-    printf("[PASS] Part 3 (Full Criticality): all 22 single-edge deletions and all 9 single-vertex deletions are 2-colourable.\n");
+    printf("[PASS] Part 3 (Full Criticality): 22 fixed edge-deletion and 9 fixed vertex-deletion colourings verified.\n");
     return 0;
 }

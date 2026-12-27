@@ -1,6 +1,6 @@
 {
   "schema": "copull-catalogue/2",
-  "version": "0.29",
+  "version": "0.30",
   "author": "Natsuki Yamaguchi",
   "lean": "4.36.0",
   "certificates": [
@@ -28,12 +28,153 @@
       ]
     },
     {
+      "lean_path": "certificates/class-group/proof/ClassGroupRank11Rank3.lean",
+      "license": "MIT",
+      "theorems": [
+        "ClassRank.primes",
+        "ClassRank.discriminant",
+        "ClassRank.squarefree_discriminant",
+        "ClassRank.forms",
+        "ClassRank.powers_of_generators",
+        "ClassRank.rank_three",
+        "ClassRank.disc_words",
+        "ClassRank.independent",
+        "ClassRank.powers_principal",
+        "ClassRank.lat_not_principal",
+        "ClassRank.step_sim",
+        "ClassRank.sim_trans",
+        "ClassRank.sim_imul",
+        "ClassRank.squarefree",
+        "PrattPrime.certify"
+      ],
+      "source_sha256": "dbf7280037b2ce359e66d72b8b2b35130e045742e8722e3e60bc54eb02ed6f5e"
+    },
+    {
+      "lean_path": "certificates/degree-sensitivity/proof/DegreeSensitivity.lean",
+      "license": "MIT",
+      "theorems": [
+        "DegSens.compose_master",
+        "DegSens.Master.mul",
+        "DegSens.Master.pow",
+        "DegSens.leaf_sound",
+        "DegSens.deg_sound",
+        "DegSens.not_master_1_2",
+        "DegSens.not_master_2_4",
+        "DegSens.master_2",
+        "DegSens.master_3",
+        "DegSens.master_4",
+        "DegSens.master_5",
+        "DegSens.master_6",
+        "DegSens.master_7",
+        "DegSens.master_8",
+        "DegSens.master_9",
+        "DegSens.master_10",
+        "DegSens.master_11",
+        "DegSens.master_12",
+        "DegSens.master_13",
+        "DegSens.master_14",
+        "DegSens.master_15",
+        "DegSens.master_16",
+        "DegSens.kushilevitz_tower",
+        "DegSens.stepPolyWord_ring",
+        "DegSens.stepPolyWord_toNat",
+        "DegSens.stepMobiusWord_ring",
+        "DegSens.stepMobiusWord_toNat",
+        "DegSens.word_exact",
+        "DegSens.word_tower",
+        "DegSens.Master.real",
+        "DegSens.Sens.compose",
+        "DegSens.wdeg_subst",
+        "DegSens.evalP_sound",
+        "DegSens.compose_list",
+        "DegSens.IsDeg.mul",
+        "DegSens.evalW_eq"
+      ],
+      "source_sha256": "2a3e3e82958d3bae3c87a2af8ec5dfb70428fae7be5909e5bb60a972603b9183"
+    },
+    {
       "lean_path": "certificates/dense-polynomial/proof/DensePolynomial.lean",
       "source_sha256": "010a838d34182d099fa5332554ef2c2d34e3ec22135e81c1cc0b8780772e4c3a",
       "license": "MIT",
       "theorems": [
         "DenseSquare.finiteExample"
       ]
+    },
+    {
+      "lean_path": "certificates/epfl/proof/Cavlc.lean",
+      "license": "MIT",
+      "theorems": [
+        "Cavlc.equivalent",
+        "Cavlc.encode_correct",
+        "Cavlc.encode_bits"
+      ],
+      "source_sha256": "85d7f3cc8a40c93aa75fd590cd17023b4d41eda0db05c1392cf62e069c609948"
+    },
+    {
+      "lean_path": "certificates/epfl/proof/Corner.lean",
+      "license": "MIT",
+      "theorems": [
+        "Corner.optimum",
+        "Corner.lower",
+        "Corner.upper",
+        "Corner.depthOneImpossible",
+        "Corner.physical",
+        "Corner.queryCorrect",
+        "Corner.queryBits",
+        "Corner.helperPorts"
+      ],
+      "source_sha256": "970101465edf5950e62daa0a15b7a57981cfcd8de4a19dd1a88fcebf5c4a2b6a"
+    },
+    {
+      "lean_path": "certificates/epfl/proof/Decoder.lean",
+      "license": "MIT",
+      "theorems": [
+        "Decoder.equivalent",
+        "Decoder.query_correct",
+        "Decoder.query_bits"
+      ],
+      "source_sha256": "5064c781b190b9b4463d2a85680074ef0a7470623692c589906979e5229ec526"
+    },
+    {
+      "lean_path": "certificates/epfl/proof/LowerBounds.lean",
+      "license": "MIT",
+      "theorems": [
+        "Limits.gate_wire",
+        "Limits.compose",
+        "Limits.ctrl_size",
+        "Limits.ctrl_depth",
+        "Limits.adder_size",
+        "Limits.adder_depth",
+        "Limits.dec_depth",
+        "Limits.cavlc_depth",
+        "Limits.int2float_depth",
+        "Limits.i2c_depth",
+        "Limits.router_depth"
+      ],
+      "source_sha256": "7be26d9e26084c5ab57c3703734600f020c2fbd80af4683461d1e522af98a804"
+    },
+    {
+      "lean_path": "certificates/epfl/proof/SquarePatch.lean",
+      "license": "MIT",
+      "theorems": [
+        "SquarePatch.localEquality",
+        "SquarePatch.network",
+        "SquarePatch.queryCorrect",
+        "SquarePatch.queryBits",
+        "SquarePatch.substitute"
+      ],
+      "source_sha256": "1dbcd2583ecc8b64d149d365b9d494ac2970c3894f629d7116275b6c1d87f011"
+    },
+    {
+      "lean_path": "certificates/epfl/proof/Vote.lean",
+      "license": "MIT",
+      "theorems": [
+        "Vote.majority1001",
+        "Vote.voteCorrect",
+        "Vote.voteDriven",
+        "Vote.finalGate"
+      ],
+      "source_sha256": "f72c4e715a1e0b662244d609e60c0f0d1117b4b71f6c207a34c58542d8abd040"
     },
     {
       "lean_path": "certificates/erdos-overlap/proof/ErdosOverlapPure.lean",
@@ -64,6 +205,34 @@
         "Hadamard2572.norm",
         "Hadamard2572.orthogonal"
       ]
+    },
+    {
+      "lean_path": "certificates/lieb-oxford/proof/LiebOxfordConstant.lean",
+      "license": "MIT",
+      "theorems": [
+        "LiebOxford.tailStepWord_exact",
+        "LiebOxford.tailWord_exact",
+        "LiebOxford.words_tail_nonneg",
+        "LiebOxford.tailQ_join",
+        "LiebOxford.negative_tail_fails",
+        "LiebOxford.negative_tail_rejected",
+        "LiebOxford.words_value_lt",
+        "LiebOxford.words_fourier_nonneg",
+        "LiebOxford.flat_fourier_nonneg",
+        "LiebOxford.flat_tail_nonneg",
+        "LiebOxford.flat_value_lt",
+        "LiebOxford.flat_mass_pos",
+        "LiebOxford.ion_lt",
+        "LiebOxford.flat_record",
+        "LiebOxford.cloudP_nonneg",
+        "LiebOxford.cloudP_le",
+        "LiebOxford.cloud_cdf_mono",
+        "LiebOxford.cloud_rearrange",
+        "LiebOxford.cloud_optimal",
+        "LiebOxford.univ_record",
+        "LiebOxford.screening_bound"
+      ],
+      "source_sha256": "79a15c7f1e5cd1efe3ba8fe69a15f13313fb6e7c38e6fef09fdc53a3bab445f4"
     },
     {
       "lean_path": "certificates/rocket-landing/proof/GFoldLosslessSOCP.lean",
@@ -103,6 +272,22 @@
         "Core.TrigFourier.deriv_fourierCosPrim"
       ],
       "source_sha256": "18e6652ce4791a6d5f1f69cc59807c99ae8637b93ad9d6ce1067fedc7d209231"
+    },
+    {
+      "lean_path": "certificates/sum-product/proof/SolymosiSumProduct.lean",
+      "license": "MIT",
+      "theorems": [
+        "SumProduct.solymosi_energy_bound",
+        "SumProduct.solymosi_sum_product",
+        "SumProduct.solymosi_dyadic_sum_product",
+        "SumProduct.solymosi_four_thirds",
+        "SumProduct.solymosi_sets",
+        "SumProduct.example_sharp",
+        "SumProduct.boundary_zero",
+        "SumProduct.example_ap",
+        "SumProduct.example_gp"
+      ],
+      "source_sha256": "95e6afd9276d23fcfa4ce66621a85ceb3ca870e0beac2c9161e1891027f85a4d"
     }
   ],
   "formal_proof_dispatches": [

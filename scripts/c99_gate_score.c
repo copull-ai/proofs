@@ -506,7 +506,7 @@ static int score_one_c_file(const char *path, const StrList *user_inc, const Str
     if (!quiet_ok || !port_ok || total < 90.0) {
         printf("------------------------------------------------------------------------\n");
         printf("C99_SCORE %5.1f / 100.0  %s  %s (%zu lines%s)\n",
-               total, port_ok ? "compiled" : "compile failed", path, sm.lines,
+               total, !port_ok ? "syntax failed" : (sm.is_external_sdk || is_header) ? "static only" : "syntax passed", path, sm.lines,
                sm.is_external_sdk ? ", external-SDK" : "");
         printf("  [P1] De-Fortified Portability : %4.1f / 30.0 | [P2] Zero Narrow/Sign Warn : %4.1f / 25.0 (warns=%zu)\n",
                p1, p2, conv_warns);

@@ -600,9 +600,9 @@ static void rm_rf(const char *path) {
 }
 
 int main(int argc, char **argv) {
-    const char *root = getenv("TRISM_EDITION_ROOT");
+    const char *root = getenv("COPULL_EDITION_ROOT");
     int sanitize = 0, i;
-    char tmp_tpl[] = "/tmp/trism-sha-XXXXXX", *work;
+    char tmp_tpl[] = "/tmp/copull-sha-XXXXXX", *work;
     char inc_dir[PATH_MAX + 64], sha_c[PATH_MAX + 64], host_c[PATH_MAX + 64];
     Buf raw, expected, actual;
     size_t count = 0u;

@@ -1,8 +1,8 @@
 # Pure mathematics in Lean 4.36.0
 
 There are 29 standalone proofs in [proof/](proof/). The
-[cross-reference list](DUPLICATES.md) points to 13 further sources
-already distributed in the selected editions. The files use their own
+[list of SHA-256 digests](selected.sha256) identifies 13 further sources
+at 14 paths in the selected editions. The two copies of `B51.lean` are identical. The files use their own
 definitions. The problem numbers give context and the theorem statements
 give the exact hypotheses.
 
@@ -168,8 +168,16 @@ done
 The adapter test runs a native executable and a freestanding i386
 executable. The latter requires a kernel with 32-bit process support.
 [Slice digests](receipts/c99_slices.json) include a separate hash for
-the adapter. The five-target measurements in the `v0_26` records
-belong to the previous version.
+the adapter.
+
+The [hypergraph checker](c99/erdos834_hypergraph_cert.c) checks one
+fixed two-colouring per deletion, covering all 22 edges and nine
+vertices. It rules out all 512 two-colourings of the full hypergraph.
+The [progression checker](c99/green14_vdw_cert.c) verifies fixed
+colourings and exhaustively checks the four upper bounds for
+`k = 3, 4, 5, 6`. The case `W(3, 6) = 32` uses the
+[31-position colouring](../selected/@04-lab-m04/proof/B51.lean#L2028)
+in a separate Lean module.
 
 ### Word-level statements
 
@@ -179,8 +187,8 @@ belong to the previous version.
 | GrasslF6MubCore | `grasslInnerRe64`, `grasslInnerIm64`, `grasslIsOrth64`, `grasslIsUnbiased64` | For all pairs of coded vectors the kernels return 1 exactly when the vectors are orthogonal, respectively unbiased (`grasslIsOrth64_iff_orth`, `grasslIsUnbiased64_iff_mub`). The main theorems do not use the kernels. |
 | Knuth | `torusStep64` | For `3 ≤ m < 2²⁰` the word step equals the mathematical route, the three routes are arc-disjoint, and each is a full `m³`-cycle (`m7_torusStep64_sound`, `m7_torusStep64_arc_disjoint`, `m7_torusStep64_full_cycle`). |
 | OpenAiQuarticQueryCore | `driftIdentity4Check64`, `forrelationBothCheck64`, `classicalMarginCheck64`, `verifyMarkovDecayHorizon64` | Within explicit no-overflow ranges the checkers return the value predicted by the corresponding lemma on every input that encodes the mathematical objects (`driftIdentity4Check64_always_true`, `forrelationBothCheck64_always_false`, `classicalMarginCheck64_always_true`, `m7_forrelation_wht_check64_sound`, `m7_markov_decay_horizon64_sound`). |
-| E834 | `disjoint9_64`, `properTwoEdge64`, `properThreeEdge64` | Equivalence with the definitions for all words (`m7_disjoint9_64_iff`, `m7_properTwoEdge64_iff`, `m7_properThreeEdge64_iff`) and evaluation on the actual hypergraph (`m7_disjoint9_64_on_witness`, `m7_properThreeEdge64_on_witness`, `m7_properTwoEdge64_rejects_every_mask`). |
-| Green14Small | `bit128_64`, `tripleZero128_64`, `monoOneRun128_64` | Equivalence with the progression predicates (`m7_bit128_64_eq_maskColor`, `m7_tripleZero128_64_iff_monoAP3`, `m7_monoOneRun128_64_iff_monoAP`) and value 0 on the four lower-bound witness colourings (`m7_tripleZero128_64_zero_on_lower_bound_witnesses`, `m7_monoOneRun128_64_zero_on_lower_bound_witnesses`). |
+| E834 | `disjoint9_64`, `properTwoEdge64`, `properThreeEdge64` | The disjointness equivalence requires a first mask below 512. The colouring equivalences require an edge mask below 512. The three-colour equivalence also requires the sum of the two colour masks to be below $2^{64}$. See `m7_disjoint9_64_iff`, `m7_properTwoEdge64_iff`, `m7_properThreeEdge64_iff`. The witness checks use nine-bit masks (`m7_disjoint9_64_on_witness`, `m7_properThreeEdge64_on_witness`, `m7_properTwoEdge64_rejects_every_mask`). |
+| Green14Small | `bit128_64`, `tripleZero128_64`, `monoOneRun128_64` | Equivalence within the 128-bit mask, with run length at most 128 (`m7_bit128_64_eq_maskColor`, `m7_tripleZero128_64_iff_monoAP3`, `m7_monoOneRun128_64_iff_monoAP`) and value 0 on the four lower-bound witness colourings (`m7_tripleZero128_64_zero_on_lower_bound_witnesses`, `m7_monoOneRun128_64_zero_on_lower_bound_witnesses`). |
 | Green22Two | `avoidsPair53_64`, `forced54Cycle9_64` | `m7_avoidsPair53_64_iff`, `m7_forced54Cycle9_64_eq_one`. |
 | Green22Three | `decodeBase4Mod3_64`, `colour773_64`, `avoidsPair773_64` | `m7_decodeBase4Mod3_64_eq`, `m7_colour773_64_eq`, `m7_avoidsPair773_64_eq_one`. |
 

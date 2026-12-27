@@ -12,7 +12,32 @@ cc -std=c99 -pedantic-errors -Wall -Wextra -Werror -Wconversion -Wsign-conversio
 "$work/check" witness.json
 "$work/check" witness.json --strengthened
 "$work/check" witness.json --leads > "$work/leads"
-python3 -IB verify_1c_bernstein_and_smoothing.py --self-test --compare-leads "$work/leads"
+cc -std=c99 -pedantic-errors -O2 -Wall -Wextra -Werror -Wconversion -Wsign-conversion \
+    verify_1c_bernstein_and_smoothing.c -o "$work/bernstein"
+"$work/bernstein" --self-test --compare-leads "$work/leads" --check-complete > "$work/strict"
+cat "$work/strict"
+cc -std=c99 -pedantic-errors -Wall -Wextra -Werror -O1 -g \
+    -fsanitize=undefined -fno-sanitize-recover=all verify_1c_bernstein_and_smoothing.c -o "$work/bernstein-ubsan"
+"$work/bernstein-ubsan" --self-test --compare-leads "$work/leads" --check-complete > "$work/ubsan"
+cmp "$work/strict" "$work/ubsan"
+# The exact replay binds both sources and both tables to the same fixed data.
+mkdir -p "$work/proof"
+cp proof/*.lean "$work/proof/"
+cp complete-input.txt witness.json "$work/"
+(
+    cd "$work"
+    ./bernstein --compare-leads leads > /dev/null
+    for target in witness.json complete-input.txt leads proof/*.lean; do
+        cp "$target" pristine
+        printf '0\n' >> "$target"
+        if ./bernstein --compare-leads leads > rejection 2>&1; then
+            echo "Unexpected acceptance of modified $target" >&2
+            exit 1
+        fi
+        mv pristine "$target"
+    done
+    ./bernstein --compare-leads leads > /dev/null
+)
 cc -std=c99 -pedantic-errors -Wall -Wextra -Werror -O1 -g \
     -fsanitize=undefined -fno-sanitize-recover=all acorr_check.c -o "$work/check-ubsan"
 "$work/check-ubsan" witness.json --strengthened

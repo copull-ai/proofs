@@ -8,7 +8,7 @@
       "definition_lines": 342,
       "definitions": 7,
       "embedded_lines": 408,
-      "embedded_sha256": "2094a5cfd2a1e28c4beaf3255df83c036689d6a7cae2c1ce800430249b4b478e",
+      "embedded_sha256": "40e66645a2daab69ec81c80b903627906016f9b2da0047c75bb1347d4d93633d",
       "generated_c_bytes": 65523,
       "generated_c_sha256": "d4e4713def6d8ac9c769dbc881c7ecfaf29bafb42268005a1810999e4edbd038",
       "kernels": [
@@ -24,52 +24,14 @@
         "lean_uint64_mul",
         "lean_uint64_shift_left",
         "lean_uint64_sub"
-      ],
-      "v0_26": {
-        "embedded_lines": 524,
-        "embedded_sha256": "2ef1500a410eac4b2178d486a5c32cbd2bd33cf24b34be80bbb2f018dbeda568",
-        "lean_source_sha256": "0fe9e0e94ba66c88982a30e231087ebe006205a63e6eac9c3e773de740364ce4",
-        "generated_c_sha256": "d4e4713def6d8ac9c769dbc881c7ecfaf29bafb42268005a1810999e4edbd038",
-        "generated_c_bytes": 65523,
-        "isa_probe": {
-          "digest_fnv1a32": "0x921530a5",
-          "targets": [
-            {
-              "isa": "x86_64",
-              "max_frame_bytes": 32,
-              "text_bytes": 975
-            },
-            {
-              "isa": "avr8",
-              "max_frame_bytes": 60,
-              "text_bytes": 3452
-            },
-            {
-              "isa": "cortex_m0",
-              "max_frame_bytes": 64,
-              "text_bytes": 968
-            },
-            {
-              "isa": "cortex_m4",
-              "max_frame_bytes": 56,
-              "text_bytes": 936
-            },
-            {
-              "isa": "rv32im",
-              "max_frame_bytes": 64,
-              "text_bytes": 1944
-            }
-          ],
-          "vectors_per_kernel": 8
-        }
-      }
+      ]
     },
     {
       "certifier": "c99/grassl_f6_mub_cert.c",
       "definition_lines": 919,
       "definitions": 16,
       "embedded_lines": 1048,
-      "embedded_sha256": "13db569742c5af275261bcd61c7d3a0aa63a48b7692047348dc5ebcfb345e4c8",
+      "embedded_sha256": "7be43b684005a377d9a103b0133841f5c719641419a8eeef423f928e1d10681b",
       "generated_c_bytes": 956908,
       "generated_c_sha256": "b895dbf966165f3300beecfa47f134e2599a7d08d262ef6efc7a119e35b88f58",
       "kernels": [
@@ -87,52 +49,14 @@
         "lean_uint64_mul",
         "lean_uint64_shift_left",
         "lean_uint64_sub"
-      ],
-      "v0_26": {
-        "embedded_lines": 1164,
-        "embedded_sha256": "b9d066e04fd507225a6021e79798ab28ae5e40666b86450aecd6b489e95868eb",
-        "lean_source_sha256": "9a8ee234e1bd902372e5fbff80ff99342f32faefb82bfe0d58f9e4f8eff04a49",
-        "generated_c_sha256": "b895dbf966165f3300beecfa47f134e2599a7d08d262ef6efc7a119e35b88f58",
-        "generated_c_bytes": 956908,
-        "isa_probe": {
-          "digest_fnv1a32": "0xc6c5a85f",
-          "targets": [
-            {
-              "isa": "x86_64",
-              "max_frame_bytes": 152,
-              "text_bytes": 9331
-            },
-            {
-              "isa": "avr8",
-              "max_frame_bytes": 204,
-              "text_bytes": 26868
-            },
-            {
-              "isa": "cortex_m0",
-              "max_frame_bytes": 144,
-              "text_bytes": 9416
-            },
-            {
-              "isa": "cortex_m4",
-              "max_frame_bytes": 200,
-              "text_bytes": 10560
-            },
-            {
-              "isa": "rv32im",
-              "max_frame_bytes": 160,
-              "text_bytes": 14368
-            }
-          ],
-          "vectors_per_kernel": 8
-        }
-      }
+      ]
     },
     {
       "certifier": "c99/green14_vdw_cert.c",
       "definition_lines": 412,
       "definitions": 12,
       "embedded_lines": 513,
-      "embedded_sha256": "60530d7d73c5d7d0a345592d84f5069cc5b87b31a97abfc4d2eb8fe1a8e7261e",
+      "embedded_sha256": "6773c4b7ec87f0128c103fbacc1de62474905e8bf146b4580c63c6e28936aace",
       "generated_c_bytes": 102782,
       "generated_c_sha256": "05fbba53ffc9ccd11439d9ccee085ef605840bf723304a15bd1002596a5f4b7e",
       "kernels": [
@@ -148,52 +72,14 @@
         "lean_uint64_mul",
         "lean_uint64_shift_left",
         "lean_uint64_sub"
-      ],
-      "v0_26": {
-        "embedded_lines": 629,
-        "embedded_sha256": "8af956624dcf88ff490456e1140e6e2f51bd9374b294b5c62e3607ad45b2d933",
-        "lean_source_sha256": "200dd30216b0cbb0956e4b9b891390b4881799ec09d9b7a244a03d06ffe1e693",
-        "generated_c_sha256": "05fbba53ffc9ccd11439d9ccee085ef605840bf723304a15bd1002596a5f4b7e",
-        "generated_c_bytes": 102782,
-        "isa_probe": {
-          "digest_fnv1a32": "0xc9829424",
-          "targets": [
-            {
-              "isa": "x86_64",
-              "max_frame_bytes": 48,
-              "text_bytes": 1266
-            },
-            {
-              "isa": "avr8",
-              "max_frame_bytes": 92,
-              "text_bytes": 7398
-            },
-            {
-              "isa": "cortex_m0",
-              "max_frame_bytes": 56,
-              "text_bytes": 1348
-            },
-            {
-              "isa": "cortex_m4",
-              "max_frame_bytes": 96,
-              "text_bytes": 1310
-            },
-            {
-              "isa": "rv32im",
-              "max_frame_bytes": 80,
-              "text_bytes": 3092
-            }
-          ],
-          "vectors_per_kernel": 8
-        }
-      }
+      ]
     },
     {
       "certifier": "c99/green22_sumprod_cert.c",
       "definition_lines": 324,
       "definitions": 5,
       "embedded_lines": 376,
-      "embedded_sha256": "1603b1c9502dae603c51aa7d29c8bd8b3e7b443c42eec0e2d3ecd4670755a3ec",
+      "embedded_sha256": "8730e7cf889dd16bbb593b71482283ec2c3f6d2a0ac1f86ed009f63f61348204",
       "generated_c_bytes": 18615,
       "generated_c_sha256": "ce5b313e3fc612a862290fd709fd755e660c6c0d4da0e711daa0a6e5e205ae80",
       "kernels": [
@@ -208,52 +94,14 @@
         "lean_uint64_mul",
         "lean_uint64_shift_left",
         "lean_uint64_sub"
-      ],
-      "v0_26": {
-        "embedded_lines": 492,
-        "embedded_sha256": "f6f7e03778daa4b7513525e9666ef456ac8f1728426e5a218e99b3a7f2cdd330",
-        "lean_source_sha256": "113c97ec6381beb9de909feccd6440eff3d79161643fc91e9f166e12f113abc8",
-        "generated_c_sha256": "ce5b313e3fc612a862290fd709fd755e660c6c0d4da0e711daa0a6e5e205ae80",
-        "generated_c_bytes": 18615,
-        "isa_probe": {
-          "digest_fnv1a32": "0x6c1412c4",
-          "targets": [
-            {
-              "isa": "x86_64",
-              "max_frame_bytes": 32,
-              "text_bytes": 777
-            },
-            {
-              "isa": "avr8",
-              "max_frame_bytes": 44,
-              "text_bytes": 2200
-            },
-            {
-              "isa": "cortex_m0",
-              "max_frame_bytes": 32,
-              "text_bytes": 668
-            },
-            {
-              "isa": "cortex_m4",
-              "max_frame_bytes": 40,
-              "text_bytes": 524
-            },
-            {
-              "isa": "rv32im",
-              "max_frame_bytes": 48,
-              "text_bytes": 1120
-            }
-          ],
-          "vectors_per_kernel": 8
-        }
-      }
+      ]
     },
     {
       "certifier": "c99/green22_sumprod_cert.c",
       "definition_lines": 384,
       "definitions": 5,
       "embedded_lines": 436,
-      "embedded_sha256": "8e73bd5ed7b22027cd644779abec5422f651d0e04da9d405d93793236037e03d",
+      "embedded_sha256": "037a6cd2a50579764e29e679b9bb604205aa00edff5e0bf0023c441f5535400a",
       "generated_c_bytes": 24586,
       "generated_c_sha256": "744a2bb979203d0e2416d952454aa4c5e6cfb5c18f999873a997a36d02f2b6aa",
       "kernels": [
@@ -269,52 +117,14 @@
         "lean_uint64_mul",
         "lean_uint64_shift_left",
         "lean_uint64_sub"
-      ],
-      "v0_26": {
-        "embedded_lines": 552,
-        "embedded_sha256": "e2897e7743f25a9af07688d5a227319d8c68242c0e13f1b84b9297e1862ee0fa",
-        "lean_source_sha256": "e67d2fa20f7e267adc186f3eddf9cacdd017e3f82bc215185d985e77e0608f56",
-        "generated_c_sha256": "744a2bb979203d0e2416d952454aa4c5e6cfb5c18f999873a997a36d02f2b6aa",
-        "generated_c_bytes": 24586,
-        "isa_probe": {
-          "digest_fnv1a32": "0x75a104c5",
-          "targets": [
-            {
-              "isa": "x86_64",
-              "max_frame_bytes": 32,
-              "text_bytes": 687
-            },
-            {
-              "isa": "avr8",
-              "max_frame_bytes": 36,
-              "text_bytes": 1988
-            },
-            {
-              "isa": "cortex_m0",
-              "max_frame_bytes": 32,
-              "text_bytes": 640
-            },
-            {
-              "isa": "cortex_m4",
-              "max_frame_bytes": 32,
-              "text_bytes": 524
-            },
-            {
-              "isa": "rv32im",
-              "max_frame_bytes": 32,
-              "text_bytes": 1092
-            }
-          ],
-          "vectors_per_kernel": 8
-        }
-      }
+      ]
     },
     {
       "certifier": "c99/knuth_torus_cert.c",
       "definition_lines": 538,
       "definitions": 9,
       "embedded_lines": 618,
-      "embedded_sha256": "0ac57cde651bc592d037f452ab6d07045926267ab2b63921eeb6d71fdfe843fd",
+      "embedded_sha256": "bc8e3bc860b2caba9187f8a690807337e13761db20c657261265db3a5926e166",
       "generated_c_bytes": 208671,
       "generated_c_sha256": "04d667165ada605690002b990e9126e3e4551624124d311f3a5155d2200fe477",
       "kernels": [
@@ -327,52 +137,14 @@
         "lean_uint64_dec_lt",
         "lean_uint64_shift_left",
         "lean_uint64_sub"
-      ],
-      "v0_26": {
-        "embedded_lines": 734,
-        "embedded_sha256": "27dc948c3400710c4eabb13d55a345a45d471b7b9e130cafabcc9da1b0874a58",
-        "lean_source_sha256": "74e4f1725ffc1bf5b2d31a90f4c4f7e5a7d2fc23b82939b57af6397f5dbcebcf",
-        "generated_c_sha256": "04d667165ada605690002b990e9126e3e4551624124d311f3a5155d2200fe477",
-        "generated_c_bytes": 208671,
-        "isa_probe": {
-          "digest_fnv1a32": "0x05153ed7",
-          "targets": [
-            {
-              "isa": "x86_64",
-              "max_frame_bytes": 48,
-              "text_bytes": 1215
-            },
-            {
-              "isa": "avr8",
-              "max_frame_bytes": 68,
-              "text_bytes": 3766
-            },
-            {
-              "isa": "cortex_m0",
-              "max_frame_bytes": 48,
-              "text_bytes": 960
-            },
-            {
-              "isa": "cortex_m4",
-              "max_frame_bytes": 64,
-              "text_bytes": 796
-            },
-            {
-              "isa": "rv32im",
-              "max_frame_bytes": 48,
-              "text_bytes": 1488
-            }
-          ],
-          "vectors_per_kernel": 8
-        }
-      }
+      ]
     },
     {
       "certifier": "c99/openai_quartic_query_cert.c",
       "definition_lines": 171,
       "definitions": 6,
       "embedded_lines": 230,
-      "embedded_sha256": "8bc11a4df651bb68ea9c22720a4307951cb720c76f15f27c93f820f70468cb90",
+      "embedded_sha256": "f1de15a7ab1127630c75045e21bf0c3b95f7121f9bbb710cf30c063d38d72f83",
       "generated_c_bytes": 117707,
       "generated_c_sha256": "4312f80dca346568b06d506d56c9879c7192867cee744098ddc9dd82dbbba448",
       "kernels": [
@@ -387,52 +159,14 @@
         "lean_uint64_add",
         "lean_uint64_dec_lt",
         "lean_uint64_mul"
-      ],
-      "v0_26": {
-        "embedded_lines": 346,
-        "embedded_sha256": "40804dfea46e00d2ff5f99d00f352b0ae899ca1fd850dd743dd5fde9d3ea4d4e",
-        "lean_source_sha256": "a5f10d776519617ab339eb6ba494654fa8a382f14faf866a915cbe6eb332a2e9",
-        "generated_c_sha256": "4312f80dca346568b06d506d56c9879c7192867cee744098ddc9dd82dbbba448",
-        "generated_c_bytes": 117707,
-        "isa_probe": {
-          "digest_fnv1a32": "0xc7eb43c4",
-          "targets": [
-            {
-              "isa": "x86_64",
-              "max_frame_bytes": 16,
-              "text_bytes": 527
-            },
-            {
-              "isa": "avr8",
-              "max_frame_bytes": 140,
-              "text_bytes": 4970
-            },
-            {
-              "isa": "cortex_m0",
-              "max_frame_bytes": 48,
-              "text_bytes": 820
-            },
-            {
-              "isa": "cortex_m4",
-              "max_frame_bytes": 36,
-              "text_bytes": 836
-            },
-            {
-              "isa": "rv32im",
-              "max_frame_bytes": 32,
-              "text_bytes": 1528
-            }
-          ],
-          "vectors_per_kernel": 8
-        }
-      }
+      ]
     },
     {
       "certifier": "c99/tao_s6_mub_cert.c",
       "definition_lines": 423,
       "definitions": 8,
       "embedded_lines": 496,
-      "embedded_sha256": "52685bc3f2001f9746e438b69bdab262db792281eac81a43113652e4c2c557dd",
+      "embedded_sha256": "76feda0d815ba877db9f2e3dff3e1e68296134448e0ef8925575f38862954f69",
       "generated_c_bytes": 835688,
       "generated_c_sha256": "ebfb169e33d99fc9f926edb67feb1a7c95cfc51de8453876332321a8745e8b31",
       "kernels": [
@@ -446,53 +180,11 @@
         "lean_uint64_add",
         "lean_uint64_dec_lt",
         "lean_uint64_shift_left"
-      ],
-      "v0_26": {
-        "embedded_lines": 612,
-        "embedded_sha256": "11abffb15747d7c48539ea46b7f82e46f4485466b15cf4a3018e03b35df510ea",
-        "lean_source_sha256": "56dcc5707e6e7bfb89e5d625c39b31df72534c02bec60bd4175fc23922ea6c96",
-        "generated_c_sha256": "ebfb169e33d99fc9f926edb67feb1a7c95cfc51de8453876332321a8745e8b31",
-        "generated_c_bytes": 835688,
-        "isa_probe": {
-          "digest_fnv1a32": "0xa409d15e",
-          "targets": [
-            {
-              "isa": "x86_64",
-              "max_frame_bytes": 40,
-              "text_bytes": 1000
-            },
-            {
-              "isa": "avr8",
-              "max_frame_bytes": 136,
-              "text_bytes": 3872
-            },
-            {
-              "isa": "cortex_m0",
-              "max_frame_bytes": 80,
-              "text_bytes": 992
-            },
-            {
-              "isa": "cortex_m4",
-              "max_frame_bytes": 80,
-              "text_bytes": 956
-            },
-            {
-              "isa": "rv32im",
-              "max_frame_bytes": 64,
-              "text_bytes": 1808
-            }
-          ],
-          "vectors_per_kernel": 8
-        }
-      }
+      ]
     }
   ],
   "handwritten_adapter": {
     "path": "c99/scalar_shim.h",
-    "sha256": "8907c3f108ab058568cc5af956cb6dc0c8733617f555ed41c04d17202768aafa"
-  },
-  "historical_probe": {
-    "commit": "6841051fb583596aa56b5c671d104d9f3c039cc5",
-    "scope": "The per-slice v0_26 records describe fixed-vector probes of the previous adapter only. The old code and digests can be inspected at the listed commit. There is no corresponding five-platform claim for this revision."
+    "sha256": "8fb696323d9a764a0bd90dc4379a382f5990de0ab139830509c80c3eb1e7a337"
   }
 }

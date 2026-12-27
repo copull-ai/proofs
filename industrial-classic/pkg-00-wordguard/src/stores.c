@@ -259,10 +259,10 @@ static void volatile_test(const char *root, const char *work, const char *lang,
 }
 
 int main(int argc, char **argv) {
-    const char *root = getenv("TRISM_EDITION_ROOT");
+    const char *root = getenv("COPULL_EDITION_ROOT");
     const char *cc = "gcc";
     const char *cxx = "g++";
-    char tmp_tpl[] = "/tmp/trism-stores-XXXXXX", *work;
+    char tmp_tpl[] = "/tmp/copull-stores-XXXXXX", *work;
     int i;
 
     for (i = 1; i < argc; ++i) {

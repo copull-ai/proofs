@@ -7,8 +7,8 @@
         "receipts/experiment.json": "6be01c50c23aec4cac1acf8e0ec899129d7b6dfd18da1212895a2bf8644765a7",
         "src/api.json": "56d8cab88d7d750678b4c4c5357ea16c9108e5f6201db633dca2218707d64f9a",
         "src/kernels.c": "5a980c9b9e050946c1259eea7b1232a15e84c2e34dc7d395772caaf05735350b",
-        "src/oracle.c": "f91e3fb37e89caee3c0f61f16df867b59619628123ef72fdddabe55b886ae8c7",
-        "src/test.c": "a6ac24d5146ab03e3cb388737203b78c88f36e87b9e615c6424b23b0feae36fa"
+        "src/oracle.c": "cbfd56ae28aaa74c164f27869cab2070c8635f865554862bc7a48d50e6d5a930",
+        "src/test.c": "60503af42147897c2d779d06645fd68f0b9737bb660a8a6f925921615b0a8f6c"
       },
       "cases": 5469,
       "id": "experiment",
@@ -30,12 +30,12 @@
       "accepted": true,
       "basis": {
         "proof/Shock.lean": "7d58c42213271043a7bb942f5df3eb1306b904831f4b2cdcb79082a037fe3c91",
-        "receipts/targets.json": "1f121ad3463cf76ae6cf30f68bdac56ba782adf0deb0f85c596ceb5a63f533e2"
+        "receipts/targets.json": "d4f0723bed12e3ea2661f5b6832270e61512d7e6186ed47f8c0cf9d8de75b4e9"
       },
       "cases": 160,
       "id": "model",
       "kind": "model",
-      "scope": "Calls per instruction model. SM75 uses an offline build and interpreted PTX. No physical target was used."
+      "scope": "Calls per CPU model across all entries. No physical target was used."
     },
     {
       "accepted": true,
@@ -63,7 +63,7 @@
     {
       "accepted": false,
       "basis": {
-        "receipts/targets.json": "1f121ad3463cf76ae6cf30f68bdac56ba782adf0deb0f85c596ceb5a63f533e2",
+        "receipts/targets.json": "d4f0723bed12e3ea2661f5b6832270e61512d7e6186ed47f8c0cf9d8de75b4e9",
         "spec/manual_EN.md": "22c48b058d7ed49e489024a1bc569c9a9976118a27d1c11771b36e5b8218cf87"
       },
       "cases": 0,
@@ -79,7 +79,8 @@
     "original_digests": {
       "src/kernels.c": "490415b047ad752ba92c0fee141f5ee3fec7a22eef5330b9c616cd09b836d60e",
       "src/oracle.c": "d9d37956dc24b14ed3745a1077d3896acbf8683649aea3050502329440ae91de",
-      "src/test.c": "ce4ca69580ec7a2858085c837845260b29f19a49624ad2fcf2da54c050950785"
+      "src/test.c": "ce4ca69580ec7a2858085c837845260b29f19a49624ad2fcf2da54c050950785",
+      "receipts/targets.json": "1f121ad3463cf76ae6cf30f68bdac56ba782adf0deb0f85c596ceb5a63f533e2"
     }
   }
 }

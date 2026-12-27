@@ -237,7 +237,7 @@ static char *run_capture(const char *cwd, const char *root, char *const argv[]) 
         close(pfd[0]); close(pfd[1]);
         if (chdir(cwd) != 0) _exit(126);
         setenv("TMPDIR", cwd, 1);
-        setenv("TRISM_EDITION_ROOT", root, 1);
+        setenv("COPULL_EDITION_ROOT", root, 1);
         execvp(argv[0], argv);
         _exit(127);
     }
@@ -276,9 +276,9 @@ static void rm_rf(const char *path) {
 }
 
 int main(void) {
-    const char *root_env = getenv("TRISM_EDITION_ROOT");
+    const char *root_env = getenv("COPULL_EDITION_ROOT");
     char root_buf[PATH_MAX], *root;
-    char tmp_tpl[] = "/tmp/trism-recheck-XXXXXX", *work;
+    char tmp_tpl[] = "/tmp/copull-recheck-XXXXXX", *work;
     char test_c[PATH_MAX + 64], bin_p[PATH_MAX + 64], fn_p[PATH_MAX + 64];
     size_t files_n;
     char *test_out, *fn_txt;

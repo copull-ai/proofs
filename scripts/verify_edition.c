@@ -1275,7 +1275,7 @@ static ProcRes run_isolated(const char *cwd, const char *root, char *const argv[
         if (chdir(cwd) != 0) _exit(126);
         snprintf(env_tmp, sizeof(env_tmp), "TMPDIR=%s", cwd);
         snprintf(env_home, sizeof(env_home), "HOME=%s", cwd);
-        snprintf(env_root, sizeof(env_root), "TRISM_EDITION_ROOT=%s", root);
+        snprintf(env_root, sizeof(env_root), "COPULL_EDITION_ROOT=%s", root);
         envp[0] = "PATH=/usr/bin:/bin";
         envp[1] = env_tmp;
         envp[2] = env_home;

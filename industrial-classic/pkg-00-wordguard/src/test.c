@@ -226,14 +226,14 @@ int main(int argc, char **argv) {
     static const uint32_t points[7] = {
         0u, 1u, 65535u, 65536u, 2147483647u, 2147483648u, WG_LIMIT
     };
-    const char *root = getenv("TRISM_EDITION_ROOT");
+    const char *root = getenv("COPULL_EDITION_ROOT");
     const char *cc = "cc";
     int sanitize = 0, i;
     Buf in_b = {NULL, 0u, 0u}, exp_b = {NULL, 0u, 0u}, actual;
     size_t rows = 0u, ia, ib, ix, iy;
     uint32_t state = 17u;
     unsigned bit;
-    char tmp_tpl[] = "/tmp/trism-wg-XXXXXX", *work;
+    char tmp_tpl[] = "/tmp/copull-wg-XXXXXX", *work;
     char target[PATH_MAX + 32], prog[PATH_MAX + 64], wg_c[PATH_MAX + 64], chk_c[PATH_MAX + 64];
     char in_p[PATH_MAX + 64], exp_p[PATH_MAX + 64];
     char in_sha[65], out_sha[65];

@@ -58,6 +58,9 @@ jobs:
           ./scripts/test_certificates.sh
           ./scripts/test_sign_spline.sh
           ./scripts/test_rocket.sh
+          ./scripts/test_bounds.sh
+          sh certificates/epfl/verify.sh
+          sh certificates/epfl/verify.sh --ubsan
       - name: Install the pinned Lean 4.36.0 toolchain
         run: |
           set -euo pipefail
@@ -95,6 +98,15 @@ jobs:
           "$RUNNER_TEMP/slice_verbatim" "$hermite/SignUncertaintyHermiteFull_kernel.c" "$RUNNER_TEMP/SignUncertaintyHermiteFull.c"
           lean --root="$overlap/proof" -o "$RUNNER_TEMP/ErdosOverlapPure.olean" -c "$RUNNER_TEMP/ErdosOverlapPure.c" "$overlap/proof/ErdosOverlapPure.lean"
           "$RUNNER_TEMP/slice_verbatim" "$overlap/overlap_check.c" "$RUNNER_TEMP/ErdosOverlapPure.c"
+          for pair in degree-sensitivity:DegreeSensitivity lieb-oxford:LiebOxfordConstant; do
+            folder=certificates/${pair%:*}
+            unit=${pair#*:}
+            lean --root="$folder/proof" -o "$RUNNER_TEMP/$unit.olean" -c "$RUNNER_TEMP/$unit.c" "$folder/proof/$unit.lean"
+            "$RUNNER_TEMP/slice_verbatim" "$folder/"*_cert.c "$RUNNER_TEMP/$unit.c"
+          done
+          group=certificates/class-group
+          lean --root="$group/proof" -o "$RUNNER_TEMP/ClassGroupRank11Rank3.olean" -c "$RUNNER_TEMP/ClassGroupRank11Rank3.c" "$group/proof/ClassGroupRank11Rank3.lean"
+          "$RUNNER_TEMP/slice_verbatim" "$group/class_group_rank_check.c" "$RUNNER_TEMP/ClassGroupRank11Rank3.c"
       - name: Recheck the checkout after running all tests
         run: |
           set -euo pipefail

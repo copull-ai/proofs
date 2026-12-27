@@ -1,0 +1,35 @@
+{
+  "lean": "4.36.0",
+  "basis": "Extract from the original module checks. The module ledger covers all constants including generated declarations. The external count covers the dependency closure of all public theorems including dependencies from Init. Roots are reading entry points.",
+  "images": [
+    {
+      "name": "proof/ClassGroupRank11Rank3.lean",
+      "sha256": "dbf7280037b2ce359e66d72b8b2b35130e045742e8722e3e60bc54eb02ed6f5e",
+      "bytes": 279671,
+      "lines": 2608,
+      "explicit_imports": 0,
+      "constants": 713,
+      "axioms": [],
+      "public_theorems": 327,
+      "leanchecker": "pass",
+      "nanoda_declarations": 1182,
+      "roots": [
+        "ClassRank.primes",
+        "ClassRank.discriminant",
+        "ClassRank.squarefree_discriminant",
+        "ClassRank.forms",
+        "ClassRank.powers_of_generators",
+        "ClassRank.rank_three",
+        "ClassRank.disc_words",
+        "ClassRank.independent",
+        "ClassRank.powers_principal",
+        "ClassRank.lat_not_principal",
+        "ClassRank.step_sim",
+        "ClassRank.sim_trans",
+        "ClassRank.sim_imul",
+        "ClassRank.squarefree",
+        "PrattPrime.certify"
+      ]
+    }
+  ]
+}

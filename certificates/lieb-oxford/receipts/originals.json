@@ -1,0 +1,41 @@
+{
+  "lean": "4.36.0",
+  "basis": "Extract from the original module checks. The module ledger covers all constants including generated declarations. The external count covers the dependency closure of all public theorems including dependencies from Init. Roots are reading entry points.",
+  "images": [
+    {
+      "name": "proof/LiebOxfordConstant.lean",
+      "sha256": "79a15c7f1e5cd1efe3ba8fe69a15f13313fb6e7c38e6fef09fdc53a3bab445f4",
+      "bytes": 273266,
+      "lines": 5162,
+      "explicit_imports": 0,
+      "constants": 1162,
+      "axioms": [],
+      "public_theorems": 581,
+      "leanchecker": "pass",
+      "nanoda_declarations": 1527,
+      "roots": [
+        "LiebOxford.tailStepWord_exact",
+        "LiebOxford.tailWord_exact",
+        "LiebOxford.words_tail_nonneg",
+        "LiebOxford.tailQ_join",
+        "LiebOxford.negative_tail_fails",
+        "LiebOxford.negative_tail_rejected",
+        "LiebOxford.words_value_lt",
+        "LiebOxford.words_fourier_nonneg",
+        "LiebOxford.flat_fourier_nonneg",
+        "LiebOxford.flat_tail_nonneg",
+        "LiebOxford.flat_value_lt",
+        "LiebOxford.flat_mass_pos",
+        "LiebOxford.ion_lt",
+        "LiebOxford.flat_record",
+        "LiebOxford.cloudP_nonneg",
+        "LiebOxford.cloudP_le",
+        "LiebOxford.cloud_cdf_mono",
+        "LiebOxford.cloud_rearrange",
+        "LiebOxford.cloud_optimal",
+        "LiebOxford.univ_record",
+        "LiebOxford.screening_bound"
+      ]
+    }
+  ]
+}

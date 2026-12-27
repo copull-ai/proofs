@@ -7,8 +7,8 @@
         "receipts/experiment.json": "8a0bb17785886fc99a398be1223ee30463281955dfb9917dd46c6c1d4e863bc0",
         "src/api.json": "aa0b42af7e313d1381db7a25f07b8f2af59cf3f1d919a9da5a1bbea06830b20d",
         "src/kernels.c": "5f6c8168f75d6803ded85951db3de46cd79f5f5dd2069cdd24013e606f548019",
-        "src/oracle.c": "fae84c308ba8aa3b1ef7cd50a24d580e425bf4efb13deefc4197f4e1e42b9e51",
-        "src/test.c": "79e766e7a971e35cc802f4738b9a7f6fbbc70519f3c7ce2c03af29d164af9036"
+        "src/oracle.c": "8ddcdb2b1cd0e06d3da91339d36ff2cdf6cea8e56e69a6c1a5eb1ec6dcfb889e",
+        "src/test.c": "5783454ad725d17f4cf91371ae5de97d8f6d769e3ed8b2ab099e51d78253a774"
       },
       "cases": 4354,
       "id": "experiment",
@@ -30,12 +30,12 @@
       "accepted": true,
       "basis": {
         "proof/VortexClock.lean": "b27f1b8c8bf6194123048340c300c40d9d7208f48c6730c1b68096117012c306",
-        "receipts/targets.json": "8337332df4911e7a892437e714a48d09d5e243f5d6b5feb31937448f808a33df"
+        "receipts/targets.json": "530fe9437c46109a391dc26b3c5fb0289147f68f010d312f58c9270a4306c08b"
       },
       "cases": 128,
       "id": "model",
       "kind": "model",
-      "scope": "Calls per instruction model. SM75 uses an offline build and interpreted PTX. No physical target was used."
+      "scope": "Calls per CPU model across all entries. No physical target was used."
     },
     {
       "accepted": true,
@@ -63,7 +63,7 @@
     {
       "accepted": false,
       "basis": {
-        "receipts/targets.json": "8337332df4911e7a892437e714a48d09d5e243f5d6b5feb31937448f808a33df",
+        "receipts/targets.json": "530fe9437c46109a391dc26b3c5fb0289147f68f010d312f58c9270a4306c08b",
         "spec/manual_EN.md": "37efbfc5380cd43dc3b3057c94d433f97e32032a42d2b3d729758513b9c13e84"
       },
       "cases": 0,
@@ -79,7 +79,8 @@
     "original_digests": {
       "src/kernels.c": "b8628050c5d805b014f989b75a97eb0ed21ed821e1b1bc7dd11dcaceb862404e",
       "src/oracle.c": "a334542eca73b08683340dd8661016e5b9ec9730077208af95b748adae9eb706",
-      "src/test.c": "86ae157c7d0b4955542e69425767693657434e083ac39ec8e5089862160f33a8"
+      "src/test.c": "86ae157c7d0b4955542e69425767693657434e083ac39ec8e5089862160f33a8",
+      "receipts/targets.json": "8337332df4911e7a892437e714a48d09d5e243f5d6b5feb31937448f808a33df"
     }
   }
 }

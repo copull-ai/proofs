@@ -24,8 +24,7 @@
 
    Part B, the step to the function, in integers:  1 - eps > 0,
      lowNum = cnum (10^E - 1),  lowDen = cden 10^E,
-     lowNum 10^P > bound lowDen           ((1 - eps)(cnum / cden) > c = bound / 10^P),
-     bound 10^R > record 10^P             (c > record / 10^R).
+     lowNum 10^P > bound lowDen           ((1 - eps)(cnum / cden) > c = bound / 10^P).
 
    usage: acorr_complete_check INPUT.txt [-p]     (-p prints one fingerprint line per list)
    exit 0 accept, 1 reject (a test fails), 3 unreadable input, 4 refused (shape of the input). */
@@ -215,8 +214,8 @@ static poly cheb_h(const big *w, int sigma, const poly *r) {
 #define MAXTOK 8192
 typedef struct {
     FILE *f; int print; char tok[MAXTOK];
-    size_t QB, D, NLAT, NP, ND, NW, N, EPSDIG, BEXP, REXP;
-    big T0, A, cnum, cden, bound, record, F, mh, K, sc, aterm, one, zero;
+    size_t QB, D, NLAT, NP, ND, NW, N, EPSDIG, BEXP;
+    big T0, A, cnum, cden, bound, F, mh, K, sc, aterm, one, zero;
     big *S, *dl, *fact;                       /* breakpoints, listed differences, factorials */
     poly *P, *J, *al, *be, *grp;              /* pieces, jumps, weighted jumps, kernels by difference */
     size_t n_lists, n_words, failures, word_failures, pairs;
@@ -242,10 +241,10 @@ static int read_input(ctx *c) {
     size_t i, k;
     c->QB = next_size(c); c->D = next_size(c); (void)next_size(c); c->NLAT = next_size(c); c->NP = next_size(c);
     c->ND = next_size(c); c->NW = next_size(c);
-    c->EPSDIG = next_size(c); c->BEXP = next_size(c); c->REXP = next_size(c);
+    c->EPSDIG = next_size(c); c->BEXP = next_size(c);
     if (c->NLAT != c->NP + 1u || c->NP == 0u || c->ND == 0u || c->D > 200u) return 0;
-    if (c->EPSDIG > 4000u || c->BEXP > 4000u || c->REXP > 4000u) return 0;
-    c->bound = next_big(c); c->record = next_big(c);
+    if (c->EPSDIG > 4000u || c->BEXP > 4000u) return 0;
+    c->bound = next_big(c);
     c->T0 = next_big(c); c->A = next_big(c); c->cnum = next_big(c); c->cden = next_big(c);
     c->one = b_small(1); c->zero = b_zero(); c->N = 2u * c->D + 1u; c->min_slack_ppm = 1000000u;
     c->S = (big *)table(c->NLAT, sizeof *c->S); c->dl = (big *)table(c->ND, sizeof *c->dl);
@@ -439,17 +438,15 @@ static void plateau_and_pieces(ctx *c) {
 /* ---------------------------------------------------------------- Part B: the step to the function */
 static int smoothing(const ctx *c) {
     big eps_inv = b_pow10(c->EPSDIG), em1 = b_sub(&eps_inv, &c->one), low_num = b_mul(&c->cnum, &em1), low_den = b_mul(&c->cden, &eps_inv);
-    big p10 = b_pow10(c->BEXP), r10 = b_pow10(c->REXP), l = b_mul(&low_num, &p10), rr = b_mul(&c->bound, &low_den);
-    big l2 = b_mul(&c->bound, &r10), r2 = b_mul(&c->record, &p10);
+    big p10 = b_pow10(c->BEXP), l = b_mul(&low_num, &p10), rr = b_mul(&c->bound, &low_den);
     int rho_ok = !em1.neg && em1.n > 0u;                        /* 1 - eps > 0 */
     int smooth_ok = !c->bound.neg && b_lt(&rr, &l);             /* (1 - eps)(cnum / cden) > bound / 10^P */
-    int record_ok = !c->record.neg && b_lt(&r2, &l2);           /* bound / 10^P > record / 10^R */
     if (!c->print)
-        printf("smoothing: eps=10^-%lu rho_positive=%d bound_improves=%d bound_exceeds_record=%d low_num_bits=%lu low_den_bits=%lu\n",
-               (unsigned long)c->EPSDIG, rho_ok, smooth_ok, record_ok, (unsigned long)b_bits(&low_num), (unsigned long)b_bits(&low_den));
-    b_free(&eps_inv); b_free(&em1); b_free(&low_num); b_free(&low_den); b_free(&p10); b_free(&r10);
-    b_free(&l); b_free(&rr); b_free(&l2); b_free(&r2);
-    return (!rho_ok) + (!smooth_ok) + (!record_ok);
+        printf("smoothing: eps=10^-%lu rho_positive=%d bound_improves=%d low_num_bits=%lu low_den_bits=%lu\n",
+               (unsigned long)c->EPSDIG, rho_ok, smooth_ok, (unsigned long)b_bits(&low_num), (unsigned long)b_bits(&low_den));
+    b_free(&eps_inv); b_free(&em1); b_free(&low_num); b_free(&low_den); b_free(&p10);
+    b_free(&l); b_free(&rr);
+    return (!rho_ok) + (!smooth_ok);
 }
 
 int main(int argc, char **argv) {

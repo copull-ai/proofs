@@ -1,0 +1,11 @@
+dec_own reference/epfl/dec.blif reference/dec258.blif 258 2
+ctrl reference/epfl/ctrl.blif reference/upper/ctrl.blif 25 2
+adder_s reference/epfl/adder.blif reference/upper/adder_s.blif 129 126
+adder_d reference/epfl/adder.blif reference/upper/adder_d.blif 418 4
+dec_d reference/epfl/dec.blif reference/dec260.blif 260 2
+int2float reference/epfl/int2float.blif reference/upper/int2float.blif 23 2
+cavlc reference/epfl/cavlc.blif reference/upper/cavlc.blif 47 2
+i2c reference/epfl/i2c.blif reference/upper/i2c.blif 210 2
+router reference/epfl/router.blif reference/upper/router.blif 25 3
+cavlc_size reference/epfl/cavlc.blif circuits/cavlc_size_2027.blif 42 5
+ripple reference/epfl/adder.blif formal/lower/adder_ripple.blif 256 128

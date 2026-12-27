@@ -73,15 +73,6 @@
           "stack": 0,
           "steps": 9,
           "summary_sha256": "1364609a21c49f0adbc359f9910632f80cee01dda91fff1c319e7f4f8f3644a1"
-        },
-        "SM75": {
-          "cycles": null,
-          "elf_sha256": "099b56044f206509d6ee19cf9adc456729dd9dd0378e9d1feda1ec47f1907c6b",
-          "output_sha256": "116d3a4b4782f749ca4d9eac712fb174d99f14394903b3e6b519ef7a451d1816",
-          "rom": 3240,
-          "stack": 0,
-          "steps": 22,
-          "summary_sha256": "3ee9bbf0dcf0dd43687e3ce99c0989931e4f7cf3bd90b5937b7babbf864ae914"
         }
       },
       "high": 0,
@@ -152,15 +143,6 @@
           "stack": 0,
           "steps": 6,
           "summary_sha256": "02e15c178af63b7208758f7dee55b0ac45fc4034cb3d7d7b43f9a27b0ba97e16"
-        },
-        "SM75": {
-          "cycles": null,
-          "elf_sha256": "f01f4648358fb13549f2073bad5447d1e1f46434b935519ad123cfeb7e557fb4",
-          "output_sha256": "f7c0c3898c59400f3f245e6858a37c75b2bd80e04bb2b2fb228f41cc9a279762",
-          "rom": 3112,
-          "stack": 0,
-          "steps": 20,
-          "summary_sha256": "0b0e94d3b439c0075fbf0d23adebf0f8a3687006bd391ee455b5cd44fbf4d5dc"
         }
       },
       "high": 0,
@@ -231,15 +213,6 @@
           "stack": 0,
           "steps": 8,
           "summary_sha256": "2a4e307c9f70657e39951b8d3004e5aaed659b18b707aca5aaf5e5dcba04d039"
-        },
-        "SM75": {
-          "cycles": null,
-          "elf_sha256": "428b33f7c953e8d33fc650fb23ec82668a16946396c4972eb230de72e7146e32",
-          "output_sha256": "d2216818ef7e1ba9c9863e281be7920522e5211acae6c93743974e8158ba0fcd",
-          "rom": 3240,
-          "stack": 0,
-          "steps": 21,
-          "summary_sha256": "0cb3420162721646b2323104121764d83c90caf8ac3b19357c81094e70789772"
         }
       },
       "high": 0,
@@ -254,8 +227,7 @@
     "AVR8": "Compiled function size. Step and cycle counts include the entry jump.",
     "M0": "Function size, executable model and QEMU.",
     "M4": "Function size, executable model and QEMU.",
-    "RV32IM": "Function size, executable model and QEMU.",
-    "SM75": "Whole cubin size, assembler stack and interpreted PTX steps."
+    "RV32IM": "Function size, executable model and QEMU."
   },
   "peak": {
     "avr8": {
@@ -285,13 +257,6 @@
       "samples": 96,
       "stack": 0,
       "steps": 9
-    },
-    "sm75": {
-      "cycles": null,
-      "rom": 3240,
-      "samples": 96,
-      "stack": 0,
-      "steps": 22
     }
   },
   "ports": {

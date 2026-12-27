@@ -13,7 +13,7 @@
  *      primitives such as lean_uint64_add; everything up to the first line beginning
  *      with "#pragma GCC diagnostic push"), which this tool does not examine, and
  *   2. forward declarations and function definitions whose first token is a linkage
- *      macro TRISM_Q_<symbol>.
+ *      macro COPULL_Q_<symbol>.
  * For every such definition this tool requires that the text obtained by replacing
  * the linkage macro with LEAN_EXPORT occurs, line for line from the signature to the
  * closing brace, in one of the given `lean -c` outputs. After the prolog nothing but
@@ -39,7 +39,7 @@
 #define SLICE_MARK "/* Lean 4.36.0 Unmodified Scalar Slice (lean -c verbatim function bodies) */"
 #define SLICE_PUSH "#pragma GCC diagnostic push"
 #define SLICE_POP "#pragma GCC diagnostic pop"
-#define LINK_PREFIX "TRISM_Q_"
+#define LINK_PREFIX "COPULL_Q_"
 #define GEN_PREFIX "LEAN_EXPORT "
 #define MAX_GENERATED 8u
 
@@ -274,17 +274,17 @@ static int self_test(void) {
         "LEAN_EXPORT uint64_t l_g(uint64_t x){\n{\nreturn l_f(x);\n}\n}\n";
     static const char HEAD[] =
         SLICE_MARK "\n#define SHIM 1\n" SLICE_PUSH "\n"
-        "TRISM_Q_l_f uint64_t l_f(uint64_t x);\n";
+        "COPULL_Q_l_f uint64_t l_f(uint64_t x);\n";
     static const char GOOD[] =
-        "TRISM_Q_l_f uint64_t l_f(uint64_t x){\n_start:\n{\nreturn x;\n}\n}\n"
-        "TRISM_Q_l_g uint64_t l_g(uint64_t x){\n{\nreturn l_f(x);\n}\n}\n" SLICE_POP "\n";
+        "COPULL_Q_l_f uint64_t l_f(uint64_t x){\n_start:\n{\nreturn x;\n}\n}\n"
+        "COPULL_Q_l_g uint64_t l_g(uint64_t x){\n{\nreturn l_f(x);\n}\n}\n" SLICE_POP "\n";
     static const char EDITED[] =
-        "TRISM_Q_l_f uint64_t l_f(uint64_t x){\n_start:\n{\nreturn x + 1;\n}\n}\n" SLICE_POP "\n";
+        "COPULL_Q_l_f uint64_t l_f(uint64_t x){\n_start:\n{\nreturn x + 1;\n}\n}\n" SLICE_POP "\n";
     static const char EXTRA[] =
-        "TRISM_Q_l_f uint64_t l_f(uint64_t x){\n_start:\n{\nreturn x;\n}\n}\n"
+        "COPULL_Q_l_f uint64_t l_f(uint64_t x){\n_start:\n{\nreturn x;\n}\n}\n"
         "static uint64_t extra(void) { return 0; }\n" SLICE_POP "\n";
     static const char OPEN[] =
-        "TRISM_Q_l_f uint64_t l_f(uint64_t x){\n_start:\n{\nreturn x;\n}\n" SLICE_POP "\n";
+        "COPULL_Q_l_f uint64_t l_f(uint64_t x){\n_start:\n{\nreturn x;\n}\n" SLICE_POP "\n";
     int ok = 1;
     fputs("self-test: the three rejected cases print their diagnostics on stderr\n", stdout);
     ok = ok && self_test_join(HEAD, GOOD, GEN, 2u, 0u);

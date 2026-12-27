@@ -6,7 +6,6 @@
     "equivalence",
     "footprint",
     "physical-latency",
-    "ptx",
     "rtl-control",
     "rust-links",
     "rust-o0-atomic",

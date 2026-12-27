@@ -30,7 +30,7 @@ Die vier Eingaben und das Ergebnis sind vorzeichenlose 32-Bit-Zahlen. Übergeben
 
 - Unterhalb des Ziels steigt der Wert bei Freigabe um eins. Oberhalb sinkt er bei Freigabe um eins. Sonst bleibt er gleich.
 - Das Ergebnis liegt zwischen dem bisherigen Wert und dem Ziel. Bei festem Ziel und beiden Freigaben entspricht die Zahl der Aufrufe bis zum ersten Erreichen genau dem Betrag der Differenz. Eine Sperre kann das Erreichen beliebig verzögern.
-- Anfangswert und Takt kommen von außen. Die Funktion speichert intern keinen Zustand. Bei zwei Sperren bleibt der bisherige Wert ablesbar. Alle 2³² Zustände sind unterscheidbar. Es gibt keine reservierten Werte. Die Vorgeschichte ist im Allgemeinen nicht rekonstruierbar.
+- Anfangswert und Reihenfolge der Aufrufe kommen von außen. Sind beide Richtungen gesperrt, bleibt der Wert unverändert.
 - Für Werte von −2³¹ bis 2³¹−1 addieren Sie vor dem Aufruf 2³¹ und ziehen danach 2³¹ ab. Rechnen Sie dabei vorzeichenbehaftet mit 64 Bit. Die Freigaben bleiben vorzeichenlos. Das reine C99-Referenzorakel (`src/oracle.c`) prüft die ganzzahlige Intervallprojektion direkt.
 
 Die strikten Vergleiche halten das ausgewählte Ergebnis im Bereich. Die Rust-Operationen mit Überlaufsemantik verwenden nur 0 oder 1 als Schritt. In Verilog können verworfene Zwischenwerte an den Grenzen abgeschnitten werden. Der Ausgang bleibt exakt. Die Berechnung benötigt keine Division.
@@ -48,6 +48,12 @@ Die strikten Vergleiche halten das ausgewählte Ergebnis im Bereich. Die Rust-Op
 
 ## Prüfen
 
-Führen Sie im Paketverzeichnis mit einem ISO-C99-Compiler (kein Python erforderlich) `./verify.sh` aus, um den Dateibestand zu prüfen und alle 85.592 Fälle mit der ganzzahligen Intervallprojektion (`src/oracle.c`) zu vergleichen. Lassen Sie das Paket unverändert. Für den direkten C99-Prüflauf mit ASan und UBSan starten Sie `cc -std=c99 -D_XOPEN_SOURCE=700 -O2 -Wall -Wextra -Werror src/test.c -o /tmp/ramp_test && /tmp/ramp_test --sanitize`.
+Führen Sie `./verify.sh` im Paketverzeichnis auf einem POSIX-System mit `cc` aus. Das Skript prüft den Dateibestand und vergleicht 85.592 C99-Zeilen mit der ganzzahligen Intervallprojektion aus `src/oracle.c`. Für ASan und UBSan verwenden Sie folgende Befehle.
 
-Die Prüfungen betreffen Quellverhalten, Übersetzungen und ausgewiesene Modelle. Der Simulink-Betrieb, reale Geräte, Taktschwankungen und das Verhalten einer Anlage sind ungeprüft. Verzweigungen können von Eingaben abhängen. Eine feste Laufzeit ist nicht garantiert.
+```sh
+build=$(mktemp -d) && \
+  cc -std=c99 -D_XOPEN_SOURCE=700 -O2 -Wall -Wextra -Werror src/test.c src/oracle.c \
+    -o "$build/ramp_test" && COPULL_EDITION_ROOT="$(pwd -P)" "$build/ramp_test" --sanitize
+```
+
+Beim früheren SPS-Test wurde der von MatIEC erzeugte C-Code ausgeführt. Der C99-Baustein erhält an einem Eingang vier Wörter und liefert ein Wort. Die dokumentierten Tests verwendeten simulierte Rückrufe. Simulink, reale Geräte, Taktschwankungen und Anlagenverhalten sind ungeprüft. Die Laufzeit kann von den Eingaben abhängen.

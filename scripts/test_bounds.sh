@@ -1,0 +1,68 @@
+#!/usr/bin/env bash
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Natsuki Yamaguchi (Copull) | https://copull.ai
+# https://github.com/copull-ai/proofs
+set -euo pipefail
+export LC_ALL=C
+umask 077
+cd "$(dirname "$0")/.."
+work=$(mktemp -d "${TMPDIR:-/tmp}/proofs-bounds.XXXXXXXX")
+trap 'rm -rf -- "$work"' EXIT
+base=(-std=c99 -pedantic-errors -Wall -Wextra -Werror -Wconversion -Wsign-conversion)
+src=certificates/class-group
+input=$src/witness.txt
+test "$(wc -l < "$input")" -eq 1
+grep -Fq -- "$(cat "$input")" "$src/proof/ClassGroupRank11Rank3.lean"
+expect_rejection() {
+    local case_name=$1 reason=$2
+    cat > "$work/invalid"
+    if "$work/verify" "$work/invalid" > "$work/bad"; then
+        echo "Unexpected acceptance of $case_name" >&2
+        exit 1
+    else
+        test "$?" -eq 1
+    fi
+    grep -Fq CLASS_GROUP_RANK_FAIL "$work/bad"
+    grep -Fq -- "$reason" "$work/bad"
+}
+for mode in regular ubsan; do
+    flags=(-O2)
+    if [[ $mode == ubsan ]]; then
+        flags=(-O1 -g -fsanitize=undefined -fno-sanitize-recover=all)
+    fi
+    for target in degree-sensitivity/degree_sensitivity_cert lieb-oxford/lieb_oxford_cert \
+                  sum-product/sum_product_energy_check class-group/class_group_rank_check; do
+        cc "${base[@]}" "${flags[@]}" "certificates/$target.c" -o "$work/verify"
+        out=$work/$mode
+        case "$target" in
+            class-group/*)
+                "$work/verify" "$input" > "$out"
+                grep -Fq 'CLASS_GROUP_RANK_OK accepted=1 rejected=0' "$out"
+                sed 's/956811767/956811768/' "$input" | expect_rejection coordinate 'not primitive'
+                sed 's/89451,-54445,104553/9,5,956811767/' "$input" | expect_rejection duplicate 'nontrivial product'
+                sed 's/^11|3|/9|3|/' "$input" | expect_rejection composite 'not an odd prime'
+                sed 's/^11|3|/13|3|/' "$input" | expect_rejection order 'not principal'
+                sed 's/|89451.*//' "$input" | expect_rejection truncated malformed
+                printf '\n' | expect_rejection empty 'accepted=0 rejected=0'
+                ;;
+            degree-sensitivity/*)
+                "$work/verify" > "$out"
+                grep -Fq '52 checks, 0 unexpected' "$out"
+                test "$(grep -c rejected "$out")" -eq 29 ;;
+            lieb-oxford/*)
+                "$work/verify" > "$out"
+                grep -Fq '28 checks, 0 unexpected' "$out"
+                test "$(grep -c rejected "$out")" -eq 17 ;;
+            sum-product/*)
+                "$work/verify" > "$out"
+                grep -Fq 'RESULT PASS (failures: 0)' "$out" ;;
+        esac
+        if [[ $mode == regular ]]; then
+            cp "$out" "$work/${target##*/}"
+        else
+            cmp "$work/${target##*/}" "$out"
+        fi
+        printf '%s  %s  ' "$target" "$mode"
+        tail -n 1 "$out"
+    done
+done

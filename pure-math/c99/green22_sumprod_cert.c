@@ -63,42 +63,42 @@ static int certify_n0_one(void) {
 #pragma GCC diagnostic ignored "-Wunused-label"
 #pragma GCC diagnostic ignored "-Wunused-but-set-variable"
 #endif
-#ifdef TRISM_SCALAR_INLINE_THRESHOLD
-#define TRISM_LOCAL_THRESHOLD TRISM_SCALAR_INLINE_THRESHOLD
+#ifdef COPULL_SCALAR_INLINE_THRESHOLD
+#define COPULL_LOCAL_THRESHOLD COPULL_SCALAR_INLINE_THRESHOLD
 #else
-#define TRISM_LOCAL_THRESHOLD 64
+#define COPULL_LOCAL_THRESHOLD 64
 #endif
-#if 95 > TRISM_LOCAL_THRESHOLD
-#define TRISM_Q_l_Crystal_Green22_pow2__64 TRISM_SCALAR_EXPORT_LARGE
+#if 95 > COPULL_LOCAL_THRESHOLD
+#define COPULL_Q_l_Crystal_Green22_pow2__64 COPULL_SCALAR_EXPORT_LARGE
 #else
-#define TRISM_Q_l_Crystal_Green22_pow2__64 TRISM_SCALAR_EXPORT_INLINE
+#define COPULL_Q_l_Crystal_Green22_pow2__64 COPULL_SCALAR_EXPORT_INLINE
 #endif
-TRISM_Q_l_Crystal_Green22_pow2__64 uint64_t l_Crystal_Green22_pow2__64(uint64_t v_k_65_);
-#if 25 > TRISM_LOCAL_THRESHOLD
-#define TRISM_Q_l_Crystal_Green22_u64Bit TRISM_SCALAR_EXPORT_LARGE
+COPULL_Q_l_Crystal_Green22_pow2__64 uint64_t l_Crystal_Green22_pow2__64(uint64_t v_k_65_);
+#if 25 > COPULL_LOCAL_THRESHOLD
+#define COPULL_Q_l_Crystal_Green22_u64Bit COPULL_SCALAR_EXPORT_LARGE
 #else
-#define TRISM_Q_l_Crystal_Green22_u64Bit TRISM_SCALAR_EXPORT_INLINE
+#define COPULL_Q_l_Crystal_Green22_u64Bit COPULL_SCALAR_EXPORT_INLINE
 #endif
-TRISM_Q_l_Crystal_Green22_u64Bit uint64_t l_Crystal_Green22_u64Bit(uint64_t v_w_111_, uint64_t v_idx_112_);
-#if 6 > TRISM_LOCAL_THRESHOLD
-#define TRISM_Q_l_Crystal_Green22_u64Ne TRISM_SCALAR_EXPORT_LARGE
+COPULL_Q_l_Crystal_Green22_u64Bit uint64_t l_Crystal_Green22_u64Bit(uint64_t v_w_111_, uint64_t v_idx_112_);
+#if 6 > COPULL_LOCAL_THRESHOLD
+#define COPULL_Q_l_Crystal_Green22_u64Ne COPULL_SCALAR_EXPORT_LARGE
 #else
-#define TRISM_Q_l_Crystal_Green22_u64Ne TRISM_SCALAR_EXPORT_INLINE
+#define COPULL_Q_l_Crystal_Green22_u64Ne COPULL_SCALAR_EXPORT_INLINE
 #endif
-TRISM_Q_l_Crystal_Green22_u64Ne uint8_t l_Crystal_Green22_u64Ne(uint64_t v_a_130_, uint64_t v_b_131_);
-#if 16 > TRISM_LOCAL_THRESHOLD
-#define TRISM_Q_l_Crystal_Green22_avoidsPair53__64 TRISM_SCALAR_EXPORT_LARGE
+COPULL_Q_l_Crystal_Green22_u64Ne uint8_t l_Crystal_Green22_u64Ne(uint64_t v_a_130_, uint64_t v_b_131_);
+#if 16 > COPULL_LOCAL_THRESHOLD
+#define COPULL_Q_l_Crystal_Green22_avoidsPair53__64 COPULL_SCALAR_EXPORT_LARGE
 #else
-#define TRISM_Q_l_Crystal_Green22_avoidsPair53__64 TRISM_SCALAR_EXPORT_INLINE
+#define COPULL_Q_l_Crystal_Green22_avoidsPair53__64 COPULL_SCALAR_EXPORT_INLINE
 #endif
-TRISM_Q_l_Crystal_Green22_avoidsPair53__64 uint64_t l_Crystal_Green22_avoidsPair53__64(uint64_t v_mask53_140_, uint64_t v_x_141_, uint64_t v_y_142_);
-#if 70 > TRISM_LOCAL_THRESHOLD
-#define TRISM_Q_l_Crystal_Green22_forced54Cycle9__64 TRISM_SCALAR_EXPORT_LARGE
+COPULL_Q_l_Crystal_Green22_avoidsPair53__64 uint64_t l_Crystal_Green22_avoidsPair53__64(uint64_t v_mask53_140_, uint64_t v_x_141_, uint64_t v_y_142_);
+#if 70 > COPULL_LOCAL_THRESHOLD
+#define COPULL_Q_l_Crystal_Green22_forced54Cycle9__64 COPULL_SCALAR_EXPORT_LARGE
 #else
-#define TRISM_Q_l_Crystal_Green22_forced54Cycle9__64 TRISM_SCALAR_EXPORT_INLINE
+#define COPULL_Q_l_Crystal_Green22_forced54Cycle9__64 COPULL_SCALAR_EXPORT_INLINE
 #endif
-TRISM_Q_l_Crystal_Green22_forced54Cycle9__64 uint64_t l_Crystal_Green22_forced54Cycle9__64(uint64_t v_mask64_158_);
-TRISM_Q_l_Crystal_Green22_pow2__64 uint64_t l_Crystal_Green22_pow2__64(uint64_t v_k_65_){
+COPULL_Q_l_Crystal_Green22_forced54Cycle9__64 uint64_t l_Crystal_Green22_forced54Cycle9__64(uint64_t v_mask64_158_);
+COPULL_Q_l_Crystal_Green22_pow2__64 uint64_t l_Crystal_Green22_pow2__64(uint64_t v_k_65_){
 _start:
 {
 uint64_t v___y_67_; uint64_t v___y_68_; uint64_t v___y_73_; uint64_t v___y_74_; uint64_t v___y_80_; uint64_t v___y_81_; uint64_t v___y_87_; uint64_t v___y_88_; uint64_t v___y_94_; uint64_t v___y_95_; uint64_t v___x_100_; uint8_t v___x_101_; uint64_t v___y_103_; 
@@ -237,7 +237,7 @@ goto v___jp_93_;
 }
 }
 }
-TRISM_Q_l_Crystal_Green22_u64Bit uint64_t l_Crystal_Green22_u64Bit(uint64_t v_w_111_, uint64_t v_idx_112_){
+COPULL_Q_l_Crystal_Green22_u64Bit uint64_t l_Crystal_Green22_u64Bit(uint64_t v_w_111_, uint64_t v_idx_112_){
 _start:
 {
 uint64_t v___x_113_; uint8_t v___x_114_; 
@@ -273,7 +273,7 @@ return v___x_123_;
 }
 }
 }
-TRISM_Q_l_Crystal_Green22_u64Ne uint8_t l_Crystal_Green22_u64Ne(uint64_t v_a_130_, uint64_t v_b_131_){
+COPULL_Q_l_Crystal_Green22_u64Ne uint8_t l_Crystal_Green22_u64Ne(uint64_t v_a_130_, uint64_t v_b_131_){
 _start:
 {
 uint8_t v___x_132_; 
@@ -290,7 +290,7 @@ return v___x_132_;
 }
 }
 }
-TRISM_Q_l_Crystal_Green22_avoidsPair53__64 uint64_t l_Crystal_Green22_avoidsPair53__64(uint64_t v_mask53_140_, uint64_t v_x_141_, uint64_t v_y_142_){
+COPULL_Q_l_Crystal_Green22_avoidsPair53__64 uint64_t l_Crystal_Green22_avoidsPair53__64(uint64_t v_mask53_140_, uint64_t v_x_141_, uint64_t v_y_142_){
 _start:
 {
 uint64_t v___x_143_; uint64_t v_cs_144_; uint64_t v___x_145_; uint64_t v_cp_146_; uint8_t v___x_147_; 
@@ -313,7 +313,7 @@ return v___x_149_;
 }
 }
 }
-TRISM_Q_l_Crystal_Green22_forced54Cycle9__64 uint64_t l_Crystal_Green22_forced54Cycle9__64(uint64_t v_mask64_158_){
+COPULL_Q_l_Crystal_Green22_forced54Cycle9__64 uint64_t l_Crystal_Green22_forced54Cycle9__64(uint64_t v_mask64_158_){
 _start:
 {
 uint64_t v___x_159_; uint64_t v___x_160_; uint64_t v___x_161_; uint64_t v___x_162_; uint8_t v___x_163_; 
@@ -422,12 +422,12 @@ return v___x_162_;
 }
 }
 }
-#undef TRISM_Q_l_Crystal_Green22_pow2__64
-#undef TRISM_Q_l_Crystal_Green22_u64Bit
-#undef TRISM_Q_l_Crystal_Green22_u64Ne
-#undef TRISM_Q_l_Crystal_Green22_avoidsPair53__64
-#undef TRISM_Q_l_Crystal_Green22_forced54Cycle9__64
-#undef TRISM_LOCAL_THRESHOLD
+#undef COPULL_Q_l_Crystal_Green22_pow2__64
+#undef COPULL_Q_l_Crystal_Green22_u64Bit
+#undef COPULL_Q_l_Crystal_Green22_u64Ne
+#undef COPULL_Q_l_Crystal_Green22_avoidsPair53__64
+#undef COPULL_Q_l_Crystal_Green22_forced54Cycle9__64
+#undef COPULL_LOCAL_THRESHOLD
 #if defined(__GNUC__)
 #pragma GCC diagnostic pop
 #endif
@@ -449,42 +449,42 @@ return v___x_162_;
 #pragma GCC diagnostic ignored "-Wunused-label"
 #pragma GCC diagnostic ignored "-Wunused-but-set-variable"
 #endif
-#ifdef TRISM_SCALAR_INLINE_THRESHOLD
-#define TRISM_LOCAL_THRESHOLD TRISM_SCALAR_INLINE_THRESHOLD
+#ifdef COPULL_SCALAR_INLINE_THRESHOLD
+#define COPULL_LOCAL_THRESHOLD COPULL_SCALAR_INLINE_THRESHOLD
 #else
-#define TRISM_LOCAL_THRESHOLD 64
+#define COPULL_LOCAL_THRESHOLD 64
 #endif
-#if 95 > TRISM_LOCAL_THRESHOLD
-#define TRISM_Q_l_Crystal_Green22_ThreeColours_pow2__64 TRISM_SCALAR_EXPORT_LARGE
+#if 95 > COPULL_LOCAL_THRESHOLD
+#define COPULL_Q_l_Crystal_Green22_ThreeColours_pow2__64 COPULL_SCALAR_EXPORT_LARGE
 #else
-#define TRISM_Q_l_Crystal_Green22_ThreeColours_pow2__64 TRISM_SCALAR_EXPORT_INLINE
+#define COPULL_Q_l_Crystal_Green22_ThreeColours_pow2__64 COPULL_SCALAR_EXPORT_INLINE
 #endif
-TRISM_Q_l_Crystal_Green22_ThreeColours_pow2__64 uint64_t l_Crystal_Green22_ThreeColours_pow2__64(uint64_t v_k_83_);
-#if 25 > TRISM_LOCAL_THRESHOLD
-#define TRISM_Q_l_Crystal_Green22_ThreeColours_u64Bit TRISM_SCALAR_EXPORT_LARGE
+COPULL_Q_l_Crystal_Green22_ThreeColours_pow2__64 uint64_t l_Crystal_Green22_ThreeColours_pow2__64(uint64_t v_k_83_);
+#if 25 > COPULL_LOCAL_THRESHOLD
+#define COPULL_Q_l_Crystal_Green22_ThreeColours_u64Bit COPULL_SCALAR_EXPORT_LARGE
 #else
-#define TRISM_Q_l_Crystal_Green22_ThreeColours_u64Bit TRISM_SCALAR_EXPORT_INLINE
+#define COPULL_Q_l_Crystal_Green22_ThreeColours_u64Bit COPULL_SCALAR_EXPORT_INLINE
 #endif
-TRISM_Q_l_Crystal_Green22_ThreeColours_u64Bit uint64_t l_Crystal_Green22_ThreeColours_u64Bit(uint64_t v_w_129_, uint64_t v_idx_130_);
-#if 20 > TRISM_LOCAL_THRESHOLD
-#define TRISM_Q_l_Crystal_Green22_ThreeColours_decodeBase4Mod3__64 TRISM_SCALAR_EXPORT_LARGE
+COPULL_Q_l_Crystal_Green22_ThreeColours_u64Bit uint64_t l_Crystal_Green22_ThreeColours_u64Bit(uint64_t v_w_129_, uint64_t v_idx_130_);
+#if 20 > COPULL_LOCAL_THRESHOLD
+#define COPULL_Q_l_Crystal_Green22_ThreeColours_decodeBase4Mod3__64 COPULL_SCALAR_EXPORT_LARGE
 #else
-#define TRISM_Q_l_Crystal_Green22_ThreeColours_decodeBase4Mod3__64 TRISM_SCALAR_EXPORT_INLINE
+#define COPULL_Q_l_Crystal_Green22_ThreeColours_decodeBase4Mod3__64 COPULL_SCALAR_EXPORT_INLINE
 #endif
-TRISM_Q_l_Crystal_Green22_ThreeColours_decodeBase4Mod3__64 uint64_t l_Crystal_Green22_ThreeColours_decodeBase4Mod3__64(uint64_t v_limbVal_148_, uint64_t v_shiftBits_149_);
-#if 136 > TRISM_LOCAL_THRESHOLD
-#define TRISM_Q_l_Crystal_Green22_ThreeColours_colour773__64 TRISM_SCALAR_EXPORT_LARGE
+COPULL_Q_l_Crystal_Green22_ThreeColours_decodeBase4Mod3__64 uint64_t l_Crystal_Green22_ThreeColours_decodeBase4Mod3__64(uint64_t v_limbVal_148_, uint64_t v_shiftBits_149_);
+#if 136 > COPULL_LOCAL_THRESHOLD
+#define COPULL_Q_l_Crystal_Green22_ThreeColours_colour773__64 COPULL_SCALAR_EXPORT_LARGE
 #else
-#define TRISM_Q_l_Crystal_Green22_ThreeColours_colour773__64 TRISM_SCALAR_EXPORT_INLINE
+#define COPULL_Q_l_Crystal_Green22_ThreeColours_colour773__64 COPULL_SCALAR_EXPORT_INLINE
 #endif
-TRISM_Q_l_Crystal_Green22_ThreeColours_colour773__64 uint64_t l_Crystal_Green22_ThreeColours_colour773__64(uint64_t v_i_165_);
-#if 21 > TRISM_LOCAL_THRESHOLD
-#define TRISM_Q_l_Crystal_Green22_ThreeColours_avoidsPair773__64 TRISM_SCALAR_EXPORT_LARGE
+COPULL_Q_l_Crystal_Green22_ThreeColours_colour773__64 uint64_t l_Crystal_Green22_ThreeColours_colour773__64(uint64_t v_i_165_);
+#if 21 > COPULL_LOCAL_THRESHOLD
+#define COPULL_Q_l_Crystal_Green22_ThreeColours_avoidsPair773__64 COPULL_SCALAR_EXPORT_LARGE
 #else
-#define TRISM_Q_l_Crystal_Green22_ThreeColours_avoidsPair773__64 TRISM_SCALAR_EXPORT_INLINE
+#define COPULL_Q_l_Crystal_Green22_ThreeColours_avoidsPair773__64 COPULL_SCALAR_EXPORT_INLINE
 #endif
-TRISM_Q_l_Crystal_Green22_ThreeColours_avoidsPair773__64 uint64_t l_Crystal_Green22_ThreeColours_avoidsPair773__64(uint64_t v_x_233_, uint64_t v_y_234_);
-TRISM_Q_l_Crystal_Green22_ThreeColours_pow2__64 uint64_t l_Crystal_Green22_ThreeColours_pow2__64(uint64_t v_k_83_){
+COPULL_Q_l_Crystal_Green22_ThreeColours_avoidsPair773__64 uint64_t l_Crystal_Green22_ThreeColours_avoidsPair773__64(uint64_t v_x_233_, uint64_t v_y_234_);
+COPULL_Q_l_Crystal_Green22_ThreeColours_pow2__64 uint64_t l_Crystal_Green22_ThreeColours_pow2__64(uint64_t v_k_83_){
 _start:
 {
 uint64_t v___y_85_; uint64_t v___y_86_; uint64_t v___y_91_; uint64_t v___y_92_; uint64_t v___y_98_; uint64_t v___y_99_; uint64_t v___y_105_; uint64_t v___y_106_; uint64_t v___y_112_; uint64_t v___y_113_; uint64_t v___x_118_; uint8_t v___x_119_; uint64_t v___y_121_; 
@@ -623,7 +623,7 @@ goto v___jp_111_;
 }
 }
 }
-TRISM_Q_l_Crystal_Green22_ThreeColours_u64Bit uint64_t l_Crystal_Green22_ThreeColours_u64Bit(uint64_t v_w_129_, uint64_t v_idx_130_){
+COPULL_Q_l_Crystal_Green22_ThreeColours_u64Bit uint64_t l_Crystal_Green22_ThreeColours_u64Bit(uint64_t v_w_129_, uint64_t v_idx_130_){
 _start:
 {
 uint64_t v___x_131_; uint8_t v___x_132_; 
@@ -659,7 +659,7 @@ return v___x_141_;
 }
 }
 }
-TRISM_Q_l_Crystal_Green22_ThreeColours_decodeBase4Mod3__64 uint64_t l_Crystal_Green22_ThreeColours_decodeBase4Mod3__64(uint64_t v_limbVal_148_, uint64_t v_shiftBits_149_){
+COPULL_Q_l_Crystal_Green22_ThreeColours_decodeBase4Mod3__64 uint64_t l_Crystal_Green22_ThreeColours_decodeBase4Mod3__64(uint64_t v_limbVal_148_, uint64_t v_shiftBits_149_){
 _start:
 {
 uint64_t v___x_150_; uint64_t v___x_151_; uint64_t v___x_152_; uint64_t v___x_153_; uint64_t v___x_154_; uint64_t v_d_155_; uint64_t v___x_156_; uint8_t v___x_157_; 
@@ -683,7 +683,7 @@ return v_d_155_;
 }
 }
 }
-TRISM_Q_l_Crystal_Green22_ThreeColours_colour773__64 uint64_t l_Crystal_Green22_ThreeColours_colour773__64(uint64_t v_i_165_){
+COPULL_Q_l_Crystal_Green22_ThreeColours_colour773__64 uint64_t l_Crystal_Green22_ThreeColours_colour773__64(uint64_t v_i_165_){
 _start:
 {
 uint64_t v___x_166_; uint8_t v___x_167_; 
@@ -834,7 +834,7 @@ return v___x_228_;
 }
 }
 }
-TRISM_Q_l_Crystal_Green22_ThreeColours_avoidsPair773__64 uint64_t l_Crystal_Green22_ThreeColours_avoidsPair773__64(uint64_t v_x_233_, uint64_t v_y_234_){
+COPULL_Q_l_Crystal_Green22_ThreeColours_avoidsPair773__64 uint64_t l_Crystal_Green22_ThreeColours_avoidsPair773__64(uint64_t v_x_233_, uint64_t v_y_234_){
 _start:
 {
 uint64_t v___x_235_; uint64_t v_cs_236_; uint64_t v___x_237_; uint64_t v_cp_238_; uint8_t v___x_239_; 
@@ -868,12 +868,12 @@ return v___x_243_;
 }
 }
 }
-#undef TRISM_Q_l_Crystal_Green22_ThreeColours_pow2__64
-#undef TRISM_Q_l_Crystal_Green22_ThreeColours_u64Bit
-#undef TRISM_Q_l_Crystal_Green22_ThreeColours_decodeBase4Mod3__64
-#undef TRISM_Q_l_Crystal_Green22_ThreeColours_colour773__64
-#undef TRISM_Q_l_Crystal_Green22_ThreeColours_avoidsPair773__64
-#undef TRISM_LOCAL_THRESHOLD
+#undef COPULL_Q_l_Crystal_Green22_ThreeColours_pow2__64
+#undef COPULL_Q_l_Crystal_Green22_ThreeColours_u64Bit
+#undef COPULL_Q_l_Crystal_Green22_ThreeColours_decodeBase4Mod3__64
+#undef COPULL_Q_l_Crystal_Green22_ThreeColours_colour773__64
+#undef COPULL_Q_l_Crystal_Green22_ThreeColours_avoidsPair773__64
+#undef COPULL_LOCAL_THRESHOLD
 #if defined(__GNUC__)
 #pragma GCC diagnostic pop
 #endif

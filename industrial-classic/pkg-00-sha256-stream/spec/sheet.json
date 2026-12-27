@@ -4,7 +4,6 @@
     "m0-digest",
     "m4-digest",
     "rv32im-digest",
-    "sm75-digest",
     "cycle-pairs",
     "known-bytes",
     "counter",

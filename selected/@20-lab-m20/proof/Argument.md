@@ -1,6 +1,6 @@
 # Ceiling at a ratio of 128 to 225
 
-Divide 128x into 225q+r with 0≤r<225 in the natural numbers. The smallest covering count is q at r=0 and q+1 otherwise. Adding 224 before taking the integer quotient realizes precisely those cases. The intermediate reference product is evaluated in arbitrary precision.
+Divide 128x into 225q+r with 0≤r<225 in the natural numbers. The smallest covering count is q at r=0 and q+1 otherwise. Adding 224 before taking the integer quotient realizes precisely those cases. The C99 reference stores the exact product in two 64-bit words and performs integer division on that value.
 
 ## Checkpoints
 

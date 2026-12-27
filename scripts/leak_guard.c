@@ -61,6 +61,9 @@ static const SplitRule GENERIC_RULES[] = {
     { "xox", "p-", "slack_user_token" },
     { "ssh-ed25519 ", "aaaa", "ssh_ed25519_key" },
     { "ssh-rsa ", "aaaa", "ssh_rsa_key" },
+    { "sm", "75", "nonpublic_target" },
+    { "sm_", "75", "nonpublic_target" },
+    { "cu", "bin", "nonpublic_object" },
 };
 
 static void record_incident(GuardCtx *ctx, const char *path, const char *screen, const char *detail) {
@@ -310,8 +313,6 @@ static int has_suffix_ci(const char *s, const char *suf) {
     return ends_with_ci(s, strlen(s), suf);
 }
 
-static const char replay[] = "certificates/autocorrelation/verify_1c_bernstein_and_smoothing.py";
-
 static void check_filename_policy(GuardCtx *ctx, const char *rel, const char *base, int depth, int is_dir) {
     if (base[0] == '.') {
         int allowed = 0;
@@ -322,7 +323,7 @@ static void check_filename_policy(GuardCtx *ctx, const char *rel, const char *ba
         if (!allowed) record_incident(ctx, rel, "policy", "disallowed hidden dotfile or dotdir");
     }
     if (!is_dir) {
-        if ((has_suffix_ci(base, ".py") && strcmp(rel, replay) != 0) ||
+        if (has_suffix_ci(base, ".py") ||
              has_suffix_ci(base, ".pyc") || has_suffix_ci(base, ".pyo")) {
             record_incident(ctx, rel, "policy", "unexpected Python source or bytecode");
         }
@@ -467,24 +468,36 @@ static int run_self_test(void) {
     if (tctx.incidents == 0u) { fprintf(stderr, "SELF-TEST FAIL: unexpected email\n"); return 0; }
     passed++;
 
-    /* The replay script is allowed at one exact path. Its contents are
-       scanned like any other file. No bytecode or copies elsewhere. */
-    memset(&tctx, 0, sizeof(tctx)); tctx.silent = 1;
-    check_filename_policy(&tctx, replay, strrchr(replay, '/') + 1, 2, 0);
-    if (tctx.incidents != 0u) { fprintf(stderr, "SELF-TEST FAIL: replay script\n"); return 0; }
-    check_filename_policy(&tctx, strrchr(replay, '/') + 1, strrchr(replay, '/') + 1, 0, 0);
-    if (tctx.incidents == 0u) { fprintf(stderr, "SELF-TEST FAIL: replay location\n"); return 0; }
-    passed++;
-    memset(&tctx, 0, sizeof(tctx)); tctx.silent = 1;
-    snprintf(buf, sizeof(buf), "%sc", replay);
-    check_filename_policy(&tctx, buf, strrchr(buf, '/') + 1, 2, 0);
-    if (tctx.incidents == 0u) { fprintf(stderr, "SELF-TEST FAIL: bytecode\n"); return 0; }
-    passed++;
-    memset(&tctx, 0, sizeof(tctx)); tctx.silent = 1;
-    snprintf(buf, sizeof(buf), "%so", replay);
-    check_filename_policy(&tctx, buf, strrchr(buf, '/') + 1, 2, 0);
-    if (tctx.incidents == 0u) { fprintf(stderr, "SELF-TEST FAIL: optimized bytecode\n"); return 0; }
-    passed++;
+    /* The same restriction applies to nested packages and bytecode. */
+    {
+        const char *names[] = {"check.PY", "sample.pyc", "sample.pyo"};
+        size_t test;
+        for (test = 0; test < sizeof names / sizeof names[0]; ++test) {
+            memset(&tctx, 0, sizeof(tctx)); tctx.silent = 1;
+            snprintf(buf, sizeof(buf), "certificates/example/%s", names[test]);
+            check_filename_policy(&tctx, buf, names[test], 2, 0);
+            if (tctx.incidents == 0u) { fprintf(stderr, "SELF-TEST FAIL: nested script\n"); return 0; }
+            passed++;
+        }
+    }
+
+    /* A device name or device object is disallowed in both paths and content. */
+    {
+        const char *const prefix[] = { "Sm", "sM_", "CU" };
+        const char *const suffix[] = { "75", "75", "bIn" };
+        size_t test;
+        for (test = 0u; test < sizeof prefix / sizeof prefix[0]; ++test) {
+            memset(&tctx, 0, sizeof(tctx)); tctx.silent = 1;
+            snprintf(buf, sizeof(buf), "check-%s%s.txt", prefix[test], suffix[test]);
+            scan_buffer(&tctx, "selftest/target.txt", (const uint8_t *)buf, strlen(buf));
+            if (tctx.incidents != 1u) { fprintf(stderr, "SELF-TEST FAIL: target text\n"); return 0; }
+            passed++;
+            memset(&tctx, 0, sizeof(tctx)); tctx.silent = 1;
+            check_filename_policy(&tctx, buf, buf, 0, 0);
+            if (tctx.incidents != 1u) { fprintf(stderr, "SELF-TEST FAIL: target name\n"); return 0; }
+            passed++;
+        }
+    }
 
     /* Positive control (clean public text must report 0 incidents) */
     memset(&tctx, 0, sizeof(tctx)); tctx.silent = 1;
@@ -492,7 +505,7 @@ static int run_self_test(void) {
     scan_buffer(&tctx, "selftest/clean.md", (const uint8_t *)buf, strlen(buf));
     if (tctx.incidents != 0u) { fprintf(stderr, "SELF-TEST FAIL: clean control flagged\n"); return 0; }
 
-    printf("leak_guard self-test: PASS (%d/9 synthetic hazards blocked, clean controls accepted)\n", passed);
+    printf("leak_guard self-test: PASS (%d/15 synthetic hazards blocked, clean controls accepted)\n", passed);
     return 1;
 }
 

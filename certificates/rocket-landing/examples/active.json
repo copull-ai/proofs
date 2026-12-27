@@ -2,8 +2,7 @@
 "copyright":"Copyright (c) 2026 Natsuki Yamaguchi (Copull)",
 "N":32,"S":1000000,"Z":2400000000,"dt":[5,4],"cases":[
 {"case":"active_throttle","problem":{"r0":[11200000000,0,46400000000],"v0":[-70000000,4000000,-300000000],"z0":0,"z_dry":-600000000,"g0":9810000,"amin":4749600,"amax":11874000,"p_gs":1,"q_gs":1,"p_tilt":966,"q_tilt":1000},
-"solver":0,"gate":0,"report":{"iterations":128,"seed_gate":16,"last_gate":0,"selected":61,"reason":0,"witness":0,"bound":0},
-"packet_valid":true,"packet":{"d":[37414,-2137,999297],"u":[
+"gate":0,"packet_valid":true,"packet":{"d":[37414,-2137,999297],"u":[
 [437379,-98424,11864965],
 [437470,-93623,11855680],
 [437468,-88797,11843886],

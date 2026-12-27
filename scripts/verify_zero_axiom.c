@@ -1283,7 +1283,7 @@ static void check_one_subject_olean(const char *root, const char *edition, const
     memcpy(stem, base, (size_t)(dot - base));
     stem[dot - base] = '\0';
 
-    make_tmp_template(tmp_tpl, sizeof(tmp_tpl), "trism-vza-XXXXXX");
+    make_tmp_template(tmp_tpl, sizeof(tmp_tpl), "copull-vza-XXXXXX");
     work = mkdtemp(tmp_tpl);
     if (!work) stop_msg("mkdtemp failed");
     snprintf(olean_path, sizeof(olean_path), "%s/%s.olean", work, stem);
@@ -1838,7 +1838,7 @@ int main(int argc, char **argv) {
         char *bdir;
         size_t active = 0u, next_idx = 0u;
         int failed = 0;
-        make_tmp_template(batch_tpl, sizeof(batch_tpl), "trism-vzab-XXXXXX");
+        make_tmp_template(batch_tpl, sizeof(batch_tpl), "copull-vzab-XXXXXX");
         bdir = mkdtemp(batch_tpl);
         if (!bdir) stop_msg("mkdtemp failed");
         fflush(stdout);

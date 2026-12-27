@@ -36,18 +36,11 @@
   },
   "operating_limits": {
     "arithmetic": "A rise is selected only below a larger representable target. A fall is selected only above a smaller representable target. Truncation of an unselected RTL candidate cannot affect the two-state result.",
-    "carried_bits": 32,
     "environment": "No actuator, real-time clock, physical safety or plant stability model is assumed.",
     "input_bits_per_word": 32,
     "input_words": 4,
-    "minimum_states": 4294967296,
     "output_bits": 32,
-    "reserved_codes": 0,
-    "reverse": "The prior state and command sequence generally cannot be recovered. With target 1 and both permissions enabled, states 0, 1 and 2 all produce 1.",
-    "signed": "The tested signed adapter uses a bias of 2147483648. The proved state and inputs are unsigned. The Python oracle uses unbounded integers for the projection.",
-    "state": "Arbitrary initial words are permitted. With both directions disabled the next result returns the previous word. Thus every pair of starting words must be distinguishable. Carrying the result is sufficient for all future calls.",
-    "time": "The target and permissions are available at the update. The caller supplies the order of updates. No time register or elapsed-time estimate is used.",
-    "unallocated_codes": 0
+    "signed": "The signed adapter uses a bias of 2147483648. The proved state and inputs are unsigned. The C99 reference checks integer projection."
   },
   "preflight": {
     "constants_with_axioms": 0,

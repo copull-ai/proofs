@@ -57,108 +57,108 @@
 #pragma GCC diagnostic ignored "-Wunused-label"
 #pragma GCC diagnostic ignored "-Wunused-but-set-variable"
 #endif
-#ifdef TRISM_SCALAR_INLINE_THRESHOLD
-#define TRISM_LOCAL_THRESHOLD TRISM_SCALAR_INLINE_THRESHOLD
+#ifdef COPULL_SCALAR_INLINE_THRESHOLD
+#define COPULL_LOCAL_THRESHOLD COPULL_SCALAR_INLINE_THRESHOLD
 #else
-#define TRISM_LOCAL_THRESHOLD 64
+#define COPULL_LOCAL_THRESHOLD 64
 #endif
-#if 31 > TRISM_LOCAL_THRESHOLD
-#define TRISM_Q_l_GrasslF6Mub_tagRad64 TRISM_SCALAR_EXPORT_LARGE
+#if 31 > COPULL_LOCAL_THRESHOLD
+#define COPULL_Q_l_GrasslF6Mub_tagRad64 COPULL_SCALAR_EXPORT_LARGE
 #else
-#define TRISM_Q_l_GrasslF6Mub_tagRad64 TRISM_SCALAR_EXPORT_INLINE
+#define COPULL_Q_l_GrasslF6Mub_tagRad64 COPULL_SCALAR_EXPORT_INLINE
 #endif
-TRISM_Q_l_GrasslF6Mub_tagRad64 uint64_t l_GrasslF6Mub_tagRad64(uint64_t v_t_536_);
-#if 29 > TRISM_LOCAL_THRESHOLD
-#define TRISM_Q_l_GrasslF6Mub_tagPhase64 TRISM_SCALAR_EXPORT_LARGE
+COPULL_Q_l_GrasslF6Mub_tagRad64 uint64_t l_GrasslF6Mub_tagRad64(uint64_t v_t_536_);
+#if 29 > COPULL_LOCAL_THRESHOLD
+#define COPULL_Q_l_GrasslF6Mub_tagPhase64 COPULL_SCALAR_EXPORT_LARGE
 #else
-#define TRISM_Q_l_GrasslF6Mub_tagPhase64 TRISM_SCALAR_EXPORT_INLINE
+#define COPULL_Q_l_GrasslF6Mub_tagPhase64 COPULL_SCALAR_EXPORT_INLINE
 #endif
-TRISM_Q_l_GrasslF6Mub_tagPhase64 uint64_t l_GrasslF6Mub_tagPhase64(uint64_t v_t_554_);
-#if 12 > TRISM_LOCAL_THRESHOLD
-#define TRISM_Q_l_GrasslF6Mub_phaseDiff12__64 TRISM_SCALAR_EXPORT_LARGE
+COPULL_Q_l_GrasslF6Mub_tagPhase64 uint64_t l_GrasslF6Mub_tagPhase64(uint64_t v_t_554_);
+#if 12 > COPULL_LOCAL_THRESHOLD
+#define COPULL_Q_l_GrasslF6Mub_phaseDiff12__64 COPULL_SCALAR_EXPORT_LARGE
 #else
-#define TRISM_Q_l_GrasslF6Mub_phaseDiff12__64 TRISM_SCALAR_EXPORT_INLINE
+#define COPULL_Q_l_GrasslF6Mub_phaseDiff12__64 COPULL_SCALAR_EXPORT_INLINE
 #endif
-TRISM_Q_l_GrasslF6Mub_phaseDiff12__64 uint64_t l_GrasslF6Mub_phaseDiff12__64(uint64_t v_pa_571_, uint64_t v_pb_572_);
-#if 4 > TRISM_LOCAL_THRESHOLD
-#define TRISM_Q_l_GrasslF6Mub_iteLt64 TRISM_SCALAR_EXPORT_LARGE
+COPULL_Q_l_GrasslF6Mub_phaseDiff12__64 uint64_t l_GrasslF6Mub_phaseDiff12__64(uint64_t v_pa_571_, uint64_t v_pb_572_);
+#if 4 > COPULL_LOCAL_THRESHOLD
+#define COPULL_Q_l_GrasslF6Mub_iteLt64 COPULL_SCALAR_EXPORT_LARGE
 #else
-#define TRISM_Q_l_GrasslF6Mub_iteLt64 TRISM_SCALAR_EXPORT_INLINE
+#define COPULL_Q_l_GrasslF6Mub_iteLt64 COPULL_SCALAR_EXPORT_INLINE
 #endif
-TRISM_Q_l_GrasslF6Mub_iteLt64 uint64_t l_GrasslF6Mub_iteLt64(uint64_t v_a_584_, uint64_t v_b_585_, uint64_t v_t_586_, uint64_t v_e_587_);
-#if 467 > TRISM_LOCAL_THRESHOLD
-#define TRISM_Q_l_GrasslF6Mub_radPhaseRe64 TRISM_SCALAR_EXPORT_LARGE
+COPULL_Q_l_GrasslF6Mub_iteLt64 uint64_t l_GrasslF6Mub_iteLt64(uint64_t v_a_584_, uint64_t v_b_585_, uint64_t v_t_586_, uint64_t v_e_587_);
+#if 467 > COPULL_LOCAL_THRESHOLD
+#define COPULL_Q_l_GrasslF6Mub_radPhaseRe64 COPULL_SCALAR_EXPORT_LARGE
 #else
-#define TRISM_Q_l_GrasslF6Mub_radPhaseRe64 TRISM_SCALAR_EXPORT_INLINE
+#define COPULL_Q_l_GrasslF6Mub_radPhaseRe64 COPULL_SCALAR_EXPORT_INLINE
 #endif
-TRISM_Q_l_GrasslF6Mub_radPhaseRe64 uint64_t l_GrasslF6Mub_radPhaseRe64(uint64_t v_ra_599_, uint64_t v_rb_600_, uint64_t v_dp_601_);
-#if 13 > TRISM_LOCAL_THRESHOLD
-#define TRISM_Q_l_GrasslF6Mub_kroneckerPairRe64 TRISM_SCALAR_EXPORT_LARGE
+COPULL_Q_l_GrasslF6Mub_radPhaseRe64 uint64_t l_GrasslF6Mub_radPhaseRe64(uint64_t v_ra_599_, uint64_t v_rb_600_, uint64_t v_dp_601_);
+#if 13 > COPULL_LOCAL_THRESHOLD
+#define COPULL_Q_l_GrasslF6Mub_kroneckerPairRe64 COPULL_SCALAR_EXPORT_LARGE
 #else
-#define TRISM_Q_l_GrasslF6Mub_kroneckerPairRe64 TRISM_SCALAR_EXPORT_INLINE
+#define COPULL_Q_l_GrasslF6Mub_kroneckerPairRe64 COPULL_SCALAR_EXPORT_INLINE
 #endif
-TRISM_Q_l_GrasslF6Mub_kroneckerPairRe64 uint64_t l_GrasslF6Mub_kroneckerPairRe64(uint64_t v_tx_1087_, uint64_t v_ty_1088_);
-#if 23 > TRISM_LOCAL_THRESHOLD
-#define TRISM_Q_l_GrasslF6Mub_grasslInnerRe64 TRISM_SCALAR_EXPORT_LARGE
+COPULL_Q_l_GrasslF6Mub_kroneckerPairRe64 uint64_t l_GrasslF6Mub_kroneckerPairRe64(uint64_t v_tx_1087_, uint64_t v_ty_1088_);
+#if 23 > COPULL_LOCAL_THRESHOLD
+#define COPULL_Q_l_GrasslF6Mub_grasslInnerRe64 COPULL_SCALAR_EXPORT_LARGE
 #else
-#define TRISM_Q_l_GrasslF6Mub_grasslInnerRe64 TRISM_SCALAR_EXPORT_INLINE
+#define COPULL_Q_l_GrasslF6Mub_grasslInnerRe64 COPULL_SCALAR_EXPORT_INLINE
 #endif
-TRISM_Q_l_GrasslF6Mub_grasslInnerRe64 uint64_t l_GrasslF6Mub_grasslInnerRe64(uint64_t v_u1_1115_, uint64_t v_u2_1116_, uint64_t v_u3_1117_, uint64_t v_u4_1118_, uint64_t v_u5_1119_, uint64_t v_w1_1120_, uint64_t v_w2_1121_, uint64_t v_w3_1122_, uint64_t v_w4_1123_, uint64_t v_w5_1124_);
-#if 467 > TRISM_LOCAL_THRESHOLD
-#define TRISM_Q_l_GrasslF6Mub_radPhaseIm64 TRISM_SCALAR_EXPORT_LARGE
+COPULL_Q_l_GrasslF6Mub_grasslInnerRe64 uint64_t l_GrasslF6Mub_grasslInnerRe64(uint64_t v_u1_1115_, uint64_t v_u2_1116_, uint64_t v_u3_1117_, uint64_t v_u4_1118_, uint64_t v_u5_1119_, uint64_t v_w1_1120_, uint64_t v_w2_1121_, uint64_t v_w3_1122_, uint64_t v_w4_1123_, uint64_t v_w5_1124_);
+#if 467 > COPULL_LOCAL_THRESHOLD
+#define COPULL_Q_l_GrasslF6Mub_radPhaseIm64 COPULL_SCALAR_EXPORT_LARGE
 #else
-#define TRISM_Q_l_GrasslF6Mub_radPhaseIm64 TRISM_SCALAR_EXPORT_INLINE
+#define COPULL_Q_l_GrasslF6Mub_radPhaseIm64 COPULL_SCALAR_EXPORT_INLINE
 #endif
-TRISM_Q_l_GrasslF6Mub_radPhaseIm64 uint64_t l_GrasslF6Mub_radPhaseIm64(uint64_t v_ra_843_, uint64_t v_rb_844_, uint64_t v_dp_845_);
-#if 13 > TRISM_LOCAL_THRESHOLD
-#define TRISM_Q_l_GrasslF6Mub_kroneckerPairIm64 TRISM_SCALAR_EXPORT_LARGE
+COPULL_Q_l_GrasslF6Mub_radPhaseIm64 uint64_t l_GrasslF6Mub_radPhaseIm64(uint64_t v_ra_843_, uint64_t v_rb_844_, uint64_t v_dp_845_);
+#if 13 > COPULL_LOCAL_THRESHOLD
+#define COPULL_Q_l_GrasslF6Mub_kroneckerPairIm64 COPULL_SCALAR_EXPORT_LARGE
 #else
-#define TRISM_Q_l_GrasslF6Mub_kroneckerPairIm64 TRISM_SCALAR_EXPORT_INLINE
+#define COPULL_Q_l_GrasslF6Mub_kroneckerPairIm64 COPULL_SCALAR_EXPORT_INLINE
 #endif
-TRISM_Q_l_GrasslF6Mub_kroneckerPairIm64 uint64_t l_GrasslF6Mub_kroneckerPairIm64(uint64_t v_tx_1101_, uint64_t v_ty_1102_);
-#if 23 > TRISM_LOCAL_THRESHOLD
-#define TRISM_Q_l_GrasslF6Mub_grasslInnerIm64 TRISM_SCALAR_EXPORT_LARGE
+COPULL_Q_l_GrasslF6Mub_kroneckerPairIm64 uint64_t l_GrasslF6Mub_kroneckerPairIm64(uint64_t v_tx_1101_, uint64_t v_ty_1102_);
+#if 23 > COPULL_LOCAL_THRESHOLD
+#define COPULL_Q_l_GrasslF6Mub_grasslInnerIm64 COPULL_SCALAR_EXPORT_LARGE
 #else
-#define TRISM_Q_l_GrasslF6Mub_grasslInnerIm64 TRISM_SCALAR_EXPORT_INLINE
+#define COPULL_Q_l_GrasslF6Mub_grasslInnerIm64 COPULL_SCALAR_EXPORT_INLINE
 #endif
-TRISM_Q_l_GrasslF6Mub_grasslInnerIm64 uint64_t l_GrasslF6Mub_grasslInnerIm64(uint64_t v_u1_1158_, uint64_t v_u2_1159_, uint64_t v_u3_1160_, uint64_t v_u4_1161_, uint64_t v_u5_1162_, uint64_t v_w1_1163_, uint64_t v_w2_1164_, uint64_t v_w3_1165_, uint64_t v_w4_1166_, uint64_t v_w5_1167_);
-#if 13 > TRISM_LOCAL_THRESHOLD
-#define TRISM_Q_l_GrasslF6Mub_u64Eq1 TRISM_SCALAR_EXPORT_LARGE
+COPULL_Q_l_GrasslF6Mub_grasslInnerIm64 uint64_t l_GrasslF6Mub_grasslInnerIm64(uint64_t v_u1_1158_, uint64_t v_u2_1159_, uint64_t v_u3_1160_, uint64_t v_u4_1161_, uint64_t v_u5_1162_, uint64_t v_w1_1163_, uint64_t v_w2_1164_, uint64_t v_w3_1165_, uint64_t v_w4_1166_, uint64_t v_w5_1167_);
+#if 13 > COPULL_LOCAL_THRESHOLD
+#define COPULL_Q_l_GrasslF6Mub_u64Eq1 COPULL_SCALAR_EXPORT_LARGE
 #else
-#define TRISM_Q_l_GrasslF6Mub_u64Eq1 TRISM_SCALAR_EXPORT_INLINE
+#define COPULL_Q_l_GrasslF6Mub_u64Eq1 COPULL_SCALAR_EXPORT_INLINE
 #endif
-TRISM_Q_l_GrasslF6Mub_u64Eq1 uint64_t l_GrasslF6Mub_u64Eq1(uint64_t v_a_27_, uint64_t v_b_28_);
-#if 13 > TRISM_LOCAL_THRESHOLD
-#define TRISM_Q_l_GrasslF6Mub_grasslIsOrth64 TRISM_SCALAR_EXPORT_LARGE
+COPULL_Q_l_GrasslF6Mub_u64Eq1 uint64_t l_GrasslF6Mub_u64Eq1(uint64_t v_a_27_, uint64_t v_b_28_);
+#if 13 > COPULL_LOCAL_THRESHOLD
+#define COPULL_Q_l_GrasslF6Mub_grasslIsOrth64 COPULL_SCALAR_EXPORT_LARGE
 #else
-#define TRISM_Q_l_GrasslF6Mub_grasslIsOrth64 TRISM_SCALAR_EXPORT_INLINE
+#define COPULL_Q_l_GrasslF6Mub_grasslIsOrth64 COPULL_SCALAR_EXPORT_INLINE
 #endif
-TRISM_Q_l_GrasslF6Mub_grasslIsOrth64 uint64_t l_GrasslF6Mub_grasslIsOrth64(uint64_t v_u1_1201_, uint64_t v_u2_1202_, uint64_t v_u3_1203_, uint64_t v_u4_1204_, uint64_t v_u5_1205_, uint64_t v_w1_1206_, uint64_t v_w2_1207_, uint64_t v_w3_1208_, uint64_t v_w4_1209_, uint64_t v_w5_1210_);
-#if 10 > TRISM_LOCAL_THRESHOLD
-#define TRISM_Q_l_GrasslF6Mub_divStepBase64 TRISM_SCALAR_EXPORT_LARGE
+COPULL_Q_l_GrasslF6Mub_grasslIsOrth64 uint64_t l_GrasslF6Mub_grasslIsOrth64(uint64_t v_u1_1201_, uint64_t v_u2_1202_, uint64_t v_u3_1203_, uint64_t v_u4_1204_, uint64_t v_u5_1205_, uint64_t v_w1_1206_, uint64_t v_w2_1207_, uint64_t v_w3_1208_, uint64_t v_w4_1209_, uint64_t v_w5_1210_);
+#if 10 > COPULL_LOCAL_THRESHOLD
+#define COPULL_Q_l_GrasslF6Mub_divStepBase64 COPULL_SCALAR_EXPORT_LARGE
 #else
-#define TRISM_Q_l_GrasslF6Mub_divStepBase64 TRISM_SCALAR_EXPORT_INLINE
+#define COPULL_Q_l_GrasslF6Mub_divStepBase64 COPULL_SCALAR_EXPORT_INLINE
 #endif
-TRISM_Q_l_GrasslF6Mub_divStepBase64 uint64_t l_GrasslF6Mub_divStepBase64(uint64_t v_base_1239_, uint64_t v_B_1240_, uint64_t v_w_1241_, uint64_t v_q_1242_, uint64_t v_s_1243_);
-#if 43 > TRISM_LOCAL_THRESHOLD
-#define TRISM_Q_l_GrasslF6Mub_divB10Base64 TRISM_SCALAR_EXPORT_LARGE
+COPULL_Q_l_GrasslF6Mub_divStepBase64 uint64_t l_GrasslF6Mub_divStepBase64(uint64_t v_base_1239_, uint64_t v_B_1240_, uint64_t v_w_1241_, uint64_t v_q_1242_, uint64_t v_s_1243_);
+#if 43 > COPULL_LOCAL_THRESHOLD
+#define COPULL_Q_l_GrasslF6Mub_divB10Base64 COPULL_SCALAR_EXPORT_LARGE
 #else
-#define TRISM_Q_l_GrasslF6Mub_divB10Base64 TRISM_SCALAR_EXPORT_INLINE
+#define COPULL_Q_l_GrasslF6Mub_divB10Base64 COPULL_SCALAR_EXPORT_INLINE
 #endif
-TRISM_Q_l_GrasslF6Mub_divB10Base64 uint64_t l_GrasslF6Mub_divB10Base64(uint64_t v_base_1260_, uint64_t v_B_1261_, uint64_t v_w_1262_);
-#if 199 > TRISM_LOCAL_THRESHOLD
-#define TRISM_Q_l_GrasslF6Mub_grasslUnbiasedPoly64 TRISM_SCALAR_EXPORT_LARGE
+COPULL_Q_l_GrasslF6Mub_divB10Base64 uint64_t l_GrasslF6Mub_divB10Base64(uint64_t v_base_1260_, uint64_t v_B_1261_, uint64_t v_w_1262_);
+#if 199 > COPULL_LOCAL_THRESHOLD
+#define COPULL_Q_l_GrasslF6Mub_grasslUnbiasedPoly64 COPULL_SCALAR_EXPORT_LARGE
 #else
-#define TRISM_Q_l_GrasslF6Mub_grasslUnbiasedPoly64 TRISM_SCALAR_EXPORT_INLINE
+#define COPULL_Q_l_GrasslF6Mub_grasslUnbiasedPoly64 COPULL_SCALAR_EXPORT_INLINE
 #endif
-TRISM_Q_l_GrasslF6Mub_grasslUnbiasedPoly64 uint64_t l_GrasslF6Mub_grasslUnbiasedPoly64(uint64_t v_r0_1292_, uint64_t v_r1_1293_, uint64_t v_r2_1294_, uint64_t v_r3_1295_, uint64_t v_i0_1296_, uint64_t v_i1_1297_, uint64_t v_i2_1298_, uint64_t v_i3_1299_);
-#if 59 > TRISM_LOCAL_THRESHOLD
-#define TRISM_Q_l_GrasslF6Mub_grasslIsUnbiased64 TRISM_SCALAR_EXPORT_LARGE
+COPULL_Q_l_GrasslF6Mub_grasslUnbiasedPoly64 uint64_t l_GrasslF6Mub_grasslUnbiasedPoly64(uint64_t v_r0_1292_, uint64_t v_r1_1293_, uint64_t v_r2_1294_, uint64_t v_r3_1295_, uint64_t v_i0_1296_, uint64_t v_i1_1297_, uint64_t v_i2_1298_, uint64_t v_i3_1299_);
+#if 59 > COPULL_LOCAL_THRESHOLD
+#define COPULL_Q_l_GrasslF6Mub_grasslIsUnbiased64 COPULL_SCALAR_EXPORT_LARGE
 #else
-#define TRISM_Q_l_GrasslF6Mub_grasslIsUnbiased64 TRISM_SCALAR_EXPORT_INLINE
+#define COPULL_Q_l_GrasslF6Mub_grasslIsUnbiased64 COPULL_SCALAR_EXPORT_INLINE
 #endif
-TRISM_Q_l_GrasslF6Mub_grasslIsUnbiased64 uint64_t l_GrasslF6Mub_grasslIsUnbiased64(uint64_t v_u1_1417_, uint64_t v_u2_1418_, uint64_t v_u3_1419_, uint64_t v_u4_1420_, uint64_t v_u5_1421_, uint64_t v_w1_1422_, uint64_t v_w2_1423_, uint64_t v_w3_1424_, uint64_t v_w4_1425_, uint64_t v_w5_1426_);
-TRISM_Q_l_GrasslF6Mub_tagRad64 uint64_t l_GrasslF6Mub_tagRad64(uint64_t v_t_536_){
+COPULL_Q_l_GrasslF6Mub_grasslIsUnbiased64 uint64_t l_GrasslF6Mub_grasslIsUnbiased64(uint64_t v_u1_1417_, uint64_t v_u2_1418_, uint64_t v_u3_1419_, uint64_t v_u4_1420_, uint64_t v_u5_1421_, uint64_t v_w1_1422_, uint64_t v_w2_1423_, uint64_t v_w3_1424_, uint64_t v_w4_1425_, uint64_t v_w5_1426_);
+COPULL_Q_l_GrasslF6Mub_tagRad64 uint64_t l_GrasslF6Mub_tagRad64(uint64_t v_t_536_){
 _start:
 {
 uint64_t v___x_537_; uint8_t v___x_538_; 
@@ -214,7 +214,7 @@ return v___x_549_;
 }
 }
 }
-TRISM_Q_l_GrasslF6Mub_tagPhase64 uint64_t l_GrasslF6Mub_tagPhase64(uint64_t v_t_554_){
+COPULL_Q_l_GrasslF6Mub_tagPhase64 uint64_t l_GrasslF6Mub_tagPhase64(uint64_t v_t_554_){
 _start:
 {
 uint64_t v___x_555_; uint8_t v___x_556_; 
@@ -268,7 +268,7 @@ return v_t_554_;
 }
 }
 }
-TRISM_Q_l_GrasslF6Mub_phaseDiff12__64 uint64_t l_GrasslF6Mub_phaseDiff12__64(uint64_t v_pa_571_, uint64_t v_pb_572_){
+COPULL_Q_l_GrasslF6Mub_phaseDiff12__64 uint64_t l_GrasslF6Mub_phaseDiff12__64(uint64_t v_pa_571_, uint64_t v_pb_572_){
 _start:
 {
 uint8_t v___x_573_; 
@@ -289,7 +289,7 @@ return v___x_577_;
 }
 }
 }
-TRISM_Q_l_GrasslF6Mub_iteLt64 uint64_t l_GrasslF6Mub_iteLt64(uint64_t v_a_584_, uint64_t v_b_585_, uint64_t v_t_586_, uint64_t v_e_587_){
+COPULL_Q_l_GrasslF6Mub_iteLt64 uint64_t l_GrasslF6Mub_iteLt64(uint64_t v_a_584_, uint64_t v_b_585_, uint64_t v_t_586_, uint64_t v_e_587_){
 _start:
 {
 uint8_t v___x_588_; 
@@ -304,7 +304,7 @@ return v_t_586_;
 }
 }
 }
-TRISM_Q_l_GrasslF6Mub_radPhaseRe64 uint64_t l_GrasslF6Mub_radPhaseRe64(uint64_t v_ra_599_, uint64_t v_rb_600_, uint64_t v_dp_601_){
+COPULL_Q_l_GrasslF6Mub_radPhaseRe64 uint64_t l_GrasslF6Mub_radPhaseRe64(uint64_t v_ra_599_, uint64_t v_rb_600_, uint64_t v_dp_601_){
 _start:
 {
 uint64_t v___x_602_; uint64_t v___x_603_; uint64_t v___x_604_; uint64_t v___x_605_; uint64_t v___x_606_; uint64_t v___x_607_; uint64_t v___x_608_; uint64_t v___x_609_; uint64_t v___x_610_; uint64_t v___x_611_; uint64_t v___x_612_; uint64_t v___x_613_; uint64_t v___x_614_; uint64_t v___x_615_; uint64_t v___x_616_; uint64_t v___x_617_; uint64_t v___x_618_; uint64_t v___x_619_; uint64_t v___x_620_; uint64_t v___x_621_; uint64_t v___x_622_; uint64_t v___x_623_; uint64_t v___x_624_; uint64_t v___x_625_; uint64_t v___x_626_; uint64_t v___x_627_; uint64_t v___x_628_; uint64_t v___x_629_; uint64_t v___x_630_; uint64_t v___x_631_; uint64_t v___x_632_; uint64_t v___x_633_; uint64_t v___x_634_; uint64_t v___x_635_; uint64_t v___x_636_; uint64_t v___x_637_; uint64_t v___x_638_; uint64_t v___x_639_; uint64_t v___x_640_; uint64_t v___x_641_; uint64_t v___x_642_; uint64_t v___x_643_; uint64_t v___x_644_; uint64_t v___x_645_; uint64_t v___x_646_; uint64_t v___x_647_; uint64_t v___x_648_; uint64_t v___x_649_; uint64_t v___x_650_; uint64_t v___x_651_; uint64_t v___x_652_; uint64_t v___x_653_; uint64_t v___x_654_; uint64_t v___x_655_; uint64_t v___x_656_; uint64_t v___x_657_; uint64_t v___x_658_; uint64_t v___x_659_; uint64_t v___x_660_; uint64_t v___x_661_; uint64_t v___x_662_; uint64_t v___x_663_; uint64_t v___x_664_; uint64_t v___x_665_; uint64_t v___x_666_; uint64_t v___x_667_; uint64_t v___x_668_; uint64_t v___x_669_; uint64_t v___x_670_; uint64_t v___x_671_; uint64_t v___x_672_; uint64_t v___x_673_; uint64_t v___x_674_; uint64_t v___x_675_; uint64_t v___x_676_; uint64_t v___x_677_; uint64_t v___x_678_; uint64_t v___x_679_; uint64_t v___x_680_; uint64_t v___x_681_; uint64_t v___x_682_; uint64_t v___x_683_; uint64_t v___x_684_; uint64_t v___x_685_; uint64_t v___x_686_; uint64_t v___x_687_; uint64_t v___x_688_; uint64_t v___x_689_; uint64_t v___x_690_; uint64_t v___x_691_; uint64_t v___x_692_; uint64_t v___x_693_; uint64_t v___x_694_; uint64_t v___x_695_; uint64_t v___x_696_; uint64_t v___x_697_; uint64_t v___x_698_; uint64_t v___x_699_; uint64_t v___x_700_; uint64_t v___x_701_; uint64_t v___x_702_; uint64_t v___x_703_; uint64_t v___x_704_; uint64_t v___x_705_; uint64_t v___x_706_; uint64_t v___x_707_; uint64_t v___x_708_; uint64_t v___x_709_; uint64_t v___x_710_; uint64_t v___x_711_; uint64_t v___x_712_; uint64_t v___x_713_; uint64_t v___x_714_; uint64_t v___x_715_; uint64_t v___x_716_; uint64_t v___x_717_; uint64_t v___x_718_; uint64_t v___x_719_; uint64_t v___x_720_; uint64_t v___x_721_; uint64_t v___x_722_; uint64_t v___x_723_; uint64_t v___x_724_; uint64_t v___x_725_; uint64_t v___x_726_; uint64_t v___x_727_; uint64_t v___x_728_; uint64_t v___x_729_; uint64_t v___x_730_; uint64_t v___x_731_; uint64_t v___x_732_; uint64_t v___x_733_; uint64_t v___x_734_; uint64_t v___x_735_; uint64_t v___x_736_; uint64_t v___x_737_; uint64_t v___x_738_; uint64_t v___x_739_; uint64_t v___x_740_; uint64_t v___x_741_; uint64_t v___x_742_; uint64_t v___x_743_; uint64_t v___x_744_; uint64_t v___x_745_; uint64_t v___x_746_; uint64_t v___x_747_; uint64_t v___x_748_; uint64_t v___x_749_; uint64_t v___x_750_; uint64_t v___x_751_; uint64_t v___x_752_; uint64_t v___x_753_; uint64_t v___x_754_; uint64_t v___x_755_; uint64_t v___x_756_; uint64_t v___x_757_; uint64_t v___x_758_; uint64_t v___x_759_; uint64_t v___x_760_; uint64_t v___x_761_; uint64_t v___x_762_; uint64_t v___x_763_; uint64_t v___x_764_; uint64_t v___x_765_; uint64_t v___x_766_; uint64_t v___x_767_; uint64_t v___x_768_; uint64_t v___x_769_; uint64_t v___x_770_; uint64_t v___x_771_; uint64_t v___x_772_; uint64_t v___x_773_; uint64_t v___x_774_; uint64_t v___x_775_; uint64_t v___x_776_; uint64_t v___x_777_; uint64_t v___x_778_; uint64_t v___x_779_; uint64_t v___x_780_; uint64_t v___x_781_; uint64_t v___x_782_; uint64_t v___x_783_; uint64_t v___x_784_; uint64_t v___x_785_; uint64_t v___x_786_; uint64_t v___x_787_; uint64_t v___x_788_; uint64_t v___x_789_; uint64_t v___x_790_; uint64_t v___x_791_; uint64_t v___x_792_; uint64_t v___x_793_; uint64_t v___x_794_; uint64_t v___x_795_; uint64_t v___x_796_; uint64_t v___x_797_; uint64_t v___x_798_; uint64_t v___x_799_; uint64_t v___x_800_; uint64_t v___x_801_; uint64_t v___x_802_; uint64_t v___x_803_; uint64_t v___x_804_; uint64_t v___x_805_; uint64_t v___x_806_; uint64_t v___x_807_; uint64_t v___x_808_; uint64_t v___x_809_; uint64_t v___x_810_; uint64_t v___x_811_; uint64_t v___x_812_; uint64_t v___x_813_; uint64_t v___x_814_; uint64_t v___x_815_; uint64_t v___x_816_; uint64_t v___x_817_; uint64_t v___x_818_; uint64_t v___x_819_; uint64_t v___x_820_; uint64_t v___x_821_; uint64_t v___x_822_; uint64_t v___x_823_; uint64_t v___x_824_; uint64_t v___x_825_; uint64_t v___x_826_; uint64_t v___x_827_; uint64_t v___x_828_; uint64_t v___x_829_; uint64_t v___x_830_; uint64_t v___x_831_; uint64_t v___x_832_; uint64_t v___x_833_; uint64_t v___x_834_; 
@@ -544,7 +544,7 @@ v___x_834_ = l_GrasslF6Mub_iteLt64(v_ra_599_, v___x_602_, v___x_752_, v___x_833_
 return v___x_834_;
 }
 }
-TRISM_Q_l_GrasslF6Mub_kroneckerPairRe64 uint64_t l_GrasslF6Mub_kroneckerPairRe64(uint64_t v_tx_1087_, uint64_t v_ty_1088_){
+COPULL_Q_l_GrasslF6Mub_kroneckerPairRe64 uint64_t l_GrasslF6Mub_kroneckerPairRe64(uint64_t v_tx_1087_, uint64_t v_ty_1088_){
 _start:
 {
 uint64_t v___x_1089_; uint64_t v___x_1090_; uint64_t v___x_1091_; uint64_t v___x_1092_; uint64_t v___x_1093_; uint64_t v___x_1094_; 
@@ -557,7 +557,7 @@ v___x_1094_ = l_GrasslF6Mub_radPhaseRe64(v___x_1089_, v___x_1090_, v___x_1093_);
 return v___x_1094_;
 }
 }
-TRISM_Q_l_GrasslF6Mub_grasslInnerRe64 uint64_t l_GrasslF6Mub_grasslInnerRe64(uint64_t v_u1_1115_, uint64_t v_u2_1116_, uint64_t v_u3_1117_, uint64_t v_u4_1118_, uint64_t v_u5_1119_, uint64_t v_w1_1120_, uint64_t v_w2_1121_, uint64_t v_w3_1122_, uint64_t v_w4_1123_, uint64_t v_w5_1124_){
+COPULL_Q_l_GrasslF6Mub_grasslInnerRe64 uint64_t l_GrasslF6Mub_grasslInnerRe64(uint64_t v_u1_1115_, uint64_t v_u2_1116_, uint64_t v_u3_1117_, uint64_t v_u4_1118_, uint64_t v_u5_1119_, uint64_t v_w1_1120_, uint64_t v_w2_1121_, uint64_t v_w3_1122_, uint64_t v_w4_1123_, uint64_t v_w5_1124_){
 _start:
 {
 uint64_t v___x_1125_; uint64_t v___x_1126_; uint64_t v___x_1127_; uint64_t v___x_1128_; uint64_t v___x_1129_; uint64_t v___x_1130_; uint64_t v___x_1131_; uint64_t v___x_1132_; uint64_t v___x_1133_; uint64_t v___x_1134_; uint64_t v___x_1135_; 
@@ -575,7 +575,7 @@ v___x_1135_ = lean_uint64_add(v___x_1133_, v___x_1134_);
 return v___x_1135_;
 }
 }
-TRISM_Q_l_GrasslF6Mub_radPhaseIm64 uint64_t l_GrasslF6Mub_radPhaseIm64(uint64_t v_ra_843_, uint64_t v_rb_844_, uint64_t v_dp_845_){
+COPULL_Q_l_GrasslF6Mub_radPhaseIm64 uint64_t l_GrasslF6Mub_radPhaseIm64(uint64_t v_ra_843_, uint64_t v_rb_844_, uint64_t v_dp_845_){
 _start:
 {
 uint64_t v___x_846_; uint64_t v___x_847_; uint64_t v___x_848_; uint64_t v___x_849_; uint64_t v___x_850_; uint64_t v___x_851_; uint64_t v___x_852_; uint64_t v___x_853_; uint64_t v___x_854_; uint64_t v___x_855_; uint64_t v___x_856_; uint64_t v___x_857_; uint64_t v___x_858_; uint64_t v___x_859_; uint64_t v___x_860_; uint64_t v___x_861_; uint64_t v___x_862_; uint64_t v___x_863_; uint64_t v___x_864_; uint64_t v___x_865_; uint64_t v___x_866_; uint64_t v___x_867_; uint64_t v___x_868_; uint64_t v___x_869_; uint64_t v___x_870_; uint64_t v___x_871_; uint64_t v___x_872_; uint64_t v___x_873_; uint64_t v___x_874_; uint64_t v___x_875_; uint64_t v___x_876_; uint64_t v___x_877_; uint64_t v___x_878_; uint64_t v___x_879_; uint64_t v___x_880_; uint64_t v___x_881_; uint64_t v___x_882_; uint64_t v___x_883_; uint64_t v___x_884_; uint64_t v___x_885_; uint64_t v___x_886_; uint64_t v___x_887_; uint64_t v___x_888_; uint64_t v___x_889_; uint64_t v___x_890_; uint64_t v___x_891_; uint64_t v___x_892_; uint64_t v___x_893_; uint64_t v___x_894_; uint64_t v___x_895_; uint64_t v___x_896_; uint64_t v___x_897_; uint64_t v___x_898_; uint64_t v___x_899_; uint64_t v___x_900_; uint64_t v___x_901_; uint64_t v___x_902_; uint64_t v___x_903_; uint64_t v___x_904_; uint64_t v___x_905_; uint64_t v___x_906_; uint64_t v___x_907_; uint64_t v___x_908_; uint64_t v___x_909_; uint64_t v___x_910_; uint64_t v___x_911_; uint64_t v___x_912_; uint64_t v___x_913_; uint64_t v___x_914_; uint64_t v___x_915_; uint64_t v___x_916_; uint64_t v___x_917_; uint64_t v___x_918_; uint64_t v___x_919_; uint64_t v___x_920_; uint64_t v___x_921_; uint64_t v___x_922_; uint64_t v___x_923_; uint64_t v___x_924_; uint64_t v___x_925_; uint64_t v___x_926_; uint64_t v___x_927_; uint64_t v___x_928_; uint64_t v___x_929_; uint64_t v___x_930_; uint64_t v___x_931_; uint64_t v___x_932_; uint64_t v___x_933_; uint64_t v___x_934_; uint64_t v___x_935_; uint64_t v___x_936_; uint64_t v___x_937_; uint64_t v___x_938_; uint64_t v___x_939_; uint64_t v___x_940_; uint64_t v___x_941_; uint64_t v___x_942_; uint64_t v___x_943_; uint64_t v___x_944_; uint64_t v___x_945_; uint64_t v___x_946_; uint64_t v___x_947_; uint64_t v___x_948_; uint64_t v___x_949_; uint64_t v___x_950_; uint64_t v___x_951_; uint64_t v___x_952_; uint64_t v___x_953_; uint64_t v___x_954_; uint64_t v___x_955_; uint64_t v___x_956_; uint64_t v___x_957_; uint64_t v___x_958_; uint64_t v___x_959_; uint64_t v___x_960_; uint64_t v___x_961_; uint64_t v___x_962_; uint64_t v___x_963_; uint64_t v___x_964_; uint64_t v___x_965_; uint64_t v___x_966_; uint64_t v___x_967_; uint64_t v___x_968_; uint64_t v___x_969_; uint64_t v___x_970_; uint64_t v___x_971_; uint64_t v___x_972_; uint64_t v___x_973_; uint64_t v___x_974_; uint64_t v___x_975_; uint64_t v___x_976_; uint64_t v___x_977_; uint64_t v___x_978_; uint64_t v___x_979_; uint64_t v___x_980_; uint64_t v___x_981_; uint64_t v___x_982_; uint64_t v___x_983_; uint64_t v___x_984_; uint64_t v___x_985_; uint64_t v___x_986_; uint64_t v___x_987_; uint64_t v___x_988_; uint64_t v___x_989_; uint64_t v___x_990_; uint64_t v___x_991_; uint64_t v___x_992_; uint64_t v___x_993_; uint64_t v___x_994_; uint64_t v___x_995_; uint64_t v___x_996_; uint64_t v___x_997_; uint64_t v___x_998_; uint64_t v___x_999_; uint64_t v___x_1000_; uint64_t v___x_1001_; uint64_t v___x_1002_; uint64_t v___x_1003_; uint64_t v___x_1004_; uint64_t v___x_1005_; uint64_t v___x_1006_; uint64_t v___x_1007_; uint64_t v___x_1008_; uint64_t v___x_1009_; uint64_t v___x_1010_; uint64_t v___x_1011_; uint64_t v___x_1012_; uint64_t v___x_1013_; uint64_t v___x_1014_; uint64_t v___x_1015_; uint64_t v___x_1016_; uint64_t v___x_1017_; uint64_t v___x_1018_; uint64_t v___x_1019_; uint64_t v___x_1020_; uint64_t v___x_1021_; uint64_t v___x_1022_; uint64_t v___x_1023_; uint64_t v___x_1024_; uint64_t v___x_1025_; uint64_t v___x_1026_; uint64_t v___x_1027_; uint64_t v___x_1028_; uint64_t v___x_1029_; uint64_t v___x_1030_; uint64_t v___x_1031_; uint64_t v___x_1032_; uint64_t v___x_1033_; uint64_t v___x_1034_; uint64_t v___x_1035_; uint64_t v___x_1036_; uint64_t v___x_1037_; uint64_t v___x_1038_; uint64_t v___x_1039_; uint64_t v___x_1040_; uint64_t v___x_1041_; uint64_t v___x_1042_; uint64_t v___x_1043_; uint64_t v___x_1044_; uint64_t v___x_1045_; uint64_t v___x_1046_; uint64_t v___x_1047_; uint64_t v___x_1048_; uint64_t v___x_1049_; uint64_t v___x_1050_; uint64_t v___x_1051_; uint64_t v___x_1052_; uint64_t v___x_1053_; uint64_t v___x_1054_; uint64_t v___x_1055_; uint64_t v___x_1056_; uint64_t v___x_1057_; uint64_t v___x_1058_; uint64_t v___x_1059_; uint64_t v___x_1060_; uint64_t v___x_1061_; uint64_t v___x_1062_; uint64_t v___x_1063_; uint64_t v___x_1064_; uint64_t v___x_1065_; uint64_t v___x_1066_; uint64_t v___x_1067_; uint64_t v___x_1068_; uint64_t v___x_1069_; uint64_t v___x_1070_; uint64_t v___x_1071_; uint64_t v___x_1072_; uint64_t v___x_1073_; uint64_t v___x_1074_; uint64_t v___x_1075_; uint64_t v___x_1076_; uint64_t v___x_1077_; uint64_t v___x_1078_; 
@@ -815,7 +815,7 @@ v___x_1078_ = l_GrasslF6Mub_iteLt64(v_ra_843_, v___x_846_, v___x_996_, v___x_107
 return v___x_1078_;
 }
 }
-TRISM_Q_l_GrasslF6Mub_kroneckerPairIm64 uint64_t l_GrasslF6Mub_kroneckerPairIm64(uint64_t v_tx_1101_, uint64_t v_ty_1102_){
+COPULL_Q_l_GrasslF6Mub_kroneckerPairIm64 uint64_t l_GrasslF6Mub_kroneckerPairIm64(uint64_t v_tx_1101_, uint64_t v_ty_1102_){
 _start:
 {
 uint64_t v___x_1103_; uint64_t v___x_1104_; uint64_t v___x_1105_; uint64_t v___x_1106_; uint64_t v___x_1107_; uint64_t v___x_1108_; 
@@ -828,7 +828,7 @@ v___x_1108_ = l_GrasslF6Mub_radPhaseIm64(v___x_1103_, v___x_1104_, v___x_1107_);
 return v___x_1108_;
 }
 }
-TRISM_Q_l_GrasslF6Mub_grasslInnerIm64 uint64_t l_GrasslF6Mub_grasslInnerIm64(uint64_t v_u1_1158_, uint64_t v_u2_1159_, uint64_t v_u3_1160_, uint64_t v_u4_1161_, uint64_t v_u5_1162_, uint64_t v_w1_1163_, uint64_t v_w2_1164_, uint64_t v_w3_1165_, uint64_t v_w4_1166_, uint64_t v_w5_1167_){
+COPULL_Q_l_GrasslF6Mub_grasslInnerIm64 uint64_t l_GrasslF6Mub_grasslInnerIm64(uint64_t v_u1_1158_, uint64_t v_u2_1159_, uint64_t v_u3_1160_, uint64_t v_u4_1161_, uint64_t v_u5_1162_, uint64_t v_w1_1163_, uint64_t v_w2_1164_, uint64_t v_w3_1165_, uint64_t v_w4_1166_, uint64_t v_w5_1167_){
 _start:
 {
 uint64_t v___x_1168_; uint64_t v___x_1169_; uint64_t v___x_1170_; uint64_t v___x_1171_; uint64_t v___x_1172_; uint64_t v___x_1173_; uint64_t v___x_1174_; uint64_t v___x_1175_; uint64_t v___x_1176_; uint64_t v___x_1177_; uint64_t v___x_1178_; 
@@ -846,7 +846,7 @@ v___x_1178_ = lean_uint64_add(v___x_1176_, v___x_1177_);
 return v___x_1178_;
 }
 }
-TRISM_Q_l_GrasslF6Mub_u64Eq1 uint64_t l_GrasslF6Mub_u64Eq1(uint64_t v_a_27_, uint64_t v_b_28_){
+COPULL_Q_l_GrasslF6Mub_u64Eq1 uint64_t l_GrasslF6Mub_u64Eq1(uint64_t v_a_27_, uint64_t v_b_28_){
 _start:
 {
 uint8_t v___x_29_; 
@@ -876,7 +876,7 @@ return v___x_33_;
 }
 }
 }
-TRISM_Q_l_GrasslF6Mub_grasslIsOrth64 uint64_t l_GrasslF6Mub_grasslIsOrth64(uint64_t v_u1_1201_, uint64_t v_u2_1202_, uint64_t v_u3_1203_, uint64_t v_u4_1204_, uint64_t v_u5_1205_, uint64_t v_w1_1206_, uint64_t v_w2_1207_, uint64_t v_w3_1208_, uint64_t v_w4_1209_, uint64_t v_w5_1210_){
+COPULL_Q_l_GrasslF6Mub_grasslIsOrth64 uint64_t l_GrasslF6Mub_grasslIsOrth64(uint64_t v_u1_1201_, uint64_t v_u2_1202_, uint64_t v_u3_1203_, uint64_t v_u4_1204_, uint64_t v_u5_1205_, uint64_t v_w1_1206_, uint64_t v_w2_1207_, uint64_t v_w3_1208_, uint64_t v_w4_1209_, uint64_t v_w5_1210_){
 _start:
 {
 uint64_t v___x_1211_; uint64_t v___x_1212_; uint64_t v___x_1213_; uint64_t v___x_1214_; uint64_t v___x_1215_; uint64_t v___x_1216_; 
@@ -889,7 +889,7 @@ v___x_1216_ = lean_uint64_mul(v___x_1213_, v___x_1215_);
 return v___x_1216_;
 }
 }
-TRISM_Q_l_GrasslF6Mub_divStepBase64 uint64_t l_GrasslF6Mub_divStepBase64(uint64_t v_base_1239_, uint64_t v_B_1240_, uint64_t v_w_1241_, uint64_t v_q_1242_, uint64_t v_s_1243_){
+COPULL_Q_l_GrasslF6Mub_divStepBase64 uint64_t l_GrasslF6Mub_divStepBase64(uint64_t v_base_1239_, uint64_t v_B_1240_, uint64_t v_w_1241_, uint64_t v_q_1242_, uint64_t v_s_1243_){
 _start:
 {
 uint64_t v___x_1244_; uint64_t v___x_1245_; uint64_t v___x_1246_; uint8_t v___x_1247_; 
@@ -907,7 +907,7 @@ return v___x_1244_;
 }
 }
 }
-TRISM_Q_l_GrasslF6Mub_divB10Base64 uint64_t l_GrasslF6Mub_divB10Base64(uint64_t v_base_1260_, uint64_t v_B_1261_, uint64_t v_w_1262_){
+COPULL_Q_l_GrasslF6Mub_divB10Base64 uint64_t l_GrasslF6Mub_divB10Base64(uint64_t v_base_1260_, uint64_t v_B_1261_, uint64_t v_w_1262_){
 _start:
 {
 uint64_t v___x_1263_; uint64_t v___x_1264_; uint64_t v_q_1265_; uint64_t v___x_1266_; uint64_t v_q_1267_; uint64_t v___x_1268_; uint64_t v_q_1269_; uint64_t v___x_1270_; uint64_t v_q_1271_; uint64_t v___x_1272_; uint64_t v_q_1273_; uint64_t v___x_1274_; uint64_t v_q_1275_; uint64_t v___x_1276_; uint64_t v_q_1277_; uint64_t v___x_1278_; uint64_t v_q_1279_; uint64_t v___x_1280_; uint64_t v_q_1281_; uint64_t v___x_1282_; uint64_t v___x_1283_; 
@@ -935,7 +935,7 @@ v___x_1283_ = l_GrasslF6Mub_divStepBase64(v_base_1260_, v_B_1261_, v_w_1262_, v_
 return v___x_1283_;
 }
 }
-TRISM_Q_l_GrasslF6Mub_grasslUnbiasedPoly64 uint64_t l_GrasslF6Mub_grasslUnbiasedPoly64(uint64_t v_r0_1292_, uint64_t v_r1_1293_, uint64_t v_r2_1294_, uint64_t v_r3_1295_, uint64_t v_i0_1296_, uint64_t v_i1_1297_, uint64_t v_i2_1298_, uint64_t v_i3_1299_){
+COPULL_Q_l_GrasslF6Mub_grasslUnbiasedPoly64 uint64_t l_GrasslF6Mub_grasslUnbiasedPoly64(uint64_t v_r0_1292_, uint64_t v_r1_1293_, uint64_t v_r2_1294_, uint64_t v_r3_1295_, uint64_t v_i0_1296_, uint64_t v_i1_1297_, uint64_t v_i2_1298_, uint64_t v_i3_1299_){
 _start:
 {
 uint64_t v___x_1300_; uint64_t v___x_1301_; uint64_t v___x_1302_; uint64_t v___x_1303_; uint64_t v___x_1304_; uint64_t v___x_1305_; uint64_t v___x_1306_; uint64_t v___x_1307_; uint64_t v___x_1308_; uint64_t v___x_1309_; uint64_t v___x_1310_; uint64_t v___x_1311_; uint64_t v___x_1312_; uint64_t v___x_1313_; uint64_t v___x_1314_; uint64_t v___x_1315_; uint64_t v___x_1316_; uint64_t v___x_1317_; uint64_t v___x_1318_; uint64_t v___x_1319_; uint64_t v___x_1320_; uint64_t v___x_1321_; uint64_t v___x_1322_; uint64_t v___x_1323_; uint64_t v___x_1324_; uint64_t v___x_1325_; uint64_t v___x_1326_; uint64_t v___x_1327_; uint64_t v___x_1328_; uint64_t v___x_1329_; uint64_t v___x_1330_; uint64_t v___x_1331_; uint64_t v___x_1332_; uint64_t v___x_1333_; uint64_t v___x_1334_; uint64_t v___x_1335_; uint64_t v___x_1336_; uint64_t v___x_1337_; uint64_t v___x_1338_; uint64_t v___x_1339_; uint64_t v___x_1340_; uint64_t v___x_1341_; uint64_t v___x_1342_; uint64_t v___x_1343_; uint64_t v___x_1344_; uint64_t v___x_1345_; uint64_t v___x_1346_; uint64_t v___x_1347_; uint64_t v___x_1348_; uint64_t v___x_1349_; uint64_t v___x_1350_; uint64_t v___x_1351_; uint64_t v___x_1352_; uint64_t v___x_1353_; uint64_t v___x_1354_; uint64_t v___x_1355_; uint64_t v___x_1356_; uint64_t v___x_1357_; uint64_t v___x_1358_; uint64_t v___x_1359_; uint64_t v___x_1360_; uint64_t v___x_1361_; uint64_t v___x_1362_; uint64_t v___x_1363_; uint64_t v___x_1364_; uint64_t v___x_1365_; uint64_t v___x_1366_; uint64_t v___x_1367_; uint64_t v___x_1368_; uint64_t v___x_1369_; uint64_t v___x_1370_; uint64_t v___x_1371_; uint64_t v___x_1372_; uint64_t v___x_1373_; uint64_t v___x_1374_; uint64_t v___x_1375_; uint64_t v___x_1376_; uint64_t v___x_1377_; uint64_t v___x_1378_; uint64_t v___x_1379_; uint64_t v___x_1380_; uint64_t v___x_1381_; uint64_t v___x_1382_; uint64_t v___x_1383_; uint64_t v___x_1384_; uint64_t v___x_1385_; uint64_t v___x_1386_; uint64_t v___x_1387_; uint64_t v___x_1388_; uint64_t v___x_1389_; uint64_t v___x_1390_; uint64_t v___x_1391_; uint64_t v___x_1392_; uint64_t v___x_1393_; uint64_t v___x_1394_; uint64_t v___x_1395_; uint64_t v___x_1396_; uint64_t v___x_1397_; uint64_t v___x_1398_; 
@@ -1041,7 +1041,7 @@ v___x_1398_ = lean_uint64_mul(v___x_1318_, v___x_1397_);
 return v___x_1398_;
 }
 }
-TRISM_Q_l_GrasslF6Mub_grasslIsUnbiased64 uint64_t l_GrasslF6Mub_grasslIsUnbiased64(uint64_t v_u1_1417_, uint64_t v_u2_1418_, uint64_t v_u3_1419_, uint64_t v_u4_1420_, uint64_t v_u5_1421_, uint64_t v_w1_1422_, uint64_t v_w2_1423_, uint64_t v_w3_1424_, uint64_t v_w4_1425_, uint64_t v_w5_1426_){
+COPULL_Q_l_GrasslF6Mub_grasslIsUnbiased64 uint64_t l_GrasslF6Mub_grasslIsUnbiased64(uint64_t v_u1_1417_, uint64_t v_u2_1418_, uint64_t v_u3_1419_, uint64_t v_u4_1420_, uint64_t v_u5_1421_, uint64_t v_w1_1422_, uint64_t v_w2_1423_, uint64_t v_w3_1424_, uint64_t v_w4_1425_, uint64_t v_w5_1426_){
 _start:
 {
 uint64_t v_re_1427_; uint64_t v___x_1428_; uint64_t v___x_1429_; uint64_t v_r3_1430_; uint64_t v___x_1431_; uint64_t v_b3_1432_; uint64_t v___x_1433_; uint64_t v_r2_1434_; uint64_t v___x_1435_; uint64_t v___x_1436_; uint64_t v_b2_1437_; uint64_t v___x_1438_; uint64_t v_r1_1439_; uint64_t v___x_1440_; uint64_t v___x_1441_; uint64_t v_b1_1442_; uint64_t v___x_1443_; uint64_t v_r0_1444_; uint64_t v_im_1445_; uint64_t v_i3_1446_; uint64_t v_c3_1447_; uint64_t v_i2_1448_; uint64_t v___x_1449_; uint64_t v_c2_1450_; uint64_t v_i1_1451_; uint64_t v___x_1452_; uint64_t v_c1_1453_; uint64_t v_i0_1454_; uint64_t v___x_1455_; 
@@ -1077,23 +1077,23 @@ v___x_1455_ = l_GrasslF6Mub_grasslUnbiasedPoly64(v_r0_1444_, v_r1_1439_, v_r2_14
 return v___x_1455_;
 }
 }
-#undef TRISM_Q_l_GrasslF6Mub_tagRad64
-#undef TRISM_Q_l_GrasslF6Mub_tagPhase64
-#undef TRISM_Q_l_GrasslF6Mub_phaseDiff12__64
-#undef TRISM_Q_l_GrasslF6Mub_iteLt64
-#undef TRISM_Q_l_GrasslF6Mub_radPhaseRe64
-#undef TRISM_Q_l_GrasslF6Mub_kroneckerPairRe64
-#undef TRISM_Q_l_GrasslF6Mub_grasslInnerRe64
-#undef TRISM_Q_l_GrasslF6Mub_radPhaseIm64
-#undef TRISM_Q_l_GrasslF6Mub_kroneckerPairIm64
-#undef TRISM_Q_l_GrasslF6Mub_grasslInnerIm64
-#undef TRISM_Q_l_GrasslF6Mub_u64Eq1
-#undef TRISM_Q_l_GrasslF6Mub_grasslIsOrth64
-#undef TRISM_Q_l_GrasslF6Mub_divStepBase64
-#undef TRISM_Q_l_GrasslF6Mub_divB10Base64
-#undef TRISM_Q_l_GrasslF6Mub_grasslUnbiasedPoly64
-#undef TRISM_Q_l_GrasslF6Mub_grasslIsUnbiased64
-#undef TRISM_LOCAL_THRESHOLD
+#undef COPULL_Q_l_GrasslF6Mub_tagRad64
+#undef COPULL_Q_l_GrasslF6Mub_tagPhase64
+#undef COPULL_Q_l_GrasslF6Mub_phaseDiff12__64
+#undef COPULL_Q_l_GrasslF6Mub_iteLt64
+#undef COPULL_Q_l_GrasslF6Mub_radPhaseRe64
+#undef COPULL_Q_l_GrasslF6Mub_kroneckerPairRe64
+#undef COPULL_Q_l_GrasslF6Mub_grasslInnerRe64
+#undef COPULL_Q_l_GrasslF6Mub_radPhaseIm64
+#undef COPULL_Q_l_GrasslF6Mub_kroneckerPairIm64
+#undef COPULL_Q_l_GrasslF6Mub_grasslInnerIm64
+#undef COPULL_Q_l_GrasslF6Mub_u64Eq1
+#undef COPULL_Q_l_GrasslF6Mub_grasslIsOrth64
+#undef COPULL_Q_l_GrasslF6Mub_divStepBase64
+#undef COPULL_Q_l_GrasslF6Mub_divB10Base64
+#undef COPULL_Q_l_GrasslF6Mub_grasslUnbiasedPoly64
+#undef COPULL_Q_l_GrasslF6Mub_grasslIsUnbiased64
+#undef COPULL_LOCAL_THRESHOLD
 #if defined(__GNUC__)
 #pragma GCC diagnostic pop
 #endif

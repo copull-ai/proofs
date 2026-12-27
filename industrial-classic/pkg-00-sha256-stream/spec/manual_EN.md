@@ -32,16 +32,18 @@ WGSL runs one workgroup per dispatch. Binding 0 starts with a 32-bit count, foll
 On RTL and PLC, reset first. Transfer one byte when ready, then assert finish alone on a ready cycle. Do not combine valid and finish. Done and error persist until reset. Read the eight words starting with the most significant.
 
 ## Reproduce the checks
-Run ./verify.sh in the unpacked directory to check the file inventory and compare 1,661 C99 input and split cases against the independent C99 FIPS 180-4 reference oracle using an ISO C99 compiler (zero Python required). Pass an independently saved inventory digest with --manifest. To run the C99 streaming test harness directly with AddressSanitizer and UndefinedBehaviorSanitizer:
+Run `./verify.sh` in the package directory on a POSIX host with `cc` and `gcc`. It checks the inventory and compares 1,661 C99 input and split cases with an independent C99 reference. Use `--manifest` with a separately obtained inventory digest. For ASan and UBSan, run the following commands.
 ```sh
-cc -std=c99 -D_XOPEN_SOURCE=700 -O2 -Wall -Wextra -Werror src/test.c -o /tmp/sha_test && /tmp/sha_test --sanitize
+build=$(mktemp -d) && \
+  cc -std=c99 -D_XOPEN_SOURCE=700 -O2 -Wall -Wextra -Werror src/test.c \
+    -o "$build/sha_test" && COPULL_EDITION_ROOT="$(pwd -P)" "$build/sha_test" --sanitize
 ```
-The AVR8 simulator compared 316 pairs of different inputs with matching lengths and split positions, including the original 24 pairs. Cycle counts matched for the SDK and for the entire call. These measurements do not bound physical timing. The SM75 results come from CPU interpretation of intermediate instructions.
-The terms of use are in spec/LICENSE.txt. The external test tools are not included.
+The historical AVR8 simulation in `receipts/observations.json` reports equal cycle counts for 316 pairs of different inputs with matching lengths and split positions. This covers the SDK and the full test call. Physical timing remains untested. The PLC test requires MatIEC and its generated C files.
+See the [MIT license](../../../LICENSES/MIT.txt). External test tools are not included.
 
 ## ATmega328P integration
 
-Use src/avr8/sha256.c in place of src/c99/sha256.c with the common header. Reading all 288 table bytes directly from flash leaves zero static SRAM for tables. With -Os the SDK occupies 3,248 bytes, or 3,540 bytes with the probe. Peak observed stack pointer displacement was 511 bytes. Reserve space separately for output and interrupts. The test ELF omits the firmware reset and startup routines.
+Compile `src/avr8/sha256.c` in place of `src/c99/sha256.c` with the common header and avr-libc. The historical `-Os` build in `receipts/images.json` used 3,248 bytes of flash for the SDK and 3,540 with the probe. The 288 bytes of tables occupied no static SRAM. The largest observed stack pointer displacement was 511 bytes. Reserve space separately for output and interrupts. The test ELF omitted firmware startup.
 
 ```sh
 avr-gcc -mmcu=atmega328p -std=c99 -Os -fno-tree-forwprop -Isrc/c99 -c src/avr8/sha256.c

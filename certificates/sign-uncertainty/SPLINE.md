@@ -187,30 +187,23 @@ At ten decimal places this gives a difference of $59977/10^{10}$.
 
 Interpreting the fraction over the reals gives the sharper outward
 rounding $r^2<0.30322040602924807476$. The Lean theorem states the
-ten-place inequality. This separate check uses only Python 3.10+
-and its standard library. The tangent addition formula gives
+ten-place inequality. The tangent addition formula gives
 $\pi/4=\arctan(1/2)+\arctan(1/3)$, since the sum is in the first
 quadrant and has tangent one. The alternating series with an even number
 of terms gives a lower bound. Adding the first omitted term gives an
 upper bound. Division reverses the order of the positive bounds for $\pi$.
 
-```python
-from fractions import Fraction as Q
+For $n=2,3$, put $a_n=\sum_{j=0}^{47}(-1)^j/((2j+1)n^{2j+1})$
+and $b_n=a_n+1/(97n^{97})$. Direct rational comparison gives
 
-def interval(n, terms=48):
-    lower = sum(Q((-1)**j, (2*j+1)*n**(2*j+1)) for j in range(terms))
-    return lower, lower + Q(1, (2*terms+1)*n**(2*terms+1))
-
-a, b = interval(2)
-c, d = interval(3)
-lo = Q(190519, 800000)/(b+d)
-hi = Q(190519, 800000)/(a+c)
-previous = Q(55065997109, 10**11)**2
-if not (Q("0.30322040602924807475") < lo < hi < Q("0.30322040602924807476")
-        < Q("0.3032204061") < previous):
-    raise ArithmeticError("radius comparison failed")
-print("Both decimal upper bounds hold.")
-```
+$$
+0.30322040602924807475
+<\frac{190519}{800000(b_2+b_3)}
+<\frac{190519}{800000(a_2+a_3)}
+<0.30322040602924807476
+<0.3032204061
+<(0.55065997109)^2.
+$$
 
 This last calculation checks the radii and rounding only.
 

@@ -1,0 +1,124 @@
+{
+  "lean": "4.36.0",
+  "basis": "The module ledger covers all constants, including generated declarations. The external check covers the dependency closure of all public theorems. Roots are entry points for reading and additional axiom reports.",
+  "images": [
+    {
+      "name": "proof/Cavlc.lean",
+      "sha256": "85d7f3cc8a40c93aa75fd590cd17023b4d41eda0db05c1392cf62e069c609948",
+      "bytes": 33330,
+      "lines": 675,
+      "explicit_imports": 0,
+      "constants": 99,
+      "axioms": [],
+      "public_theorems": 18,
+      "leanchecker": "pass",
+      "nanoda_declarations": 397,
+      "roots": [
+        "Cavlc.equivalent",
+        "Cavlc.encode_correct",
+        "Cavlc.encode_bits"
+      ]
+    },
+    {
+      "name": "proof/Corner.lean",
+      "sha256": "970101465edf5950e62daa0a15b7a57981cfcd8de4a19dd1a88fcebf5c4a2b6a",
+      "bytes": 42745,
+      "lines": 1135,
+      "explicit_imports": 0,
+      "constants": 235,
+      "axioms": [],
+      "public_theorems": 94,
+      "leanchecker": "pass",
+      "nanoda_declarations": 570,
+      "roots": [
+        "Corner.optimum",
+        "Corner.lower",
+        "Corner.upper",
+        "Corner.depthOneImpossible",
+        "Corner.physical",
+        "Corner.queryCorrect",
+        "Corner.queryBits",
+        "Corner.helperPorts"
+      ]
+    },
+    {
+      "name": "proof/Decoder.lean",
+      "sha256": "5064c781b190b9b4463d2a85680074ef0a7470623692c589906979e5229ec526",
+      "bytes": 7459,
+      "lines": 143,
+      "explicit_imports": 0,
+      "constants": 22,
+      "axioms": [],
+      "public_theorems": 8,
+      "leanchecker": "pass",
+      "nanoda_declarations": 313,
+      "roots": [
+        "Decoder.equivalent",
+        "Decoder.query_correct",
+        "Decoder.query_bits"
+      ]
+    },
+    {
+      "name": "proof/LowerBounds.lean",
+      "sha256": "7be26d9e26084c5ab57c3703734600f020c2fbd80af4683461d1e522af98a804",
+      "bytes": 48957,
+      "lines": 1452,
+      "explicit_imports": 0,
+      "constants": 158,
+      "axioms": [],
+      "public_theorems": 59,
+      "leanchecker": "pass",
+      "nanoda_declarations": 586,
+      "roots": [
+        "Limits.gate_wire",
+        "Limits.compose",
+        "Limits.ctrl_size",
+        "Limits.ctrl_depth",
+        "Limits.adder_size",
+        "Limits.adder_depth",
+        "Limits.dec_depth",
+        "Limits.cavlc_depth",
+        "Limits.int2float_depth",
+        "Limits.i2c_depth",
+        "Limits.router_depth"
+      ]
+    },
+    {
+      "name": "proof/SquarePatch.lean",
+      "sha256": "1dbcd2583ecc8b64d149d365b9d494ac2970c3894f629d7116275b6c1d87f011",
+      "bytes": 8951,
+      "lines": 209,
+      "explicit_imports": 0,
+      "constants": 68,
+      "axioms": [],
+      "public_theorems": 16,
+      "leanchecker": "pass",
+      "nanoda_declarations": 351,
+      "roots": [
+        "SquarePatch.localEquality",
+        "SquarePatch.network",
+        "SquarePatch.queryCorrect",
+        "SquarePatch.queryBits",
+        "SquarePatch.substitute"
+      ]
+    },
+    {
+      "name": "proof/Vote.lean",
+      "sha256": "f72c4e715a1e0b662244d609e60c0f0d1117b4b71f6c207a34c58542d8abd040",
+      "bytes": 10317,
+      "lines": 303,
+      "explicit_imports": 0,
+      "constants": 69,
+      "axioms": [],
+      "public_theorems": 23,
+      "leanchecker": "pass",
+      "nanoda_declarations": 403,
+      "roots": [
+        "Vote.majority1001",
+        "Vote.voteCorrect",
+        "Vote.voteDriven",
+        "Vote.finalGate"
+      ]
+    }
+  ]
+}

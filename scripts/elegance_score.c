@@ -836,7 +836,7 @@ static int score_one_lean_file(const char *lean_bin, const char *src_path,
     memcpy(stem, base, (size_t)(dot - base));
     stem[dot - base] = '\0';
 
-    make_tmp_template(tmp_tpl, sizeof(tmp_tpl), "trism-escore-XXXXXX");
+    make_tmp_template(tmp_tpl, sizeof(tmp_tpl), "copull-escore-XXXXXX");
     work = mkdtemp(tmp_tpl);
     if (!work) die_msg("mkdtemp failed");
     snprintf(olean_p, sizeof(olean_p), "%s/%s.olean", work, stem);

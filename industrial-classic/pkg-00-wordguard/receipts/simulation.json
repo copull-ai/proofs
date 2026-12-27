@@ -22,8 +22,12 @@
     "c99/wordguard.c": "e5e8dfdfb6b50b092c2722f3008b63c798ca97fffae008f3cceff5e6775df48f"
   },
   "files": {
-    "HOWTO.md": "c6fca4794ecd1bbc447bec71c117d9b9b707cacb9227201bcf62a423915e1ceb",
+    "HOWTO.md": "1e3d2f67816e146a4b515ea334897137a7858fb2013732afd90ec2091ab0290f",
     "sf_wg_choose.c": "2d37714d9c3c93ac0f5b2789faa398a6c1b6b689d01eaff767425d184ac3f147"
   },
-  "kind": "C99 simulated callbacks, no proprietary runtime"
+  "kind": "C99 simulated callbacks, no proprietary runtime",
+  "documentation": {
+    "previous_sha256": "c6fca4794ecd1bbc447bec71c117d9b9b707cacb9227201bcf62a423915e1ceb",
+    "change": "The port descriptions were corrected. The tested code and callback results are unchanged."
+  }
 }

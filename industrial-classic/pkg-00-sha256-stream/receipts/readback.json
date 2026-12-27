@@ -4,7 +4,7 @@
   "export_ndjson_bytes": 1625374,
   "export_ndjson_sha256": "d188d4d6ed591dc03ab0263ca39b44d530f738491d999f1e6963b1d40af1704c",
   "formal_receipt_sha256": "4aa6e689c4efabc8ffcba3425b84dc137fbeaf427b4ff8303f3b0b3f0c850023",
-  "format": "trism-gate436/1",
+  "format": "copull-lean-readback/1",
   "gate1_hygiene_ok": true,
   "gate2_lean436_ok": true,
   "gate3_leanchecker_ok": true,

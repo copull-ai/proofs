@@ -57,15 +57,6 @@
           "stack": 0,
           "steps": 6,
           "summary_sha256": "1956d02b33cea226ec22fdee34480be95b4e42206552214e9e7edb23c28cc236"
-        },
-        "SM75": {
-          "cycles": null,
-          "elf_sha256": "f067720010ca33d9758f1c2a561a5a6e6e0031da47368846066fbc9daa341ee6",
-          "output_sha256": "86c632107352db95e6bd09f9c50a15f8ede87ce25779eb5abde5057c88176ef6",
-          "rom": 3112,
-          "stack": 0,
-          "steps": 18,
-          "summary_sha256": "4e911b0888525342a46a7026c36d8502078c1acb0d2952e0b9976593b0df84c0"
         }
       },
       "high": 0,
@@ -144,15 +135,6 @@
           "stack": 0,
           "steps": 8,
           "summary_sha256": "e41d52fc83890ff388771fd644b0ad3b72ba1d6cca3294feb8e9f08e45666653"
-        },
-        "SM75": {
-          "cycles": null,
-          "elf_sha256": "f45c5bd8dd585ad13f486be48ddbd434177b92342faf518cee44bc245f892d59",
-          "output_sha256": "130c558ab7ed4e42e6aabdde7d5808bc99ef0cf0c1dbb782a086fc60338433fd",
-          "rom": 3240,
-          "stack": 0,
-          "steps": 21,
-          "summary_sha256": "ae574985658f9dfd96195f9dc5ef597c3e9c98898039d87e50a6566b4960da0a"
         }
       },
       "high": 0,
@@ -167,8 +149,7 @@
     "AVR8": "Compiled function size. Step and cycle counts include the entry jump.",
     "M0": "Function size, executable model and QEMU.",
     "M4": "Function size, executable model and QEMU.",
-    "RV32IM": "Function size, executable model and QEMU.",
-    "SM75": "Whole cubin size, assembler stack and interpreted PTX steps."
+    "RV32IM": "Function size, executable model and QEMU."
   },
   "peak": {
     "avr8": {
@@ -198,13 +179,6 @@
       "samples": 64,
       "stack": 0,
       "steps": 8
-    },
-    "sm75": {
-      "cycles": null,
-      "rom": 3240,
-      "samples": 64,
-      "stack": 0,
-      "steps": 21
     }
   },
   "ports": {

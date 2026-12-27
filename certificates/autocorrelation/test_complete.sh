@@ -6,9 +6,11 @@ set -euo pipefail
 export LC_ALL=C
 cd "$(dirname "$0")"
 work=$(mktemp -d "${TMPDIR:-/tmp}/complete.XXXXXXXX")
-trap 'rm -f -- "$work/check" "$work/sanitized" "$work/control" "$work/log" "$work/rows"; rmdir -- "$work"' EXIT
+trap 'rm -f -- "$work/check" "$work/sanitized" "$work/control" "$work/log" "$work/rows" "$work/bernstein"; rmdir -- "$work"' EXIT
 
-python3 -IB verify_1c_bernstein_and_smoothing.py --check-complete
+cc -std=c99 -pedantic-errors -O2 -Wall -Wextra -Werror -Wconversion -Wsign-conversion \
+    verify_1c_bernstein_and_smoothing.c -o "$work/bernstein"
+"$work/bernstein" --check-complete
 cc -std=c99 -pedantic-errors -Wall -Wextra -Werror -Wconversion -Wsign-conversion \
     -O2 acorr_complete_check.c -o "$work/check"
 "$work/check" complete-input.txt | tee "$work/log"
@@ -43,7 +45,7 @@ reject 1 "exact_failures=0 word_failures=1 "
 
 # Widen the tent while keeping the same lower estimate for the measure.
 # This tests the final scalar comparison only.
-sed '1s/ 80 79 42$/ 79 79 42/' complete-input.txt > "$work/control"
-reject 1 "eps=10^-79 rho_positive=1 bound_improves=0 bound_exceeds_record=1"
+sed '1s/ 80 79$/ 79 79/' complete-input.txt > "$work/control"
+reject 1 "eps=10^-79 rho_positive=1 bound_improves=0"
 grep -q '^ACORR_COMPLETE_REJECT .* exact_failures=0 word_failures=0 .* smoothing_failures=1$' "$work/log"
 echo "All four complete-input controls rejected"

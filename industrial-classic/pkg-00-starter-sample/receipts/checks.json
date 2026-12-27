@@ -18,33 +18,10 @@
     {
       "accepted": true,
       "basis": {
-        "receipts/sm75.json": "6fcd4a748fef638d992e673efb3177e82a811b95e9d46b96cf1b95a1287621c9",
-        "src/c99/word.c": "30a2862cb7ea3ff4732642df761e9141ab029e85e65e41c22ad81de1d72ad1f1"
-      },
-      "cases": 3,
-      "id": "sm-device",
-      "kind": "compiled",
-      "scope": "Three offline SM75 profiles built twice. Physical execution was not measured."
-    },
-    {
-      "accepted": true,
-      "basis": {
-        "receipts/sm75.json": "6fcd4a748fef638d992e673efb3177e82a811b95e9d46b96cf1b95a1287621c9",
-        "src/c99/word.c": "30a2862cb7ea3ff4732642df761e9141ab029e85e65e41c22ad81de1d72ad1f1",
-        "src/oracle.c": "e153b8b206c5d83ffb2e11121e04ddbf928e359c60ef5cd8af952de4d03115ba"
-      },
-      "cases": 680,
-      "id": "ptx",
-      "kind": "model",
-      "scope": "PTX interpreter values for the shared program."
-    },
-    {
-      "accepted": true,
-      "basis": {
         "receipts/functions.json": "18e7caeab6d93c98fcfcd67f22fb1d33e8b620969cd5048164e2779ac4f7eaa6",
         "receipts/generated.json": "aa2ef602433e1478f9c0c1c81da2811925f5dc009bff5f766383ec5acbc84e05",
-        "receipts/laws.json": "081c132f026f2266a37be6d29c92453c2fc5bfb0ab247f50782e26ee130dc91f",
-        "receipts/logic.json": "0ddace0a73746efd6c5b074ee3c5e959ab348a4ccf752ed51894bce5693d39ed"
+        "receipts/laws.json": "bf98f362252fc236fff687a23ea8ceba6636697daad04abb75327f399aaceaff",
+        "receipts/logic.json": "389ca66f1313b02814c0a9c60a9fcda5e7600ad2a324a64a5732b48331d42ace"
       },
       "cases": 4,
       "id": "associated",
@@ -68,8 +45,8 @@
         "src/rtl/word.v": "39c5e8a5abb37cb69c1689619d505accd7dcbbba7b5d5c6df9f5a1973a4ff2d4",
         "src/rust/check.rs": "7a5283437c4090ad60d7982a5bf752be51bebca0f5f70e3e93411f240c274df8",
         "src/rust/ramp.rs": "fe34eb16ffe47e2db2542a2b6027df3018571bb34c00590b9c1906d6099b099b",
-        "src/test.c": "36b1d067d58beb5771e7d1462ebccbe21f6d7a33e323858121616001a8cd89a4",
-        "src/wasm/build.c": "46b7a0a74d06a4ccb8a04edefdf6503de2dd329a22315e659d47d5dd7bc8bb30",
+        "src/test.c": "080fc7230f40a63fed3ac3c898fcbf9176328498a473ecd961363e3d8d75c35b",
+        "src/wasm/build.c": "f64f59a825c3ac7dbcbd256af3121f6fe092d5526ae05c0e445e5ed68bfd7998",
         "src/wasm/check.mjs": "c28038715af9c6b9f108b1ab5481057eab90482f6c6db1abb3b57963fd7aeebe",
         "src/wasm/ramp.mjs": "fc9aafd97e2807be591255e4272822c99cfd5413a1183f0be9be837ce09f9bad",
         "src/wasm/ramp.wasm": "15a03912a2143de26ac1c055e7e558c9ee25769df77f58d97a32460a9af1d426"
@@ -127,7 +104,7 @@
     {
       "accepted": false,
       "basis": {
-        "spec/manual_EN.md": "350c8097fabfe7ae088791a851fb2e397d542f43508a1eebb3cc0a9f3c11951b",
+        "spec/manual_EN.md": "16416628f3777e89a1cf36ba6d2463d1f060c1b66e5b4390efe2d5c886bb5923",
         "src/c99/word.c": "30a2862cb7ea3ff4732642df761e9141ab029e85e65e41c22ad81de1d72ad1f1"
       },
       "cases": 0,
@@ -144,7 +121,10 @@
       "src/c99/word.c": "e2994f716c0e8426dffc83a782c08123c2d29fcf0fe7e4995c62582cc7627fc8",
       "src/rust/ramp.rs": "7e13f565312e8db6ecaccfcaf44db8734109fc70a776ca71e07c7e0e8354f175",
       "receipts/logic.json": "d10b207de8c17c57bebf53e7752d098d61e6cb08e141fcdccb3bce0f60e4ebff",
-      "spec/manual_EN.md": "0e6bd534b96bd40d984854e369b7d4e7b036a6ea0f161887bf867cfc1c7b83a8"
+      "spec/manual_EN.md": "0e6bd534b96bd40d984854e369b7d4e7b036a6ea0f161887bf867cfc1c7b83a8",
+      "receipts/laws.json": "081c132f026f2266a37be6d29c92453c2fc5bfb0ab247f50782e26ee130dc91f",
+      "src/test.c": "36b1d067d58beb5771e7d1462ebccbe21f6d7a33e323858121616001a8cd89a4",
+      "src/wasm/build.c": "46b7a0a74d06a4ccb8a04edefdf6503de2dd329a22315e659d47d5dd7bc8bb30"
     }
   }
 }

@@ -1,6 +1,6 @@
 # Certificates for powered descent
 
-A candidate trajectory and a lower bound can be checked together. For a
+A fixed trajectory and a lower bound can be checked together. For a
 32-step model of powered descent, the [integer checker theorem](proof/GFoldLosslessSOCP.lean#L2732)
 gives both feasibility and a bound on the gap. A [stronger check](proof/GFoldLosslessSOCP.lean#L5004)
 also covers the time between grid points. The model assumes constant
@@ -71,14 +71,44 @@ requires a trusted 120-byte prefix and a decision other than the rejection
 code. It identifies two agreeing records, checks the encoded problem and
 gives the affine guarantees for the selected record.
 
-The [C99 solver](c99/gfold_int_solver.c) proposes a candidate for the
-[integer checker](c99/gfold_flight_gate.c). A failed search or a rejected packet by itself says nothing
-about the feasibility of other trajectories. The Lean proof is independent
-of these handwritten C programs. Their arithmetic, parsing, compilation
-and execution require separate review. The [examples](examples/cases.json) supply
-fixed outputs for regression tests. Two comments in the test sources refer
-to derivations in `AffineLimit.md` and `SymmetricSearch.md`, which are
-omitted here. The tests check the integer inequalities directly.
+The [C99 gate](c99/gfold_flight_gate.c) checks one supplied packet.
+A rejected packet by itself says nothing about the feasibility of other
+trajectories. The [inequality checker](c99/gfold_abort_gate.c) separately
+checks a strict violation of a necessary condition.
+
+The Lean proofs and the handwritten C programs have different scopes.
+The Lean theorems do not verify the C implementations, JSON reader,
+compiler or executable. The C tests replay fixed inputs. They do not
+reproduce or test the process that originally produced those inputs.
+
+## Read the fixed examples
+
+The [reader](c99/check_examples.c) checks 24 records in 11 JSON files.
+It expects the published field order, case names, scales, integer syntax
+and array lengths. Each record contains the initial data and a packet
+with a direction, 32 controls and 32 slacks.
+
+* Ten base packets pass both the discrete and whole-interval checks.
+  The `gate` field records the discrete result.
+* Twelve packets additionally supply two direction endpoints. All pass
+  the affine whole-interval check. For ten of these, the constant direction
+  misses the strict gap threshold (code 23). For the other two, both
+  directions pass. The fields `constant_gate` and `affine_gate` give the
+  whole-interval results.
+* The [burn](examples/cases.json) and [tilt](examples/gust.json) reports
+  each contain a reason, witness and bound. Their zero packets are
+  placeholders. Code 11 rejects the zero slack. The separate inequality
+  check establishes the reported violation.
+
+For every accepted packet the reader sums the slacks, evaluates the
+directional bound and checks the gap. It compares the affine sum with
+an independent expression using the position and velocity endpoints.
+The [reference calculation](c99/test_gfold_reference.c) uses decimal
+limbs and direct sums over earlier controls. It checks all 33 nodes
+and all 32 intervals of each accepted packet, including the polynomial
+force bounds at both ends of each interval. For the two placeholders it
+checks the failure at the first slack. In all 24 cases the reader also
+checks a pair of identical byte records and a one-bit disagreement.
 
 ## Reproduce the checks
 
@@ -90,22 +120,29 @@ From the repository root, follow the
 ```
 
 The [source record](receipts/originals.json) identifies the Lean 4.36.0
-module. The axiom audit found no dependencies on axioms among 2,742
+module. The recorded axiom audit found no dependencies on axioms among 2,742
 module constants, including generated declarations. `leanchecker` accepted
 the module. The 155 selected entry points guide readers through the proof.
 The separate `nanoda_bin` check covered 3,172 declarations
 in the dependency closure of all 1,567 public theorems.
 
-For the [C tests](../../scripts/test_rocket.sh), use Linux with an ELF
-target, GCC, GNU binutils, AddressSanitizer and UndefinedBehaviorSanitizer.
+The [C tests](../../scripts/test_rocket.sh) run on Linux with an ELF
+target, Bash, GCC, GNU binutils, coreutils, sed, grep, AddressSanitizer
+and UndefinedBehaviorSanitizer.
 
 ```sh
 ./scripts/test_rocket.sh
 ```
 
-The tests run ordinary and instrumented builds, check the ordinary build
-of the linked core for unresolved symbols and compare example outputs byte for byte. The
-results apply to the tested builds and inputs. They give no worst-case
-execution time or guarantee of behavior on other processors.
+The script checks file digests, builds the four freestanding C units
+and checks the ordinary linked object for unresolved symbols. It
+compares test outputs from optimized and instrumented builds.
+The tests cover all 25 flight status codes, the strict gap boundary,
+byte encodings, voting and [between-node failures](c99/test_gfold_boundaries.c).
+They also require rejection of 1,408 one-unit changes to individual
+slacks and 31 changes to copies of the input files.
+
+These results apply to the tested builds and inputs. They give no
+worst-case execution time or guarantee of behavior on other processors.
 
 [MIT license](../../LICENSES/MIT.txt)

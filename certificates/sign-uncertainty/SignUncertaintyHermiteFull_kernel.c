@@ -4,8 +4,8 @@
 /* Lean 4.36.0 Unmodified Scalar Slice (lean -c verbatim function bodies) */
 /* Handwritten adapter for these fixed-width expressions only. */
 #include <stdint.h>
-#define TRISM_SCALAR_EXPORT_INLINE static inline
-#define TRISM_SCALAR_EXPORT_LARGE static
+#define COPULL_SCALAR_EXPORT_INLINE static inline
+#define COPULL_SCALAR_EXPORT_LARGE static
 #define lean_uint64_add(a, b) ((uint64_t)(a) + (uint64_t)(b))
 #define lean_uint64_dec_le(a, b) ((uint8_t)((uint64_t)(a) <= (uint64_t)(b)))
 #if defined(__GNUC__)
@@ -14,24 +14,24 @@
 #pragma GCC diagnostic ignored "-Wunused-label"
 #pragma GCC diagnostic ignored "-Wunused-but-set-variable"
 #endif
-#ifdef TRISM_SCALAR_INLINE_THRESHOLD
-#define TRISM_LOCAL_THRESHOLD TRISM_SCALAR_INLINE_THRESHOLD
+#ifdef COPULL_SCALAR_INLINE_THRESHOLD
+#define COPULL_LOCAL_THRESHOLD COPULL_SCALAR_INLINE_THRESHOLD
 #else
-#define TRISM_LOCAL_THRESHOLD 64
+#define COPULL_LOCAL_THRESHOLD 64
 #endif
-#if 7 > TRISM_LOCAL_THRESHOLD
-#define TRISM_Q_l_Core_ChebBound_envStepWord TRISM_SCALAR_EXPORT_LARGE
+#if 7 > COPULL_LOCAL_THRESHOLD
+#define COPULL_Q_l_Core_ChebBound_envStepWord COPULL_SCALAR_EXPORT_LARGE
 #else
-#define TRISM_Q_l_Core_ChebBound_envStepWord TRISM_SCALAR_EXPORT_INLINE
+#define COPULL_Q_l_Core_ChebBound_envStepWord COPULL_SCALAR_EXPORT_INLINE
 #endif
-TRISM_Q_l_Core_ChebBound_envStepWord uint64_t l_Core_ChebBound_envStepWord(uint64_t v_acc_953_, uint64_t v_h_954_);
-#if 8 > TRISM_LOCAL_THRESHOLD
-#define TRISM_Q_l_Core_ChebBound_envOkWord TRISM_SCALAR_EXPORT_LARGE
+COPULL_Q_l_Core_ChebBound_envStepWord uint64_t l_Core_ChebBound_envStepWord(uint64_t v_acc_953_, uint64_t v_h_954_);
+#if 8 > COPULL_LOCAL_THRESHOLD
+#define COPULL_Q_l_Core_ChebBound_envOkWord COPULL_SCALAR_EXPORT_LARGE
 #else
-#define TRISM_Q_l_Core_ChebBound_envOkWord TRISM_SCALAR_EXPORT_INLINE
+#define COPULL_Q_l_Core_ChebBound_envOkWord COPULL_SCALAR_EXPORT_INLINE
 #endif
-TRISM_Q_l_Core_ChebBound_envOkWord uint64_t l_Core_ChebBound_envOkWord(uint64_t v_acc_964_, uint64_t v_h0_965_);
-TRISM_Q_l_Core_ChebBound_envStepWord uint64_t l_Core_ChebBound_envStepWord(uint64_t v_acc_953_, uint64_t v_h_954_){
+COPULL_Q_l_Core_ChebBound_envOkWord uint64_t l_Core_ChebBound_envOkWord(uint64_t v_acc_964_, uint64_t v_h0_965_);
+COPULL_Q_l_Core_ChebBound_envStepWord uint64_t l_Core_ChebBound_envStepWord(uint64_t v_acc_953_, uint64_t v_h_954_){
 _start:
 {
 uint64_t v___x_955_; uint64_t v___x_956_; uint64_t v___x_957_; 
@@ -41,7 +41,7 @@ v___x_957_ = lean_uint64_add(v___x_955_, v___x_956_);
 return v___x_957_;
 }
 }
-TRISM_Q_l_Core_ChebBound_envOkWord uint64_t l_Core_ChebBound_envOkWord(uint64_t v_acc_964_, uint64_t v_h0_965_){
+COPULL_Q_l_Core_ChebBound_envOkWord uint64_t l_Core_ChebBound_envOkWord(uint64_t v_acc_964_, uint64_t v_h0_965_){
 _start:
 {
 uint8_t v___x_966_; 
@@ -60,9 +60,9 @@ return v___x_968_;
 }
 }
 }
-#undef TRISM_Q_l_Core_ChebBound_envStepWord
-#undef TRISM_Q_l_Core_ChebBound_envOkWord
-#undef TRISM_LOCAL_THRESHOLD
+#undef COPULL_Q_l_Core_ChebBound_envStepWord
+#undef COPULL_Q_l_Core_ChebBound_envOkWord
+#undef COPULL_LOCAL_THRESHOLD
 #if defined(__GNUC__)
 #pragma GCC diagnostic pop
 #endif

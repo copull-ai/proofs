@@ -2,9 +2,7 @@
  * Copyright (c) 2026 Natsuki Yamaguchi (Copull)
  * https://copull.ai  https://github.com/copull-ai/proofs
  */
-/* Check an infeasibility report from integer inequalities alone. This
- * translation unit links without either the solver or the flight gate.
- */
+/* Check an infeasibility report from integer inequalities alone. */
 #include "gfold_abort_gate.h"
 
 #if GFOLD_N != 32
@@ -82,7 +80,7 @@ static int compare(Vector v, int64_t t)
     return d.high > 0 || d.mid % RADIX != 0 || d.low % RADIX != 0;
 }
 
-static uint32_t verify_ceiling(const GFoldSolverReport *r, uint32_t reason,
+static uint32_t verify_ceiling(const GFoldAbortCertificate *r, uint32_t reason,
                                Vector v, int64_t bound)
 {
     if (r->reason != reason) {
@@ -100,7 +98,7 @@ static uint32_t verify_ceiling(const GFoldSolverReport *r, uint32_t reason,
 /* The tilt witness divided by p_tilt equals the larger of the rounded
  * down impulse norm and the minimum impulse implied by the lower limit.
  */
-static uint32_t verify_tilt(const GFoldProblem *p, const GFoldSolverReport *r,
+static uint32_t verify_tilt(const GFoldProblem *p, const GFoldAbortCertificate *r,
                             Vector impulse, int64_t minimum)
 {
     const int64_t t = r->witness / p->p_tilt;
@@ -117,7 +115,7 @@ static uint32_t verify_tilt(const GFoldProblem *p, const GFoldSolverReport *r,
     return GFOLD_ABORT_GATE_OK;
 }
 
-static uint32_t first_failure(const GFoldProblem *p, const GFoldSolverReport *r)
+static uint32_t first_failure(const GFoldProblem *p, const GFoldAbortCertificate *r)
 {
     const int64_t dry = p->z0 - p->z_dry;
     const int64_t base = 32 * p->amax;
@@ -151,21 +149,14 @@ static uint32_t first_failure(const GFoldProblem *p, const GFoldSolverReport *r)
     return verify_tilt(p, r, impulse, 5 * need);
 }
 
-uint32_t gfold_abort_gate(const GFoldProblem *problem, uint32_t status,
-                          const GFoldSolverReport *report)
+uint32_t gfold_abort_gate(const GFoldProblem *problem,
+                          const GFoldAbortCertificate *report)
 {
     if (!problem || !report) {
         return GFOLD_ABORT_GATE_NULL;
     }
-    if (status != GFOLD_INFEASIBLE) {
-        return GFOLD_ABORT_GATE_STATUS;
-    }
     if (!valid(problem)) {
         return GFOLD_ABORT_GATE_INPUT;
-    }
-    if (report->iterations || report->seed_gate != GFOLD_NOT_CHECKED ||
-        report->last_gate != GFOLD_NOT_CHECKED || report->selected != GFOLD_NOT_CHECKED) {
-        return GFOLD_ABORT_GATE_REPORT;
     }
     if (report->reason < GFOLD_ABORT_INITIAL || report->reason > GFOLD_ABORT_TILT) {
         return GFOLD_ABORT_GATE_REASON;
@@ -176,4 +167,3 @@ uint32_t gfold_abort_gate(const GFoldProblem *problem, uint32_t status,
     }
     return first_failure(problem, report);
 }
-

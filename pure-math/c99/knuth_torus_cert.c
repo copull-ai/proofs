@@ -65,66 +65,66 @@
 #pragma GCC diagnostic ignored "-Wunused-label"
 #pragma GCC diagnostic ignored "-Wunused-but-set-variable"
 #endif
-#ifdef TRISM_SCALAR_INLINE_THRESHOLD
-#define TRISM_LOCAL_THRESHOLD TRISM_SCALAR_INLINE_THRESHOLD
+#ifdef COPULL_SCALAR_INLINE_THRESHOLD
+#define COPULL_LOCAL_THRESHOLD COPULL_SCALAR_INLINE_THRESHOLD
 #else
-#define TRISM_LOCAL_THRESHOLD 64
+#define COPULL_LOCAL_THRESHOLD 64
 #endif
-#if 8 > TRISM_LOCAL_THRESHOLD
-#define TRISM_Q_l___private_Knuth_0__Crystal_KnuthCycles_addMod64 TRISM_SCALAR_EXPORT_LARGE
+#if 8 > COPULL_LOCAL_THRESHOLD
+#define COPULL_Q_l___private_Knuth_0__Crystal_KnuthCycles_addMod64 COPULL_SCALAR_EXPORT_LARGE
 #else
-#define TRISM_Q_l___private_Knuth_0__Crystal_KnuthCycles_addMod64 TRISM_SCALAR_EXPORT_INLINE
+#define COPULL_Q_l___private_Knuth_0__Crystal_KnuthCycles_addMod64 COPULL_SCALAR_EXPORT_INLINE
 #endif
-TRISM_Q_l___private_Knuth_0__Crystal_KnuthCycles_addMod64 uint64_t l___private_Knuth_0__Crystal_KnuthCycles_addMod64(uint64_t v_m_1787_, uint64_t v_a_1788_, uint64_t v_b_1789_);
-#if 9 > TRISM_LOCAL_THRESHOLD
-#define TRISM_Q_l___private_Knuth_0__Crystal_KnuthCycles_u64IsOdd TRISM_SCALAR_EXPORT_LARGE
+COPULL_Q_l___private_Knuth_0__Crystal_KnuthCycles_addMod64 uint64_t l___private_Knuth_0__Crystal_KnuthCycles_addMod64(uint64_t v_m_1787_, uint64_t v_a_1788_, uint64_t v_b_1789_);
+#if 9 > COPULL_LOCAL_THRESHOLD
+#define COPULL_Q_l___private_Knuth_0__Crystal_KnuthCycles_u64IsOdd COPULL_SCALAR_EXPORT_LARGE
 #else
-#define TRISM_Q_l___private_Knuth_0__Crystal_KnuthCycles_u64IsOdd TRISM_SCALAR_EXPORT_INLINE
+#define COPULL_Q_l___private_Knuth_0__Crystal_KnuthCycles_u64IsOdd COPULL_SCALAR_EXPORT_INLINE
 #endif
-TRISM_Q_l___private_Knuth_0__Crystal_KnuthCycles_u64IsOdd uint8_t l___private_Knuth_0__Crystal_KnuthCycles_u64IsOdd(uint64_t v_m_1766_);
-#if 11 > TRISM_LOCAL_THRESHOLD
-#define TRISM_Q_l___private_Knuth_0__Crystal_KnuthCycles_u64Eq TRISM_SCALAR_EXPORT_LARGE
+COPULL_Q_l___private_Knuth_0__Crystal_KnuthCycles_u64IsOdd uint8_t l___private_Knuth_0__Crystal_KnuthCycles_u64IsOdd(uint64_t v_m_1766_);
+#if 11 > COPULL_LOCAL_THRESHOLD
+#define COPULL_Q_l___private_Knuth_0__Crystal_KnuthCycles_u64Eq COPULL_SCALAR_EXPORT_LARGE
 #else
-#define TRISM_Q_l___private_Knuth_0__Crystal_KnuthCycles_u64Eq TRISM_SCALAR_EXPORT_INLINE
+#define COPULL_Q_l___private_Knuth_0__Crystal_KnuthCycles_u64Eq COPULL_SCALAR_EXPORT_INLINE
 #endif
-TRISM_Q_l___private_Knuth_0__Crystal_KnuthCycles_u64Eq uint8_t l___private_Knuth_0__Crystal_KnuthCycles_u64Eq(uint64_t v_a_1754_, uint64_t v_b_1755_);
-#if 53 > TRISM_LOCAL_THRESHOLD
-#define TRISM_Q_l___private_Knuth_0__Crystal_KnuthCycles_lStarPerm64 TRISM_SCALAR_EXPORT_LARGE
+COPULL_Q_l___private_Knuth_0__Crystal_KnuthCycles_u64Eq uint8_t l___private_Knuth_0__Crystal_KnuthCycles_u64Eq(uint64_t v_a_1754_, uint64_t v_b_1755_);
+#if 53 > COPULL_LOCAL_THRESHOLD
+#define COPULL_Q_l___private_Knuth_0__Crystal_KnuthCycles_lStarPerm64 COPULL_SCALAR_EXPORT_LARGE
 #else
-#define TRISM_Q_l___private_Knuth_0__Crystal_KnuthCycles_lStarPerm64 TRISM_SCALAR_EXPORT_INLINE
+#define COPULL_Q_l___private_Knuth_0__Crystal_KnuthCycles_lStarPerm64 COPULL_SCALAR_EXPORT_INLINE
 #endif
-TRISM_Q_l___private_Knuth_0__Crystal_KnuthCycles_lStarPerm64 uint64_t l___private_Knuth_0__Crystal_KnuthCycles_lStarPerm64(uint64_t v_m_1850_, uint64_t v_i_1851_, uint64_t v_j_1852_);
-#if 92 > TRISM_LOCAL_THRESHOLD
-#define TRISM_Q_l___private_Knuth_0__Crystal_KnuthCycles_routePerm64 TRISM_SCALAR_EXPORT_LARGE
+COPULL_Q_l___private_Knuth_0__Crystal_KnuthCycles_lStarPerm64 uint64_t l___private_Knuth_0__Crystal_KnuthCycles_lStarPerm64(uint64_t v_m_1850_, uint64_t v_i_1851_, uint64_t v_j_1852_);
+#if 92 > COPULL_LOCAL_THRESHOLD
+#define COPULL_Q_l___private_Knuth_0__Crystal_KnuthCycles_routePerm64 COPULL_SCALAR_EXPORT_LARGE
 #else
-#define TRISM_Q_l___private_Knuth_0__Crystal_KnuthCycles_routePerm64 TRISM_SCALAR_EXPORT_INLINE
+#define COPULL_Q_l___private_Knuth_0__Crystal_KnuthCycles_routePerm64 COPULL_SCALAR_EXPORT_INLINE
 #endif
-TRISM_Q_l___private_Knuth_0__Crystal_KnuthCycles_routePerm64 uint64_t l___private_Knuth_0__Crystal_KnuthCycles_routePerm64(uint64_t v_m_1883_, uint64_t v_i_1884_, uint64_t v_j_1885_, uint64_t v_k_1886_);
-#if 11 > TRISM_LOCAL_THRESHOLD
-#define TRISM_Q_l___private_Knuth_0__Crystal_KnuthCycles_pick3 TRISM_SCALAR_EXPORT_LARGE
+COPULL_Q_l___private_Knuth_0__Crystal_KnuthCycles_routePerm64 uint64_t l___private_Knuth_0__Crystal_KnuthCycles_routePerm64(uint64_t v_m_1883_, uint64_t v_i_1884_, uint64_t v_j_1885_, uint64_t v_k_1886_);
+#if 11 > COPULL_LOCAL_THRESHOLD
+#define COPULL_Q_l___private_Knuth_0__Crystal_KnuthCycles_pick3 COPULL_SCALAR_EXPORT_LARGE
 #else
-#define TRISM_Q_l___private_Knuth_0__Crystal_KnuthCycles_pick3 TRISM_SCALAR_EXPORT_INLINE
+#define COPULL_Q_l___private_Knuth_0__Crystal_KnuthCycles_pick3 COPULL_SCALAR_EXPORT_INLINE
 #endif
-TRISM_Q_l___private_Knuth_0__Crystal_KnuthCycles_pick3 uint64_t l___private_Knuth_0__Crystal_KnuthCycles_pick3(uint64_t v_c_1801_, uint64_t v_d0_1802_, uint64_t v_d1_1803_, uint64_t v_d2_1804_);
-#if 52 > TRISM_LOCAL_THRESHOLD
-#define TRISM_Q_l___private_Knuth_0__Crystal_KnuthCycles_permDir64 TRISM_SCALAR_EXPORT_LARGE
+COPULL_Q_l___private_Knuth_0__Crystal_KnuthCycles_pick3 uint64_t l___private_Knuth_0__Crystal_KnuthCycles_pick3(uint64_t v_c_1801_, uint64_t v_d0_1802_, uint64_t v_d1_1803_, uint64_t v_d2_1804_);
+#if 52 > COPULL_LOCAL_THRESHOLD
+#define COPULL_Q_l___private_Knuth_0__Crystal_KnuthCycles_permDir64 COPULL_SCALAR_EXPORT_LARGE
 #else
-#define TRISM_Q_l___private_Knuth_0__Crystal_KnuthCycles_permDir64 TRISM_SCALAR_EXPORT_INLINE
+#define COPULL_Q_l___private_Knuth_0__Crystal_KnuthCycles_permDir64 COPULL_SCALAR_EXPORT_INLINE
 #endif
-TRISM_Q_l___private_Knuth_0__Crystal_KnuthCycles_permDir64 uint64_t l___private_Knuth_0__Crystal_KnuthCycles_permDir64(uint64_t v_p_1819_, uint64_t v_c_1820_);
-#if 10 > TRISM_LOCAL_THRESHOLD
-#define TRISM_Q_l___private_Knuth_0__Crystal_KnuthCycles_incMod64 TRISM_SCALAR_EXPORT_LARGE
+COPULL_Q_l___private_Knuth_0__Crystal_KnuthCycles_permDir64 uint64_t l___private_Knuth_0__Crystal_KnuthCycles_permDir64(uint64_t v_p_1819_, uint64_t v_c_1820_);
+#if 10 > COPULL_LOCAL_THRESHOLD
+#define COPULL_Q_l___private_Knuth_0__Crystal_KnuthCycles_incMod64 COPULL_SCALAR_EXPORT_LARGE
 #else
-#define TRISM_Q_l___private_Knuth_0__Crystal_KnuthCycles_incMod64 TRISM_SCALAR_EXPORT_INLINE
+#define COPULL_Q_l___private_Knuth_0__Crystal_KnuthCycles_incMod64 COPULL_SCALAR_EXPORT_INLINE
 #endif
-TRISM_Q_l___private_Knuth_0__Crystal_KnuthCycles_incMod64 uint64_t l___private_Knuth_0__Crystal_KnuthCycles_incMod64(uint64_t v_m_1775_, uint64_t v_x_1776_);
-#if 57 > TRISM_LOCAL_THRESHOLD
-#define TRISM_Q_l_Crystal_KnuthCycles_torusStep64 TRISM_SCALAR_EXPORT_LARGE
+COPULL_Q_l___private_Knuth_0__Crystal_KnuthCycles_incMod64 uint64_t l___private_Knuth_0__Crystal_KnuthCycles_incMod64(uint64_t v_m_1775_, uint64_t v_x_1776_);
+#if 57 > COPULL_LOCAL_THRESHOLD
+#define COPULL_Q_l_Crystal_KnuthCycles_torusStep64 COPULL_SCALAR_EXPORT_LARGE
 #else
-#define TRISM_Q_l_Crystal_KnuthCycles_torusStep64 TRISM_SCALAR_EXPORT_INLINE
+#define COPULL_Q_l_Crystal_KnuthCycles_torusStep64 COPULL_SCALAR_EXPORT_INLINE
 #endif
-TRISM_Q_l_Crystal_KnuthCycles_torusStep64 uint64_t l_Crystal_KnuthCycles_torusStep64(uint64_t v_m_1934_, uint64_t v_c_1935_, uint64_t v_i_1936_, uint64_t v_j_1937_, uint64_t v_k_1938_);
-TRISM_Q_l___private_Knuth_0__Crystal_KnuthCycles_addMod64 uint64_t l___private_Knuth_0__Crystal_KnuthCycles_addMod64(uint64_t v_m_1787_, uint64_t v_a_1788_, uint64_t v_b_1789_){
+COPULL_Q_l_Crystal_KnuthCycles_torusStep64 uint64_t l_Crystal_KnuthCycles_torusStep64(uint64_t v_m_1934_, uint64_t v_c_1935_, uint64_t v_i_1936_, uint64_t v_j_1937_, uint64_t v_k_1938_);
+COPULL_Q_l___private_Knuth_0__Crystal_KnuthCycles_addMod64 uint64_t l___private_Knuth_0__Crystal_KnuthCycles_addMod64(uint64_t v_m_1787_, uint64_t v_a_1788_, uint64_t v_b_1789_){
 _start:
 {
 uint64_t v_ab_1790_; uint8_t v___x_1791_; 
@@ -142,7 +142,7 @@ return v_ab_1790_;
 }
 }
 }
-TRISM_Q_l___private_Knuth_0__Crystal_KnuthCycles_u64IsOdd uint8_t l___private_Knuth_0__Crystal_KnuthCycles_u64IsOdd(uint64_t v_m_1766_){
+COPULL_Q_l___private_Knuth_0__Crystal_KnuthCycles_u64IsOdd uint8_t l___private_Knuth_0__Crystal_KnuthCycles_u64IsOdd(uint64_t v_m_1766_){
 _start:
 {
 uint64_t v___x_1767_; uint64_t v___x_1768_; uint64_t v___x_1769_; uint8_t v___x_1770_; 
@@ -153,7 +153,7 @@ v___x_1770_ = lean_uint64_dec_lt(v___x_1767_, v___x_1769_);
 return v___x_1770_;
 }
 }
-TRISM_Q_l___private_Knuth_0__Crystal_KnuthCycles_u64Eq uint8_t l___private_Knuth_0__Crystal_KnuthCycles_u64Eq(uint64_t v_a_1754_, uint64_t v_b_1755_){
+COPULL_Q_l___private_Knuth_0__Crystal_KnuthCycles_u64Eq uint8_t l___private_Knuth_0__Crystal_KnuthCycles_u64Eq(uint64_t v_a_1754_, uint64_t v_b_1755_){
 _start:
 {
 uint8_t v___x_1756_; 
@@ -181,7 +181,7 @@ return v___x_1759_;
 }
 }
 }
-TRISM_Q_l___private_Knuth_0__Crystal_KnuthCycles_lStarPerm64 uint64_t l___private_Knuth_0__Crystal_KnuthCycles_lStarPerm64(uint64_t v_m_1850_, uint64_t v_i_1851_, uint64_t v_j_1852_){
+COPULL_Q_l___private_Knuth_0__Crystal_KnuthCycles_lStarPerm64 uint64_t l___private_Knuth_0__Crystal_KnuthCycles_lStarPerm64(uint64_t v_m_1850_, uint64_t v_i_1851_, uint64_t v_j_1852_){
 _start:
 {
 uint64_t v___x_1853_; uint64_t v_m1_1854_; uint8_t v___x_1855_; 
@@ -280,7 +280,7 @@ return v___x_1874_;
 }
 }
 }
-TRISM_Q_l___private_Knuth_0__Crystal_KnuthCycles_routePerm64 uint64_t l___private_Knuth_0__Crystal_KnuthCycles_routePerm64(uint64_t v_m_1883_, uint64_t v_i_1884_, uint64_t v_j_1885_, uint64_t v_k_1886_){
+COPULL_Q_l___private_Knuth_0__Crystal_KnuthCycles_routePerm64 uint64_t l___private_Knuth_0__Crystal_KnuthCycles_routePerm64(uint64_t v_m_1883_, uint64_t v_i_1884_, uint64_t v_j_1885_, uint64_t v_k_1886_){
 _start:
 {
 uint64_t v___x_1887_; uint64_t v_s_1888_; uint64_t v___x_1889_; uint64_t v_m1_1890_; uint8_t v___x_1891_; 
@@ -468,7 +468,7 @@ return v___x_1915_;
 }
 }
 }
-TRISM_Q_l___private_Knuth_0__Crystal_KnuthCycles_pick3 uint64_t l___private_Knuth_0__Crystal_KnuthCycles_pick3(uint64_t v_c_1801_, uint64_t v_d0_1802_, uint64_t v_d1_1803_, uint64_t v_d2_1804_){
+COPULL_Q_l___private_Knuth_0__Crystal_KnuthCycles_pick3 uint64_t l___private_Knuth_0__Crystal_KnuthCycles_pick3(uint64_t v_c_1801_, uint64_t v_d0_1802_, uint64_t v_d1_1803_, uint64_t v_d2_1804_){
 _start:
 {
 uint64_t v___x_1805_; uint8_t v___x_1806_; 
@@ -494,7 +494,7 @@ return v_d0_1802_;
 }
 }
 }
-TRISM_Q_l___private_Knuth_0__Crystal_KnuthCycles_permDir64 uint64_t l___private_Knuth_0__Crystal_KnuthCycles_permDir64(uint64_t v_p_1819_, uint64_t v_c_1820_){
+COPULL_Q_l___private_Knuth_0__Crystal_KnuthCycles_permDir64 uint64_t l___private_Knuth_0__Crystal_KnuthCycles_permDir64(uint64_t v_p_1819_, uint64_t v_c_1820_){
 _start:
 {
 uint64_t v___x_1821_; uint8_t v___x_1822_; 
@@ -569,7 +569,7 @@ return v___x_1843_;
 }
 }
 }
-TRISM_Q_l___private_Knuth_0__Crystal_KnuthCycles_incMod64 uint64_t l___private_Knuth_0__Crystal_KnuthCycles_incMod64(uint64_t v_m_1775_, uint64_t v_x_1776_){
+COPULL_Q_l___private_Knuth_0__Crystal_KnuthCycles_incMod64 uint64_t l___private_Knuth_0__Crystal_KnuthCycles_incMod64(uint64_t v_m_1775_, uint64_t v_x_1776_){
 _start:
 {
 uint64_t v___x_1777_; uint64_t v_x1_1778_; uint8_t v___x_1779_; 
@@ -588,7 +588,7 @@ return v___x_1780_;
 }
 }
 }
-TRISM_Q_l_Crystal_KnuthCycles_torusStep64 uint64_t l_Crystal_KnuthCycles_torusStep64(uint64_t v_m_1934_, uint64_t v_c_1935_, uint64_t v_i_1936_, uint64_t v_j_1937_, uint64_t v_k_1938_){
+COPULL_Q_l_Crystal_KnuthCycles_torusStep64 uint64_t l_Crystal_KnuthCycles_torusStep64(uint64_t v_m_1934_, uint64_t v_c_1935_, uint64_t v_i_1936_, uint64_t v_j_1937_, uint64_t v_k_1938_){
 _start:
 {
 uint64_t v___y_1940_; uint64_t v___y_1941_; uint64_t v___y_1942_; uint64_t v___x_1949_; uint64_t v_a_1950_; uint64_t v___y_1952_; uint64_t v___y_1953_; uint64_t v___x_1957_; uint64_t v___y_1959_; uint8_t v___x_1962_; 
@@ -662,16 +662,16 @@ goto v___jp_1951_;
 }
 }
 }
-#undef TRISM_Q_l___private_Knuth_0__Crystal_KnuthCycles_addMod64
-#undef TRISM_Q_l___private_Knuth_0__Crystal_KnuthCycles_u64IsOdd
-#undef TRISM_Q_l___private_Knuth_0__Crystal_KnuthCycles_u64Eq
-#undef TRISM_Q_l___private_Knuth_0__Crystal_KnuthCycles_lStarPerm64
-#undef TRISM_Q_l___private_Knuth_0__Crystal_KnuthCycles_routePerm64
-#undef TRISM_Q_l___private_Knuth_0__Crystal_KnuthCycles_pick3
-#undef TRISM_Q_l___private_Knuth_0__Crystal_KnuthCycles_permDir64
-#undef TRISM_Q_l___private_Knuth_0__Crystal_KnuthCycles_incMod64
-#undef TRISM_Q_l_Crystal_KnuthCycles_torusStep64
-#undef TRISM_LOCAL_THRESHOLD
+#undef COPULL_Q_l___private_Knuth_0__Crystal_KnuthCycles_addMod64
+#undef COPULL_Q_l___private_Knuth_0__Crystal_KnuthCycles_u64IsOdd
+#undef COPULL_Q_l___private_Knuth_0__Crystal_KnuthCycles_u64Eq
+#undef COPULL_Q_l___private_Knuth_0__Crystal_KnuthCycles_lStarPerm64
+#undef COPULL_Q_l___private_Knuth_0__Crystal_KnuthCycles_routePerm64
+#undef COPULL_Q_l___private_Knuth_0__Crystal_KnuthCycles_pick3
+#undef COPULL_Q_l___private_Knuth_0__Crystal_KnuthCycles_permDir64
+#undef COPULL_Q_l___private_Knuth_0__Crystal_KnuthCycles_incMod64
+#undef COPULL_Q_l_Crystal_KnuthCycles_torusStep64
+#undef COPULL_LOCAL_THRESHOLD
 #if defined(__GNUC__)
 #pragma GCC diagnostic pop
 #endif

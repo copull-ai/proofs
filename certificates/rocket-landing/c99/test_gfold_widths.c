@@ -6,10 +6,7 @@
  * limbs holds a base-65536 digit. Signed expressions use magnitude bits.
  */
 #include "gfold_flight_gate.h"
-#include "gfold_int_solver.h"
-#ifdef GFOLD_WIDTH_WITNESSES
 #include "gfold_example.h"
-#endif
 #include <stdio.h>
 #include <stdlib.h>
 
@@ -105,12 +102,6 @@ static uint32_t divide(Bound *a, uint32_t d)
         rem = x%d;
     }
     return (uint32_t)rem;
-}
-
-static Bound round_up(Bound x, uint32_t d)
-{
-    uint32_t rem = divide(&x,d);
-    return rem == 0u ? x : plus(x,number(1));
 }
 
 static int bits(Bound a)
@@ -228,7 +219,6 @@ static void reachable_bounds(void)
     REQUIRE(bits(tiny_dual) == 63 && at_most(tiny_dual,worst_gap));
 }
 
-#ifdef GFOLD_WIDTH_WITNESSES
 /* The first example reaches the terminal test with an enormous
  * horizontal coordinate. The second reaches the strict objective test. */
 static void witnesses(void)
@@ -250,8 +240,8 @@ static void witnesses(void)
     REQUIRE(gfold_flight_gate_continuous(&p,&c) == GFOLD_TERMINAL_POSITION);
     gfold_default_problem(&p);
     p.r0[0] = p.v0[0] = 0;
-    p.r0[2] = 25600*(18750000-p.g0);
-    p.v0[2] = -160*(18750000-p.g0);
+    p.r0[2] = INT64_C(228864000000);
+    p.v0[2] = -1430400000;
     c.d[2] = 1;
     for (k = 0; k < GFOLD_N; ++k) c.u[k][2] = c.sigma[k] = 18750000;
     REQUIRE(gfold_flight_gate(&p,&c) == GFOLD_GAP);
@@ -259,133 +249,14 @@ static void witnesses(void)
     c.d[2] = GFOLD_S;
     REQUIRE(gfold_flight_gate_continuous(&p,&c) == GFOLD_OK);
 }
-#endif
-
-static void precheck_bounds(void)
-{
-    const Bound input = times(number(GFOLD_MAX_POSITION),GFOLD_MAX_RATIO);
-    const Bound v = plus(number(GFOLD_MAX_VELOCITY),
-                         times(number(GFOLD_MAX_GRAVITY),5*GFOLD_N));
-    const Bound m = plus(number(GFOLD_MAX_POSITION),
-                         times(number(GFOLD_MAX_VELOCITY),160));
-    const Bound cap = times(number(GFOLD_MAX_LIMIT),GFOLD_N);
-    const Bound top = times(cap,GFOLD_Z+GFOLD_MAX_BURN);
-    const Bound mask = number(UINT32_MAX);
-    const Bound half = high_words(square(mask),2);
-    const Bound upper = plus(square(mask),plus(times(half,2),number(2)));
-    signed_row("initial glide product",input);
-    signed_row("raw impulse",v);
-    signed_row("raw moment",m);
-    signed_row("cap with ceiling offset",plus(top,number(GFOLD_Z-1)));
-    signed_row("direction numerator",times(number(GFOLD_MAX_BURN),GFOLD_S));
-    signed_row("moment separation",times(number(GFOLD_MAX_BURN),25*31));
-    signed_row("tilt separation",times(v,2*GFOLD_MAX_RATIO));
-    row("length radicand",times(square(input),3),108);
-    row("limb square",square(mask),64);
-    row("middle word sum",times(mask,3),34);
-    row("square high word",upper,64);
-    row("largest trial square",square(number(UINT64_MAX)),128);
-    REQUIRE(bits(upper) == 64 && bits(square(number(UINT64_MAX))) == 128);
-}
-
-static void iteration_bounds(void)
-{
-    const Bound primal = number(100*GFOLD_S), dual = number(128*GFOLD_S);
-    const Bound extrapolated = times(primal,3);
-    const Bound a = plus(extrapolated,number(GFOLD_MAX_GRAVITY));
-    const Bound v = plus(number(GFOLD_MAX_VELOCITY),times(a,5*GFOLD_N));
-    const Bound r = plus(number(GFOLD_MAX_POSITION),
-        plus(times(number(GFOLD_MAX_VELOCITY),10*GFOLD_N),times(a,25*GFOLD_N*GFOLD_N)));
-    const Bound path = plus(dual,round_up(round_up(r,51200),16));
-    const Bound thrust = plus(dual,round_up(extrapolated,16));
-    const Bound point = plus(dual,number(39*GFOLD_S));
-    const Bound radius = round_up(times(point,3),2);
-    const Bound burn = times(extrapolated,GFOLD_N);
-    const Bound raw = times(burn,GFOLD_MAX_LIMIT);
-    const Bound accum = times(dual,GFOLD_N);
-    const Bound weighted = times(dual,GFOLD_N*GFOLD_N);
-    const Bound force = times(accum,GFOLD_MAX_LIMIT);
-    const Bound derivative = times(weighted,25);
-    const Bound control = plus(primal,plus(times(dual,2),round_up(derivative,51200)));
-    const Bound direct = plus(number(GFOLD_S),times(dual,4));
-    const Bound gradient = plus(direct,plus(round_up(times(force,2),(uint32_t)GFOLD_Z),
-                                            round_up(dual,GFOLD_N)));
-    const Bound total = number(GFOLD_MAX_BURN);
-    const Bound diff = plus(total,times(control,GFOLD_N));
-    const Bound moment = plus(times(total,31),times(control,512));
-    const Bound numerator = plus(times(diff,341),times(moment,31));
-    const Bound correction = round_up(numerator,10912);
-    const Bound pending = plus(moment,times(correction,512));
-    const Bound remain = plus(diff,times(correction,GFOLD_N));
-    signed_row("trial velocity",v);
-    signed_row("trial position",r);
-    row("path ratio numerator",times(r,GFOLD_MAX_RATIO),60);
-    signed_row("trial slope entry",path);
-    signed_row("trial thrust entry",thrust);
-    signed_row("polar radius",radius);
-    signed_row("polar product",product(point,radius));
-    signed_row("trial burn",burn);
-    row("fuel ratio numerator",raw,60);
-    signed_row("future multiplier sum",accum);
-    signed_row("future weighted sum",weighted);
-    signed_row("future product",force);
-    row("position gradient product",times(derivative,GFOLD_MAX_RATIO),60);
-    signed_row("temporary slack",plus(primal,gradient));
-    signed_row("temporary control",control);
-    signed_row("projection total residual",diff);
-    signed_row("projection moment residual",moment);
-    row("projection numerator",numerator,60);
-    signed_row("projection correction",correction);
-    signed_row("repair before guard",plus(pending,times(remain,31)));
-    signed_row("largest repair numerator",number(256+31*16));
-    signed_row("repaired coordinate",plus(plus(control,correction),number(29)));
-    REQUIRE(at_most(path,point) && at_most(thrust,point));
-}
-
-static void profile_bounds(void)
-{
-    const Bound total = number(GFOLD_MAX_BURN);
-    const Bound command = number(GFOLD_MAX_CONTROL);
-    const Bound moment = times(total,31);
-    const Bound delta = plus(times(moment,2),number(1));
-    const Bound err = times(plus(number(32),round_up(times(delta,31),10912)),2);
-    const Bound packed = times(number(GFOLD_MAX_LIMIT),GFOLD_N*(GFOLD_N-1));
-    const Bound numerator = product(command,total);
-    const Bound split1 = times(command,GFOLD_MAX_RATIO);
-    const Bound split2 = times(total,GFOLD_MAX_RATIO);
-    signed_row("primitive direction norm",square(total));
-    signed_row("coefficient moment",moment);
-    signed_row("twice first moment",times(moment,2));
-    signed_row("packed numerator",packed);
-    signed_row("prefix area",times(total,GFOLD_N));
-    signed_row("prefix and increment",plus(total,command));
-    signed_row("large remainder product",square(total));
-    signed_row("projection error term",times(delta,31));
-    signed_row("horizontal error estimate",err);
-    signed_row("profile cap numerator",numerator);
-    row("profile rounding input",numerator,60);
-    signed_row("split quotient term",split1);
-    signed_row("split remainder numerator",split2);
-    signed_row("upper precheck allowance",plus(total,times(plus(command,number(1)),32)));
-    signed_row("trial end burn",plus(total,command));
-    signed_row("profile linear product",times(command,GFOLD_Z));
-    signed_row("profile force scaled",times(square(command),10000));
-    REQUIRE(bits(times(numerator,GFOLD_MAX_RATIO)) > SIGNED_BITS);
-}
 
 int main(void)
 {
     REQUIRE(GFOLD_N == 32 && GFOLD_S == 1000000 && GFOLD_Z == INT64_C(2400000000));
-    REQUIRE(GFOLD_SOLVER_ITERATIONS == 128u);
     printf("%-31s %39s %3s %3s\n","Expression","Magnitude bound","bit","cap");
     gate_bounds();
     reachable_bounds();
-#ifdef GFOLD_WIDTH_WITNESSES
     witnesses();
-#endif
-    precheck_bounds();
-    iteration_bounds();
-    profile_bounds();
     puts("Width comparisons passed");
     return EXIT_SUCCESS;
 }

@@ -14,6 +14,9 @@ and documentation in this revision, with two exceptions.
 See the adjacent .license files, certificates/hadamard/README.md and
 REUSE.toml for sources, attribution and changes. Each exception applies
 to the entire indicated Lean file, including its embedded data.
+The EPFL benchmark files and reference tables retain the upstream
+MIT notice in certificates/epfl/LICENSE.epfl. The circuit sources and
+contributors are listed in certificates/epfl/README.md.
 Older revisions retain their own notices.
 
 MIT License

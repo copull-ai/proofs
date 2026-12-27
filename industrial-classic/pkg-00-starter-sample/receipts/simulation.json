@@ -22,8 +22,12 @@
     "c99/word.c": "e2994f716c0e8426dffc83a782c08123c2d29fcf0fe7e4995c62582cc7627fc8"
   },
   "files": {
-    "HOWTO.md": "12576b5135a53c6e99cb228f3dd9c70a9359d8aef718cf48924ee9209a6a9a1e",
+    "HOWTO.md": "c4da853d79ae6102a3f362331e4dba2d66ee95a1d15ae4dede7999f9ed3958e4",
     "sf_trism_word.c": "c2bc7ec1c64f9a095e9947b5c552152e9769ccd0a265528aacaa17fed002ebd7"
   },
-  "kind": "C99 simulated callbacks, no proprietary runtime"
+  "kind": "C99 simulated callbacks, no proprietary runtime",
+  "documentation": {
+    "previous_sha256": "12576b5135a53c6e99cb228f3dd9c70a9359d8aef718cf48924ee9209a6a9a1e",
+    "change": "The port descriptions were corrected. The tested code and callback results are unchanged."
+  }
 }

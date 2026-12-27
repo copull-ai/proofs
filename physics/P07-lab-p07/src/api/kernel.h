@@ -1,8 +1,8 @@
 /* SPDX-License-Identifier: MIT */
 /* Copyright (c) 2026 Natsuki Yamaguchi | https://copull.ai */
 /* Repository & Zero-Axiom Lean 4.36.0 Proofs: https://github.com/copull-ai/proofs */
-#ifndef TRISM_P07_H
-#define TRISM_P07_H
+#ifndef COPULL_P07_H
+#define COPULL_P07_H
 #include <stdint.h>
 #ifdef __cplusplus
 extern "C" {

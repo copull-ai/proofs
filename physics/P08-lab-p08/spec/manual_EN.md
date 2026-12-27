@@ -1,4 +1,4 @@
-# Advection and its causal cone
+# Advection and its domain of dependence
 
 Vary the upwind coefficient by one step and test when every admissible input stays in range.
 

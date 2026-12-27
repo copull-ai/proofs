@@ -7,8 +7,8 @@
         "receipts/experiment.json": "602a1f2df3389687e218d67b5b0d42e3096acaabe582f956d463ccb801bc81f7",
         "src/api.json": "b903e0684d0c714f81b42748cd5d58059b5d411160522e2316e8cfcdb917f7f1",
         "src/kernels.c": "ac5da5aa348efed867c4e4c3dbeacfb8d86978f387d0139fa5b1845661a31665",
-        "src/oracle.c": "b9a059e944e9d8886a79bf059a37d7c670f843399f229d5f34110c1305c85163",
-        "src/test.c": "4c2024ad5a2dcaf2fd21de08170d21d0aba94090436b34cc2a42121b1551edaa"
+        "src/oracle.c": "460be912e90a1eadc68a9e357ca6696cd8c10d3e9d7e66068fc7546bd4e1ad56",
+        "src/test.c": "a88e0385afb732d08043c63a30a9359a01ee2b71d78c9b669e930fc87e359359"
       },
       "cases": 2136,
       "id": "experiment",
@@ -29,10 +29,10 @@
     {
       "accepted": true,
       "basis": {
-        "proof/scope.json": "97cada06486fb557ca869de356285994668d1f9e15b84a7bb6c0f41ae8738370",
+        "proof/scope.json": "002f03ba20f15649287212bb7f3f264e39eaa0a0de836d9ed3aeeab1a3f613d9",
         "receipts/observations.json": "54b057f12f8ddd4ab250fe09afe650e20364143f2a59a74c68ab9d485f78e705",
         "src/kernels.c": "ac5da5aa348efed867c4e4c3dbeacfb8d86978f387d0139fa5b1845661a31665",
-        "src/oracle.c": "b9a059e944e9d8886a79bf059a37d7c670f843399f229d5f34110c1305c85163"
+        "src/oracle.c": "460be912e90a1eadc68a9e357ca6696cd8c10d3e9d7e66068fc7546bd4e1ad56"
       },
       "cases": 9274,
       "id": "reference",

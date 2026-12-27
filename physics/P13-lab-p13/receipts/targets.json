@@ -73,15 +73,6 @@
           "stack": 0,
           "steps": 13,
           "summary_sha256": "dcd65cfe0091594efef5d30feead133b5b1529c7e2cbe6e89ab797acb090efd1"
-        },
-        "SM75": {
-          "cycles": null,
-          "elf_sha256": "f4f0bd745bfbfe9e088066e01320036191860edac7c2ad634005c6a1cc9d8abd",
-          "output_sha256": "50b87762541e93c94d54106009a9fdb1b1039827d6eabc1551e2b065659ff35e",
-          "rom": 3240,
-          "stack": 0,
-          "steps": 23,
-          "summary_sha256": "af84016a1ef606cb37620eb987bc8ce1abeb66e285254fe9fed44c11aa782b15"
         }
       },
       "high": 0,
@@ -144,15 +135,6 @@
           "stack": 0,
           "steps": 6,
           "summary_sha256": "79f9d5a503236bbe1457e6df2918d2b82766ae275e939ac18eb7bdacd60f8417"
-        },
-        "SM75": {
-          "cycles": null,
-          "elf_sha256": "e22ee4b962c24970b5bc7051d6165afac4a39bde0af95879472e7155a0dbdb6a",
-          "output_sha256": "7e489cc61ba352356dbd6d8687322ca270c0cc70a7ad8fdaaed1febe3d0b04a9",
-          "rom": 3112,
-          "stack": 0,
-          "steps": 18,
-          "summary_sha256": "98f50792ce2b680a5608983795c6ff73579d4a5260c81b5c6285364d2a61f420"
         }
       },
       "high": 0,
@@ -215,15 +197,6 @@
           "stack": 0,
           "steps": 6,
           "summary_sha256": "f2ede33448b55b34b70c8f0b072571716a57edc0957d15410aa9c878cb604469"
-        },
-        "SM75": {
-          "cycles": null,
-          "elf_sha256": "f067720010ca33d9758f1c2a561a5a6e6e0031da47368846066fbc9daa341ee6",
-          "output_sha256": "20e0379ed06507fffa9c53bb30c80f737921543ac08a91ae2a1e26057a1312a7",
-          "rom": 3112,
-          "stack": 0,
-          "steps": 18,
-          "summary_sha256": "14d0ca4dcb860c405e072d073b4156ded9afbea7fe149e6e8526be8846c41081"
         }
       },
       "high": 0,
@@ -294,15 +267,6 @@
           "stack": 0,
           "steps": 8,
           "summary_sha256": "d5bb9dbdc51c572b7a45113ee1bb226e0cc13d500c8c0a9e034265600da39f89"
-        },
-        "SM75": {
-          "cycles": null,
-          "elf_sha256": "e1b25a329705eaf50e86559623084e9e59d944124db5ceac92bcf17cc8d087b8",
-          "output_sha256": "dca8d1ad50deb03b83a7c6277ed6c2e7ef91642a137b01b294a87f1cec2892b3",
-          "rom": 3112,
-          "stack": 0,
-          "steps": 20,
-          "summary_sha256": "c61b8a2ab77cceb9887be2ae89a426486b902fc4838c92cbec54481aa0c762a4"
         }
       },
       "high": 0,
@@ -317,8 +281,7 @@
     "AVR8": "Compiled function size. Step and cycle counts include the entry jump.",
     "M0": "Function size, executable model and QEMU.",
     "M4": "Function size, executable model and QEMU.",
-    "RV32IM": "Function size, executable model and QEMU.",
-    "SM75": "Whole cubin size, assembler stack and interpreted PTX steps."
+    "RV32IM": "Function size, executable model and QEMU."
   },
   "peak": {
     "avr8": {
@@ -348,13 +311,6 @@
       "samples": 128,
       "stack": 0,
       "steps": 13
-    },
-    "sm75": {
-      "cycles": null,
-      "rom": 3240,
-      "samples": 128,
-      "stack": 0,
-      "steps": 23
     }
   },
   "ports": {
