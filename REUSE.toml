@@ -7,6 +7,8 @@ path = [
   "docs/**", "scripts/**", "industrial-classic/**", "physics/**", "selected/**",
   "pure-math/**", "certificates/autocorrelation/**",
   "certificates/dense-polynomial/**", "certificates/erdos-overlap/**",
+  "certificates/euler-hasse-selmer/README.md", "certificates/euler-hasse-selmer/receipts/**",
+  "certificates/euler-hasse-selmer/proof/scope.json",
   "certificates/sign-uncertainty/**", "certificates/rocket-landing/**",
   "certificates/class-group/**", "certificates/degree-sensitivity/**",
   "certificates/lieb-oxford/**", "certificates/reciprocal-fourier/**",
@@ -17,6 +19,15 @@ path = [
 precedence = "closest"
 SPDX-FileCopyrightText = "2026 Natsuki Yamaguchi (https://copull.ai)"
 SPDX-License-Identifier = "MIT"
+
+[[annotations]]
+path = [
+  "certificates/euler-hasse-selmer/proof/UnifiedBSDCrystal.lean",
+  "certificates/euler-hasse-selmer/bsd_euler_selmer_cert.c"
+]
+precedence = "closest"
+SPDX-FileCopyrightText = "2026 Natsuki Yamaguchi <https://copull.ai>"
+SPDX-License-Identifier = "LicenseRef-NatsukiYamaguchi-Academic-NC-1.0 AND CC-BY-NC-4.0"
 
 [[annotations]]
 path = "certificates/hadamard/proof/Hadamard2396.lean"

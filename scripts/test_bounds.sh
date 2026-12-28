@@ -9,10 +9,22 @@ cd "$(dirname "$0")/.."
 work=$(mktemp -d "${TMPDIR:-/tmp}/proofs-bounds.XXXXXXXX")
 trap 'rm -rf -- "$work"' EXIT
 base=(-std=c99 -pedantic-errors -Wall -Wextra -Werror -Wconversion -Wsign-conversion)
-src=certificates/class-group
-input=$src/witness.txt
-test "$(wc -l < "$input")" -eq 1
-grep -Fq -- "$(cat "$input")" "$src/proof/ClassGroupRank11Rank3.lean"
+# Optional arguments are certificate directory names.
+targets=(degree-sensitivity/degree_sensitivity_cert lieb-oxford/lieb_oxford_cert
+         sum-product/sum_product_energy_check class-group/class_group_rank_check
+         reciprocal-fourier/verify sunflower-capacity/verify
+         euler-hasse-selmer/bsd_euler_selmer_cert)
+if (( $# )); then
+    selected=()
+    for name in "$@"; do
+        found=0
+        for target in "${targets[@]}"; do
+            if [[ ${target%%/*} == "$name" ]]; then selected+=("$target"); found=1; fi
+        done
+        (( found )) || { echo "Unknown certificate $name" >&2; exit 2; }
+    done
+    targets=("${selected[@]}")
+fi
 expect_rejection() {
     local case_name=$1 reason=$2
     cat > "$work/invalid"
@@ -30,13 +42,15 @@ for mode in regular ubsan; do
     if [[ $mode == ubsan ]]; then
         flags=(-O1 -g -fsanitize=undefined -fno-sanitize-recover=all)
     fi
-    for target in degree-sensitivity/degree_sensitivity_cert lieb-oxford/lieb_oxford_cert \
-                  sum-product/sum_product_energy_check class-group/class_group_rank_check \
-                  reciprocal-fourier/verify sunflower-capacity/verify; do
+    for target in "${targets[@]}"; do
         cc "${base[@]}" "${flags[@]}" "certificates/$target.c" -o "$work/verify"
         out=$work/$mode
         case "$target" in
             class-group/*)
+                src=certificates/class-group
+                input=$src/witness.txt
+                test "$(wc -l < "$input")" -eq 1
+                grep -Fq -- "$(cat "$input")" "$src/proof/ClassGroupRank11Rank3.lean"
                 "$work/verify" "$input" > "$out"
                 grep -Fq 'CLASS_GROUP_RANK_OK accepted=1 rejected=0' "$out"
                 sed 's/956811767/956811768/' "$input" | expect_rejection coordinate 'not primitive'
@@ -63,6 +77,13 @@ for mode in regular ubsan; do
             sunflower-capacity/*)
                 "$work/verify" > "$out"
                 printf '%s\n' 'ACCEPT C49>=15749384658/10000000000' | cmp - "$out" ;;
+            euler-hasse-selmer/*)
+                "$work/verify" > "$out" 2> "$work/err" || { cat "$work/err" >&2; exit 1; }
+                test ! -s "$out" && test ! -s "$work/err" || {
+                    echo "Unexpected output from $target" >&2
+                    cat "$out" "$work/err" >&2
+                    exit 1
+                } ;;
         esac
         if [[ $mode == regular ]]; then
             cp "$out" "$work/${target%%/*}.regular"
@@ -70,6 +91,6 @@ for mode in regular ubsan; do
             cmp "$work/${target%%/*}.regular" "$out"
         fi
         printf '%s  %s  ' "$target" "$mode"
-        tail -n 1 "$out"
+        if [[ -s $out ]]; then tail -n 1 "$out"; else echo "silent exit 0"; fi
     done
 done

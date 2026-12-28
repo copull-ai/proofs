@@ -1,6 +1,6 @@
 {
   "schema": "copull-catalogue/2",
-  "version": "0.32",
+  "version": "0.33",
   "author": "Natsuki Yamaguchi",
   "lean": "4.36.0",
   "certificates": [
@@ -184,6 +184,44 @@
         "ErdosOverlapPure.erdos_overlap_bound",
         "ErdosOverlapPure.erdos_overlap_decimal",
         "ErdosOverlapPure.bound_attained"
+      ]
+    },
+    {
+      "lean_path": "certificates/euler-hasse-selmer/proof/UnifiedBSDCrystal.lean",
+      "source_sha256": "8e9c4096b1b359eafa002bcdb545b89e91b8e9804e21342110fa0cddf0e0f4e7",
+      "license": "LicenseRef-NatsukiYamaguchi-Academic-NC-1.0 AND CC-BY-NC-4.0",
+      "theorems": [
+        "LocalSeries.seriesIffProducts",
+        "LocalSeries.allTransfer",
+        "LocalSeries.eulerUnique",
+        "LocalSeries.eulerMultiplicative",
+        "LocalSeries.globalRecurrence",
+        "LocalSeries.sixModels",
+        "LocalSeries.goodPoly",
+        "LocalSeries.badPoly",
+        "LocalSeries.eulerInverse",
+        "LocalSeries.curveWitness",
+        "LocalSeries.concreteProduct",
+        "LocalSeries.exactProfile",
+        "LocalSeries.slotPairBack",
+        "LocalSeries.slotBoundIff",
+        "LocalSeries.fullHasse",
+        "LocalSeries.upperWitness",
+        "LocalSeries.Residue.everyInput",
+        "LocalSeries.Residue.coefficientWord",
+        "LocalSeries.pairWordLaw",
+        "LocalSeries.tripleWordLaw",
+        "LocalSeries.bitSumWord",
+        "LocalSeries.threeKernel",
+        "LocalSeries.threeInject",
+        "LocalSeries.checkThree",
+        "LocalSeries.oneKernelIff",
+        "LocalSeries.threeBound",
+        "LocalSeries.Residue.along",
+        "LocalSeries.Residue.everyHistory",
+        "LocalSeries.Residue.productWords",
+        "LocalSeries.Residue.circuit",
+        "LocalSeries.Residue.everyIndex"
       ]
     },
     {

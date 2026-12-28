@@ -1,0 +1,84 @@
+#!/usr/bin/env bash
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Natsuki Yamaguchi
+# Select changed proof files, native tests and pairs of embedded definitions.
+set -euo pipefail
+export LC_ALL=C
+: "${PLAN:?}"
+for list in lean native pairs; do : > "$PLAN/$list"; done
+declare -A changed=()
+pure=0
+while IFS= read -r -d '' path; do
+    [[ -f $path ]] || continue
+    case "$path" in
+        pure-math/*|certificates/*|industrial-classic/*|physics/*|selected/*) ;;
+        *) continue ;;
+    esac
+    case "$path" in *.md|*.license|*/SHA256SUMS) continue ;; esac
+    [[ $path =~ ^[[:alnum:]_./@+-]+$ && ! -L $path ]] || exit 2
+    changed[$path]=1
+    if [[ $path == pure-math/* ]]; then pure=1; fi
+    if [[ $path == *.lean ]]; then
+        [[ $path == */proof/*.lean ]] || exit 2
+        echo "$path" >> "$PLAN/lean"
+    fi
+    case "$path" in
+        industrial-classic/*/*|physics/*/*|selected/*/*)
+            IFS=/ read -r shelf edition rest <<< "$path"
+            echo "$shelf/$edition" >> "$PLAN/native" ;;
+        pure-math/c99/*_cert.c) echo "$path" >> "$PLAN/native" ;;
+        pure-math/c99/*.c|pure-math/c99/*.h) echo "Missing test for $path" >&2; exit 2 ;;
+        certificates/autocorrelation/*) echo autocorrelation >> "$PLAN/native" ;;
+        certificates/epfl/*) echo epfl >> "$PLAN/native" ;;
+        certificates/rocket-landing/*) echo rocket-landing >> "$PLAN/native" ;;
+        certificates/sign-uncertainty/*Spline*.lean|certificates/sign-uncertainty/verify_93_spline_record.c)
+            echo spline >> "$PLAN/native" ;;
+        certificates/sign-uncertainty/*Hermite*.lean|certificates/sign-uncertainty/*_kernel.c)
+            echo hermite >> "$PLAN/native" ;;
+        certificates/*/*.lean|certificates/*/*.c|certificates/*/*.h|certificates/*/instance.txt|certificates/*/witness.txt)
+            IFS=/ read -r shelf edition rest <<< "$path"
+            if [[ $path != *.lean ]] || compgen -G "certificates/$edition/*.c" > /dev/null; then
+                echo "$edition" >> "$PLAN/native"
+            fi ;;
+    esac
+done < "$PLAN/changed"
+
+# The pure mathematics receipt contains one row per embedded source.
+if (( pure )); then
+    jq -er '.slices[] | ["pure-math/"+.certifier, "pure-math/"+.lean_source, .embedded_sha256] | @tsv' \
+        pure-math/receipts/c99_slices.json > "$PLAN/registry"
+    while read -r c src digest; do
+        [[ $c =~ ^pure-math/c99/[[:alnum:]_]+_cert\.c$ && $src =~ ^pure-math/proof/[[:alnum:]_]+\.lean$ ]]
+        [[ $digest =~ ^[a-f0-9]{64}$ && -f $src && -f $c ]]
+        if [[ -v changed[$src] || -v changed[$c] ]]; then
+            echo "$c" >> "$PLAN/native"
+            echo "$c $src $digest" >> "$PLAN/pairs"
+        fi
+    done < "$PLAN/registry"
+    for c in "${!changed[@]}"; do
+        if [[ $c == pure-math/c99/*_cert.c ]] && grep -q 'Unmodified Scalar Slice' "$c"; then
+            grep -qF "$c " "$PLAN/pairs" || { echo "Missing source for $c" >&2; exit 2; }
+        fi
+    done
+fi
+while read -r dir source module; do
+    src=certificates/$dir/proof/$module.lean
+    c=certificates/$dir/$source.c
+    if [[ -v changed[$src] || -v changed[$c] ]]; then
+        [[ -f $c && -f $src ]]
+        echo "$c $src -" >> "$PLAN/pairs"
+    fi
+done <<'PAIRS'
+sign-uncertainty SignUncertaintyHermiteFull_kernel SignUncertaintyHermiteFull
+erdos-overlap overlap_check ErdosOverlapPure
+degree-sensitivity degree_sensitivity_cert DegreeSensitivity
+lieb-oxford lieb_oxford_cert LiebOxfordConstant
+class-group class_group_rank_check ClassGroupRank11Rank3
+reciprocal-fourier verify ReciprocalFourierBound
+euler-hasse-selmer bsd_euler_selmer_cert UnifiedBSDCrystal
+PAIRS
+for list in lean native pairs; do
+    sort -u -o "$PLAN/$list" "$PLAN/$list"
+    echo "$list ($(wc -l < "$PLAN/$list"))"
+    cat "$PLAN/$list"
+done

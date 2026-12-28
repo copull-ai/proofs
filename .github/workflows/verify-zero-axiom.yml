@@ -15,7 +15,46 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
           persist-credentials: false
+          fetch-depth: 0
+      - name: Choose the replay from the base revision
+        env:
+          BEFORE: ${{ github.event_name == 'pull_request' && github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          set -euo pipefail
+          PLAN=$(mktemp -d "$RUNNER_TEMP/plan.XXXXXXXX")
+          FULL_REPLAY=0
+          if [[ $GITHUB_EVENT_NAME == workflow_dispatch ||
+                ! ${BEFORE:-} =~ ^[0-9a-f]{40}$ || $BEFORE =~ ^0{40}$ ]] ||
+             ! git cat-file -e "$BEFORE^{commit}" 2>/dev/null ||
+             ! git diff --no-ext-diff --no-renames --name-only -z "$BEFORE" HEAD -- > "$PLAN/changed"; then
+            FULL_REPLAY=1
+          else
+            # Only the three reviewed adapters for the 0.32 to 0.33 update are exempt.
+            adapters=(scripts/recheck.sh scripts/slice_verbatim.c scripts/test_bounds.sh)
+            while IFS= read -r -d '' path; do
+              case "$path" in
+                scripts/recheck.sh|scripts/slice_verbatim.c|scripts/test_bounds.sh)
+                  if [[ $BEFORE == 347b374955b8a4279525ca09f8874f16c0e3dd79 ]] &&
+                     sha256sum "${adapters[@]}" | sha256sum | grep -Fxq '6491678dc2ef0a05d1be542280076fe1858a10c8d70466b23064e324ceeac919  -'; then
+                    continue
+                  fi
+                  FULL_REPLAY=1 ;;
+                lean-toolchain|scripts/*|pure-math/c99/scalar_shim.h) FULL_REPLAY=1 ;;
+              esac
+            done < "$PLAN/changed"
+          fi
+          NEED_LEAN=1
+          if (( ! FULL_REPLAY )); then
+            PLAN="$PLAN" bash .github/ci/select.sh
+            if [[ ! -s $PLAN/lean && ! -s $PLAN/pairs ]]; then NEED_LEAN=0; fi
+          fi
+          jobs=$(nproc 2>/dev/null || echo 2)
+          [[ $jobs =~ ^[1-9][0-9]{0,5}$ ]] || jobs=2
+          if (( jobs > 16 )); then jobs=16; fi
+          printf 'PLAN=%s\nFULL_REPLAY=%s\nNEED_LEAN=%s\nJOBS=%s\n' \
+            "$PLAN" "$FULL_REPLAY" "$NEED_LEAN" "$jobs" | tee -a "$GITHUB_ENV"
       - name: Check repository hygiene and build the verification tools
+        if: always()
         run: |
           set -euo pipefail
           cc -std=c99 -D_XOPEN_SOURCE=700 -Wall -Wextra -Werror -O2 scripts/leak_guard.c -o "$RUNNER_TEMP/leak_guard"
@@ -26,12 +65,14 @@ jobs:
           cc -std=c99 -pedantic-errors -Wall -Wextra -Werror -Wconversion -Wsign-conversion -O2 scripts/slice_verbatim.c -o "$RUNNER_TEMP/slice_verbatim"
           "$RUNNER_TEMP/slice_verbatim" --self-test
       - name: Check file inventory and release digests
+        if: always()
         run: |
           set -euo pipefail
           sha256sum --check --quiet SHA256SUMS
           (cd pure-math && sha256sum --check --quiet SHA256SUMS)
           ./scripts/check_manifest.sh
       - name: Replay the C99 verification across all 63 editions and run every pure-math ISO C99 certifier
+        if: env.FULL_REPLAY == '1'
         run: |
           set -euo pipefail
           for ed in industrial-classic/*/ physics/*/ selected/*/; do
@@ -48,10 +89,13 @@ jobs:
           cc -std=c99 -D_XOPEN_SOURCE=700 -pedantic-errors -Wall -Wextra -Werror -O2 scripts/swhid.c -o "$RUNNER_TEMP/swhid"
           "$RUNNER_TEMP/swhid" --self-test
       - name: Check native and 32-bit scalar conversions
+        if: env.FULL_REPLAY == '1'
         run: ./scripts/test_scalar_shim.sh
       - name: Recompute Chebyshev and Bernstein certificates with integer arithmetic
+        if: env.FULL_REPLAY == '1'
         run: ./scripts/test_acorr.sh
       - name: Replay the integer certificates and reject corrupted inputs
+        if: env.FULL_REPLAY == '1'
         run: |
           set -euo pipefail
           bash certificates/autocorrelation/test_complete.sh
@@ -61,7 +105,11 @@ jobs:
           ./scripts/test_bounds.sh
           sh certificates/epfl/verify.sh
           sh certificates/epfl/verify.sh --ubsan
+      - name: Run the affected C99 checks with and without UBSan
+        if: env.FULL_REPLAY == '0'
+        run: bash .github/ci/native.sh
       - name: Install the pinned Lean 4.36.0 toolchain
+        if: env.NEED_LEAN == '1'
         run: |
           set -euo pipefail
           cd "$RUNNER_TEMP"
@@ -71,6 +119,7 @@ jobs:
           ./elan-init -y --no-modify-path --default-toolchain leanprover/lean4:v4.36.0
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
       - name: Replay certificates, pure mathematics and archived editions
+        if: env.FULL_REPLAY == '1'
         run: |
           set -euo pipefail
           jobs=$(nproc 2>/dev/null || echo 2)
@@ -84,6 +133,7 @@ jobs:
           "$RUNNER_TEMP/verify_zero_axiom" --nanoda --strict-lexical --elegance --jobs "$jobs" pure-math | LC_ALL=C sort
           "$RUNNER_TEMP/verify_zero_axiom" --leanchecker --jobs "$jobs" industrial-classic/* physics/* selected/*
       - name: Check that the kernel slices embedded in the certifiers are unmodified lean -c output
+        if: env.FULL_REPLAY == '1'
         run: |
           set -euo pipefail
           gen() { lean --root=pure-math/proof -o "$RUNNER_TEMP/$1.olean" -c "$RUNNER_TEMP/$1.c" "pure-math/proof/$1.lean"; }
@@ -113,9 +163,27 @@ jobs:
           fourier=certificates/reciprocal-fourier
           lean -j1 -DElab.async=false --root="$fourier/proof" -o "$RUNNER_TEMP/ReciprocalFourierBound.olean" -c "$RUNNER_TEMP/ReciprocalFourierBound.c" "$fourier/proof/ReciprocalFourierBound.lean"
           "$RUNNER_TEMP/slice_verbatim" "$fourier/verify.c" "$RUNNER_TEMP/ReciprocalFourierBound.c"
+      - name: Compare eight Euler, Hasse and Selmer functions with the Lean output
+        if: env.FULL_REPLAY == '1'
+        run: |
+          set -euo pipefail
+          export LEAN_NUM_THREADS=1 RAYON_NUM_THREADS=1
+          folder=certificates/euler-hasse-selmer
+          unit=UnifiedBSDCrystal
+          lean --root="$folder/proof" -o "$RUNNER_TEMP/$unit.olean" -c "$RUNNER_TEMP/$unit.c" "$folder/proof/$unit.lean"
+          "$RUNNER_TEMP/slice_verbatim" "$folder/bsd_euler_selmer_cert.c" "$RUNNER_TEMP/$unit.c" |
+            grep -Fx "ok  $folder/bsd_euler_selmer_cert.c  1 slice(s), 8 definitions (230 lines) verbatim, 0 forward declarations"
+      - name: Verify the changed Lean modules
+        if: env.FULL_REPLAY == '0' && env.NEED_LEAN == '1'
+        run: bash .github/ci/lean.sh
+      - name: Compare the affected slices against fresh Lean output
+        if: env.FULL_REPLAY == '0' && env.NEED_LEAN == '1'
+        run: bash .github/ci/slices.sh
       - name: Recheck the checkout after running all tests
+        if: always()
         run: |
           set -euo pipefail
           sha256sum --check --quiet SHA256SUMS
           ./scripts/check_manifest.sh
           git diff --exit-code
+          git diff --cached --exit-code

@@ -2,7 +2,7 @@ Licensing of this revision
 ==========================
 
 The MIT License below applies to the first-party code, proofs, witnesses
-and documentation in this revision, with two exceptions.
+and documentation in this revision, with the following exceptions.
 
 * certificates/hadamard/proof/Hadamard2396.lean is distributed under
   CC BY 4.0. Matrix data by Robert Hanson (2026), adapted by Natsuki
@@ -10,10 +10,17 @@ and documentation in this revision, with two exceptions.
 * certificates/hadamard/proof/Hadamard2572.lean is distributed under
   Apache-2.0. Matrix data by K. Kumar (2026), adapted by Natsuki
   Yamaguchi (2026). See LICENSES/Apache-2.0.txt.
+* The following two files carry the SPDX expression
+  LicenseRef-NatsukiYamaguchi-Academic-NC-1.0 AND CC-BY-NC-4.0
+  under certificates/euler-hasse-selmer/:
+  - proof/UnifiedBSDCrystal.lean
+  - bsd_euler_selmer_cert.c
+  See LICENSES/LicenseRef-NatsukiYamaguchi-Academic-NC-1.0.txt and
+  LICENSES/CC-BY-NC-4.0.txt.
 
-See the adjacent .license files, certificates/hadamard/README.md and
-REUSE.toml for sources, attribution and changes. Each exception applies
-to the entire indicated Lean file, including its embedded data.
+Each exception applies to the entire indicated file, including its
+embedded data. See the source headers, adjacent .license files,
+certificate READMEs and REUSE.toml for attribution and changes.
 The EPFL benchmark files and reference tables retain the upstream
 MIT notice in certificates/epfl/LICENSE.epfl. The circuit sources and
 contributors are listed in certificates/epfl/README.md.

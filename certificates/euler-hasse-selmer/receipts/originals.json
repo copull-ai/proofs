@@ -1,0 +1,68 @@
+{
+  "lean": "4.36.0",
+  "constants_elaboration": "lean -j1 -D Elab.async=false",
+  "basis": "The module count includes generated constants. The 284 public theorems written in the source give 336 public theorems after elaboration. The external count includes dependencies. The roots are entry points.",
+  "images": [
+    {
+      "name": "proof/UnifiedBSDCrystal.lean",
+      "sha256": "8e9c4096b1b359eafa002bcdb545b89e91b8e9804e21342110fa0cddf0e0f4e7",
+      "bytes": 121325,
+      "lines": 3217,
+      "explicit_imports": 0,
+      "constants": 652,
+      "axioms": [],
+      "public_theorems": 284,
+      "leanchecker": "pass",
+      "nanoda_declarations": 1159,
+      "roots": [
+        "LocalSeries.seriesIffProducts",
+        "LocalSeries.allTransfer",
+        "LocalSeries.eulerUnique",
+        "LocalSeries.eulerMultiplicative",
+        "LocalSeries.globalRecurrence",
+        "LocalSeries.sixModels",
+        "LocalSeries.goodPoly",
+        "LocalSeries.badPoly",
+        "LocalSeries.eulerInverse",
+        "LocalSeries.curveWitness",
+        "LocalSeries.concreteProduct",
+        "LocalSeries.exactProfile",
+        "LocalSeries.slotPairBack",
+        "LocalSeries.slotBoundIff",
+        "LocalSeries.fullHasse",
+        "LocalSeries.upperWitness",
+        "LocalSeries.Residue.everyInput",
+        "LocalSeries.Residue.coefficientWord",
+        "LocalSeries.pairWordLaw",
+        "LocalSeries.tripleWordLaw",
+        "LocalSeries.bitSumWord",
+        "LocalSeries.threeKernel",
+        "LocalSeries.threeInject",
+        "LocalSeries.checkThree",
+        "LocalSeries.oneKernelIff",
+        "LocalSeries.threeBound",
+        "LocalSeries.Residue.along",
+        "LocalSeries.Residue.everyHistory",
+        "LocalSeries.Residue.productWords",
+        "LocalSeries.Residue.circuit",
+        "LocalSeries.Residue.everyIndex"
+      ]
+    }
+  ],
+  "certifier": {
+    "name": "bsd_euler_selmer_cert.c",
+    "sha256": "f16a00c8534d87fb808afe18fcdfc1aa5fec4c5f9f4fe70bc1c08afcaa5f3ff6",
+    "bytes": 50651,
+    "lines": 789,
+    "generated_c_sha256": "98036b4c8c401aa0c50851a3a9a3d0a95adb5ddd4ebe9dde570a3bda1f95c989",
+    "definitions": 8,
+    "definition_lines": 230,
+    "definitions_sha256": "d9308343d81d5e9489b93d6799f9dce5dd6c89a6843610a2ed5a8d24255bd690"
+  },
+  "reference": {
+    "repository": "openai/math",
+    "commit": "0364b3e06d1c3b91010358658966a9ae79491f15",
+    "url": "https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/lean/formalization.yaml#L1249-L1251",
+    "role": "Motivation for a compact verification of the discrete arithmetic statements. The upstream formalization uses Lean 4.34.1 and Mathlib."
+  }
+}
