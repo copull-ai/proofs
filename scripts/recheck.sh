@@ -13,11 +13,22 @@ lean_bin=$(lean --print-prefix)/bin
 export PATH="$lean_bin:$PATH"
 cc -std=c99 -D_XOPEN_SOURCE=700 -pedantic-errors -O2 -Wall -Wextra -Werror \
     scripts/verify_zero_axiom.c -o "$work/verify"
-if (( $# == 0 )); then
-    set -- --strict-lexical --elegance certificates/hadamard certificates/autocorrelation \
+if (( $# == 0 )) || [[ $# == 2 && $1 == --jobs ]]; then
+    if (( $# == 2 )); then
+        jobs=$2
+        [[ $jobs =~ ^([1-9]|[1-5][0-9]|6[0-4])$ ]] || { echo 'Expected --jobs 1..64' >&2; exit 2; }
+        # Budget 16 GiB per concurrent certificate replay. Fall back to serial.
+        limit=$(awk '/^MemAvailable:/ {print int($2 / 16777216); exit}' /proc/meminfo 2>/dev/null || true)
+        [[ $limit =~ ^[1-9][0-9]*$ ]] || limit=1
+        if (( jobs > limit )); then set -- --jobs "$limit"; fi
+    fi
+    set -- "$@" --strict-lexical --elegance certificates/hadamard certificates/autocorrelation \
         certificates/dense-polynomial certificates/erdos-overlap certificates/sign-uncertainty \
         certificates/rocket-landing certificates/epfl certificates/degree-sensitivity \
         certificates/lieb-oxford certificates/sum-product certificates/class-group \
-        certificates/reciprocal-fourier
+        certificates/reciprocal-fourier certificates/sunflower-capacity
 fi
-"$work/verify" --nanoda "$@"
+case " $* " in
+    *" --jobs "*|*" -j "*) "$work/verify" --nanoda "$@" | LC_ALL=C sort ;;
+    *) "$work/verify" --nanoda "$@" ;;
+esac

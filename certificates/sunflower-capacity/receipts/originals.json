@@ -1,0 +1,26 @@
+{
+  "lean": "4.36.0",
+  "constants_elaboration": "lean -j1 -D Elab.async=false",
+  "basis": "The module count includes generated declarations. The external count includes dependencies from Init. The roots identify the bound and its definitions.",
+  "images": [
+    {
+      "name": "proof/SunflowerCapacity.lean",
+      "sha256": "0088ca8fd4cfbbaa6b2291957e4f21bcbc831d2f5cd1889bb856ee5927c20fdd",
+      "bytes": 534148,
+      "lines": 8701,
+      "explicit_imports": 0,
+      "constants": 1428,
+      "axioms": [],
+      "public_theorems": 551,
+      "leanchecker": "pass",
+      "nanoda_declarations": 1836,
+      "roots": [
+        "Petals.sunflowerCapacity",
+        "Petals.lengthBound",
+        "Petals.supermultiplicative",
+        "Petals.equalIntersections",
+        "Petals.maximum"
+      ]
+    }
+  ]
+}

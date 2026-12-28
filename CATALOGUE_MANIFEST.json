@@ -1,6 +1,6 @@
 {
   "schema": "copull-catalogue/2",
-  "version": "0.31",
+  "version": "0.32",
   "author": "Natsuki Yamaguchi",
   "lean": "4.36.0",
   "certificates": [
@@ -297,6 +297,18 @@
         "SumProduct.example_gp"
       ],
       "source_sha256": "95e6afd9276d23fcfa4ce66621a85ceb3ca870e0beac2c9161e1891027f85a4d"
+    },
+    {
+      "lean_path": "certificates/sunflower-capacity/proof/SunflowerCapacity.lean",
+      "source_sha256": "0088ca8fd4cfbbaa6b2291957e4f21bcbc831d2f5cd1889bb856ee5927c20fdd",
+      "license": "MIT",
+      "theorems": [
+        "Petals.sunflowerCapacity",
+        "Petals.lengthBound",
+        "Petals.supermultiplicative",
+        "Petals.equalIntersections",
+        "Petals.maximum"
+      ]
     }
   ],
   "formal_proof_dispatches": [

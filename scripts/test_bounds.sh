@@ -32,7 +32,7 @@ for mode in regular ubsan; do
     fi
     for target in degree-sensitivity/degree_sensitivity_cert lieb-oxford/lieb_oxford_cert \
                   sum-product/sum_product_energy_check class-group/class_group_rank_check \
-                  reciprocal-fourier/verify; do
+                  reciprocal-fourier/verify sunflower-capacity/verify; do
         cc "${base[@]}" "${flags[@]}" "certificates/$target.c" -o "$work/verify"
         out=$work/$mode
         case "$target" in
@@ -60,11 +60,14 @@ for mode in regular ubsan; do
             reciprocal-fourier/*)
                 "$work/verify" > "$out"
                 grep -Eq '^ACCEPT B=58750877409459/50000000000000 leaves=[1-9][0-9]*$' "$out" ;;
+            sunflower-capacity/*)
+                "$work/verify" > "$out"
+                printf '%s\n' 'ACCEPT C49>=15749384658/10000000000' | cmp - "$out" ;;
         esac
         if [[ $mode == regular ]]; then
-            cp "$out" "$work/${target##*/}.regular"
+            cp "$out" "$work/${target%%/*}.regular"
         else
-            cmp "$work/${target##*/}.regular" "$out"
+            cmp "$work/${target%%/*}.regular" "$out"
         fi
         printf '%s  %s  ' "$target" "$mode"
         tail -n 1 "$out"

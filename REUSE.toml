@@ -10,7 +10,7 @@ path = [
   "certificates/sign-uncertainty/**", "certificates/rocket-landing/**",
   "certificates/class-group/**", "certificates/degree-sensitivity/**",
   "certificates/lieb-oxford/**", "certificates/reciprocal-fourier/**",
-  "certificates/sum-product/**",
+  "certificates/sum-product/**", "certificates/sunflower-capacity/**",
   "certificates/hadamard/README.md", "certificates/hadamard/receipts/**",
   "certificates/hadamard/proof/scope.json"
 ]

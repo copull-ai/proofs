@@ -9,7 +9,7 @@ permissions:
   contents: read
 jobs:
   verify:
-    runs-on: ubuntu-24.04
+    runs-on: ${{ github.event_name != 'pull_request' && 'copull-fast' || 'ubuntu-24.04' }}
     timeout-minutes: 300
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
@@ -70,16 +70,19 @@ jobs:
           tar xzf elan.tgz elan-init
           ./elan-init -y --no-modify-path --default-toolchain leanprover/lean4:v4.36.0
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
-      - name: Replay the new certificates with leanchecker and nanoda
-        run: ./scripts/recheck.sh
-      - name: Check all other Lean modules and externally replay pure mathematics
+      - name: Replay certificates, pure mathematics and archived editions
         run: |
           set -euo pipefail
+          jobs=$(nproc 2>/dev/null || echo 2)
+          [[ $jobs =~ ^[1-9][0-9]{0,5}$ ]] || jobs=2
+          if (( jobs > 16 )); then jobs=16; fi
+          export LEAN_NUM_THREADS=1 RAYON_NUM_THREADS=1
+          ./scripts/recheck.sh --jobs "$jobs"
           lean_bin=$(lean --print-prefix)/bin
           export PATH="$lean_bin:$PATH"
           cc -std=c99 -D_XOPEN_SOURCE=700 -pedantic-errors -O2 -Wall -Wextra -Werror scripts/verify_zero_axiom.c -o "$RUNNER_TEMP/verify_zero_axiom"
-          "$RUNNER_TEMP/verify_zero_axiom" --nanoda --strict-lexical --elegance --jobs 2 pure-math
-          "$RUNNER_TEMP/verify_zero_axiom" --leanchecker --jobs 2 industrial-classic/* physics/* selected/*
+          "$RUNNER_TEMP/verify_zero_axiom" --nanoda --strict-lexical --elegance --jobs "$jobs" pure-math | LC_ALL=C sort
+          "$RUNNER_TEMP/verify_zero_axiom" --leanchecker --jobs "$jobs" industrial-classic/* physics/* selected/*
       - name: Check that the kernel slices embedded in the certifiers are unmodified lean -c output
         run: |
           set -euo pipefail
