@@ -50,6 +50,9 @@ while read -r target; do
         epfl)
             sh certificates/epfl/verify.sh
             sh certificates/epfl/verify.sh --ubsan ;;
+        epfl-mig)
+            sh certificates/epfl-mig/replay.sh short
+            SANITIZE=1 sh certificates/epfl-mig/replay.sh short ;;
         *) ./scripts/test_bounds.sh "$target" ;;
     esac
 done < "$PLAN/native"

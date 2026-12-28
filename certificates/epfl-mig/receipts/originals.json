@@ -1,0 +1,34 @@
+{
+  "lean": "4.36.0",
+  "basis": "The module ledger covers all constants, including generated declarations. The external check covers the dependency closure of all public theorems. Roots are entry points.",
+  "images": [
+    {
+      "name": "proof/ArithmeticCircuits.lean",
+      "sha256": "6db98b82c53dc56d12f41ce561b5607f7b08bce94eaa48120d467ab7f434a333",
+      "bytes": 64084,
+      "lines": 1804,
+      "explicit_imports": 0,
+      "constants": 498,
+      "axioms": [],
+      "public_theorems": 161,
+      "leanchecker": "pass",
+      "nanoda_declarations": 905,
+      "roots": [
+        "Columns.mergeColumn",
+        "Columns.splitColumn",
+        "Columns.rectangleTotal",
+        "Columns.splitWired",
+        "Columns.topRestore",
+        "Columns.divideWords",
+        "Columns.rootWords",
+        "Columns.distanceWords",
+        "Circuit.allInputs",
+        "Circuit.atLane",
+        "Circuit.covered",
+        "Circuit.sameOutputs",
+        "Circuit.wordVote",
+        "Circuit.wordCircuit"
+      ]
+    }
+  ]
+}

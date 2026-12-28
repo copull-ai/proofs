@@ -30,6 +30,7 @@ while IFS= read -r -d '' path; do
         pure-math/c99/*.c|pure-math/c99/*.h) echo "Missing test for $path" >&2; exit 2 ;;
         certificates/autocorrelation/*) echo autocorrelation >> "$PLAN/native" ;;
         certificates/epfl/*) echo epfl >> "$PLAN/native" ;;
+        certificates/epfl-mig/*) echo epfl-mig >> "$PLAN/native" ;;
         certificates/rocket-landing/*) echo rocket-landing >> "$PLAN/native" ;;
         certificates/sign-uncertainty/*Spline*.lean|certificates/sign-uncertainty/verify_93_spline_record.c)
             echo spline >> "$PLAN/native" ;;

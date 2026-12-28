@@ -29,13 +29,13 @@ jobs:
              ! git diff --no-ext-diff --no-renames --name-only -z "$BEFORE" HEAD -- > "$PLAN/changed"; then
             FULL_REPLAY=1
           else
-            # Only the three reviewed adapters for the 0.32 to 0.33 update are exempt.
-            adapters=(scripts/recheck.sh scripts/slice_verbatim.c scripts/test_bounds.sh)
+            # Only the four reviewed adapters for the 0.33 to 0.34 update are exempt.
+            adapters=(.github/ci/native.sh .github/ci/select.sh scripts/recheck.sh scripts/test_bounds.sh)
             while IFS= read -r -d '' path; do
               case "$path" in
-                scripts/recheck.sh|scripts/slice_verbatim.c|scripts/test_bounds.sh)
-                  if [[ $BEFORE == 347b374955b8a4279525ca09f8874f16c0e3dd79 ]] &&
-                     sha256sum "${adapters[@]}" | sha256sum | grep -Fxq '6491678dc2ef0a05d1be542280076fe1858a10c8d70466b23064e324ceeac919  -'; then
+                .github/ci/native.sh|.github/ci/select.sh|scripts/recheck.sh|scripts/test_bounds.sh)
+                  if [[ $BEFORE == 7f9fcc250ff68fd20f6278cc2e6dbc36a1bd8489 ]] &&
+                     sha256sum "${adapters[@]}" | sha256sum | grep -Fxq '082ae617969972ac7aa8ff0e5ee4c419b7467433ae5c15290dc3551658abc407  -'; then
                     continue
                   fi
                   FULL_REPLAY=1 ;;
@@ -105,6 +105,8 @@ jobs:
           ./scripts/test_bounds.sh
           sh certificates/epfl/verify.sh
           sh certificates/epfl/verify.sh --ubsan
+          sh certificates/epfl-mig/replay.sh short
+          SANITIZE=1 sh certificates/epfl-mig/replay.sh short
       - name: Run the affected C99 checks with and without UBSan
         if: env.FULL_REPLAY == '0'
         run: bash .github/ci/native.sh

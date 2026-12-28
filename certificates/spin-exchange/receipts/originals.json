@@ -1,0 +1,30 @@
+{
+  "lean": "4.36.0",
+  "constants_elaboration": "lean -j1 -D Elab.async=false",
+  "basis": "The module count includes generated declarations. The external count includes dependencies from Init.",
+  "images": [
+    {
+      "name": "proof/SpinExchange.lean",
+      "sha256": "3d55cb0ba8a7105314d6c26cd713a1615c53543156401e4ae472cec82370757a",
+      "bytes": 17540,
+      "lines": 427,
+      "explicit_imports": 0,
+      "constants": 100,
+      "axioms": [],
+      "public_theorems": 37,
+      "leanchecker": "pass",
+      "nanoda_declarations": 335,
+      "roots": [
+        "Exchange.pairedPhase",
+        "Exchange.relativePhase",
+        "Exchange.restore",
+        "Exchange.productAssoc",
+        "Exchange.productSwap",
+        "Exchange.crossJoin",
+        "Exchange.commutatorBound",
+        "Exchange.spinError",
+        "Exchange.tallyExact"
+      ]
+    }
+  ]
+}

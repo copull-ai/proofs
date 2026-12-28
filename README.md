@@ -1,6 +1,6 @@
 # Lean formalizations and exact certificates
 
-**Version 0.33 · Lean 4.36.0** · [Verification workflow](.github/workflows/verify-zero-axiom.yml) · [Catalogue](CATALOGUE_MANIFEST.json) · [Licenses](LICENSE)
+**Version 0.34 · Lean 4.36.0** · [Verification workflow](.github/workflows/verify-zero-axiom.yml) · [Catalogue](CATALOGUE_MANIFEST.json) · [Licenses](LICENSE)
 
 This collection contains standalone Lean proofs and reproducible finite
 calculations. Each proof file states its own definitions and hypotheses.
@@ -29,6 +29,8 @@ replays the public theorem closures in the independent Rust kernel
 | [Reciprocal Fourier constant](certificates/reciprocal-fourier/) | [Both inequalities](certificates/reciprocal-fourier/proof/ReciprocalFourierBound.lean#L20343) · [C99 check](certificates/reciprocal-fourier/verify.c) | For an ordered field with trigonometric and real-line integration laws, $\mathcal C^+(4)\le 58750877409459/50000000000000$ and $C_{97a}\ge 50000000000000/58750877409459$. |
 | [Three-sunflower-free capacity](certificates/sunflower-capacity/) | [Capacity bound](certificates/sunflower-capacity/proof/SunflowerCapacity.lean#L8694) · [C99 check](certificates/sunflower-capacity/verify.c) | For the maximum size $f(n)$ of a three-sunflower-free family of subsets of $[n]$, $C_{49}=\limsup_{n\to\infty} f(n)^{1/n}\ge 15749384658/10000000000=1.5749384658$. |
 | [Euler factors and Monsky matrices](certificates/euler-hasse-selmer/) | [Coefficients](certificates/euler-hasse-selmer/proof/UnifiedBSDCrystal.lean#L1679) · [Hasse test](certificates/euler-hasse-selmer/proof/UnifiedBSDCrystal.lean#L2490) · [Prime case](certificates/euler-hasse-selmer/proof/UnifiedBSDCrystal.lean#L3159) | Formal Euler coefficients are multiplicative on coprime indices. The integer test decides $a^2\le 4p$. For primes $p\equiv3\pmod 8$, the single-prime Monsky matrix has trivial kernel. |
+| [EPFL majority-inverter networks](certificates/epfl-mig/) | [Networks and verification](certificates/epfl-mig/README.md) · [Arithmetic proof](certificates/epfl-mig/proof/ArithmeticCircuits.lean) | Eight majority-inverter networks total 151,767 gates against 197,201 in the fixed reference profile, a reduction of 45,434 gates, checked by exhaustive C99 evaluation or LRAT refutations. |
+| [Spin exchange and phase gadgets](certificates/spin-exchange/) | [Pauli and commutator bounds](certificates/spin-exchange/proof/SpinExchange.lean) · [C99 check](certificates/spin-exchange/spin_cert.c) | Signed binary Pauli multiplication, nested commutator norm bounds, reversible phase-gadget bit identities, and 100-site Heisenberg ring gate and error tallies. |
 
 The overlap and Hermite examples illustrate verification methods. Stronger bounds for those examples appear on the linked problem pages.
 
@@ -92,7 +94,7 @@ Run the scripts from the checkout root. They build temporary executables.
 If `/tmp` disallows execution, set `TMPDIR` to an absolute path on a
 writable filesystem that permits it.
 
-To check **all 22 Lean files in `certificates/`**, run
+To check **all 24 Lean files in `certificates/`**, run
 
 ```sh
 ./scripts/recheck.sh
@@ -127,10 +129,10 @@ pull requests normally replay the changed proofs, the affected C99 checks
 and their embedded Lean functions. A manual run requests the full replay,
 as do a missing base revision or a change to the toolchain or shared
 verification code. The [selection rules](.github/workflows/verify-zero-axiom.yml)
-identify three exceptions by digest for this update. The incremental
+identify four exceptions by digest for this update. The incremental
 checks use `jq` for the pure mathematics index and multi-file editions.
 
-A full run applies external replay to the 51 files in `certificates/` and
+A full run applies external replay to the 53 files in `certificates/` and
 `pure-math/`. The 63 archived editions also receive the full module axiom
 audit and `leanchecker` on that run. The optional `--all` command additionally
 requests external replay for these editions. Counts and measurements
@@ -153,6 +155,7 @@ bash certificates/autocorrelation/test_complete.sh
 ./scripts/test_bounds.sh
 sh certificates/epfl/verify.sh
 sh certificates/epfl/verify.sh --ubsan
+sh certificates/epfl-mig/replay.sh short
 ```
 
 The [extended circuit checks](certificates/epfl/#independent-checks) also require Berkeley ABC.
@@ -168,7 +171,7 @@ Lean verification runs independently of the C outputs.
 
 ## Archive and implementation examples
 
-The repository has 120 Lean files with 118 distinct file digests. Shared
+The repository has 122 Lean files with 120 distinct file digests. Shared
 material and variants mean that these counts measure files.
 The [edition guide](docs/editions.md) describes the small examples,
 the supported tests and their limits.

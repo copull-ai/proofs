@@ -14,7 +14,9 @@ path = [
   "certificates/lieb-oxford/**", "certificates/reciprocal-fourier/**",
   "certificates/sum-product/**", "certificates/sunflower-capacity/**",
   "certificates/hadamard/README.md", "certificates/hadamard/receipts/**",
-  "certificates/hadamard/proof/scope.json"
+  "certificates/hadamard/proof/scope.json",
+  "certificates/spin-exchange/**",
+  "certificates/epfl-mig/**"
 ]
 precedence = "closest"
 SPDX-FileCopyrightText = "2026 Natsuki Yamaguchi (https://copull.ai)"
@@ -108,4 +110,21 @@ SPDX-License-Identifier = "MIT"
 path = "certificates/epfl/reference/upper/int2float.blif"
 precedence = "override"
 SPDX-FileCopyrightText = ["2018 EPFL benchmark contributors", "2026 F.-X. Reichl and F. Slivovsky"]
+SPDX-License-Identifier = "MIT"
+
+[[annotations]]
+path = [
+  "certificates/epfl-mig/LICENSE.reference",
+  "certificates/epfl-mig/circuits/LICENSE.reference",
+  "certificates/epfl-mig/arithmetic/hyp/reference.blif",
+  "certificates/epfl-mig/arithmetic/multiplier/reference.blif",
+  "certificates/epfl-mig/arithmetic/square/reference.blif",
+  "certificates/epfl-mig/circuits/div/reference.blif",
+  "certificates/epfl-mig/circuits/log2/reference.blif",
+  "certificates/epfl-mig/circuits/mem_ctrl/reference.blif",
+  "certificates/epfl-mig/circuits/sin/reference.blif",
+  "certificates/epfl-mig/circuits/sqrt/reference.blif"
+]
+precedence = "override"
+SPDX-FileCopyrightText = "2018 EPFL benchmark contributors"
 SPDX-License-Identifier = "MIT"
