@@ -1,6 +1,6 @@
 # Lean formalizations and exact certificates
 
-**Version 0.30 · Lean 4.36.0** · [Verification workflow](.github/workflows/verify-zero-axiom.yml) · [Catalogue](CATALOGUE_MANIFEST.json) · [Licenses](LICENSE)
+**Version 0.31 · Lean 4.36.0** · [Verification workflow](.github/workflows/verify-zero-axiom.yml) · [Catalogue](CATALOGUE_MANIFEST.json) · [Licenses](LICENSE)
 
 This collection contains standalone Lean proofs and reproducible finite
 calculations. Each proof file states its own definitions and hypotheses.
@@ -26,6 +26,7 @@ replays the public theorem closures in the independent Rust kernel
 | [Lieb–Oxford bounds](certificates/lieb-oxford/) | [Screening inequalities](certificates/lieb-oxford/proof/LiebOxfordConstant.lean) | A coefficient below $1.448311$ for $N\rho_0^{1/3}$ under a density cap $\rho_0$, and one below $1.632142$ for the local cloud comparison. The analytic interpretation requires separate hypotheses. |
 | [Sum and product sets](certificates/sum-product/) | [Solymosi’s bound](certificates/sum-product/proof/SolymosiSumProduct.lean) | For $n\ge1$ distinct positive integers with sumset and product set sizes at most $m$, $n^4\le(1+\lfloor\log_2 n\rfloor)m^3$. |
 | [Class group](certificates/class-group/) | [Three classes](certificates/class-group/proof/ClassGroupRank11Rank3.lean) | For discriminant $-34445223587$, the lattice certificates give 11-rank at least three under the ideal class interpretation. |
+| [Reciprocal Fourier constant](certificates/reciprocal-fourier/) | [Both inequalities](certificates/reciprocal-fourier/proof/ReciprocalFourierBound.lean#L20343) · [C99 check](certificates/reciprocal-fourier/verify.c) | For an ordered field with trigonometric and real-line integration laws, $\mathcal C^+(4)\le 58750877409459/50000000000000$ and $C_{97a}\ge 50000000000000/58750877409459$. |
 
 The overlap and Hermite examples illustrate verification methods. Stronger bounds for those examples appear on the linked problem pages.
 
@@ -89,7 +90,7 @@ Run the scripts from the checkout root. They build temporary executables.
 If `/tmp` disallows execution, set `TMPDIR` to an absolute path on a
 writable filesystem that permits it.
 
-To check **all 19 Lean files in `certificates/`**, run
+To check **all 20 Lean files in `certificates/`**, run
 
 ```sh
 ./scripts/recheck.sh
@@ -117,7 +118,7 @@ and requires `nanoda_bin` to accept it with `permitted_axioms = []`.
 The number of named entry points, the module constant count and the
 number of declarations in the export measure different things.
 
-CI applies the external replay to the 48 files in `certificates/` and
+CI applies the external replay to the 49 files in `certificates/` and
 `pure-math/`. The 63 archived editions also receive the full module axiom
 audit and `leanchecker` in CI. The optional `--all` command additionally
 requests external replay for these editions. Counts and measurements
@@ -144,7 +145,7 @@ sh certificates/epfl/verify.sh --ubsan
 
 The [extended circuit checks](certificates/epfl/#independent-checks) also require Berkeley ABC.
 The three autocorrelation programs, the dense polynomial checker, the
-spline checker and the powered-descent programs are handwritten. The overlap, Hermite, sensitivity, screening and class group programs include small
+spline checker and the powered-descent programs are handwritten. The overlap, Hermite, sensitivity, screening, class group and reciprocal Fourier programs include small
 Lean-generated functions. CI [checks each of these definitions](scripts/slice_verbatim.c#L164-L181)
 line by line against fresh compiler output, comparing signatures and
 bodies after the initial linkage macro. Parsers, arithmetic adapters and the other
@@ -153,7 +154,7 @@ C checks. Lean verification runs independently of the C outputs.
 
 ## Archive and implementation examples
 
-The repository has 117 Lean files with 115 distinct file digests. Shared
+The repository has 118 Lean files with 116 distinct file digests. Shared
 material and variants mean that these counts measure files.
 The [edition guide](docs/editions.md) describes the small examples,
 the supported tests and their limits.

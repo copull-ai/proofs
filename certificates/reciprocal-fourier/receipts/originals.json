@@ -1,0 +1,22 @@
+{
+  "lean": "4.36.0",
+  "constants_elaboration": "lean -j1 -D Elab.async=false",
+  "basis": "Extract from the original module checks. The module ledger covers all constants including generated declarations. The external count covers the dependency closure of all public theorems including dependencies from Init. Roots are reading entry points.",
+  "images": [
+    {
+      "name": "proof/ReciprocalFourierBound.lean",
+      "sha256": "e072e36f972f4f98ae879558a94dfdad56b8d22f92d64f3261cf13b67289d15e",
+      "bytes": 13502700,
+      "lines": 20349,
+      "explicit_imports": 0,
+      "constants": 5003,
+      "axioms": [],
+      "public_theorems": 2429,
+      "leanchecker": "pass",
+      "nanoda_declarations": 5260,
+      "roots": [
+        "FourierBound.reciprocal_fourier_bound"
+      ]
+    }
+  ]
+}

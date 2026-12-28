@@ -31,7 +31,8 @@ for mode in regular ubsan; do
         flags=(-O1 -g -fsanitize=undefined -fno-sanitize-recover=all)
     fi
     for target in degree-sensitivity/degree_sensitivity_cert lieb-oxford/lieb_oxford_cert \
-                  sum-product/sum_product_energy_check class-group/class_group_rank_check; do
+                  sum-product/sum_product_energy_check class-group/class_group_rank_check \
+                  reciprocal-fourier/verify; do
         cc "${base[@]}" "${flags[@]}" "certificates/$target.c" -o "$work/verify"
         out=$work/$mode
         case "$target" in
@@ -56,11 +57,14 @@ for mode in regular ubsan; do
             sum-product/*)
                 "$work/verify" > "$out"
                 grep -Fq 'RESULT PASS (failures: 0)' "$out" ;;
+            reciprocal-fourier/*)
+                "$work/verify" > "$out"
+                grep -Eq '^ACCEPT B=58750877409459/50000000000000 leaves=[1-9][0-9]*$' "$out" ;;
         esac
         if [[ $mode == regular ]]; then
-            cp "$out" "$work/${target##*/}"
+            cp "$out" "$work/${target##*/}.regular"
         else
-            cmp "$work/${target##*/}" "$out"
+            cmp "$work/${target##*/}.regular" "$out"
         fi
         printf '%s  %s  ' "$target" "$mode"
         tail -n 1 "$out"

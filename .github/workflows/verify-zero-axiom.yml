@@ -107,6 +107,9 @@ jobs:
           group=certificates/class-group
           lean --root="$group/proof" -o "$RUNNER_TEMP/ClassGroupRank11Rank3.olean" -c "$RUNNER_TEMP/ClassGroupRank11Rank3.c" "$group/proof/ClassGroupRank11Rank3.lean"
           "$RUNNER_TEMP/slice_verbatim" "$group/class_group_rank_check.c" "$RUNNER_TEMP/ClassGroupRank11Rank3.c"
+          fourier=certificates/reciprocal-fourier
+          lean -j1 -DElab.async=false --root="$fourier/proof" -o "$RUNNER_TEMP/ReciprocalFourierBound.olean" -c "$RUNNER_TEMP/ReciprocalFourierBound.c" "$fourier/proof/ReciprocalFourierBound.lean"
+          "$RUNNER_TEMP/slice_verbatim" "$fourier/verify.c" "$RUNNER_TEMP/ReciprocalFourierBound.c"
       - name: Recheck the checkout after running all tests
         run: |
           set -euo pipefail

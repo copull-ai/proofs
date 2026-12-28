@@ -17,6 +17,7 @@ if (( $# == 0 )); then
     set -- --strict-lexical --elegance certificates/hadamard certificates/autocorrelation \
         certificates/dense-polynomial certificates/erdos-overlap certificates/sign-uncertainty \
         certificates/rocket-landing certificates/epfl certificates/degree-sensitivity \
-        certificates/lieb-oxford certificates/sum-product certificates/class-group
+        certificates/lieb-oxford certificates/sum-product certificates/class-group \
+        certificates/reciprocal-fourier
 fi
 "$work/verify" --nanoda "$@"

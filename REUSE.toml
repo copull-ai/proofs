@@ -9,7 +9,8 @@ path = [
   "certificates/dense-polynomial/**", "certificates/erdos-overlap/**",
   "certificates/sign-uncertainty/**", "certificates/rocket-landing/**",
   "certificates/class-group/**", "certificates/degree-sensitivity/**",
-  "certificates/lieb-oxford/**", "certificates/sum-product/**",
+  "certificates/lieb-oxford/**", "certificates/reciprocal-fourier/**",
+  "certificates/sum-product/**",
   "certificates/hadamard/README.md", "certificates/hadamard/receipts/**",
   "certificates/hadamard/proof/scope.json"
 ]
