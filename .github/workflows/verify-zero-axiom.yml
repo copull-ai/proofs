@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: MIT
-# Copyright (c) 2026 Natsuki Yamaguchi
+# Copyright (c) 2026 Natsuki Yamaguchi | https://copull.ai | https://github.com/copull-ai/proofs
 name: verify-zero-axiom
 on:
   push:
@@ -29,13 +29,13 @@ jobs:
              ! git diff --no-ext-diff --no-renames --name-only -z "$BEFORE" HEAD -- > "$PLAN/changed"; then
             FULL_REPLAY=1
           else
-            # Only the four reviewed adapters for the 0.33 to 0.34 update are exempt.
+            # Only the four reviewed adapters for the 0.34 to 0.35 update are exempt.
             adapters=(.github/ci/native.sh .github/ci/select.sh scripts/recheck.sh scripts/test_bounds.sh)
             while IFS= read -r -d '' path; do
               case "$path" in
                 .github/ci/native.sh|.github/ci/select.sh|scripts/recheck.sh|scripts/test_bounds.sh)
-                  if [[ $BEFORE == 7f9fcc250ff68fd20f6278cc2e6dbc36a1bd8489 ]] &&
-                     sha256sum "${adapters[@]}" | sha256sum | grep -Fxq '082ae617969972ac7aa8ff0e5ee4c419b7467433ae5c15290dc3551658abc407  -'; then
+                  if [[ $BEFORE == 820f7604769ddb1f3f60c1e9ca75aab7ca4ee3b9 ]] &&
+                     sha256sum "${adapters[@]}" | sha256sum | grep -Fxq '242231930d1b81561fc300220f1a117eb90fdaed5ca9aefee1924a68952c31ba  -'; then
                     continue
                   fi
                   FULL_REPLAY=1 ;;
@@ -70,6 +70,9 @@ jobs:
           set -euo pipefail
           sha256sum --check --quiet SHA256SUMS
           (cd pure-math && sha256sum --check --quiet SHA256SUMS)
+          for dir in block-encoding lattice-cohomology fermion-hopping; do
+            (cd "certificates/$dir" && sha256sum --strict --check --quiet SHA256SUMS)
+          done
           ./scripts/check_manifest.sh
       - name: Replay the C99 verification across all 63 editions and run every pure-math ISO C99 certifier
         if: env.FULL_REPLAY == '1'
@@ -175,6 +178,17 @@ jobs:
           lean --root="$folder/proof" -o "$RUNNER_TEMP/$unit.olean" -c "$RUNNER_TEMP/$unit.c" "$folder/proof/$unit.lean"
           "$RUNNER_TEMP/slice_verbatim" "$folder/bsd_euler_selmer_cert.c" "$RUNNER_TEMP/$unit.c" |
             grep -Fx "ok  $folder/bsd_euler_selmer_cert.c  1 slice(s), 8 definitions (230 lines) verbatim, 0 forward declarations"
+      - name: Compare circuit arithmetic with the three Lean outputs
+        if: env.FULL_REPLAY == '1'
+        run: |
+          set -euo pipefail
+          for pair in block-encoding:BlockEncodingShift lattice-cohomology:LatticeCohomology fermion-hopping:FermionHopping; do
+            dir=certificates/${pair%:*}
+            unit=${pair#*:}
+            lean -j1 -DElab.async=false --root="$dir/proof" -o "$RUNNER_TEMP/$unit.olean" \
+              -c "$RUNNER_TEMP/$unit.c" "$dir/proof/$unit.lean"
+            "$RUNNER_TEMP/slice_verbatim" "$dir"/c99/*_cert.c "$RUNNER_TEMP/$unit.c"
+          done
       - name: Verify the changed Lean modules
         if: env.FULL_REPLAY == '0' && env.NEED_LEAN == '1'
         run: bash .github/ci/lean.sh

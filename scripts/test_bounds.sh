@@ -14,7 +14,9 @@ targets=(degree-sensitivity/degree_sensitivity_cert lieb-oxford/lieb_oxford_cert
          sum-product/sum_product_energy_check class-group/class_group_rank_check
          reciprocal-fourier/verify sunflower-capacity/verify
          euler-hasse-selmer/bsd_euler_selmer_cert
-         spin-exchange/spin_cert)
+         spin-exchange/spin_cert block-encoding/c99/block_shift_cert
+         lattice-cohomology/c99/lattice_cohomology_cert
+         fermion-hopping/c99/fermion_hopping_cert)
 if (( $# )); then
     selected=()
     for name in "$@"; do
@@ -78,7 +80,7 @@ for mode in regular ubsan; do
             sunflower-capacity/*)
                 "$work/verify" > "$out"
                 printf '%s\n' 'ACCEPT C49>=15749384658/10000000000' | cmp - "$out" ;;
-            euler-hasse-selmer/*|spin-exchange/*)
+            euler-hasse-selmer/*|spin-exchange/*|block-encoding/*|lattice-cohomology/*|fermion-hopping/*)
                 "$work/verify" > "$out" 2> "$work/err" || { cat "$work/err" >&2; exit 1; }
                 test ! -s "$out" && test ! -s "$work/err" || {
                     echo "Unexpected output from $target" >&2

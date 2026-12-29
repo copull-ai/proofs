@@ -1,0 +1,9 @@
+{
+  "lean": "4.36.0",
+  "subjects": {
+    "proof/BlockEncodingShift.lean": "b59c1dee27a5ace90f65a30a7ec9e7dc9301169b6f66fc8e187ce567aa396a64"
+  },
+  "author": "Natsuki Yamaguchi",
+  "website": "https://copull.ai",
+  "repository": "https://github.com/copull-ai/proofs"
+}

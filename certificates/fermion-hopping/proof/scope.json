@@ -1,0 +1,9 @@
+{
+  "lean": "4.36.0",
+  "subjects": {
+    "proof/FermionHopping.lean": "79bc627515f54d645c9755130d42a3429701d89f6a3f5755088a519e65776298"
+  },
+  "author": "Natsuki Yamaguchi",
+  "website": "https://copull.ai",
+  "repository": "https://github.com/copull-ai/proofs"
+}

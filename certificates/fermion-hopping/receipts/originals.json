@@ -1,0 +1,33 @@
+{
+  "lean": "4.36.0",
+  "constants_elaboration": "lean -j1 -D Elab.async=false",
+  "basis": "The module count includes generated declarations. The public theorem counts distinguish source declarations from the full elaborated set. The external count includes dependencies from Init.",
+  "images": [
+    {
+      "name": "proof/FermionHopping.lean",
+      "sha256": "79bc627515f54d645c9755130d42a3429701d89f6a3f5755088a519e65776298",
+      "bytes": 12300,
+      "lines": 353,
+      "explicit_imports": 0,
+      "constants": 99,
+      "axioms": [],
+      "public_theorems": 31,
+      "elaborated_public_theorems": 40,
+      "leanchecker": "pass",
+      "nanoda_declarations": 462,
+      "roots": [
+        "Hopping.basisColumn",
+        "Hopping.columnNorm",
+        "Hopping.cliffordHoppingSum",
+        "Hopping.threeBondHoppingAdder",
+        "Hopping.onsiteHubbardThreePair",
+        "Hopping.workIff",
+        "Hopping.hoppingEvolution",
+        "Hopping.roundTrip"
+      ]
+    }
+  ],
+  "author": "Natsuki Yamaguchi",
+  "website": "https://copull.ai",
+  "repository": "https://github.com/copull-ai/proofs"
+}

@@ -1,5 +1,8 @@
 version = 1
 
+# Natsuki Yamaguchi | https://copull.ai | https://github.com/copull-ai/proofs
+# The new Lean files carry individual notices in their .license files.
+
 [[annotations]]
 path = [
   ".github/**", "CATALOGUE_MANIFEST.json", "CITATION.cff", "LICENSE",
@@ -16,6 +19,15 @@ path = [
   "certificates/hadamard/README.md", "certificates/hadamard/receipts/**",
   "certificates/hadamard/proof/scope.json",
   "certificates/spin-exchange/**",
+  "certificates/block-encoding/README.md", "certificates/block-encoding/SHA256SUMS",
+  "certificates/block-encoding/proof/scope.json", "certificates/block-encoding/receipts/**",
+  "certificates/block-encoding/c99/**",
+  "certificates/lattice-cohomology/README.md", "certificates/lattice-cohomology/SHA256SUMS",
+  "certificates/lattice-cohomology/proof/scope.json", "certificates/lattice-cohomology/receipts/**",
+  "certificates/lattice-cohomology/c99/**",
+  "certificates/fermion-hopping/README.md", "certificates/fermion-hopping/SHA256SUMS",
+  "certificates/fermion-hopping/proof/scope.json", "certificates/fermion-hopping/receipts/**",
+  "certificates/fermion-hopping/c99/**",
   "certificates/epfl-mig/**"
 ]
 precedence = "closest"

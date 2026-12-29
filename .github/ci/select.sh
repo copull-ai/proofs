@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # SPDX-License-Identifier: MIT
-# Copyright (c) 2026 Natsuki Yamaguchi
+# Copyright (c) 2026 Natsuki Yamaguchi | https://copull.ai | https://github.com/copull-ai/proofs
 # Select changed proof files, native tests and pairs of embedded definitions.
 set -euo pipefail
 export LC_ALL=C
@@ -31,6 +31,9 @@ while IFS= read -r -d '' path; do
         certificates/autocorrelation/*) echo autocorrelation >> "$PLAN/native" ;;
         certificates/epfl/*) echo epfl >> "$PLAN/native" ;;
         certificates/epfl-mig/*) echo epfl-mig >> "$PLAN/native" ;;
+        certificates/block-encoding/*|certificates/lattice-cohomology/*|certificates/fermion-hopping/*)
+            IFS=/ read -r shelf edition rest <<< "$path"
+            echo "$edition" >> "$PLAN/native" ;;
         certificates/rocket-landing/*) echo rocket-landing >> "$PLAN/native" ;;
         certificates/sign-uncertainty/*Spline*.lean|certificates/sign-uncertainty/verify_93_spline_record.c)
             echo spline >> "$PLAN/native" ;;
@@ -77,6 +80,9 @@ lieb-oxford lieb_oxford_cert LiebOxfordConstant
 class-group class_group_rank_check ClassGroupRank11Rank3
 reciprocal-fourier verify ReciprocalFourierBound
 euler-hasse-selmer bsd_euler_selmer_cert UnifiedBSDCrystal
+block-encoding c99/block_shift_cert BlockEncodingShift
+lattice-cohomology c99/lattice_cohomology_cert LatticeCohomology
+fermion-hopping c99/fermion_hopping_cert FermionHopping
 PAIRS
 for list in lean native pairs; do
     sort -u -o "$PLAN/$list" "$PLAN/$list"

@@ -1,0 +1,36 @@
+{
+  "lean": "4.36.0",
+  "constants_elaboration": "lean -j1 -D Elab.async=false",
+  "basis": "The module count includes generated declarations. The public theorem counts distinguish source declarations from the full elaborated set. The external count includes dependencies from Init.",
+  "images": [
+    {
+      "name": "proof/LatticeCohomology.lean",
+      "sha256": "e5610ca16387d16542c1f527c7b419f232c7caf2a2f79a6ac4b78b86eeef706a",
+      "bytes": 16384,
+      "lines": 404,
+      "explicit_imports": 0,
+      "constants": 62,
+      "axioms": [],
+      "public_theorems": 28,
+      "elaborated_public_theorems": 29,
+      "leanchecker": "pass",
+      "nanoda_declarations": 536,
+      "roots": [
+        "Lattice.fiveBits",
+        "Lattice.singletReadout",
+        "Lattice.counterRestore",
+        "Lattice.potentialIff",
+        "Lattice.plaquetteMajority",
+        "Lattice.pauliAdjointCubeDegeneracy",
+        "Lattice.totalWord",
+        "Lattice.missingResetIff",
+        "Lattice.oneBitImpossible",
+        "Lattice.exactIffClean",
+        "Lattice.phaseCongruence"
+      ]
+    }
+  ],
+  "author": "Natsuki Yamaguchi",
+  "website": "https://copull.ai",
+  "repository": "https://github.com/copull-ai/proofs"
+}

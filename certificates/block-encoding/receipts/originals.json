@@ -1,0 +1,51 @@
+{
+  "lean": "4.36.0",
+  "constants_elaboration": "lean -j1 -D Elab.async=false",
+  "basis": "The module count includes generated declarations. The public theorem counts distinguish source declarations from the full elaborated set. The external count includes dependencies from Init.",
+  "images": [
+    {
+      "name": "proof/BlockEncodingShift.lean",
+      "sha256": "b59c1dee27a5ace90f65a30a7ec9e7dc9301169b6f66fc8e187ce567aa396a64",
+      "bytes": 40982,
+      "lines": 1083,
+      "explicit_imports": 0,
+      "constants": 390,
+      "axioms": [],
+      "public_theorems": 71,
+      "elaborated_public_theorems": 135,
+      "leanchecker": "pass",
+      "nanoda_declarations": 770,
+      "roots": [
+        "Encoding.centeredShiftZero",
+        "Encoding.sectorShiftInvariant",
+        "Encoding.tangentMeanFieldZero",
+        "Encoding.residualFieldZero",
+        "Encoding.nodeRestore",
+        "Encoding.selectSwapExclusive",
+        "Encoding.keptSwapRestore",
+        "Encoding.pauliOrbitWeightSum",
+        "Encoding.boundedOrbitSum",
+        "Encoding.restoreBasis",
+        "Encoding.bilinear",
+        "Encoding.allWords",
+        "Encoding.cleanExactly",
+        "Encoding.uncomputeCriterion",
+        "Encoding.cleanPulse",
+        "Encoding.flipIff",
+        "Encoding.restoreNetwork",
+        "Encoding.restoreCNOT",
+        "Encoding.rowCorrect",
+        "Encoding.chainCorrect",
+        "Encoding.branchCorrect",
+        "Encoding.weightedCorrect",
+        "Encoding.physicalResidual",
+        "Encoding.sectorSignal",
+        "Encoding.errorTransfer",
+        "Encoding.quotientLowerBound"
+      ]
+    }
+  ],
+  "author": "Natsuki Yamaguchi",
+  "website": "https://copull.ai",
+  "repository": "https://github.com/copull-ai/proofs"
+}

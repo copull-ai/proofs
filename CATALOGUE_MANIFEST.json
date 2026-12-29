@@ -1,7 +1,9 @@
 {
   "schema": "copull-catalogue/2",
-  "version": "0.33",
+  "version": "0.35",
   "author": "Natsuki Yamaguchi",
+  "website": "https://copull.ai",
+  "repository": "https://github.com/copull-ai/proofs",
   "lean": "4.36.0",
   "certificates": [
     {
@@ -25,6 +27,39 @@
         "BarnardSteinerbergerLBChecked.autocorrelation_certificates",
         "BarnardSteinerbergerLBChecked.bound_exceeds_record",
         "BarnardSteinerbergerLBChecked.shape"
+      ]
+    },
+    {
+      "lean_path": "certificates/block-encoding/proof/BlockEncodingShift.lean",
+      "source_sha256": "b59c1dee27a5ace90f65a30a7ec9e7dc9301169b6f66fc8e187ce567aa396a64",
+      "license": "LicenseRef-NatsukiYamaguchi-Academic-NC-1.0",
+      "theorems": [
+        "Encoding.centeredShiftZero",
+        "Encoding.sectorShiftInvariant",
+        "Encoding.tangentMeanFieldZero",
+        "Encoding.residualFieldZero",
+        "Encoding.nodeRestore",
+        "Encoding.selectSwapExclusive",
+        "Encoding.keptSwapRestore",
+        "Encoding.pauliOrbitWeightSum",
+        "Encoding.boundedOrbitSum",
+        "Encoding.restoreBasis",
+        "Encoding.bilinear",
+        "Encoding.allWords",
+        "Encoding.cleanExactly",
+        "Encoding.uncomputeCriterion",
+        "Encoding.cleanPulse",
+        "Encoding.flipIff",
+        "Encoding.restoreNetwork",
+        "Encoding.restoreCNOT",
+        "Encoding.rowCorrect",
+        "Encoding.chainCorrect",
+        "Encoding.branchCorrect",
+        "Encoding.weightedCorrect",
+        "Encoding.physicalResidual",
+        "Encoding.sectorSignal",
+        "Encoding.errorTransfer",
+        "Encoding.quotientLowerBound"
       ]
     },
     {
@@ -98,6 +133,27 @@
       "license": "MIT",
       "theorems": [
         "DenseSquare.finiteExample"
+      ]
+    },
+    {
+      "lean_path": "certificates/epfl-mig/proof/ArithmeticCircuits.lean",
+      "source_sha256": "6db98b82c53dc56d12f41ce561b5607f7b08bce94eaa48120d467ab7f434a333",
+      "license": "MIT",
+      "theorems": [
+        "Columns.mergeColumn",
+        "Columns.splitColumn",
+        "Columns.rectangleTotal",
+        "Columns.splitWired",
+        "Columns.topRestore",
+        "Columns.divideWords",
+        "Columns.rootWords",
+        "Columns.distanceWords",
+        "Circuit.allInputs",
+        "Circuit.atLane",
+        "Circuit.covered",
+        "Circuit.sameOutputs",
+        "Circuit.wordVote",
+        "Circuit.wordCircuit"
       ]
     },
     {
@@ -225,6 +281,21 @@
       ]
     },
     {
+      "lean_path": "certificates/fermion-hopping/proof/FermionHopping.lean",
+      "source_sha256": "79bc627515f54d645c9755130d42a3429701d89f6a3f5755088a519e65776298",
+      "license": "LicenseRef-NatsukiYamaguchi-Academic-NC-1.0",
+      "theorems": [
+        "Hopping.basisColumn",
+        "Hopping.columnNorm",
+        "Hopping.cliffordHoppingSum",
+        "Hopping.threeBondHoppingAdder",
+        "Hopping.onsiteHubbardThreePair",
+        "Hopping.workIff",
+        "Hopping.hoppingEvolution",
+        "Hopping.roundTrip"
+      ]
+    },
+    {
       "lean_path": "certificates/hadamard/proof/Hadamard2396.lean",
       "source_sha256": "e1537caa4dee3fc9c31f202afc2fc39ea0351aa63fdd442f3b6cf752e149d238",
       "license": "CC-BY-4.0",
@@ -242,6 +313,24 @@
         "Hadamard2572.hadamard_exists",
         "Hadamard2572.norm",
         "Hadamard2572.orthogonal"
+      ]
+    },
+    {
+      "lean_path": "certificates/lattice-cohomology/proof/LatticeCohomology.lean",
+      "source_sha256": "e5610ca16387d16542c1f527c7b419f232c7caf2a2f79a6ac4b78b86eeef706a",
+      "license": "LicenseRef-NatsukiYamaguchi-Academic-NC-1.0",
+      "theorems": [
+        "Lattice.fiveBits",
+        "Lattice.singletReadout",
+        "Lattice.counterRestore",
+        "Lattice.potentialIff",
+        "Lattice.plaquetteMajority",
+        "Lattice.pauliAdjointCubeDegeneracy",
+        "Lattice.totalWord",
+        "Lattice.missingResetIff",
+        "Lattice.oneBitImpossible",
+        "Lattice.exactIffClean",
+        "Lattice.phaseCongruence"
       ]
     },
     {
@@ -319,6 +408,22 @@
         "Core.TrigFourier.deriv_fourierCosPrim"
       ],
       "source_sha256": "18e6652ce4791a6d5f1f69cc59807c99ae8637b93ad9d6ce1067fedc7d209231"
+    },
+    {
+      "lean_path": "certificates/spin-exchange/proof/SpinExchange.lean",
+      "source_sha256": "3d55cb0ba8a7105314d6c26cd713a1615c53543156401e4ae472cec82370757a",
+      "license": "MIT",
+      "theorems": [
+        "Exchange.pairedPhase",
+        "Exchange.relativePhase",
+        "Exchange.restore",
+        "Exchange.productAssoc",
+        "Exchange.productSwap",
+        "Exchange.crossJoin",
+        "Exchange.commutatorBound",
+        "Exchange.spinError",
+        "Exchange.tallyExact"
+      ]
     },
     {
       "lean_path": "certificates/sum-product/proof/SolymosiSumProduct.lean",

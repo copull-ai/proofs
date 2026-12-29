@@ -1,0 +1,9 @@
+{
+  "lean": "4.36.0",
+  "subjects": {
+    "proof/LatticeCohomology.lean": "e5610ca16387d16542c1f527c7b419f232c7caf2a2f79a6ac4b78b86eeef706a"
+  },
+  "author": "Natsuki Yamaguchi",
+  "website": "https://copull.ai",
+  "repository": "https://github.com/copull-ai/proofs"
+}

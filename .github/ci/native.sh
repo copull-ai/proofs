@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # SPDX-License-Identifier: MIT
-# Copyright (c) 2026 Natsuki Yamaguchi
+# Copyright (c) 2026 Natsuki Yamaguchi | https://copull.ai | https://github.com/copull-ai/proofs
 # Run only the affected C99 programs, including their input data.
 set -euo pipefail
 export LC_ALL=C
@@ -53,6 +53,9 @@ while read -r target; do
         epfl-mig)
             sh certificates/epfl-mig/replay.sh short
             SANITIZE=1 sh certificates/epfl-mig/replay.sh short ;;
+        block-encoding|lattice-cohomology|fermion-hopping)
+            (cd "certificates/$target" && sha256sum --strict --check --quiet SHA256SUMS)
+            ./scripts/test_bounds.sh "$target" ;;
         *) ./scripts/test_bounds.sh "$target" ;;
     esac
 done < "$PLAN/native"
