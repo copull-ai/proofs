@@ -32,7 +32,7 @@ while IFS= read -r -d '' path; do
         certificates/epfl/*) echo epfl >> "$PLAN/native" ;;
         certificates/epfl-mig/*) echo epfl-mig >> "$PLAN/native" ;;
         certificates/block-encoding/*|certificates/lattice-cohomology/*|certificates/fermion-hopping/*|\
-        certificates/quantum-kernels/*|certificates/reflected-factors/*)
+        certificates/quantum-kernels/*|certificates/molecular-block-encoding/*|certificates/reflected-factors/*)
             IFS=/ read -r shelf edition rest <<< "$path"
             echo "$edition" >> "$PLAN/native" ;;
         certificates/rocket-landing/*) echo rocket-landing >> "$PLAN/native" ;;
@@ -85,6 +85,7 @@ block-encoding c99/block_shift_cert BlockEncodingShift
 lattice-cohomology c99/lattice_cohomology_cert LatticeCohomology
 fermion-hopping c99/fermion_hopping_cert FermionHopping
 quantum-kernels c99/quantum_kernels_cert QuantumKernels
+molecular-block-encoding c99/molecular_block_cert MolecularBlockEncoding
 reflected-factors c99/reflected_factors_cert ReflectedFactorBounds
 PAIRS
 for list in lean native pairs; do

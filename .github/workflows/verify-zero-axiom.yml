@@ -63,7 +63,7 @@ jobs:
           set -euo pipefail
           sha256sum --check --quiet SHA256SUMS
           (cd pure-math && sha256sum --check --quiet SHA256SUMS)
-          for dir in block-encoding lattice-cohomology fermion-hopping quantum-kernels reflected-factors; do
+          for dir in block-encoding lattice-cohomology fermion-hopping quantum-kernels molecular-block-encoding reflected-factors; do
             (cd "certificates/$dir" && sha256sum --strict --check --quiet SHA256SUMS)
           done
           ./scripts/check_manifest.sh

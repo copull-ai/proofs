@@ -1,33 +1,41 @@
 # Zero-axiom proofs in Lean 4.36.0 and exact ISO C99 certificates
 
-**Version 0.36** · [Catalogue](CATALOGUE_MANIFEST.json) · [Verification workflow](.github/workflows/verify-zero-axiom.yml) · [Checksums](SHA256SUMS) · [Licenses](LICENSE)
+**Version 0.37** · [Catalogue](CATALOGUE_MANIFEST.json) · [Verification workflow](.github/workflows/verify-zero-axiom.yml) · [Checksums](SHA256SUMS) · [Licenses](LICENSE)
 
-A [rational witness](#problem-1c) bounds the autocorrelation of a density
-at every shift in $[0,1]$. A [quantum circuit](#quantum-and-reversible-circuits)
-can be checked down to the phase of each matrix entry. This collection
-pairs Lean proofs with data and ISO C99 programs that let the reader
-repeat the calculations.
+Two electrons can occupy four spin orbitals in six ways. If a Hamiltonian
+only needs to agree with the original on those six basis states, how small
+can we make the sum of its absolute Pauli coefficients?
 
-Each Lean file builds independently with the implicit `Init` prelude and no
-explicit imports. For every constant it introduces, including definitions
-and generated declarations, the verifier checks that the set of axiom
-dependencies is empty.
+Version 0.37 gives an exact answer for a [dyadic model of H₂](certificates/molecular-block-encoding/)
+derived from an STO-3G calculation. A particle-number shift reduces
+the sum from $63/32$ to $3/2$ hartree.
+A matching lower bound proves optimality among real Pauli expansions
+that agree on the two-electron sector.
 
-Version 0.36 adds [exact quantum kernels](certificates/quantum-kernels/).
-Their [Lean proofs](certificates/quantum-kernels/proof/QuantumKernels.lean)
-track the phases of matrix entries through composition, measurement
-and feedback. The [replay example](#exact-kernels-nvidia-cuda-q-and-openqasm-30)
-compares those entries with CUDA-Q and Qiskit simulations.
-This release also proves a [compensation identity for reflected factors](#reflected-factors)
-and a [lower bound for three-sunflower-free capacity](certificates/sunflower-capacity/)
-of $1.5861010844$.
+The [Lean proof](certificates/molecular-block-encoding/proof/MolecularBlockEncoding.lean)
+and a [single ISO C99 program](certificates/molecular-block-encoding/c99/molecular_block_cert.c)
+connect SelectSwap lookup, measurement-based uncomputation and molecular
+block encoding. The program checks exact arithmetic offline and
+[exports circuits](#exact-kernels-nvidia-cuda-q-and-openqasm-30) for
+NVIDIA CUDA-Q in C++ and Python and for OpenQASM 3.0 in Qiskit.
+The [replay instructions](#replaying-the-molecular-circuits) cover both
+the `qpp-cpu` and `nvidia` targets. The numerical checks report absolute
+errors both before and after a common normalization, with tolerances
+of $10^{-14}$ and $10^{-15}$, respectively.
 
-For a first calculation, run `./scripts/test_bounds.sh block-encoding` from
-the repository root with Bash and a C99 compiler that supports UBSan.
+```sh
+./scripts/test_bounds.sh molecular-block-encoding
+```
+
+This first check uses Bash and a C99 compiler with UBSan. Across the
+collection, from [autocorrelation bounds](#problem-1c) to quantum circuits,
+each Lean file builds with the implicit `Init` prelude and no explicit
+imports. The verifier checks that every new constant, including definitions
+and generated declarations, has an empty set of axiom dependencies.
 The [reproduction guide](#reproducing-the-lean-and-c99-checks) gives the
-corresponding Lean checks and the commands for the full collection.
+commands for individual proofs and the full collection.
 
-[11 contributions](#merged-external-contributions) · [Proof checks](#perfect-lean-architecture) · [Quantum circuits](#quantum-and-reversible-circuits) · [Certificates](#certificate-catalogue) · [Collections](#pure-mathematics-physics-and-reference-editions) · [Releases](#release-history) · [Licensing](#integrity-attribution-and-licensing)
+[11 contributions](#merged-external-contributions) · [Proof checks](#perfect-lean-architecture) · [Quantum series](#quantum-and-reversible-circuits) · [Certificates](#certificate-catalogue) · [Collections](#pure-mathematics-physics-and-reference-editions) · [Releases](#release-history) · [Licensing](#integrity-attribution-and-licensing)
 
 ## Merged External Contributions
 
@@ -155,12 +163,13 @@ a field satisfying that law.
 A root is a named entry point selected for a proof. Elaboration can produce
 additional public theorems. The module count also includes definitions and
 generated auxiliaries. An export includes dependencies from `Init`, so different
-exports may contain some of the same declarations. For quantum kernels,
-the source count includes three proposition-valued instances in addition
-to the eight named roots.
+exports may contain some of the same declarations. The source counts
+include two proposition-valued instances for molecular block encoding
+and three for quantum kernels, in addition to the named roots.
 
 | Module | Roots | Source theorems | Elaborated public theorems | Module constants | Exported declarations |
 | --- | ---: | ---: | ---: | ---: | ---: |
+| [Molecular block encoding](certificates/molecular-block-encoding/receipts/originals.json) | 44 | 46 | 138 | 819 | 1,255 |
 | [Quantum kernels](certificates/quantum-kernels/receipts/originals.json) | 8 | 11 | 94 | 607 | 1,001 |
 | [Reflected factors](certificates/reflected-factors/receipts/originals.json) | 10 | 16 | 42 | 176 | 584 |
 | [Block encoding](certificates/block-encoding/receipts/originals.json) | 26 | 71 | 135 | 390 | 770 |
@@ -168,6 +177,29 @@ to the eight named roots.
 | [Fermion hopping](certificates/fermion-hopping/receipts/originals.json) | 8 | 31 | 40 | 99 | 462 |
 
 ## Quantum and Reversible Circuits
+
+### Quantum Series
+
+| Certificate | Lean 4.36.0 & ISO C99 | Runtime / Export |
+| --- | --- | --- |
+| [Molecular block encoding](certificates/molecular-block-encoding/) | [Proof](certificates/molecular-block-encoding/proof/MolecularBlockEncoding.lean) · [Checker and exporter](certificates/molecular-block-encoding/c99/molecular_block_cert.c) | [NVIDIA CUDA-Q & OpenQASM 3.0](#replaying-the-molecular-circuits) |
+| [Quantum kernels](certificates/quantum-kernels/) | [Proof](certificates/quantum-kernels/proof/QuantumKernels.lean) · [Checker and exporter](certificates/quantum-kernels/c99/quantum_kernels_cert.c) | [NVIDIA CUDA-Q & OpenQASM 3.0](certificates/quantum-kernels/#replay-on-cuda-q-and-qiskit) |
+| [Block encoding on a number sector](certificates/block-encoding/) | [Proof](certificates/block-encoding/proof/BlockEncodingShift.lean) · [Checker](certificates/block-encoding/c99/block_shift_cert.c) | C99 integer check |
+| [Reflected factors](certificates/reflected-factors/) | [Proof](certificates/reflected-factors/proof/ReflectedFactorBounds.lean) · [Checker](certificates/reflected-factors/c99/reflected_factors_cert.c) | C99 integer check |
+| [Fermion hopping](certificates/fermion-hopping/) | [Proof](certificates/fermion-hopping/proof/FermionHopping.lean) · [Checker](certificates/fermion-hopping/c99/fermion_hopping_cert.c) | C99 integer check |
+| [Lattice phases](certificates/lattice-cohomology/) | [Proof](certificates/lattice-cohomology/proof/LatticeCohomology.lean) · [Checker](certificates/lattice-cohomology/c99/lattice_cohomology_cert.c) | C99 integer check |
+| [Spin exchange and phase gadgets](certificates/spin-exchange/) | [Proof](certificates/spin-exchange/proof/SpinExchange.lean) · [Checker](certificates/spin-exchange/spin_cert.c) | C99 integer check |
+
+We plan to add NVIDIA CUDA-Q and OpenQASM 3.0 exports in stages across
+the certificates in quantum physics, quantum chemistry and reversible
+logic. The separate [pure mathematics collection](pure-math/) uses Lean
+proofs and, where applicable, integer checks in C99.
+
+For mutually unbiased bases in dimension six, see the
+[Tao S₆ proof](pure-math/proof/TaoS6MubCore.lean#L6969) and the
+[Grassl F₆ proof](pure-math/proof/GrasslF6MubCore.lean#L7113).
+
+### Why relative phase matters
 
 The gates $X$ and $XZ$ both flip a classical bit. Their action on a
 superposition distinguishes them. If $|\pm\rangle=(|0\rangle\pm|1\rangle)/\sqrt{2}$,
@@ -181,6 +213,198 @@ The [Pauli calculation](certificates/spin-exchange/proof/SpinExchange.lean)
 keeps this term when combining the masks.
 
 ### Exact kernels, NVIDIA CUDA-Q and OpenQASM 3.0
+
+#### Six columns of a molecular Hamiltonian
+
+The [molecular certificate](certificates/molecular-block-encoding/) starts
+from the [Jordan–Wigner expansion](https://qiskit-community.github.io/qiskit-nature/tutorials/06_qubit_mappers.html#The-Jordan-Wigner-Mapping)
+for H₂ at 0.735 Å in the STO-3G basis. Add the
+[nuclear repulsion](https://qiskit-community.github.io/qiskit-nature/tutorials/01_electronic_structure.html#The-ElectronicEnergy-Hamiltonian)
+to the identity coefficient and round each coefficient to the nearest
+multiple of $d=3/128$ hartree. Call the resulting operator $H$.
+With $N$ the occupation count, set
+
+$$
+H'=H-d\left[14(N-2I)^2+20(N-2I)\right].
+$$
+
+For two electrons the shift vanishes. For the vacuum it changes the
+diagonal entry by $16d$. This freedom outside the sector reduces 15
+Pauli terms to nine, with a total absolute weight of $64d$ in place of
+$84d$. In particular, six Hadamard gates suffice to prepare a uniform
+superposition over the 64 signed terms counted with multiplicity.
+
+Write $P_j$ for the signed Pauli operator at address $j$ and let
+$U=\mathrm{PREP}^{\dagger}\,\mathrm{SELECT}\,\mathrm{PREP}$.
+Preparing and projecting the address register onto zero gives the block
+
+$$
+(\langle 0|\otimes I)\,U\,(|0\rangle\otimes I)
+=\frac{1}{64}\sum_{j=0}^{63}P_j=\frac{H'}{64d}.
+$$
+
+On any two-electron state the
+[projected operator](certificates/molecular-block-encoding/proof/MolecularBlockEncoding.lean#L2060)
+acts as $H/(64d)$. For instance,
+$|0101\rangle$ maps to $-\tfrac34|0101\rangle+\tfrac18|1010\rangle$
+in the projected block. The rightmost bit is orbital zero.
+
+The two states in this example span the ground-state block of $H$,
+with matrix $d\begin{pmatrix}-48&8\\8&20\end{pmatrix}$. Its
+[lower eigenvalue](certificates/molecular-block-encoding/proof/MolecularBlockEncoding.lean#L3872)
+is $(-14-2\sqrt{305})d$, approximately $-1.146762$ hartree.
+Rounding the input coefficients accounts for the difference of about
+$0.00946$ hartree from the
+[reference total energy](https://qiskit-community.github.io/qiskit-nature/tutorials/01_electronic_structure.html#Solving-the-ElectronicStructureProblem).
+The circuit comparison uses the rounded model throughout.
+
+#### Why the Pauli weight is minimal
+
+Index rows and columns by the integer represented by the occupation bits.
+The real linear functional
+
+$$
+F(A)=\tfrac12(-A_{3,3}-A_{12,12}-A_{5,5}+A_{10,10})
++\operatorname{Re} A_{10,5}
+$$
+
+only reads entries on the two-electron sector. For a diagonal Pauli
+string, complementary bit patterns have equal signs if the number of
+Z factors is even and opposite signs if it is odd. Exactly one of the
+pairs $(3,12)$ and $(5,10)$ contributes. For any other Pauli string,
+only the off-diagonal entry can contribute. Thus $|F(P)|\leq 1$ for
+each of the 256 strings. Since $F(H)=(22+34+8)d$, the triangle
+inequality gives a [lower bound](certificates/molecular-block-encoding/proof/MolecularBlockEncoding.lean#L2451)
+of $64d$ on the sum of absolute coefficients for
+every real Pauli expansion agreeing with $H$ on that sector. The nine
+terms of $H'$ attain it.
+
+#### SelectSwap and measurement feedback
+
+In the eight-row lookup, the two high bits select a pair of rows.
+The low bit controls a swap. After copying the selected value, a second
+swap restores the pair before erasure. Measuring a temporary AND in
+the Hadamard basis can change a relative phase. A conditional controlled Z
+cancels that sign and a conditional X clears the measured qubit.
+The [scalar router](certificates/molecular-block-encoding/proof/MolecularBlockEncoding.lean#L32)
+records both the selected row and the sign left by the applied correction.
+The C99 checker tries all $2^{23}$ valid inputs to this seven-word function.
+
+With the work qubits initially zero, each of the two lookup outcomes
+gives the same operation scaled by $1/\sqrt{2}$. The molecular circuit
+uses two such measurements. Each of its
+[four branch operators](certificates/molecular-block-encoding/proof/MolecularBlockEncoding.lean#L3636)
+is $U/2$, so all four outcomes have probability $1/4$ and give the same normalized
+state. The work qubits return to zero in every branch. The six address
+qubits remain part of the output until the block projection.
+
+The forward and reverse swaps can use a relative-phase Toffoli and its
+adjoint. The [phases cancel](certificates/molecular-block-encoding/proof/MolecularBlockEncoding.lean#L1704)
+across the intervening controlled operation, even when the borrowed
+target starts in a superposition. The exported circuits use only
+Clifford and T gates, with no angle parameters. Counting T
+and its adjoint once each gives the following costs in the OpenQASM
+source, before any compiler optimization.
+
+| Circuit | Qubits | T or T† | Hadamards | Mid-circuit measurements |
+| --- | ---: | ---: | ---: | ---: |
+| Eight-row lookup | 7 | 16 | 8 | 0 |
+| Lookup with feedback | 7 | 12 | 7 | 1 |
+| Molecular block encoding | 13 | 77 | 40 | 0 |
+| Molecular block encoding with feedback | 13 | 69 | 38 | 2 |
+
+#### Replaying the molecular circuits
+
+From the repository root, build the checker and run it in a fresh directory.
+
+```sh
+out=$(mktemp -d) &&
+cc -std=c99 -O2 -pedantic-errors \
+  certificates/molecular-block-encoding/c99/molecular_block_cert.c -o "$out/check" &&
+(
+  cd "$out" || exit 1
+  ./check && ./check --report && ./check --emit
+)
+```
+
+The first command in the directory succeeds silently. The second prints
+a one-line summary. The third writes seven OpenQASM 3.0 programs, the
+exact reference data, C++ and Python kernels, and two replay drivers.
+The exporter refuses to overwrite an existing output.
+
+For the optional simulations, set `CUDAQ_INSTALL_DIR` to the NVIDIA
+CUDA-Q 0.17.0 C++ SDK directory containing `set_env.sh`. Activate a
+Python environment with CUDA-Q 0.17.0 and NumPy 2.5.5. The local
+run also uses Qiskit 2.6.3 and `qiskit-qasm3-import` 0.6.0. In the same
+shell, run the following commands. Loading the SDK in a subshell keeps
+its library paths separate from the Python installation.
+
+```bash
+(
+  set -e
+  cd "$out"
+  (
+    source "$CUDAQ_INSTALL_DIR/set_env.sh"
+    nvq++ --target qpp-cpu replay.cpp -o replay
+    ./replay > cpp.txt
+  )
+  python -B verify.py --backend qpp-cpu --cpp cpp.txt
+)
+```
+
+On an NVIDIA system, the second run uses double precision for both
+CUDA-Q interfaces. It needs only `exact.txt`, `kernels.hpp`, `kernels.py`,
+`replay.cpp` and `verify.py`. Run these commands in their directory.
+
+```bash
+(
+  set -e
+  (
+    source "$CUDAQ_INSTALL_DIR/set_env.sh"
+    nvq++ --target nvidia --target-option fp64 replay.cpp -o replay-nvidia
+    ./replay-nvidia > nvidia.txt
+  )
+  python -B verify.py --backend nvidia --cpp nvidia.txt
+)
+```
+
+The molecular replay fixes the input address at zero and evaluates all
+16 system inputs. Each column has 8,192 entries, including the rows
+where a work qubit is nonzero. The sector check compares all 16 system
+rows of the six two-electron columns after the address projection.
+Qiskit propagates each unnormalized measurement branch separately.
+CUDA-Q returns a normalized post-measurement state. Additional runs
+of 128 shots per feedback circuit check the observed outcomes and
+the reset of the work qubits.
+
+The driver checks the raw values first. For the second comparison it
+divides each matrix $A$ with $k$ columns by the single positive number
+$\lVert A\rVert_F/\sqrt{k}$. It fits no phase and uses no separate
+column scales. For a molecular branch in Qiskit the expected value of
+this number is $1/2$. The raw block comparison accounts for this known
+branch weight. The final JSON record gives `"status": "PASS"` only if
+both comparisons pass.
+
+The table gives maximum absolute errors in the recorded runs, rounded
+up to three significant digits. Each pair lists the raw and normalized
+results in that order. Entries and projected blocks are dimensionless.
+The energy is the expectation in the analytic ground state of $H$.
+
+| Simulator | Matrix entries | Two-electron block | Energy (hartree) |
+| --- | ---: | ---: | ---: |
+| CUDA-Q C++ and Python, `qpp-cpu` | 2.89e-15 / 2.23e-16 | 2.45e-15 / 1.40e-16 | 3.73e-15 / 1.78e-17 |
+| CUDA-Q C++ and Python, `nvidia` on Tesla T4 | 3.22e-15 / 2.46e-16 | 2.67e-15 / 1.68e-16 | 4.08e-15 / 6.75e-17 |
+| OpenQASM 3.0 in Qiskit | 5.22e-15 / 3.35e-16 | 4.89e-15 / 3.34e-16 | 7.48e-15 / 5.10e-16 |
+
+Even a uniform rounding of the Hadamard coefficient affects the norm.
+Suppose the square root and reciprocal in $1/\sqrt{2}$ each incur
+relative error at most $u=2^{-53}$. Over 40 Hadamards, the relative
+scale error from these coefficients alone is bounded by
+$((1+u)/(1-u))^{40}-1<8.89\times10^{-15}$. A simulator also rounds
+phase factors, additions and products. The exact integer checks do
+not use floating-point amplitudes.
+
+#### Exact gate arithmetic and the temporary AND
 
 The [circuit certificate](certificates/quantum-kernels/) represents
 matrix entries by four integers and a power of two. With
@@ -247,12 +471,6 @@ its CUDA-Q bindings.
 The exporter writes its files under the temporary build directory. The
 [standard C99 tests](#run-the-c99-checks) also check export
 consistency and refusal to overwrite an existing export.
-
-We plan to extend support for NVIDIA CUDA-Q kernels and OpenQASM 3.0
-circuits in stages across the certificates in quantum physics, quantum
-chemistry and reversible logic. Each certificate will document the scope
-of its exports. Pure mathematics uses Lean and, where applicable, integer
-calculations in C99.
 
 ### Quantum Congruent Proofs
 
@@ -419,6 +637,7 @@ Their problem pages record stronger bounds.
 
 | Result | Where to start | Scope |
 | --- | --- | --- |
+| [Molecular block encoding](certificates/molecular-block-encoding/) | [Sector projection](certificates/molecular-block-encoding/proof/MolecularBlockEncoding.lean#L2060) · [C99 check and exporter](certificates/molecular-block-encoding/c99/molecular_block_cert.c) | SelectSwap lookup with measurement feedback and a minimum sum of absolute Pauli coefficients for a two-electron H₂ model. |
 | [Quantum kernels](certificates/quantum-kernels/) | [Local matrices](certificates/quantum-kernels/proof/QuantumKernels.lean#L2239) · [C99 check and exporter](certificates/quantum-kernels/c99/quantum_kernels_cert.c) | Exact Clifford and T gates, signed Pauli transport and measurement feedback on a temporary AND. |
 | [Block encoding](certificates/block-encoding/) | [Sector shifts and lookup](certificates/block-encoding/proof/BlockEncodingShift.lean) · [C99 check](certificates/block-encoding/c99/block_shift_cert.c) | Sector invariance, reversible signed lookup, residual transfer and a conditional dual bound. |
 | [Reflected factors](certificates/reflected-factors/) | [Projection and compensation](certificates/reflected-factors/proof/ReflectedFactorBounds.lean#L147) · [C99 check](certificates/reflected-factors/c99/reflected_factors_cert.c) | Two-sided projection removes number shifts. Compensated rounding cancels the cross terms involving the first factor. A dual bound applies at fixed probabilities and signs. |
@@ -451,8 +670,8 @@ Both endpoints are included. Run `./scripts/test_acorr.sh` to check all 71 Berns
 
 ## Pure Mathematics, Physics, and Reference Editions
 
-The 127 Lean files have 125 distinct file digests. The 58 active files include
-29 in `certificates/` and 29 in `pure-math/`. The 63 archived editions contain
+The 128 Lean files have 126 distinct file digests. The 59 active files include
+30 in `certificates/` and 29 in `pure-math/`. The 63 archived editions contain
 69 Lean files across `selected/` (36), `physics/` (30) and `industrial-classic/` (3).
 See the [edition guide](docs/editions.md) for a description of the examples,
 their tests and their limits.
@@ -497,7 +716,8 @@ opens the current copy of a file first added in that release.
 
 | Version | Date (UTC) | Results | Selected Lean sources and C99 programs |
 | --- | --- | --- | --- |
-| v0.36 | 2026-12-29 | Exact quantum kernels, compensated rounding of reflected factors and a lower bound of $1.5861010844$ for three-sunflower-free capacity. | [QuantumKernels.lean](certificates/quantum-kernels/proof/QuantumKernels.lean) · [quantum_kernels_cert.c](certificates/quantum-kernels/c99/quantum_kernels_cert.c)<br>[ReflectedFactorBounds.lean](certificates/reflected-factors/proof/ReflectedFactorBounds.lean) · [reflected_factors_cert.c](certificates/reflected-factors/c99/reflected_factors_cert.c) |
+| v0.37 | 2026-12-29 | SelectSwap lookup with measurement feedback and block encoding of a two-electron molecular Hamiltonian. | [MolecularBlockEncoding.lean](certificates/molecular-block-encoding/proof/MolecularBlockEncoding.lean) · [molecular_block_cert.c](certificates/molecular-block-encoding/c99/molecular_block_cert.c) |
+| v0.36 | [2026-12-29](https://github.com/copull-ai/proofs/commit/d259f5f6559ee3c3d094f243cd442639eeca72f8) | Exact quantum kernels, compensated rounding of reflected factors and a lower bound of $1.5861010844$ for three-sunflower-free capacity. | [QuantumKernels.lean](certificates/quantum-kernels/proof/QuantumKernels.lean) · [quantum_kernels_cert.c](certificates/quantum-kernels/c99/quantum_kernels_cert.c)<br>[ReflectedFactorBounds.lean](certificates/reflected-factors/proof/ReflectedFactorBounds.lean) · [reflected_factors_cert.c](certificates/reflected-factors/c99/reflected_factors_cert.c) |
 | v0.35 | [2026-12-29](https://github.com/copull-ai/proofs/commit/9a291e56413eb563bf17cc64ad5cde314a2d8ee5) | Number-sector shifts, lattice phases and two-site hopping. | [BlockEncodingShift.lean](certificates/block-encoding/proof/BlockEncodingShift.lean) · [block_shift_cert.c](certificates/block-encoding/c99/block_shift_cert.c)<br>[LatticeCohomology.lean](certificates/lattice-cohomology/proof/LatticeCohomology.lean) · [lattice_cohomology_cert.c](certificates/lattice-cohomology/c99/lattice_cohomology_cert.c)<br>[FermionHopping.lean](certificates/fermion-hopping/proof/FermionHopping.lean) · [fermion_hopping_cert.c](certificates/fermion-hopping/c99/fermion_hopping_cert.c) |
 | v0.34 | [2026-12-28](https://github.com/copull-ai/proofs/commit/820f7604769ddb1f3f60c1e9ca75aab7ca4ee3b9) | Eight majority-inverter networks with 45,434 fewer gates in total, and spin-exchange bounds. | [ArithmeticCircuits.lean](certificates/epfl-mig/proof/ArithmeticCircuits.lean) · [product_cert.c](certificates/epfl-mig/arithmetic/product_cert.c)<br>[SpinExchange.lean](certificates/spin-exchange/proof/SpinExchange.lean) · [spin_cert.c](certificates/spin-exchange/spin_cert.c) |
 | v0.33 | [2026-12-28](https://github.com/copull-ai/proofs/commit/7f9fcc250ff68fd20f6278cc2e6dbc36a1bd8489) | Euler factors, the Hasse test and the kernel of a single-prime Monsky matrix. | [UnifiedBSDCrystal.lean](certificates/euler-hasse-selmer/proof/UnifiedBSDCrystal.lean) · [bsd_euler_selmer_cert.c](certificates/euler-hasse-selmer/bsd_euler_selmer_cert.c) |
@@ -532,12 +752,12 @@ Run the commands below from the repository root. Build products go into
 a temporary directory. If `/tmp` disallows execution, set `TMPDIR` to an
 absolute path on a writable filesystem that permits it.
 
-To check the quantum kernels, particle-number shifts and reflected factors, run
+To check the molecular example and the related quantum certificates, run
 
 ```sh
 ./scripts/recheck.sh --strict-lexical --elegance \
-    certificates/quantum-kernels certificates/block-encoding \
-    certificates/reflected-factors
+    certificates/molecular-block-encoding certificates/quantum-kernels \
+    certificates/block-encoding certificates/reflected-factors
 ```
 
 For a short example, use `./scripts/recheck.sh physics/P01-lab-p01`.
@@ -545,7 +765,7 @@ For larger runs, choose the relevant collection.
 
 | Selection | Command |
 | --- | --- |
-| All 29 files in `certificates/` | `./scripts/recheck.sh` |
+| All 30 files in `certificates/` | `./scripts/recheck.sh` |
 | All 29 files in `pure-math/` | `./scripts/recheck.sh --strict-lexical --elegance pure-math` |
 | Both collections and the 63 archived editions | `./scripts/recheck.sh --all` |
 
@@ -560,7 +780,7 @@ The [driver](scripts/verify_zero_axiom.c) runs `leanchecker` before exporting
 the transitive closure of the public theorems. The
 [export script](scripts/check_export.sh) checks tool versions and the axiom
 policy. The [full CI run](.github/workflows/verify-zero-axiom.yml) applies
-these checks to all 58 active files. For the archived editions it runs
+these checks to all 59 active files. For the archived editions it runs
 the module audit and `leanchecker`. The optional `--all` command extends
 external replay to the archive.
 
@@ -625,13 +845,13 @@ history check compares each source link with the additions in its release
 and confirms that the target still exists at `HEAD`. For authenticity,
 obtain the commit ID independently.
 
-[MIT](LICENSES/MIT.txt) applies to first-party material except for nine files.
+[MIT](LICENSES/MIT.txt) applies to first-party material except for ten files.
 The order 2396 and 2572 proofs use [CC BY 4.0](LICENSES/CC-BY-4.0.txt)
 and [Apache-2.0](LICENSES/Apache-2.0.txt), respectively.
 The [Euler and Selmer proof and C99 program](certificates/euler-hasse-selmer/#licensing)
 carry `LicenseRef-NatsukiYamaguchi-Academic-NC-1.0 AND CC-BY-NC-4.0`.
-The Lean proofs for quantum kernels, reflected factors, block encoding,
-lattice phases and fermion hopping carry
+The Lean proofs for molecular block encoding, quantum kernels, reflected
+factors, number-sector shifts, lattice phases and fermion hopping carry
 `LicenseRef-NatsukiYamaguchi-Academic-NC-1.0`. Their C99 checkers use MIT.
 See [LICENSE](LICENSE), [REUSE.toml](REUSE.toml) and the
 [matrix credits](certificates/hadamard/#attribution). The EPFL references retain the
