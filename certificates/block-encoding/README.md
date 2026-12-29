@@ -70,7 +70,7 @@ Use Lean 4.36.0 and an ISO C99 compiler. From this directory run
 
 ```sh
 work=$(mktemp -d)
-lean --root=proof -j1 -D Elab.async=false -c "$work/BlockEncodingShift.c" proof/BlockEncodingShift.lean
+LEAN_NUM_THREADS=1 lean --root=proof -c "$work/BlockEncodingShift.c" proof/BlockEncodingShift.lean
 cc -std=c99 -O2 -Wall -Wextra -Werror -pedantic-errors \
   ../../scripts/slice_verbatim.c -o "$work/slice"
 "$work/slice" c99/block_shift_cert.c "$work/BlockEncodingShift.c"

@@ -1,0 +1,36 @@
+{
+  "lean": "4.36.0",
+  "constants_elaboration": "lean -j1 -D Elab.async=false",
+  "basis": "The module count includes generated declarations. The two public theorem counts distinguish source declarations from the elaborated set. Each external count includes dependencies from Init.",
+  "images": [
+    {
+      "name": "proof/ReflectedFactorBounds.lean",
+      "sha256": "0c94b814e2891acb4c5e806d73e207d995f20effc2906fba6cae243b668d62f5",
+      "bytes": 21921,
+      "lines": 526,
+      "explicit_imports": 0,
+      "constants": 176,
+      "axioms": [],
+      "public_theorems": 16,
+      "elaborated_public_theorems": 42,
+      "leanchecker": "pass",
+      "nanoda_declarations": 584,
+      "source_ledger_nanoda_declarations": 554,
+      "roots": [
+        "Reflected.projectionFormula",
+        "Reflected.numberShiftInvisible",
+        "Reflected.compensatedGram",
+        "Reflected.uncompensatedExample",
+        "Reflected.reflectedPair",
+        "Reflected.balancedPair",
+        "Reflected.twoStateBound",
+        "Reflected.closedShellDual",
+        "Reflected.digitCharge",
+        "Reflected.decodedDual"
+      ]
+    }
+  ],
+  "author": "Natsuki Yamaguchi",
+  "website": "https://copull.ai",
+  "repository": "https://github.com/copull-ai/proofs"
+}

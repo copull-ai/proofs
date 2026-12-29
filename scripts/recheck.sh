@@ -29,7 +29,8 @@ if (( $# == 0 )) || [[ $# == 2 && $1 == --jobs ]]; then
         certificates/reciprocal-fourier certificates/sunflower-capacity \
         certificates/euler-hasse-selmer certificates/epfl-mig \
         certificates/spin-exchange certificates/block-encoding \
-        certificates/lattice-cohomology certificates/fermion-hopping
+        certificates/lattice-cohomology certificates/fermion-hopping \
+        certificates/quantum-kernels certificates/reflected-factors
 fi
 case " $* " in
     *" --jobs "*|*" -j "*) "$work/verify" --nanoda "$@" | LC_ALL=C sort ;;

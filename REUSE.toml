@@ -28,10 +28,23 @@ path = [
   "certificates/fermion-hopping/README.md", "certificates/fermion-hopping/SHA256SUMS",
   "certificates/fermion-hopping/proof/scope.json", "certificates/fermion-hopping/receipts/**",
   "certificates/fermion-hopping/c99/**",
+  "certificates/quantum-kernels/README.md", "certificates/quantum-kernels/SHA256SUMS",
+  "certificates/quantum-kernels/proof/scope.json", "certificates/quantum-kernels/receipts/**",
+  "certificates/reflected-factors/README.md", "certificates/reflected-factors/SHA256SUMS",
+  "certificates/reflected-factors/proof/scope.json", "certificates/reflected-factors/receipts/**",
+  "certificates/reflected-factors/c99/**",
   "certificates/epfl-mig/**"
 ]
 precedence = "closest"
 SPDX-FileCopyrightText = "2026 Natsuki Yamaguchi (https://copull.ai)"
+SPDX-License-Identifier = "MIT"
+
+# The exporter embeds license headers for its output files as C strings.
+# Record the matching source header here so their escape sequences are ignored.
+[[annotations]]
+path = "certificates/quantum-kernels/c99/quantum_kernels_cert.c"
+precedence = "override"
+SPDX-FileCopyrightText = "2026 Natsuki Yamaguchi <https://copull.ai>"
 SPDX-License-Identifier = "MIT"
 
 [[annotations]]

@@ -19,10 +19,12 @@ and documentation in this revision, with the following exceptions.
   - bsd_euler_selmer_cert.c
   See LICENSES/LicenseRef-NatsukiYamaguchi-Academic-NC-1.0.txt and
   LICENSES/CC-BY-NC-4.0.txt.
-* Three Lean files carry LicenseRef-NatsukiYamaguchi-Academic-NC-1.0.
+* Five Lean files carry LicenseRef-NatsukiYamaguchi-Academic-NC-1.0.
   - certificates/block-encoding/proof/BlockEncodingShift.lean
   - certificates/lattice-cohomology/proof/LatticeCohomology.lean
   - certificates/fermion-hopping/proof/FermionHopping.lean
+  - certificates/quantum-kernels/proof/QuantumKernels.lean
+  - certificates/reflected-factors/proof/ReflectedFactorBounds.lean
   See LICENSES/LicenseRef-NatsukiYamaguchi-Academic-NC-1.0.txt.
   The corresponding C99 programs and documentation use MIT.
 

@@ -25,6 +25,13 @@
 
 #define MAX_FILE_BYTES (64u * 1024u * 1024u)
 
+/* A release operator can link an additional local check. The public rules
+ * still run on every layer. The extra check must return zero to accept it. */
+#ifdef LEAK_GUARD_LOCAL_POLICY
+extern int local_policy(const char *path, const uint8_t *buf, const uint8_t *lower,
+                        size_t len, const char *layer);
+#endif
+
 typedef struct {
     size_t files_scanned;
     size_t incidents;
@@ -129,6 +136,37 @@ static int ends_with_ci(const char *s, size_t slen, const char *suffix) {
     return 1;
 }
 
+static int identifier_byte(uint8_t c) {
+    return isalnum((unsigned char)c) || c == '_' || c == '$' || c >= 128u;
+}
+
+/* A local check can ask whether a match lies inside a standard spelling.
+ * The match position is in the original bytes. Keep names case-sensitive
+ * and check both boundaries, including the dash of a compiler option.
+ * No spelling suppresses a scan of the rest of the line or file. */
+int public_code_token(const uint8_t *text, size_t n, size_t pos) {
+    static const char *const identifiers[] = {
+        "memcpy", "wmemcpy", "__builtin_memcpy", "memcmp", "strcmp"
+    };
+    static const char flag[] = "-mcpu";
+    size_t i, start = pos, end;
+    if (pos >= n || !identifier_byte(text[pos])) return 0;
+    end = pos + 1u;
+    while (start && identifier_byte(text[start - 1u])) --start;
+    while (end < n && identifier_byte(text[end])) ++end;
+    if (start && text[start - 1u] == '-') {
+        --start;
+        if (start && (identifier_byte(text[start - 1u]) || text[start - 1u] == '-')) return 0;
+        if (end < n && !isspace(text[end]) && !strchr("=\"'\x60,)]", text[end])) return 0;
+        return end - start == sizeof flag - 1u && !memcmp(text + start, flag, sizeof flag - 1u);
+    }
+    for (i = 0u; i < sizeof identifiers / sizeof identifiers[0]; ++i) {
+        size_t len = strlen(identifiers[i]);
+        if (end - start == len && !memcmp(text + start, identifiers[i], len)) return 1;
+    }
+    return 0;
+}
+
 static int is_allowed_email(const char *email, size_t elen) {
     static const char *const ALLOWED[] = {
         "contact@copull.ai",
@@ -170,6 +208,14 @@ static void scan_emails(GuardCtx *ctx, const char *path, const uint8_t *buf, siz
         char email[320];
 
         if (buf[i] != '@') continue;
+        /* In a C string that emits a decorator, the preceding escaped
+         * newline contributes no local part to an email address. */
+        if (i >= 3u && !memcmp(buf + i - 3u, "\"\\n", 3u) &&
+            ends_with_ci(path, strlen(path), ".c") && !strcmp(layer, "raw")) {
+            static const char decorator[] = "@cudaq.kernel\\ndef ";
+            if (len - i >= sizeof decorator - 1u &&
+                !memcmp(buf + i, decorator, sizeof decorator - 1u)) continue;
+        }
         lstart = i;
         while (lstart > 0u && is_email_local_char(buf[lstart - 1u]) && (i - lstart) < 64u) lstart--;
         llen = i - lstart;
@@ -235,6 +281,11 @@ static void scan_layer(GuardCtx *ctx, const char *path, const uint8_t *buf, size
         uint8_t c = buf[i];
         low[i] = (c >= 'A' && c <= 'Z') ? (uint8_t)(c | 32u) : c;
     }
+
+#ifdef LEAK_GUARD_LOCAL_POLICY
+    if (local_policy(path, buf, low, len, layer) != 0)
+        record_incident(ctx, "(redacted)", "local", layer);
+#endif
 
     for (i = 0u; i < n_rules; ++i) {
         if (has_split_substr(low, len, GENERIC_RULES[i].a, GENERIC_RULES[i].b)) {
@@ -421,6 +472,65 @@ static void walk_tree(GuardCtx *ctx, const char *root, const char *rel_dir, int 
     free(names);
 }
 
+static int test_public_names(int *passed) {
+    char buf[192];
+    GuardCtx tctx;
+    /* Public platform names are ordinary text. No prefix or extension may
+     * exempt an adjacent hazard from either the content or path check. */
+    {
+        static const char *const names[] = { "CUDA", "CUDA-Q", "cudaq", "CuDa" };
+        size_t test;
+        for (test = 0u; test < sizeof names / sizeof names[0]; ++test) {
+            memset(&tctx, 0, sizeof(tctx)); tctx.silent = 1;
+            snprintf(buf, sizeof(buf), "%s.md", names[test]);
+            check_filename_policy(&tctx, buf, buf, 0, 0);
+            scan_buffer(&tctx, "example.md", (const uint8_t *)names[test], strlen(names[test]));
+            if (tctx.incidents != 0u) { fprintf(stderr, "SELF-TEST FAIL: public platform\n"); return 0; }
+
+            snprintf(buf, sizeof(buf), "%s%s%s.txt", names[test], "Cu", "Bin");
+            check_filename_policy(&tctx, buf, buf, 0, 0);
+            if (tctx.incidents != 1u) { fprintf(stderr, "SELF-TEST FAIL: mixed path\n"); return 0; }
+            ++*passed;
+            scan_buffer(&tctx, "example.md", (const uint8_t *)buf, strlen(buf));
+            if (tctx.incidents != 2u) { fprintf(stderr, "SELF-TEST FAIL: mixed text\n"); return 0; }
+            ++*passed;
+        }
+    }
+
+    {
+        static const char *const code[] = { "memcpy", "wmemcpy", "__builtin_memcpy", "strcmp", "-mcpu" };
+        size_t k;
+        for (k = 0u; k < sizeof code / sizeof code[0]; ++k) {
+            size_t pos = code[k][0] == '-' ? 1u : 0u;
+            size_t len = strlen(code[k]);
+            while (pos < len) {
+                if (!public_code_token((const uint8_t *)code[k], len, pos++)) return 0;
+            }
+            snprintf(buf, sizeof buf, "prefix%s", code[k]);
+            if (public_code_token((const uint8_t *)buf, strlen(buf), 7u)) return 0;
+            snprintf(buf, sizeof buf, "%s_extra", code[k]);
+            if (public_code_token((const uint8_t *)buf, strlen(buf), 1u)) return 0;
+        }
+    }
+
+    memset(&tctx, 0, sizeof(tctx)); tctx.silent = 1;
+    snprintf(buf, sizeof buf, "\"\\n%s\\ndef f():\" -mcpu=cortex-m4 memcpy(x,y,n); strcmp(x,y);", "@cudaq.kernel");
+    scan_buffer(&tctx, "source.c", (const uint8_t *)buf, strlen(buf));
+    if (tctx.incidents) { fprintf(stderr, "SELF-TEST FAIL: source syntax\n"); return 0; }
+    scan_buffer(&tctx, "note.md", (const uint8_t *)buf, strlen(buf));
+    if (tctx.incidents != 1u) { fprintf(stderr, "SELF-TEST FAIL: non-source text\n"); return 0; }
+    ++*passed;
+    snprintf(buf, sizeof buf, "n%s", "@cudaq.kernel");
+    scan_buffer(&tctx, "source.c", (const uint8_t *)buf, strlen(buf));
+    if (tctx.incidents != 2u) { fprintf(stderr, "SELF-TEST FAIL: mailbox\n"); return 0; }
+    ++*passed;
+    snprintf(buf, sizeof buf, "\"\\n%s\\ndef f():\" %s%s", "@cudaq.kernel", "tester@", "example.org");
+    scan_buffer(&tctx, "source.c", (const uint8_t *)buf, strlen(buf));
+    if (tctx.incidents != 3u) { fprintf(stderr, "SELF-TEST FAIL: adjacent mailbox\n"); return 0; }
+    ++*passed;
+    return 1;
+}
+
 static int run_self_test(void) {
     char buf[128];
     GuardCtx tctx;
@@ -499,13 +609,16 @@ static int run_self_test(void) {
         }
     }
 
-    /* Positive control (clean public text must report 0 incidents) */
+    if (!test_public_names(&passed)) return 0;
+
+    /* Positive controls (clean public text must report 0 incidents) */
     memset(&tctx, 0, sizeof(tctx)); tctx.silent = 1;
-    snprintf(buf, sizeof(buf), "Public contact: contact@copull.ai (ISO C99 + Lean 4.36.0)");
+    snprintf(buf, sizeof(buf), "Public contact: contact@copull.ai (ISO C99 + Lean 4.36.0)\n"
+             "NVIDIA CUDA-Q, @cudaq.kernel, <cudaq.h>, OpenQASM 3.0");
     scan_buffer(&tctx, "selftest/clean.md", (const uint8_t *)buf, strlen(buf));
     if (tctx.incidents != 0u) { fprintf(stderr, "SELF-TEST FAIL: clean control flagged\n"); return 0; }
 
-    printf("leak_guard self-test: PASS (%d/15 synthetic hazards blocked, clean controls accepted)\n", passed);
+    printf("leak_guard self-test: PASS (%d/26 synthetic hazards blocked, clean controls accepted)\n", passed);
     return 1;
 }
 

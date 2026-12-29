@@ -1,0 +1,9 @@
+{
+  "lean": "4.36.0",
+  "subjects": {
+    "proof/ReflectedFactorBounds.lean": "0c94b814e2891acb4c5e806d73e207d995f20effc2906fba6cae243b668d62f5"
+  },
+  "author": "Natsuki Yamaguchi",
+  "website": "https://copull.ai",
+  "repository": "https://github.com/copull-ai/proofs"
+}

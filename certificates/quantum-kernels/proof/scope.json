@@ -1,0 +1,9 @@
+{
+  "lean": "4.36.0",
+  "subjects": {
+    "proof/QuantumKernels.lean": "acc1ba3aa3d8f25577d4233e21d9acf660a0d39234a42b8c50461ecc8fea22dc"
+  },
+  "author": "Natsuki Yamaguchi",
+  "website": "https://copull.ai",
+  "repository": "https://github.com/copull-ai/proofs"
+}

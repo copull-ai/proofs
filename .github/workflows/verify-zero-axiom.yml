@@ -29,17 +29,10 @@ jobs:
              ! git diff --no-ext-diff --no-renames --name-only -z "$BEFORE" HEAD -- > "$PLAN/changed"; then
             FULL_REPLAY=1
           else
-            # Only the four reviewed adapters for the 0.34 to 0.35 update are exempt.
-            adapters=(.github/ci/native.sh .github/ci/select.sh scripts/recheck.sh scripts/test_bounds.sh)
             while IFS= read -r -d '' path; do
               case "$path" in
-                .github/ci/native.sh|.github/ci/select.sh|scripts/recheck.sh|scripts/test_bounds.sh)
-                  if [[ $BEFORE == 820f7604769ddb1f3f60c1e9ca75aab7ca4ee3b9 ]] &&
-                     sha256sum "${adapters[@]}" | sha256sum | grep -Fxq '242231930d1b81561fc300220f1a117eb90fdaed5ca9aefee1924a68952c31ba  -'; then
-                    continue
-                  fi
+                lean-toolchain|scripts/*|.github/ci/*|.github/workflows/*|pure-math/c99/scalar_shim.h)
                   FULL_REPLAY=1 ;;
-                lean-toolchain|scripts/*|pure-math/c99/scalar_shim.h) FULL_REPLAY=1 ;;
               esac
             done < "$PLAN/changed"
           fi
@@ -70,10 +63,11 @@ jobs:
           set -euo pipefail
           sha256sum --check --quiet SHA256SUMS
           (cd pure-math && sha256sum --check --quiet SHA256SUMS)
-          for dir in block-encoding lattice-cohomology fermion-hopping; do
+          for dir in block-encoding lattice-cohomology fermion-hopping quantum-kernels reflected-factors; do
             (cd "certificates/$dir" && sha256sum --strict --check --quiet SHA256SUMS)
           done
           ./scripts/check_manifest.sh
+          ./scripts/check_release_history.sh
       - name: Replay the C99 verification across all 63 editions and run every pure-math ISO C99 certifier
         if: env.FULL_REPLAY == '1'
         run: |
@@ -178,17 +172,21 @@ jobs:
           lean --root="$folder/proof" -o "$RUNNER_TEMP/$unit.olean" -c "$RUNNER_TEMP/$unit.c" "$folder/proof/$unit.lean"
           "$RUNNER_TEMP/slice_verbatim" "$folder/bsd_euler_selmer_cert.c" "$RUNNER_TEMP/$unit.c" |
             grep -Fx "ok  $folder/bsd_euler_selmer_cert.c  1 slice(s), 8 definitions (230 lines) verbatim, 0 forward declarations"
-      - name: Compare circuit arithmetic with the three Lean outputs
+      - name: Compare circuit and factor arithmetic with the Lean outputs
         if: env.FULL_REPLAY == '1'
         run: |
           set -euo pipefail
-          for pair in block-encoding:BlockEncodingShift lattice-cohomology:LatticeCohomology fermion-hopping:FermionHopping; do
-            dir=certificates/${pair%:*}
-            unit=${pair#*:}
-            lean -j1 -DElab.async=false --root="$dir/proof" -o "$RUNNER_TEMP/$unit.olean" \
-              -c "$RUNNER_TEMP/$unit.c" "$dir/proof/$unit.lean"
-            "$RUNNER_TEMP/slice_verbatim" "$dir"/c99/*_cert.c "$RUNNER_TEMP/$unit.c"
-          done
+          # Use the same module-specific elaboration settings as incremental runs.
+          export LC_ALL=C
+          PLAN=$(mktemp -d "$RUNNER_TEMP/circuits.XXXXXXXX")
+          export PLAN
+          git ls-files -z -- 'certificates/*/c99/*_cert.c' > "$PLAN/changed"
+          test -s "$PLAN/changed"
+          bash .github/ci/select.sh
+          tr '\0' '\n' < "$PLAN/changed" | sort > "$PLAN/expected"
+          cut -d' ' -f1 "$PLAN/pairs" | sort > "$PLAN/selected"
+          diff -u "$PLAN/expected" "$PLAN/selected"
+          bash .github/ci/slices.sh
       - name: Verify the changed Lean modules
         if: env.FULL_REPLAY == '0' && env.NEED_LEAN == '1'
         run: bash .github/ci/lean.sh

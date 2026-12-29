@@ -12,7 +12,8 @@ while read -r cert src digest; do
     unit=${unit%.lean}
     flags=()
     # These slices include identifiers assigned during synchronous elaboration.
-    if [[ $unit == ReciprocalFourierBound || $unit == LatticeCohomology ]]; then
+    if [[ $unit == ReciprocalFourierBound || $unit == LatticeCohomology || $unit == QuantumKernels ||
+          $unit == ReflectedFactorBounds ]]; then
         flags=(-j1 -DElab.async=false)
     fi
     lean "${flags[@]}" --root="${src%/*}" -o "$out/$unit.olean" -c "$out/$unit.c" "$src"
