@@ -11,13 +11,13 @@
   "level": "archival",
   "limits": "This comparison gives no trajectory enclosure for a continuous Lorenz flow. The Lean result concerns each original module. The separate C99 experiment has finite comparisons only.",
   "original_count": 1,
-  "originals": "70127141e329a926490a2c6a6a927fe294ebb0772445716a3c57b0036e4b71be",
+  "originals": "3b4ad732d171d4f3745a4cfb68ecd86f6f34f6267717b914ed4fbb5a9e745a82",
   "subjects": {
     "proof/Argument.md": "6c1ac8723ff03905920d376bfc00b1b3c9bfaee355087a8fa53ec6794a0248a6",
     "proof/L20.lean": "dfa1519243d73ae06ce5135302f93a464a87cf7859ed66c3a9eb2737bd2e46c3",
-    "receipts/originals.json": "70127141e329a926490a2c6a6a927fe294ebb0772445716a3c57b0036e4b71be",
+    "receipts/originals.json": "3b4ad732d171d4f3745a4cfb68ecd86f6f34f6267717b914ed4fbb5a9e745a82",
     "src/kernels.c": "2e9dc58e2a74f51ca23a48dd926e4772babf00eeeae1e24dbf501b090f300f47",
-    "src/oracle.c": "ffef59c0ffe6a8ae6132ccc86c2bbd5ee210e0e726fc46b9f856fb1d0c868861"
+    "src/oracle.c": "efdc6d559c412dca0b5128234c5deff587c45f3624f9926e344b6afd96d3493e"
   },
   "version": "1"
 }

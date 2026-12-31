@@ -7,9 +7,9 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-uint16_t trism_kepler_carry(uint8_t d, uint8_t x);
-uint32_t trism_kepler_force(uint8_t d, uint8_t k, uint8_t a, uint8_t b);
-uint32_t trism_kepler_radial(uint8_t k, uint8_t radius);
+uint16_t copull_kepler_carry(uint8_t d, uint8_t x);
+uint32_t copull_kepler_force(uint8_t d, uint8_t k, uint8_t a, uint8_t b);
+uint32_t copull_kepler_radial(uint8_t k, uint8_t radius);
 #ifdef __cplusplus
 }
 #endif

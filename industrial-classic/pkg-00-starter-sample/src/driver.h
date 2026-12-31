@@ -1,5 +1,5 @@
 /* SPDX-License-Identifier: MIT */
-/* Copyright (c) 2026 Natsuki Yamaguchi */
+/* Copyright (c) 2026 Natsuki Yamaguchi | https://copull.ai | https://github.com/copull-ai/proofs */
 #ifndef RAMP_TEST_DRIVER_H
 #define RAMP_TEST_DRIVER_H
 #include <inttypes.h>

@@ -1087,16 +1087,16 @@ theorem reversible (w : U) :
   rw [(whole_read w).1,(whole_read w).2]
   exact ⟨number_inverse _, modLt _ (by decide)⟩
 
-theorem pack_word (x r : U) :
-    (encode x r).toNat=join x.toNat r.toNat%UInt64.size := by
-  change ((7*x.toNat)%UInt64.size+r.toNat)%UInt64.size=(x.toNat*7+r.toNat)%UInt64.size
+theorem pack_word (value r : U) :
+    (encode value r).toNat=join value.toNat r.toNat%UInt64.size := by
+  change ((7*value.toNat)%UInt64.size+r.toNat)%UInt64.size=(value.toNat*7+r.toNat)%UInt64.size
   rw [Nat.mul_comm 7]
-  have h:=addMod (x.toNat*7) r.toNat UInt64.size (by decide)
+  have h:=addMod (value.toNat*7) r.toNat UInt64.size (by decide)
   rw [modOfLt (UInt64.toNat_lt r)] at h
   exact h.symm
 
-theorem final_read_exact (x r : U) :
-    (encode x r).toNat=join x.toNat r.toNat ↔ join x.toNat r.toNat<UInt64.size := by
+theorem final_read_exact (value r : U) :
+    (encode value r).toNat=join value.toNat r.toNat ↔ join value.toNat r.toNat<UInt64.size := by
   constructor
   · intro eq;rw [←eq];exact UInt64.toNat_lt _
   · intro b; exact (pack_word _ _).trans (modOfLt b)
@@ -1771,8 +1771,8 @@ theorem word_bits {k : Nat} (hi : k≤22) (x : U) (a b : Pulse) (e : send k x a=
   rw [sent_word hi,sent_word hi] at t
   exact sent_inputs k x.toNat a b t
 
-theorem append_mod {x r : U} {n : Nat} (a : x.toNat=n%UInt64.size) :
-    (encode x r).toNat=(join n r.toNat)%UInt64.size := by
+theorem append_mod {value r : U} {n : Nat} (a : value.toNat=n%UInt64.size) :
+    (encode value r).toNat=(join n r.toNat)%UInt64.size := by
   rw [pack_word,a]
   have F:∀ t, (t*7+r.toNat)%UInt64.size=((t*7)%UInt64.size+r.toNat)%UInt64.size:=by
     intro t

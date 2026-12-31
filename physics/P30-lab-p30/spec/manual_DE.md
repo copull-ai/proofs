@@ -24,13 +24,13 @@ Trotz verschwindender virtueller Arbeit nach dem Abgleich kann dabei Energie ver
 
 Argumente und Ergebnisse sind vorzeichenlos. Die Zahl gibt die Bitbreite an. Die Klammer zeigt die Reihenfolge.
 
-inertiaWord → trism_fsi_inertia(a u8, b u8, x u8) → u32
+inertiaWord → copull_fsi_inertia(a u8, b u8, x u8) → u32
 
-loadWord → trism_fsi_load(a u8, x u8) → u32
+loadWord → copull_fsi_load(a u8, x u8) → u32
 
-resultantWord → trism_fsi_resultant(a u8, b u8, x u8) → u32
+resultantWord → copull_fsi_resultant(a u8, b u8, x u8) → u32
 
-springWord → trism_fsi_spring(x u8, y u8) → u32
+springWord → copull_fsi_spring(x u8, y u8) → u32
 
 ## Prüfumfang
 

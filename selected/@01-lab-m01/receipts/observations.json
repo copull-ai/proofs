@@ -8,25 +8,25 @@
   "source": "532a027d4973983ad67101aaec51ff0980c71748b5a845157535330eb2d5a27c",
   "tests": {
     "R70_changes": {
-      "bound": "Erdos231.Cube.changes",
+      "bound": "Erdos_231.Cube.changes",
       "count": 4637,
       "inputs": "d50018ba0874229ab904d65fde9a7836f5f79991ea16568c77c0b895fe323da5",
       "results": "d72423ad8f14a4735482e032914e2b1d18a50aa84645f49a8d505cb9c0b34d88"
     },
     "R70_gap": {
-      "bound": "Erdos231.Cube.gap",
+      "bound": "Erdos_231.Cube.gap",
       "count": 4637,
       "inputs": "d50018ba0874229ab904d65fde9a7836f5f79991ea16568c77c0b895fe323da5",
       "results": "7f427ad8e6fa552b64b49cc30600dfc463bc8dda4e0cd8ed3a1381b5798c55c8"
     },
     "R70_ready": {
-      "bound": "Erdos231.Cube.ready",
+      "bound": "Erdos_231.Cube.ready",
       "count": 69648,
       "inputs": "6f1b17bfdc0b8297035ec6b899586871b5c85c3410834abff903806451fbe630",
       "results": "075fe4ee5a85962125e8e2b575c0cc98e5f46ae9ca267a5163bf839fadadf77d"
     },
     "R70_spend": {
-      "bound": "Erdos231.Cube.spend",
+      "bound": "Erdos_231.Cube.spend",
       "count": 4637,
       "inputs": "d50018ba0874229ab904d65fde9a7836f5f79991ea16568c77c0b895fe323da5",
       "results": "55181b3ea425193381d817872a36dd297d6e085260d0ba9bd1a9d515c0a75234"

@@ -1,8 +1,8 @@
 {
   "abi": {
-    "l_LinkedLoops_checkWord": "trism_kelvin_check",
-    "l_LinkedLoops_helicityWord": "trism_kelvin_helicity",
-    "l_LinkedLoops_periodWord": "trism_kelvin_period"
+    "l_LinkedLoops_checkWord": "copull_kelvin_check",
+    "l_LinkedLoops_helicityWord": "copull_kelvin_helicity",
+    "l_LinkedLoops_periodWord": "copull_kelvin_period"
   },
   "author_sha256": "ee1d07c5b6ee710d35adb6ae6dc41400d84ddd5ad7f4c452810ef7b4bfee8705",
   "closure": 511,

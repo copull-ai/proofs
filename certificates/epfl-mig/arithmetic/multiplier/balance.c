@@ -1,11 +1,16 @@
-/* SPDX-License-Identifier: MIT */
+/* SPDX-License-Identifier: MIT
+ * SPDX-FileCopyrightText: 2026 Natsuki Yamaguchi <https://copull.ai>
+ * https://github.com/copull-ai/proofs
+ */
 #include "arithmetic.h"
 #include <stdlib.h>
 #include <string.h>
 enum { CELLS=8887, EXC=46, ROWS=(CELLS+EXC)*8 };
 typedef struct { uint64_t key; Word w; } Monomial;
-static Monomial terms[ROWS];
-static unsigned used,bad[EXC][4],tests;
+typedef struct {
+    Monomial terms[ROWS];
+    unsigned used,bad[EXC][4],tests;
+} CutTable;
 static Word read_factor(FILE *in)
 {
     Word w={0,0};
@@ -19,13 +24,13 @@ static Word read_factor(FILE *in)
     require(fgetc(in)=='\n' && nonzero(w),"weight delimiter");
     return w;
 }
-static void put(uint64_t key,Word w)
+static void put(CutTable *ctx, uint64_t key,Word w)
 {
-    require(used<ROWS,"term capacity");
-    terms[used].key=key;
-    terms[used++].w=w;
+    require(ctx->used<ROWS,"term capacity");
+    ctx->terms[ctx->used].key=key;
+    ctx->terms[ctx->used++].w=w;
 }
-static void cell(Audit *a,FILE *f,unsigned id)
+static void cell(CutTable *ctx, Audit *a,FILE *f,unsigned id)
 {
     unsigned v[3],head=0,t=0,j,k,m;
     int val[8]={0};
@@ -40,14 +45,14 @@ static void cell(Audit *a,FILE *f,unsigned id)
         for (j=0;j<(1u<<m);++j) {
             row_start(a,v,m,j);
             val[j]=(int)read_lit(a,2u*head);
-            ++tests;
+            ++ctx->tests;
         }
     } else {
         unsigned b=id-CELLS;
         t=number(f);
         require(m==3 && t<8,"exception");
-        for (k=0;k<3;++k) bad[b][k]=v[k];
-        bad[b][3]=t;
+        for (k=0;k<3;++k) ctx->bad[b][k]=v[k];
+        ctx->bad[b][3]=t;
         val[t]=1;
     }
     w=read_factor(f);
@@ -61,7 +66,7 @@ static void cell(Audit *a,FILE *f,unsigned id)
         unsigned x=(unsigned)(val[j]<0?-val[j]:val[j]);
         for (k=m;k>0;--k) if ((j>>(k-1u))&1u) key=(key<<16)|v[k-1u];
         while (x--) z=plus(z,w);
-        put(key,val[j]<0?negate(z):z);
+        put(ctx, key,val[j]<0?negate(z):z);
     }
 }
 static int cmp(const void *p,const void *q)
@@ -69,14 +74,14 @@ static int cmp(const void *p,const void *q)
     const Monomial *a=p,*b=q;
     return (a->key>b->key)-(a->key<b->key);
 }
-static void reduce(Audit *a)
+static void reduce(CutTable *ctx, Audit *a)
 {
     unsigned i=0;
-    qsort(terms,used,sizeof(*terms),cmp);
-    while (i<used) {
-        uint64_t key=terms[i].key;
+    qsort(ctx->terms,ctx->used,sizeof(*ctx->terms),cmp);
+    while (i<ctx->used) {
+        uint64_t key=ctx->terms[i].key;
         Word s={0,0};
-        do { s=plus(s,terms[i++].w); } while(i<used && terms[i].key==key);
+        do { s=plus(s,ctx->terms[i++].w); } while(i<ctx->used && ctx->terms[i].key==key);
         if (key<LIMIT) a->weight[key]=plus(a->weight[key],s);
         else require(!nonzero(s),"internal nonlinear coefficient");
     }
@@ -86,7 +91,7 @@ static int lit(unsigned w)
     int x=(int)(w/2u);
     return w%2u?-x:x;
 }
-static void cnf(const Audit *a,FILE *f)
+static void cnf(CutTable *ctx, const Audit *a,FILE *f)
 {
     unsigned i,j;
     fprintf(f,"p cnf %u %u\n",LIMIT-1u+EXC,3u*(GATES+EXC)+1u);
@@ -96,7 +101,7 @@ static void cnf(const Audit *a,FILE *f)
     }
     for (i=0;i<EXC;++i)
         for (j=0;j<3;++j)
-            fprintf(f,"-%u %s%u 0\n",i+LIMIT,((bad[i][3]>>j)&1u)?"":"-",bad[i][j]);
+            fprintf(f,"-%u %s%u 0\n",i+LIMIT,((ctx->bad[i][3]>>j)&1u)?"":"-",ctx->bad[i][j]);
     for (i=0;i<EXC;++i) fprintf(f,"%u ",i+LIMIT);
     fputs("0\n",f);
 }
@@ -107,6 +112,8 @@ int main(int argc,char **argv)
     Network *net;
     Audit *a=calloc(1,sizeof(*a));
     require(argc==4 && a,"usage balance source.blif identities.txt exceptions.cnf");
+    CutTable *ctx=calloc(1,sizeof *ctx);
+    require(ctx != NULL,"cut table allocation");
     net=blif(argv[1]);
     f=fopen(argv[2],"rb");
     require(f!=NULL,"open witness");
@@ -118,16 +125,17 @@ int main(int argc,char **argv)
         if (w&1u) { a->weight[0]=plus(a->weight[0],z); z=negate(z); }
         if (w>=2u) a->weight[w>>1]=plus(a->weight[w>>1],z);
     }
-    for(i=0;i<CELLS+EXC;++i)cell(a,f,i);
+    for(i=0;i<CELLS+EXC;++i)cell(ctx, a,f,i);
     require(fgetc(f)==EOF && !ferror(f) && fclose(f)==0,"end of witness");
-    reduce(a);
-    printf("cuts %u rows %u\n",CELLS,tests);
+    reduce(ctx, a);
+    printf("cuts %u rows %u\n",CELLS,ctx->tests);
     cofactor(a);
     f=fopen(argv[3],"wb");
     require(f!=NULL,"write CNF");
-    cnf(a,f);
+    cnf(ctx, a,f);
     require(!ferror(f)&&fclose(f)==0,"CNF output");
     free(a);
     puts("46 excluded rows require a separate RUP refutation");
+    free(ctx);
     return 0;
 }

@@ -43,7 +43,7 @@
     "ja": "ベルレ法が保つ面積と二次形式"
   },
   "revision": "1.0.3",
-  "schema": "trism-sheet/1",
+  "schema": "copull-sheet/1",
   "scope": "local-only",
   "status": "sealed",
   "summary": {

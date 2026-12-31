@@ -24,11 +24,11 @@ POSIX 環境で ISO C99 コンパイラを用意し（Python 不要）、展開�
 
 各入力と出力は符号なし整数。数値はビット幅。括弧内は引数の順序。
 
-cellWord → trism_thermal_cell(k u8, c u8, left u8, center u8, right u8) → u32
+cellWord → copull_thermal_cell(k u8, c u8, left u8, center u8, right u8) → u32
 
-guardWord → trism_thermal_bound(q u16, k u8) → u8
+guardWord → copull_thermal_bound(q u16, k u8) → u8
 
-massWord → trism_thermal_weight(k u8, c u8) → u16
+massWord → copull_thermal_weight(k u8, c u8) → u16
 
 ## 数値の根拠
 

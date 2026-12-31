@@ -1,9 +1,9 @@
 /* SPDX-License-Identifier: MIT */
 /* Copyright (c) 2026 Natsuki Yamaguchi | https://copull.ai */
 /* Repository & Zero-Axiom Lean 4.36.0 Proofs: https://github.com/copull-ai/proofs */
-/* Edition oracle; shared exact-integer helpers live in ../../scripts/copull_u128.h */
+/* Edition oracle; shared exact-integer helpers live in ../../../scripts/copull_u128.h */
 
-#include "copull_u128.h"
+#include "../../../scripts/copull_u128.h"
 
 static uint64_t p22_prod(int64_t a, int64_t b) {
     return (uint64_t)(((a + b) * (a + b) - (a - b) * (a - b)) / 4);

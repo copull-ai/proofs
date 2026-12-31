@@ -24,15 +24,15 @@ A common positive mass flux is required. This test neither changes frames nor pr
 
 Arguments and results are unsigned. The number gives the width in bits. Parentheses give argument order.
 
-entropyWord → trism_shock_entropy(r u8, P u8, s u8, Q u8) → u8
+entropyWord → copull_shock_entropy(r u8, P u8, s u8, Q u8) → u8
 
-heatWord → trism_shock_weight(P u8, u u8) → u32
+heatWord → copull_shock_weight(P u8, u u8) → u32
 
-massWord → trism_shock_mass(rho u8, u u8) → u16
+massWord → copull_shock_mass(rho u8, u u8) → u16
 
-powerWord → trism_shock_energy(rho u8, u u8, P u8) → u32
+powerWord → copull_shock_energy(rho u8, u u8, P u8) → u32
 
-thrustWord → trism_shock_momentum(rho u8, u u8, P u8) → u32
+thrustWord → copull_shock_momentum(rho u8, u u8, P u8) → u32
 
 ## What was checked
 

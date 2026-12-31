@@ -1,11 +1,11 @@
 {
   "abi": {
-    "l_Isentrope_densityWord": "trism_fan_density",
-    "l_Isentrope_lowerWord": "trism_fan_lower",
-    "l_Isentrope_scaleWord": "trism_fan_scale",
-    "l_Isentrope_slopeWord": "trism_fan_slope",
-    "l_Isentrope_upperWord": "trism_fan_upper",
-    "l_Isentrope_velocityWord": "trism_fan_velocity"
+    "l_Isentrope_densityWord": "copull_fan_density",
+    "l_Isentrope_lowerWord": "copull_fan_lower",
+    "l_Isentrope_scaleWord": "copull_fan_scale",
+    "l_Isentrope_slopeWord": "copull_fan_slope",
+    "l_Isentrope_upperWord": "copull_fan_upper",
+    "l_Isentrope_velocityWord": "copull_fan_velocity"
   },
   "author_sha256": "29bbc6304a6f2e37967b8cf6e8ab0c5e8899145dd9d4f77102248b264769eba9",
   "closure": 543,

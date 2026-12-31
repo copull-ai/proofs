@@ -89,7 +89,7 @@ A=1+x,\quad B=1+x^q,\quad C=1+x^{qr}.
 $$
 
 Let $c_i=4^i\binom{1/2}{i}$. Thus $c_0=1$, and
-$c_i=2(-1)^{i-1}\operatorname{Cat}_{i-1}$ for $i\ge1$, where $\operatorname{Cat}_k$
+$c_i=2(-1)^{i-1}\mathrm{Cat}_{i-1}$ for $i\ge1$, where $\mathrm{Cat}_k$
 is the Catalan number of index $k$. In particular $0<|c_i|\le 4^i$.
 
 For $0\le i\le23$, $0\le j\le7$, use the exponents

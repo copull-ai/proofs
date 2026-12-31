@@ -1,15 +1,11 @@
 {
-  "schema": "copull-catalogue/2",
-  "version": "0.37",
   "author": "Natsuki Yamaguchi",
-  "website": "https://copull.ai",
-  "repository": "https://github.com/copull-ai/proofs",
-  "lean": "4.36.0",
+  "base_commit": "630c1c4320202f2bc55de98368ee5420284cdb68",
   "certificates": [
     {
       "lean_path": "certificates/autocorrelation/proof/BarnardSteinerbergerComplete.lean",
-      "source_sha256": "2f8eb92da96a508e7dffc1c69bcbfb4e316d12737f4d59ba6ec94e51770e563f",
       "license": "MIT",
+      "source_sha256": "82ed15ea5a8843df08ce66c5d049761f92ed947220e8daa76011fef02a404819",
       "theorems": [
         "BarnardSteinerbergerComplete.barnard_steinerberger_complete",
         "BarnardSteinerbergerComplete.integrand",
@@ -21,8 +17,8 @@
     },
     {
       "lean_path": "certificates/autocorrelation/proof/BarnardSteinerbergerLBChecked.lean",
-      "source_sha256": "132fe9b2ca9c304c9b229cb931d3a8c5d28d044e94dd04245c7ccd936b13c642",
       "license": "MIT",
+      "source_sha256": "1745851331e99b66634b582efdc3ccb8e507a2df0575231b8c84f0b1136b63fe",
       "theorems": [
         "BarnardSteinerbergerLBChecked.autocorrelation_certificates",
         "BarnardSteinerbergerLBChecked.bound_exceeds_record",
@@ -31,8 +27,8 @@
     },
     {
       "lean_path": "certificates/block-encoding/proof/BlockEncodingShift.lean",
-      "source_sha256": "b59c1dee27a5ace90f65a30a7ec9e7dc9301169b6f66fc8e187ce567aa396a64",
       "license": "LicenseRef-NatsukiYamaguchi-Academic-NC-1.0",
+      "source_sha256": "b59c1dee27a5ace90f65a30a7ec9e7dc9301169b6f66fc8e187ce567aa396a64",
       "theorems": [
         "Encoding.centeredShiftZero",
         "Encoding.sectorShiftInvariant",
@@ -65,6 +61,7 @@
     {
       "lean_path": "certificates/class-group/proof/ClassGroupRank11Rank3.lean",
       "license": "MIT",
+      "source_sha256": "dbf7280037b2ce359e66d72b8b2b35130e045742e8722e3e60bc54eb02ed6f5e",
       "theorems": [
         "ClassRank.primes",
         "ClassRank.discriminant",
@@ -81,12 +78,12 @@
         "ClassRank.sim_imul",
         "ClassRank.squarefree",
         "PrattPrime.certify"
-      ],
-      "source_sha256": "dbf7280037b2ce359e66d72b8b2b35130e045742e8722e3e60bc54eb02ed6f5e"
+      ]
     },
     {
       "lean_path": "certificates/degree-sensitivity/proof/DegreeSensitivity.lean",
       "license": "MIT",
+      "source_sha256": "2a3e3e82958d3bae3c87a2af8ec5dfb70428fae7be5909e5bb60a972603b9183",
       "theorems": [
         "DegSens.compose_master",
         "DegSens.Master.mul",
@@ -124,21 +121,20 @@
         "DegSens.compose_list",
         "DegSens.IsDeg.mul",
         "DegSens.evalW_eq"
-      ],
-      "source_sha256": "2a3e3e82958d3bae3c87a2af8ec5dfb70428fae7be5909e5bb60a972603b9183"
+      ]
     },
     {
       "lean_path": "certificates/dense-polynomial/proof/DensePolynomial.lean",
-      "source_sha256": "010a838d34182d099fa5332554ef2c2d34e3ec22135e81c1cc0b8780772e4c3a",
       "license": "MIT",
+      "source_sha256": "010a838d34182d099fa5332554ef2c2d34e3ec22135e81c1cc0b8780772e4c3a",
       "theorems": [
         "DenseSquare.finiteExample"
       ]
     },
     {
       "lean_path": "certificates/epfl-mig/proof/ArithmeticCircuits.lean",
-      "source_sha256": "6db98b82c53dc56d12f41ce561b5607f7b08bce94eaa48120d467ab7f434a333",
       "license": "MIT",
+      "source_sha256": "6db98b82c53dc56d12f41ce561b5607f7b08bce94eaa48120d467ab7f434a333",
       "theorems": [
         "Columns.mergeColumn",
         "Columns.splitColumn",
@@ -159,16 +155,17 @@
     {
       "lean_path": "certificates/epfl/proof/Cavlc.lean",
       "license": "MIT",
+      "source_sha256": "85d7f3cc8a40c93aa75fd590cd17023b4d41eda0db05c1392cf62e069c609948",
       "theorems": [
         "Cavlc.equivalent",
         "Cavlc.encode_correct",
         "Cavlc.encode_bits"
-      ],
-      "source_sha256": "85d7f3cc8a40c93aa75fd590cd17023b4d41eda0db05c1392cf62e069c609948"
+      ]
     },
     {
       "lean_path": "certificates/epfl/proof/Corner.lean",
       "license": "MIT",
+      "source_sha256": "970101465edf5950e62daa0a15b7a57981cfcd8de4a19dd1a88fcebf5c4a2b6a",
       "theorems": [
         "Corner.optimum",
         "Corner.lower",
@@ -178,22 +175,22 @@
         "Corner.queryCorrect",
         "Corner.queryBits",
         "Corner.helperPorts"
-      ],
-      "source_sha256": "970101465edf5950e62daa0a15b7a57981cfcd8de4a19dd1a88fcebf5c4a2b6a"
+      ]
     },
     {
       "lean_path": "certificates/epfl/proof/Decoder.lean",
       "license": "MIT",
+      "source_sha256": "5064c781b190b9b4463d2a85680074ef0a7470623692c589906979e5229ec526",
       "theorems": [
         "Decoder.equivalent",
         "Decoder.query_correct",
         "Decoder.query_bits"
-      ],
-      "source_sha256": "5064c781b190b9b4463d2a85680074ef0a7470623692c589906979e5229ec526"
+      ]
     },
     {
       "lean_path": "certificates/epfl/proof/LowerBounds.lean",
       "license": "MIT",
+      "source_sha256": "7be26d9e26084c5ab57c3703734600f020c2fbd80af4683461d1e522af98a804",
       "theorems": [
         "Limits.gate_wire",
         "Limits.compose",
@@ -206,36 +203,35 @@
         "Limits.int2float_depth",
         "Limits.i2c_depth",
         "Limits.router_depth"
-      ],
-      "source_sha256": "7be26d9e26084c5ab57c3703734600f020c2fbd80af4683461d1e522af98a804"
+      ]
     },
     {
       "lean_path": "certificates/epfl/proof/SquarePatch.lean",
       "license": "MIT",
+      "source_sha256": "1dbcd2583ecc8b64d149d365b9d494ac2970c3894f629d7116275b6c1d87f011",
       "theorems": [
         "SquarePatch.localEquality",
         "SquarePatch.network",
         "SquarePatch.queryCorrect",
         "SquarePatch.queryBits",
         "SquarePatch.substitute"
-      ],
-      "source_sha256": "1dbcd2583ecc8b64d149d365b9d494ac2970c3894f629d7116275b6c1d87f011"
+      ]
     },
     {
       "lean_path": "certificates/epfl/proof/Vote.lean",
       "license": "MIT",
+      "source_sha256": "f72c4e715a1e0b662244d609e60c0f0d1117b4b71f6c207a34c58542d8abd040",
       "theorems": [
         "Vote.majority1001",
         "Vote.voteCorrect",
         "Vote.voteDriven",
         "Vote.finalGate"
-      ],
-      "source_sha256": "f72c4e715a1e0b662244d609e60c0f0d1117b4b71f6c207a34c58542d8abd040"
+      ]
     },
     {
       "lean_path": "certificates/erdos-overlap/proof/ErdosOverlapPure.lean",
-      "source_sha256": "8afb651bc82ccaafd707313ae7d73b706aad70ca956ef6cccef9bf321360758a",
       "license": "MIT",
+      "source_sha256": "d5a015ec563e9496a7e51cadee8d6d5abc8909be604e974ee5b09b2efe102c4d",
       "theorems": [
         "ErdosOverlapPure.erdos_overlap_bound",
         "ErdosOverlapPure.erdos_overlap_decimal",
@@ -244,8 +240,8 @@
     },
     {
       "lean_path": "certificates/euler-hasse-selmer/proof/UnifiedBSDCrystal.lean",
-      "source_sha256": "8e9c4096b1b359eafa002bcdb545b89e91b8e9804e21342110fa0cddf0e0f4e7",
       "license": "LicenseRef-NatsukiYamaguchi-Academic-NC-1.0 AND CC-BY-NC-4.0",
+      "source_sha256": "8e9c4096b1b359eafa002bcdb545b89e91b8e9804e21342110fa0cddf0e0f4e7",
       "theorems": [
         "LocalSeries.seriesIffProducts",
         "LocalSeries.allTransfer",
@@ -282,8 +278,8 @@
     },
     {
       "lean_path": "certificates/fermion-hopping/proof/FermionHopping.lean",
-      "source_sha256": "79bc627515f54d645c9755130d42a3429701d89f6a3f5755088a519e65776298",
       "license": "LicenseRef-NatsukiYamaguchi-Academic-NC-1.0",
+      "source_sha256": "79bc627515f54d645c9755130d42a3429701d89f6a3f5755088a519e65776298",
       "theorems": [
         "Hopping.basisColumn",
         "Hopping.columnNorm",
@@ -296,9 +292,52 @@
       ]
     },
     {
+      "lean_path": "certificates/gaussian-positivity/proof/GaussianKernelPositivityCore.lean",
+      "license": "LicenseRef-NatsukiYamaguchi-Academic-NC-1.0",
+      "source_sha256": "3f5509163cdb91859bd5852b3b03b9af309f9f66e6481c0245a4008f055d36b0",
+      "theorems": [
+        "GaussianKernel.finite_green_identity",
+        "GaussianKernel.gaussian_moment_recurrence",
+        "GaussianKernel.odd_moments_vanish",
+        "GaussianKernel.gaussian_gram_factorization",
+        "GaussianKernel.gaussian_gram_symmetric",
+        "GaussianKernel.hermite_step",
+        "GaussianKernel.hermite_orthogonality",
+        "GaussianKernel.hermite_bessel",
+        "GaussianKernel.gaussian_gram_matrix_nonneg",
+        "GaussianKernel.gaussian_gram_strict",
+        "GaussianKernel.wirtinger_orientation",
+        "GaussianKernel.gaussian_wirtinger_identity",
+        "GaussianKernel.reflected_lyapunov",
+        "GaussianKernel.reflected_equality",
+        "GaussianKernel.functional_equation_rigidity",
+        "GaussianKernel.signed_vandermonde",
+        "GaussianKernel.sampled_gram_symmetric",
+        "GaussianKernel.sampled_gram_balance",
+        "GaussianKernel.sampled_gram_strict",
+        "GaussianKernel.sampled_gram_readout",
+        "GaussianKernel.sampled_zero_readout",
+        "GaussianKernel.mellin_hermite_duality",
+        "GaussianKernel.mellin_gram_nonnegative",
+        "GaussianKernel.gaussian_mellin_strict",
+        "GaussianKernel.gaussian_mellin_readout",
+        "GaussianKernel.hadamard_parseval",
+        "GaussianKernel.energy_transition",
+        "GaussianKernel.observer_equation",
+        "GaussianKernel.observer_decodes",
+        "GaussianKernel.trajectory_decodes",
+        "GaussianKernel.trajectory_threshold",
+        "GaussianKernel.recover_prior_energy",
+        "GaussianKernel.future_equivalence",
+        "GaussianKernel.oriented_gram_readout",
+        "GaussianKernel.gram_zero_readout",
+        "GaussianKernel.reflected_step"
+      ]
+    },
+    {
       "lean_path": "certificates/hadamard/proof/Hadamard2396.lean",
-      "source_sha256": "e1537caa4dee3fc9c31f202afc2fc39ea0351aa63fdd442f3b6cf752e149d238",
       "license": "CC-BY-4.0",
+      "source_sha256": "784dd1b5c37bcc222e80cc4458545a1c429f8ab66a01f42cf6faf83f5d3b2752",
       "theorems": [
         "Hadamard2396.hadamard_exists",
         "Hadamard2396.norm",
@@ -306,19 +345,132 @@
       ]
     },
     {
-      "lean_path": "certificates/hadamard/proof/Hadamard2572.lean",
-      "source_sha256": "c0106192d47d71a8a20b4f7418db29ba460b967dc75a1fe02b54d2b4cd679fa6",
-      "license": "Apache-2.0",
+      "lean_path": "certificates/heavyweight-quantum/proof/HeavyweightQuantumBounds.lean",
+      "license": "LicenseRef-NatsukiYamaguchi-Academic-NC-1.0",
+      "source_sha256": "3ab1faa5951c7405142965e0f6f0c4450a76ac8a67e5dc4f6bdb1634e5f0bad3",
       "theorems": [
-        "Hadamard2572.hadamard_exists",
-        "Hadamard2572.norm",
-        "Hadamard2572.orthogonal"
+        "Spectrum.rayleigh",
+        "Spectrum.balancedPair",
+        "Spectrum.closedShellDual",
+        "Spectrum.rotation",
+        "Dynamics.separate",
+        "Dynamics.probe",
+        "Spectrum.stepEnvelope",
+        "LocalPhase.hamming",
+        "LocalPhase.plaquette",
+        "LocalPhase.exchange",
+        "SelectSwap.readLoose",
+        "SelectSwap.readTight"
+      ]
+    },
+    {
+      "lean_path": "certificates/kagome-nmr/proof/KagomeNmrBounds.lean",
+      "license": "LicenseRef-NatsukiYamaguchi-Academic-NC-1.0",
+      "source_sha256": "f366d9269dfbecc42d8fdce9c22ebd357ed217fff1024871c2ee6cec9c673034",
+      "theorems": [
+        "SpinNetwork.Exchange.M1",
+        "SpinNetwork.Exchange.common",
+        "SpinNetwork.JordanWigner.commute",
+        "SpinNetwork.Kagome.lattice",
+        "SpinNetwork.Kagome.partition",
+        "SpinNetwork.Kagome.sharpColour",
+        "SpinNetwork.Kagome.charges",
+        "SpinNetwork.Kagome.siteRank",
+        "SpinNetwork.Kagome.spinRank",
+        "SpinNetwork.Nmr.spectrum",
+        "SpinNetwork.Nmr.magnetization",
+        "SpinNetwork.Nmr.recover",
+        "SpinNetwork.Nmr.minimum",
+        "SpinNetwork.Nmr.path",
+        "SpinNetwork.Nmr.widthTwo",
+        "SpinNetwork.Nmr.sharpColour",
+        "SpinNetwork.Nmr.ranks",
+        "SpinNetwork.Nmr.longitudinalDepth",
+        "SpinNetwork.Nmr.transverseDepth",
+        "SpinNetwork.Envelope.steps",
+        "SpinNetwork.Envelope.gateBudget",
+        "SpinNetwork.Price.six",
+        "SpinNetwork.Price.five",
+        "SpinNetwork.Price.four",
+        "SpinNetwork.Price.pairFloor",
+        "SpinNetwork.Degree.weightThree",
+        "SpinNetwork.Degree.weightFour",
+        "SpinNetwork.Degree.splitSix",
+        "SpinNetwork.Degree.pairFold",
+        "SpinNetwork.Degree.echoFour",
+        "SpinNetwork.Paths.fourPoints",
+        "SpinNetwork.Work.exclude",
+        "SpinNetwork.Transfer.optimal",
+        "SpinNetwork.Capacity.allStates",
+        "SpinNetwork.Capacity.compose",
+        "SpinNetwork.Capacity.M7",
+        "SpinNetwork.Capacity.M2",
+        "SpinNetwork.Capacity.M3",
+        "SpinNetwork.Capacity.M4",
+        "SpinNetwork.Capacity.M5",
+        "SpinNetwork.Capacity.M6",
+        "SpinNetwork.Capacity.single",
+        "SpinNetwork.Capacity.equivalent",
+        "SpinNetwork.Exchange.gap",
+        "SpinNetwork.Exchange.network",
+        "SpinNetwork.JordanWigner.even",
+        "SpinNetwork.Kagome.connected",
+        "SpinNetwork.Binary.bound",
+        "SpinNetwork.Binary.rank",
+        "SpinNetwork.Nmr.resource",
+        "SpinNetwork.Nmr.threshold",
+        "SpinNetwork.Envelope.sharp",
+        "SpinNetwork.Price.precision",
+        "SpinNetwork.Price.dual",
+        "SpinNetwork.Work.floor"
+      ]
+    },
+    {
+      "lean_path": "certificates/langlands-ramanujan/proof/LanglandsRamanujanShtukaBridge.lean",
+      "license": "LicenseRef-NatsukiYamaguchi-Academic-NC-1.0",
+      "source_sha256": "5aa3b844cb7eb368a54d28f962a1dbd0911a855fdc9f6d169f0954b6c262dfc4",
+      "theorems": [
+        "Bridge.Additive.discontinuous_complement",
+        "Bridge.Character.discontinuous_automorphism_twist",
+        "Bridge.Coordinates.dirichlet_character_projection_orthogonality",
+        "Bridge.Cusp.principal_level_zero_mean",
+        "Bridge.Cusp.square_level_zero_mean",
+        "Bridge.Five.comparison_image",
+        "Bridge.Five.determinant_comparison",
+        "Bridge.Five.frobenius_characteristic_polynomial",
+        "Bridge.Five.no_integral_isomorphism",
+        "Bridge.Five.quotient_by_diagonal",
+        "Bridge.Five.rational_shtuka_transport",
+        "Bridge.Five.reduced_comparison_kernel",
+        "Bridge.Jet.rank_two_casimir",
+        "Bridge.LinearAction.Frame.continuous_complement_iff",
+        "Bridge.LinearAction.Frame.continuous_trace_uniqueness",
+        "Bridge.LinearAction.Frame.descent_under_untwisting",
+        "Bridge.LinearAction.Frame.exact_summands",
+        "Bridge.Packet.attest_iff",
+        "Bridge.Packet.projected_character_stream",
+        "Bridge.Packet.same_future_iff",
+        "Bridge.Packet.two_observable_signs",
+        "Bridge.Pencil.discontinuous_simultaneous_twist",
+        "Bridge.PrimeMap.frobenius_five_cycle",
+        "Bridge.Reduction.normal",
+        "Bridge.Residue.even_sign",
+        "Bridge.Residue.mod_five_kernel_and_norm",
+        "Bridge.UnitProduct.character_readback",
+        "Bridge.UnitProduct.unique_product",
+        "Bridge.central_even",
+        "Bridge.diagonal_coset_iff",
+        "Bridge.principal_bound_from_rational_comparison",
+        "Bridge.principal_character_decomposition_iff",
+        "Bridge.scalar_tower_uniqueness",
+        "Bridge.square_level_spectrum_iff",
+        "Bridge.translation_obstruction"
       ]
     },
     {
       "lean_path": "certificates/lattice-cohomology/proof/LatticeCohomology.lean",
-      "source_sha256": "e5610ca16387d16542c1f527c7b419f232c7caf2a2f79a6ac4b78b86eeef706a",
       "license": "LicenseRef-NatsukiYamaguchi-Academic-NC-1.0",
+      "source_sha256": "e5610ca16387d16542c1f527c7b419f232c7caf2a2f79a6ac4b78b86eeef706a",
       "theorems": [
         "Lattice.fiveBits",
         "Lattice.singletReadout",
@@ -336,6 +488,7 @@
     {
       "lean_path": "certificates/lieb-oxford/proof/LiebOxfordConstant.lean",
       "license": "MIT",
+      "source_sha256": "79a15c7f1e5cd1efe3ba8fe69a15f13313fb6e7c38e6fef09fdc53a3bab445f4",
       "theorems": [
         "LiebOxford.tailStepWord_exact",
         "LiebOxford.tailWord_exact",
@@ -358,13 +511,12 @@
         "LiebOxford.cloud_optimal",
         "LiebOxford.univ_record",
         "LiebOxford.screening_bound"
-      ],
-      "source_sha256": "79a15c7f1e5cd1efe3ba8fe69a15f13313fb6e7c38e6fef09fdc53a3bab445f4"
+      ]
     },
     {
       "lean_path": "certificates/molecular-block-encoding/proof/MolecularBlockEncoding.lean",
-      "source_sha256": "f3e0401841a50914cb6332dbaacfd36ef871cb76036c41af76bbbab537ffa48d",
       "license": "LicenseRef-NatsukiYamaguchi-Academic-NC-1.0",
+      "source_sha256": "92847e53ed4e1647901d734d8700bd23215cb2df87fb962842a8222baab1ce54",
       "theorems": [
         "Molecular.sectorProjection",
         "Molecular.controlledExchange",
@@ -413,9 +565,23 @@
       ]
     },
     {
+      "lean_path": "certificates/ndjson-slicer/proof/ExportConeSlicerCore.lean",
+      "license": "MIT",
+      "source_sha256": "9b5594423c049a7787a25a46c094da8ad2105934235f8d4de1474b36b955fd37",
+      "theorems": [
+        "ConeReplay.one_missing_reference",
+        "ConeReplay.dense_ordinal_bijection",
+        "ConeReplay.residual_lane_completes_replay",
+        "ConeReplay.all_word_trajectories",
+        "ConeReplay.verified_stream_cover",
+        "ConeReplay.accepted_reference",
+        "ConeReplay.typed_lookup"
+      ]
+    },
+    {
       "lean_path": "certificates/quantum-kernels/proof/QuantumKernels.lean",
-      "source_sha256": "acc1ba3aa3d8f25577d4233e21d9acf660a0d39234a42b8c50461ecc8fea22dc",
       "license": "LicenseRef-NatsukiYamaguchi-Academic-NC-1.0",
+      "source_sha256": "acc1ba3aa3d8f25577d4233e21d9acf660a0d39234a42b8c50461ecc8fea22dc",
       "theorems": [
         "Eighth.M1",
         "Eighth.M2",
@@ -429,17 +595,19 @@
     },
     {
       "lean_path": "certificates/reciprocal-fourier/proof/ReciprocalFourierBound.lean",
-      "source_sha256": "e072e36f972f4f98ae879558a94dfdad56b8d22f92d64f3261cf13b67289d15e",
       "license": "MIT",
-      "theorems": [
-        "FourierBound.reciprocal_fourier_bound",
+      "related_theorems": [
         "FourierBound.cms_upper"
+      ],
+      "source_sha256": "270ddf8dd7d0e03d1b8d7d64142e9f2ecc77bb5534d87e26f8f3e5419e15d33e",
+      "theorems": [
+        "FourierBound.reciprocal_fourier_bound"
       ]
     },
     {
       "lean_path": "certificates/reflected-factors/proof/ReflectedFactorBounds.lean",
-      "source_sha256": "0c94b814e2891acb4c5e806d73e207d995f20effc2906fba6cae243b668d62f5",
       "license": "LicenseRef-NatsukiYamaguchi-Academic-NC-1.0",
+      "source_sha256": "0c94b814e2891acb4c5e806d73e207d995f20effc2906fba6cae243b668d62f5",
       "theorems": [
         "Reflected.projectionFormula",
         "Reflected.numberShiftInvisible",
@@ -455,24 +623,170 @@
     },
     {
       "lean_path": "certificates/rocket-landing/proof/GFoldLosslessSOCP.lean",
-      "source_sha256": "2eb93e1bccdd67e614d083db76ab6846b780a352832db011e4e760d1548da560",
       "license": "MIT",
+      "source_sha256": "a77843d8a86d6408fc33aaf3707634f824274e8788a9766a14a0debf5cc3a6f7",
       "theorems": [
-        "GFold.lorentz_self_dual_and_socp_fuel_lower_bound",
-        "GFold.discrete_lossless_convexification",
-        "GFold.flight_gate_soundness",
+        "GFold.starship_divert_32step_certified",
         "GFold.varying_exact_optimum",
-        "GFold.continuous_gate_soundness",
+        "GFold.lorentz_self_dual_and_socp_fuel_lower_bound",
+        "GFold.SOCP.lorentz2_iff",
+        "GFold.SOCP.lorentz3_iff",
+        "GFold.SOCP.path_cone_defect",
+        "GFold.SOCP.aligned_optimal",
+        "GFold.common_velocity_estimate",
+        "GFold.Separation.short_fuel_impossible",
+        "GFold.Separation.gust_impossible",
+        "GFold.Separation.burn_report",
+        "GFold.Separation.gust_report",
+        "GFold.referenceTotals",
+        "GFold.crosswindTotals",
+        "GFold.constrainedTotals",
+        "GFold.varyingTotals",
+        "GFold.Separation.initial_impossible",
+        "GFold.Separation.impulse_impossible",
+        "GFold.Separation.moment_impossible",
+        "GFold.Separation.initial_report",
+        "GFold.Separation.impulse_report",
+        "GFold.Separation.moment_report",
+        "GFold.Bounded.bounded_moments",
+        "GFold.Bounded.packed_criterion",
+        "GFold.Bounded.packed_formula",
+        "GFold.Bounded.offset_criterion",
+        "GFold.Bounded.criterion32",
+        "GFold.Bounded.recover32",
+        "GFold.divert_full_holds",
+        "GFold.recovered_minima",
+        "GFold.Vote.sound",
+        "GFold.Words.position_check_exact",
+        "GFold.Flight.norm_within",
+        "GFold.Coast.arc_start",
+        "GFold.Examples.ground_case",
+        "GFold.Examples.glide_case",
+        "GFold.Examples.late_force_shortfall",
+        "GFold.Project.polar_iff",
+        "GFold.Project.polar_projection",
+        "GFold.Project.equality_case",
+        "GFold.Project.exists_closest",
+        "GFold.Project.upper_branch",
+        "GFold.Project.lower_branch",
+        "GFold.Project.integer_containment",
+        "GFold.Project.integer_projection",
+        "GFold.Words.signedGap",
+        "GFold.Words.dual_exact",
+        "GFold.Words.glide_exact",
+        "GFold.Words.pulse_exact",
+        "GFold.Words.force_exact",
+        "GFold.bindingTotals",
+        "GFold.eastTotals",
+        "GFold.westTotals",
+        "GFold.extra_holds",
+        "GFold.binding_physical",
         "GFold.continuous_physical_cost",
+        "GFold.Mass.propellant_gap",
+        "GFold.Mass.massLower",
+        "GFold.flight_gate_soundness",
+        "GFold.continuous_gate_soundness",
+        "GFold.discrete_lossless_convexification",
+        "GFold.valid_frame_range",
+        "GFold.Words.frameBounds",
+        "GFold.Words.glide_replay",
+        "GFold.Grid.integer_endpoints",
+        "GFold.Grid.endpoint_equations",
+        "GFold.Grid.no_certificate",
+        "GFold.Repair.rounding",
+        "GFold.Repair.repair_rows",
+        "GFold.Repair.guards",
+        "GFold.Repair.project_axis",
+        "GFold.Repair.projection_error",
+        "GFold.Repair.idempotent",
+        "GFold.Repair.projected_endpoint",
+        "GFold.Affine.affine_gate_soundness",
+        "GFold.Affine.affine_continuous",
         "GFold.Affine.affine_physical_cost",
+        "GFold.Affine.gap_quotient",
+        "GFold.Affine.fourResults",
+        "GFold.Affine.fiveResults",
+        "GFold.Affine.fastResults",
+        "GFold.Affine.one_tick",
+        "GFold.Words.flight_gate_equivalence",
+        "GFold.Words.words_sound",
+        "GFold.Words.continuous_equivalence",
+        "GFold.Words.hold_sound",
+        "GFold.diversion_words",
+        "GFold.Affine.adjoint_feasible",
+        "GFold.Affine.certificate_feasible",
+        "GFold.Affine.affine_effective",
+        "GFold.Affine.affine_price",
+        "GFold.Affine.adjoint_objective",
+        "GFold.Affine.certificate_value",
+        "GFold.Affine.certificate_ledger",
+        "GFold.Affine.affine_defect",
+        "GFold.Affine.spatial_positive",
+        "GFold.Affine.exact_contact",
+        "GFold.Affine.active_certificate",
+        "GFold.FixedCut.support",
+        "GFold.FixedCut.moment_bound",
+        "GFold.FixedCut.fixed_upper",
+        "GFold.FixedCut.fixed_exclusion",
+        "GFold.FixedCut.five_separation",
+        "GFold.FixedCut.fast_separation",
+        "GFold.Words.full_square",
+        "GFold.Words.trial_bit",
+        "GFold.Words.isqrt_exact",
+        "GFold.Wire.read_after_write",
+        "GFold.Wire.write_after_read",
+        "GFold.Wire.byte_equality",
+        "GFold.Wire.same_record",
+        "GFold.Wire.same_affine_record",
+        "GFold.Wire.one_fault",
+        "GFold.Wire.verified_vote",
+        "GFold.Wire.verified_affine",
+        "GFold.Affine.active_four",
+        "GFold.Affine.active_five",
+        "GFold.Affine.active_fast",
+        "GFold.Affine.active_critical",
+        "GFold.FixedCut.six_separation",
+        "GFold.FixedCut.edge_separation",
+        "GFold.FixedCut.active_six",
+        "GFold.FixedCut.active_edge",
+        "GFold.Words.square_inverse",
+        "GFold.Words.roundUp_exact",
+        "GFold.Words.length_cells",
+        "GFold.Words.length_exact",
+        "GFold.Words.length_projection",
+        "GFold.Machine.flight_equivalence",
+        "GFold.Machine.flight_safe",
+        "GFold.Machine.state_exact",
+        "GFold.Machine.handle_exact",
+        "GFold.Machine.tracks_all",
+        "GFold.Machine.run_equiv",
         "GFold.Machine.continuous_equivalence",
-        "GFold.Wire.voted_affine"
+        "GFold.Machine.continuous_safe",
+        "GFold.Machine.quotient_equiv",
+        "GFold.Machine.accuracy_equiv",
+        "GFold.Machine.totals_rep",
+        "GFold.Machine.ledger_bound",
+        "GFold.Machine.totals_exact",
+        "GFold.Machine.affine_equivalence",
+        "GFold.Machine.affine_continuous_equivalence",
+        "GFold.Machine.affine_safe",
+        "GFold.Wire.voted_fixed",
+        "GFold.Wire.voted_affine",
+        "GFold.Pivot.optimal",
+        "GFold.Pivot.vertical",
+        "GFold.Machine.account_rep",
+        "GFold.Machine.spend_rep",
+        "GFold.Machine.affine_parts",
+        "GFold.Crosswind.exclusion",
+        "GFold.Crosswind.extreme_speeds",
+        "GFold.Crosswind.separation_last",
+        "GFold.Crosswind.active_last"
       ]
     },
     {
       "lean_path": "certificates/sign-uncertainty/proof/SignUncertaintyHermiteFull.lean",
-      "source_sha256": "bf184e50a0d4b7a12358682be2d179617a7710d9e1a18a622714b353c7927bcc",
       "license": "MIT",
+      "source_sha256": "14543195ad510e12d0c8d88a47a4e937b59759132bf090552c63887b05ecf2dc",
       "theorems": [
         "SignUncertaintyHermiteFull.poly_is_hermite",
         "SignUncertaintyHermiteFull.origin_negative",
@@ -483,19 +797,19 @@
     {
       "lean_path": "certificates/sign-uncertainty/proof/SignUncertaintySplineRecord.lean",
       "license": "MIT",
+      "source_sha256": "76afe4794f3f3d443d75bdd264f1a1ec94bad1041fdd73d1617bfed038dfa470",
       "theorems": [
         "Crystals.SignUncertaintySplineRecord.c93_upper_bound_record",
         "Crystals.SignUncertaintySplineRecord.spline_pieces",
         "Crystals.SignUncertaintySplineRecord.recordMargin_spec",
         "Crystals.SignUncertaintySplineRecord.recordMargin_new",
         "Core.TrigFourier.deriv_fourierCosPrim"
-      ],
-      "source_sha256": "18e6652ce4791a6d5f1f69cc59807c99ae8637b93ad9d6ce1067fedc7d209231"
+      ]
     },
     {
       "lean_path": "certificates/spin-exchange/proof/SpinExchange.lean",
-      "source_sha256": "3d55cb0ba8a7105314d6c26cd713a1615c53543156401e4ae472cec82370757a",
       "license": "MIT",
+      "source_sha256": "3d55cb0ba8a7105314d6c26cd713a1615c53543156401e4ae472cec82370757a",
       "theorems": [
         "Exchange.pairedPhase",
         "Exchange.relativePhase",
@@ -511,6 +825,7 @@
     {
       "lean_path": "certificates/sum-product/proof/SolymosiSumProduct.lean",
       "license": "MIT",
+      "source_sha256": "95e6afd9276d23fcfa4ce66621a85ceb3ca870e0beac2c9161e1891027f85a4d",
       "theorems": [
         "SumProduct.solymosi_energy_bound",
         "SumProduct.solymosi_sum_product",
@@ -521,13 +836,12 @@
         "SumProduct.boundary_zero",
         "SumProduct.example_ap",
         "SumProduct.example_gp"
-      ],
-      "source_sha256": "95e6afd9276d23fcfa4ce66621a85ceb3ca870e0beac2c9161e1891027f85a4d"
+      ]
     },
     {
       "lean_path": "certificates/sunflower-capacity/proof/SunflowerCapacity.lean",
-      "source_sha256": "055cd57a6e6aa8664f94ff134f753843cbd874cf462826f4c8b1b38d68b639d6",
       "license": "MIT",
+      "source_sha256": "055cd57a6e6aa8664f94ff134f753843cbd874cf462826f4c8b1b38d68b639d6",
       "theorems": [
         "Petals.sunflowerCapacity",
         "Petals.Accepted.plus",
@@ -1420,49 +1734,49 @@
       ]
     }
   ],
+  "contributions": "CONTRIBUTIONS.json",
   "formal_proof_dispatches": [
     {
-      "id": "TaoS6MubCore",
-      "lean_path": "pure-math/proof/TaoS6MubCore.lean",
       "anchor_line": 6969,
       "anchor_symbol": "h3_tao_orbit_no_third_mub",
-      "target_problem_url": "https://github.com/google-deepmind/formal-conjectures/issues/6918",
-      "scope_note": "The standalone proof uses local definitions over ordered fields with square roots of 3 and 15 and constructs Q(sqrt 3, sqrt 5). A separate contribution in OIerYangJZ/mub6-triples-lean PR #2 proves taoNoThird (H3) over Mathlib’s complex numbers. H1 and H2 are separate requirements for the assembly.",
+      "bytes": 518428,
+      "id": "TaoS6MubCore",
+      "lean_path": "pure-math/proof/TaoS6MubCore.lean",
       "prior_formal_proofs": [],
+      "scope_note": "The standalone proof uses local definitions over ordered fields with square roots of 3 and 15 and constructs Q(sqrt 3, sqrt 5). A separate contribution in OIerYangJZ/mub6-triples-lean PR #2 proves taoNoThird (H3) over Mathlib’s complex numbers. H1 and H2 are separate requirements for the assembly.",
       "source_sha256": "7c33f6a31f1a29b0ca7ece3b796b589d07e178f4ff7a11ee25a23e29f78a11a9",
-      "bytes": 518428
+      "target_problem_url": "https://github.com/google-deepmind/formal-conjectures/issues/6918"
     },
     {
-      "id": "GrasslF6MubCore",
-      "lean_path": "pure-math/proof/GrasslF6MubCore.lean",
       "anchor_line": 7113,
       "anchor_symbol": "no_fourth_mub_scaled_f6_orbit",
-      "target_problem_url": "https://github.com/OIerYangJZ/mub6-triples-lean/tree/829bd858785d2d36bb0b9033aa3e76ee8e8ed212",
-      "scope_note": "Local definitions over ordered fields with a positive fourth root of 12. The file constructs Q(12^(1/4)) and excludes a fourth basis through the scaled orbit of F_2 ⊗ F_3. The full two-parameter Fourier family and its Mathlib formulation remain outside this proof.",
+      "bytes": 897548,
+      "id": "GrasslF6MubCore",
+      "lean_path": "pure-math/proof/GrasslF6MubCore.lean",
       "prior_formal_proofs": [],
-      "source_sha256": "56d153c802f84e367c61928dd23abd3401ee3864609087862686689b58d28585",
-      "bytes": 897520
+      "scope_note": "Local definitions over ordered fields with a positive fourth root of 12. The file constructs Q(12^(1/4)) and excludes a fourth basis through the scaled orbit of F_2 ⊗ F_3. The full two-parameter Fourier family and its Mathlib formulation remain outside this proof.",
+      "source_sha256": "f203ce1a6a3bbbaba91923b8e4c2ab5f2498d3cd2703c7d80bcd417e29b74567",
+      "target_problem_url": "https://github.com/OIerYangJZ/mub6-triples-lean/tree/829bd858785d2d36bb0b9033aa3e76ee8e8ed212"
     },
     {
-      "id": "E834",
-      "lean_path": "pure-math/proof/E834.lean",
       "anchor_line": 62,
       "anchor_symbol": "erdos_834_ii",
-      "target_problem_url": "https://github.com/google-deepmind/formal-conjectures/blob/d3dbc6f0a6e87ee69238d653b045db30ca5a6c63/FormalConjectures/ErdosProblems/834.lean#L52-L65",
-      "scope_note": "A bit-mask verification of Li’s nine-vertex example for the chromatic version, part (ii). The statement uses local definitions. The linked Palomar entry provides a separate formalization of the upstream statement.",
+      "bytes": 39802,
+      "id": "E834",
+      "lean_path": "pure-math/proof/E834.lean",
       "prior_formal_proofs": [
         "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-25-000235&version=1"
       ],
+      "scope_note": "A bit-mask verification of Li’s nine-vertex example for the chromatic version, part (ii). The statement uses local definitions. The linked Palomar entry provides a separate formalization of the upstream statement.",
       "source_sha256": "db5bef21161a2fe528221425f7018db142da703ec20dd95a0da47476055a2cd5",
-      "bytes": 39802
+      "target_problem_url": "https://github.com/google-deepmind/formal-conjectures/blob/d3dbc6f0a6e87ee69238d653b045db30ca5a6c63/FormalConjectures/ErdosProblems/834.lean#L52-L65"
     },
     {
-      "id": "Green14Small",
-      "lean_path": "pure-math/proof/Green14Small.lean",
       "anchor_line": 531,
       "anchor_symbol": "exact_W_3_3_4_5",
-      "target_problem_url": "https://github.com/google-deepmind/formal-conjectures/blob/d3dbc6f0a6e87ee69238d653b045db30ca5a6c63/FormalConjectures/GreensOpenProblems/14.lean#L164-L378",
-      "scope_note": "Green14Small proves the values for k = 3, 4, 5 and lower bounds for 7 through 10. MixedFirst and MixedB through MixedD give lower bounds for 11 through 39. The separate selected edition 14 covers k = 6. These are local predicates. The thresholds at 21–32 and 34–39 match the named lower-bound statements at the linked revision. Stronger colourings exist, including W(3,33) ≥ 1089 versus 1064 here. See pure-math/README.md for comparisons.",
+      "bytes": 66874,
+      "id": "Green14Small",
+      "lean_path": "pure-math/proof/Green14Small.lean",
       "prior_formal_proofs": [
         "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-25-000062&version=1",
         "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-08-000037&version=1",
@@ -1470,98 +1784,101 @@
         "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-06-000048&version=1",
         "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-18-000041&version=1"
       ],
+      "scope_note": "Green14Small proves the values for k = 3, 4, 5 and lower bounds for 7 through 10. MixedFirst and MixedB through MixedD give lower bounds for 11 through 39. The separate selected edition 14 covers k = 6. These are local predicates. The thresholds at 21–32 and 34–39 match the named lower-bound statements at the linked revision. Stronger colourings exist, including W(3,33) ≥ 1089 versus 1064 here. See pure-math/README.md for comparisons.",
       "source_sha256": "f077d13cf3052bedece7077e8d4aaf8a2de36a4ab49488d8fa9242c19166bade",
-      "bytes": 66874
+      "target_problem_url": "https://github.com/google-deepmind/formal-conjectures/blob/d3dbc6f0a6e87ee69238d653b045db30ca5a6c63/FormalConjectures/GreensOpenProblems/14.lean#L164-L378"
     },
     {
-      "id": "Green22Two",
-      "lean_path": "pure-math/proof/Green22Two.lean",
       "anchor_line": 187,
       "anchor_symbol": "forced_two_iff",
-      "target_problem_url": "https://github.com/google-deepmind/formal-conjectures/blob/d3dbc6f0a6e87ee69238d653b045db30ca5a6c63/FormalConjectures/GreensOpenProblems/22.lean",
-      "scope_note": "For x, y ≥ 3 the numbers receiving the same colour must be x+y and xy. The files Green22Formal, Green22Two and Green22Three give thresholds 9 and 54 for one and two colours and a lower bound of 774 for three colours. They do not determine the growth of N₀(r).",
+      "bytes": 32072,
+      "id": "Green22Two",
+      "lean_path": "pure-math/proof/Green22Two.lean",
       "prior_formal_proofs": [],
+      "scope_note": "For x, y ≥ 3 the numbers receiving the same colour must be x+y and xy. The files Green22Formal, Green22Two and Green22Three give thresholds 9 and 54 for one and two colours and a lower bound of 774 for three colours. They do not determine the growth of N₀(r).",
       "source_sha256": "c5367969858bfa69ffeca94ef641c4e5959553a5771cf6275b411bae67c3b88a",
-      "bytes": 32072
+      "target_problem_url": "https://github.com/google-deepmind/formal-conjectures/blob/d3dbc6f0a6e87ee69238d653b045db30ca5a6c63/FormalConjectures/GreensOpenProblems/22.lean"
     },
     {
-      "id": "OpenAiQuarticQueryCore",
-      "lean_path": "pure-math/proof/OpenAiQuarticQueryCore.lean",
       "anchor_line": 1920,
       "anchor_symbol": "search_randomized_query_lower_bound",
-      "target_problem_url": "https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/CONTENTS.md#L7093-L7102",
-      "scope_note": "For a uniform mixture of k > 0 decision trees of depth at most L with success at least 2/3 on each allowed input, the search theorem gives n ≤ 3L. The motivating topic is Family 284. The file proves discrete lemmas and makes no separation claim.",
+      "bytes": 103932,
+      "id": "OpenAiQuarticQueryCore",
+      "lean_path": "pure-math/proof/OpenAiQuarticQueryCore.lean",
       "prior_formal_proofs": [],
+      "scope_note": "For a uniform mixture of k > 0 decision trees of depth at most L with success at least 2/3 on each allowed input, the search theorem gives n ≤ 3L. The motivating topic is Family 284. The file proves discrete lemmas and makes no separation claim.",
       "source_sha256": "22a327b3591543705aa859fb71ec906172bd39051766a645a1fbdbaa75b91a2e",
-      "bytes": 103932
+      "target_problem_url": "https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/CONTENTS.md#L7093-L7102"
     },
     {
-      "id": "Knuth",
-      "lean_path": "pure-math/proof/Knuth.lean",
       "anchor_line": 6016,
       "anchor_symbol": "directed_torus_three_hamiltonian_cycles_iff",
-      "target_problem_url": "https://github.com/google-deepmind/formal-conjectures/tree/d3dbc6f0a6e87ee69238d653b045db30ca5a6c63/FormalConjectures/Paper",
-      "scope_note": "The directed three-dimensional torus admits a decomposition into three Hamiltonian cycles exactly for m ≥ 3 among m ≥ 2. Earlier formal proofs cover all cases. This file uses its own definitions. No equivalence to the external statements is proved.",
+      "bytes": 388916,
+      "id": "Knuth",
+      "lean_path": "pure-math/proof/Knuth.lean",
       "prior_formal_proofs": [
         "https://api.github.com/repositories/1173344620",
         "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-29-000139&version=1",
         "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-18-000154&version=1"
       ],
+      "scope_note": "The directed three-dimensional torus admits a decomposition into three Hamiltonian cycles exactly for m ≥ 3 among m ≥ 2. Earlier formal proofs cover all cases. This file uses its own definitions. No equivalence to the external statements is proved.",
       "source_sha256": "32cf1162553d4ae69c912a2239671c03fd0fe396e8abb6b417efdfeb7c21d311",
-      "bytes": 388916
+      "target_problem_url": "https://github.com/google-deepmind/formal-conjectures/tree/d3dbc6f0a6e87ee69238d653b045db30ca5a6c63/FormalConjectures/Paper"
     },
     {
-      "id": "E1033",
-      "lean_path": "pure-math/proof/E1033.lean",
       "anchor_line": 36,
       "anchor_symbol": "erdos_1033_three_halves",
-      "target_problem_url": "https://github.com/google-deepmind/formal-conjectures/blob/d3dbc6f0a6e87ee69238d653b045db30ca5a6c63/FormalConjectures/ErdosProblems/1033.lean#L69-L74",
-      "scope_note": "A 23-vertex counterexample in local graph definitions. The linked formal proof of the three_halves variant uses a different graph on 61 vertices.",
+      "bytes": 1926,
+      "id": "E1033",
+      "lean_path": "pure-math/proof/E1033.lean",
       "prior_formal_proofs": [
         "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-28-000069&version=1"
       ],
+      "scope_note": "A 23-vertex counterexample in local graph definitions. The linked formal proof of the three_halves variant uses a different graph on 61 vertices.",
       "source_sha256": "f9b862ff36dd13713f5b1804efa6a3354119135994f906f84717b78789d1ec8f",
-      "bytes": 1926
+      "target_problem_url": "https://github.com/google-deepmind/formal-conjectures/blob/d3dbc6f0a6e87ee69238d653b045db30ca5a6c63/FormalConjectures/ErdosProblems/1033.lean#L69-L74"
     },
     {
-      "id": "Law9435",
-      "lean_path": "pure-math/proof/Law9435.lean",
       "anchor_line": 516,
       "anchor_symbol": "minimal_model_7",
-      "target_problem_url": "https://github.com/teorth/equational_theories/raw/c680a76783d26778c910823416cc40a48df7518d/data/eq_size5.txt",
-      "scope_note": "The equation at line 9435 of the linked list has a model of order 7 and no model of orders 2 through 6. This is the least nontrivial finite order. Compare the parenthesized equation when using other enumerations.",
+      "bytes": 59075,
+      "id": "Law9435",
+      "lean_path": "pure-math/proof/Law9435.lean",
       "prior_formal_proofs": [],
+      "scope_note": "The equation at line 9435 of the linked list has a model of order 7 and no model of orders 2 through 6. This is the least nontrivial finite order. Compare the parenthesized equation when using other enumerations.",
       "source_sha256": "589f5404a4df782a1a6232ec7f4dda8a3ea6d11c73869695175378b8ed4dd5a5",
-      "bytes": 59075
+      "target_problem_url": "https://github.com/teorth/equational_theories/raw/c680a76783d26778c910823416cc40a48df7518d/data/eq_size5.txt"
     }
   ],
+  "lean": "4.36.0",
+  "repository": "https://github.com/copull-ai/proofs",
+  "schema": "copull-catalogue/3",
   "selected": [
     {
-      "id": "lab-m01",
       "folder": "selected/@01-lab-m01",
-      "title": "Erdős #231 · Abelian squares",
+      "id": "lab-m01",
       "sources": [
         {
           "filename": "proof/R70.lean",
-          "source_sha256": "018f7f05b293f117b21cf85f91276e4510f9e8e7a709420ce095b67d0c694925"
+          "source_sha256": "abb51ff895e9fa2c3de58a4f7fc2e8964bd5829cdf71da404db1c58ce2d29f3a"
         }
-      ]
+      ],
+      "title": "Erdős #231 · Abelian squares"
     },
     {
-      "id": "lab-m02",
       "folder": "selected/@02-lab-m02",
-      "title": "Erdős #493 · Product minus sum",
+      "id": "lab-m02",
       "sources": [
         {
           "filename": "proof/R71.lean",
           "source_sha256": "a0104fb5411c49d18d61f6d7d2fb992d41178b9c358cab7fe323ee68864a45ca"
         }
-      ]
+      ],
+      "title": "Erdős #493 · Product minus sum"
     },
     {
-      "id": "lab-m03",
       "folder": "selected/@03-lab-m03",
-      "title": "Erdős #619 · Triangle-free extensions of diameter at most two",
+      "id": "lab-m03",
       "sources": [
         {
           "filename": "proof/B53.lean",
@@ -1571,23 +1888,23 @@
           "filename": "proof/B54.lean",
           "source_sha256": "f1290dbd62bb9ec2eda6b397b549865462dc43f1cb81ebc601fa15b01e3a716d"
         }
-      ]
+      ],
+      "title": "Erdős #619 · Triangle-free extensions of diameter at most two"
     },
     {
-      "id": "lab-m04",
       "folder": "selected/@04-lab-m04",
-      "title": "Erdős #645 · Sparse progressions",
+      "id": "lab-m04",
       "sources": [
         {
           "filename": "proof/B51.lean",
-          "source_sha256": "2d18a262d9982c71279233fb5a9ce367aca543c907f5f6038559526c4125d89e"
+          "source_sha256": "e3b374d2e1d7a8a706feb2a7d2ef8409789255ebd1e2607f504795cee853dea7"
         }
-      ]
+      ],
+      "title": "Erdős #645 · Sparse progressions"
     },
     {
-      "id": "lab-m05",
       "folder": "selected/@05-lab-m05",
-      "title": "Erdős #674 · Solutions to xˣ yʸ = zᶻ",
+      "id": "lab-m05",
       "sources": [
         {
           "filename": "proof/C68.lean",
@@ -1597,34 +1914,34 @@
           "filename": "proof/C69.lean",
           "source_sha256": "cc437bf83707f97565514e11653b9a182c280edab7d615036018bd9ed7c572c5"
         }
-      ]
+      ],
+      "title": "Erdős #674 · Solutions to xˣ yʸ = zᶻ"
     },
     {
-      "id": "lab-m06",
       "folder": "selected/@06-lab-m06",
-      "title": "Erdős #794 · A nine-vertex hypergraph counterexample",
+      "id": "lab-m06",
       "sources": [
         {
           "filename": "proof/B56.lean",
           "source_sha256": "1b5bdb68a18d71d337f18ef4f2f9345e7e3ec04bded27f6e74a242ffe68127fb"
         }
-      ]
+      ],
+      "title": "Erdős #794 · A nine-vertex hypergraph counterexample"
     },
     {
-      "id": "lab-m07",
       "folder": "selected/@07-lab-m07",
-      "title": "Erdős #878 (iii) · A counterexample at 210",
+      "id": "lab-m07",
       "sources": [
         {
           "filename": "proof/B57.lean",
           "source_sha256": "3e4ffa0800635d8fb103715baca8f725ddc931ff8c3ca60694525ea4743e0c87"
         }
-      ]
+      ],
+      "title": "Erdős #878 (iii) · A counterexample at 210"
     },
     {
-      "id": "lab-m08",
       "folder": "selected/@08-lab-m08",
-      "title": "Erdős #939 · Explicit sums for r = 7 and 8",
+      "id": "lab-m08",
       "sources": [
         {
           "filename": "proof/B58.lean",
@@ -1634,155 +1951,155 @@
           "filename": "proof/B59.lean",
           "source_sha256": "28e4161c66ec550ef3ec287de9ecdd5e712fb2a2b5ae74b27abe6643e32199af"
         }
-      ]
+      ],
+      "title": "Erdős #939 · Explicit sums for r = 7 and 8"
     },
     {
-      "id": "lab-m09",
       "folder": "selected/@09-lab-m09",
-      "title": "Erdős #441 · A counterexample for LCM families",
+      "id": "lab-m09",
       "sources": [
         {
           "filename": "proof/C66.lean",
           "source_sha256": "71243d95c48236ad4bfe3eee4e921c41bbd8e424d67f7c69ffbb438e7fb2f96d"
         }
-      ]
+      ],
+      "title": "Erdős #441 · A counterexample for LCM families"
     },
     {
-      "id": "lab-m10",
       "folder": "selected/@10-lab-m10",
-      "title": "Erdős #150 · Minimal vertex cuts of a pentagon",
+      "id": "lab-m10",
       "sources": [
         {
           "filename": "proof/B55.lean",
           "source_sha256": "63f9a277eb9735895d4274970abf3a55565f2eea2cf2b13f298272de3ed6c2d2"
         }
-      ]
+      ],
+      "title": "Erdős #150 · Minimal vertex cuts of a pentagon"
     },
     {
-      "id": "lab-m11",
       "folder": "selected/@11-lab-m11",
-      "title": "Equational Theories · #677 ⇏ #255",
+      "id": "lab-m11",
       "sources": [
         {
           "filename": "proof/B52.lean",
-          "source_sha256": "5e2ea6e1718cd5900b8c02bdcab6b720c3dbf4b777e772de34edf3f5c07634c4"
+          "source_sha256": "1c27802e47eb62584e93e4c224d9c1e3e34fcfe359ba9a4693c1882f0be1974a"
         }
-      ]
+      ],
+      "title": "Equational Theories · #677 ⇏ #255"
     },
     {
-      "id": "lab-m12",
       "folder": "selected/@12-lab-m12",
-      "title": "Phase labels and a finite readout bound",
+      "id": "lab-m12",
       "sources": [
         {
           "filename": "proof/S57.lean",
-          "source_sha256": "6b9805ba91e8c08b488b0ffbe9b9de6a3aabd588da3277644c62360743bde9f1"
+          "source_sha256": "ab7a57c972b31574bc93c7055a0dfbcc93150e7e077ca19c9549d9772ee9bd12"
         }
-      ]
+      ],
+      "title": "Phase labels and a finite readout bound"
     },
     {
-      "id": "lab-m13",
       "folder": "selected/@13-lab-m13",
-      "title": "Prime powers and a 16-bit quotient test",
+      "id": "lab-m13",
       "sources": [
         {
           "filename": "proof/S56.lean",
-          "source_sha256": "dec0dd6c25611b9fc95d658299381435a2e210b9170937b525106cc89977c296"
+          "source_sha256": "f381a3bacd1b99f7d117d7389e27924919fc3d271cf69729c4ba53d40a3c7dc6"
         }
-      ]
+      ],
+      "title": "Prime powers and a 16-bit quotient test"
     },
     {
-      "id": "lab-m14",
       "folder": "selected/@14-lab-m14",
-      "title": "Ben Green #14 · W(3,6) = 32",
+      "id": "lab-m14",
       "sources": [
         {
           "filename": "proof/B51.lean",
-          "source_sha256": "2d18a262d9982c71279233fb5a9ce367aca543c907f5f6038559526c4125d89e"
+          "source_sha256": "e3b374d2e1d7a8a706feb2a7d2ef8409789255ebd1e2607f504795cee853dea7"
         }
-      ]
+      ],
+      "title": "Ben Green #14 · W(3,6) = 32"
     },
     {
-      "id": "lab-m15",
       "folder": "selected/@15-lab-m15",
-      "title": "MathOverflow #75792 · ‖3ⁿ‖ = 3n for n ≥ 1",
+      "id": "lab-m15",
       "sources": [
         {
           "filename": "proof/R72.lean",
           "source_sha256": "5f617c833f7e6dfff10e6f3cfeb548577796e7c1118d8dd853d46fc713dfc59c"
         }
-      ]
+      ],
+      "title": "MathOverflow #75792 · ‖3ⁿ‖ = 3n for n ≥ 1"
     },
     {
-      "id": "lab-m16",
       "folder": "selected/@16-lab-m16",
-      "title": "Saving the high bit when doubling a word",
+      "id": "lab-m16",
       "sources": [
         {
           "filename": "proof/S58.lean",
           "source_sha256": "70da45ef8333b69d6f1ca9ef4462461ee404fb6f3e5fd55735ca30776555d924"
         }
-      ]
+      ],
+      "title": "Saving the high bit when doubling a word"
     },
     {
-      "id": "lab-m17",
       "folder": "selected/@17-lab-m17",
-      "title": "Lonely runner · A finite test for four speeds and a runner at rest",
+      "id": "lab-m17",
       "sources": [
         {
           "filename": "proof/S58.lean",
           "source_sha256": "70da45ef8333b69d6f1ca9ef4462461ee404fb6f3e5fd55735ca30776555d924"
         }
-      ]
+      ],
+      "title": "Lonely runner · A finite test for four speeds and a runner at rest"
     },
     {
-      "id": "lab-m18",
       "folder": "selected/@18-lab-m18",
-      "title": "Positive radius and contact codes",
+      "id": "lab-m18",
       "sources": [
         {
           "filename": "proof/S59.lean",
-          "source_sha256": "ac69234e1734e4eaa8a2352bf93edefc37212dcd8eb76344ab66a27afe199cf5"
+          "source_sha256": "cb6657aad6e0741260600c8b8352b7ed271d1dbcf977c1c3513b70008df2be4d"
         }
-      ]
+      ],
+      "title": "Positive radius and contact codes"
     },
     {
-      "id": "lab-m19",
       "folder": "selected/@19-lab-m19",
-      "title": "The independence number of the strong square of C₇",
+      "id": "lab-m19",
       "sources": [
         {
           "filename": "proof/S60.lean",
-          "source_sha256": "056070bf39e643e80f0339f7252adab4cade5e726301a7916fd25a315e0e92b9"
+          "source_sha256": "01724dd816f710431acd5729c5ce732050ec2c72d978b643523c8c33882d3f03"
         }
-      ]
+      ],
+      "title": "The independence number of the strong square of C₇"
     },
     {
-      "id": "lab-m20",
       "folder": "selected/@20-lab-m20",
-      "title": "Feigenbaum renormalization and spectral bounds",
+      "id": "lab-m20",
       "sources": [
         {
           "filename": "proof/R65.lean",
           "source_sha256": "934a29f65165be9929dca8baa73fb6f030cf157ca355f9b8f8f9f1ff908b35aa"
         }
-      ]
+      ],
+      "title": "Feigenbaum renormalization and spectral bounds"
     },
     {
-      "id": "lab-m21",
       "folder": "selected/@21-lab-m21",
-      "title": "Euler steps preserving a Lorenz energy ellipsoid",
+      "id": "lab-m21",
       "sources": [
         {
           "filename": "proof/L20.lean",
           "source_sha256": "dfa1519243d73ae06ce5135302f93a464a87cf7859ed66c3a9eb2737bd2e46c3"
         }
-      ]
+      ],
+      "title": "Euler steps preserving a Lorenz energy ellipsoid"
     },
     {
-      "id": "lab-m22",
       "folder": "selected/@22-lab-m22",
-      "title": "Five-state branching programs and parity over the field of three elements",
+      "id": "lab-m22",
       "sources": [
         {
           "filename": "proof/S61.lean",
@@ -1790,25 +2107,25 @@
         },
         {
           "filename": "proof/S62.lean",
-          "source_sha256": "e6716e893d19c27f610cdee3b32b1f928456f1942ad5f61b7ba63a77c09e351a"
+          "source_sha256": "082bb382f1bc939e88f71ea0341e77eca6ad83cc00fc56c45179450f83ebf4ce"
         }
-      ]
+      ],
+      "title": "Five-state branching programs and parity over the field of three elements"
     },
     {
-      "id": "lab-m23",
       "folder": "selected/@23-lab-m23",
-      "title": "Fermat’s two-square theorem for primes congruent to 1 modulo 4",
+      "id": "lab-m23",
       "sources": [
         {
           "filename": "proof/C62.lean",
           "source_sha256": "f9d4faae1269738a14148d8bb9d51322cb9b77a3ff7136e804c0759bc9cbf676"
         }
-      ]
+      ],
+      "title": "Fermat’s two-square theorem for primes congruent to 1 modulo 4"
     },
     {
-      "id": "lab-m24",
       "folder": "selected/@24-lab-m24",
-      "title": "Sylvester · Frobenius coin problem",
+      "id": "lab-m24",
       "sources": [
         {
           "filename": "proof/B49.lean",
@@ -1818,77 +2135,80 @@
           "filename": "proof/B50.lean",
           "source_sha256": "8d661193e5d9522e68c279b78743cca08624d88de83d84f9159bee5b69f67a4d"
         }
-      ]
+      ],
+      "title": "Sylvester · Frobenius coin problem"
     },
     {
-      "id": "lab-m25",
       "folder": "selected/@25-lab-m25",
-      "title": "Erdős–Szekeres · Monotone subsequences",
+      "id": "lab-m25",
       "sources": [
         {
           "filename": "proof/C65.lean",
-          "source_sha256": "61fda73ce2a6fd9be8776fc12855d85400416f2f2cedf731abbbf3078f0ca436"
+          "source_sha256": "3e0a31189c9125dee43cda10721a797ea68564728bb6c2f6416fc6cd23b531b4"
         }
-      ]
+      ],
+      "title": "Erdős–Szekeres · Monotone subsequences"
     },
     {
-      "id": "lab-m26",
       "folder": "selected/@26-lab-m26",
-      "title": "Wilson · Primality",
+      "id": "lab-m26",
       "sources": [
         {
           "filename": "proof/C59.lean",
-          "source_sha256": "7256e8a21f20d0a20618b609f09517b85b2e684428d55e917b4fc4ee77f65c6b"
+          "source_sha256": "5e4147cd977de1ea741277d37577e05192f1f127e448ca3a328e090dc299884a"
         },
         {
           "filename": "proof/C60.lean",
           "source_sha256": "47074dd75205df53b4d99c60d2d2684627969608161df3732d345cdde71acff2"
         }
-      ]
+      ],
+      "title": "Wilson · Primality"
     },
     {
-      "id": "lab-m27",
       "folder": "selected/@27-lab-m27",
-      "title": "Pell · Brahmagupta",
+      "id": "lab-m27",
       "sources": [
         {
           "filename": "proof/C58.lean",
-          "source_sha256": "fbb6548f0b6c55585908409be62b392f64f47604db719ec4124cfa55227c77ea"
+          "source_sha256": "c8d614f3dc969767f88b3a5ab58f1ab9691d84b0e74316844e5425413ac798f4"
         }
-      ]
+      ],
+      "title": "Pell · Brahmagupta"
     },
     {
-      "id": "lab-m28",
       "folder": "selected/@28-lab-m28",
-      "title": "IMO 1988 · P6",
+      "id": "lab-m28",
       "sources": [
         {
           "filename": "proof/C61.lean",
-          "source_sha256": "9cd33a43df06dd8c993e1d31b6e6a72debc4a7c77e5a3fcdf89eb5caf5aaa21f"
+          "source_sha256": "248acf9d21f101e5585765a977c485236dc7b47e34d591a898357701071d0ee9"
         }
-      ]
+      ],
+      "title": "IMO 1988 · P6"
     },
     {
-      "id": "lab-m29",
       "folder": "selected/@29-lab-m29",
-      "title": "IMO 1977 · P6",
+      "id": "lab-m29",
       "sources": [
         {
           "filename": "proof/C63.lean",
           "source_sha256": "9cd17d611eb536f9b8ee1dc16a8a2ce94f7235e2c7ec4e6c057561092122be8b"
         }
-      ]
+      ],
+      "title": "IMO 1977 · P6"
     },
     {
-      "id": "lab-m30",
       "folder": "selected/@30-lab-m30",
-      "title": "IMO 2001 · P6",
+      "id": "lab-m30",
       "sources": [
         {
           "filename": "proof/C64.lean",
           "source_sha256": "c44aa6f776db22b103fe0bee4d7ed275390184970afe8a8561034a137b274bf8"
         }
-      ]
+      ],
+      "title": "IMO 2001 · P6"
     }
-  ]
+  ],
+  "version": "0.38",
+  "website": "https://copull.ai"
 }

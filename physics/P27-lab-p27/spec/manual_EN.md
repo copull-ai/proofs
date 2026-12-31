@@ -24,11 +24,11 @@ Probabilities alone do not recover phase. Continuous-time phase accuracy is outs
 
 Arguments and results are unsigned. The number gives the width in bits. Parentheses give argument order.
 
-radiusWord → trism_dimer_radius(d u8, a u8, b u8) → u32
+radiusWord → copull_dimer_radius(d u8, a u8, b u8) → u32
 
-squareWord → trism_dimer_square(a u8, x u8) → u32
+squareWord → copull_dimer_square(a u8, x u8) → u32
 
-transferWord → trism_dimer_transfer(d u8, b u8, x u8) → u32
+transferWord → copull_dimer_transfer(d u8, b u8, x u8) → u32
 
 ## What was checked
 

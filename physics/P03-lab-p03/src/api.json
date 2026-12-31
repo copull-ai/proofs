@@ -1,6 +1,6 @@
 {
   "pickWord": {
-    "entry": "trism_hodge_pick",
+    "entry": "copull_hodge_pick",
     "examples": [
       [
         0,
@@ -176,7 +176,7 @@
     "result": 8
   },
   "pressureWord": {
-    "entry": "trism_hodge_pressure",
+    "entry": "copull_hodge_pressure",
     "examples": [
       [
         0,
@@ -318,7 +318,7 @@
     "result": 32
   },
   "projectWord": {
-    "entry": "trism_hodge_project",
+    "entry": "copull_hodge_project",
     "examples": [
       [
         0,

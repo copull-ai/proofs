@@ -7,9 +7,9 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-uint16_t trism_verlet_kick(uint8_t t, uint8_t x);
-uint32_t trism_verlet_scale(uint8_t s, uint8_t x);
-uint8_t trism_verlet_stable(uint8_t s, uint8_t t);
+uint16_t copull_verlet_kick(uint8_t t, uint8_t x);
+uint32_t copull_verlet_scale(uint8_t s, uint8_t x);
+uint8_t copull_verlet_stable(uint8_t s, uint8_t t);
 #ifdef __cplusplus
 }
 #endif

@@ -1,6 +1,6 @@
 {
   "radiusWord": {
-    "entry": "trism_dimer_radius",
+    "entry": "copull_dimer_radius",
     "examples": [
       [
         0,
@@ -176,7 +176,7 @@
     "result": 32
   },
   "squareWord": {
-    "entry": "trism_dimer_square",
+    "entry": "copull_dimer_square",
     "examples": [
       [
         0,
@@ -318,7 +318,7 @@
     "result": 32
   },
   "transferWord": {
-    "entry": "trism_dimer_transfer",
+    "entry": "copull_dimer_transfer",
     "examples": [
       [
         0,

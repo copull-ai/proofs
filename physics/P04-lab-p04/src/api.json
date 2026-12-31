@@ -1,6 +1,6 @@
 {
   "growthWord": {
-    "entry": "trism_vortex_growth",
+    "entry": "copull_vortex_growth",
     "examples": [
       [
         0,
@@ -176,7 +176,7 @@
     "result": 32
   },
   "maximumWord": {
-    "entry": "trism_vortex_maximum",
+    "entry": "copull_vortex_maximum",
     "examples": [
       [
         0,
@@ -318,7 +318,7 @@
     "result": 8
   },
   "observeWord": {
-    "entry": "trism_vortex_observe",
+    "entry": "copull_vortex_observe",
     "examples": [
       [
         0,
@@ -494,7 +494,7 @@
     "result": 16
   },
   "safeWord": {
-    "entry": "trism_vortex_safe",
+    "entry": "copull_vortex_safe",
     "examples": [
       [
         0,

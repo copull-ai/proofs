@@ -24,9 +24,9 @@ POSIX 環境で ISO C99 コンパイラを用意し（Python 不要）、展開�
 
 各入力と出力は符号なし整数。数値はビット幅。括弧内は引数の順序。
 
-capWord → trism_modal_cap(amplitude u8, cap u8) → u8
+capWord → copull_modal_cap(amplitude u8, cap u8) → u8
 
-measureWord → trism_modal_measure(weight u8, low u8, high u8) → u32
+measureWord → copull_modal_measure(weight u8, low u8, high u8) → u32
 
 ## 数値の根拠
 

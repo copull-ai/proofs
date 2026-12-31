@@ -1,14 +1,14 @@
 set_option genInjectivity false
 set_option autoImplicit false
-
--- [trism-project] module Core.Word
-
+-- SPDX-License-Identifier: MIT
+-- SPDX-FileCopyrightText: 2026 Natsuki Yamaguchi <https://copull.ai>
+-- SPDX-FileComment: https://github.com/copull-ai/proofs
 /-!
 # Core.Word — L0 Root Module (Zero Imports, Zero Axioms)
 
-Unifies the `TrismCore`, `WordRecoveryBasis`, and `LeanWebPosetCore` Nat and
-unboxed machine-word (`UInt8` / `UInt32` / `UInt64`) arithmetic bases into a
-single zero-axiom root module.
+This module combines natural number arithmetic and
+unboxed machine-word (`UInt8` / `UInt32` / `UInt64`) arithmetic in a
+single arithmetic library.
 -/
 
 namespace Core.Word
@@ -128,7 +128,7 @@ theorem sub_eq_zero_of_le_w {a b : Nat} (h : a ≤ b) : a - b = 0 := by
 
 end Core.Word
 
--- [trism-project] module Core.Algebra
+-- Module Core.Algebra
 
 /-!
 # Core.Algebra — L0 Polymorphic Algebra & Quotient-Free Signed Pair `Rep`
@@ -326,7 +326,7 @@ theorem repLeft_distrib (x y z : Rep) :
 
 end Core.Algebra
 
--- [trism-project] module Core.IntervalWord
+-- Module Core.IntervalWord
 
 /-!
 # Core.IntervalWord — L0 Continuum Bounds from Grid Evaluations and Word-Level Lifts
@@ -370,7 +370,7 @@ theorem mul_le_mul_left {α : Type} (O : OrderedRing α) {a b c : α}
 
 end Core.IntervalWord
 
--- [trism-project] module Core.Poly
+-- Module Core.Poly
 
 /-!
 # Core.Poly — L0 coefficient lists, exact products and packed certificates
@@ -403,7 +403,7 @@ theorem div_one_w (n : Nat) : n / 1 = n :=
 
 end Core.Poly
 
--- [trism-project] module Core.StepConv
+-- Module Core.StepConv
 
 /-!
 # Core.StepConv — L0 autoconvolution of a signed step function, at every shift
@@ -510,7 +510,7 @@ theorem cast_le {α : Type} (O : OrderedRing α) (h01 : O.le O.zero O.one) {a b 
 
 end Core.StepConv
 
--- [trism-project] module Core.ChebBound
+-- Module Core.ChebBound
 
 /-!
 # Core.ChebBound — L0 Chebyshev envelope: a polynomial is bounded below by its coefficients
@@ -800,7 +800,7 @@ theorem leading_nonneg {α : Type} (O : OrderedRing α) (h01 : O.le O.zero O.one
 
 end Core.ChebBound
 
--- [trism-project] module Core.AcorrCert
+-- Module Core.AcorrCert
 
 /-!
 # Core.AcorrCert — L0 autocorrelation certificates of a spike plus a piecewise polynomial
@@ -1308,7 +1308,7 @@ theorem matched_nonneg {α : Type} (O : OrderedRing α) (h01 : O.le O.zero O.one
 
 end Core.AcorrCert
 
--- [trism-project] module Core.RingNF
+-- Module Core.RingNF
 
 /-!
 # Core.RingNF — L0 identities of commutative (semi)rings by evaluation of normal forms
@@ -1720,7 +1720,7 @@ theorem ring_eq {α : Type} (R : CRing α) (env : List α) (x y : E)
 
 end Core.RingNF
 
--- [trism-project] module Core.IntRing
+-- Module Core.IntRing
 
 /-!
 # Core.IntRing — L0 the integers as a commutative ring, their absolute values and their images
@@ -2094,7 +2094,7 @@ theorem cast_isub {α : Type} (O : OrderedRing α) (a b : Int) :
 
 end Core.IntRing
 
--- [trism-project] module Core.PolyK
+-- Module Core.PolyK
 
 /-!
 # Core.PolyK — L0 polynomials as coefficient lists over a commutative ring or an ordered field
@@ -2563,7 +2563,7 @@ theorem eval_antiK_zero {α : Type} (F : OField α) (p : List α) :
 
 end Core.PolyK
 
--- [trism-project] module Core.Quad
+-- Module Core.Quad
 
 /-!
 # Core.Quad — L0 the fundamental theorem of calculus for polynomials, without limits
@@ -3073,7 +3073,7 @@ def ruleOf {α : Type} (F : OField α) (D N W : Nat) (xs ws : List Nat) (hN : 0 
 
 end Core.Quad
 
--- [trism-project] module Core.Piecewise
+-- Module Core.Piecewise
 
 /-!
 # Core.Piecewise — L0 piecewise polynomial functions, their products and their formal integrals
@@ -3898,7 +3898,7 @@ theorem integ_reflect {α : Type} (F : OField α) (D : Nat) (Q : Rule F D) (n1 n
 
 end Core.Piecewise
 
--- [trism-project] module Core.Kernel
+-- Module Core.Kernel
 
 /-!
 # Core.Kernel — L0 the overlap integral of two polynomials as a polynomial
@@ -4459,7 +4459,7 @@ theorem len_kerK {α : Type} (F : OField α) (P Qp : List α) :
 
 end Core.Kernel
 
--- [trism-project] module Core.Long
+-- Module Core.Long
 
 /-!
 # Core.Long — the packed certificate for very long lists
@@ -4517,7 +4517,7 @@ theorem low_eq (n k : Nat) : n - (n >>> k) <<< k = n % 2 ^ k := by
 
 end Core.Long
 
--- [trism-project] module Core.Kron
+-- Module Core.Kron
 
 /-!
 # Core.Kron — L0 a list of small integers and its value at a power of two are the same thing
@@ -5256,7 +5256,7 @@ theorem chebH_eq (wd : Nat) (hw : 2 ^ (wd - 1) + 2 ^ (wd - 1) = 2 ^ wd) (w s2 : 
 
 end Core.Kron
 
--- [trism-project] module Core.AcorrList
+-- Module Core.AcorrList
 
 /-!
 # Core.AcorrList — L0 the certificate program on lists, and the digit program agrees with it
@@ -6067,7 +6067,7 @@ theorem kron_bridge (w : Witness) (h : chkC w = true) : certsOf w = certsOfList 
 
 end Core.AcorrList
 
--- [trism-project] module Core.ChebSem
+-- Module Core.ChebSem
 
 /-!
 # Core.ChebSem — L0 what a Chebyshev certificate says about its polynomial
@@ -6523,7 +6523,7 @@ theorem cert_right {α : Type} (F : OField α) (w : Int) (r : List Int)
 
 end Core.ChebSem
 
--- [trism-project] module Core.JumpCalc
+-- Module Core.JumpCalc
 
 /-!
 # Core.JumpCalc — L0 monotonicity and convexity of functions given by their jumps
@@ -7089,7 +7089,7 @@ theorem corr_reflect {α : Type} (F : OField α) (D : Nat) (Q : Rule F D) (P Qp 
 
 end Core.JumpCalc
 
--- [trism-project] module Core.PairCalc
+-- Module Core.PairCalc
 
 /-!
 # Core.PairCalc — L0 correlations of functions of jumps as functions of jumps
@@ -7712,7 +7712,7 @@ theorem far_ok {α : Type} (F : OField α) (N t : α) (n : Nat) (hN : Lt F F.zer
 
 end Core.PairCalc
 
--- [trism-project] module Core.AcorrSem
+-- Module Core.AcorrSem
 
 /-!
 # Core.AcorrSem — L0 the density of a witness: its jumps, its pieces and its mass
@@ -8281,7 +8281,7 @@ theorem mh_cast {α : Type} (F : OField α) (w : Witness)
 
 end Core.AcorrSem
 
--- [trism-project] module Core.AcorrInt
+-- Module Core.AcorrInt
 
 /-!
 # Core.AcorrInt — L0 the certificates of the intervals are statements about integrals
@@ -9269,7 +9269,7 @@ theorem phi_norm {α : Type} (F : OField α) (w : Witness)
 
 end Core.AcorrInt
 
--- [trism-project] module Core.Dilate
+-- Module Core.Dilate
 
 /-!
 # Core.Dilate — L0 dilations of functions of jumps, and functions of jumps as pieces
@@ -9580,7 +9580,7 @@ theorem bnd_dil {α : Type} (F : OField α) (ρ : α) (hρ : Lt F F.zero ρ) (lo
 
 end Core.Dilate
 
--- [trism-project] module Core.Mollify
+-- Module Core.Mollify
 
 /-!
 # Core.Mollify — L0 from a measure with a point mass to a continuous function
@@ -10545,7 +10545,7 @@ theorem mollified_reg {α : Type} (F : OField α) (D : Nat) (Q : Rule F D) (M : 
 
 end Core.Mollify
 
--- [trism-project] module Core.Complete
+-- Module Core.Complete
 
 /-!
 # Core.Complete — L0 from the tests of a witness to a continuous function
@@ -10884,7 +10884,7 @@ theorem complete_reg {α : Type} (F : OField α) (D : Nat) (Q : Rule F D) (w : W
 
 end Core.Complete
 
--- [trism-project] entry BarnardSteinerbergerComplete.lean
+-- Main file BarnardSteinerbergerComplete.lean
 
 /-!
 # BarnardSteinerbergerComplete — a continuous nonnegative function whose autocorrelation stays above a bound on all of `[0, 1]`
@@ -10904,8 +10904,8 @@ real numbers are such fields, they are not constructed here):
 
   where `c = boundNum / 10^79` and `ε = 10^(-80)`;
 * `bound_improves`: `(1 - ε)(c + ε) > c`, and `bound_exceeds_record`:
-  `c > 410378195722515456620959705443425185743805 / 10^42`. Hence `C > c`. (`wider_tent_falls_short`: a tent ten
-  times wider would not reach `c`.)
+  `c > 410378195722515456620959705443425185743805 / 10^42`. Hence `C > c`. See `wider_tent_falls_short` for the
+  lower estimate at ten times the width. That estimate falls below `c`.
 
 The function. `wit` is a measure `μ = a δ_0 + b(x) dx` on `[0, 1]`: a point mass at the origin
 and a density `b` that vanishes on `[0, t0)`, is a polynomial of degree at most 32 on each of
@@ -11983,8 +11983,8 @@ theorem regular {α : Type} (F : OField α) :
 /-- `(1 - ε)(c + ε) > c`: the bound of the theorem is larger than `boundNum / 10^79`. -/
 theorem bound_improves : boundNum * lowDen < lowNum * 10 ^ 79 := by decide +kernel
 
-/-- M2. The width of the tent is at the scale the measure allows: with `ε = 10^(-79)` in the
-    stretch factor the same measure would give less than `c`:
+/-- M2. At ten times the width, the same lower estimate falls below `c`.
+    The actual correlation may be larger. The comparison proved here is
     `(1 - 10^(-79))(c + 10^(-80)) < c`. -/
 theorem wider_tent_falls_short :
     (10 * boundNum + 1) * (10 ^ 79 - 1) * 10 ^ 79 < boundNum * (10 ^ 80 * 10 ^ 79) := by

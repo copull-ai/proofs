@@ -24,17 +24,17 @@ POSIX 環境で ISO C99 コンパイラを用意し（Python 不要）、展開�
 
 各入力と出力は符号なし整数。数値はビット幅。括弧内は引数の順序。
 
-crestWord → trism_lake_crest(b u8, c u8) → u8
+crestWord → copull_lake_crest(b u8, c u8) → u8
 
-depthWord → trism_lake_depth(h u8, b u8, c u8) → u8
+depthWord → copull_lake_depth(h u8, b u8, c u8) → u8
 
-fluxWord → trism_lake_flux(speed u8, depth u8) → u16
+fluxWord → copull_lake_flux(speed u8, depth u8) → u16
 
-forceWord → trism_lake_force(h u8, d u8, e u8) → u32
+forceWord → copull_lake_force(h u8, d u8, e u8) → u32
 
-levelWord → trism_lake_level(bottom u8, depth u8) → u16
+levelWord → copull_lake_level(bottom u8, depth u8) → u16
 
-sourceWord → trism_lake_source(h u8, d u8) → u16
+sourceWord → copull_lake_source(h u8, d u8) → u16
 
 ## 数値の根拠
 

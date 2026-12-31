@@ -24,11 +24,11 @@ POSIX 環境で ISO C99 コンパイラを用意し（Python 不要）、展開�
 
 各入力と出力は符号なし整数。数値はビット幅。括弧内は引数の順序。
 
-branchWord → trism_circuit_branch(a u8, b u8, i u8) → u32
+branchWord → copull_circuit_branch(a u8, b u8, i u8) → u32
 
-pointWord → trism_circuit_node(v u8, i u8) → u16
+pointWord → copull_circuit_node(v u8, i u8) → u16
 
-routeWord → trism_circuit_route(p u8, q u8, i u8) → u8
+routeWord → copull_circuit_route(p u8, q u8, i u8) → u8
 
 ## 数値の根拠
 

@@ -24,11 +24,11 @@ Die ganzzahlige Darstellung durch äußere Produkte ist eine Voraussetzung. Bei 
 
 Argumente und Ergebnisse sind vorzeichenlos. Die Zahl gibt die Bitbreite an. Die Klammer zeigt die Reihenfolge.
 
-armWord → trism_relax_arm(u u8, x u8) → u32
+armWord → copull_relax_arm(u u8, x u8) → u32
 
-decayWord → trism_relax_decay(u u8, v u8, x u8) → u32
+decayWord → copull_relax_decay(u u8, v u8, x u8) → u32
 
-scaleWord → trism_relax_scale(u u8, v u8, x u8) → u32
+scaleWord → copull_relax_scale(u u8, v u8, x u8) → u32
 
 ## Prüfumfang
 

@@ -1,8 +1,8 @@
 {
   "abi": {
-    "l_Transport_modeWord": "trism_transport_mode",
-    "l_Transport_orderWord": "trism_transport_monotone",
-    "l_Transport_sumWord": "trism_transport_sum"
+    "l_Transport_modeWord": "copull_transport_mode",
+    "l_Transport_orderWord": "copull_transport_monotone",
+    "l_Transport_sumWord": "copull_transport_sum"
   },
   "author_sha256": "2a2e598ba3b922ae59bc8e56696e80ceabf23dec1eaf68e63cab482e74e0bae7",
   "closure": 592,

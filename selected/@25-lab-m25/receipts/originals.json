@@ -30,7 +30,7 @@
       "slots": [
         25
       ],
-      "source": "61fda73ce2a6fd9be8776fc12855d85400416f2f2cedf731abbbf3078f0ca436",
+      "source": "3e0a31189c9125dee43cda10721a797ea68564728bb6c2f6416fc6cd23b531b4",
       "tag": "C65",
       "archived_source": "f1a96d5753f769702c65d3389e310f40da48172cf13a35badd5cbfae8fc3dc22"
     }
@@ -39,7 +39,7 @@
   "lean": "4.36.0",
   "number": 25,
   "readback": "a753f9c3ba65b2fe49733dfeabb215bc187315514f0db2ce01f7dc8f695ec117",
-  "schema": "trism-originals/1",
+  "schema": "copull-originals/1",
   "signal": {
     "line": 1328,
     "tag": "C65",

@@ -24,13 +24,13 @@ c=3、d=2、x=2、y=3 なら積はどちらも6で効率は2/5。同じ吸熱で
 
 各入力と出力は符号なし整数。数値はビット幅。括弧内は引数の順序。
 
-checkWord → trism_engine_bound(c u8, d u8, x u8, y u8) → u8
+checkWord → copull_engine_bound(c u8, d u8, x u8, y u8) → u8
 
-heatWord → trism_engine_input(x u8, y u8) → u16
+heatWord → copull_engine_input(x u8, y u8) → u16
 
-pairWord → trism_engine_product(a u8, b u8) → u16
+pairWord → copull_engine_product(a u8, b u8) → u16
 
-scaleWord → trism_engine_weight(a u8, b u8, t u8) → u32
+scaleWord → copull_engine_weight(a u8, b u8, t u8) → u32
 
 ## 数値の根拠
 

@@ -24,11 +24,11 @@ q=4、k=5 とし、初期の二列を (1,0,1,…) と (0,1,0,…) にします�
 
 各入力と出力は符号なし整数。数値はビット幅。括弧内は引数の順序。
 
-centerWord → trism_cfl_center(q u8, k u8, same u8, opposite u8) → u16
+centerWord → copull_cfl_center(q u8, k u8, same u8, opposite u8) → u16
 
-guardWord → trism_cfl_guard(active u8, q u8, k u8) → u8
+guardWord → copull_cfl_guard(active u8, q u8, k u8) → u8
 
-sumWord → trism_cfl_sum(center u16, k u8, upstream u8) → u32
+sumWord → copull_cfl_sum(center u16, k u8, upstream u8) → u32
 
 ## 数値の根拠
 

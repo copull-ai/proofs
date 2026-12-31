@@ -5,7 +5,7 @@
  * Portable ISO C99 checker for the Lean-generated kernel slices embedded in the
  * C99 programs in certificates/ and pure-math/c99/. Standard C library only.
  *
- * A slice starts at the definition of LEAN_EXPORT as static inline or at
+ * A slice starts at an empty or static inline definition of LEAN_EXPORT or at
  *   / * Lean 4.36.0 Unmodified Scalar Slice (lean -c verbatim function bodies) * /
  * (written here with spaces inside the comment delimiters) and ends at the next
  * line beginning with "#pragma GCC diagnostic pop". It consists of
@@ -185,11 +185,16 @@ static void report_line(const char *label, const char *what, size_t line_no, con
 }
 
 #define DIRECT_MARK "#define LEAN_EXPORT static inline"
+#define EXTERNAL_MARK "#define LEAN_EXPORT"
+
+static int direct_marker(const char *s) {
+    return !strcmp(s, DIRECT_MARK) || !strcmp(s, EXTERNAL_MARK);
+}
 
 /* Check one region cert[start, stop): `start` is the marker line, `stop` the pop line. */
 static void check_region(const char *label, const Lines *cert, size_t start, size_t stop,
                          const Lines *gens, size_t n_gens, Tally *t) {
-    const int direct = strcmp(cert->line[start], DIRECT_MARK) == 0;
+    const int direct = direct_marker(cert->line[start]);
     const char *prefix = direct ? GEN_PREFIX : LINK_PREFIX;
     size_t i = start + 1u;
     while (i < stop && !starts_with(cert->line[i], SLICE_PUSH)) ++i;
@@ -230,7 +235,7 @@ static void check_certifier(const char *label, const Lines *cert,
                             const Lines *gens, size_t n_gens, Tally *t) {
     size_t i = 0u;
     while (i < cert->count) {
-        if (strcmp(cert->line[i], SLICE_MARK) == 0 || strcmp(cert->line[i], DIRECT_MARK) == 0) {
+        if (strcmp(cert->line[i], SLICE_MARK) == 0 || direct_marker(cert->line[i])) {
             size_t before = t->functions;
             size_t j = i + 1u;
             while (j < cert->count && !starts_with(cert->line[j], SLICE_POP)) ++j;
@@ -298,9 +303,15 @@ static int self_test(void) {
     static const char OPEN[] =
         "COPULL_Q_l_f uint64_t l_f(uint64_t x){\n_start:\n{\nreturn x;\n}\n" SLICE_POP "\n";
     int ok = 1;
-    fputs("self-test: the four rejected cases print their diagnostics on stderr\n", stdout);
+    fputs("self-test: the five rejected cases print their diagnostics on stderr\n", stdout);
     ok = ok && self_test_join(HEAD, GOOD, GEN, 2u, 0u);
     ok = ok && self_test_case(DIRECT, GEN, 1u, 0u);
+    ok = ok && self_test_case(EXTERNAL_MARK "\n" SLICE_PUSH "\n"
+            GEN_PREFIX "uint64_t l_f(uint64_t x){\n_start:\n{\nreturn x;\n}\n}\n" SLICE_POP "\n",
+            GEN, 1u, 0u);
+    ok = ok && self_test_case(EXTERNAL_MARK "\n" SLICE_PUSH "\n"
+            GEN_PREFIX "uint64_t l_f(uint64_t x){\n_start:\n{\nreturn x + 1;\n}\n}\n" SLICE_POP "\n",
+            GEN, 1u, 1u);
     ok = ok && self_test_case(DIRECT_MARK "\n" SLICE_PUSH "\n" SLICE_POP "\n", GEN, 0u, 1u);
     ok = ok && self_test_join(HEAD, EDITED, GEN, 1u, 1u);
     ok = ok && self_test_join(HEAD, EXTRA, GEN, 1u, 1u);

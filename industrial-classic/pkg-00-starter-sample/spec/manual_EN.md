@@ -14,10 +14,10 @@ Use this function to move a digital setpoint toward a target in whole counts. Ca
 
 int main(void) {
     uint32_t x = 10;
-    x = trism_word(x, 13, 1, 0);  /* 11 */
-    x = trism_word(x, 13, 0, 1);  /* 11, rise blocked */
-    x = trism_word(x,  9, 0, 2);  /* 10 */
-    x = trism_word(x,  9, 0, 2);  /*  9 */
+    x = copull_word(x, 13, 1, 0);  /* 11 */
+    x = copull_word(x, 13, 0, 1);  /* 11, rise blocked */
+    x = copull_word(x,  9, 0, 2);  /* 10 */
+    x = copull_word(x,  9, 0, 2);  /*  9 */
     return x != 9u;
 }
 ```
@@ -39,11 +39,11 @@ Strict direction checks keep the selected result in range. The Rust wrapping ope
 
 | Form | Entry and integration |
 | --- | --- |
-| C99 | Include `src/c99/word.h` and link `src/c99/word.c`. Call `trism_word`. |
+| C99 | Include `src/c99/word.h` and link `src/c99/word.c`. Call `copull_word`. |
 | C++20 | Include `src/cpp20/ramp.hpp`. Call `ramp::step`. Optional `rampstep.cpp` uses four scalar uint32 Simulink inputs. Feed the output back through a Unit Delay. |
 | Rust | Build `src/rust/ramp.rs` as crate `ramp`. Call `ramp::step`. The library uses `no_std` and forbids unsafe code. |
 | PLC | Call `RampStep` from `src/plc/ramp.st` with four UDINT values. Store the result between scans. |
-| Verilog | Instantiate `trism_word` from `src/rtl/word.v`. Connect `a,b,c,d` in argument order and register `y` externally. |
+| Verilog | Instantiate `copull_word` from `src/rtl/word.v`. Connect `a,b,c,d` in argument order and register `y` externally. |
 | Wasm | Import `openRamp` from `src/wasm/ramp.mjs`. Call `const step = await openRamp(bytes)` with the supplied module bytes. The wrapper returns an unsigned number. |
 
 ## Run the checks

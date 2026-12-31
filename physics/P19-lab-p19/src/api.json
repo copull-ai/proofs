@@ -1,6 +1,6 @@
 {
   "blendWord": {
-    "entry": "trism_guide_blend",
+    "entry": "copull_guide_blend",
     "examples": [
       [
         0,
@@ -210,7 +210,7 @@
     "result": 32
   },
   "mixedWord": {
-    "entry": "trism_guide_mixed",
+    "entry": "copull_guide_mixed",
     "examples": [
       [
         0,
@@ -386,7 +386,7 @@
     "result": 32
   },
   "weightWord": {
-    "entry": "trism_guide_weight",
+    "entry": "copull_guide_weight",
     "examples": [
       [
         0,

@@ -1,8 +1,8 @@
 {
   "abi": {
-    "l_Thermal_cellWord": "trism_thermal_cell",
-    "l_Thermal_guardWord": "trism_thermal_bound",
-    "l_Thermal_massWord": "trism_thermal_weight"
+    "l_Thermal_cellWord": "copull_thermal_cell",
+    "l_Thermal_guardWord": "copull_thermal_bound",
+    "l_Thermal_massWord": "copull_thermal_weight"
   },
   "author_sha256": "ef5a1c6712b952cd049916f6f568d4a52daf8f83b48926a3fd36d2a1c2be9f4f",
   "closure": 554,

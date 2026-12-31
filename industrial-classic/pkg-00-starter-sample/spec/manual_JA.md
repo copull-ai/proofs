@@ -11,10 +11,10 @@ C・Rust のコンパイラ出力とモデルの意味論的等価性、実機�
 
 int main(void) {
     uint32_t x = 10;
-    x = trism_word(x, 13, 1, 0);  /* 11 */
-    x = trism_word(x, 13, 0, 1);  /* 11、上昇禁止 */
-    x = trism_word(x,  9, 0, 2);  /* 10 */
-    x = trism_word(x,  9, 0, 2);  /*  9 */
+    x = copull_word(x, 13, 1, 0);  /* 11 */
+    x = copull_word(x, 13, 0, 1);  /* 11、上昇禁止 */
+    x = copull_word(x,  9, 0, 2);  /* 10 */
+    x = copull_word(x,  9, 0, 2);  /*  9 */
     return x != 9u;
 }
 ```
@@ -36,11 +36,11 @@ int main(void) {
 
 | 形式 | 入口と接続 |
 | --- | --- |
-| C99 | `src/c99/word.h` を読み込み、`src/c99/word.c` をリンクして `trism_word` を呼びます。 |
+| C99 | `src/c99/word.h` を読み込み、`src/c99/word.c` をリンクして `copull_word` を呼びます。 |
 | C++20 | `src/cpp20/ramp.hpp` の `ramp::step` を呼びます。オプションの Simulink 用 `rampstep.cpp` は uint32 スカラー 4 入力です。出力は Unit Delay を介して戻します。 |
 | Rust | `src/rust/ramp.rs` をクレート `ramp` としてビルドし、`ramp::step` を呼びます。ライブラリは `no_std` で unsafe コードを禁止しています。 |
 | PLC | `src/plc/ramp.st` の `RampStep` に UDINT を 4 個渡し、次のスキャンまで結果を保存します。 |
-| Verilog | `src/rtl/word.v` の `trism_word` の `a,b,c,d` に引数順で接続し、外部レジスタに `y` を保存します。 |
+| Verilog | `src/rtl/word.v` の `copull_word` の `a,b,c,d` に引数順で接続し、外部レジスタに `y` を保存します。 |
 | Wasm | `src/wasm/ramp.mjs` から `openRamp` を読み込みます。添付モジュールのバイト列を `const step = await openRamp(bytes)` に渡すと、符号なしの結果を返す関数を得られます。 |
 
 ## 確認手順

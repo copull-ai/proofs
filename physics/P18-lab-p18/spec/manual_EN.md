@@ -24,11 +24,11 @@ The mechanical interpretation assumes zero torque, two equal principal moments, 
 
 Arguments and results are unsigned. The number gives the width in bits. Parentheses give argument order.
 
-axisWord → trism_top_axis(u u8, v u8, x u8) → u32
+axisWord → copull_top_axis(u u8, v u8, x u8) → u32
 
-couplingWord → trism_top_coupling(u u8, v u8, x u8) → u32
+couplingWord → copull_top_coupling(u u8, v u8, x u8) → u32
 
-diagonalWord → trism_top_diagonal(u u8, x u8) → u32
+diagonalWord → copull_top_diagonal(u u8, x u8) → u32
 
 ## What was checked
 

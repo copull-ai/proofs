@@ -24,11 +24,11 @@ Die Wahrscheinlichkeiten allein bestimmen die Phase nicht. Die Phasengenauigkeit
 
 Argumente und Ergebnisse sind vorzeichenlos. Die Zahl gibt die Bitbreite an. Die Klammer zeigt die Reihenfolge.
 
-radiusWord → trism_dimer_radius(d u8, a u8, b u8) → u32
+radiusWord → copull_dimer_radius(d u8, a u8, b u8) → u32
 
-squareWord → trism_dimer_square(a u8, x u8) → u32
+squareWord → copull_dimer_square(a u8, x u8) → u32
 
-transferWord → trism_dimer_transfer(d u8, b u8, x u8) → u32
+transferWord → copull_dimer_transfer(d u8, b u8, x u8) → u32
 
 ## Prüfumfang
 

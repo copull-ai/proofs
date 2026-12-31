@@ -1,10 +1,10 @@
 {
   "abi": {
-    "l_GasLattice_creditWord": "trism_lattice_credit",
-    "l_GasLattice_debitWord": "trism_lattice_debit",
-    "l_GasLattice_gateWord": "trism_lattice_gate",
-    "l_GasLattice_massWord": "trism_lattice_mass",
-    "l_GasLattice_pairWord": "trism_lattice_pair"
+    "l_GasLattice_creditWord": "copull_lattice_credit",
+    "l_GasLattice_debitWord": "copull_lattice_debit",
+    "l_GasLattice_gateWord": "copull_lattice_gate",
+    "l_GasLattice_massWord": "copull_lattice_mass",
+    "l_GasLattice_pairWord": "copull_lattice_pair"
   },
   "author_sha256": "d1c73f9113bcf3f2b83b34ef0f0be9518cb66fe7f1223474799c7beed0ea2a13",
   "closure": 582,

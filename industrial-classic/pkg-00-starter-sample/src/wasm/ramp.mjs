@@ -10,7 +10,7 @@ export async function openRamp(bytes) {
         return value;
     }
     return function step(previous, target, rise, fall) {
-        const result = instance.exports.trism_word(
+        const result = instance.exports.copull_word(
             word(previous), word(target), word(rise), word(fall)
         );
         return result >>> 0;

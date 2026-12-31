@@ -1,11 +1,11 @@
 {
   "abi": {
-    "l_Lake_crestWord": "trism_lake_crest",
-    "l_Lake_depthWord": "trism_lake_depth",
-    "l_Lake_fluxWord": "trism_lake_flux",
-    "l_Lake_forceWord": "trism_lake_force",
-    "l_Lake_levelWord": "trism_lake_level",
-    "l_Lake_sourceWord": "trism_lake_source"
+    "l_Lake_crestWord": "copull_lake_crest",
+    "l_Lake_depthWord": "copull_lake_depth",
+    "l_Lake_fluxWord": "copull_lake_flux",
+    "l_Lake_forceWord": "copull_lake_force",
+    "l_Lake_levelWord": "copull_lake_level",
+    "l_Lake_sourceWord": "copull_lake_source"
   },
   "author_sha256": "53c5781aa76bd93ef75a9b0114016c5e41c7d1168c04e817d7e6f3a75dfc1f1e",
   "closure": 549,

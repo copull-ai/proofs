@@ -1,6 +1,6 @@
 {
   "entropyWord": {
-    "entry": "trism_shock_entropy",
+    "entry": "copull_shock_entropy",
     "examples": [
       [
         0,
@@ -210,7 +210,7 @@
     "result": 8
   },
   "heatWord": {
-    "entry": "trism_shock_weight",
+    "entry": "copull_shock_weight",
     "examples": [
       [
         0,
@@ -352,7 +352,7 @@
     "result": 32
   },
   "massWord": {
-    "entry": "trism_shock_mass",
+    "entry": "copull_shock_mass",
     "examples": [
       [
         0,
@@ -494,7 +494,7 @@
     "result": 16
   },
   "powerWord": {
-    "entry": "trism_shock_energy",
+    "entry": "copull_shock_energy",
     "examples": [
       [
         0,
@@ -670,7 +670,7 @@
     "result": 32
   },
   "thrustWord": {
-    "entry": "trism_shock_momentum",
+    "entry": "copull_shock_momentum",
     "examples": [
       [
         0,

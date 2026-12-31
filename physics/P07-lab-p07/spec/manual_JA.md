@@ -24,17 +24,17 @@ a が4、重みが2、速度が3なら左右の質量分子は2と14、合計16�
 
 各入力と出力は符号なし整数。数値はビット幅。括弧内は引数の順序。
 
-leftEnergy → trism_flux_west_energy(a u8, r u8, v u8) → u32
+leftEnergy → copull_flux_west_energy(a u8, r u8, v u8) → u32
 
-leftMass → trism_flux_west_mass(a u8, r u8, v u8) → u16
+leftMass → copull_flux_west_mass(a u8, r u8, v u8) → u16
 
-leftMomentum → trism_flux_west_momentum(a u8, r u8, v u8) → u32
+leftMomentum → copull_flux_west_momentum(a u8, r u8, v u8) → u32
 
-rightEnergy → trism_flux_east_energy(a u8, r u8, v u8) → u32
+rightEnergy → copull_flux_east_energy(a u8, r u8, v u8) → u32
 
-rightMass → trism_flux_east_mass(a u8, r u8, v u8) → u16
+rightMass → copull_flux_east_mass(a u8, r u8, v u8) → u16
 
-rightMomentum → trism_flux_east_momentum(a u8, r u8, v u8) → u32
+rightMomentum → copull_flux_east_momentum(a u8, r u8, v u8) → u32
 
 ## 数値の根拠
 

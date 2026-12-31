@@ -24,11 +24,11 @@ Interior potentials must be area-weighted harmonic. Speed equals the absolute ad
 
 Arguments and results are unsigned. The number gives the width in bits. Parentheses give argument order.
 
-crestWord → trism_bernoulli_crest(old u8, potential u8) → u8
+crestWord → copull_bernoulli_crest(old u8, potential u8) → u8
 
-fluxWord → trism_bernoulli_flux(area u8, speed u8) → u32
+fluxWord → copull_bernoulli_flux(area u8, speed u8) → u32
 
-headWord → trism_bernoulli_head(pressure u16, speed u8) → u32
+headWord → copull_bernoulli_head(pressure u16, speed u8) → u32
 
 ## What was checked
 

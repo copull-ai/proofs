@@ -820,19 +820,19 @@ theorem undo_flip (x : U) : 0-(0-x)=x := by
     rw [flip_word b]
     exact subEqOfEqAdd (by rw [Nat.add_comm];exact e.symm)
 
-theorem code_roundtrip (x : U) : encode (decode x)=x := by
+theorem code_roundtrip (value : U) : encode (decode value)=value := by
   have u (k : U) : UInt64.ofNat k.toNat=k :=
     UInt64.toNat_inj.mp (word_read (UInt64.toNat_lt _))
   have neg (k : Nat) : encode (Int.negOfNat k) = 0-UInt64.ofNat k := by cases k <;>rfl
   unfold decode top mag magnitude
   split
-  · exact u x
+  · exact u value
   · rw [ifNeg (by decide : (1:U)≠0),neg, u,undo_flip]
 
-theorem signed_roundtrip (x : Int) (h : amplitude x < 4294967296) : decode (encode x)=x := by
-  have k: amplitude x<9223372036854775808:=Nat.lt_trans h (by decide)
-  have lim : amplitude x<UInt64.size:=Nat.lt_trans k (by decide)
-  cases x with
+theorem signed_roundtrip (value : Int) (h : amplitude value < 4294967296) : decode (encode value)=value := by
+  have k: amplitude value<9223372036854775808:=Nat.lt_trans h (by decide)
+  have lim : amplitude value<UInt64.size:=Nat.lt_trans k (by decide)
+  cases value with
   | ofNat n =>
     have f:(UInt64.ofNat n).toNat=n:=word_read lim
     have b: UInt64.ofNat n < 9223372036854775808:= show (UInt64.ofNat n).toNat<9223372036854775808 from by rw [f];exact k
@@ -856,11 +856,11 @@ theorem signed_roundtrip (x : Int) (h : amplitude x < 4294967296) : decode (enco
     rfl
 
 theorem abs_square (x : Int) : x*x=Int.ofNat (amplitude x*amplitude x) := by cases x <;>rfl
-theorem abs_decode (x : U) : amplitude (decode x)=mag x := by
+theorem abs_decode (value : U) : amplitude (decode value)=mag value := by
   unfold decode
   split
   · rfl
-  · cases mag x <;>rfl
+  · cases mag value <;>rfl
 
 theorem natural_rep (n : Nat) : Rep (.ofNat n) n 0 := repSelf _
 theorem minus_rep (n : Nat) : Rep (Int.negOfNat n) 0 n := by
@@ -968,7 +968,7 @@ def areaTerm (x y : U) := area (magnitude x) (magnitude y)
 def posTerm (x y : U) := parallel x y (areaTerm x y)
 def negTerm (x y : U) := opposed x y (areaTerm x y)
 
-theorem weight_decode (x : U) : decode x*decode x=Int.ofNat (weight x) := by
+theorem weight_decode (value : U) : decode value*decode value=Int.ofNat (weight value) := by
   rw [abs_square,abs_decode];rfl
 
 theorem signs_partition (x y : U) : posMass x y + negMass x y=mag x*mag y := by
@@ -989,32 +989,32 @@ theorem symmetric_masses (x y : U) :
     rw [ifNeg e,ifNeg d,ifNeg e,ifNeg d,Nat.mul_comm]
     exact ⟨rfl,rfl⟩
 
-theorem decode_mass (x y : U) :
-    Rep (decode x*decode y) (posMass x y) (negMass x y) := by
+theorem decode_mass (value y : U) :
+    Rep (decode value*decode y) (posMass value y) (negMass value y) := by
   unfold decode posMass negMass
-  cases read_top x with
+  cases read_top value with
   | inl h =>
     cases read_top y with
     | inl k =>
       rw [h,k]
-      have r:=repMul (natural_rep (mag x)) (natural_rep (mag y))
+      have r:=repMul (natural_rep (mag value)) (natural_rep (mag y))
       rw [Nat.zero_mul,Nat.mul_zero,Nat.zero_mul] at r
       exact r
     | inr k =>
       rw [h,k]
-      have r:=repMul (natural_rep (mag x)) (minus_rep (mag y))
+      have r:=repMul (natural_rep (mag value)) (minus_rep (mag y))
       rw [Nat.zero_mul,Nat.mul_zero,Nat.zero_mul] at r
       exact r
   | inr h =>
     cases read_top y with
     | inl k =>
       rw [h,k]
-      have r:=repMul (minus_rep (mag x)) (natural_rep (mag y))
+      have r:=repMul (minus_rep (mag value)) (natural_rep (mag y))
       rw [Nat.zero_mul,Nat.mul_zero,Nat.zero_mul,Nat.zero_add,Nat.zero_add] at r
       exact r
     | inr k =>
       rw [h,k]
-      have r:=repMul (minus_rep (mag x)) (minus_rep (mag y))
+      have r:=repMul (minus_rep (mag value)) (minus_rep (mag y))
       rw [Nat.zero_mul,Nat.zero_mul,Nat.mul_zero,Nat.zero_add] at r
       exact r
 
@@ -1910,7 +1910,7 @@ set_option maxRecDepth 100000
 namespace ShellMeter
 open ShellFacts ShellFacts.Kit ShellFacts.IntegerProof
 section
-def diff (x y : U) := decode x+(-1 : Int)*decode y
+def diff (value y : U) := decode value+(-1 : Int)*decode y
 def disp (x y : Ray) (i : Nat) := diff (x i) (y i)
 private theorem square_rule (x y : Int) :
     (x+(-1 : Int)*y)*(x+(-1 : Int)*y) + (2 : Int)*(x*y) = x*x+y*y := by
@@ -1923,23 +1923,23 @@ private theorem square_rule (x y : Int) :
     Nat.add_assoc, Nat.add_comm, Nat.add_left_comm, Nat.mul_comm, nMulLeftComm, Nat.mul_zero,
     Nat.zero_mul, Nat.add_zero, Nat.zero_add, Nat.mul_one, Nat.one_mul];rfl
 
-theorem difference_mass (x y : U) : Rep (diff x y*diff x y) (fee x y + 4*negMass x y) 0 := by
-  let t:=amplitude (diff x y)
-  let a:=posMass x y
-  let b:=negMass x y
-  have e : diff x y*diff x y=Int.ofNat (t*t):=abs_square _
-  have f : diff x y*diff x y+Int.ofNat 2*(decode x*decode y) =
-      decode x*decode x+decode y*decode y:=square_rule _ _
+theorem difference_mass (value y : U) : Rep (diff value y*diff value y) (fee value y + 4*negMass value y) 0 := by
+  let t:=amplitude (diff value y)
+  let a:=posMass value y
+  let b:=negMass value y
+  have e : diff value y*diff value y=Int.ofNat (t*t):=abs_square _
+  have f : diff value y*diff value y+Int.ofNat 2*(decode value*decode y) =
+      decode value*decode value+decode y*decode y:=square_rule _ _
   rw [e,weight_decode,weight_decode] at f
-  have v:=repMul (natural_rep 2) (decode_mass x y)
+  have v:=repMul (natural_rep 2) (decode_mass value y)
   rw [Nat.zero_mul,Nat.zero_mul] at v
   have h:=repAdd (natural_rep (t*t)) v
   rw [f] at h
-  change weight x+weight y+(0+(2*b+0)) = 0+(t*t+(2*a+0)) at h
+  change weight value+weight y+(0+(2*b+0)) = 0+(t*t+(2*a+0)) at h
   rw [Nat.zero_add,Nat.zero_add,Nat.add_zero,Nat.add_zero,square_split,Nat.left_distrib] at h
-  have g : t*t=fee x y + 4*negMass x y:=by
+  have g : t*t=fee value y + 4*negMass value y:=by
     apply ShellFacts.Kit.addRightCancel (c:=2*a)
-    rw [←h,show 4*negMass x y=2*b+2*b from addMul 2 2 b]
+    rw [←h,show 4*negMass value y=2*b+2*b from addMul 2 2 b]
     unfold b a
     simp only [-eq_self,Nat.add_zero,Nat.add_assoc,Nat.add_comm,Nat.add_left_comm];rfl
   rw [e,g]

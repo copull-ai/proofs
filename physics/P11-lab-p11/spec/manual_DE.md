@@ -24,11 +24,11 @@ Keine Wärmequellen. Index i bezeichnet zum Schritt t die Stelle i+t. Der 40-Bit
 
 Argumente und Ergebnisse sind vorzeichenlos. Die Zahl gibt die Bitbreite an. Die Klammer zeigt die Reihenfolge.
 
-cellWord → trism_thermal_cell(k u8, c u8, left u8, center u8, right u8) → u32
+cellWord → copull_thermal_cell(k u8, c u8, left u8, center u8, right u8) → u32
 
-guardWord → trism_thermal_bound(q u16, k u8) → u8
+guardWord → copull_thermal_bound(q u16, k u8) → u8
 
-massWord → trism_thermal_weight(k u8, c u8) → u16
+massWord → copull_thermal_weight(k u8, c u8) → u16
 
 ## Prüfumfang
 

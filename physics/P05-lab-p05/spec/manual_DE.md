@@ -24,11 +24,11 @@ Innen gilt flächengewichtete Harmonie. Der Betrag der Potenzialdifferenz benach
 
 Argumente und Ergebnisse sind vorzeichenlos. Die Zahl gibt die Bitbreite an. Die Klammer zeigt die Reihenfolge.
 
-crestWord → trism_bernoulli_crest(old u8, potential u8) → u8
+crestWord → copull_bernoulli_crest(old u8, potential u8) → u8
 
-fluxWord → trism_bernoulli_flux(area u8, speed u8) → u32
+fluxWord → copull_bernoulli_flux(area u8, speed u8) → u32
 
-headWord → trism_bernoulli_head(pressure u16, speed u8) → u32
+headWord → copull_bernoulli_head(pressure u16, speed u8) → u32
 
 ## Prüfumfang
 

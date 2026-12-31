@@ -9,9 +9,18 @@ and documentation in this revision, with the following exceptions.
 * certificates/hadamard/proof/Hadamard2396.lean is distributed under
   CC BY 4.0. Matrix data by Robert Hanson (2026), adapted by Natsuki
   Yamaguchi (2026). See LICENSES/CC-BY-4.0.txt.
-* certificates/hadamard/proof/Hadamard2572.lean is distributed under
-  Apache-2.0. Matrix data by K. Kumar (2026), adapted by Natsuki
-  Yamaguchi (2026). See LICENSES/Apache-2.0.txt.
+* Files added in version 0.38 under LicenseRef-NatsukiYamaguchi-Academic-NC-1.0
+  - certificates/gaussian-positivity/c99/gaussian_kernel_cert.c
+  - certificates/gaussian-positivity/proof/GaussianKernelPositivityCore.lean
+  - certificates/heavyweight-quantum/c99/heavyweight_quantum_cert.c
+  - certificates/heavyweight-quantum/proof/HeavyweightQuantumBounds.lean
+  - certificates/kagome-nmr/c99/kagome_nmr_cert.c
+  - certificates/kagome-nmr/proof/KagomeNmrBounds.lean
+  - certificates/langlands-ramanujan/c99/langlands_bridge_cert.c
+  - certificates/langlands-ramanujan/c99/langlands_bridge_scalar.c
+  - certificates/langlands-ramanujan/proof/LanglandsRamanujanShtukaBridge.lean
+  - certificates/langlands-ramanujan/rust/langlands_bridge.rs
+  See LICENSES/LicenseRef-NatsukiYamaguchi-Academic-NC-1.0.txt.
 * The following two files carry the SPDX expression
   LicenseRef-NatsukiYamaguchi-Academic-NC-1.0 AND CC-BY-NC-4.0
   under certificates/euler-hasse-selmer/:

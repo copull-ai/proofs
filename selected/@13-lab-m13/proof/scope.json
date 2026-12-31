@@ -11,13 +11,13 @@
   "level": "archival",
   "limits": "Zero and oversized divisors are rejected. The separate product returns only the low word. The Lean result concerns each original module. The separate C99 experiment has finite comparisons only.",
   "original_count": 1,
-  "originals": "3b3475879af2636809fbbda195f395de077e6d61060aa0a9fcdb73690eed8166",
+  "originals": "ae713edbc01a7a29d291301a4ae0cca74b2c9115021c1d0f87109bb5974ac6db",
   "subjects": {
     "proof/Argument.md": "7578f30b51c619b1612221150f0a99c19a43340f11363fed56cbaa9e2b6112bf",
-    "proof/S56.lean": "dec0dd6c25611b9fc95d658299381435a2e210b9170937b525106cc89977c296",
-    "receipts/originals.json": "3b3475879af2636809fbbda195f395de077e6d61060aa0a9fcdb73690eed8166",
+    "proof/S56.lean": "f381a3bacd1b99f7d117d7389e27924919fc3d271cf69729c4ba53d40a3c7dc6",
+    "receipts/originals.json": "ae713edbc01a7a29d291301a4ae0cca74b2c9115021c1d0f87109bb5974ac6db",
     "src/kernels.c": "4efbf0cb36ef99e95be713dc4ab3a966b32c4ee736df192d96074391910080c5",
-    "src/oracle.c": "b3724d554aee845e524afab1b666453ac4c38d33d95147c36b22d5d04b62a70a"
+    "src/oracle.c": "c29d434e07414e0d573a87025308aaf6b939e23cd4db01c74ac8a71490ce253c"
   },
   "version": "1"
 }

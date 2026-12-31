@@ -1,0 +1,303 @@
+{
+  "schema": "export-slicing-evidence/1",
+  "copyright": "2026 Natsuki Yamaguchi (Copull)",
+  "license": "MIT",
+  "source": "https://github.com/copull-ai/proofs",
+  "proof": {
+    "file": "proof/ExportConeSlicerCore.lean",
+    "sha256": "9b5594423c049a7787a25a46c094da8ad2105934235f8d4de1474b36b955fd37",
+    "bytes": 51953,
+    "lines": 1066,
+    "scorer_lines_including_tail": 1067,
+    "lean": "4.36.0",
+    "explicit_imports": 0,
+    "axiom_dependencies": [],
+    "unfinished_proofs": 0,
+    "warnings": 0,
+    "source_theorems": 65,
+    "module_constants_including_generated": 135,
+    "public_theorem_roots_with_generated": 72,
+    "external_closure_declarations": 603,
+    "roots": [
+      "ConeReplay.one_missing_reference",
+      "ConeReplay.dense_ordinal_bijection",
+      "ConeReplay.residual_lane_completes_replay",
+      "ConeReplay.all_word_trajectories",
+      "ConeReplay.verified_stream_cover",
+      "ConeReplay.accepted_reference",
+      "ConeReplay.typed_lookup"
+    ],
+    "checks": {
+      "1_lexical": "pass",
+      "2_elaboration": "pass",
+      "3_leanchecker": "pass",
+      "4_all_module_constants": "pass",
+      "5_external_kernel": {
+        "checker": "nanoda_bin",
+        "permitted_axioms": [],
+        "result": "pass"
+      },
+      "6a_resource_overrides": 0,
+      "6b_option_placement_errors": 0,
+      "6c_unreachable_declarations": 0,
+      "6d_unused_propositional_hypotheses": 0,
+      "6e_tainted_constants": 0
+    },
+    "elegance": {
+      "score": 95.75,
+      "grade": "SSS",
+      "points": [
+        25.0,
+        25.0,
+        16.41,
+        14.34,
+        15.0
+      ]
+    },
+    "mutation_controls": {
+      "passed": 31,
+      "rejected_modified_results": 31,
+      "reason": "definitional equality mismatch"
+    },
+    "verification_record_sha256": "9e8d5436e65031ecc28e08cfc62ea3dc6fda2502fb83ba1ae69fbb5a0d0a4b98",
+    "scope": "The original slicing proof, including generated module declarations. No claim about the axiom set of the data being sliced."
+  },
+  "c99": {
+    "platform": "x86_64-unknown-linux-gnu",
+    "source": "c99/export_cone_slicer_kernel.c",
+    "sha256": "827c4407919e64c4d7525f55cbef55680a42e1c51503760641a0f1f737f2c8d9",
+    "lean_definition": "ConeReplay.exportConeStepKernel",
+    "symbol": "l_ConeReplay_exportConeStepKernel",
+    "body_lines": 284,
+    "body_edits": 0,
+    "operations": [
+      "lean_uint64_dec_lt",
+      "lean_uint64_add",
+      "lean_uint64_shift_left",
+      "lean_uint64_mul"
+    ],
+    "adapter": "Four unsigned primitives and an external linkage macro. The function body matches the compiler output.",
+    "freestanding": {
+      "gcc": {
+        "options": "-std=c99 -O3 -ffreestanding -fno-builtin",
+        "section_bytes": {
+          "text": 186,
+          "data": 0,
+          "bss": 0
+        },
+        "undefined_symbols": 0
+      },
+      "clang": {
+        "options": "-std=c99 -O3 -ffreestanding -fno-builtin",
+        "section_bytes": {
+          "text": 227,
+          "data": 0,
+          "bss": 0
+        },
+        "undefined_symbols": 0
+      }
+    },
+    "scores": {
+      "export_cone_slicer_cert.c": 100.0,
+      "export_cone_slicer_kernel.c": 99.0,
+      "ndjson_cone_slicer.c": 100.0,
+      "verify_memberships.c": 100.0
+    },
+    "test_builds": [
+      "GCC 13.3.0",
+      "Clang 23.1.1",
+      "GCC 13.3.0 with address and undefined behavior sanitizers",
+      "Clang 23.1.1 instrumented objects with system sanitizer runtimes linked using GCC"
+    ],
+    "agreement": "Same exhaustive result, challenge plan and replay ledger on all four builds. Sanitizers observed no errors.",
+    "certificate": {
+      "vectors": 155296,
+      "accepted": 29983,
+      "rejected": 125313,
+      "negative_controls": 31,
+      "ordinal_subsets": 65536,
+      "vertices": 6,
+      "graphs": 32768,
+      "covers": 2097152,
+      "closed": 450496,
+      "traces": 134217728,
+      "trace_calls": 1442840576,
+      "live": 28831744,
+      "latched": 105385984,
+      "ok": true
+    }
+  },
+  "rust": {
+    "version": "rustc 1.98.0 (88d9e12ae 2026-08-18)",
+    "edition": "2021",
+    "core": "rust/export_cone_slicer.rs",
+    "core_sha256": "47305d460ca448a060403f1ef59f6f87d45a69946029c37672b429b50e267305",
+    "whole_library_object": {
+      "options": "--edition=2021 -C opt-level=3 -C panic=abort",
+      "section_bytes": {
+        "text": 1274,
+        "data": 0,
+        "bss": 0
+      },
+      "undefined_symbols": 0
+    },
+    "scalar_symbol_bytes": 228,
+    "safe_core": true,
+    "standard_library_in_core": false,
+    "external_crates": 0,
+    "host_uses_standard_library": true,
+    "vectors": {
+      "vectors": 155296,
+      "vector_sha256": "98b9921040cafe6784121bb5f6fdc59dc9ca5ba10c54364c97060600850f157d",
+      "negative_controls": 31,
+      "ordinal_subsets": 65536,
+      "graphs": 32768,
+      "closed": 450496,
+      "ok": true
+    },
+    "also_checked_with_overflow_checks": true,
+    "independent_word_harness": [
+      {
+        "function": "packet",
+        "vectors": 200000,
+        "vector_sha256": "00c5289ff08b6e686e5ddb4145ce43cf7a434cf2529a539aaa3cb2455f3f1aec",
+        "mismatches": 0,
+        "one_bit_fault_detected_at": 99
+      },
+      {
+        "function": "unit",
+        "vectors": 200000,
+        "vector_sha256": "703fdbcee1149fec78487d059bc50c7cc8f90dd719fcbbe143237b481d97dee1",
+        "mismatches": 0,
+        "one_bit_fault_detected_at": 99
+      },
+      {
+        "function": "observe",
+        "vectors": 200000,
+        "vector_sha256": "bd653e53f4d16bb7a4cf06518fe645118fd23010fd6e9e8feb258fb4c73f3e44",
+        "mismatches": 0,
+        "one_bit_fault_detected_at": 99
+      },
+      {
+        "function": "replay",
+        "vectors": 155296,
+        "vector_sha256": "98b9921040cafe6784121bb5f6fdc59dc9ca5ba10c54364c97060600850f157d",
+        "mismatches": 0,
+        "one_bit_fault_detected_at": 99
+      }
+    ],
+    "scope": "The additional functions were tested under their respective terms. Their code is excluded from this package."
+  },
+  "scalar_equivalence": {
+    "program": "rust/verify_scalar_ir.rs",
+    "program_sha256": "1a7a5ece5b511985dce8a96a336c305c9791cdf392ebb14897e483cf8efb5e8f",
+    "smt2_sha256": "2e6feae978ae17c3fdc93123d31975d085fe4ac23f1772f358879f2e4ee93cc7",
+    "input_bits": 448,
+    "host": "x86_64-unknown-linux-gnu",
+    "llvm_versions": {
+      "C": "23.1.1",
+      "Rust": "22.1.8"
+    },
+    "ir_attributes": [
+      "memory(none)"
+    ],
+    "domain": "7 independent bit vectors of width 64. Pure acyclic functions in a checked IR subset.",
+    "queries": [
+      "C path violation",
+      "Rust path violation",
+      "C differs from Rust",
+      "C differs from model",
+      "Rust differs from model",
+      "single flipped bit"
+    ],
+    "Z3": {
+      "5.5.0": [
+        "unsat",
+        "unsat",
+        "unsat",
+        "unsat",
+        "unsat",
+        "sat"
+      ],
+      "5.4.1": [
+        "unsat",
+        "unsat",
+        "unsat",
+        "unsat",
+        "unsat",
+        "sat"
+      ]
+    },
+    "smaller_C_cap_mutation": [
+      "unsat",
+      "unsat",
+      "sat",
+      "sat",
+      "unsat",
+      "sat"
+    ],
+    "unexpected_IR_operation": "rejected",
+    "combined_counterexample": {
+      "variables": 33757,
+      "clauses": 116743,
+      "derived": 39118,
+      "final_empty_clause": 155861,
+      "cnf_sha256": "18a949126c757a77c7222dc016e3d8a9ee3aff82285e4c6ede7082feee835b38",
+      "proof_sha256": "d18ac18bfe7549d073b5282c87aab3d0d9dae71c3c8eeef3c8f6ef61a454b057",
+      "independent_reverse_unit_propagation": "pass"
+    },
+    "assumptions": "IR translation, machine model and solver. No compiler, host parser or processor proof."
+  },
+  "streaming_controls": {
+    "cases": 342,
+    "rejected_cases": 148,
+    "accepted_cases": 194,
+    "executions": 2012,
+    "passed": true,
+    "scope": "Four C builds and two Rust builds. Rewritten and rehashed plans, owner checks, malformed records, arithmetic boundaries, explicit cuts, 64 lanes and 16 deterministic synthetic reference graphs. Vector corruption controls use the Rust builds."
+  },
+  "early_graph_controls": {
+    "omission": {
+      "vertices": 2,
+      "edge": [
+        1,
+        0
+      ],
+      "selected": [
+        1
+      ],
+      "cnf_sha256": "373fb4281e0220c88fe3d96af9617f5527caa718a5628a531f037a71553ee9e6",
+      "parameters": 3,
+      "clauses": 5,
+      "verified": true,
+      "result": "SAT"
+    },
+    "closed_counterexample_search": [
+      {
+        "vertices": 2,
+        "parameters": 9,
+        "clauses": 16,
+        "input_sha256": "bd0bb41fd7c4ec3d15a7a953a6aa82d5d32168f1d078ff8a32473f80cf7fdcae",
+        "result": "UNSAT",
+        "learned": 1,
+        "derivation_sha256": "ee9b434b65016c2227d6d40297e433c8999873feefe042082e45bc1de72d62c0",
+        "replay_verified": true,
+        "independent_reverse_unit_propagation": "pass",
+        "empty_clause_id": 17
+      },
+      {
+        "vertices": 6,
+        "parameters": 182,
+        "clauses": 723,
+        "input_sha256": "c6b0d54a58c3028f6381ead1881f74c6a59e2ef2a4105d332d28684deaa7c05b",
+        "result": "UNSAT",
+        "learned": 209,
+        "derivation_sha256": "3f8e2d419ee8ccb08986b89a5b3a13535d7d2a3c442237beaa44964ab1b5475a",
+        "replay_verified": true,
+        "independent_reverse_unit_propagation": "pass",
+        "empty_clause_id": 932
+      }
+    ],
+    "scope": "For an edge u to v with v < u and u selected in a downward-closed set, ask for a violation of rank(v) < rank(u) < size. The larger encoding quantifies all ordered graphs and selections on six vertices through edge and selection bits and prefix thresholds. These controls are finite."
+  }
+}

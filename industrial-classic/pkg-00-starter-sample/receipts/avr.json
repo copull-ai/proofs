@@ -118,7 +118,7 @@
       "steps": 5211102
     }
   },
-  "schema": "trism-ramp-replay/1",
+  "schema": "copull-ramp-replay/1",
   "scope": "simavr, ATmega328P, standalone procedure. Entry through return. Peak measured from caller SP, includes return address. No interrupts or hardware measurement.",
   "source_c": "e2994f716c0e8426dffc83a782c08123c2d29fcf0fe7e4995c62582cc7627fc8"
 }

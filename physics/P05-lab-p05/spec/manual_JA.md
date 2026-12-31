@@ -24,11 +24,11 @@ POSIX 環境で ISO C99 コンパイラを用意し（Python 不要）、展開�
 
 各入力と出力は符号なし整数。数値はビット幅。括弧内は引数の順序。
 
-crestWord → trism_bernoulli_crest(old u8, potential u8) → u8
+crestWord → copull_bernoulli_crest(old u8, potential u8) → u8
 
-fluxWord → trism_bernoulli_flux(area u8, speed u8) → u32
+fluxWord → copull_bernoulli_flux(area u8, speed u8) → u32
 
-headWord → trism_bernoulli_head(pressure u16, speed u8) → u32
+headWord → copull_bernoulli_head(pressure u16, speed u8) → u32
 
 ## 数値の根拠
 

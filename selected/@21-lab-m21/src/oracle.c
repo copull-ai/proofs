@@ -1,9 +1,9 @@
 /* SPDX-License-Identifier: MIT */
 /* Copyright (c) 2026 Natsuki Yamaguchi | https://copull.ai */
 /* Repository & Zero-Axiom Lean 4.36.0 Proofs: https://github.com/copull-ai/proofs */
-/* Edition oracle; shared exact-integer helpers live in ../../scripts/copull_u128.h */
+/* Edition oracle; shared exact-integer helpers live in ../../../scripts/copull_u128.h */
 
-#include "copull_u128.h"
+#include "../../../scripts/copull_u128.h"
 
 static uint64_t l20_score(uint64_t x, uint64_t y, uint64_t z) {
     uint64_t v = 28u * x * x + 10u * y * y + 10u * z * z;

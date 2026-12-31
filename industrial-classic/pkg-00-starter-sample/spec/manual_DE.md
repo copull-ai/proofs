@@ -14,10 +14,10 @@ Die Funktion führt einen digitalen Sollwert in ganzen Schritten an ein Ziel her
 
 int main(void) {
     uint32_t x = 10;
-    x = trism_word(x, 13, 1, 0);  /* 11 */
-    x = trism_word(x, 13, 0, 1);  /* 11, Anstieg gesperrt */
-    x = trism_word(x,  9, 0, 2);  /* 10 */
-    x = trism_word(x,  9, 0, 2);  /*  9 */
+    x = copull_word(x, 13, 1, 0);  /* 11 */
+    x = copull_word(x, 13, 0, 1);  /* 11, Anstieg gesperrt */
+    x = copull_word(x,  9, 0, 2);  /* 10 */
+    x = copull_word(x,  9, 0, 2);  /*  9 */
     return x != 9u;
 }
 ```
@@ -39,11 +39,11 @@ Die strikten Vergleiche halten das ausgewählte Ergebnis im Bereich. Die Rust-Op
 
 | Form | Aufruf und Anschluss |
 | --- | --- |
-| C99 | `src/c99/word.h` einbinden, `src/c99/word.c` mitübersetzen und `trism_word` aufrufen. |
+| C99 | `src/c99/word.h` einbinden, `src/c99/word.c` mitübersetzen und `copull_word` aufrufen. |
 | C++20 | `src/cpp20/ramp.hpp` einbinden und `ramp::step` aufrufen. Die optionale Simulink-Datei `rampstep.cpp` verwendet vier skalare uint32-Eingänge. Ausgang über Unit Delay zurückführen. |
 | Rust | `src/rust/ramp.rs` als Crate `ramp` bauen und `ramp::step` aufrufen. Die Bibliothek verwendet `no_std` und verbietet unsicheren Code. |
 | SPS | `RampStep` aus `src/plc/ramp.st` mit vier UDINT-Werten aufrufen. Ergebnis zwischen den Zyklen speichern. |
-| Verilog | `trism_word` aus `src/rtl/word.v` instanziieren. `a,b,c,d` in der angegebenen Reihenfolge anschließen und `y` extern registrieren. |
+| Verilog | `copull_word` aus `src/rtl/word.v` instanziieren. `a,b,c,d` in der angegebenen Reihenfolge anschließen und `y` extern registrieren. |
 | Wasm | `openRamp` aus `src/wasm/ramp.mjs` importieren. `const step = await openRamp(bytes)` lädt die mitgelieferten Modulbytes. Der Rückgabewert ist vorzeichenlos. |
 
 ## Prüfen

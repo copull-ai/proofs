@@ -1,18 +1,21 @@
 {
-  "lean": "4.36.0",
-  "basis": "The module ledger covers all constants, including generated declarations. The external count covers the dependency closure of all public theorems. The roots are entry points for reading and additional axiom reports.",
+  "basis": "The module ledger covers all constants including generated declarations. The external count covers the dependency closure of the public theorems including dependencies from Init. The parent digest identifies the preceding edition. Roots select statements for the structural check.",
   "images": [
     {
-      "name": "proof/GFoldLosslessSOCP.lean",
-      "sha256": "2eb93e1bccdd67e614d083db76ab6846b780a352832db011e4e760d1548da560",
-      "bytes": 591036,
-      "lines": 15825,
-      "explicit_imports": 0,
-      "constants": 2742,
       "axioms": [],
-      "public_theorems": 1567,
+      "bytes": 591872,
+      "constants": 2742,
+      "edition_change": "The common velocity estimate has a new name. The proof uses clearer names for intermediate values, arguments and paths.",
+      "elaborated_public_theorems": 1567,
+      "elegance": "pass",
+      "explicit_imports": 0,
       "leanchecker": "pass",
+      "lines": 15825,
+      "name": "proof/GFoldLosslessSOCP.lean",
       "nanoda_declarations": 3172,
+      "parent_sha256": "2eb93e1bccdd67e614d083db76ab6846b780a352832db011e4e760d1548da560",
+      "permitted_axioms": [],
+      "public_theorems": 1567,
       "roots": [
         "GFold.starship_divert_32step_certified",
         "GFold.varying_exact_optimum",
@@ -21,7 +24,7 @@
         "GFold.SOCP.lorentz3_iff",
         "GFold.SOCP.path_cone_defect",
         "GFold.SOCP.aligned_optimal",
-        "GFold.common_dual_bound",
+        "GFold.common_velocity_estimate",
         "GFold.Separation.short_fuel_impossible",
         "GFold.Separation.gust_impossible",
         "GFold.Separation.burn_report",
@@ -169,7 +172,10 @@
         "GFold.Crosswind.extreme_speeds",
         "GFold.Crosswind.separation_last",
         "GFold.Crosswind.active_last"
-      ]
+      ],
+      "sha256": "a77843d8a86d6408fc33aaf3707634f824274e8788a9766a14a0debf5cc3a6f7",
+      "verification_log_sha256": "a75d4d946d17ed7ef4db36f64b2fb2bbd5a0109ce66a9549d629de938dfe583c"
     }
-  ]
+  ],
+  "lean": "4.36.0"
 }

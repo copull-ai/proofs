@@ -24,11 +24,11 @@ Die Richtung ist aus dem Spektrum allein nicht bestimmbar. Singuläre Pivots und
 
 Argumente und Ergebnisse sind vorzeichenlos. Die Zahl gibt die Bitbreite an. Die Klammer zeigt die Reihenfolge.
 
-bondWord → trism_toda_bond(x u8, y u8) → u32
+bondWord → copull_toda_bond(x u8, y u8) → u32
 
-edgeWord → trism_toda_edge(x u8, u u8, y u8) → u32
+edgeWord → copull_toda_edge(x u8, u u8, y u8) → u32
 
-pivotWord → trism_toda_pivot(x u8, u u8, y u8, v u8) → u32
+pivotWord → copull_toda_pivot(x u8, u u8, y u8, v u8) → u32
 
 ## Prüfumfang
 

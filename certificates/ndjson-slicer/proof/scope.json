@@ -1,0 +1,9 @@
+{
+  "lean": "4.36.0",
+  "author": "Natsuki Yamaguchi",
+  "website": "https://copull.ai",
+  "repository": "https://github.com/copull-ai/proofs",
+  "subjects": {
+    "proof/ExportConeSlicerCore.lean": "9b5594423c049a7787a25a46c094da8ad2105934235f8d4de1474b36b955fd37"
+  }
+}

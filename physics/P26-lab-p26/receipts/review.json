@@ -1,8 +1,8 @@
 {
   "abi": {
-    "l_Bar_bondWord": "trism_bar_bond",
-    "l_Bar_diagonalWord": "trism_bar_diagonal",
-    "l_Bar_divisorWord": "trism_bar_determinant"
+    "l_Bar_bondWord": "copull_bar_bond",
+    "l_Bar_diagonalWord": "copull_bar_diagonal",
+    "l_Bar_divisorWord": "copull_bar_determinant"
   },
   "author_sha256": "ea99021ea2b40c729ce450dacd9bfa80f3d392079fb704afcbc86cb825feeca6",
   "closure": 662,

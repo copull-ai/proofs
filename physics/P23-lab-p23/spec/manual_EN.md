@@ -24,13 +24,13 @@ The junction is linear, lossless and nondispersive, with equal round-trip delays
 
 Arguments and results are unsigned. The number gives the width in bits. Parentheses give argument order.
 
-matchWord → trism_line_match(l u8, r u8) → u8
+matchWord → copull_line_match(l u8, r u8) → u8
 
-nodeWord → trism_line_junction(l u8, r u8, x u8, y u8) → u32
+nodeWord → copull_line_junction(l u8, r u8, x u8, y u8) → u32
 
-passiveWord → trism_line_passive(d u8, m u8) → u8
+passiveWord → copull_line_passive(d u8, m u8) → u8
 
-spanWord → trism_line_span(l u8, r u8, x u8) → u32
+spanWord → copull_line_span(l u8, r u8, x u8) → u32
 
 ## What was checked
 

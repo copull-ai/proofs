@@ -69,7 +69,7 @@
     "ja": "分けて読んでも、同じ SHA-256。"
   },
   "revision": "1.0.1",
-  "schema": "trism-sheet/1",
+  "schema": "copull-sheet/1",
   "scope": "local-only",
   "status": "sealed",
   "summary": {

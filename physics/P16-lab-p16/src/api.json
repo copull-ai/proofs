@@ -1,6 +1,6 @@
 {
   "kickWord": {
-    "entry": "trism_verlet_kick",
+    "entry": "copull_verlet_kick",
     "examples": [
       [
         0,
@@ -142,7 +142,7 @@
     "result": 16
   },
   "scaleWord": {
-    "entry": "trism_verlet_scale",
+    "entry": "copull_verlet_scale",
     "examples": [
       [
         0,
@@ -284,7 +284,7 @@
     "result": 32
   },
   "stableWord": {
-    "entry": "trism_verlet_stable",
+    "entry": "copull_verlet_stable",
     "examples": [
       [
         0,

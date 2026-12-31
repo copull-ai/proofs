@@ -24,17 +24,17 @@ Für die Zeitbilanz müssen alle drei Erhaltungsgrößen zur nächsten Eingabe p
 
 Argumente und Ergebnisse sind vorzeichenlos. Die Zahl gibt die Bitbreite an. Die Klammer zeigt die Reihenfolge.
 
-leftEnergy → trism_flux_west_energy(a u8, r u8, v u8) → u32
+leftEnergy → copull_flux_west_energy(a u8, r u8, v u8) → u32
 
-leftMass → trism_flux_west_mass(a u8, r u8, v u8) → u16
+leftMass → copull_flux_west_mass(a u8, r u8, v u8) → u16
 
-leftMomentum → trism_flux_west_momentum(a u8, r u8, v u8) → u32
+leftMomentum → copull_flux_west_momentum(a u8, r u8, v u8) → u32
 
-rightEnergy → trism_flux_east_energy(a u8, r u8, v u8) → u32
+rightEnergy → copull_flux_east_energy(a u8, r u8, v u8) → u32
 
-rightMass → trism_flux_east_mass(a u8, r u8, v u8) → u16
+rightMass → copull_flux_east_mass(a u8, r u8, v u8) → u16
 
-rightMomentum → trism_flux_east_momentum(a u8, r u8, v u8) → u32
+rightMomentum → copull_flux_east_momentum(a u8, r u8, v u8) → u32
 
 ## Prüfumfang
 

@@ -1,6 +1,6 @@
 {
   "axisWord": {
-    "entry": "trism_top_axis",
+    "entry": "copull_top_axis",
     "examples": [
       [
         0,
@@ -176,7 +176,7 @@
     "result": 32
   },
   "couplingWord": {
-    "entry": "trism_top_coupling",
+    "entry": "copull_top_coupling",
     "examples": [
       [
         0,
@@ -352,7 +352,7 @@
     "result": 32
   },
   "diagonalWord": {
-    "entry": "trism_top_diagonal",
+    "entry": "copull_top_diagonal",
     "examples": [
       [
         0,

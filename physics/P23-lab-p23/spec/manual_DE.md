@@ -24,13 +24,13 @@ Der Übergang ist linear, verlustfrei und dispersionsfrei bei gleichen Umlaufzei
 
 Argumente und Ergebnisse sind vorzeichenlos. Die Zahl gibt die Bitbreite an. Die Klammer zeigt die Reihenfolge.
 
-matchWord → trism_line_match(l u8, r u8) → u8
+matchWord → copull_line_match(l u8, r u8) → u8
 
-nodeWord → trism_line_junction(l u8, r u8, x u8, y u8) → u32
+nodeWord → copull_line_junction(l u8, r u8, x u8, y u8) → u32
 
-passiveWord → trism_line_passive(d u8, m u8) → u8
+passiveWord → copull_line_passive(d u8, m u8) → u8
 
-spanWord → trism_line_span(l u8, r u8, x u8) → u32
+spanWord → copull_line_span(l u8, r u8, x u8) → u32
 
 ## Prüfumfang
 

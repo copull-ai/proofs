@@ -1,6 +1,6 @@
 {
   "modeWord": {
-    "entry": "trism_transport_mode",
+    "entry": "copull_transport_mode",
     "examples": [
       [
         0,
@@ -176,7 +176,7 @@
     "result": 8
   },
   "orderWord": {
-    "entry": "trism_transport_monotone",
+    "entry": "copull_transport_monotone",
     "examples": [
       [
         0,
@@ -352,7 +352,7 @@
     "result": 8
   },
   "sumWord": {
-    "entry": "trism_transport_sum",
+    "entry": "copull_transport_sum",
     "examples": [
       [
         0,

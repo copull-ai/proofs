@@ -34,10 +34,10 @@ R70_spend → lesson_r70_spend(x u64, y u64) → u64
 
 下の件数は、保存した原本から生成した C、実験用 C99、整数の参照計算を比較した当時の記録です。重複する入力は関数ごとに除きました。手元では実験用 C99 と C99 の整数参照実装を別の有限標本で比較します。receipts/originals.json の Lean 4.36.0 の 2 件のモジュール照合は編集前の原本に対する記録です。証明は Lean 原本を対象とします。有限標本の比較だけで C99 の全入力における同値性は保証できません。
 
-R70_changes   ·   4637   ·   Erdos231.Cube.changes
+R70_changes   ·   4637   ·   Erdos_231.Cube.changes
 
-R70_gap   ·   4637   ·   Erdos231.Cube.gap
+R70_gap   ·   4637   ·   Erdos_231.Cube.gap
 
-R70_ready   ·   69648   ·   Erdos231.Cube.ready
+R70_ready   ·   69648   ·   Erdos_231.Cube.ready
 
-R70_spend   ·   4637   ·   Erdos231.Cube.spend
+R70_spend   ·   4637   ·   Erdos_231.Cube.spend

@@ -24,13 +24,13 @@ Zwei Messpunkte müssen das räumliche Maximum nicht erfassen. Das Wachstum wird
 
 Argumente und Ergebnisse sind vorzeichenlos. Die Zahl gibt die Bitbreite an. Die Klammer zeigt die Reihenfolge.
 
-growthWord → trism_vortex_growth(omega u8, step u8, scale_minus_one u16) → u32
+growthWord → copull_vortex_growth(omega u8, step u8, scale_minus_one u16) → u32
 
-maximumWord → trism_vortex_maximum(x u8, y u8) → u8
+maximumWord → copull_vortex_maximum(x u8, y u8) → u8
 
-observeWord → trism_vortex_observe(peak u16, omega u8, step u8) → u16
+observeWord → copull_vortex_observe(peak u16, omega u8, step u8) → u16
 
-safeWord → trism_vortex_safe(peak u16, scale_minus_one u16) → u8
+safeWord → copull_vortex_safe(peak u16, scale_minus_one u16) → u8
 
 ## Prüfumfang
 

@@ -24,11 +24,11 @@ t<2s なら物理エネルギーには時刻によらない上下界が得られ
 
 各入力と出力は符号なし整数。数値はビット幅。括弧内は引数の順序。
 
-kickWord → trism_verlet_kick(t u8, x u8) → u16
+kickWord → copull_verlet_kick(t u8, x u8) → u16
 
-scaleWord → trism_verlet_scale(s u8, x u8) → u32
+scaleWord → copull_verlet_scale(s u8, x u8) → u32
 
-stableWord → trism_verlet_stable(s u8, t u8) → u8
+stableWord → copull_verlet_stable(s u8, t u8) → u8
 
 ## 数値の根拠
 

@@ -1,7 +1,7 @@
 # Molecular block encoding with measurement feedback
 
 One [ISO C99 file](c99/molecular_block_cert.c) checks seven circuits and
-writes executable CUDA-Q C++, CUDA-Q Python and OpenQASM 3.0. Its scalar
+exports them in OpenQASM 3.0 together with exact reference data. Its scalar
 router is copied verbatim from the C emitted by Lean 4.36.0 for the
 [proof](proof/MolecularBlockEncoding.lean).
 
@@ -9,7 +9,7 @@ The circuit uses four spin orbitals to encode a dyadic model of H₂.
 A particle-number shift lowers the sum of absolute Pauli coefficients
 from 84 to 64 in units of $3/128$ hartree. Six Hadamards prepare the
 address exactly. All six two-electron columns keep their original values, and
-a dual bound shows that 64 is optimal among real Pauli expansions
+a certificate for the dual problem shows that 64 is optimal among real Pauli expansions
 agreeing on that sector.
 
 The [theorem list](receipts/originals.json) identifies the mathematical
@@ -19,8 +19,7 @@ block, `molecularAction` proves the sector identity, and `dualOptimal`
 proves the coefficient bound. `kraus` accounts for all outcomes with
 denominators cleared. `energies` gives integer identities for the two
 radical components and the other four eigenvectors. The C program
-checks its circuit descriptions against exact matrices. The numerical
-replays test the emitted programs and simulator behavior separately.
+checks its circuit descriptions against exact matrices.
 
 ## Run the certificate
 
@@ -45,49 +44,15 @@ cd "$d/out"
 The default run is silent. The report is one JSON line. Both commands
 and the exporter run the same checks. Exit codes are 0 for success, 1
 for a failed check or export and 2 for invalid arguments. Use a fresh
-private output directory. The exporter checks all twelve names before
+private output directory. The exporter checks all eight names before
 writing and rejects an existing readable output. ISO C99 has no atomic
 exclusive create, so the directory must have no concurrent writers or
 links to other locations.
 
-### Replay on two simulator targets
-
-The following commands start in the output directory above. Use
-[CUDA-Q 0.17.0](https://github.com/NVIDIA/cuda-quantum/releases/tag/0.17.0)
-and set `CUDAQ_INSTALL_DIR` to the SDK directory containing `set_env.sh`
-and `bin/nvq++`. Each C++ build runs in a subshell so the Python process
-loads its own libraries. The CPU replay used Python 3.12,
-`cuda-quantum-cu12==0.17.0`, `numpy==2.5.5`, `qiskit==2.6.3` and
-`qiskit-qasm3-import==0.6.0`.
-
-```sh
-(
-  source "$CUDAQ_INSTALL_DIR/set_env.sh"
-  nvq++ --target qpp-cpu replay.cpp -o replay
-  ./replay > cpp.txt
-)
-python -B verify.py --cpp cpp.txt
-```
-
-For an NVIDIA accelerator with compatible CUDA libraries, use
-[double precision](https://nvidia.github.io/cuda-quantum/0.17.0/using/backends/sims/svsims.html)
-in both paths. This run uses only `kernels.hpp`, `kernels.py`, `replay.cpp`,
-`verify.py` and `exact.txt`.
-
-```sh
-(
-  source "$CUDAQ_INSTALL_DIR/set_env.sh"
-  nvq++ --target nvidia --target-option fp64 replay.cpp -o replay-nvidia
-  ./replay-nvidia > cpp-nvidia.txt
-)
-python -B verify.py --backend nvidia --cpp cpp-nvidia.txt
-```
-
-Omit `--cpp FILE` to skip the C++ data. The default CPU path imports all
-seven QASM files into Qiskit. The `nvidia` path runs CUDA-Q only. The
-verifier checks the selected target, precision and the native tensor
-location, then prints one JSON record per comparison and a final summary
-with `"status": "PASS"` on success.
+The resulting directory contains seven OpenQASM files and `exact.txt`.
+The latter gives the integer matrices and outcome maps described below.
+The [quantum test script](../../scripts/test_quantum.sh) replays the
+checks, including refusal to overwrite existing files.
 
 ## Which Hamiltonian is encoded?
 
@@ -215,7 +180,6 @@ swap can leave the banks dirty, for example on address 011.
 | `molecule_feedback` | 13 | 38 | 69 | 2 |
 
 Counts are for the exported QASM before simulator optimization.
-The optional terminal readout for CUDA-Q shots is separate.
 
 ## The encoded block
 
@@ -282,62 +246,13 @@ has numerator $2^{31}B_t$ at exponent 38. Their Gram matrices are
 $4^{40}I$ for the static numerator and $4^{38}I$ for the sum over the
 four branch numerators.
 
-## Numerical replay and observed errors
+## Scope
 
-For each of C++ and Python the replay collects 88 state columns. It
-runs all eight inputs of each primitive, all 16 clean inputs of each
-lookup, and all 16 system inputs with zero address for each molecular
-circuit. All 8192 output amplitudes of each molecular input are checked.
-The C99 integer test covers arbitrary logical address inputs as well.
-The trace API supplies an additional unitary check on the three
-primitives and the clean lookup columns. It numbers the first wire as
-the high bit, so the verifier reverses bit order on both trace axes.
-The raw state tensors have wire 0 as the low bit.
+The exact calculation covers the specified dyadic coefficients, routing
+and measurement branches. Device execution and the accuracy of this
+model as a description of a molecule require separate evidence.
+The [source and verification record](receipts/originals.json) identifies
+the checked file and exported theorems.
 
-Qiskit evolves the imported instructions and projects each measurement
-without rescaling, including the actual conditional bodies of both
-feedback circuits. It enumerates both lookup outcomes and all four
-molecular outcomes. CUDA-Q returns a collapsed state for one outcome per
-state-vector call. Each language also runs 128 shots on lookup input 7
-and 128 on molecular input 5. All outcomes must occur. Every shot must
-have zero work bits and lie in the exact support. The comparison of
-complex amplitudes uses state vectors, independently of shot counts.
-
-The verifier reports two absolute tests for every matrix $A$ of $n$
-columns. **Raw** compares unmodified entries to the exact reference,
-including each QASM branch weight. For the sector and energy tests it
-removes only the known molecular branch factor $1/2$ from QASM
-projections. **Unit** divides the whole matrix by the single positive
-number $\|A\|_F/\sqrt n$. This includes every address and work row.
-The ideal Frobenius norm is 4 for a molecular state matrix and 2 for
-a molecular QASM branch. The verifier prints the measured scale. No
-phase adjustment, separate column scaling or relative tolerance is used.
-
-The state-vector operations use binary64. Repeated Hadamards and T
-gates accumulate roundoff. For example, the static molecular circuit
-has 40 Hadamards and 77 T or inverse T gates. Raw errors, including the
-deviation of the measured scale from its known value, must be below
-$10^{-14}$. Unit errors must be below $10^{-15}$. These are empirical
-replay thresholds. The integer identities are exact.
-
-Here are the measured maxima, rounded up. The sector column compares
-all 16 rows for each of the six two-electron inputs to $H/64$.
-Ground energy is evaluated from the analytic ground projector on the
-two determinants 5 and 10 using a high-precision classical contraction.
-The two CUDA-Q languages gave the same maxima on each target.
-
-| Path | Test | All entries | Sector | Ground energy (hartree) |
-| --- | --- | ---: | ---: | ---: |
-| CUDA-Q `qpp-cpu` | Raw | 2.887 × 10⁻¹⁵ | 2.443 × 10⁻¹⁵ | 3.730 × 10⁻¹⁵ |
-| CUDA-Q `qpp-cpu` | Unit | 2.221 × 10⁻¹⁶ | 1.400 × 10⁻¹⁶ | 1.775 × 10⁻¹⁷ |
-| CUDA-Q `nvidia`, Tesla T4 | Raw | 3.220 × 10⁻¹⁵ | 2.665 × 10⁻¹⁵ | 4.080 × 10⁻¹⁵ |
-| CUDA-Q `nvidia`, Tesla T4 | Unit | 2.457 × 10⁻¹⁶ | 1.677 × 10⁻¹⁶ | 6.748 × 10⁻¹⁷ |
-| Qiskit 2.6.3 | Raw | 5.219 × 10⁻¹⁵ | 4.885 × 10⁻¹⁵ | 7.472 × 10⁻¹⁵ |
-| Qiskit 2.6.3 | Unit | 3.344 × 10⁻¹⁶ | 3.339 × 10⁻¹⁶ | 5.097 × 10⁻¹⁶ |
-
-For the molecular feedback circuit alone on the Tesla T4, the raw
-errors were at most $6.663\times10^{-16}$ for amplitudes,
-$4.450\times10^{-16}$ on the sector and $6.796\times10^{-16}$ hartree
-for the ground energy. The accelerator run used Python 3.13 and CUDA-Q
-0.17.0. All 88 native state tensors resided on the device. Both targets
-simulate quantum circuits, with no physical qubit noise model.
+Copyright 2026 [Natsuki Yamaguchi](https://copull.ai) ·
+[Proof repository](https://github.com/copull-ai/proofs)

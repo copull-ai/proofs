@@ -24,11 +24,11 @@ n=(1,1)、c=2、試行位置 (3,1) の最近点は (2,0)。距離の二乗は2�
 
 各入力と出力は符号なし整数。数値はビット幅。括弧内は引数の順序。
 
-blendWord → trism_guide_blend(a u8, b u8, x u8, c u8) → u32
+blendWord → copull_guide_blend(a u8, b u8, x u8, c u8) → u32
 
-mixedWord → trism_guide_mixed(a u8, b u8, y u8) → u32
+mixedWord → copull_guide_mixed(a u8, b u8, y u8) → u32
 
-weightWord → trism_guide_weight(a u8, b u8, c u8) → u32
+weightWord → copull_guide_weight(a u8, b u8, c u8) → u32
 
 ## 数値の根拠
 

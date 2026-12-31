@@ -1,6 +1,6 @@
 {
   "creditWord": {
-    "entry": "trism_lattice_credit",
+    "entry": "copull_lattice_credit",
     "examples": [
       [
         0
@@ -108,7 +108,7 @@
     "result": 8
   },
   "debitWord": {
-    "entry": "trism_lattice_debit",
+    "entry": "copull_lattice_debit",
     "examples": [
       [
         0
@@ -216,7 +216,7 @@
     "result": 8
   },
   "gateWord": {
-    "entry": "trism_lattice_gate",
+    "entry": "copull_lattice_gate",
     "examples": [
       [
         0,
@@ -426,7 +426,7 @@
     "result": 8
   },
   "massWord": {
-    "entry": "trism_lattice_mass",
+    "entry": "copull_lattice_mass",
     "examples": [
       [
         0,
@@ -636,7 +636,7 @@
     "result": 16
   },
   "pairWord": {
-    "entry": "trism_lattice_pair",
+    "entry": "copull_lattice_pair",
     "examples": [
       [
         0,

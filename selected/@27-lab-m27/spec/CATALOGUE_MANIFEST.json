@@ -26,7 +26,7 @@
   "sources": [
     {
       "filename": "proof/C58.lean",
-      "source_sha256": "fbb6548f0b6c55585908409be62b392f64f47604db719ec4124cfa55227c77ea",
+      "source_sha256": "c8d614f3dc969767f88b3a5ab58f1ab9691d84b0e74316844e5425413ac798f4",
       "signatures": [
         {
           "declaration": "theorem infinitude {D : Nat} (ns : ∀ k : Nat,D≠k^2) (N : Nat) :\n    ∃ x y : Nat, N<x ∧ 0<y ∧ x^2=D*y^2+1",

@@ -209,7 +209,7 @@
     }
   },
   "profile": "sampling",
-  "schema": "trism-scalar-reads/1",
+  "schema": "copull-scalar-reads/1",
   "source_sha256": "125834cf710208ed3b8c5b43ddbac3693c0bedf3537a155df67d90eefa07fe46",
   "subject_sha256": "c88b7262776a554d3a8ed89828aaffeb098276fa4bb8f1b1f64ea7c496240b93"
 }

@@ -1,0 +1,38 @@
+{
+  "lean": "4.36.0",
+  "author": "Natsuki Yamaguchi",
+  "website": "https://copull.ai",
+  "repository": "https://github.com/copull-ai/proofs",
+  "basis": "The module audit covers all constants, including generated declarations. The external replay covers the dependency closure of the exported public theorems, including dependencies from Init. The roots are the entry points for the structural check.",
+  "images": [
+    {
+      "name": "proof/HeavyweightQuantumBounds.lean",
+      "sha256": "3ab1faa5951c7405142965e0f6f0c4450a76ac8a67e5dc4f6bdb1634e5f0bad3",
+      "bytes": 46105,
+      "lines": 1175,
+      "explicit_imports": 0,
+      "constants": 323,
+      "axioms": [],
+      "elaborated_public_theorems": 139,
+      "leanchecker": "pass",
+      "nanoda_declarations": 797,
+      "permitted_axioms": [],
+      "elegance": "pass",
+      "verification_log_sha256": "792c290cd7cce10f5e71e589cca15cb3d7e1cf426707ce5b2591260a3d2ba952",
+      "roots": [
+        "Spectrum.rayleigh",
+        "Spectrum.balancedPair",
+        "Spectrum.closedShellDual",
+        "Spectrum.rotation",
+        "Dynamics.separate",
+        "Dynamics.probe",
+        "Spectrum.stepEnvelope",
+        "LocalPhase.hamming",
+        "LocalPhase.plaquette",
+        "LocalPhase.exchange",
+        "SelectSwap.readLoose",
+        "SelectSwap.readTight"
+      ]
+    }
+  ]
+}

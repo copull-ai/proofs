@@ -11,14 +11,14 @@
   "level": "archival",
   "limits": "A zero-length interval has no member. The Lean result concerns each original module. The separate C99 experiment has finite comparisons only.",
   "original_count": 2,
-  "originals": "f4b1eceaa8a157b4aefb92d202826b7811d4a963ea5be59dc66ac2516b8f2f6c",
+  "originals": "95323b2fabe0ff5846b1b2b3ab23055d7c153fc709a666e4f7fd9f3799781581",
   "subjects": {
     "proof/Argument.md": "280ce0dc46d842c55f92079f66606a81aeeced80799c90d62aac7b9f55ddd893",
     "proof/B49.lean": "8961a212bbbb25ab13e3d25966a2ec7cad3d2efdd845b2dd2ce45e393044a9cf",
     "proof/B50.lean": "8d661193e5d9522e68c279b78743cca08624d88de83d84f9159bee5b69f67a4d",
-    "receipts/originals.json": "f4b1eceaa8a157b4aefb92d202826b7811d4a963ea5be59dc66ac2516b8f2f6c",
+    "receipts/originals.json": "95323b2fabe0ff5846b1b2b3ab23055d7c153fc709a666e4f7fd9f3799781581",
     "src/kernels.c": "b880b6055ca62782b78003097f42feac076c15dbbb8e4fc2829b34fc9bfa7476",
-    "src/oracle.c": "2faaa4286120408d11d0ad1052bdfd756ffca1ccccc90e538c5fbb9feb953037"
+    "src/oracle.c": "7e8d3be8f92bdc955cb6cc38f87ee32f38c98bf170c857f96abe8ceda513f426"
   },
   "version": "1"
 }

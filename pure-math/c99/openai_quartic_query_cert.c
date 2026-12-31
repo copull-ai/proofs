@@ -3,7 +3,7 @@
 /* Repository & Zero-Axiom Lean 4.36.0 Proofs: https://github.com/copull-ai/proofs */
 /*
  * Pure ISO C99 Certifier + Unmodified Lean 4.36.0 M5 Kernel Slice for OpenAiQuarticQueryCore.lean
- * Motivated by public problem statement in openai/math (Apache-2.0), Family 284:
+ * Motivated by public problem statement in openai/math, Family 284.
  *   "The optimal quartic separation between randomized and quantum queries"
  *   (unformalized in openai/math as of commit 25d68c07).
  * The Lean file is a discrete lemma core: it does not define the separating function or the

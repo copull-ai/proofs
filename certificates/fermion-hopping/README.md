@@ -19,7 +19,7 @@ W^\dagger(Z_0+Z_1)W=2(X_0X_1+Y_0Y_1).
 $$
 
 A pulse has a turn $t=l+2h$ and a parity bit $r$. Put $s=(-1)^r t$ and
-$D_s=\operatorname{diag}(i^s,1,1,i^{-s})$. The parity is an input to the
+$D_s=\mathrm{diag}(i^s,1,1,i^{-s})$. The parity is an input to the
 local calculation. For adjacent sites it is zero. If intervening occupation
 bits contribute a sign, the caller supplies their parity.
 

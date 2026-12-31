@@ -7,8 +7,8 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-uint16_t trism_mhd_axial(uint8_t z, uint8_t w);
-uint32_t trism_mhd_minor(uint8_t a, uint8_t b, uint8_t x, uint8_t y);
+uint16_t copull_mhd_axial(uint8_t z, uint8_t w);
+uint32_t copull_mhd_minor(uint8_t a, uint8_t b, uint8_t x, uint8_t y);
 #ifdef __cplusplus
 }
 #endif

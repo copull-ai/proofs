@@ -1,18 +1,22 @@
 {
-  "lean": "4.36.0",
-  "basis": "Source digests and counts from the original Lean module checks. The module ledger covers all constants including generated declarations. The external count covers the dependency closure of all public theorems in the export, including dependencies from Init. The roots here are entry points for reading and additional axiom reports.",
+  "basis": "Independent replay of this edition. The axiom audit counts all module constants, including generated declarations. The external count covers the public theorem closure including dependencies from Init. The parent digest identifies the previous source, without carrying forward its verification result.",
+  "constants_elaboration": "lean -j1 -D Elab.async=false",
   "images": [
     {
-      "name": "proof/BarnardSteinerbergerLBChecked.lean",
-      "sha256": "132fe9b2ca9c304c9b229cb931d3a8c5d28d044e94dd04245c7ccd936b13c642",
-      "bytes": 164025,
-      "lines": 2079,
-      "explicit_imports": 0,
-      "constants": 387,
       "axioms": [],
-      "public_theorems": 96,
+      "bytes": 164016,
+      "constants": 387,
+      "edition_change": "Only attribution, comments and header placement changed. The mathematical declarations are unchanged.",
+      "elaborated_public_theorems": 96,
+      "elegance": "pass",
+      "explicit_imports": 0,
       "leanchecker": "pass",
+      "lines": 2079,
+      "name": "proof/BarnardSteinerbergerLBChecked.lean",
       "nanoda_declarations": 814,
+      "parent_sha256": "132fe9b2ca9c304c9b229cb931d3a8c5d28d044e94dd04245c7ccd936b13c642",
+      "permitted_axioms": [],
+      "public_theorems": 96,
       "roots": [
         "BarnardSteinerbergerLBChecked.autocorrelation_certificates",
         "BarnardSteinerbergerLBChecked.bound_exceeds_record",
@@ -30,19 +34,25 @@
         "Core.ChebBound.words_cheb_nonneg",
         "Core.AcorrCert.matched_nonneg",
         "Core.AcorrCert.certs_nonneg"
-      ]
+      ],
+      "sha256": "1745851331e99b66634b582efdc3ccb8e507a2df0575231b8c84f0b1136b63fe",
+      "verification_log_sha256": "cf672c276a09054f6814b80461799bbc7604c4688f490e394633df47038ee34e"
     },
     {
-      "name": "proof/BarnardSteinerbergerComplete.lean",
-      "sha256": "2f8eb92da96a508e7dffc1c69bcbfb4e316d12737f4d59ba6ec94e51770e563f",
-      "bytes": 764896,
-      "lines": 11998,
-      "explicit_imports": 0,
-      "constants": 2369,
       "axioms": [],
-      "public_theorems": 1057,
+      "bytes": 764623,
+      "constants": 2369,
+      "edition_change": "Only attribution, comments and header placement changed. The mathematical declarations are unchanged.",
+      "elaborated_public_theorems": 1057,
+      "elegance": "pass",
+      "explicit_imports": 0,
       "leanchecker": "pass",
+      "lines": 11998,
+      "name": "proof/BarnardSteinerbergerComplete.lean",
       "nanoda_declarations": 2554,
+      "parent_sha256": "2f8eb92da96a508e7dffc1c69bcbfb4e316d12737f4d59ba6ec94e51770e563f",
+      "permitted_axioms": [],
+      "public_theorems": 1057,
       "roots": [
         "BarnardSteinerbergerComplete.kronecker_bridge",
         "BarnardSteinerbergerComplete.integral_bridge",
@@ -61,7 +71,10 @@
         "BarnardSteinerbergerComplete.every_witness_integral",
         "BarnardSteinerbergerComplete.every_witness",
         "BarnardSteinerbergerComplete.every_witness_regular"
-      ]
+      ],
+      "sha256": "82ed15ea5a8843df08ce66c5d049761f92ed947220e8daa76011fef02a404819",
+      "verification_log_sha256": "2d911bf07b64d613b70b60fff68ff3551f1e247beba85786914ef0c902fb7e7f"
     }
-  ]
+  ],
+  "lean": "4.36.0"
 }

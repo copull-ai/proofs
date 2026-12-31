@@ -1,4 +1,7 @@
-/* SPDX-License-Identifier: MIT */
+/* SPDX-License-Identifier: MIT
+ * SPDX-FileCopyrightText: 2026 Natsuki Yamaguchi <https://copull.ai>
+ * https://github.com/copull-ai/proofs
+ */
 #include "net.h"
 #include <stdlib.h>
 #include <string.h>
@@ -99,7 +102,9 @@ Network *majorities(const char *path,unsigned ni,unsigned no)
     Network *net=calloc(1,sizeof *net);
     Tokens *r=malloc(sizeof *r);
     int c,end=0;
-    require(f && net && r,"Verilog input");
+    require(f != NULL,"Verilog input");
+    require(net != NULL,"network allocation");
+    require(r != NULL,"token allocation");
     while((c=fgetc(f))!=EOF)require(c!='#' && c!=92 && c!='\r',"restricted Verilog grammar");
     require(!ferror(f) && !fseek(f,0,SEEK_SET),"Verilog read");
     require(read_tokens(f,r),"module missing");pins(net,r,ni+no,ni,0);

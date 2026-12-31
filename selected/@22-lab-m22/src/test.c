@@ -1,7 +1,7 @@
 /* SPDX-License-Identifier: MIT */
 /* Copyright (c) 2026 Natsuki Yamaguchi | https://copull.ai */
 /* Repository & Zero-Axiom Lean 4.36.0 Proofs: https://github.com/copull-ai/proofs */
-/* Edition dispatch entry; shared replay runner lives in ../../scripts/copull_test_harness.h */
+/* Edition dispatch entry; shared replay runner lives in ../../../scripts/copull_test_harness.h */
 
 #ifndef _XOPEN_SOURCE
 #define _XOPEN_SOURCE 700
@@ -39,4 +39,4 @@ static uint64_t call_kernel(const char *entry, const uint64_t *a, size_t nargs) 
     return 0u;
 }
 
-#include "copull_test_harness.h"
+#include "../../../scripts/copull_test_harness.h"

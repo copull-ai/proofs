@@ -4,7 +4,7 @@ module check;
     reg [31:0] a, b, c, d, previous, code;
     wire [31:0] y;
     integer file, count, reset_row, seen;
-    trism_word dut(.a(a), .b(b), .c(c), .d(d), .y(y));
+    copull_word dut(.a(a), .b(b), .c(c), .d(d), .y(y));
     initial begin
         file = $fopen("input.txt", "r");
         if (!file) $fatal(1, "missing vectors");

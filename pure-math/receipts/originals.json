@@ -1,5 +1,5 @@
 {
-  "basis": "These are the v0.27 source hashes and sizes. The counts come from Lean 4.36.0 with synchronous elaboration. The public verifier recompiles each module, checks the count and every constant for axiom dependencies, and queries the named theorems separately. Source comments and licensing changed from v0.26.",
+  "basis": "These are the current source hashes and sizes. The counts come from Lean 4.36.0 with synchronous elaboration. The public verifier recompiles each module, checks the count and every constant for axiom dependencies, and queries the named theorems separately.",
   "constants_elaboration": "lean -j1 -D Elab.async=false",
   "images": [
     {
@@ -67,11 +67,18 @@
     },
     {
       "axioms": [],
-      "bytes": 897520,
+      "bytes": 897548,
       "constants": 1818,
+      "edition_change": "Renamed the lemma for the first coordinate of the embedding. The compiler output is byte-identical to the previous edition.",
+      "elaborated_public_theorems": 610,
+      "elegance": "pass",
       "explicit_imports": 0,
+      "leanchecker": "pass",
       "lines": 10404,
       "name": "proof/GrasslF6MubCore.lean",
+      "nanoda_declarations": 2035,
+      "parent_sha256": "56d153c802f84e367c61928dd23abd3401ee3864609087862686689b58d28585",
+      "permitted_axioms": [],
       "roots": [
         "GrasslF6Mub.grassl_48_completeness",
         "GrasslF6Mub.grasslIsOrth64_iff_orth",
@@ -112,7 +119,8 @@
         "GrasslF6Mub.f6FieldQ_trichotomy",
         "GrasslF6Mub.no_fourth_mub_symH1_muQ"
       ],
-      "sha256": "56d153c802f84e367c61928dd23abd3401ee3864609087862686689b58d28585"
+      "sha256": "f203ce1a6a3bbbaba91923b8e4c2ab5f2498d3cd2703c7d80bcd417e29b74567",
+      "verification_log_sha256": "98f5de3645e7fca1942b9758eff8d9387cfccaa1c3b04530de960dd9ca7ef7e6"
     },
     {
       "axioms": [],

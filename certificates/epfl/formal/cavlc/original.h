@@ -1,3 +1,4 @@
+/* Copull | Natsuki Yamaguchi | https://copull.ai | https://github.com/copull-ai/proofs */
 /* SPDX-License-Identifier: MIT */
 /* Verification table transcribed by Natsuki Yamaguchi, Copull | https://copull.ai */
 /* EPFL Combinational Benchmark Suite. See LICENSE.epfl. */

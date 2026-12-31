@@ -46,7 +46,7 @@
     },
     {
       "filename": "proof/S62.lean",
-      "source_sha256": "e6716e893d19c27f610cdee3b32b1f928456f1942ad5f61b7ba63a77c09e351a",
+      "source_sha256": "082bb382f1bc939e88f71ea0341e77eca6ad83cc00fc56c45179450f83ebf4ce",
       "signatures": [
         {
           "declaration": "theorem error_tail_all {n : Nat} (d : Nat) (p : Polynomial n) (hp : DegreeLE d p) :\n    (agreement p).length+lowerTail n d≤2^n",

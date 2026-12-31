@@ -71,6 +71,7 @@ check_circuit_export() (
     # Keep both exporters independent, even when running the full suite.
     local name=${target%%/*}
     local prefix=$work/$name.$mode
+    local digests=$PWD/certificates/$name/receipts/export.sha256
     local file
     local -a files circuits
     shopt -s nullglob dotglob
@@ -87,10 +88,11 @@ check_circuit_export() (
     test ! -s "$work/err"
     files=(*)
     circuits=(*.qasm)
-    (( ${#files[@]} == ${#circuits[@]} + 5 ))
-    for file in exact.txt kernels.hpp kernels.py replay.cpp verify.py "${circuits[@]}"; do
+    (( ${#files[@]} == ${#circuits[@]} + 1 ))
+    for file in exact.txt "${circuits[@]}"; do
         [[ -f $file && ! -L $file && -s $file ]]
     done
+    sha256sum --strict --check --quiet "$digests"
     for file in "${circuits[@]}"; do grep -Fxq 'OPENQASM 3.0;' "$file"; done
     case "$name" in
         quantum-kernels)
@@ -119,21 +121,6 @@ check_circuit_export() (
             grep -Fxq 'if (m1) {' molecule_feedback.qasm
             test "$(grep -c ' = measure ' lookup_feedback.qasm)" -eq 1
             test "$(grep -c ' = measure ' molecule_feedback.qasm)" -eq 2
-            # Pin the complete export used in the published simulator comparisons.
-            sha256sum --strict --check --quiet <<'EXPORTS'
-ce50fcd88bee858d1eaadd3fdc388511c62ebff70395960666f06de044c0ece1  exact.txt
-8f456363293c75a01b4071821402f4eea30a76774b3e102ca6cf6b5fc49c115d  fredkin.qasm
-37cb8aa800079441ecefdc43c8962d875cd61f9b7fde7ac60a6d820454eea253  kernels.hpp
-8791d1723247fb57b1c5af89c16c0a3013ad78d6c93b1b9c4a75f4483d0f93cb  kernels.py
-ba2858eaadc86184f14325630b6ccaeb261126a3edebf08c24c252b27c2f70a0  lookup.qasm
-409d4f709e2dcac5d467c448c54ef44b2de3e90d7011e2e9d2d2e70508297aa3  lookup_feedback.qasm
-f1eb2d6585c3233947d7e5136cb1e7ce65415a31ede20497763ff7436340318c  molecule.qasm
-25a732c4c606a114066d1d2eca58aad1dc87d00464bb8529222d2c9c8fc1196b  molecule_feedback.qasm
-74bfeceda9c33a653d5e8f7209fc5c49d71132c8860fc963eefd49c59ac818c0  replay.cpp
-2f88fe3db13aefd83f7b150a6fe9da56ae015d4100b7f37ea57808200de4b4c5  temporary_and.qasm
-2810b6884377919797780535da9b31478b58e848230fb70d0669493c6646ff95  toffoli.qasm
-75f8fd3dca3ac1d677aa5198691a3ebb53c8ec2a57416304110d9813c52f1397  verify.py
-EXPORTS
             # Even a collision late in the file list must leave the directory unchanged.
             for file in "${files[@]}"; do
                 (

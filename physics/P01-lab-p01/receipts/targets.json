@@ -191,7 +191,7 @@
     }
   },
   "profile": "sampling",
-  "schema": "trism-scalar-reads/1",
+  "schema": "copull-scalar-reads/1",
   "source_sha256": "ef29fe29e1b5dab680686f504edbb00e0bc5f12835f42407da07108e51b2b33e",
   "subject_sha256": "12fb9adc74eef3966e53f214de101dfb18bbf4ec5d6d1d95c086c2159ef5f03c"
 }

@@ -1,14 +1,14 @@
 set_option genInjectivity false
 set_option autoImplicit false
-
--- [trism-project] module Core.Word
-
+-- SPDX-License-Identifier: MIT
+-- SPDX-FileCopyrightText: 2026 Natsuki Yamaguchi <https://copull.ai>
+-- SPDX-FileComment: https://github.com/copull-ai/proofs
 /-!
 # Core.Word — L0 Root Module (Zero Imports, Zero Axioms)
 
-Unifies the `TrismCore`, `WordRecoveryBasis`, and `LeanWebPosetCore` Nat and
-unboxed machine-word (`UInt8` / `UInt32` / `UInt64`) arithmetic bases into a
-single zero-axiom root module.
+This module combines natural number arithmetic and
+unboxed machine-word (`UInt8` / `UInt32` / `UInt64`) arithmetic in a
+single arithmetic library.
 -/
 
 namespace Core.Word
@@ -155,7 +155,7 @@ theorem u64_mul_noWrap (a b : UInt64) (h : noWrap64 (a.toNat * b.toNat)) :
 
 end Core.Word
 
--- [trism-project] module Core.Algebra
+-- Module Core.Algebra
 
 /-!
 # Core.Algebra — L0 Polymorphic Algebra & Quotient-Free Signed Pair `Rep`
@@ -239,7 +239,7 @@ theorem OrderedRing.nonneg_sub_of_le {α : Type} (O : OrderedRing α) {a b : α}
 
 end Core.Algebra
 
--- [trism-project] module Core.Bits
+-- Module Core.Bits
 
 /-!
 # Core.Bits — L0 Bit Algebra for Unsigned Machine-Word Operators
@@ -266,7 +266,7 @@ theorem div_small {x m : Nat} (h : x < m) : x / m = 0 :=
 
 end Core.Bits
 
--- [trism-project] module Core.IntervalWord
+-- Module Core.IntervalWord
 
 /-!
 # Core.IntervalWord — L0 Continuum Bounds from Grid Evaluations and Word-Level Lifts
@@ -337,7 +337,7 @@ theorem interp_right {α : Type} (O : OrderedRing α) (val : Nat → α) (k : Na
 
 end Core.IntervalWord
 
--- [trism-project] module Core.Radix
+-- Module Core.Radix
 
 /-!
 # Core.Radix — L0 Information-Space Width, Base-256 Radix & Montgomery/CRT Bridge
@@ -376,7 +376,7 @@ theorem evalRadix_append (base : Nat) (xs ys : List Nat) :
 
 end Core.Radix
 
--- [trism-project] module Core.Poly
+-- Module Core.Poly
 
 /-!
 # Core.Poly — L0 coefficient lists, exact products and packed certificates
@@ -826,7 +826,7 @@ theorem digitsLeTree_sound (X c : Nat) (hX : 0 < X) (hc : c < X) : ∀ d n,
 
 end Core.Poly
 
--- [trism-project] module Core.StepConv
+-- Module Core.StepConv
 
 /-!
 # Core.StepConv — L0 autoconvolution of a signed step function, at every shift
@@ -1012,7 +1012,7 @@ theorem natsOf_length : ∀ l : List UInt64, (natsOf l).length = l.length
 
 end Core.StepConv
 
--- [trism-project] module Core.Long
+-- Module Core.Long
 
 /-!
 # Core.Long — the packed certificate for very long lists
@@ -1191,7 +1191,7 @@ theorem eval_mod (m : Nat) (hm : 0 < m) : ∀ l : List Nat, evalRadix (m + 1) l 
 
 end Core.Long
 
--- [trism-project] module Core.CrossConv
+-- Module Core.CrossConv
 
 /-!
 # Core.CrossConv — L0 cross-convolution of two nonnegative step functions, at every shift
@@ -2266,7 +2266,7 @@ theorem trees_knot_digit (w D M k0 k : Nat) (tp tq tk : LeafTree) (P R : Nat) (h
 
 end Core.CrossConv
 
--- [trism-project] entry ErdosOverlapPure.lean
+-- Main file ErdosOverlapPure.lean
 
 /-!
 # ErdosOverlapPure — a step function on 768 cells whose overlap with its complement is bounded at every shift

@@ -24,15 +24,15 @@ A local collision with equal weights. The product test is sufficient. Streaming 
 
 Arguments and results are unsigned. The number gives the width in bits. Parentheses give argument order.
 
-creditWord → trism_lattice_credit(x u8) → u8
+creditWord → copull_lattice_credit(x u8) → u8
 
-debitWord → trism_lattice_debit(x u8) → u8
+debitWord → copull_lattice_debit(x u8) → u8
 
-gateWord → trism_lattice_gate(a u8, b u8, c u8, d u8) → u8
+gateWord → copull_lattice_gate(a u8, b u8, c u8, d u8) → u8
 
-massWord → trism_lattice_mass(a u8, b u8, c u8, d u8) → u16
+massWord → copull_lattice_mass(a u8, b u8, c u8, d u8) → u16
 
-pairWord → trism_lattice_pair(x u8, y u8) → u16
+pairWord → copull_lattice_pair(x u8, y u8) → u16
 
 ## What was checked
 

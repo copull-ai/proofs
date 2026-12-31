@@ -26,7 +26,7 @@
   "sources": [
     {
       "filename": "proof/S56.lean",
-      "source_sha256": "dec0dd6c25611b9fc95d658299381435a2e210b9170937b525106cc89977c296",
+      "source_sha256": "f381a3bacd1b99f7d117d7389e27924919fc3d271cf69729c4ba53d40a3c7dc6",
       "signatures": [
         {
           "declaration": "theorem exact_plain (m : Bool) {n : Nat} (cap : n≤10000) :\n    ExactProduct m n (plain m n)",

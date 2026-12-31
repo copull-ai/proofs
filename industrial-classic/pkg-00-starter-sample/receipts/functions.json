@@ -137,7 +137,7 @@
     "compiler": "Clang and LLD 23.1.1",
     "exports": [
       "memory",
-      "trism_word"
+      "copull_word"
     ],
     "host": "Node.js",
     "imports": [],

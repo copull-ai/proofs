@@ -1,0 +1,420 @@
+{
+  "author": "Natsuki Yamaguchi",
+  "base_commit": "630c1c4320202f2bc55de98368ee5420284cdb68",
+  "changes": [
+    "Preserved the previous edition of the order 2572 construction and its notices at the parent revision. This checkout includes the order 2396 construction.",
+    "Updated the public identifiers, attribution and source records in the carried editions. The archive guide describes the interface changes.",
+    "Extended the edition verifier to check the release inventory, source records and the contribution ledger. Added host, export and negative tests.",
+    "Retained the 32 ordered proof traces under .rup and .rup.gz names with byte-identical contents. Updated the replay commands and indexes.",
+    "Nine circuit source files now use checked workspace allocations or scoped state. The original formulas, circuit descriptions and proof traces are unchanged."
+  ],
+  "credits": [
+    {
+      "credit": "Robert Hanson, data. Natsuki Yamaguchi, adaptation and proof.",
+      "source": "certificates/hadamard/README.md",
+      "work": "Matrix of order 2396"
+    },
+    {
+      "credit": "EPFL benchmark contributors and the mapping authors listed with the circuits.",
+      "source": "certificates/epfl/README.md",
+      "work": "Circuit benchmarks and reference mappings"
+    },
+    {
+      "credit": "EPFL benchmark contributors and circuit authors credited with the source files.",
+      "source": "certificates/epfl-mig/README.md",
+      "work": "Arithmetic and logic circuits"
+    }
+  ],
+  "entries": [
+    {
+      "author": "Natsuki Yamaguchi",
+      "checker": "certificates/block-encoding/c99/block_shift_cert.c",
+      "checker_license": "MIT",
+      "checker_sha256": "a1ae5753e51340a253ae090c9b55c63cbbcf0e309561993751a373bf1df3913e",
+      "guide": "certificates/block-encoding/README.md",
+      "guide_sha256": "1e3873e2270f103615a541a33df70520cf78a517e5b38209e25dc421ec82b631",
+      "id": "block-encoding",
+      "introduced": "0.35",
+      "kernel": "certificates/block-encoding/c99/block_shift_cert.c",
+      "kernel_license": "MIT",
+      "kernel_sha256": "a1ae5753e51340a253ae090c9b55c63cbbcf0e309561993751a373bf1df3913e",
+      "license": "LicenseRef-NatsukiYamaguchi-Academic-NC-1.0",
+      "source": "certificates/block-encoding/proof/BlockEncodingShift.lean",
+      "source_sha256": "b59c1dee27a5ace90f65a30a7ec9e7dc9301169b6f66fc8e187ce567aa396a64",
+      "summary": "Sector identities and coefficient estimates for number-preserving operators.",
+      "symbols": [
+        "l_Encoding_pulse"
+      ],
+      "title": "Block encoding on a number sector"
+    },
+    {
+      "author": "Natsuki Yamaguchi",
+      "checker": "certificates/fermion-hopping/c99/fermion_hopping_cert.c",
+      "checker_license": "MIT",
+      "checker_sha256": "59dc1612be1dae1941df87e89a812ab67efa593b824601745145cad83430f391",
+      "guide": "certificates/fermion-hopping/README.md",
+      "guide_sha256": "72530d6ded956dc7afae9468e574833b1b2a841c5c88f45b6e10c213f4c35821",
+      "id": "fermion-hopping",
+      "introduced": "0.35",
+      "kernel": "certificates/fermion-hopping/c99/fermion_hopping_cert.c",
+      "kernel_license": "MIT",
+      "kernel_sha256": "59dc1612be1dae1941df87e89a812ab67efa593b824601745145cad83430f391",
+      "license": "LicenseRef-NatsukiYamaguchi-Academic-NC-1.0",
+      "source": "certificates/fermion-hopping/proof/FermionHopping.lean",
+      "source_sha256": "79bc627515f54d645c9755130d42a3429701d89f6a3f5755088a519e65776298",
+      "summary": "Signed hopping and the action of a two-mode exchange.",
+      "symbols": [
+        "l_Hopping_hopWord"
+      ],
+      "title": "Fermion hopping"
+    },
+    {
+      "author": "Natsuki Yamaguchi",
+      "checker": "certificates/gaussian-positivity/c99/gaussian_kernel_cert.c",
+      "checker_license": "LicenseRef-NatsukiYamaguchi-Academic-NC-1.0",
+      "checker_sha256": "22a72de1b9d1ee0f4ca6392b0e275ace673f5b15d828e6c192af6acb3326ceac",
+      "guide": "certificates/gaussian-positivity/README.md",
+      "guide_sha256": "3761894d2d2702b4dba88ece6812e47dc9f0121dd01b8016901e6f9371ace300",
+      "id": "gaussian-positivity",
+      "introduced": "0.38",
+      "kernel": "certificates/gaussian-positivity/c99/gaussian_kernel_scalar.c",
+      "kernel_license": "MIT",
+      "kernel_sha256": "e9ef469d587810f2476d7e03c0b8ef62e0af2c6a8a37e4f532010647c2009fb0",
+      "license": "LicenseRef-NatsukiYamaguchi-Academic-NC-1.0",
+      "source": "certificates/gaussian-positivity/proof/GaussianKernelPositivityCore.lean",
+      "source_sha256": "3f5509163cdb91859bd5852b3b03b9af309f9f66e6481c0245a4008f055d36b0",
+      "summary": "Gaussian Gram factorization, exact zero criteria on separated nodes and a bounded energy observer.",
+      "symbols": [
+        "l_GaussianKernel_observe"
+      ],
+      "title": "Finite Gaussian moment matrices and a bounded energy observer"
+    },
+    {
+      "author": "Natsuki Yamaguchi",
+      "checker": "certificates/heavyweight-quantum/c99/heavyweight_quantum_cert.c",
+      "checker_license": "LicenseRef-NatsukiYamaguchi-Academic-NC-1.0",
+      "checker_sha256": "1b297b1c001ebac7ee38f50f1d72ca22459373ed1aecdbc5f0fc1be41b20b3a7",
+      "guide": "certificates/heavyweight-quantum/README.md",
+      "guide_sha256": "d1e1b81bfc7fe88b66bbba65ebcac3da70d8dbae9fb444d77a84ecc3622200af",
+      "id": "heavyweight-quantum",
+      "introduced": "0.38",
+      "kernel": "certificates/heavyweight-quantum/c99/heavyweight_quantum_cert.c",
+      "kernel_license": "LicenseRef-NatsukiYamaguchi-Academic-NC-1.0",
+      "kernel_sha256": "1b297b1c001ebac7ee38f50f1d72ca22459373ed1aecdbc5f0fc1be41b20b3a7",
+      "license": "LicenseRef-NatsukiYamaguchi-Academic-NC-1.0",
+      "source": "certificates/heavyweight-quantum/proof/HeavyweightQuantumBounds.lean",
+      "source_sha256": "3ab1faa5951c7405142965e0f6f0c4450a76ac8a67e5dc4f6bdb1634e5f0bad3",
+      "summary": "Conditional spectral inequalities and exact minima in two finite lookup menus.",
+      "symbols": [
+        "l_SelectSwap_kernel"
+      ],
+      "title": "Spectral bounds and two exact lookup minima"
+    },
+    {
+      "author": "Natsuki Yamaguchi",
+      "checker": "certificates/kagome-nmr/c99/kagome_nmr_cert.c",
+      "checker_license": "LicenseRef-NatsukiYamaguchi-Academic-NC-1.0",
+      "checker_sha256": "6eee7ece547c6bcd1d4751839a99bc3d29b5664fd3308fc409c9105b827ec57f",
+      "guide": "certificates/kagome-nmr/README.md",
+      "guide_sha256": "a582279b99a61ae3d52fb6a1922a6bbf656aa9d6fbbda4994fe65422b648040e",
+      "id": "kagome-nmr",
+      "introduced": "0.38",
+      "kernel": "certificates/kagome-nmr/c99/kagome_nmr_cert.c",
+      "kernel_license": "LicenseRef-NatsukiYamaguchi-Academic-NC-1.0",
+      "kernel_sha256": "6eee7ece547c6bcd1d4751839a99bc3d29b5664fd3308fc409c9105b827ec57f",
+      "license": "LicenseRef-NatsukiYamaguchi-Academic-NC-1.0",
+      "source": "certificates/kagome-nmr/proof/KagomeNmrBounds.lean",
+      "source_sha256": "f366d9269dfbecc42d8fdce9c22ebd357ed217fff1024871c2ee6cec9c673034",
+      "summary": "Colour, rank, plan and conditional work bounds for two fixed spin networks.",
+      "symbols": [
+        "l_SpinNetwork_Capacity_kernel"
+      ],
+      "title": "Discrete bounds for the Kagome and NMR spin networks"
+    },
+    {
+      "author": "Natsuki Yamaguchi",
+      "checker": "certificates/langlands-ramanujan/c99/langlands_bridge_cert.c",
+      "checker_license": "LicenseRef-NatsukiYamaguchi-Academic-NC-1.0",
+      "checker_sha256": "4fab4232f62a7d51bb2331b2c91f8b3a3c91e858f2b793e9fd41394b4f37dc62",
+      "guide": "certificates/langlands-ramanujan/README.md",
+      "guide_sha256": "cc93acf1cea560669c2411e2bf91d542d776ab3b4b3e4b626934b06789d404aa",
+      "id": "langlands-ramanujan",
+      "introduced": "0.38",
+      "kernel": "certificates/langlands-ramanujan/c99/langlands_bridge_scalar.c",
+      "kernel_license": "LicenseRef-NatsukiYamaguchi-Academic-NC-1.0",
+      "kernel_sha256": "538fe0096261342f0936ea549748b9c560c33a79aff04a11157885279ed9457c",
+      "license": "LicenseRef-NatsukiYamaguchi-Academic-NC-1.0",
+      "rust": [
+        {
+          "license": "LicenseRef-NatsukiYamaguchi-Academic-NC-1.0",
+          "path": "certificates/langlands-ramanujan/rust/langlands_bridge.rs",
+          "sha256": "83338e298812a8b9b2eb4c4bf3e096b25161f2a035f337130b57f66b8b3ad200"
+        }
+      ],
+      "source": "certificates/langlands-ramanujan/proof/LanglandsRamanujanShtukaBridge.lean",
+      "source_sha256": "5aa3b844cb7eb368a54d28f962a1dbd0911a855fdc9f6d169f0954b6c262dfc4",
+      "summary": "Conditional spectral comparison, a five-cycle lattice obstruction, trace reconstruction and word streams.",
+      "symbols": [
+        "l_Bridge_Packet_step",
+        "l_Bridge_UnitProduct_step"
+      ],
+      "title": "Square levels, integral lattices and character streams"
+    },
+    {
+      "author": "Natsuki Yamaguchi",
+      "checker": "certificates/lattice-cohomology/c99/lattice_cohomology_cert.c",
+      "checker_license": "MIT",
+      "checker_sha256": "cab3fbccffe7477734259b2098db5c578325f22423c8bd0f125584c343f94429",
+      "guide": "certificates/lattice-cohomology/README.md",
+      "guide_sha256": "1fc886a64970e0748e55d55ae405256bf364f3ba73ad01bfbac33fbe07fb9782",
+      "id": "lattice-cohomology",
+      "introduced": "0.35",
+      "kernel": "certificates/lattice-cohomology/c99/lattice_cohomology_cert.c",
+      "kernel_license": "MIT",
+      "kernel_sha256": "cab3fbccffe7477734259b2098db5c578325f22423c8bd0f125584c343f94429",
+      "license": "LicenseRef-NatsukiYamaguchi-Academic-NC-1.0",
+      "source": "certificates/lattice-cohomology/proof/LatticeCohomology.lean",
+      "source_sha256": "e5610ca16387d16542c1f527c7b419f232c7caf2a2f79a6ac4b78b86eeef706a",
+      "summary": "Plaquette phases, loop representatives and finite lattice checks.",
+      "symbols": [
+        "l_Lattice_plaquetteWord"
+      ],
+      "title": "Lattice phases"
+    },
+    {
+      "author": "Natsuki Yamaguchi",
+      "checker": "certificates/molecular-block-encoding/c99/molecular_block_cert.c",
+      "checker_license": "MIT",
+      "checker_sha256": "79f84f28bc74c9d962c5773b69727a647f7deec77469c0668ddee46337d2496f",
+      "guide": "certificates/molecular-block-encoding/README.md",
+      "guide_sha256": "1e887a2fc811c7bff8bee441c616f091c0b1b7ee208653ae434760e119050cc6",
+      "id": "molecular-block-encoding",
+      "introduced": "0.37",
+      "kernel": "certificates/molecular-block-encoding/c99/molecular_block_cert.c",
+      "kernel_license": "MIT",
+      "kernel_sha256": "79f84f28bc74c9d962c5773b69727a647f7deec77469c0668ddee46337d2496f",
+      "license": "LicenseRef-NatsukiYamaguchi-Academic-NC-1.0",
+      "source": "certificates/molecular-block-encoding/proof/MolecularBlockEncoding.lean",
+      "source_sha256": "92847e53ed4e1647901d734d8700bd23215cb2df87fb962842a8222baab1ce54",
+      "summary": "An exact four-orbital dyadic model with sector optimality and measured routing.",
+      "symbols": [
+        "l_Molecular_routeWord"
+      ],
+      "title": "Molecular block encoding with measurement feedback"
+    },
+    {
+      "author": "Natsuki Yamaguchi",
+      "checker": "certificates/ndjson-slicer/c99/export_cone_slicer_cert.c",
+      "checker_license": "MIT",
+      "checker_sha256": "7c05c819b8542c94e3c86444c48919d53b76742b3dc072e88dae3683a63cd49e",
+      "diagnosis": "docs/OBSERVATIONS.json",
+      "diagnosis_sha256": "2f8c656957ffe5360f3e0544594605c93ddde2a86f3534d905325a33ae4e66b2",
+      "guide": "certificates/ndjson-slicer/README.md",
+      "guide_sha256": "82a29897d87ecb87b312628e9d29e48f3110f4237d5c155cade2485ee468b887",
+      "host": "certificates/ndjson-slicer/c99/ndjson_cone_slicer.c",
+      "host_license": "MIT",
+      "host_sha256": "284d118e80d3777fa8ca7ccea022c8b0d471f089ae49d74afed078dace6712d6",
+      "id": "ndjson-slicer",
+      "indexed": "certificates/ndjson-slicer/c99/indexed_cone_slicer.c",
+      "indexed_license": "MIT",
+      "indexed_sha256": "aa4ffb50e97d0a06dd9eff983d7ce34b5fd914068f774bb84cc9c057f980707d",
+      "introduced": "0.38",
+      "kernel": "certificates/ndjson-slicer/c99/export_cone_slicer_kernel.c",
+      "kernel_license": "MIT",
+      "kernel_sha256": "827c4407919e64c4d7525f55cbef55680a42e1c51503760641a0f1f737f2c8d9",
+      "license": "MIT",
+      "manual": "docs/SUTHERLAND_CON_RON_VERIFICATION_GUIDE.md",
+      "manual_sha256": "7c7828031d3d051787dfc384e7e8bea7147fafba529ac33d487cfd8274c5b379",
+      "membership": "certificates/ndjson-slicer/c99/verify_memberships.c",
+      "membership_license": "MIT",
+      "membership_sha256": "250d244f8c8de18df6f29252ff58ac1a55235fbc411aaa227eb4ba317c676351",
+      "observations": "certificates/ndjson-slicer/receipts/whole-export.json",
+      "observations_sha256": "a9c558b1647d560c5408d3a42115be13a6590d62b7122906f29146b140f59df3",
+      "records": [
+        {
+          "path": "certificates/ndjson-slicer/receipts/challenge-locator.tsv",
+          "sha256": "9240a082fb5929d0fef474f80be577d1e470fb2b81a10c66519933a36a7538a2"
+        },
+        {
+          "path": "certificates/ndjson-slicer/receipts/challenge.json",
+          "sha256": "91ebeed07775fdf084dd49fd28268cf379376faa4fb6ffa8001f6eabb6514f55"
+        },
+        {
+          "path": "certificates/ndjson-slicer/receipts/checker-runs.json",
+          "sha256": "ebe3f13d784f649c2fd23d92dc2561a9a9ccf14a636e97ff0ef0416e1e101b6b"
+        },
+        {
+          "path": "certificates/ndjson-slicer/receipts/coverage-checks.json",
+          "sha256": "ca39bf046106e40a00ec1f4e6bf20e5c2ccd4fc53790096edd8481e9b0cdf8be"
+        },
+        {
+          "path": "certificates/ndjson-slicer/receipts/examples.json",
+          "sha256": "0cba6b9a3882c0b628196293b349b291b7ae432bdd833c85f654e66f677b3b09"
+        },
+        {
+          "path": "certificates/ndjson-slicer/receipts/implementation.json",
+          "sha256": "51c07ebfc0b8d5ba592429e2b600b57d761c7ad6663234264f6c3eb659750c75"
+        },
+        {
+          "path": "certificates/ndjson-slicer/receipts/module-controls.json",
+          "sha256": "23ee6baa6fd3d2564db7a33b58f439db3c90253915dcc7ca99d12e834896a8a4"
+        },
+        {
+          "path": "certificates/ndjson-slicer/receipts/paired-period.json",
+          "sha256": "e2b8e3ce6a28dda7ada4ee24d3e4fc2311112cc5da5b135606296ed309d7137c"
+        },
+        {
+          "path": "certificates/ndjson-slicer/receipts/physical-partition.json",
+          "sha256": "de7fa8ea1bc2580be547054c96ce7ea74f7f72802ac6e7f06c7ebc4608be48c9"
+        },
+        {
+          "path": "certificates/ndjson-slicer/receipts/solution-locator.tsv",
+          "sha256": "c0358297507903769247e747937038e5d2fbb8caec2d0add10b54d4ca3bcdb70"
+        },
+        {
+          "path": "certificates/ndjson-slicer/receipts/solution.json",
+          "sha256": "dc39a0c2157f0e7039639a73ae3db1c6929edde8e5bbd69e3927f3a92404d164"
+        },
+        {
+          "path": "certificates/ndjson-slicer/receipts/state-counts.json",
+          "sha256": "239ff14d308221541538a7d14d585f51d3bfd83392b71d77fa4eadc29a377437"
+        }
+      ],
+      "replay": "certificates/ndjson-slicer/c99/cone_replay.h",
+      "replay_license": "MIT",
+      "replay_sha256": "f9777c2ca57b20ad07d53b098ed2aaa7618e2469383744fefdbca7216553353e",
+      "requests": [
+        {
+          "path": "certificates/ndjson-slicer/requests/README.md",
+          "sha256": "c4d9760e837eefb42ffdc93d1085c201a2f93d3fe97e632a6425958d8d4653a7"
+        },
+        {
+          "path": "certificates/ndjson-slicer/requests/challenge.ids",
+          "sha256": "8bdc0c5a792ef659ca62631754ca26bcc9ec683779a22237f1f350761d18af04"
+        },
+        {
+          "path": "certificates/ndjson-slicer/requests/expanded.sha256",
+          "sha256": "d615f14de224cbb5bc11330caa4aa7d824ad6f8285197fb4dbd133c89bbcdf60"
+        },
+        {
+          "path": "certificates/ndjson-slicer/requests/extra19.ids",
+          "sha256": "a2d4a3b8c5b1a5224bdb03fe191d2f9c143404e363cbc070b58f6a2472ad2f9f"
+        },
+        {
+          "path": "certificates/ndjson-slicer/requests/pilot.txt",
+          "sha256": "c6cce8d183e60db4ee9b8680e707f6ad6332526a9991c6515e5fa178ea62981c"
+        },
+        {
+          "path": "certificates/ndjson-slicer/requests/sixty_four.ids",
+          "sha256": "d9ef955f7aa0be6fa135c0a3d3f83ff5e25648989c2c93487a7d00654ccd5fe6"
+        },
+        {
+          "path": "certificates/ndjson-slicer/requests/solution.ids",
+          "sha256": "9f9a36eaca76ef558e0f4774bf6b809bd92a2e18540902c6c7b16b1a3ccff1d0"
+        }
+      ],
+      "rust": [
+        {
+          "license": "MIT",
+          "path": "certificates/ndjson-slicer/rust/check_and_slice.rs",
+          "sha256": "c944293c81b8eba34c51ebf4c9ca3a42ea218c65caf8443309dd94181f9000ca"
+        },
+        {
+          "license": "MIT",
+          "path": "certificates/ndjson-slicer/rust/export_cone_slicer.rs",
+          "sha256": "47305d460ca448a060403f1ef59f6f87d45a69946029c37672b429b50e267305"
+        },
+        {
+          "license": "MIT",
+          "path": "certificates/ndjson-slicer/rust/verify_scalar_ir.rs",
+          "sha256": "1a7a5ece5b511985dce8a96a336c305c9791cdf392ebb14897e483cf8efb5e8f"
+        },
+        {
+          "license": "MIT",
+          "path": "certificates/ndjson-slicer/rust/word_parity.rs",
+          "sha256": "1b08771614c681785a51a63e1c12597258c0e7974522ef239283e19fdb55580d"
+        }
+      ],
+      "source": "certificates/ndjson-slicer/proof/ExportConeSlicerCore.lean",
+      "source_sha256": "9b5594423c049a7787a25a46c094da8ad2105934235f8d4de1474b36b955fd37",
+      "summary": "Select a dependency slice from a stream or a frame index and check its record and edge events.",
+      "symbols": [
+        "l_ConeReplay_exportConeStepKernel"
+      ],
+      "title": "Dependency slices of compact Lean exports",
+      "tool": "scripts/ndjson_zst_slicer.c",
+      "tool_license": "MIT",
+      "tool_sha256": "17afb06d02bd39510303bbc1d86adabc7daecb507bfec9962578faf413141e7e"
+    },
+    {
+      "author": "Natsuki Yamaguchi",
+      "checker": "certificates/quantum-kernels/c99/quantum_kernels_cert.c",
+      "checker_license": "MIT",
+      "checker_sha256": "14c221a8393963399b8c9a4cbaa415a1a2540cc5a1635f2a7d6966ceb07eb295",
+      "guide": "certificates/quantum-kernels/README.md",
+      "guide_sha256": "1a169673aa1cf9292ee6f55dfb2bf889815b434244214666180c6088f954a1aa",
+      "id": "quantum-kernels",
+      "introduced": "0.36",
+      "kernel": "certificates/quantum-kernels/c99/quantum_kernels_cert.c",
+      "kernel_license": "MIT",
+      "kernel_sha256": "14c221a8393963399b8c9a4cbaa415a1a2540cc5a1635f2a7d6966ceb07eb295",
+      "license": "LicenseRef-NatsukiYamaguchi-Academic-NC-1.0",
+      "source": "certificates/quantum-kernels/proof/QuantumKernels.lean",
+      "source_sha256": "acc1ba3aa3d8f25577d4233e21d9acf660a0d39234a42b8c50461ecc8fea22dc",
+      "summary": "Eighth-root arithmetic, circuit evolution and two feedback branches.",
+      "symbols": [
+        "l_Eighth_entryWord"
+      ],
+      "title": "Exact quantum kernels over the eighth roots of unity"
+    },
+    {
+      "author": "Natsuki Yamaguchi",
+      "checker": "certificates/reflected-factors/c99/reflected_factors_cert.c",
+      "checker_license": "MIT",
+      "checker_sha256": "f1fc97409f7f598d5942259543cdbe1fe77f3efca9e8548319f71bfede12d6ec",
+      "guide": "certificates/reflected-factors/README.md",
+      "guide_sha256": "aabc87921e9c3b9ede3eaea7b1db6f4dc01a01e59a31d0779416f3c6799c4078",
+      "id": "reflected-factors",
+      "introduced": "0.36",
+      "kernel": "certificates/reflected-factors/c99/reflected_factors_cert.c",
+      "kernel_license": "MIT",
+      "kernel_sha256": "f1fc97409f7f598d5942259543cdbe1fe77f3efca9e8548319f71bfede12d6ec",
+      "license": "LicenseRef-NatsukiYamaguchi-Academic-NC-1.0",
+      "source": "certificates/reflected-factors/proof/ReflectedFactorBounds.lean",
+      "source_sha256": "0c94b814e2891acb4c5e806d73e207d995f20effc2906fba6cae243b668d62f5",
+      "summary": "Reflections, projection identities and finite coefficient witnesses.",
+      "symbols": [
+        "l_Reflected_chargeWord"
+      ],
+      "title": "Reflected factors"
+    },
+    {
+      "author": "Natsuki Yamaguchi",
+      "checker": "certificates/spin-exchange/spin_cert.c",
+      "checker_license": "MIT",
+      "checker_sha256": "64889475b4d5f74f09ac02ef1a75a06fc46a9f2119ffc397d402349aca5b5edd",
+      "guide": "certificates/spin-exchange/README.md",
+      "guide_sha256": "c698ece3c203d016ea79ec4cecbad0101e2ae950ee597ccaac4e3d686963c713",
+      "id": "spin-exchange",
+      "introduced": "0.34",
+      "kernel": "certificates/spin-exchange/spin_cert.c",
+      "kernel_license": "MIT",
+      "kernel_sha256": "64889475b4d5f74f09ac02ef1a75a06fc46a9f2119ffc397d402349aca5b5edd",
+      "license": "MIT",
+      "source": "certificates/spin-exchange/proof/SpinExchange.lean",
+      "source_sha256": "3d55cb0ba8a7105314d6c26cd713a1615c53543156401e4ae472cec82370757a",
+      "summary": "Pair phases, commutators and conditional accumulated error for spin exchange.",
+      "symbols": [
+        "l_Exchange_toggle",
+        "l_Exchange_first",
+        "l_Exchange_second"
+      ],
+      "title": "Spin exchange"
+    }
+  ],
+  "repository": "https://github.com/copull-ai/proofs",
+  "schema": "copull-contributions/1",
+  "scope": "Five additions in version 0.38 and seven related quantum certificates first published in versions 0.34 through 0.37. Each entry identifies its first release. The catalogue lists all 34 active certificate sources.",
+  "version": "0.38",
+  "website": "https://copull.ai"
+}

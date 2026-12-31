@@ -1957,8 +1957,8 @@ theorem handful {a b c d e : Nat}
   exact of_decide_eq_true s ua ub uc ud ue
 
 noncomputable def Clashes (u v w : Q5) (p q : Nat) : Prop :=
-  ∃ x y, x∈bank ∧ y∈bank ∧ scanWord x≠scanWord y ∧
-    code x u=p ∧ code y u=p ∧ code x v=q ∧ code y v=q ∧ code x w=code y w
+  ∃ firstRow y, firstRow∈bank ∧ y∈bank ∧ scanWord firstRow≠scanWord y ∧
+    code firstRow u=p ∧ code y u=p ∧ code firstRow v=q ∧ code y v=q ∧ code firstRow w=code y w
 
 theorem make_clash {u v w : Q5} {p q a b : Nat}
     (x : a<45) (y : b<45) (t : a<b)

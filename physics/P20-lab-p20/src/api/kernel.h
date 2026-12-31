@@ -7,9 +7,9 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-uint32_t trism_jacobi_source(uint16_t k, uint8_t r, uint8_t s);
-uint32_t trism_jacobi_speed(uint16_t v);
-uint32_t trism_jacobi_spin(uint8_t w, uint8_t x);
+uint32_t copull_jacobi_source(uint16_t k, uint8_t r, uint8_t s);
+uint32_t copull_jacobi_speed(uint16_t v);
+uint32_t copull_jacobi_spin(uint8_t w, uint8_t x);
 #ifdef __cplusplus
 }
 #endif

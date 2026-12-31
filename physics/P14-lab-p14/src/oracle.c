@@ -1,9 +1,9 @@
 /* SPDX-License-Identifier: MIT */
 /* Copyright (c) 2026 Natsuki Yamaguchi | https://copull.ai */
 /* Repository & Zero-Axiom Lean 4.36.0 Proofs: https://github.com/copull-ai/proofs */
-/* Edition oracle; shared exact-integer helpers live in ../../scripts/copull_u128.h */
+/* Edition oracle; shared exact-integer helpers live in ../../../scripts/copull_u128.h */
 
-#include "copull_u128.h"
+#include "../../../scripts/copull_u128.h"
 
 static int p14_power(int64_t q, int64_t d, int64_t v, int64_t p, int64_t t) {
     int64_t a = q * (p + t) - 4 * d * p;

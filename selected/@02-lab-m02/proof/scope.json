@@ -11,13 +11,13 @@
   "level": "archival",
   "limits": "Reaching the ceiling does not pass the strict test. The Lean result concerns each original module. The separate C99 experiment has finite comparisons only.",
   "original_count": 1,
-  "originals": "19a550ac0feca23032dc9f05996844632907487a8a0193950a95b211019351ad",
+  "originals": "4eef515b65b361cbab0d195e9a641eb27883923f909f1182b433e307f3daa8b1",
   "subjects": {
     "proof/Argument.md": "9056e23018c146f2e3dec6cf0a2bf00ca8a27b866e3c045679b9b8589615231b",
     "proof/R71.lean": "a0104fb5411c49d18d61f6d7d2fb992d41178b9c358cab7fe323ee68864a45ca",
-    "receipts/originals.json": "19a550ac0feca23032dc9f05996844632907487a8a0193950a95b211019351ad",
+    "receipts/originals.json": "4eef515b65b361cbab0d195e9a641eb27883923f909f1182b433e307f3daa8b1",
     "src/kernels.c": "477e09a425568ddb1b31b73d36b45c615afb484fae3280263f3ed0bca1dcbe8a",
-    "src/oracle.c": "14d39f1311282c43fa413150a0117dc5dc6a1fb53a86fcee94bca50f49300141"
+    "src/oracle.c": "1a466cb9697c2573c9bab65c6c55fa4603be69f2b37155127f4d16b8a06f2e1b"
   },
   "version": "1"
 }

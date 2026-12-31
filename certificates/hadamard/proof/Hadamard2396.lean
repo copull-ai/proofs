@@ -1,14 +1,14 @@
 set_option genInjectivity false
 set_option autoImplicit false
-
--- [trism-project] module Core.Word
-
+-- SPDX-License-Identifier: CC-BY-4.0
+-- SPDX-FileCopyrightText: 2026 Natsuki Yamaguchi <https://copull.ai>
+-- SPDX-FileComment: https://github.com/copull-ai/proofs
 /-!
 # Core.Word — L0 Root Module (Zero Imports, Zero Axioms)
 
-Unifies the `TrismCore`, `WordRecoveryBasis`, and `LeanWebPosetCore` Nat and
-unboxed machine-word (`UInt8` / `UInt32` / `UInt64`) arithmetic bases into a
-single zero-axiom root module.
+This module combines natural number arithmetic and
+unboxed machine-word (`UInt8` / `UInt32` / `UInt64`) arithmetic in a
+single arithmetic library.
 -/
 
 namespace Core.Word
@@ -209,7 +209,7 @@ theorem eqWord64_eq_one_iff (a b : UInt64) : eqWord64 a b = 1 ↔ a = b := by
 
 end Core.Word
 
--- [trism-project] module Core.Algebra
+-- Module Core.Algebra
 
 /-!
 # Core.Algebra — L0 Polymorphic Algebra & Quotient-Free Signed Pair `Rep`
@@ -269,7 +269,7 @@ theorem CRing.neg_mul {α : Type} (R : CRing α) (a b : α) :
 
 end Core.Algebra
 
--- [trism-project] module Core.Radix
+-- Module Core.Radix
 
 /-!
 # Core.Radix — L0 Information-Space Width, Base-256 Radix & Montgomery/CRT Bridge
@@ -308,7 +308,7 @@ theorem evalRadix_append (base : Nat) (xs ys : List Nat) :
 
 end Core.Radix
 
--- [trism-project] module Core.Poly
+-- Module Core.Poly
 
 /-!
 # Core.Poly — L0 coefficient lists, exact products and packed certificates
@@ -631,7 +631,7 @@ theorem both_intro {a b : Bool} (ha : a = true) (hb : b = true) : (a && b) = tru
 
 end Core.Poly
 
--- [trism-project] module Core.Long
+-- Module Core.Long
 
 /-!
 # Core.Long — the packed certificate for very long lists
@@ -699,7 +699,7 @@ theorem mod_add_mod_w (a e m : Nat) (hm : 0 < m) : (a + e % m) % m = (a + e) % m
 
 end Core.Long
 
--- [trism-project] module Core.CspCert
+-- Module Core.CspCert
 
 /-!
 # Core.CspCert — L0 packed certificates for arrays of developed blocks
@@ -2358,7 +2358,7 @@ theorem Dev.words_accept (d : Dev) (h : d.checkPackedVM = true) (nw : UInt64)
 
 end Core.CspCert
 
--- [trism-project] entry Hadamard2396.lean
+-- Main file Hadamard2396.lean
 
 /-!
 # Hadamard2396 — a Hadamard matrix of order 2396

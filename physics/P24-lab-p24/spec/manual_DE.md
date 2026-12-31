@@ -24,11 +24,11 @@ Eindeutige Bytekennungen erlauben bis zu 256 Knoten. Bei Einheitskapazität und 
 
 Argumente und Ergebnisse sind vorzeichenlos. Die Zahl gibt die Bitbreite an. Die Klammer zeigt die Reihenfolge.
 
-branchWord → trism_circuit_branch(a u8, b u8, i u8) → u32
+branchWord → copull_circuit_branch(a u8, b u8, i u8) → u32
 
-pointWord → trism_circuit_node(v u8, i u8) → u16
+pointWord → copull_circuit_node(v u8, i u8) → u16
 
-routeWord → trism_circuit_route(p u8, q u8, i u8) → u8
+routeWord → copull_circuit_route(p u8, q u8, i u8) → u8
 
 ## Prüfumfang
 

@@ -3,7 +3,7 @@
 For densities bounded by $\rho_0$, the screening certificate gives a
 coefficient below $1.448311$ multiplying $N\rho_0^{1/3}$.
 For uniform density on its support this factor equals $\int\rho^{4/3}$.
-The local cloud comparison for general densities gives
+For arbitrary densities the local cloud comparison gives
 $(81/80)(4\pi/3)^{1/3}<1.632142$. The optimality statement in
 `cloud_optimal` is confined to the specified family.
 

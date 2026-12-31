@@ -1,9 +1,9 @@
 {
   "abi": {
-    "l_Coupling_inertiaWord": "trism_fsi_inertia",
-    "l_Coupling_loadWord": "trism_fsi_load",
-    "l_Coupling_resultantWord": "trism_fsi_resultant",
-    "l_Coupling_springWord": "trism_fsi_spring"
+    "l_Coupling_inertiaWord": "copull_fsi_inertia",
+    "l_Coupling_loadWord": "copull_fsi_load",
+    "l_Coupling_resultantWord": "copull_fsi_resultant",
+    "l_Coupling_springWord": "copull_fsi_spring"
   },
   "author_sha256": "420573187fcdeb86e94e20490b173dbafafdb8d1588c834099b12704477c7ce7",
   "closure": 716,

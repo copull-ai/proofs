@@ -24,11 +24,11 @@ k=2、c=3、荷重 (5,0) の変位は (25,15)/16 です。
 
 各入力と出力は符号なし整数。数値はビット幅。括弧内は引数の順序。
 
-bondWord → trism_bar_bond(c u8, x u8) → u32
+bondWord → copull_bar_bond(c u8, x u8) → u32
 
-diagonalWord → trism_bar_diagonal(k u8, c u8, x u8) → u32
+diagonalWord → copull_bar_diagonal(k u8, c u8, x u8) → u32
 
-divisorWord → trism_bar_determinant(k u8, c u8) → u32
+divisorWord → copull_bar_determinant(k u8, c u8) → u32
 
 ## 数値の根拠
 

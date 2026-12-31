@@ -26,19 +26,19 @@
   "sources": [
     {
       "filename": "proof/R70.lean",
-      "source_sha256": "018f7f05b293f117b21cf85f91276e4510f9e8e7a709420ce095b67d0c694925",
+      "source_sha256": "abb51ff895e9fa2c3de58a4f7fc2e8964bd5829cdf71da404db1c58ce2d29f3a",
       "signatures": [
         {
           "declaration": "theorem wired_statement :\n    ¬ ∀ k : Nat, 2 ≤ k → ∀ w : List (Fin k), w.length = 2^k-1 → ContainsAbelianSquare w",
           "line": 2181,
-          "name": "Erdos231.Cube.wired_statement",
-          "type": "¬∀ (k : Nat), 2 ≤ k → ∀ (w : List (Fin k)), w.length = 2 ^ k - 1 → Erdos231.ContainsAbelianSquare w"
+          "name": "Erdos_231.Cube.wired_statement",
+          "type": "¬∀ (k : Nat), 2 ≤ k → ∀ (w : List (Fin k)), w.length = 2 ^ k - 1 → Erdos_231.ContainsAbelianSquare w"
         },
         {
           "declaration": "theorem old_instrument :\n    let p:=simple 4\n    let a:=tagAt (by decide : 4≤64)\n    let w:=initial (Nat.le_refl 4)\n    Readable (reports a p) (fun _ => True) w ∧\n      w.length=2^4-1 ∧ ¬ContainsAbelianSquare w",
           "line": 2168,
-          "name": "Erdos231.Cube.old_instrument",
-          "type": "have p := Erdos231.Cube.simple 4;\nhave a := Erdos231.Cube.tagAt (of_decide_eq_true (id (Eq.refl true)));\nhave w := Erdos231.Cube.initial (Nat.le_refl 4);\nErdos231.Cube.Readable (Erdos231.Cube.reports a p) (fun x => True) w ∧\n  List.length w = 2 ^ 4 - 1 ∧ ¬Erdos231.ContainsAbelianSquare w"
+          "name": "Erdos_231.Cube.old_instrument",
+          "type": "have p := Erdos_231.Cube.simple 4;\nhave a := Erdos_231.Cube.tagAt (of_decide_eq_true (id (Eq.refl true)));\nhave w := Erdos_231.Cube.initial (Nat.le_refl 4);\nErdos_231.Cube.Readable (Erdos_231.Cube.reports a p) (fun x => True) w ∧\n  List.length w = 2 ^ 4 - 1 ∧ ¬Erdos_231.ContainsAbelianSquare w"
         }
       ],
       "imports": 0,

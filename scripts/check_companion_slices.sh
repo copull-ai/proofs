@@ -1,0 +1,44 @@
+#!/usr/bin/env bash
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Natsuki Yamaguchi | https://copull.ai | https://github.com/copull-ai/proofs
+# Compare the four separately compiled word functions with fresh Lean output.
+set -euo pipefail
+export LC_ALL=C LEAN_NUM_THREADS=1 RAYON_NUM_THREADS=1
+umask 077
+cd "$(dirname "$0")/.."
+if [[ $# == 0 ]]; then
+    work=$(mktemp -d "${TMPDIR:-/tmp}/proofs-companions.XXXXXXXX")
+    trap 'rm -rf -- "$work"' EXIT
+elif [[ $# == 2 && $1 == --out ]]; then
+    mkdir -- "$2"
+    work=$(cd "$2" && pwd -P)
+else
+    echo 'Usage: check_companion_slices.sh [--out NEW_DIRECTORY]' >&2
+    exit 2
+fi
+lean --version | grep -Fq '(version 4.36.0,'
+cc -std=c99 -O2 -Wall -Wextra -Werror -pedantic-errors \
+    scripts/slice_verbatim.c -o "$work/compare"
+compare() {
+    local folder=certificates/$1 name=$2 kernel=$3
+    lean -j1 -DElab.async=false --root="$folder/proof" -o "$work/$name.olean" \
+        -c "$work/$name.c" "$folder/proof/$name.lean"
+    "$work/compare" "$folder/c99/$kernel.c" "$work/$name.c"
+}
+compare gaussian-positivity GaussianKernelPositivityCore gaussian_kernel_scalar
+compare langlands-ramanujan LanglandsRamanujanShtukaBridge langlands_bridge_scalar
+compare ndjson-slicer ExportConeSlicerCore export_cone_slicer_kernel
+
+# A numerically identical but differently spelled limit changes the bytes.
+# This checks that the comparison really uses the compiler's spelling.
+p=certificates/ndjson-slicer/c99/export_cone_slicer_kernel.c
+sed 's/1073741824ULL/0x40000000ULL/' "$p" > "$work/respelt.c"
+if cmp -s "$p" "$work/respelt.c"; then
+    echo 'Test constant missing' >&2
+    exit 1
+fi
+rc=0
+"$work/compare" "$work/respelt.c" "$work/ExportConeSlicerCore.c" > "$work/negative.log" 2>&1 || rc=$?
+test "$rc" -eq 1
+grep -Fq 'l_ConeReplay_exportConeStepKernel' "$work/negative.log"
+echo 'ok  alternate spelling rejected'

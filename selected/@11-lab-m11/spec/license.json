@@ -29,7 +29,7 @@
   "release": "final",
   "repository": "https://github.com/copull-ai/proofs",
   "royalty": "none",
-  "schema": "trism-license/1",
+  "schema": "copull-license/1",
   "shelves": [
     "selected"
   ],

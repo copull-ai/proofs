@@ -20,7 +20,7 @@ pieces of degree at most 32. Smoothing yields the continuous density.
 The [full Lean theorem](proof/BarnardSteinerbergerComplete.lean#L11946)
 uses formal integrals over ordered fields with a compatible comparison.
 The [interpretation over the reals](#interpretation-over-the-reals) and
-normalization are given below. The [width qualification](#correction-to-the-source-comments-about-the-width)
+normalization are given below. The [width qualification](#what-the-width-comparison-proves)
 concerns a separate estimate.
 
 ## Reproduce the calculation
@@ -250,11 +250,11 @@ It has a minimum on $[0,1]$, and $R_p=R_h/A^2$ gives the lower bound
 for the constant by applying its defining inequality to this $p$.
 
 
-### Correction to the source comments about the width
+### What the width comparison proves
 
 The [overview](proof/BarnardSteinerbergerComplete.lean#L10907) and
 [local comment](proof/BarnardSteinerbergerComplete.lean#L11986)
-overstate the effect of increasing the width by a factor of ten. The theorem
+explain what happens to the estimate at ten times the width. The theorem
 [`wider_tent_falls_short`](proof/BarnardSteinerbergerComplete.lean#L11989) compares lower estimates.
 With $q=c+10^{-80}$ held fixed it establishes
 $(1-10^{-79})q<c$. A lower estimate below $c$ tells us nothing

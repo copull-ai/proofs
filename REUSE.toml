@@ -5,7 +5,7 @@ version = 1
 
 [[annotations]]
 path = [
-  ".github/**", "CATALOGUE_MANIFEST.json", "CITATION.cff", "LICENSE",
+  ".github/**", "CATALOGUE_MANIFEST.json", "CONTRIBUTIONS.json", "CITATION.cff", "LICENSE",
   "README.md", "REUSE.toml", "SECURITY.md", "SHA256SUMS", "lean-toolchain",
   "docs/**", "scripts/**", "industrial-classic/**", "physics/**", "selected/**",
   "pure-math/**", "certificates/autocorrelation/**",
@@ -68,12 +68,6 @@ path = "certificates/hadamard/proof/Hadamard2396.lean"
 precedence = "closest"
 SPDX-FileCopyrightText = ["2026 Robert Hanson", "2026 Natsuki Yamaguchi"]
 SPDX-License-Identifier = "CC-BY-4.0"
-
-[[annotations]]
-path = "certificates/hadamard/proof/Hadamard2572.lean"
-precedence = "closest"
-SPDX-FileCopyrightText = ["2026 K. Kumar", "2026 Natsuki Yamaguchi"]
-SPDX-License-Identifier = "Apache-2.0"
 
 # Local verification material and circuit proposals. The independent
 # decoder witnesses retain their original credits in the files and README.
@@ -160,3 +154,70 @@ path = [
 precedence = "override"
 SPDX-FileCopyrightText = "2018 EPFL benchmark contributors"
 SPDX-License-Identifier = "MIT"
+
+# New documentation and source records.
+[[annotations]]
+path = [
+  "certificates/gaussian-positivity/README.md",
+  "certificates/gaussian-positivity/receipts/**",
+  "certificates/gaussian-positivity/proof/scope.json",
+  "certificates/gaussian-positivity/SHA256SUMS",
+  "certificates/heavyweight-quantum/README.md",
+  "certificates/heavyweight-quantum/receipts/**",
+  "certificates/heavyweight-quantum/proof/scope.json",
+  "certificates/heavyweight-quantum/SHA256SUMS",
+  "certificates/kagome-nmr/README.md",
+  "certificates/kagome-nmr/receipts/**",
+  "certificates/kagome-nmr/proof/scope.json",
+  "certificates/kagome-nmr/SHA256SUMS",
+  "certificates/langlands-ramanujan/README.md",
+  "certificates/langlands-ramanujan/receipts/**",
+  "certificates/langlands-ramanujan/proof/scope.json",
+  "certificates/langlands-ramanujan/SHA256SUMS",
+  "certificates/ndjson-slicer/README.md",
+  "certificates/ndjson-slicer/receipts/**",
+  "certificates/ndjson-slicer/proof/scope.json",
+  "certificates/ndjson-slicer/SHA256SUMS",
+  "certificates/ndjson-slicer/requests/**"
+]
+precedence = "closest"
+SPDX-FileCopyrightText = "2026 Natsuki Yamaguchi <https://copull.ai>"
+SPDX-License-Identifier = "MIT"
+
+# Individually marked MIT files.
+[[annotations]]
+path = [
+  "certificates/gaussian-positivity/c99/gaussian_kernel_scalar.c",
+  "certificates/ndjson-slicer/c99/cone_replay.h",
+  "certificates/ndjson-slicer/c99/export_cone_slicer_cert.c",
+  "certificates/ndjson-slicer/c99/export_cone_slicer_kernel.c",
+  "certificates/ndjson-slicer/c99/indexed_cone_slicer.c",
+  "certificates/ndjson-slicer/c99/ndjson_cone_slicer.c",
+  "certificates/ndjson-slicer/c99/verify_memberships.c",
+  "certificates/ndjson-slicer/proof/ExportConeSlicerCore.lean",
+  "certificates/ndjson-slicer/rust/check_and_slice.rs",
+  "certificates/ndjson-slicer/rust/export_cone_slicer.rs",
+  "certificates/ndjson-slicer/rust/verify_scalar_ir.rs",
+  "certificates/ndjson-slicer/rust/word_parity.rs"
+]
+precedence = "closest"
+SPDX-FileCopyrightText = "2026 Natsuki Yamaguchi <https://copull.ai>"
+SPDX-License-Identifier = "MIT"
+
+# Individually marked academic and evaluation files.
+[[annotations]]
+path = [
+  "certificates/gaussian-positivity/c99/gaussian_kernel_cert.c",
+  "certificates/gaussian-positivity/proof/GaussianKernelPositivityCore.lean",
+  "certificates/heavyweight-quantum/c99/heavyweight_quantum_cert.c",
+  "certificates/heavyweight-quantum/proof/HeavyweightQuantumBounds.lean",
+  "certificates/kagome-nmr/c99/kagome_nmr_cert.c",
+  "certificates/kagome-nmr/proof/KagomeNmrBounds.lean",
+  "certificates/langlands-ramanujan/c99/langlands_bridge_cert.c",
+  "certificates/langlands-ramanujan/c99/langlands_bridge_scalar.c",
+  "certificates/langlands-ramanujan/proof/LanglandsRamanujanShtukaBridge.lean",
+  "certificates/langlands-ramanujan/rust/langlands_bridge.rs"
+]
+precedence = "override"
+SPDX-FileCopyrightText = "2026 Natsuki Yamaguchi <https://copull.ai>"
+SPDX-License-Identifier = "LicenseRef-NatsukiYamaguchi-Academic-NC-1.0"

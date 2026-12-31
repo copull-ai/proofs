@@ -1,147 +1,243 @@
-# Zero-axiom proofs in Lean 4.36.0 and exact ISO C99 certificates
+# Lean 4.36.0 proofs with empty axiom ledgers and exact C99 certificates
 
-**Version 0.37** · [Catalogue](CATALOGUE_MANIFEST.json) · [Verification workflow](.github/workflows/verify-zero-axiom.yml) · [Checksums](SHA256SUMS) · [Licenses](LICENSE)
+**Version 0.38 · 2026-12-31** · [Catalogue](CATALOGUE_MANIFEST.json) · [Contributions](CONTRIBUTIONS.json) · [Verification workflow](.github/workflows/verify-zero-axiom.yml) · [Licenses](LICENSE)
 
-Two electrons can occupy four spin orbitals in six ways. If a Hamiltonian
-only needs to agree with the original on those six basis states, how small
-can we make the sum of its absolute Pauli coefficients?
+This release adds [five certificates](#new-in-038), including a
+[reader for a 99.74 GB proof export](#slicing-a-proof-export) and two
+[quantum resource calculations](#quantum-circuits-and-resource-bounds).
+The [external contributions](#merged-external-contributions) include
+four bounds and 33 circuit entries at the linked revisions.
 
-Version 0.37 gives an exact answer for a [dyadic model of H₂](certificates/molecular-block-encoding/)
-derived from an STO-3G calculation. A particle-number shift reduces
-the sum from $63/32$ to $3/2$ hartree.
-A matching lower bound proves optimality among real Pauli expansions
-that agree on the two-electron sector.
+Every Lean file states its own definitions and assumptions. The proofs
+use Lean's implicit `Init` prelude with no explicit imports. The module
+audit checks every constant, including generated declarations, for
+dependencies on axioms. The statement of each theorem determines what
+must still be supplied in an application.
 
-The [Lean proof](certificates/molecular-block-encoding/proof/MolecularBlockEncoding.lean)
-and a [single ISO C99 program](certificates/molecular-block-encoding/c99/molecular_block_cert.c)
-connect SelectSwap lookup, measurement-based uncomputation and molecular
-block encoding. The program checks exact arithmetic offline and
-[exports circuits](#exact-kernels-nvidia-cuda-q-and-openqasm-30) for
-NVIDIA CUDA-Q in C++ and Python and for OpenQASM 3.0 in Qiskit.
-The [replay instructions](#replaying-the-molecular-circuits) cover both
-the `qpp-cpu` and `nvidia` targets. The numerical checks report absolute
-errors both before and after a common normalization, with tolerances
-of $10^{-14}$ and $10^{-15}$, respectively.
+For a short first check, reproduce both finite lookup minima with a C99
+compiler. No proof toolchain, simulator or external dataset is needed.
 
 ```sh
-./scripts/test_bounds.sh molecular-block-encoding
+d=$(mktemp -d)
+cc -std=c99 -O2 -Wall -Wextra -Werror -pedantic-errors \
+  certificates/heavyweight-quantum/c99/heavyweight_quantum_cert.c -o "$d/lookup"
+"$d/lookup"
 ```
 
-This first check uses Bash and a C99 compiler with UBSan. Across the
-collection, from [autocorrelation bounds](#problem-1c) to quantum circuits,
-each Lean file builds with the implicit `Init` prelude and no explicit
-imports. The verifier checks that every new constant, including definitions
-and generated declarations, has an empty set of axiom dependencies.
-The [reproduction guide](#reproducing-the-lean-and-c99-checks) gives the
-commands for individual proofs and the full collection.
+The two lines report minimum prices **498,976** and **594,976** under
+a width limit of 20,000. The [Lean proof](certificates/heavyweight-quantum/proof/HeavyweightQuantumBounds.lean#L955)
+bounds every allowed layout. The [C99 replay](certificates/heavyweight-quantum/)
+enumerates all 45,912 layouts and checks the running minimum after each offer.
 
-[11 contributions](#merged-external-contributions) · [Proof checks](#perfect-lean-architecture) · [Quantum series](#quantum-and-reversible-circuits) · [Certificates](#certificate-catalogue) · [Collections](#pure-mathematics-physics-and-reference-editions) · [Releases](#release-history) · [Licensing](#integrity-attribution-and-licensing)
+## New in 0.38
+
+### Quantum circuits and resource bounds
+
+* [Spectral bounds and lookup costs](certificates/heavyweight-quantum/)
+  gives energy inequalities, conserved terms, local phases and the two
+  finite minima above.
+* [Kagome and NMR networks](certificates/kagome-nmr/) gives a four-colour
+  partition for 81 bonds, rules out three colours for that conflict graph
+  and obtains layer minima of three and two in the specified NMR model.
+  The lower bound of 125,553,848 work units requires the stated traversal
+  and pricing assumptions.
+
+Run `./scripts/test_quantum.sh` for all nine circuit and resource
+certificates, including the two [OpenQASM exporters](#quantum-series).
+
+### Square levels and character streams
+
+[Square levels, integral lattices and character streams](certificates/langlands-ramanujan/)
+explains how a nonzero principal eigenfunction gives a character component
+at square level. The [comparison hypotheses](certificates/langlands-ramanujan/proof/LanglandsRamanujanShtukaBridge.lean#L1127)
+state the analytic input needed to transfer a bound. A five-cycle
+distinguishes integral lattices with matching rational operator data.
+Two generated functions check a packed cell and a running product of units.
+
+### Finite Gaussian matrices
+
+[Gaussian moments and bounded energy](certificates/gaussian-positivity/)
+links a Hermite factorization to exact zero tests, including a finite
+Taylor expansion on separated nodes. The generated update returns
+the accumulated energy exactly up to $2^{32}$, which also denotes every
+larger value. Run `./scripts/test_gaussian.sh` to compare the update with
+a separate integer computation and exercise its boundary cases.
+
+### Slicing a proof export
+
+The [export slicer](certificates/ndjson-slicer/) performs two operations
+with different proof obligations.
+
+* **Projection.** Close the requested declarations under prerequisites,
+  including owners, mutual families and any implicit constants read by
+  the checker. Renumber retained name, level
+  and expression rows in order within each table. Names and levels have
+  an implicit zero. Expression 0 is a real row. Under a complete dependency
+  account, context strengthening preserves the retained judgments.
+* **Theorem cuts.** A typed import needs a checked earlier proof of
+  the same proposition over matching declarations. Proof irrelevance
+  preserves conversion. It cannot supply the witness or establish its
+  axiom dependencies. Keep computational declarations and opaque values
+  intact. The [pinned checker](https://github.com/leanprover/con-ron/blob/45af676e734c2abdf6d3178f86bdf945b701b963/crates/con-ron-core/src/arena/decl_check.rs#L3059-L3152)
+  checks a theorem witness before installing just its statement. Lean's
+  [own kernel](https://github.com/leanprover/lean4/blob/v4.37.1/src/kernel/declaration.h#L447-L449)
+  can consult theorem values.
+
+The [soundness conditions](certificates/ndjson-slicer/README.md#two-operations-on-an-export)
+and [verification guide](docs/SUTHERLAND_CON_RON_VERIFICATION_GUIDE.md)
+distinguish graph checks from type checking. The C99 and Rust programs
+exchange binary plans. The C99 reader can also use a frame index and
+check slices against the original stream. The unmodified external
+checkers decide the reported judgments. The slicer is provided **AS IS**
+under the [MIT license](LICENSES/MIT.txt) with no warranty about the
+intended meaning of the definitions.
+
+Read the [99.74 GB diagnosis](docs/SUTHERLAND_CON_RON_VERIFICATION_GUIDE.md#why-the-large-cones-need-a-different-check)
+alongside the [observations](docs/OBSERVATIONS.json). The 29 main
+challenge cones omit [19 requested names](certificates/ndjson-slicer/requests/extra19.ids).
+The external checker accepted both the eight-lane comparison and the
+separate comparison for the remaining requests. Together these two runs
+account for 133 and zero justified positions, respectively. The
+[run record](certificates/ndjson-slicer/receipts/whole-export.json)
+separates those comparisons, six individual checks and the whole export. On the
+solution side, the common dependencies of ranks 7–29 alone exceed
+the pinned checker's application table by at least 59,608,599 slots.
+
+**Result for the two fixed exports.** The unmodified `con-ron` 4.37.1
+checker in verified mode accepted the component checks. Together they
+cover all 2,314,919 declaration groups in the solution and all 3,858
+requested theorems, including 516 direct holes. Earlier proofs discharge
+all 111,715 temporary theorem statements at the cut. The final answers
+use no axiom in place of a requested theorem.
+
+The [check ledger](certificates/ndjson-slicer/receipts/whole-export.json)
+records 60 producer checks, 59 local comparisons, one challenge context
+comparison and six final comparisons. A separate run accepted the first
+850,000,000 solution lines. These 127 proof checks exclude three
+diagnostics. No single run on the unsplit pair is claimed.
+
+[`ConeReplay.discharge_theorem_cuts`](certificates/ndjson-slicer/proof/ExportConeSlicerCore.lean#L210)
+explains the induction over earlier providers. Applying it requires
+matching statements, complete dependency records and a valid local
+checking rule. The data translation and the external checker remain
+trusted. The solution uses `propext`, `Quot.sound` and `Classical.choice`.
+The challenge also contains `sorryAx`. The result concerns the two
+exports and leaves source elaboration and the intended mathematics
+for separate review.
 
 ## Merged External Contributions
 
-By **29 December 2026**, the two projects below had incorporated
-**eleven contributions** by Natsuki Yamaguchi. Ten were merged through
-the author's own pull requests. The bound for problem 49a was included in
-a joint update to the table. All dates are in UTC.
+The two projects below incorporated work by Natsuki Yamaguchi.
+The optimization tables use the **30 December 2026** snapshot.
+The circuit comparisons use the **31 December 2026** snapshot.
+All dates are UTC.
 
 ### Analytic and combinatorial optimization
 
 Terence Tao's [`teorth/optimizationproblems`](https://github.com/teorth/optimizationproblems)
 records four bounds from this collection. The
-[tracker at `493c2489c7ae`](https://github.com/teorth/optimizationproblems/tree/493c2489c7ae6dd56f355bd0479dca263d648c72)
-marks all four with an asterisk, indicating its
-[minimum level of verification](https://github.com/teorth/optimizationproblems/blob/493c2489c7ae6dd56f355bd0479dca263d648c72/README.md#L11-L13).
+[tracker at `def279dae66a`](https://github.com/teorth/optimizationproblems/tree/def279dae66ae440cf84641ac6a6591d9aac781c)
+marks each entry with an asterisk for its
+[minimum level of verification](https://github.com/teorth/optimizationproblems/blob/def279dae66ae440cf84641ac6a6591d9aac781c/README.md#L11-L13).
 Positions count rows from the strongest end of the relevant upper- or
 lower-bound table. Each problem number links to the cited row.
 
 | Problem | Merged in | Reported bound | Position | Certificate |
 | --- | --- | --- | --- | --- |
-| [1c](https://github.com/teorth/optimizationproblems/blob/493c2489c7ae6dd56f355bd0479dca263d648c72/constants/1c.md#L49) · Autocorrelation | [#1547](https://github.com/teorth/optimizationproblems/pull/1547) · 27 Dec | $C_{1c}>c$, with the [79-place rational](#problem-1c) below | **1st of 15** lower bounds | [Bernstein witness](certificates/autocorrelation/) |
-| [93a](https://github.com/teorth/optimizationproblems/blob/493c2489c7ae6dd56f355bd0479dca263d648c72/constants/93a.md#L24) · Positive sign uncertainty | [#1560](https://github.com/teorth/optimizationproblems/pull/1560) · 27 Dec | $C_{93}\le 190519/(200000\pi)<0.30322040602924807476$ | **1st of 14** upper bounds | [Spline and real interpretation](certificates/sign-uncertainty/SPLINE.md) |
-| [97a](https://github.com/teorth/optimizationproblems/blob/493c2489c7ae6dd56f355bd0479dca263d648c72/constants/97a.md#L44) · Reciprocal Fourier constant | [#1606](https://github.com/teorth/optimizationproblems/pull/1606) · 29 Dec | $C_{97a}\ge 50000000000000/58750877409459$ | **1st of 14** lower bounds | [Fourier bound](certificates/reciprocal-fourier/) |
-| [49a](https://github.com/teorth/optimizationproblems/blob/493c2489c7ae6dd56f355bd0479dca263d648c72/constants/49a.md#L112) · Three-sunflower-free capacity | [#1637](https://github.com/teorth/optimizationproblems/pull/1637) · 29 Dec | $C_{49}\ge 1.5749384658$ | **3rd of 43** lower bounds | [Original bound](https://github.com/copull-ai/proofs/blob/347b374955b8a4279525ca09f8874f16c0e3dd79/certificates/sunflower-capacity/proof/SunflowerCapacity.lean#L8694-L8696) |
+| [1c](https://github.com/teorth/optimizationproblems/blob/def279dae66ae440cf84641ac6a6591d9aac781c/constants/1c.md#L49) · Autocorrelation | [#1547](https://github.com/teorth/optimizationproblems/pull/1547) · 27 Dec | $C_{1c}>c$, with the [79-place rational](#problem-1c) below | **1st of 15** lower bounds | [Bernstein witness](certificates/autocorrelation/) |
+| [93a](https://github.com/teorth/optimizationproblems/blob/def279dae66ae440cf84641ac6a6591d9aac781c/constants/93a.md#L24) · Positive sign uncertainty | [#1560](https://github.com/teorth/optimizationproblems/pull/1560) · 27 Dec | $C_{93}\le 190519/(200000\pi)<0.30322040602924807476$ | **1st of 14** upper bounds | [Spline and real interpretation](certificates/sign-uncertainty/SPLINE.md) |
+| [97a](https://github.com/teorth/optimizationproblems/blob/def279dae66ae440cf84641ac6a6591d9aac781c/constants/97a.md#L44) · Reciprocal Fourier constant | [#1606](https://github.com/teorth/optimizationproblems/pull/1606) · 29 Dec | $C_{97a}\ge 50000000000000/58750877409459$ | **1st of 14** lower bounds | [Fourier bound](certificates/reciprocal-fourier/) |
+| [49a](https://github.com/teorth/optimizationproblems/blob/def279dae66ae440cf84641ac6a6591d9aac781c/constants/49a.md#L115) · Three-sunflower-free capacity | [#1674](https://github.com/teorth/optimizationproblems/pull/1674) · 30 Dec | $C_{49}>15861010844/10000000000=1.5861010844$ | **1st of 44** lower bounds | [Capacity theorem](certificates/sunflower-capacity/) |
 
-The [submission for 49a](https://github.com/teorth/optimizationproblems/pull/1615)
-retains its original attribution in
-[the consolidated update](https://github.com/teorth/optimizationproblems/pull/1637#issuecomment-8175385784).
-The value in the table is the bound recorded there on 29 December.
+The [49a table](https://github.com/teorth/optimizationproblems/blob/def279dae66ae440cf84641ac6a6591d9aac781c/constants/49a.md#L72-L115)
+contains 44 lower bounds. Its last row, `Yam2026b-49a`, records the
+strict inequality. This improves the [earlier entry](https://github.com/teorth/optimizationproblems/pull/1637#issuecomment-8175385784)
+at 1.5749384658. The ranks describe the published table. Each proof and
+its interpretation still require independent review.
 
 ### Fault-tolerant quantum circuit synthesis
 
-Unitary Foundation's [`unitaryfoundation/synthesis-challenge`](https://github.com/unitaryfoundation/synthesis-challenge)
-incorporated five Hamiltonian evolution circuits and two block encodings.
-The figures and levels below come from the challenge
-[verifier](https://github.com/unitaryfoundation/synthesis-challenge/blob/df5c54e8e325a4b4c86b4cc6eea12bf23bf181c8/verify/verify.py#L1585-L1624)
-and [frontier replay](https://github.com/unitaryfoundation/synthesis-challenge/blob/df5c54e8e325a4b4c86b4cc6eea12bf23bf181c8/verify/frontier.py#L283-L363)
-at [revision `df5c54e8e325`](https://github.com/unitaryfoundation/synthesis-challenge/tree/df5c54e8e325a4b4c86b4cc6eea12bf23bf181c8),
-using the [merge order](https://github.com/unitaryfoundation/synthesis-challenge/blob/df5c54e8e325a4b4c86b4cc6eea12bf23bf181c8/site/site_data.py#L415-L419)
-recorded in Git. From 156 verified submissions, the challenge's
-[JSON exporter](https://github.com/unitaryfoundation/synthesis-challenge/blob/df5c54e8e325a4b4c86b4cc6eea12bf23bf181c8/site/site_exports.py#L110-L125)
-produced 318 rows locally. The [public board](https://unitaryfoundation.github.io/synthesis-challenge/leaderboard.json)
-had 316 rows at 14:48 UTC on 29 December 2026. The two missing entries
-were the block encodings below. At this revision the
-[site build](https://github.com/unitaryfoundation/synthesis-challenge/actions/runs/52539318367)
-failed during a [display calculation](https://github.com/unitaryfoundation/synthesis-challenge/blob/df5c54e8e325a4b4c86b4cc6eea12bf23bf181c8/site/site_pages.py#L718-L746)
-([issue #548](https://github.com/unitaryfoundation/synthesis-challenge/issues/548)).
+As of **31 December 2026 UTC**, Natsuki Yamaguchi (`CYBELYSIA`) had
+**33 merged entries on 17 tasks** in Unitary Foundation’s open
+[Synthesis Challenge](https://unitaryfoundation.github.io/synthesis-challenge/).
+Anyone can inspect the tasks in the [repository](https://github.com/unitaryfoundation/synthesis-challenge)
+and follow the [submission instructions](https://github.com/unitaryfoundation/synthesis-challenge/blob/b45af82ba23a3aa023cbd30c553638cf08e2e977/SUBMIT.md).
+These comparisons use [revision `b45af82ba23a`](https://github.com/unitaryfoundation/synthesis-challenge/tree/b45af82ba23a3aa023cbd30c553638cf08e2e977)
+and [suite 0.18.0](https://github.com/unitaryfoundation/synthesis-challenge/blob/b45af82ba23a3aa023cbd30c553638cf08e2e977/suite/suite.json).
 
-The [task leader](https://github.com/unitaryfoundation/synthesis-challenge/blob/df5c54e8e325a4b4c86b4cc6eea12bf23bf181c8/site/site_pages.py#L662-L671)
-minimizes the [first ranked coordinate](https://github.com/unitaryfoundation/synthesis-challenge/blob/df5c54e8e325a4b4c86b4cc6eea12bf23bf181c8/site/site_pages.py#L649-L652)
-among valid submissions. The earliest merge wins a tie. The
-[Pareto frontier](https://github.com/unitaryfoundation/synthesis-challenge/blob/df5c54e8e325a4b4c86b4cc6eea12bf23bf181c8/verify/frontier.py#L145-L148)
-also includes baselines and uses all three
-[ranked coordinates](https://github.com/unitaryfoundation/synthesis-challenge/blob/df5c54e8e325a4b4c86b4cc6eea12bf23bf181c8/verify/frontier.py#L60-L68).
+Each cell shows **official baseline → merged entry (reduction)**.
+For each task, we use the baseline with the lowest first
+[ranked cost](https://github.com/unitaryfoundation/synthesis-challenge/blob/b45af82ba23a3aa023cbd30c553638cf08e2e977/verify/frontier.py#L60-L68).
+Ties use the next two costs in order, then the entry ID. The links in
+a row point to pinned `submission.json` descriptors or to the merge.
+The descriptors identify the circuit artifacts. The
+[official verifier](https://github.com/unitaryfoundation/synthesis-challenge/tree/b45af82ba23a3aa023cbd30c553638cf08e2e977/verify)
+computes the costs from those artifacts. Each comparison uses
+the same task file for both circuits. Some baselines name the
+earlier suite version in which the task first appeared.
+
+For baseline $b$ and merged cost $m$, the reduction is $100(b-m)/b$.
+A negative value means an increase. A dash means the baseline was zero.
+Percentages are rounded to two decimal places. The
+[complete comparison](docs/unitary-baselines.md) covers all **97 pairs**
+with the 50 matching baselines. Its [data file](docs/unitary-comparisons.json)
+gives the input digests and exact fractions for every defined percentage.
+
+#### Reversible arithmetic
+
+A 12-bit modular multiplier drops from 228 AND gates to 44 in [#610](https://github.com/unitaryfoundation/synthesis-challenge/pull/610). The depth drops from 228 to 17.
+
+| Task and entry | Official reference | AND count | AND depth | Ancillas |
+| --- | --- | ---: | ---: | ---: |
+| [12-bit modular multiplication](https://github.com/unitaryfoundation/synthesis-challenge/blob/b45af82ba23a3aa023cbd30c553638cf08e2e977/submissions/mod-mul-12b-mersenne-folding/submission.json) · [#593](https://github.com/unitaryfoundation/synthesis-challenge/pull/593) · 30 Dec | [win4](https://github.com/unitaryfoundation/synthesis-challenge/blob/b45af82ba23a3aa023cbd30c553638cf08e2e977/submissions/baseline-arith-mod-mul-12b-win4/submission.json) | 228 → 58 (74.56%) | 228 → 19 (91.67%) | 40 → 24 (40.00%) |
+| [12-bit modular multiplication](https://github.com/unitaryfoundation/synthesis-challenge/blob/b45af82ba23a3aa023cbd30c553638cf08e2e977/submissions/mod-mul-12b-suffix-prediction/submission.json) · [#610](https://github.com/unitaryfoundation/synthesis-challenge/pull/610) · 30 Dec | [win4](https://github.com/unitaryfoundation/synthesis-challenge/blob/b45af82ba23a3aa023cbd30c553638cf08e2e977/submissions/baseline-arith-mod-mul-12b-win4/submission.json) | 228 → 44 (80.70%) | 228 → 17 (92.54%) | 40 → 17 (57.50%) |
+| [10-bit inverse square root](https://github.com/unitaryfoundation/synthesis-challenge/blob/b45af82ba23a3aa023cbd30c553638cf08e2e977/submissions/rsqrt-10b-signed-rows/submission.json) · [#589](https://github.com/unitaryfoundation/synthesis-challenge/pull/589) · 30 Dec | [ahammad-shift-searched](https://github.com/unitaryfoundation/synthesis-challenge/blob/b45af82ba23a3aa023cbd30c553638cf08e2e977/submissions/baseline-arith-rsqrt-10b-ahammad-shift-searched/submission.json) | 84 → 52 (38.10%) | 23 → 13 (43.48%) | 106 → 43 (59.43%) |
+| [10-bit inverse square root](https://github.com/unitaryfoundation/synthesis-challenge/blob/b45af82ba23a3aa023cbd30c553638cf08e2e977/submissions/rsqrt-10b-pivot-lifetime/submission.json) · [#611](https://github.com/unitaryfoundation/synthesis-challenge/pull/611) · 30 Dec | [ahammad-shift-searched](https://github.com/unitaryfoundation/synthesis-challenge/blob/b45af82ba23a3aa023cbd30c553638cf08e2e977/submissions/baseline-arith-rsqrt-10b-ahammad-shift-searched/submission.json) | 84 → 43 (48.81%) | 23 → 12 (47.83%) | 106 → 18 (83.02%) |
+| [16-bit inverse square root](https://github.com/unitaryfoundation/synthesis-challenge/blob/b45af82ba23a3aa023cbd30c553638cf08e2e977/submissions/rsqrt-16b-signed-rows/submission.json) · [#590](https://github.com/unitaryfoundation/synthesis-challenge/pull/590) · 30 Dec | [ahammad-mult](https://github.com/unitaryfoundation/synthesis-challenge/blob/b45af82ba23a3aa023cbd30c553638cf08e2e977/submissions/baseline-arith-rsqrt-16b-ahammad-mult/submission.json) | 252 → 180 (28.57%) | 31 → 20 (35.48%) | 312 → 167 (46.47%) |
+| [16-bit inverse square root](https://github.com/unitaryfoundation/synthesis-challenge/blob/b45af82ba23a3aa023cbd30c553638cf08e2e977/submissions/rsqrt-16b-paired-curvature/submission.json) · [#612](https://github.com/unitaryfoundation/synthesis-challenge/pull/612) · 30 Dec | [ahammad-mult](https://github.com/unitaryfoundation/synthesis-challenge/blob/b45af82ba23a3aa023cbd30c553638cf08e2e977/submissions/baseline-arith-rsqrt-16b-ahammad-mult/submission.json) | 252 → 139 (44.84%) | 31 → 13 (58.06%) | 312 → 103 (66.99%) |
+| [16-bit arcsine](https://github.com/unitaryfoundation/synthesis-challenge/blob/b45af82ba23a3aa023cbd30c553638cf08e2e977/submissions/arcsin-16b-signed-rows/submission.json) · [#592](https://github.com/unitaryfoundation/synthesis-challenge/pull/592) · 30 Dec | [ahammad-shift-searched-1](https://github.com/unitaryfoundation/synthesis-challenge/blob/b45af82ba23a3aa023cbd30c553638cf08e2e977/submissions/baseline-arith-arcsin-16b-ahammad-shift-searched-1/submission.json) | 409 → 232 (43.28%) | 44 → 23 (47.73%) | 495 → 197 (60.20%) |
+| [16-bit arcsine](https://github.com/unitaryfoundation/synthesis-challenge/blob/b45af82ba23a3aa023cbd30c553638cf08e2e977/submissions/arcsin-16b-parallel-sums/submission.json) · [#613](https://github.com/unitaryfoundation/synthesis-challenge/pull/613) · 30 Dec | [ahammad-shift-searched-1](https://github.com/unitaryfoundation/synthesis-challenge/blob/b45af82ba23a3aa023cbd30c553638cf08e2e977/submissions/baseline-arith-arcsin-16b-ahammad-shift-searched-1/submission.json) | 409 → 204 (50.12%) | 44 → 15 (65.91%) | 495 → 172 (65.25%) |
 
 #### Block encodings
 
-For the hydrogen chains, the error tolerance is $0.01$ hartree. Write
-$T$ for the number of T gates per use and $\alpha$ for the normalization.
-The three coordinates are $\alpha T$, T-depth and logical qubits. Values
-of $\alpha T$ are rounded to two decimal places.
+The first column of costs multiplies the normalization α by the T gates per use. The final column gives the unweighted count. Both hydrogen chains have a tolerance of 0.01 hartree.
 
-| System | Merged PR and entry · 29 Dec | T/use | T-depth | Logical qubits | α × T/use |
+The four 108-qubit FeMoCo entries cover two error budgets for the Reiher active space. At [0.01 hartree](https://github.com/unitaryfoundation/synthesis-challenge/blob/b45af82ba23a3aa023cbd30c553638cf08e2e977/suite/tasks/block-encoding.femoco-reiher-108q-delta1e-2.json), [#616](https://github.com/unitaryfoundation/synthesis-challenge/pull/616) reduced α × T/use by 89.48% and used 5,390 more logical qubits than the baseline. At [0.0008 hartree](https://github.com/unitaryfoundation/synthesis-challenge/blob/b45af82ba23a3aa023cbd30c553638cf08e2e977/suite/tasks/block-encoding.femoco-reiher-108q-delta8e-4.json), [#617](https://github.com/unitaryfoundation/synthesis-challenge/pull/617) reduced that cost by 89.71% and used 4,914 more logical qubits. The [lookup bounds](certificates/heavyweight-quantum/) give minima of 498,976 and 594,976 in two fixed menus. These match the T gates per use in [#582](https://github.com/unitaryfoundation/synthesis-challenge/pull/582) and [#583](https://github.com/unitaryfoundation/synthesis-challenge/pull/583), respectively.
+
+| Task and entry | Official reference | α × T/use | T-depth | Logical qubits | T/use |
 | --- | --- | ---: | ---: | ---: | ---: |
-| H₄ chain, 8 system qubits | [#551](https://github.com/unitaryfoundation/synthesis-challenge/pull/551) · [`h4-chain-pauli-orbits`](https://github.com/unitaryfoundation/synthesis-challenge/blob/df5c54e8e325a4b4c86b4cc6eea12bf23bf181c8/submissions/h4-chain-pauli-orbits/submission.json) | 360 | 30 | 74 | 1,242.08 |
-| H₈ chain, 16 system qubits | [#553](https://github.com/unitaryfoundation/synthesis-challenge/pull/553) · [`h8-chain-pauli-orbits`](https://github.com/unitaryfoundation/synthesis-challenge/blob/df5c54e8e325a4b4c86b4cc6eea12bf23bf181c8/submissions/h8-chain-pauli-orbits/submission.json) | 1,320 | 44 | 212 | 14,510.62 |
-
-These were the first two submissions on the block-encoding track.
-Each was the sole valid submission to its task and led all three
-coordinates among submissions. The levels differ because the
-[significance test](https://github.com/unitaryfoundation/synthesis-challenge/blob/df5c54e8e325a4b4c86b4cc6eea12bf23bf181c8/verify/frontier.py#L176-L224)
-requires an earlier comparison point that
-[fits the qubit budget](https://github.com/unitaryfoundation/synthesis-challenge/blob/df5c54e8e325a4b4c86b4cc6eea12bf23bf181c8/verify/frontier.py#L161-L163).
-
-- **H₄ · Task leader · `record`.** The entry is the only point on the
-  Pareto frontier. It uses 74 logical qubits, below the smallest baseline
-  count of 78. No earlier point qualified for the significance test.
-- **H₈ · Task leader · `significant_record`.** The entry and the
-  [124-qubit Pauli-LCU baseline](https://github.com/unitaryfoundation/synthesis-challenge/blob/df5c54e8e325a4b4c86b4cc6eea12bf23bf181c8/submissions/baseline-be-h8-chain-16q-pauli-lcu/submission.json)
-  form a two-point frontier. The 212-qubit entry improves both
-  $\alpha T$ and T-depth against that baseline.
-
-The [H₄](https://github.com/unitaryfoundation/synthesis-challenge/blob/df5c54e8e325a4b4c86b4cc6eea12bf23bf181c8/notes/h4-chain-pauli-orbits.md)
-and [H₈](https://github.com/unitaryfoundation/synthesis-challenge/blob/df5c54e8e325a4b4c86b4cc6eea12bf23bf181c8/notes/h8-chain-pauli-orbits.md)
-notes derive the shifts and give bounds on $\alpha$. The local
-[number-sector proof](certificates/block-encoding/) establishes the algebraic
-identities underlying this construction. The challenge verifier checks each
-circuit against the specified molecular Hamiltonian.
+| [H₄ chain, 8 qubits](https://github.com/unitaryfoundation/synthesis-challenge/blob/b45af82ba23a3aa023cbd30c553638cf08e2e977/submissions/h4-chain-pauli-orbits/submission.json) · [#551](https://github.com/unitaryfoundation/synthesis-challenge/pull/551) · 29 Dec | [df-reflected](https://github.com/unitaryfoundation/synthesis-challenge/blob/b45af82ba23a3aa023cbd30c553638cf08e2e977/submissions/baseline-be-h4-chain-8q-df-reflected/submission.json) | 36,649.64 → 1,242.08 (96.61%) | 2,311 → 30 (98.70%) | 159 → 74 (53.46%) | 7,680 → 360 (95.31%) |
+| [H₄ chain, 8 qubits](https://github.com/unitaryfoundation/synthesis-challenge/blob/b45af82ba23a3aa023cbd30c553638cf08e2e977/submissions/h4-translated-cosets/submission.json) · [#614](https://github.com/unitaryfoundation/synthesis-challenge/pull/614) · 30 Dec | [df-reflected](https://github.com/unitaryfoundation/synthesis-challenge/blob/b45af82ba23a3aa023cbd30c553638cf08e2e977/submissions/baseline-be-h4-chain-8q-df-reflected/submission.json) | 36,649.64 → 1,647.58 (95.50%) | 2,311 → 8 (99.65%) | 159 → 84 (47.17%) | 7,680 → 384 (95.00%) |
+| [H₈ chain, 16 qubits](https://github.com/unitaryfoundation/synthesis-challenge/blob/b45af82ba23a3aa023cbd30c553638cf08e2e977/submissions/h8-chain-pauli-orbits/submission.json) · [#553](https://github.com/unitaryfoundation/synthesis-challenge/pull/553) · 29 Dec | [df-reflected](https://github.com/unitaryfoundation/synthesis-challenge/blob/b45af82ba23a3aa023cbd30c553638cf08e2e977/submissions/baseline-be-h8-chain-16q-df-reflected/submission.json) | 405,189.98 → 14,510.62 (96.42%) | 8,378 → 44 (99.47%) | 409 → 212 (48.17%) | 25,088 → 1,320 (94.74%) |
+| [H₈ chain, 16 qubits](https://github.com/unitaryfoundation/synthesis-challenge/blob/b45af82ba23a3aa023cbd30c553638cf08e2e977/submissions/h8-pauli-lcu-158-22-205/submission.json) · [#615](https://github.com/unitaryfoundation/synthesis-challenge/pull/615) · 30 Dec | [df-reflected](https://github.com/unitaryfoundation/synthesis-challenge/blob/b45af82ba23a3aa023cbd30c553638cf08e2e977/submissions/baseline-be-h8-chain-16q-df-reflected/submission.json) | 405,189.98 → 13,978.40 (96.55%) | 8,378 → 22 (99.74%) | 409 → 205 (49.88%) | 25,088 → 1,264 (94.96%) |
+| [FeMoCo, 108 qubits, δ = 0.01 Ha](https://github.com/unitaryfoundation/synthesis-challenge/blob/b45af82ba23a3aa023cbd30c553638cf08e2e977/submissions/femoco-reiher-108q-delta1e-2-balanced-factors/submission.json) · [#582](https://github.com/unitaryfoundation/synthesis-challenge/pull/582) · 31 Dec | [df-reflected](https://github.com/unitaryfoundation/synthesis-challenge/blob/b45af82ba23a3aa023cbd30c553638cf08e2e977/submissions/baseline-be-femoco-reiher-108q-df-reflected/submission.json) | 253,881,561.91 → 27,873,709.85 (89.02%) | 345,367 → 140,566 (59.30%) | 12,705 → 17,351 (−36.57%) | 855,080 → 498,976 (41.65%) |
+| [FeMoCo, 108 qubits, δ = 0.01 Ha](https://github.com/unitaryfoundation/synthesis-challenge/blob/b45af82ba23a3aa023cbd30c553638cf08e2e977/submissions/femoco-reiher-108q-delta1e-2-df-16-bit/submission.json) · [#616](https://github.com/unitaryfoundation/synthesis-challenge/pull/616) · 31 Dec | [df-reflected](https://github.com/unitaryfoundation/synthesis-challenge/blob/b45af82ba23a3aa023cbd30c553638cf08e2e977/submissions/baseline-be-femoco-reiher-108q-df-reflected/submission.json) | 253,881,561.91 → 26,717,748.77 (89.48%) | 345,367 → 131,628 (61.89%) | 12,705 → 18,095 (−42.42%) | 855,080 → 474,720 (44.48%) |
+| [FeMoCo, 108 qubits, δ = 0.0008 Ha](https://github.com/unitaryfoundation/synthesis-challenge/blob/b45af82ba23a3aa023cbd30c553638cf08e2e977/submissions/femoco-reiher-108q-delta8e-4-balanced-factors/submission.json) · [#583](https://github.com/unitaryfoundation/synthesis-challenge/pull/583) · 31 Dec | [df-reflected](https://github.com/unitaryfoundation/synthesis-challenge/blob/b45af82ba23a3aa023cbd30c553638cf08e2e977/submissions/baseline-be-femoco-reiher-108q-delta8e-4-df-reflected/submission.json) | 308,522,518.51 → 33,429,396.36 (89.16%) | 418,400 → 170,574 (59.23%) | 15,083 → 19,563 (−29.70%) | 1,039,112 → 594,976 (42.74%) |
+| [FeMoCo, 108 qubits, δ = 0.0008 Ha](https://github.com/unitaryfoundation/synthesis-challenge/blob/b45af82ba23a3aa023cbd30c553638cf08e2e977/submissions/femoco-reiher-108q-delta8e-4-df-18-bit/submission.json) · [#617](https://github.com/unitaryfoundation/synthesis-challenge/pull/617) · 31 Dec | [df-reflected](https://github.com/unitaryfoundation/synthesis-challenge/blob/b45af82ba23a3aa023cbd30c553638cf08e2e977/submissions/baseline-be-femoco-reiher-108q-delta8e-4-df-reflected/submission.json) | 308,522,518.51 → 31,738,594.94 (89.71%) | 418,400 → 161,024 (61.51%) | 15,083 → 19,997 (−32.58%) | 1,039,112 → 567,688 (45.37%) |
 
 #### Hamiltonian evolution
 
-All four tasks have error tolerance $10^{-3}$. The ranked coordinates
-for evolution are total T-count, T-depth and ancilla count. The second
-ring entry minimizes T-count among submissions using no ancillas.
+The lattice models use 100 system qubits. All evolution tasks here use an error tolerance of $10^{-3}$. On the ring, [#618](https://github.com/unitaryfoundation/synthesis-challenge/pull/618) uses 50 ancillas to lower the T-count, while [#619](https://github.com/unitaryfoundation/synthesis-challenge/pull/619) uses none.
 
-| Task | Merged PR and entry · 28 Dec | T-count | T-depth | Ancillas | Standing by T-count |
-| --- | --- | ---: | ---: | ---: | --- |
-| Heisenberg ring, 100 qubits | [#491](https://github.com/unitaryfoundation/synthesis-challenge/pull/491) · [`ring100-parallel-singlets`](https://github.com/unitaryfoundation/synthesis-challenge/blob/df5c54e8e325a4b4c86b4cc6eea12bf23bf181c8/submissions/ring100-parallel-singlets/submission.json) | 731,255,840 | 11,723,600 | 50 | Task leader (1 of 4) |
-| Heisenberg ring, 100 qubits | [#492](https://github.com/unitaryfoundation/synthesis-challenge/pull/492) · [`ring100-paired-singlets`](https://github.com/unitaryfoundation/synthesis-challenge/blob/df5c54e8e325a4b4c86b4cc6eea12bf23bf181c8/submissions/ring100-paired-singlets/submission.json) | 946,117,840 | 20,640,320 | 0 | Lowest at zero ancillas (1 of 3) |
-| H₄ chain, 8 qubits | [#493](https://github.com/unitaryfoundation/synthesis-challenge/pull/493) · [`h4-excitation-sweeps`](https://github.com/unitaryfoundation/synthesis-challenge/blob/df5c54e8e325a4b4c86b4cc6eea12bf23bf181c8/submissions/h4-excitation-sweeps/submission.json) | 21,844 | 2,875 | 4 | Task leader (1 of 8) |
-| LiH, controlled, 8 qubits | [#494](https://github.com/unitaryfoundation/synthesis-challenge/pull/494) · [`lih-parity-echo`](https://github.com/unitaryfoundation/synthesis-challenge/blob/df5c54e8e325a4b4c86b4cc6eea12bf23bf181c8/submissions/lih-parity-echo/submission.json) | 6,221 | 1,012 | 3 | Task leader (1 of 9) |
-| Stretched N₂, 10 qubits | [#495](https://github.com/unitaryfoundation/synthesis-challenge/pull/495) · [`n2-excitation-sweeps`](https://github.com/unitaryfoundation/synthesis-challenge/blob/df5c54e8e325a4b4c86b4cc6eea12bf23bf181c8/submissions/n2-excitation-sweeps/submission.json) | 15,791 | 4,726 | 1 | Task leader (1 of 3) |
-
-For the Heisenberg ring, the [spin-exchange certificate](certificates/spin-exchange/)
-derives Pauli identities and commutator estimates. Resource counts in both
-tables come from the challenge evaluator.
+| Task and entry | Official reference | T-count | T-depth | Ancillas |
+| --- | --- | ---: | ---: | ---: |
+| [H₄, 8 qubits](https://github.com/unitaryfoundation/synthesis-challenge/blob/b45af82ba23a3aa023cbd30c553638cf08e2e977/submissions/h4-excitation-sweeps/submission.json) · [#493](https://github.com/unitaryfoundation/synthesis-challenge/pull/493) · 28 Dec | [multirate](https://github.com/unitaryfoundation/synthesis-challenge/blob/b45af82ba23a3aa023cbd30c553638cf08e2e977/submissions/baseline-h4-chain-8q-multirate/submission.json) | 66,864 → 21,844 (67.33%) | 55,946 → 2,875 (94.86%) | 0 → 4 (—) |
+| [LiH, controlled, 8 qubits](https://github.com/unitaryfoundation/synthesis-challenge/blob/b45af82ba23a3aa023cbd30c553638cf08e2e977/submissions/lih-parity-echo/submission.json) · [#494](https://github.com/unitaryfoundation/synthesis-challenge/pull/494) · 28 Dec | [ancilla-fanout](https://github.com/unitaryfoundation/synthesis-challenge/blob/b45af82ba23a3aa023cbd30c553638cf08e2e977/submissions/baseline-lih-8q-ancilla-fanout/submission.json) | 19,688 → 6,221 (68.40%) | 12,126 → 1,012 (91.65%) | 3 → 3 (0.00%) |
+| [Stretched N₂, 10 qubits](https://github.com/unitaryfoundation/synthesis-challenge/blob/b45af82ba23a3aa023cbd30c553638cf08e2e977/submissions/n2-excitation-sweeps/submission.json) · [#495](https://github.com/unitaryfoundation/synthesis-challenge/pull/495) · 28 Dec | [layered-pairs-1-ancilla](https://github.com/unitaryfoundation/synthesis-challenge/blob/b45af82ba23a3aa023cbd30c553638cf08e2e977/submissions/baseline-n2-stretched-10q-layered-pairs-1-ancilla/submission.json) | 35,264 → 15,791 (55.22%) | 9,630 → 4,726 (50.92%) | 1 → 1 (0.00%) |
+| [Heisenberg ring](https://github.com/unitaryfoundation/synthesis-challenge/blob/b45af82ba23a3aa023cbd30c553638cf08e2e977/submissions/ring100-parallel-singlets/submission.json) · [#491](https://github.com/unitaryfoundation/synthesis-challenge/pull/491) · 28 Dec | [suzuki4-11216-steps-certified](https://github.com/unitaryfoundation/synthesis-challenge/blob/b45af82ba23a3aa023cbd30c553638cf08e2e977/submissions/baseline-heisenberg-ring-100q-suzuki4-11216-steps-certified/submission.json) | 3,333,350,336 → 731,255,840 (78.06%) | 54,689,216 → 11,723,600 (78.56%) | 0 → 50 (—) |
+| [Heisenberg ring](https://github.com/unitaryfoundation/synthesis-challenge/blob/b45af82ba23a3aa023cbd30c553638cf08e2e977/submissions/ring100-paired-singlets/submission.json) · [#492](https://github.com/unitaryfoundation/synthesis-challenge/pull/492) · 28 Dec | [suzuki4-11216-steps-certified](https://github.com/unitaryfoundation/synthesis-challenge/blob/b45af82ba23a3aa023cbd30c553638cf08e2e977/submissions/baseline-heisenberg-ring-100q-suzuki4-11216-steps-certified/submission.json) | 3,333,350,336 → 946,117,840 (71.62%) | 54,689,216 → 20,640,320 (62.26%) | 0 → 0 (—) |
+| [Heisenberg ring](https://github.com/unitaryfoundation/synthesis-challenge/blob/b45af82ba23a3aa023cbd30c553638cf08e2e977/submissions/ring100-transported-fields/submission.json) · [#618](https://github.com/unitaryfoundation/synthesis-challenge/pull/618) · 30 Dec | [suzuki4-11216-steps-certified](https://github.com/unitaryfoundation/synthesis-challenge/blob/b45af82ba23a3aa023cbd30c553638cf08e2e977/submissions/baseline-heisenberg-ring-100q-suzuki4-11216-steps-certified/submission.json) | 3,333,350,336 → 345,472,996 (89.64%) | 54,689,216 → 7,381,352 (86.50%) | 0 → 50 (—) |
+| [Heisenberg ring](https://github.com/unitaryfoundation/synthesis-challenge/blob/b45af82ba23a3aa023cbd30c553638cf08e2e977/submissions/ring100-balanced-transport/submission.json) · [#619](https://github.com/unitaryfoundation/synthesis-challenge/pull/619) · 30 Dec | [suzuki4-11216-steps-certified](https://github.com/unitaryfoundation/synthesis-challenge/blob/b45af82ba23a3aa023cbd30c553638cf08e2e977/submissions/baseline-heisenberg-ring-100q-suzuki4-11216-steps-certified/submission.json) | 3,333,350,336 → 491,093,746 (85.27%) | 54,689,216 → 11,569,052 (78.85%) | 0 → 0 (—) |
+| [Heisenberg 10 × 10](https://github.com/unitaryfoundation/synthesis-challenge/blob/b45af82ba23a3aa023cbd30c553638cf08e2e977/submissions/heisenberg-10x10-100q-plaquette-sums/submission.json) · [#595](https://github.com/unitaryfoundation/synthesis-challenge/pull/595) · 30 Dec | [o4-certified](https://github.com/unitaryfoundation/synthesis-challenge/blob/b45af82ba23a3aa023cbd30c553638cf08e2e977/submissions/baseline-heisenberg-10x10-100q-o4-certified/submission.json) | 18,336,096 → 4,297,020 (76.57%) | 384,000 → 92,690 (75.86%) | 0 → 50 (—) |
+| [Heisenberg 10 × 10](https://github.com/unitaryfoundation/synthesis-challenge/blob/b45af82ba23a3aa023cbd30c553638cf08e2e977/submissions/heisenberg-10x10-100q-compressed-matchings/submission.json) · [#622](https://github.com/unitaryfoundation/synthesis-challenge/pull/622) · 30 Dec | [o4-certified](https://github.com/unitaryfoundation/synthesis-challenge/blob/b45af82ba23a3aa023cbd30c553638cf08e2e977/submissions/baseline-heisenberg-10x10-100q-o4-certified/submission.json) | 18,336,096 → 4,510,142 (75.40%) | 384,000 → 79,326 (79.34%) | 0 → 50 (—) |
+| [Hubbard 10 × 5](https://github.com/unitaryfoundation/synthesis-challenge/blob/b45af82ba23a3aa023cbd30c553638cf08e2e977/submissions/hubbard-10x5-100q-weight-phasing/submission.json) · [#587](https://github.com/unitaryfoundation/synthesis-challenge/pull/587) · 30 Dec | [suzuki4-certified](https://github.com/unitaryfoundation/synthesis-challenge/blob/b45af82ba23a3aa023cbd30c553638cf08e2e977/submissions/baseline-hubbard-10x5-100q-suzuki4-certified/submission.json) | 18,419,620 → 5,061,257 (72.52%) | 2,271,580 → 318,325 (85.99%) | 0 → 40 (—) |
+| [Hubbard 10 × 5](https://github.com/unitaryfoundation/synthesis-challenge/blob/b45af82ba23a3aa023cbd30c553638cf08e2e977/submissions/hubbard-10x5-100q-tuned-layers/submission.json) · [#621](https://github.com/unitaryfoundation/synthesis-challenge/pull/621) · 30 Dec | [suzuki4-certified](https://github.com/unitaryfoundation/synthesis-challenge/blob/b45af82ba23a3aa023cbd30c553638cf08e2e977/submissions/baseline-hubbard-10x5-100q-suzuki4-certified/submission.json) | 18,419,620 → 4,729,672 (74.32%) | 2,271,580 → 324,156 (85.73%) | 0 → 40 (—) |
+| [Hubbard honeycomb](https://github.com/unitaryfoundation/synthesis-challenge/blob/b45af82ba23a3aa023cbd30c553638cf08e2e977/submissions/hubbard-honeycomb-100q-charge-splitting/submission.json) · [#588](https://github.com/unitaryfoundation/synthesis-challenge/pull/588) · 30 Dec | [bm4-certified](https://github.com/unitaryfoundation/synthesis-challenge/blob/b45af82ba23a3aa023cbd30c553638cf08e2e977/submissions/baseline-hubbard-honeycomb-100q-bm4-certified/submission.json) | 8,754,984 → 2,925,008 (66.59%) | 576,056 → 129,856 (77.46%) | 0 → 50 (—) |
+| [Hubbard honeycomb](https://github.com/unitaryfoundation/synthesis-challenge/blob/b45af82ba23a3aa023cbd30c553638cf08e2e977/submissions/hubbard-honeycomb-100q-paired-hopping/submission.json) · [#620](https://github.com/unitaryfoundation/synthesis-challenge/pull/620) · 30 Dec | [bm4-certified](https://github.com/unitaryfoundation/synthesis-challenge/blob/b45af82ba23a3aa023cbd30c553638cf08e2e977/submissions/baseline-hubbard-honeycomb-100q-bm4-certified/submission.json) | 8,754,984 → 2,576,362 (70.57%) | 576,056 → 128,269 (77.73%) | 0 → 50 (—) |
+| [Schwinger, t = 14](https://github.com/unitaryfoundation/synthesis-challenge/blob/b45af82ba23a3aa023cbd30c553638cf08e2e977/submissions/schwinger-truncated-100q-t14-charge-counters/submission.json) · [#594](https://github.com/unitaryfoundation/synthesis-challenge/pull/594) · 30 Dec | [bm4-certified](https://github.com/unitaryfoundation/synthesis-challenge/blob/b45af82ba23a3aa023cbd30c553638cf08e2e977/submissions/baseline-schwinger-truncated-100q-t14-bm4-certified/submission.json) | 94,619,936 → 52,106,560 (44.93%) | 1,804,448 → 934,284 (48.22%) | 0 → 50 (—) |
+| [Schwinger, t = 14](https://github.com/unitaryfoundation/synthesis-challenge/blob/b45af82ba23a3aa023cbd30c553638cf08e2e977/submissions/schwinger-truncated-100q-t14-folded-charges/submission.json) · [#623](https://github.com/unitaryfoundation/synthesis-challenge/pull/623) · 30 Dec | [bm4-certified](https://github.com/unitaryfoundation/synthesis-challenge/blob/b45af82ba23a3aa023cbd30c553638cf08e2e977/submissions/baseline-schwinger-truncated-100q-t14-bm4-certified/submission.json) | 94,619,936 → 47,155,102 (50.16%) | 1,804,448 → 813,413 (54.92%) | 0 → 50 (—) |
+| [Mixed Ising chain](https://github.com/unitaryfoundation/synthesis-challenge/blob/b45af82ba23a3aa023cbd30c553638cf08e2e977/submissions/ising-mixed-chain-100q-hamming-splitting/submission.json) · [#596](https://github.com/unitaryfoundation/synthesis-challenge/pull/596) · 30 Dec | [bm4-certified](https://github.com/unitaryfoundation/synthesis-challenge/blob/b45af82ba23a3aa023cbd30c553638cf08e2e977/submissions/baseline-ising-mixed-chain-100q-bm4-certified/submission.json) | 219,926,720 → 60,057,600 (72.69%) | 72,233,200 → 1,311,000 (98.19%) | 0 → 50 (—) |
+| [Mixed Ising chain](https://github.com/unitaryfoundation/synthesis-challenge/blob/b45af82ba23a3aa023cbd30c553638cf08e2e977/submissions/ising-mixed-chain-100q-joint-counts/submission.json) · [#624](https://github.com/unitaryfoundation/synthesis-challenge/pull/624) · 30 Dec | [bm4-certified](https://github.com/unitaryfoundation/synthesis-challenge/blob/b45af82ba23a3aa023cbd30c553638cf08e2e977/submissions/baseline-ising-mixed-chain-100q-bm4-certified/submission.json) | 219,926,720 → 55,991,016 (74.54%) | 72,233,200 → 1,142,640 (98.42%) | 0 → 50 (—) |
 
 ## Perfect Lean Architecture
 
@@ -182,18 +278,15 @@ and three for quantum kernels, in addition to the named roots.
 
 | Certificate | Lean 4.36.0 & ISO C99 | Runtime / Export |
 | --- | --- | --- |
-| [Molecular block encoding](certificates/molecular-block-encoding/) | [Proof](certificates/molecular-block-encoding/proof/MolecularBlockEncoding.lean) · [Checker and exporter](certificates/molecular-block-encoding/c99/molecular_block_cert.c) | [NVIDIA CUDA-Q & OpenQASM 3.0](#replaying-the-molecular-circuits) |
-| [Quantum kernels](certificates/quantum-kernels/) | [Proof](certificates/quantum-kernels/proof/QuantumKernels.lean) · [Checker and exporter](certificates/quantum-kernels/c99/quantum_kernels_cert.c) | [NVIDIA CUDA-Q & OpenQASM 3.0](certificates/quantum-kernels/#replay-on-cuda-q-and-qiskit) |
+| [Spectral and lookup bounds](certificates/heavyweight-quantum/) | [HeavyweightQuantumBounds.lean](certificates/heavyweight-quantum/proof/HeavyweightQuantumBounds.lean) · [heavyweight_quantum_cert.c](certificates/heavyweight-quantum/c99/heavyweight_quantum_cert.c) | C99 integer check |
+| [Kagome and NMR](certificates/kagome-nmr/) | [KagomeNmrBounds.lean](certificates/kagome-nmr/proof/KagomeNmrBounds.lean) · [kagome_nmr_cert.c](certificates/kagome-nmr/c99/kagome_nmr_cert.c) | C99 integer check |
+| [Molecular block encoding](certificates/molecular-block-encoding/) | [Proof](certificates/molecular-block-encoding/proof/MolecularBlockEncoding.lean) · [Checker and exporter](certificates/molecular-block-encoding/c99/molecular_block_cert.c) | [OpenQASM 3.0](#replaying-the-molecular-circuits) |
+| [Quantum kernels](certificates/quantum-kernels/) | [Proof](certificates/quantum-kernels/proof/QuantumKernels.lean) · [Checker and exporter](certificates/quantum-kernels/c99/quantum_kernels_cert.c) | [OpenQASM 3.0](certificates/quantum-kernels/) |
 | [Block encoding on a number sector](certificates/block-encoding/) | [Proof](certificates/block-encoding/proof/BlockEncodingShift.lean) · [Checker](certificates/block-encoding/c99/block_shift_cert.c) | C99 integer check |
 | [Reflected factors](certificates/reflected-factors/) | [Proof](certificates/reflected-factors/proof/ReflectedFactorBounds.lean) · [Checker](certificates/reflected-factors/c99/reflected_factors_cert.c) | C99 integer check |
 | [Fermion hopping](certificates/fermion-hopping/) | [Proof](certificates/fermion-hopping/proof/FermionHopping.lean) · [Checker](certificates/fermion-hopping/c99/fermion_hopping_cert.c) | C99 integer check |
 | [Lattice phases](certificates/lattice-cohomology/) | [Proof](certificates/lattice-cohomology/proof/LatticeCohomology.lean) · [Checker](certificates/lattice-cohomology/c99/lattice_cohomology_cert.c) | C99 integer check |
 | [Spin exchange and phase gadgets](certificates/spin-exchange/) | [Proof](certificates/spin-exchange/proof/SpinExchange.lean) · [Checker](certificates/spin-exchange/spin_cert.c) | C99 integer check |
-
-We plan to add NVIDIA CUDA-Q and OpenQASM 3.0 exports in stages across
-the certificates in quantum physics, quantum chemistry and reversible
-logic. The separate [pure mathematics collection](pure-math/) uses Lean
-proofs and, where applicable, integer checks in C99.
 
 For mutually unbiased bases in dimension six, see the
 [Tao S₆ proof](pure-math/proof/TaoS6MubCore.lean#L6969) and the
@@ -212,7 +305,7 @@ adds $2(z\cdot x')$ to the sum of the phase exponents modulo four.
 The [Pauli calculation](certificates/spin-exchange/proof/SpinExchange.lean)
 keeps this term when combining the masks.
 
-### Exact kernels, NVIDIA CUDA-Q and OpenQASM 3.0
+### Exact kernels and OpenQASM 3.0
 
 #### Six columns of a molecular Hamiltonian
 
@@ -265,7 +358,7 @@ The real linear functional
 
 $$
 F(A)=\tfrac12(-A_{3,3}-A_{12,12}-A_{5,5}+A_{10,10})
-+\operatorname{Re} A_{10,5}
++\mathrm{Re}\,A_{10,5}
 $$
 
 only reads entries on the two-electron sector. For a diagonal Pauli
@@ -315,94 +408,35 @@ source, before any compiler optimization.
 
 #### Replaying the molecular circuits
 
-From the repository root, build the checker and run it in a fresh directory.
+The [molecular checker](certificates/molecular-block-encoding/)
+enumerates the six two-electron columns in the four-orbital model.
+A coefficient shift reduces the absolute Pauli coefficient sum from
+$63/32$ to $3/2$ hartree on that sector. The checker also tests all
+8,388,608 valid word inputs to its lookup operation.
+
+From the repository root, export the seven circuits and their exact
+reference values to a new directory.
 
 ```sh
-out=$(mktemp -d) &&
-cc -std=c99 -O2 -pedantic-errors \
-  certificates/molecular-block-encoding/c99/molecular_block_cert.c -o "$out/check" &&
-(
-  cd "$out" || exit 1
-  ./check && ./check --report && ./check --emit
-)
-```
-
-The first command in the directory succeeds silently. The second prints
-a one-line summary. The third writes seven OpenQASM 3.0 programs, the
-exact reference data, C++ and Python kernels, and two replay drivers.
-The exporter refuses to overwrite an existing output.
-
-For the optional simulations, set `CUDAQ_INSTALL_DIR` to the NVIDIA
-CUDA-Q 0.17.0 C++ SDK directory containing `set_env.sh`. Activate a
-Python environment with CUDA-Q 0.17.0 and NumPy 2.5.5. The local
-run also uses Qiskit 2.6.3 and `qiskit-qasm3-import` 0.6.0. In the same
-shell, run the following commands. Loading the SDK in a subshell keeps
-its library paths separate from the Python installation.
-
-```bash
 (
   set -e
-  cd "$out"
-  (
-    source "$CUDAQ_INSTALL_DIR/set_env.sh"
-    nvq++ --target qpp-cpu replay.cpp -o replay
-    ./replay > cpp.txt
-  )
-  python -B verify.py --backend qpp-cpu --cpp cpp.txt
+  build=$(mktemp -d)
+  cc -std=c99 -O2 -Wall -Wextra -Werror -pedantic-errors \
+    certificates/molecular-block-encoding/c99/molecular_block_cert.c -o "$build/check"
+  mkdir "$build/out"
+  cd "$build/out"
+  ../check --report
+  ../check --emit
+  ls
 )
 ```
 
-On an NVIDIA system, the second run uses double precision for both
-CUDA-Q interfaces. It needs only `exact.txt`, `kernels.hpp`, `kernels.py`,
-`replay.cpp` and `verify.py`. Run these commands in their directory.
-
-```bash
-(
-  set -e
-  (
-    source "$CUDAQ_INSTALL_DIR/set_env.sh"
-    nvq++ --target nvidia --target-option fp64 replay.cpp -o replay-nvidia
-    ./replay-nvidia > nvidia.txt
-  )
-  python -B verify.py --backend nvidia --cpp nvidia.txt
-)
-```
-
-The molecular replay fixes the input address at zero and evaluates all
-16 system inputs. Each column has 8,192 entries, including the rows
-where a work qubit is nonzero. The sector check compares all 16 system
-rows of the six two-electron columns after the address projection.
-Qiskit propagates each unnormalized measurement branch separately.
-CUDA-Q returns a normalized post-measurement state. Additional runs
-of 128 shots per feedback circuit check the observed outcomes and
-the reset of the work qubits.
-
-The driver checks the raw values first. For the second comparison it
-divides each matrix $A$ with $k$ columns by the single positive number
-$\lVert A\rVert_F/\sqrt{k}$. It fits no phase and uses no separate
-column scales. For a molecular branch in Qiskit the expected value of
-this number is $1/2$. The raw block comparison accounts for this known
-branch weight. The final JSON record gives `"status": "PASS"` only if
-both comparisons pass.
-
-The table gives maximum absolute errors in the recorded runs, rounded
-up to three significant digits. Each pair lists the raw and normalized
-results in that order. Entries and projected blocks are dimensionless.
-The energy is the expectation in the analytic ground state of $H$.
-
-| Simulator | Matrix entries | Two-electron block | Energy (hartree) |
-| --- | ---: | ---: | ---: |
-| CUDA-Q C++ and Python, `qpp-cpu` | 2.89e-15 / 2.23e-16 | 2.45e-15 / 1.40e-16 | 3.73e-15 / 1.78e-17 |
-| CUDA-Q C++ and Python, `nvidia` on Tesla T4 | 3.22e-15 / 2.46e-16 | 2.67e-15 / 1.68e-16 | 4.08e-15 / 6.75e-17 |
-| OpenQASM 3.0 in Qiskit | 5.22e-15 / 3.35e-16 | 4.89e-15 / 3.34e-16 | 7.48e-15 / 5.10e-16 |
-
-Even a uniform rounding of the Hadamard coefficient affects the norm.
-Suppose the square root and reciprocal in $1/\sqrt{2}$ each incur
-relative error at most $u=2^{-53}$. Over 40 Hadamards, the relative
-scale error from these coefficients alone is bounded by
-$((1+u)/(1-u))^{40}-1<8.89\times10^{-15}$. A simulator also rounds
-phase factors, additions and products. The exact integer checks do
-not use floating-point amplitudes.
+`exact.txt` contains the integer matrices and outcome maps.
+Keep the directory private while the exporter runs. The
+[export checks](scripts/test_bounds.sh) compare the file digests,
+inspect the instructions and test refusal to overwrite existing files.
+The [original release](https://github.com/copull-ai/proofs/tree/630c1c4320202f2bc55de98368ee5420284cdb68)
+retains its own simulator comparisons and instructions.
 
 #### Exact gate arithmetic and the temporary AND
 
@@ -427,13 +461,9 @@ covers every finite instruction stream, including the empty stream. It
 distinguishes an invalid opcode from a valid zero entry.
 
 The [C99 certifier](certificates/quantum-kernels/c99/quantum_kernels_cert.c)
-exports NVIDIA CUDA-Q kernels in C++ and Python, OpenQASM 3.0 circuits and
-an exact reference for each matrix. For 23 static circuits on one to three
-qubits, the test compares 90 basis columns, or 452 complex entries. It
-compares both the operators and the states obtained from basis inputs,
-without fitting a global phase. At an absolute tolerance of $10^{-15}$,
-the largest errors were $3.28\times10^{-16}$ or less for CUDA-Q and
-$4.45\times10^{-16}$ or less for Qiskit.
+writes 24 OpenQASM 3.0 circuits and `exact.txt`. The 23 static circuits
+on one to three qubits cover 90 basis columns and 452 matrix entries.
+The remaining circuit uses measurement and feedback.
 
 The [temporary AND](certificates/quantum-kernels/proof/QuantumKernels.lean#L2414)
 illustrates why phase matters. Measuring the work qubit in the Hadamard
@@ -441,36 +471,10 @@ basis with outcome $m$ multiplies the amplitude of input $a,b$ by
 $(-1)^{mab}/\sqrt{2}$. When $m=1$, a controlled Z cancels the sign
 and X resets the work qubit. Both unnormalized branch maps are
 $x\mapsto(x,0)/\sqrt{2}$, each with eight rows and four columns.
-Evolving the imported OpenQASM branches in Qiskit gave
-a maximum entry error below $6.67\times10^{-16}$. Each of three sampling
-runs, in CUDA-Q C++, CUDA-Q Python and Qiskit, observed both outcomes
-in 128 trials with no errors in the recovered data or work bit.
 
-To reproduce the comparisons on Linux, activate the CUDA-Q 0.17.0 C++ SDK
-and a Python 3.12 environment with CUDA-Q 0.17.0, Qiskit 2.6.3,
-`qiskit-qasm3-import` 0.6.0 and NumPy 2.5.5. Run the following block from
-the repository root. The C++ replay uses the `qpp-cpu` simulator.
-The `env` invocation lets Python load the libraries packaged with
-its CUDA-Q bindings.
-
-```sh
-(
-  set -e
-  build=$(mktemp -d)
-  cc -std=c99 -O2 -pedantic-errors \
-    certificates/quantum-kernels/c99/quantum_kernels_cert.c -o "$build/check"
-  cd "$build"
-  ./check --report
-  ./check --emit
-  nvq++ --target qpp-cpu replay.cpp -o replay
-  ./replay > cpp.txt
-  env -u LD_LIBRARY_PATH python -B verify.py --cpp cpp.txt
-)
-```
-
-The exporter writes its files under the temporary build directory. The
-[standard C99 tests](#run-the-c99-checks) also check export
-consistency and refusal to overwrite an existing export.
+Run `./scripts/test_bounds.sh quantum-kernels molecular-block-encoding`
+to exercise both C99 exporters with and without a runtime check for
+undefined behavior. The exact calculations do not require a simulator.
 
 ### Quantum Congruent Proofs
 
@@ -607,6 +611,16 @@ The theorem links below give the hypotheses and quantifiers. Each directory
 also records the inputs, the scope of the calculation and instructions for
 checking it.
 
+### Five additions
+
+| Result | Lean source and C99 program | Scope |
+| --- | --- | --- |
+| [Proof export slices](certificates/ndjson-slicer/) | [ExportConeSlicerCore.lean](certificates/ndjson-slicer/proof/ExportConeSlicerCore.lean) · [export_cone_slicer_cert.c](certificates/ndjson-slicer/c99/export_cone_slicer_cert.c) | Stable numbering, dependency checks and explicit obligations at a cut. |
+| [Square levels and characters](certificates/langlands-ramanujan/) | [LanglandsRamanujanShtukaBridge.lean](certificates/langlands-ramanujan/proof/LanglandsRamanujanShtukaBridge.lean) · [langlands_bridge_cert.c](certificates/langlands-ramanujan/c99/langlands_bridge_cert.c) | A character component under nonvanishing and a conditional transfer of a bound. |
+| [Gaussian positivity](certificates/gaussian-positivity/) | [GaussianKernelPositivityCore.lean](certificates/gaussian-positivity/proof/GaussianKernelPositivityCore.lean) · [gaussian_kernel_cert.c](certificates/gaussian-positivity/c99/gaussian_kernel_cert.c) | Finite sums, zero tests and capped energy. |
+| [Spectral bounds](certificates/heavyweight-quantum/) | [HeavyweightQuantumBounds.lean](certificates/heavyweight-quantum/proof/HeavyweightQuantumBounds.lean) · [heavyweight_quantum_cert.c](certificates/heavyweight-quantum/c99/heavyweight_quantum_cert.c) | Energy estimates and lookup prices in a finite model. |
+| [Kagome and NMR](certificates/kagome-nmr/) | [KagomeNmrBounds.lean](certificates/kagome-nmr/proof/KagomeNmrBounds.lean) · [kagome_nmr_cert.c](certificates/kagome-nmr/c99/kagome_nmr_cert.c) | Colouring and scheduling bounds on two spin networks. |
+
 ### Analysis and optimization
 
 | Result | Where to start | Scope |
@@ -616,7 +630,7 @@ checking it.
 | [Sign uncertainty in one dimension](certificates/sign-uncertainty/) | [Spline sign inequalities](certificates/sign-uncertainty/proof/SignUncertaintySplineRecord.lean#L8133) · [Real interpretation](certificates/sign-uncertainty/SPLINE.md) · [Hermite example](certificates/sign-uncertainty/#the-hermite-certificate) | For a spline with 64 pieces on $[0,16]$, Lean proves the sign conditions in an ordered field with trigonometric laws. A separate Fourier argument gives $C_{93}\le 190519/(200000\pi)<0.3032204061$. |
 | [Reciprocal Fourier constant](certificates/reciprocal-fourier/) | [Both inequalities](certificates/reciprocal-fourier/proof/ReciprocalFourierBound.lean#L20343) · [C99 check](certificates/reciprocal-fourier/verify.c) | For an ordered field with trigonometric and real-line integration laws, $\mathcal C^+(4)\le 58750877409459/50000000000000$ and $C_{97a}\ge 50000000000000/58750877409459$. |
 | [Lieb–Oxford bounds](certificates/lieb-oxford/) | [Screening inequalities](certificates/lieb-oxford/proof/LiebOxfordConstant.lean) | A coefficient below $1.448311$ for $N\rho_0^{1/3}$ under a density cap $\rho_0$, and one below $1.632142$ for the local cloud comparison. The analytic interpretation requires separate hypotheses. |
-| [Powered descent](certificates/rocket-landing/) | [Dual bound](certificates/rocket-landing/proof/GFoldLosslessSOCP.lean#L919) · [Interval checks](certificates/rocket-landing/proof/GFoldLosslessSOCP.lean#L5004) · [Propellant bound](certificates/rocket-landing/proof/GFoldLosslessSOCP.lean#L6214) | For a 32-step model over an order-complete field, acceptance by the interval checker implies a propellant cost below 1.0001 times a positive lower bound. |
+| [Powered descent](certificates/rocket-landing/) | [Optimality bound](certificates/rocket-landing/proof/GFoldLosslessSOCP.lean#L919) · [Interval checks](certificates/rocket-landing/proof/GFoldLosslessSOCP.lean#L5004) · [Propellant bound](certificates/rocket-landing/proof/GFoldLosslessSOCP.lean#L6214) | For a 32-step model over an order-complete field, acceptance by the interval checker implies a propellant cost below 1.0001 times a positive lower bound. |
 
 The overlap and Hermite examples illustrate verification methods.
 Their problem pages record stronger bounds.
@@ -626,7 +640,7 @@ Their problem pages record stronger bounds.
 | Result | Where to start | Scope |
 | --- | --- | --- |
 | [Three-sunflower-free capacity](certificates/sunflower-capacity/) | [Capacity theorem](certificates/sunflower-capacity/proof/SunflowerCapacity.lean#L67286-L67291) · [C99 check](certificates/sunflower-capacity/verify.c) | Let $f(n)$ be the maximum size of a three-sunflower-free family of subsets of $[n]$. For [all sufficiently large $n$](certificates/sunflower-capacity/proof/SunflowerCapacity.lean#L1652-L1655), $f(n)>1.5861010844^n$. The [strict cut](certificates/sunflower-capacity/proof/SunflowerCapacity.lean#L108-L110) gives $C_{49}=\limsup_{n\to\infty} f(n)^{1/n}>15861010844/10000000000=1.5861010844$. |
-| [Hadamard matrices of orders 2396 and 2572](certificates/hadamard/) | [2396](certificates/hadamard/proof/Hadamard2396.lean#L2451) · [2572](certificates/hadamard/proof/Hadamard2572.lean#L2210) | Lean checks the arrays of Robert Hanson and [Kishan](certificates/hadamard/#attribution) and proves existence and the row Gram identities over any commutative ring. Order 2676 is outside their scope. |
+| [Hadamard matrix of order 2396](certificates/hadamard/) | [Witness](certificates/hadamard/proof/Hadamard2396.lean#L2451) | Robert Hanson's entries give the required row Gram identities over a commutative ring. The [previous edition](certificates/hadamard/#attribution) documents the order 2572 construction. |
 | [Dense polynomial with a sparse square](certificates/dense-polynomial/) | [Exact construction](certificates/dense-polynomial/proof/DensePolynomial.lean#L2717) | All coefficients through degree $n=612628193639826002555000001$ are nonzero integers. The square has at most $M=24743548048837$ nonzero coefficients, with $M^2<n$. |
 | [Degree and sensitivity](certificates/degree-sensitivity/) | [Degree bounds](certificates/degree-sensitivity/proof/DegreeSensitivity.lean) | Lower bounds on Boolean sensitivity for degrees 2 through 16 and $B_{3^k}\ge6^k$ for every natural $k$. |
 | [Sum and product sets](certificates/sum-product/) | [Solymosi’s bound](certificates/sum-product/proof/SolymosiSumProduct.lean) | For $n\ge1$ distinct positive integers with sumset and product set sizes at most $m$, $n^4\le(1+\lfloor\log_2 n\rfloor)m^3$. |
@@ -639,13 +653,13 @@ Their problem pages record stronger bounds.
 | --- | --- | --- |
 | [Molecular block encoding](certificates/molecular-block-encoding/) | [Sector projection](certificates/molecular-block-encoding/proof/MolecularBlockEncoding.lean#L2060) · [C99 check and exporter](certificates/molecular-block-encoding/c99/molecular_block_cert.c) | SelectSwap lookup with measurement feedback and a minimum sum of absolute Pauli coefficients for a two-electron H₂ model. |
 | [Quantum kernels](certificates/quantum-kernels/) | [Local matrices](certificates/quantum-kernels/proof/QuantumKernels.lean#L2239) · [C99 check and exporter](certificates/quantum-kernels/c99/quantum_kernels_cert.c) | Exact Clifford and T gates, signed Pauli transport and measurement feedback on a temporary AND. |
-| [Block encoding](certificates/block-encoding/) | [Sector shifts and lookup](certificates/block-encoding/proof/BlockEncodingShift.lean) · [C99 check](certificates/block-encoding/c99/block_shift_cert.c) | Sector invariance, reversible signed lookup, residual transfer and a conditional dual bound. |
-| [Reflected factors](certificates/reflected-factors/) | [Projection and compensation](certificates/reflected-factors/proof/ReflectedFactorBounds.lean#L147) · [C99 check](certificates/reflected-factors/c99/reflected_factors_cert.c) | Two-sided projection removes number shifts. Compensated rounding cancels the cross terms involving the first factor. A dual bound applies at fixed probabilities and signs. |
+| [Block encoding](certificates/block-encoding/) | [Sector shifts and lookup](certificates/block-encoding/proof/BlockEncodingShift.lean) · [C99 check](certificates/block-encoding/c99/block_shift_cert.c) | Sector invariance, reversible signed lookup, residual transfer and a conditional bound from duality. |
+| [Reflected factors](certificates/reflected-factors/) | [Projection and compensation](certificates/reflected-factors/proof/ReflectedFactorBounds.lean#L147) · [C99 check](certificates/reflected-factors/c99/reflected_factors_cert.c) | Two-sided projection removes number shifts. Compensated rounding cancels the cross terms involving the first factor. A bound from duality applies at fixed probabilities and signs. |
 | [Lattice phases](certificates/lattice-cohomology/) | [Cycles and counters](certificates/lattice-cohomology/proof/LatticeCohomology.lean) · [C99 check](certificates/lattice-cohomology/c99/lattice_cohomology_cert.c) | Closed walks, four- and seven-edge energies, and exact phase composition for finite tile sequences. |
 | [Fermion hopping](certificates/fermion-hopping/) | [Basis change and phases](certificates/fermion-hopping/proof/FermionHopping.lean) · [C99 check](certificates/fermion-hopping/c99/fermion_hopping_cert.c) | Two-site matrix entries over Gaussian integers for a sequence of signed quarter turns, with particle number conservation and work-bit restoration. |
 | [Spin exchange and phase gadgets](certificates/spin-exchange/) | [Pauli and commutator bounds](certificates/spin-exchange/proof/SpinExchange.lean) · [C99 check](certificates/spin-exchange/spin_cert.c) | Signed binary Pauli multiplication, nested commutator norm bounds, reversible phase-gadget bit identities, and 100-site Heisenberg ring gate and error tallies. |
 | [EPFL circuits](certificates/epfl/) | [Results and verification](certificates/epfl/README.md) · [Six proofs](certificates/epfl/proof/) | CAVLC, 42 LUT6 at depth 5. Voter, 2,964 MAJ3 at depth 25. Square, 1,752 LUT6 at depth 115. Ten separate size or depth minima in the single-output LUT6 model. The minima apply to the stated single-output problems. |
-| [EPFL majority-inverter networks](certificates/epfl-mig/) | [Networks and verification](certificates/epfl-mig/README.md) · [Arithmetic proof](certificates/epfl-mig/proof/ArithmeticCircuits.lean) | Eight majority-inverter networks total 151,767 gates against 197,201 in the fixed reference profile, a reduction of 45,434 gates, checked by exhaustive C99 evaluation or LRAT refutations. |
+| [EPFL majority-inverter networks](certificates/epfl-mig/) | [Networks and verification](certificates/epfl-mig/README.md) · [Arithmetic proof](certificates/epfl-mig/proof/ArithmeticCircuits.lean) | Eight majority-inverter networks total 151,767 gates against 197,201 in the fixed reference profile, a reduction of 45,434 gates, checked by exhaustive C99 evaluation or refutations with ordered positive hints. |
 
 ### Problem 1c
 
@@ -670,8 +684,8 @@ Both endpoints are included. Run `./scripts/test_acorr.sh` to check all 71 Berns
 
 ## Pure Mathematics, Physics, and Reference Editions
 
-The 128 Lean files have 126 distinct file digests. The 59 active files include
-30 in `certificates/` and 29 in `pure-math/`. The 63 archived editions contain
+The 132 Lean files have 130 distinct file digests. The 63 active files include
+34 in `certificates/` and 29 in `pure-math/`. The 63 archived editions contain
 69 Lean files across `selected/` (36), `physics/` (30) and `industrial-classic/` (3).
 See the [edition guide](docs/editions.md) for a description of the examples,
 their tests and their limits.
@@ -716,7 +730,8 @@ opens the current copy of a file first added in that release.
 
 | Version | Date (UTC) | Results | Selected Lean sources and C99 programs |
 | --- | --- | --- | --- |
-| v0.37 | 2026-12-29 | SelectSwap lookup with measurement feedback and block encoding of a two-electron molecular Hamiltonian. | [MolecularBlockEncoding.lean](certificates/molecular-block-encoding/proof/MolecularBlockEncoding.lean) · [molecular_block_cert.c](certificates/molecular-block-encoding/c99/molecular_block_cert.c) |
+| v0.38 | 2026-12-31 | Proof export slices, square-level characters, Gaussian positivity, spectrum and lookup bounds, and two spin networks. | [ExportConeSlicerCore.lean](certificates/ndjson-slicer/proof/ExportConeSlicerCore.lean) · [export_cone_slicer_cert.c](certificates/ndjson-slicer/c99/export_cone_slicer_cert.c)<br>[LanglandsRamanujanShtukaBridge.lean](certificates/langlands-ramanujan/proof/LanglandsRamanujanShtukaBridge.lean) · [langlands_bridge_cert.c](certificates/langlands-ramanujan/c99/langlands_bridge_cert.c)<br>[GaussianKernelPositivityCore.lean](certificates/gaussian-positivity/proof/GaussianKernelPositivityCore.lean) · [gaussian_kernel_cert.c](certificates/gaussian-positivity/c99/gaussian_kernel_cert.c)<br>[HeavyweightQuantumBounds.lean](certificates/heavyweight-quantum/proof/HeavyweightQuantumBounds.lean) · [heavyweight_quantum_cert.c](certificates/heavyweight-quantum/c99/heavyweight_quantum_cert.c)<br>[KagomeNmrBounds.lean](certificates/kagome-nmr/proof/KagomeNmrBounds.lean) · [kagome_nmr_cert.c](certificates/kagome-nmr/c99/kagome_nmr_cert.c) |
+| v0.37 | [2026-12-29](https://github.com/copull-ai/proofs/commit/630c1c4320202f2bc55de98368ee5420284cdb68) | SelectSwap lookup with measurement feedback and block encoding of a two-electron molecular Hamiltonian. | [MolecularBlockEncoding.lean](certificates/molecular-block-encoding/proof/MolecularBlockEncoding.lean) · [molecular_block_cert.c](certificates/molecular-block-encoding/c99/molecular_block_cert.c) |
 | v0.36 | [2026-12-29](https://github.com/copull-ai/proofs/commit/d259f5f6559ee3c3d094f243cd442639eeca72f8) | Exact quantum kernels, compensated rounding of reflected factors and a lower bound of $1.5861010844$ for three-sunflower-free capacity. | [QuantumKernels.lean](certificates/quantum-kernels/proof/QuantumKernels.lean) · [quantum_kernels_cert.c](certificates/quantum-kernels/c99/quantum_kernels_cert.c)<br>[ReflectedFactorBounds.lean](certificates/reflected-factors/proof/ReflectedFactorBounds.lean) · [reflected_factors_cert.c](certificates/reflected-factors/c99/reflected_factors_cert.c) |
 | v0.35 | [2026-12-29](https://github.com/copull-ai/proofs/commit/9a291e56413eb563bf17cc64ad5cde314a2d8ee5) | Number-sector shifts, lattice phases and two-site hopping. | [BlockEncodingShift.lean](certificates/block-encoding/proof/BlockEncodingShift.lean) · [block_shift_cert.c](certificates/block-encoding/c99/block_shift_cert.c)<br>[LatticeCohomology.lean](certificates/lattice-cohomology/proof/LatticeCohomology.lean) · [lattice_cohomology_cert.c](certificates/lattice-cohomology/c99/lattice_cohomology_cert.c)<br>[FermionHopping.lean](certificates/fermion-hopping/proof/FermionHopping.lean) · [fermion_hopping_cert.c](certificates/fermion-hopping/c99/fermion_hopping_cert.c) |
 | v0.34 | [2026-12-28](https://github.com/copull-ai/proofs/commit/820f7604769ddb1f3f60c1e9ca75aab7ca4ee3b9) | Eight majority-inverter networks with 45,434 fewer gates in total, and spin-exchange bounds. | [ArithmeticCircuits.lean](certificates/epfl-mig/proof/ArithmeticCircuits.lean) · [product_cert.c](certificates/epfl-mig/arithmetic/product_cert.c)<br>[SpinExchange.lean](certificates/spin-exchange/proof/SpinExchange.lean) · [spin_cert.c](certificates/spin-exchange/spin_cert.c) |
@@ -726,7 +741,7 @@ opens the current copy of a file first added in that release.
 | v0.30 | [2026-12-27](https://github.com/copull-ai/proofs/commit/f99f521b403abdc554bfe8ef61eec896c46ab5ae) | EPFL circuit bounds, Boolean sensitivity, Lieb–Oxford screening, sumsets and product sets, and a class group of 11-rank at least three. | [LowerBounds.lean](certificates/epfl/proof/LowerBounds.lean) · [check.c](certificates/epfl/formal/lower/check.c)<br>[DegreeSensitivity.lean](certificates/degree-sensitivity/proof/DegreeSensitivity.lean) · [degree_sensitivity_cert.c](certificates/degree-sensitivity/degree_sensitivity_cert.c)<br>[LiebOxfordConstant.lean](certificates/lieb-oxford/proof/LiebOxfordConstant.lean) · [lieb_oxford_cert.c](certificates/lieb-oxford/lieb_oxford_cert.c)<br>[SolymosiSumProduct.lean](certificates/sum-product/proof/SolymosiSumProduct.lean) · [sum_product_energy_check.c](certificates/sum-product/sum_product_energy_check.c)<br>[ClassGroupRank11Rank3.lean](certificates/class-group/proof/ClassGroupRank11Rank3.lean) · [class_group_rank_check.c](certificates/class-group/class_group_rank_check.c) |
 | v0.29 | [2026-12-26](https://github.com/copull-ai/proofs/commit/4cb63c8b7a0ed6b3c0b7e1a31794e1e9b5851eb2) | A 64-piece spline for sign uncertainty and interval certificates for powered descent. | [SignUncertaintySplineRecord.lean](certificates/sign-uncertainty/proof/SignUncertaintySplineRecord.lean) · [verify_93_spline_record.c](certificates/sign-uncertainty/verify_93_spline_record.c)<br>[GFoldLosslessSOCP.lean](certificates/rocket-landing/proof/GFoldLosslessSOCP.lean) · [gfold_flight_gate.c](certificates/rocket-landing/c99/gfold_flight_gate.c) |
 | v0.28 | [2026-12-26](https://github.com/copull-ai/proofs/commit/48888a0d209e351c619f125962f9de94eb2481d4) | An autocorrelation bound at every shift, a dense polynomial with sparse square, minimum overlap and a Hermite sign certificate. | [BarnardSteinerbergerComplete.lean](certificates/autocorrelation/proof/BarnardSteinerbergerComplete.lean) · [acorr_complete_check.c](certificates/autocorrelation/acorr_complete_check.c)<br>[DensePolynomial.lean](certificates/dense-polynomial/proof/DensePolynomial.lean) · [check.c](certificates/dense-polynomial/check.c)<br>[ErdosOverlapPure.lean](certificates/erdos-overlap/proof/ErdosOverlapPure.lean) · [overlap_check.c](certificates/erdos-overlap/overlap_check.c)<br>[SignUncertaintyHermiteFull.lean](certificates/sign-uncertainty/proof/SignUncertaintyHermiteFull.lean) · [SignUncertaintyHermiteFull_kernel.c](certificates/sign-uncertainty/SignUncertaintyHermiteFull_kernel.c) |
-| v0.27 | [2026-12-26](https://github.com/copull-ai/proofs/commit/cb61c01baf11ddaef98d0e00040c297018fd902e) | Hadamard matrices of orders 2396 and 2572 and an autocorrelation witness. | [Hadamard2396.lean](certificates/hadamard/proof/Hadamard2396.lean)<br>[Hadamard2572.lean](certificates/hadamard/proof/Hadamard2572.lean)<br>[BarnardSteinerbergerLBChecked.lean](certificates/autocorrelation/proof/BarnardSteinerbergerLBChecked.lean) · [acorr_check.c](certificates/autocorrelation/acorr_check.c) |
+| v0.27 | [2026-12-26](https://github.com/copull-ai/proofs/commit/cb61c01baf11ddaef98d0e00040c297018fd902e) | Hadamard matrices of orders 2396 and 2572 and an autocorrelation witness. | [Hadamard2396.lean](certificates/hadamard/proof/Hadamard2396.lean)<br>[BarnardSteinerbergerLBChecked.lean](certificates/autocorrelation/proof/BarnardSteinerbergerLBChecked.lean) · [acorr_check.c](certificates/autocorrelation/acorr_check.c) |
 | v0.26 | [2026-12-26](https://github.com/copull-ai/proofs/commit/6841051fb583596aa56b5c671d104d9f3c039cc5) | The Grassl obstruction for the Fourier matrix in dimension six, ordered-field models and verbatim comparison of generated functions. | [GrasslF6MubCore.lean](pure-math/proof/GrasslF6MubCore.lean) · [grassl_f6_mub_cert.c](pure-math/c99/grassl_f6_mub_cert.c)<br>[slice_verbatim.c](scripts/slice_verbatim.c) |
 | v0.25 | [2026-12-25](https://github.com/copull-ai/proofs/commit/867b4823b4c8408e5e974158c8212d858252396e) | The Tao matrix in dimension six, the directed torus classification, a quartic query construction and C99 verification tools. | [TaoS6MubCore.lean](pure-math/proof/TaoS6MubCore.lean) · [tao_s6_mub_cert.c](pure-math/c99/tao_s6_mub_cert.c)<br>[OpenAiQuarticQueryCore.lean](pure-math/proof/OpenAiQuarticQueryCore.lean) · [openai_quartic_query_cert.c](pure-math/c99/openai_quartic_query_cert.c)<br>[verify_zero_axiom.c](scripts/verify_zero_axiom.c) |
 
@@ -765,7 +780,7 @@ For larger runs, choose the relevant collection.
 
 | Selection | Command |
 | --- | --- |
-| All 30 files in `certificates/` | `./scripts/recheck.sh` |
+| All 34 files in `certificates/` | `./scripts/recheck.sh` |
 | All 29 files in `pure-math/` | `./scripts/recheck.sh --strict-lexical --elegance pure-math` |
 | Both collections and the 63 archived editions | `./scripts/recheck.sh --all` |
 
@@ -780,7 +795,7 @@ The [driver](scripts/verify_zero_axiom.c) runs `leanchecker` before exporting
 the transitive closure of the public theorems. The
 [export script](scripts/check_export.sh) checks tool versions and the axiom
 policy. The [full CI run](.github/workflows/verify-zero-axiom.yml) applies
-these checks to all 59 active files. For the archived editions it runs
+these checks to all 63 active files. For the archived editions it runs
 the module audit and `leanchecker`. The optional `--all` command extends
 external replay to the archive.
 
@@ -799,11 +814,28 @@ bash certificates/autocorrelation/test_complete.sh
 ./scripts/test_sign_spline.sh
 ./scripts/test_rocket.sh
 ./scripts/test_bounds.sh
+./scripts/test_quantum.sh
+./scripts/test_gaussian.sh
+./scripts/test_bridge.sh
+SANITIZE=1 ./scripts/test_bridge.sh --quick
+./scripts/test_cone.sh
+./scripts/check_scalar_objects.sh
+./scripts/test_release.sh
 sh certificates/epfl/verify.sh
 sh certificates/epfl/verify.sh --ubsan
 sh certificates/epfl-mig/replay.sh short
 SANITIZE=1 sh certificates/epfl-mig/replay.sh short
 ```
+
+The two cross-language checks require `rustc` and GNU binutils for
+object inspection. Use `./scripts/test_cone.sh --zstd` with the Zstandard
+headers, library and command-line tool to cover compressed input.
+With the Lean toolchain installed, `./scripts/check_quantum_slices.sh`
+and `./scripts/check_companion_slices.sh` compare all 15 designated
+definitions from the [twelve entries](CONTRIBUTIONS.json) with fresh C
+output. The [edition verifier](scripts/verify_edition.c) checks metadata
+and file digests. Authenticate the root manifest independently before
+relying on a digest comparison.
 
 The [extended EPFL checks](certificates/epfl/#independent-checks) also use
 Berkeley ABC. In the majority-inverter replay, `short` samples two groups
@@ -845,19 +877,23 @@ history check compares each source link with the additions in its release
 and confirms that the target still exists at `HEAD`. For authenticity,
 obtain the commit ID independently.
 
-[MIT](LICENSES/MIT.txt) applies to first-party material except for ten files.
-The order 2396 and 2572 proofs use [CC BY 4.0](LICENSES/CC-BY-4.0.txt)
-and [Apache-2.0](LICENSES/Apache-2.0.txt), respectively.
+[MIT](LICENSES/MIT.txt) covers the first-party material except for the
+files named in [LICENSE](LICENSE). Robert Hanson’s data and the proof
+for order 2396 use [CC BY 4.0](LICENSES/CC-BY-4.0.txt). See the
+[matrix credits](certificates/hadamard/#attribution) for provenance.
+
 The [Euler and Selmer proof and C99 program](certificates/euler-hasse-selmer/#licensing)
 carry `LicenseRef-NatsukiYamaguchi-Academic-NC-1.0 AND CC-BY-NC-4.0`.
-The Lean proofs for molecular block encoding, quantum kernels, reflected
-factors, number-sector shifts, lattice phases and fermion hopping carry
-`LicenseRef-NatsukiYamaguchi-Academic-NC-1.0`. Their C99 checkers use MIT.
-See [LICENSE](LICENSE), [REUSE.toml](REUSE.toml) and the
-[matrix credits](certificates/hadamard/#attribution). The EPFL references retain the
-[upstream MIT notice](certificates/epfl/LICENSE.epfl) and [source credits](certificates/epfl/#license-and-credits).
+Six quantum proofs from versions 0.35 through 0.37 carry the
+[academic and evaluation terms](LICENSES/LicenseRef-NatsukiYamaguchi-Academic-NC-1.0.txt).
+Their C99 programs use MIT. The same academic terms cover ten source files
+introduced in 0.38, including the four new mathematical certificates
+outside the [MIT-licensed export slicer](certificates/ndjson-slicer/).
+Consult [the per-file notices](REUSE.toml) and the [contribution ledger](CONTRIBUTIONS.json).
+The EPFL references retain the [upstream MIT notice](certificates/epfl/LICENSE.epfl)
+and [source credits](certificates/epfl/#license-and-credits).
 
 Cite the exact revision, file, theorem and underlying data. The
 [citation file](CITATION.cff) records the release authorship.
 
-Natsuki Yamaguchi · [Copull](https://copull.ai) · [Repository](https://github.com/copull-ai/proofs)
+Natsuki Yamaguchi (@CYBELYSIA) · [Copull.ai](https://github.com/copull-ai/proofs)

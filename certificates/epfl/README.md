@@ -28,10 +28,10 @@ The model allows acyclic single-output Boolean LUTs with at most six inputs. Con
 
 ## Files and scope
 
-[SHA256SUMS](SHA256SUMS) lists the verification files and their SHA-256 digests. The repository manifest also covers the receipt and scope records.
+[SHA256SUMS](SHA256SUMS) covers every file here except the list itself, including the scope and receipt records. The repository manifest also covers this list.
 
 - [proof/](proof/) contains six Lean 4.36.0 sources. `Cavlc` proves equality of two Boolean models. `Vote` proves the majority threshold. `SquarePatch` proves seven local equalities and recursive preservation. `LowerBounds` proves two size and seven depth bounds. `Corner` proves the decoder optimum. `Decoder` checks a separate 260-LUT model.
-- [formal/](formal/) and [review/](review/) contain C99 checks. [reference/](reference/) and [proofs/](proofs/) supply reference circuits and certificates. File parsing, circuit correspondence, C execution, LRAT checks and ABC comparisons are outside the Lean proofs.
+- [formal/](formal/) and [review/](review/) contain C99 checks. [reference/](reference/) and [proofs/](proofs/) supply reference circuits and certificates. File parsing, circuit correspondence, C execution, validation of clause hints and ABC comparisons are outside the Lean proofs.
 - Voter equivalence uses separately checked weight bounds and a checked refutation. Direct ABC comparison with the original voter BLIF timed out. The square check relies on ABC for comparisons with the parent and the supplied arithmetic reference.
 
 ## Independent checks
@@ -45,7 +45,7 @@ sh verify.sh --ubsan
 ABC=abc sh verify.sh --full
 ```
 
-The default run checks 21 RUP refutations in LRAT format, two satisfying assignments, ten negative tests and 65,536 inputs to the square block. The full run checks all 4,294,967,296 block inputs and requires four positive `cec` verdicts.
+The default run checks 21 RUP refutations with ordered positive clause hints, two satisfying assignments, ten negative tests and 65,536 inputs to the square block. The full run checks all 4,294,967,296 block inputs and requires four positive `cec` verdicts.
 
 ## License and credits
 

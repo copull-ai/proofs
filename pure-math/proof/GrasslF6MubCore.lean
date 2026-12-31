@@ -3132,7 +3132,7 @@ theorem lanesToMcBias_add (b1 b2 : Nat) (L1 L2 : Lanes8) :
 def embedCode {R : Type} (F : OrderedF6Field R) (c : Code5) : Vec6 (ComplexOver R) :=
   scaleVec6 (complexOps F) (cReal F (F.inv (rNat F 8))) (evalVec6 F (codeToVec c))
 
-theorem embedCode_x0 {R : Type} (F : OrderedF6Field R) (c : Code5) :
+theorem embedCode_first_coordinate {R : Type} (F : OrderedF6Field R) (c : Code5) :
     (embedCode F c).x0 = cOne F := by
   unfold embedCode scaleVec6 codeToVec evalVec6; dsimp only
   have h8 : evalMc F (symToMc ⟨.r0, .p0⟩) = cReal F (rNat F 8) := by
@@ -4050,7 +4050,7 @@ theorem recover_vec_from_invariants {R : Type} (F : OrderedF6Field R)
   have hA4c : evalMc F (mcConjP A4) = cScale F (rNat F 4) (cConj F A) := by
     rw [evalMc_conj, hA4, cScale_eq_mul, cConj_mul, cConj_real, ← cScale_eq_mul]
   exact ⟨code, hmem,
-    vec6_ext (hv0.trans (embedCode_x0 F code).symm)
+    vec6_ext (hv0.trans (embedCode_first_coordinate F code).symm)
              (recover_single_limb F hm0 hm1 hw0 hM0 hT0 hM1 (evalMc_pair_neg F hM1 hT1) hA4c p1.1 hw1 ex1)
              (recover_single_limb F hm0 hm2 hw0 hM0 hT0 hM2 (evalMc_pair_neg F hM2 hT2) hC4 p2.1 hw2 ex2)
              (recover_x3_limb F hm0 hw0 p0.2 hM0 hT0 ey0)

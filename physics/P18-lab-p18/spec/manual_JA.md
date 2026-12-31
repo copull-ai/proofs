@@ -24,11 +24,11 @@ d=u²+v²、a=u²−v²、b=2uv とし、d>0 のとき (ax−by, ay+bx, dz) を 
 
 各入力と出力は符号なし整数。数値はビット幅。括弧内は引数の順序。
 
-axisWord → trism_top_axis(u u8, v u8, x u8) → u32
+axisWord → copull_top_axis(u u8, v u8, x u8) → u32
 
-couplingWord → trism_top_coupling(u u8, v u8, x u8) → u32
+couplingWord → copull_top_coupling(u u8, v u8, x u8) → u32
 
-diagonalWord → trism_top_diagonal(u u8, x u8) → u32
+diagonalWord → copull_top_diagonal(u u8, x u8) → u32
 
 ## 数値の根拠
 

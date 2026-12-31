@@ -1,9 +1,9 @@
 {
   "abi": {
-    "l_Junction_matchWord": "trism_line_match",
-    "l_Junction_nodeWord": "trism_line_junction",
-    "l_Junction_passiveWord": "trism_line_passive",
-    "l_Junction_spanWord": "trism_line_span"
+    "l_Junction_matchWord": "copull_line_match",
+    "l_Junction_nodeWord": "copull_line_junction",
+    "l_Junction_passiveWord": "copull_line_passive",
+    "l_Junction_spanWord": "copull_line_span"
   },
   "author_sha256": "faf4d0377b71c4e17d8d4eeabf306b5609ffbd9520b6b8e5d699ff0a5068fc73",
   "closure": 711,

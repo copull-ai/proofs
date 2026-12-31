@@ -1,8 +1,8 @@
 {
   "abi": {
-    "l_Tellegen_branchWord": "trism_circuit_branch",
-    "l_Tellegen_pointWord": "trism_circuit_node",
-    "l_Tellegen_routeWord": "trism_circuit_route"
+    "l_Tellegen_branchWord": "copull_circuit_branch",
+    "l_Tellegen_pointWord": "copull_circuit_node",
+    "l_Tellegen_routeWord": "copull_circuit_route"
   },
   "author_sha256": "9c5031ca1669b2cff84690400334079e00c4d68e4b11e658c58147226d63566d",
   "closure": 738,

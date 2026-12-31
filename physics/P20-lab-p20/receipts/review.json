@@ -1,8 +1,8 @@
 {
   "abi": {
-    "l_Jacobi_sourceWord": "trism_jacobi_source",
-    "l_Jacobi_speedWord": "trism_jacobi_speed",
-    "l_Jacobi_spinWord": "trism_jacobi_spin"
+    "l_Jacobi_sourceWord": "copull_jacobi_source",
+    "l_Jacobi_speedWord": "copull_jacobi_speed",
+    "l_Jacobi_spinWord": "copull_jacobi_spin"
   },
   "author_sha256": "359d7893586e4868c6a35a0f47e4f1b81a1cfe8315d102656386db4f7ce16201",
   "closure": 712,

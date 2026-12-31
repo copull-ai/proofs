@@ -24,9 +24,9 @@ The stored quantity includes a product of magnetic fields at adjacent half steps
 
 Arguments and results are unsigned. The number gives the width in bits. Parentheses give argument order.
 
-ampWord → trism_yee_drive(d u8, h u8, e u8, j u8) → u32
+ampWord → copull_yee_drive(d u8, h u8, e u8, j u8) → u32
 
-curlWord → trism_yee_curl(h u8, a u8, b u8) → u32
+curlWord → copull_yee_curl(h u8, a u8, b u8) → u32
 
 ## What was checked
 

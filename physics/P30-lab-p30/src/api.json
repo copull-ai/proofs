@@ -1,6 +1,6 @@
 {
   "inertiaWord": {
-    "entry": "trism_fsi_inertia",
+    "entry": "copull_fsi_inertia",
     "examples": [
       [
         0,
@@ -176,7 +176,7 @@
     "result": 32
   },
   "loadWord": {
-    "entry": "trism_fsi_load",
+    "entry": "copull_fsi_load",
     "examples": [
       [
         0,
@@ -318,7 +318,7 @@
     "result": 32
   },
   "resultantWord": {
-    "entry": "trism_fsi_resultant",
+    "entry": "copull_fsi_resultant",
     "examples": [
       [
         0,
@@ -494,7 +494,7 @@
     "result": 32
   },
   "springWord": {
-    "entry": "trism_fsi_spring",
+    "entry": "copull_fsi_spring",
     "examples": [
       [
         0,

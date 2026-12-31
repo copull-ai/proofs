@@ -81,19 +81,19 @@ set_option genCtorIdx false
 noncomputable section
 
 /- Erdős 231. The four-letter de Bruijn–Erdős obstruction. -/
-namespace Erdos231
+namespace Erdos_231
 
 def ContainsAbelianSquare {α : Type} (w : List α) : Prop :=
   ∃ u v : List α, u ≠ [] ∧ u.Perm v ∧ (u ++ v).IsInfix w
 
 private def word : List (Fin 4) := [⟨0,by decide⟩,⟨1,by decide⟩,⟨0,by decide⟩,⟨2,by decide⟩,⟨0,by decide⟩,⟨1,by decide⟩,⟨0,by decide⟩,⟨3,by decide⟩,⟨0,by decide⟩,⟨1,by decide⟩,⟨0,by decide⟩,⟨2,by decide⟩,⟨1,by decide⟩,⟨0,by decide⟩,⟨1,by decide⟩]
 
-end Erdos231
+end Erdos_231
 
 end
 
 -- Main results below
-namespace Erdos231
+namespace Erdos_231
 namespace Cube
 set_option autoImplicit false
 set_option genInjectivity false
@@ -1228,11 +1228,11 @@ def extend (edge : U) : U :=
 def reflectAt (edge code : U) : U :=
   if edge < code then code else edge-code
 
-def advance (edge code x current : U) : U :=
+def advance (edge code : U) (x current : U) : U :=
   if ready edge < 1 then code else
     if changes x current < 1 then code else reflectAt (extend edge) code
 
-def valid (latch edge code x y current : U) : U :=
+def valid (latch edge code : U) (x y current : U) : U :=
   if latch < 1 then 0 else if edge < code then 0 else
     if ready edge < 1 then 0 else accepts x y current
 
@@ -2277,4 +2277,4 @@ theorem no_more (k : Nat) (h : 64 < k) (p : Panel k) (v : Fin k → U) :
 
 end
 end Cube
-end Erdos231
+end Erdos_231

@@ -125,10 +125,10 @@ static void hand_cases(Tests *s)
     r = claim(GFOLD_ABORT_MIN_BURN, 256000000, 200000000);
     accepted(s, &p, r, 1);
     for (j = 0; j <= GFOLD_ABORT_TILT + 1u; ++j) {
-        GFoldAbortCertificate forged = r;
+        GFoldAbortCertificate altered = r;
         if (j != r.reason) {
-            forged.reason = j;
-            reject(s, &p, &forged, "reason substitution");
+            altered.reason = j;
+            reject(s, &p, &altered, "reason substitution");
         }
     }
     p.r0[2] = -1;
@@ -175,7 +175,7 @@ static void hand_cases(Tests *s)
     r = claim(GFOLD_ABORT_TILT, INT64_C(3840000000), INT64_C(3840000000));
     reject(s, &p, &r, "exact equality");
     ++r.witness;
-    reject(s, &p, &r, "strictness forgery");
+    reject(s, &p, &r, "strictness tampering");
     p.v0[2] = 1;
     accepted(s, &p, claim(GFOLD_ABORT_TILT, INT64_C(3840000000),
                           INT64_C(3839999996)), 1);
@@ -184,7 +184,7 @@ static void hand_cases(Tests *s)
 static void bad_inputs(Tests *s)
 {
     GFoldProblem p;
-    GFoldAbortCertificate r, forged;
+    GFoldAbortCertificate r, altered;
     int i, j;
     gfold_default_problem(&p);
     p.z_dry = -200 * GFOLD_S;
@@ -216,14 +216,14 @@ static void bad_inputs(Tests *s)
     reject(s, &p, &r, "excess budget");
     gfold_default_problem(&p);
     reject(s, &p, &r, "no separation on reference input");
-    forged = claim(GFOLD_ABORT_TILT, INT64_MAX, INT64_MIN);
-    reject(s, &p, &forged, "extreme strict forgery");
-    forged = claim(GFOLD_ABORT_TILT, INT64_C(20000000000000000),
+    altered = claim(GFOLD_ABORT_TILT, INT64_MAX, INT64_MIN);
+    reject(s, &p, &altered, "extreme strict tampering");
+    altered = claim(GFOLD_ABORT_TILT, INT64_C(20000000000000000),
                    INT64_C(1869600000000));
-    reject(s, &p, &forged, "extreme scaled forgery");
-    forged = claim(GFOLD_ABORT_TILT, INT64_C(1869600000966),
+    reject(s, &p, &altered, "extreme scaled tampering");
+    altered = claim(GFOLD_ABORT_TILT, INT64_C(1869600000966),
                    INT64_C(1869600000000));
-    reject(s, &p, &forged, "false tilt");
+    reject(s, &p, &altered, "false tilt");
 }
 
 /* Cases with a positive squared excess of one scaled horizontal unit.

@@ -5,7 +5,7 @@ matrix entries, circuit evolution, signed Pauli transport and measurement
 feedback. The [ISO C99 checker](c99/quantum_kernels_cert.c) contains the
 unmodified scalar function emitted by Lean 4.36.0. It checks the bundled
 programs with integer arithmetic and exports the same instructions to
-CUDA-Q and OpenQASM 3.0.
+OpenQASM 3.0.
 
 ## Reproduce the checks
 
@@ -30,59 +30,21 @@ circuits and 432 Pauli rows. It also checks two measurement branches and
 rejects three incomplete feedback masks. Exit codes are 0 for success, 1
 for a failed check or export and 2 for invalid arguments.
 
-### Replay on CUDA-Q and Qiskit
+### Export the circuits
 
-Use an active Python 3.12 environment with `cuda-quantum-cu12==0.17.0`,
-`qiskit==2.6.3`, `qiskit-qasm3-import==0.6.0` and `numpy==2.5.5`.
-For C++ set `CUDAQ_INSTALL_DIR` to the CUDA-Q 0.17.0 SDK directory
-containing `set_env.sh` and `bin/nvq++`. The SDK environment is confined
-to the C++ step. The Python process loads its own runtime libraries.
+After compiling the checker above, run these commands inside the same
+subshell, before its closing parenthesis.
 
 ```sh
-(
-  set -e
-  d=$(mktemp -d)
-  printf 'Replay directory %s\n' "$d"
-  cc -std=c99 -pedantic-errors -O2 certificates/quantum-kernels/c99/quantum_kernels_cert.c -o "$d/check"
-  mkdir "$d/out"
-  cd "$d/out"
-  ../check --emit
-  (
-    source "$CUDAQ_INSTALL_DIR/set_env.sh"
-    nvq++ --target qpp-cpu replay.cpp -o replay
-    ./replay > cpp.txt
-  )
-  env -u LD_LIBRARY_PATH python -B verify.py --cpp cpp.txt
-)
+mkdir "$d/out"
+(cd "$d/out" && ../check --emit)
 ```
 
-For a Python-only replay, run `python -B verify.py` immediately after
-`../check --emit` and omit the remaining commands inside the outer block.
-Use a fresh private output directory on each run. The exporter refuses
-readable files with the same names. It writes 24 QASM files, `kernels.py`,
-`kernels.hpp`, `replay.cpp`, `verify.py` and `exact.txt`. The drivers and
-kernels are generated locally. A complete run ends with `"status": "PASS"`.
-
-The static comparison uses every computational basis input. It measures
-the maximum complex absolute difference against the exact coefficients
-and between each pair of runtime paths. The bound is $10^{-15}$ with no
-phase adjustment or relative tolerance. Shape mismatches and nonfinite
-values fail. The following maxima were observed with the versions above
-and the double-precision `qpp-cpu` simulator.
-
-| Comparison | Maximum absolute error |
-| --- | ---: |
-| CUDA-Q Python unitary and basis states | 3.272 × 10⁻¹⁶ |
-| CUDA-Q C++ unitary and basis states | 3.272 × 10⁻¹⁶ |
-| Qiskit operator and basis states | 4.441 × 10⁻¹⁶ |
-| All pairs of static runtime paths | 4.003 × 10⁻¹⁶ |
-| Qiskit projections with conditional feedback | 6.662 × 10⁻¹⁶ |
-
-Here the numbers are rounded up. Qubit 0 is the least significant bit.
-CUDA-Q unitary traces are bit-reversed on both axes. C++ state indexing
-needs the output rows reversed in bit order. An empty trace can be a
-scalar, expanded to the identity only for the empty program. The four
-basis states of that program are also simulated directly.
+The exporter writes 24 OpenQASM files and `exact.txt`, a JSON record of
+the integer reference data. Use a fresh private directory without other
+writers or links. The checker refuses to overwrite a readable output.
+For a release-wide replay and checks on the exported files, use
+[the quantum test script](../../scripts/test_quantum.sh) from the root.
 
 ## What is proved
 
@@ -132,19 +94,14 @@ $$
 
 The records remain distinct. The exported test surrounds the network
 with Hadamards on each data qubit to expose a relative phase error.
-Qiskit imports the conditional from `cleanup.qasm`. The driver projects
-each of four input columns and evolves the actual conditional block to
-compare both $8\times4$ maps. It also samples the measurement with
-`Statevector.measure`. CUDA-Q executes the dynamic kernels with `run` in
-Python and C++. Each of the three 128-shot tests must see both outcomes,
-with all three output qubits zero after the final data Hadamards. These
-shots check execution of feedback. The branch identities come from the
-exact calculation.
+The file `cleanup.qasm` describes this feedback circuit. The exact branch
+identities account for both outcomes without sampling. Execution on a
+particular device or simulator is a separate experiment.
 
 The proof covers the word kernel and mathematical operations. The
-surrounding C99 checks, exporters, compilers and external simulators
-are tested separately. The [scope](proof/scope.json) binds the original
-source to its SHA-256 digest.
+surrounding C99 checks, exporter and compiler are separate parts of
+the replay. The [scope](proof/scope.json) binds the source to its SHA-256
+digest.
 
 Copyright 2026 [Natsuki Yamaguchi](https://copull.ai) ·
 [Proof repository](https://github.com/copull-ai/proofs)

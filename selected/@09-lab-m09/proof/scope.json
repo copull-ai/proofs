@@ -11,13 +11,13 @@
   "level": "archival",
   "limits": "A maximum alone does not determine the least common multiple. The Lean result concerns each original module. The separate C99 experiment has finite comparisons only.",
   "original_count": 1,
-  "originals": "6d259031b710dbf66d437cb3f871c482220de31586f7ea7541ae6fc2bdfb3559",
+  "originals": "2ba98655917f919f0431dd6d0639825a3d3e3cd2169453a8b49ae00429a8ae44",
   "subjects": {
     "proof/Argument.md": "e7bf12ec9beab809a260fb6d7b78488f1b11eb555366fb710b3e8085dd7de85a",
     "proof/C66.lean": "71243d95c48236ad4bfe3eee4e921c41bbd8e424d67f7c69ffbb438e7fb2f96d",
-    "receipts/originals.json": "6d259031b710dbf66d437cb3f871c482220de31586f7ea7541ae6fc2bdfb3559",
+    "receipts/originals.json": "2ba98655917f919f0431dd6d0639825a3d3e3cd2169453a8b49ae00429a8ae44",
     "src/kernels.c": "bfb9178c1498a33cb820bea576f09e22313b356cefad53f5e6a1952e7cd487d7",
-    "src/oracle.c": "7b72aef472fab86579350eb7aa724aa0b5fc5c89a1df1bd35f873014890f0e2d"
+    "src/oracle.c": "dadb9d55eae86ad6cef85a9e0c45fe7522b7ba61dda46fbfc57152c1f237b828"
   },
   "version": "1"
 }

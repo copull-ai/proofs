@@ -24,11 +24,11 @@ q=9、d=2、v=3 で qd=2v² です。下流の点だけを1にすると分子は
 
 各入力と出力は符号なし整数。数値はビット幅。括弧内は引数の順序。
 
-modeWord → trism_transport_mode(q u8, d u8, v u8) → u8
+modeWord → copull_transport_mode(q u8, d u8, v u8) → u8
 
-orderWord → trism_transport_monotone(q u8, d u8, v u8) → u8
+orderWord → copull_transport_monotone(q u8, d u8, v u8) → u8
 
-sumWord → trism_transport_sum(q u8, d u8, v u8, x u8, y u8, z u8) → u32
+sumWord → copull_transport_sum(q u8, d u8, v u8, x u8, y u8, z u8) → u32
 
 ## 数値の根拠
 

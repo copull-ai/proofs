@@ -1,8 +1,8 @@
 {
   "abi": {
-    "l_Verlet_kickWord": "trism_verlet_kick",
-    "l_Verlet_scaleWord": "trism_verlet_scale",
-    "l_Verlet_stableWord": "trism_verlet_stable"
+    "l_Verlet_kickWord": "copull_verlet_kick",
+    "l_Verlet_scaleWord": "copull_verlet_scale",
+    "l_Verlet_stableWord": "copull_verlet_stable"
   },
   "author_sha256": "4f3d4d91cfff8809921abf25af43895f4db08bf49774c2a47fcb4677a28125cf",
   "closure": 722,

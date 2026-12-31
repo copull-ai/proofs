@@ -12,6 +12,9 @@ git ls-files -z -- . ':(exclude)SHA256SUMS' | sort -z | xargs -0 sha256sum | cmp
     git ls-files -z -- . ':(exclude)SHA256SUMS' | sort -z | xargs -0 sha256sum | cmp - SHA256SUMS
 )
 sha256sum --check --quiet pure-math/selected.sha256
+for sums in certificates/*/SHA256SUMS; do
+    (cd "$(dirname "$sums")" && sha256sum --check --quiet --strict SHA256SUMS)
+done
 if [[ -n $(git ls-files --others --exclude-standard) ]]; then
     echo "Unexpected untracked files. Run this in a clean checkout." >&2
     exit 1

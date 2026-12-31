@@ -7,9 +7,9 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-uint16_t trism_cfl_center(uint8_t q, uint8_t k, uint8_t same, uint8_t opposite);
-uint8_t trism_cfl_guard(uint8_t active, uint8_t q, uint8_t k);
-uint32_t trism_cfl_sum(uint16_t center, uint8_t k, uint8_t upstream);
+uint16_t copull_cfl_center(uint8_t q, uint8_t k, uint8_t same, uint8_t opposite);
+uint8_t copull_cfl_guard(uint8_t active, uint8_t q, uint8_t k);
+uint32_t copull_cfl_sum(uint16_t center, uint8_t k, uint8_t upstream);
 #ifdef __cplusplus
 }
 #endif

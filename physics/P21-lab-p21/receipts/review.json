@@ -1,7 +1,7 @@
 {
   "abi": {
-    "l_Yee_ampWord": "trism_yee_drive",
-    "l_Yee_curlWord": "trism_yee_curl"
+    "l_Yee_ampWord": "copull_yee_drive",
+    "l_Yee_curlWord": "copull_yee_curl"
   },
   "author_sha256": "24a3df6d71ca8101864102e44c2d091d60eb477c1375cefa08b94d9ce5251290",
   "closure": 713,

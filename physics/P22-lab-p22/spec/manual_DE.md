@@ -24,9 +24,9 @@ Die Verformung entspreche idealer Induktion, die Referenzzellen seien gleich gro
 
 Argumente und Ergebnisse sind vorzeichenlos. Die Zahl gibt die Bitbreite an. Die Klammer zeigt die Reihenfolge.
 
-axialWord → trism_mhd_axial(z u8, w u8) → u16
+axialWord → copull_mhd_axial(z u8, w u8) → u16
 
-minorWord → trism_mhd_minor(a u8, b u8, x u8, y u8) → u32
+minorWord → copull_mhd_minor(a u8, b u8, x u8, y u8) → u32
 
 ## Prüfumfang
 

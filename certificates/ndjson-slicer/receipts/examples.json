@@ -1,0 +1,130 @@
+{
+  "schema": "verified-example/1",
+  "checker": {
+    "name": "con-ron",
+    "distribution": "leanprover/lean4:v4.37.1",
+    "revision": "45af676e734c2abdf6d3178f86bdf945b701b963",
+    "binary_sha256": "ef7244959fe53aa85dfab5ce08ae0d53c3830f24258871620c8c10957287d5de",
+    "flags": [
+      "--verified",
+      "--jobs=1"
+    ]
+  },
+  "scope": "The two solution inputs are exact cuts from the original challenge. The one-goal comparisons use synthetic challenges. No verdict on other declarations follows.",
+  "roots": {
+    "Nat.add_comm": {
+      "plan": {
+        "mode": "plan",
+        "source_sha256": "8877c7ea795aab5af1b892d4075718b2ac6d5c36be3914a2c45814faa4363803",
+        "plan_body_sha256": "63fa34b9607a185e9e435c5ce42eeb849da4dcb3da6ca496505ea7c415c2c00a",
+        "active": "0000000000000001",
+        "bytes": 1081293505,
+        "lines": 19844093,
+        "raw_edges": 42096972,
+        "names": 711324,
+        "levels": 8906,
+        "exprs": 19009484,
+        "decls": 114378,
+        "targets": 1,
+        "residual": 0,
+        "passes": 1,
+        "tape_bytes": 110282991
+      },
+      "plan_sha256": "c2be0d9ef808b7cd46dd35c8d6e34db463fb9ba1c929c0e1991db08f84f09c90",
+      "output": {
+        "mode": "slice",
+        "source_sha256": "8877c7ea795aab5af1b892d4075718b2ac6d5c36be3914a2c45814faa4363803",
+        "plan_body_sha256": "63fa34b9607a185e9e435c5ce42eeb849da4dcb3da6ca496505ea7c415c2c00a",
+        "lanes": "0000000000000001",
+        "source_lines": 19844093,
+        "raw_edges": 42096972,
+        "lines": 1173,
+        "bytes": 62276,
+        "sha256": "0f9763d408202807ad45e7f46de6f2c50acdb8de201b64c3b5bbe8d9269f9a5d",
+        "names": 281,
+        "levels": 15,
+        "exprs": 839,
+        "decls": 37,
+        "theorems": 5,
+        "axioms": 0,
+        "stubs": 0,
+        "keep": 0,
+        "cut": 0,
+        "canonical": false,
+        "edges": 2475,
+        "implicit": 72,
+        "owner_refs": 147,
+        "events": 19846568,
+        "state": "0000034800000494"
+      },
+      "both_hosts_bytewise": true,
+      "verified": {
+        "exit": 0,
+        "result": "con-ron: accepted 37 declarations (--verified)"
+      }
+    },
+    "id": {
+      "plan": {
+        "mode": "plan",
+        "source_sha256": "8877c7ea795aab5af1b892d4075718b2ac6d5c36be3914a2c45814faa4363803",
+        "plan_body_sha256": "abb37efc4253b38f1a0d1478a89c62cbd46a451bc1cc57a30e44572393f85f06",
+        "active": "0000000000000001",
+        "bytes": 1081293505,
+        "lines": 19844093,
+        "raw_edges": 42096972,
+        "names": 711324,
+        "levels": 8906,
+        "exprs": 19009484,
+        "decls": 114378,
+        "targets": 1,
+        "residual": 0,
+        "passes": 1,
+        "tape_bytes": 110282991
+      },
+      "plan_sha256": "c741b3335d9e1c80cdd95931302430ccb7e83f82f367642c299e26649b2296d4",
+      "output": {
+        "mode": "slice",
+        "source_sha256": "8877c7ea795aab5af1b892d4075718b2ac6d5c36be3914a2c45814faa4363803",
+        "plan_body_sha256": "abb37efc4253b38f1a0d1478a89c62cbd46a451bc1cc57a30e44572393f85f06",
+        "lanes": "0000000000000001",
+        "source_lines": 19844093,
+        "raw_edges": 42096972,
+        "lines": 14,
+        "bytes": 770,
+        "sha256": "8a03cbb790910ce2ab9e01294959ef9f0280029f6eca85a8caaf78a0dbd4c0cc",
+        "names": 4,
+        "levels": 1,
+        "exprs": 7,
+        "decls": 1,
+        "theorems": 0,
+        "axioms": 0,
+        "stubs": 0,
+        "keep": 0,
+        "cut": 0,
+        "canonical": false,
+        "edges": 19,
+        "implicit": 4,
+        "owner_refs": 1,
+        "events": 19844112,
+        "state": "000000080000000d"
+      },
+      "both_hosts_bytewise": true,
+      "verified": {
+        "exit": 0,
+        "result": "con-ron: accepted 1 declarations (--verified)"
+      },
+      "identity-obligation": {
+        "synthetic_challenge_sha256": "97a07705bdab2e0d39506063771885acca71c8f1c3bca60035646c8bce9fc3ae",
+        "mode": "--compare",
+        "exit": 0,
+        "result": "axiom id justified by the solution"
+      },
+      "wrong-id-type": {
+        "synthetic_challenge_sha256": "832d4fe8fabdccf27daacd174fbd01861f493f5443d59c81153426988de4fe21",
+        "mode": "--compare",
+        "exit": 1,
+        "result": "has another type"
+      }
+    }
+  }
+}

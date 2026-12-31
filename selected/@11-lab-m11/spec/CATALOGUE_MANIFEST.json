@@ -26,7 +26,7 @@
   "sources": [
     {
       "filename": "proof/B52.lean",
-      "source_sha256": "5e2ea6e1718cd5900b8c02bdcab6b720c3dbf4b777e772de34edf3f5c07634c4",
+      "source_sha256": "1c27802e47eb62584e93e4c224d9c1e3e34fcfe359ba9a4693c1882f0be1974a",
       "signatures": [
         {
           "declaration": "theorem Equation677_not_implies_Equation255 :\n    ∃ (G : Type) (_ : Magma G), Equation677 G ∧ ¬ Equation255 G",

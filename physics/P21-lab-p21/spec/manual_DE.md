@@ -24,9 +24,9 @@ Die Bilanz enthält ein Produkt der Magnetfelder benachbarter Halbschritte. Posi
 
 Argumente und Ergebnisse sind vorzeichenlos. Die Zahl gibt die Bitbreite an. Die Klammer zeigt die Reihenfolge.
 
-ampWord → trism_yee_drive(d u8, h u8, e u8, j u8) → u32
+ampWord → copull_yee_drive(d u8, h u8, e u8, j u8) → u32
 
-curlWord → trism_yee_curl(h u8, a u8, b u8) → u32
+curlWord → copull_yee_curl(h u8, a u8, b u8) → u32
 
 ## Prüfumfang
 

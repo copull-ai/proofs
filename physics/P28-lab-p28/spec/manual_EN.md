@@ -24,11 +24,11 @@ The integral outer-product representation is an assumption. A zero retained ampl
 
 Arguments and results are unsigned. The number gives the width in bits. Parentheses give argument order.
 
-armWord → trism_relax_arm(u u8, x u8) → u32
+armWord → copull_relax_arm(u u8, x u8) → u32
 
-decayWord → trism_relax_decay(u u8, v u8, x u8) → u32
+decayWord → copull_relax_decay(u u8, v u8, x u8) → u32
 
-scaleWord → trism_relax_scale(u u8, v u8, x u8) → u32
+scaleWord → copull_relax_scale(u u8, v u8, x u8) → u32
 
 ## What was checked
 

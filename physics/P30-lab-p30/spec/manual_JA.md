@@ -24,13 +24,13 @@ a=2、b=3、j=−27 の補正は (135,−54,−81) で、和は零です。
 
 各入力と出力は符号なし整数。数値はビット幅。括弧内は引数の順序。
 
-inertiaWord → trism_fsi_inertia(a u8, b u8, x u8) → u32
+inertiaWord → copull_fsi_inertia(a u8, b u8, x u8) → u32
 
-loadWord → trism_fsi_load(a u8, x u8) → u32
+loadWord → copull_fsi_load(a u8, x u8) → u32
 
-resultantWord → trism_fsi_resultant(a u8, b u8, x u8) → u32
+resultantWord → copull_fsi_resultant(a u8, b u8, x u8) → u32
 
-springWord → trism_fsi_spring(x u8, y u8) → u32
+springWord → copull_fsi_spring(x u8, y u8) → u32
 
 ## 数値の根拠
 

@@ -5,12 +5,12 @@
       "accepted": true,
       "basis": {
         "receipts/vectors.json": "f373d1e961e05b941e19f20a9b1216aea5e2d12d1aad189fb4426213cdb30f3b",
-        "src/c99/wordguard.c": "07437373a7a4fd8152bee69a2b9ef8568eade92d08855c62fb23dff27fb056a6",
-        "src/c99/wordguard.h": "801eaf1e519c65f98c862518016e51c02327441f4491331fc6865d6dc1dbaa4e",
-        "src/check.c": "d919c6913e5b6403693d30b88d5fa61d8f05740a4b548e032b6fd5eb7624a53e",
+        "src/c99/wordguard.c": "b461917a6d7f247077851d8aaadf235bedf6369b9a9f461ae01eadca123ecd9a",
+        "src/c99/wordguard.h": "d34973edc1a76c66bf61440782fec82bdcefd0d91e83c47c4099b928eb0e0986",
+        "src/check.c": "c72997d25c0ce4749294444677318fd0393e72fbc2893a9849cf90b23985007c",
         "src/cpp20/wordguard.hpp": "ef641e5b799af6bbd40d9eb86de5498de880a2534e28681435a0a876d3f165d4",
         "src/cpp20/wordguardblock.cpp": "5d51edaeee79ccdc134b8428cbc9a5dc06bd91ef8ee4123681983d70ed9fc34e",
-        "src/plc/check.c": "aa713b7c6f8e7dee156ed26052971349e78ba47ec77652052f7a977d686697ae",
+        "src/plc/check.c": "10646315805196c9827b8f65ca77f3ff88fca86eb2887b1f1a620d1edf039850",
         "src/plc/wordguard.st": "95948868004fedcebe896bed306d55513a709f7371e5a93cdcad0044db9acd00",
         "src/recheck.c": "88c06141982b32db3b1b2fa64379ca662078769479824de0d61bfb787fddd8f1",
         "src/rtl/check.v": "af5ae321cb8e05567c8485dcf2df3f62f50c4ba2fe14225b5d020a067c8f8280",
@@ -45,8 +45,8 @@
       "accepted": true,
       "basis": {
         "receipts/avr.json": "d8008a97beeb9de26a907dcec1ce972a28772265804aae5befcd852cec97fe5b",
-        "src/c99/wordguard.c": "07437373a7a4fd8152bee69a2b9ef8568eade92d08855c62fb23dff27fb056a6",
-        "src/c99/wordguard.h": "801eaf1e519c65f98c862518016e51c02327441f4491331fc6865d6dc1dbaa4e"
+        "src/c99/wordguard.c": "b461917a6d7f247077851d8aaadf235bedf6369b9a9f461ae01eadca123ecd9a",
+        "src/c99/wordguard.h": "d34973edc1a76c66bf61440782fec82bdcefd0d91e83c47c4099b928eb0e0986"
       },
       "cases": 69473,
       "id": "avr-path",
@@ -57,7 +57,7 @@
       "accepted": true,
       "basis": {
         "receipts/footprint.json": "5e2ddab0cf981d2eabcc09f6d926e7c01a3da697cea166856714ac7a1232d183",
-        "src/c99/wordguard.c": "07437373a7a4fd8152bee69a2b9ef8568eade92d08855c62fb23dff27fb056a6"
+        "src/c99/wordguard.c": "b461917a6d7f247077851d8aaadf235bedf6369b9a9f461ae01eadca123ecd9a"
       },
       "cases": 4,
       "id": "footprint",
@@ -68,7 +68,7 @@
       "accepted": true,
       "basis": {
         "receipts/circuit.json": "f2b527baa1e7366bc171a723a3d64ac644d8737034e534ef4f2d2584b3afe2ff",
-        "src/c99/wordguard.c": "07437373a7a4fd8152bee69a2b9ef8568eade92d08855c62fb23dff27fb056a6",
+        "src/c99/wordguard.c": "b461917a6d7f247077851d8aaadf235bedf6369b9a9f461ae01eadca123ecd9a",
         "src/rtl/wordguard.v": "7b80b9dc5edfd0b5558738348991082c8d2f1ed5638de5f03ec4fd3c60a13b39"
       },
       "cases": 8,
@@ -124,7 +124,7 @@
     {
       "accepted": true,
       "basis": {
-        "receipts/miter.json": "81167b16750418edc22d45c45baf9855323ced95ae679a14562792131e458632",
+        "receipts/miter.json": "085dc475a4746208430b37fe786655379b97f50996b8b51dc85ee2d6b6a98aa4",
         "src/rtl/miter.v": "49b0a195afb2fdaf50e7595ae92b7dc8633798078b8995788f196342af2442a7"
       },
       "cases": 1,
@@ -154,7 +154,7 @@
       "scope": "Three standalone unoptimized atomic profiles have unresolved dependencies. Do not select these builds."
     }
   ],
-  "schema": "trism-checks/1",
+  "schema": "copull-checks/1",
   "provenance": {
     "commit": "6841051fb583596aa56b5c671d104d9f3c039cc5",
     "note": "The observations are historical. The basis hashes identify the corresponding files here. Below are the original digests for files changed since the observations. This revision separately replays the C99 checks in verify.sh.",

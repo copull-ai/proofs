@@ -34,10 +34,10 @@ R70_spend → lesson_r70_spend(x u64, y u64) → u64
 
 Die unten stehenden Zahlen stammen aus dem archivierten Vergleich von erzeugtem C-Code, der C99-Übung und einer ganzzahligen Referenz. Gezählt werden unterschiedliche Eingaben je Funktion. Der lokale Test vergleicht die Übung mit einer ganzzahligen C99-Referenz an einer eigenen endlichen Stichprobe. Die beiden Lean-4.36.0-Prüfungen in receipts/originals.json betreffen die archivierten Quellen vor der redaktionellen Bearbeitung. Die Beweise gelten für die Lean-Quellen. Die Stichproben belegen keine Äquivalenz des C99-Codes für alle Eingaben.
 
-R70_changes   ·   4637   ·   Erdos231.Cube.changes
+R70_changes   ·   4637   ·   Erdos_231.Cube.changes
 
-R70_gap   ·   4637   ·   Erdos231.Cube.gap
+R70_gap   ·   4637   ·   Erdos_231.Cube.gap
 
-R70_ready   ·   69648   ·   Erdos231.Cube.ready
+R70_ready   ·   69648   ·   Erdos_231.Cube.ready
 
-R70_spend   ·   4637   ·   Erdos231.Cube.spend
+R70_spend   ·   4637   ·   Erdos_231.Cube.spend

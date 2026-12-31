@@ -1,6 +1,6 @@
 {
   "crestWord": {
-    "entry": "trism_lake_crest",
+    "entry": "copull_lake_crest",
     "examples": [
       [
         0,
@@ -142,7 +142,7 @@
     "result": 8
   },
   "depthWord": {
-    "entry": "trism_lake_depth",
+    "entry": "copull_lake_depth",
     "examples": [
       [
         0,
@@ -318,7 +318,7 @@
     "result": 8
   },
   "fluxWord": {
-    "entry": "trism_lake_flux",
+    "entry": "copull_lake_flux",
     "examples": [
       [
         0,
@@ -460,7 +460,7 @@
     "result": 16
   },
   "forceWord": {
-    "entry": "trism_lake_force",
+    "entry": "copull_lake_force",
     "examples": [
       [
         0,
@@ -636,7 +636,7 @@
     "result": 32
   },
   "levelWord": {
-    "entry": "trism_lake_level",
+    "entry": "copull_lake_level",
     "examples": [
       [
         0,
@@ -778,7 +778,7 @@
     "result": 16
   },
   "sourceWord": {
-    "entry": "trism_lake_source",
+    "entry": "copull_lake_source",
     "examples": [
       [
         0,

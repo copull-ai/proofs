@@ -6,7 +6,7 @@
       "basis": {
         "receipts/models.json": "c28010adde00d995b36a6d5bd70e512f5e057e20eb68a3136dae1738fd41e64b",
         "receipts/portable.json": "66792d8011908859df53a3bc6a155b5c1a82db632bb423120453bc9f270efd6b",
-        "src/c99/word.c": "30a2862cb7ea3ff4732642df761e9141ab029e85e65e41c22ad81de1d72ad1f1",
+        "src/c99/word.c": "eb091219674c8ed485d2f093b1dee86d9f70969855f6a3403cc4587529410b3a",
         "src/cpp20/ramp.hpp": "63d052e70cb65d3455ac0b88cf02a8785ba95204a1b07ce1fa8e492e939670ec",
         "src/rust/ramp.rs": "fe34eb16ffe47e2db2542a2b6027df3018571bb34c00590b9c1906d6099b099b"
       },
@@ -18,10 +18,10 @@
     {
       "accepted": true,
       "basis": {
-        "receipts/functions.json": "18e7caeab6d93c98fcfcd67f22fb1d33e8b620969cd5048164e2779ac4f7eaa6",
+        "receipts/functions.json": "4537e69f0e1b9f0d92dedaf666cc922b931774af6bfd7d1d3ea34a5aa5816e56",
         "receipts/generated.json": "aa2ef602433e1478f9c0c1c81da2811925f5dc009bff5f766383ec5acbc84e05",
         "receipts/laws.json": "bf98f362252fc236fff687a23ea8ceba6636697daad04abb75327f399aaceaff",
-        "receipts/logic.json": "389ca66f1313b02814c0a9c60a9fcda5e7600ad2a324a64a5732b48331d42ace"
+        "receipts/logic.json": "d8e1876c1e9205358db7acf6e7725279f1b9cb598d6cd596bd30bd37d03e8c69"
       },
       "cases": 4,
       "id": "associated",
@@ -32,24 +32,24 @@
       "accepted": true,
       "basis": {
         "receipts/vectors.json": "f0a6bba25eb261a9c559ef7fb63e6b3fa50f89722cbf4dd3458fc947e352a287",
-        "src/c99/word.c": "30a2862cb7ea3ff4732642df761e9141ab029e85e65e41c22ad81de1d72ad1f1",
-        "src/c99/word.h": "8226c35f60a540796f4de7aee6139273887ce8f8ffee8a2d0f634a515826a734",
-        "src/check.c": "7e9a837cb039f654fcceff443a7f9ab7aa730054bb03b0a1138f99b0aefc7664",
+        "src/c99/word.c": "eb091219674c8ed485d2f093b1dee86d9f70969855f6a3403cc4587529410b3a",
+        "src/c99/word.h": "87e2a7d0a1b25b3d7edef250922ef479d6b6bfe188b6af0a23d757cf85c5c322",
+        "src/check.c": "63f6c06216e7b79d04ee1a620187a8f4b5bc335034961b441bd254ae0cea0469",
         "src/cpp20/ramp.hpp": "63d052e70cb65d3455ac0b88cf02a8785ba95204a1b07ce1fa8e492e939670ec",
         "src/cpp20/rampstep.cpp": "4b1f0aa653f756398183cb9411b07fdad0297674816a57092601fc8460b56c32",
-        "src/driver.h": "9ec1c1055125876eea4c44079487dbcad296a8aa48de67d8f63941406d2e8ab4",
+        "src/driver.h": "640e83e4d37f8a55deaa2cc8530c025fbbb77ee115a082357e768aab78c93090",
         "src/oracle.c": "e153b8b206c5d83ffb2e11121e04ddbf928e359c60ef5cd8af952de4d03115ba",
-        "src/plc/check.c": "5173fd609578f31e4b325af3c8c631703b6965082369dec30f58743349d85dca",
+        "src/plc/check.c": "818771a53f44a1c944fc2fbf55d2b55ef69e4549ade6e6bf12871bf6bd3c2065",
         "src/plc/ramp.st": "5b6d2111445e1c0cb3595a04cf844867db098b19285949ae9d36abdbdce2a39b",
-        "src/rtl/check.v": "880a56e9384bbbebfb5eaaf20da92edcb3f66e88ef11fe9d8ed564680001731b",
-        "src/rtl/word.v": "39c5e8a5abb37cb69c1689619d505accd7dcbbba7b5d5c6df9f5a1973a4ff2d4",
+        "src/rtl/check.v": "3063be41695a068c22f61507325ff81839040a2ecf9cc7d65d79262e2aff62ea",
+        "src/rtl/word.v": "ea1f65c7aac836750da6c1c0ff044664dedbf4f6f1eab56eecefb891cae4b953",
         "src/rust/check.rs": "7a5283437c4090ad60d7982a5bf752be51bebca0f5f70e3e93411f240c274df8",
         "src/rust/ramp.rs": "fe34eb16ffe47e2db2542a2b6027df3018571bb34c00590b9c1906d6099b099b",
         "src/test.c": "080fc7230f40a63fed3ac3c898fcbf9176328498a473ecd961363e3d8d75c35b",
-        "src/wasm/build.c": "f64f59a825c3ac7dbcbd256af3121f6fe092d5526ae05c0e445e5ed68bfd7998",
+        "src/wasm/build.c": "6ad5ed8c6572f3c26690ede96ebb214cac6ee3ec07888a122c7510cdf9be787e",
         "src/wasm/check.mjs": "c28038715af9c6b9f108b1ab5481057eab90482f6c6db1abb3b57963fd7aeebe",
-        "src/wasm/ramp.mjs": "fc9aafd97e2807be591255e4272822c99cfd5413a1183f0be9be837ce09f9bad",
-        "src/wasm/ramp.wasm": "15a03912a2143de26ac1c055e7e558c9ee25769df77f58d97a32460a9af1d426"
+        "src/wasm/ramp.mjs": "03ce60ae7c0bb34fe86fca557a1427d4713fd9a950b7502c7ccfedf9ba11b36b",
+        "src/wasm/ramp.wasm": "bcbe41e5e7001a14e34e941bb4c00e5dc42b37ddd8452111a1494d09648fcbdc"
       },
       "cases": 85592,
       "id": "boundary",
@@ -70,9 +70,9 @@
     {
       "accepted": true,
       "basis": {
-        "receipts/circuit.json": "df7dfd96a1d3ce46aab0f0767c4d22a73371b7716930db88ff32af8d76850565",
-        "src/c99/word.c": "30a2862cb7ea3ff4732642df761e9141ab029e85e65e41c22ad81de1d72ad1f1",
-        "src/rtl/word.v": "39c5e8a5abb37cb69c1689619d505accd7dcbbba7b5d5c6df9f5a1973a4ff2d4"
+        "receipts/circuit.json": "29d53dfdc8331d25f8769f66197f1be23b0855d512201cb79131b44db3ed7f99",
+        "src/c99/word.c": "eb091219674c8ed485d2f093b1dee86d9f70969855f6a3403cc4587529410b3a",
+        "src/rtl/word.v": "ea1f65c7aac836750da6c1c0ff044664dedbf4f6f1eab56eecefb891cae4b953"
       },
       "cases": 1,
       "id": "rtl-miter",
@@ -83,7 +83,7 @@
       "accepted": true,
       "basis": {
         "receipts/footprint.json": "b720f9f1558ff5af0e38a6b2249100092ffd515abe3908d82c08ea0a4285267d",
-        "src/c99/word.c": "30a2862cb7ea3ff4732642df761e9141ab029e85e65e41c22ad81de1d72ad1f1"
+        "src/c99/word.c": "eb091219674c8ed485d2f093b1dee86d9f70969855f6a3403cc4587529410b3a"
       },
       "cases": 8,
       "id": "footprint",
@@ -93,8 +93,8 @@
     {
       "accepted": true,
       "basis": {
-        "receipts/avr.json": "7b164cb92842182ae806da333fea8cf5e205a1d0256f89f4b62a22f4651fffc7",
-        "src/c99/word.c": "30a2862cb7ea3ff4732642df761e9141ab029e85e65e41c22ad81de1d72ad1f1"
+        "receipts/avr.json": "8d5c00259ca24bcf65dd361a831a807ed9f5a283bf2abf0589012589f8c551f1",
+        "src/c99/word.c": "eb091219674c8ed485d2f093b1dee86d9f70969855f6a3403cc4587529410b3a"
       },
       "cases": 161832,
       "id": "avr-path",
@@ -104,8 +104,8 @@
     {
       "accepted": false,
       "basis": {
-        "spec/manual_EN.md": "16416628f3777e89a1cf36ba6d2463d1f060c1b66e5b4390efe2d5c886bb5923",
-        "src/c99/word.c": "30a2862cb7ea3ff4732642df761e9141ab029e85e65e41c22ad81de1d72ad1f1"
+        "spec/manual_EN.md": "410ccb3f987392524f323472bbea07ca32b505b2ebc2204864355dca53be39cf",
+        "src/c99/word.c": "eb091219674c8ed485d2f093b1dee86d9f70969855f6a3403cc4587529410b3a"
       },
       "cases": 0,
       "id": "hardware",
@@ -113,7 +113,7 @@
       "scope": "No hardware time, closed-loop stability or certification claim."
     }
   ],
-  "schema": "trism-checks/1",
+  "schema": "copull-checks/1",
   "provenance": {
     "commit": "6841051fb583596aa56b5c671d104d9f3c039cc5",
     "note": "The observations are historical. The basis hashes identify the corresponding files here. Below are the original digests for files changed since the observations. This revision separately replays the C99 checks in verify.sh.",

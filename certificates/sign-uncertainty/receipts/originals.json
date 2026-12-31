@@ -1,18 +1,22 @@
 {
-  "lean": "4.36.0",
-  "basis": "Source digests and counts from the original Lean module checks. The module ledger covers all constants including generated declarations. The external count covers the dependency closure of all public theorems in the export, including dependencies from Init. The roots here are entry points for reading and additional axiom reports.",
+  "basis": "Independent replay of this edition. The axiom audit counts all module constants, including generated declarations. The external count covers the public theorem closure including dependencies from Init. The parent digest identifies the previous source, without carrying forward its verification result.",
+  "constants_elaboration": "lean -j1 -D Elab.async=false",
   "images": [
     {
-      "name": "proof/SignUncertaintyHermiteFull.lean",
-      "sha256": "bf184e50a0d4b7a12358682be2d179617a7710d9e1a18a622714b353c7927bcc",
-      "bytes": 344070,
-      "lines": 5628,
-      "explicit_imports": 0,
-      "constants": 1028,
       "axioms": [],
-      "public_theorems": 444,
+      "bytes": 343920,
+      "constants": 1028,
+      "edition_change": "Only attribution, comments and header placement changed. The mathematical declarations are unchanged.",
+      "elaborated_public_theorems": 444,
+      "elegance": "pass",
+      "explicit_imports": 0,
       "leanchecker": "pass",
+      "lines": 5628,
+      "name": "proof/SignUncertaintyHermiteFull.lean",
       "nanoda_declarations": 1389,
+      "parent_sha256": "bf184e50a0d4b7a12358682be2d179617a7710d9e1a18a622714b353c7927bcc",
+      "permitted_axioms": [],
+      "public_theorems": 444,
       "roots": [
         "SignUncertaintyHermiteFull.allNat_one_iff",
         "SignUncertaintyHermiteFull.below_threshold",
@@ -33,26 +37,35 @@
         "Core.Kron.shiftP_eq",
         "Core.Kron.chebH_eq",
         "Core.ChebSem.cert_right"
-      ]
+      ],
+      "sha256": "14543195ad510e12d0c8d88a47a4e937b59759132bf090552c63887b05ecf2dc",
+      "verification_log_sha256": "022c8e24ff9391f9428a51ed899f33b378c4f970043ac296407016f81e7e1017"
     },
     {
-      "name": "proof/SignUncertaintySplineRecord.lean",
-      "sha256": "18e6652ce4791a6d5f1f69cc59807c99ae8637b93ad9d6ce1067fedc7d209231",
-      "bytes": 1476615,
-      "lines": 8212,
-      "explicit_imports": 0,
-      "constants": 1792,
       "axioms": [],
-      "public_theorems": 861,
+      "bytes": 1476197,
+      "constants": 1792,
+      "edition_change": "Only attribution, comments and header placement changed. The mathematical declarations are unchanged.",
+      "elaborated_public_theorems": 861,
+      "elegance": "pass",
+      "explicit_imports": 0,
       "leanchecker": "pass",
+      "lines": 8212,
+      "name": "proof/SignUncertaintySplineRecord.lean",
       "nanoda_declarations": 2048,
+      "parent_sha256": "18e6652ce4791a6d5f1f69cc59807c99ae8637b93ad9d6ce1067fedc7d209231",
+      "permitted_axioms": [],
+      "public_theorems": 861,
       "roots": [
         "Crystals.SignUncertaintySplineRecord.c93_upper_bound_record",
         "Crystals.SignUncertaintySplineRecord.spline_pieces",
         "Crystals.SignUncertaintySplineRecord.recordMargin_spec",
         "Crystals.SignUncertaintySplineRecord.recordMargin_new",
         "Core.TrigFourier.deriv_fourierCosPrim"
-      ]
+      ],
+      "sha256": "76afe4794f3f3d443d75bdd264f1a1ec94bad1041fdd73d1617bfed038dfa470",
+      "verification_log_sha256": "e4a2ca5fec9467f1e3cfde1b362d1e853b6f2b5d428fff1408fc80516c716896"
     }
-  ]
+  ],
+  "lean": "4.36.0"
 }

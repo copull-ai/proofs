@@ -1643,12 +1643,12 @@ theorem pack_small {n : Nat} (h : n<width) : (UInt64.ofNat n).toNat=n := by
   exact modSmall h
 
 def encode (xs : List Nat) := xs.map UInt64.ofNat
-theorem pack_list {xs : List Nat} (h : ∀ y ∈ xs, y<width) :
-    readings (encode xs)=xs := by
-  induction xs with
+theorem pack_list {values : List Nat} (h : ∀ y ∈ values, y<width) :
+    readings (encode values)=values := by
+  induction values with
   | nil => rfl
-  | cons a xs ih =>
-    change (UInt64.ofNat a).toNat :: readings (encode xs)=_
+  | cons a values ih =>
+    change (UInt64.ofNat a).toNat :: readings (encode values)=_
     rw [pack_small (h a (.head _)),ih (fun y z => h y (.tail _ z))]
 
 theorem avoid_sub {r s : Nat} {xs ys : List Nat} (h : Avoid r s xs)
@@ -1782,7 +1782,7 @@ theorem distinct_boundary (n : Nat) (r s : UInt64) :
       (machine_choice r s xs z).elim h.1 h.2)⟩
   · rintro ⟨fit,short⟩
     obtain ⟨l,e,nd,sm,h⟩:=low_prefix short
-    have inv:=pack_list (xs:=l) (fun y hy => Nat.lt_of_lt_of_le (sm y hy) fit)
+    have inv:=pack_list (values:=l) (fun y hy => Nat.lt_of_lt_of_le (sm y hy) fit)
     refine ⟨encode l,?_,?_,missing.mpr ?_⟩
     · rw [←reading_size,inv,e]
     · rw [inv];exact nd

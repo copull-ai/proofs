@@ -1,6 +1,6 @@
 {
   "bondWord": {
-    "entry": "trism_bar_bond",
+    "entry": "copull_bar_bond",
     "examples": [
       [
         0,
@@ -142,7 +142,7 @@
     "result": 32
   },
   "diagonalWord": {
-    "entry": "trism_bar_diagonal",
+    "entry": "copull_bar_diagonal",
     "examples": [
       [
         0,
@@ -318,7 +318,7 @@
     "result": 32
   },
   "divisorWord": {
-    "entry": "trism_bar_determinant",
+    "entry": "copull_bar_determinant",
     "examples": [
       [
         0,

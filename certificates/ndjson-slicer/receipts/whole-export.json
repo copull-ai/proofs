@@ -1,0 +1,3853 @@
+{
+  "schema": "copull-stream-evidence/1",
+  "dataset": "https://math.mit.edu/~drew/gln/",
+  "comparator_sha256": "ed38cb3f4b485b1110c11b77529d609d00f75b31283bc1e75ced2452e8e7b18e",
+  "requests": {
+    "solution.txt": "341428fd6f23b84e8ca8b078dfff2963baf9b7beca7c22f821096b2156da2792",
+    "challenge.txt": "4b69bc1e75568f7f890954b77a1e25a56570a86c6504c60249d8a56be6edfc38",
+    "sixty_four.txt": "59a8412816e62ff4e7a3224eba3724df4abda3c78892371950bae4cdf4ede5e9",
+    "extra19.txt": "3b3d121d29a75ac9a789190d11c1dfe5dfd4f191c80fb0bff7d23ab85db73822"
+  },
+  "challenge": {
+    "procedure": "Both stream implementations planned the full challenge independently. Each used the union of lanes 0 through 30 without cuts. Planning and audit ran on separate passes.",
+    "plan_sha256": "9abd8dbd25791fd4a5f4763f4d6a07c4e905f8f1b12e8768be68af41ba636b24",
+    "identical_plans": true,
+    "identical_audits": true,
+    "audit": {
+      "mode": "audit",
+      "source_sha256": "8877c7ea795aab5af1b892d4075718b2ac6d5c36be3914a2c45814faa4363803",
+      "plan_body_sha256": "fa60320e2afff2239928ab31838c38b4bef22808679a7556994551bfee41b9ed",
+      "lanes": "000000007fffffff",
+      "source_lines": 19844093,
+      "raw_edges": 42096972,
+      "lines": 19844093,
+      "bytes": 1081293505,
+      "sha256": "8877c7ea795aab5af1b892d4075718b2ac6d5c36be3914a2c45814faa4363803",
+      "names": 711324,
+      "levels": 8906,
+      "exprs": 19009484,
+      "decls": 114378,
+      "theorems": 85349,
+      "axioms": 4,
+      "stubs": 0,
+      "keep": 0,
+      "cut": 0,
+      "canonical": false,
+      "edges": 42040139,
+      "implicit": 56833,
+      "owner_refs": 471236,
+      "events": 61884232,
+      "state": "01220fcd012ecbfc"
+    },
+    "scope": "Audit computes the digest of the bytes that slicing would emit. The graph and digest checks are independent of kernel acceptance. The input itself includes declared axioms."
+  },
+  "solution": {
+    "sha256": "c3072ccce91fe4e6e9cd4019a5508ec39d721cca6058f24f0f20f2fb586dc5c7",
+    "bytes": 99741333546,
+    "lines": 1714615667,
+    "expressions": 1691763039,
+    "declarations": 2314919,
+    "names": 20514150,
+    "levels": 23558,
+    "constructor_rows": {
+      "app": 1558188331,
+      "const": 3054583,
+      "lam": 80141359,
+      "forallE": 47054367,
+      "letE": 3123732,
+      "proj": 176862,
+      "bvar": 691,
+      "fvar": 0,
+      "sort": 864,
+      "lit": 22250,
+      "mdata": 0,
+      "total": 1691763039
+    },
+    "single_root_rows": [
+      {
+        "app": 60106634,
+        "const": 513790,
+        "lam": 3631042,
+        "forallE": 2159327,
+        "letE": 78777,
+        "proj": 11679,
+        "bvar": 202,
+        "fvar": 0,
+        "sort": 510,
+        "lit": 882,
+        "mdata": 0,
+        "total": 66502843,
+        "rank": 1,
+        "target": "Results.genericTempered"
+      },
+      {
+        "app": 59547743,
+        "const": 516657,
+        "lam": 3625557,
+        "forallE": 2157976,
+        "letE": 79867,
+        "proj": 11777,
+        "bvar": 202,
+        "fvar": 0,
+        "sort": 511,
+        "lit": 883,
+        "mdata": 0,
+        "total": 65941173,
+        "rank": 2,
+        "target": "Results.arthurForm"
+      },
+      {
+        "app": 59085649,
+        "const": 532538,
+        "lam": 3892025,
+        "forallE": 2343585,
+        "letE": 121140,
+        "proj": 13201,
+        "bvar": 228,
+        "fvar": 0,
+        "sort": 567,
+        "lit": 1538,
+        "mdata": 0,
+        "total": 65990471,
+        "rank": 3,
+        "target": "Results.p_curvature_theorem"
+      },
+      {
+        "app": 46387454,
+        "const": 384022,
+        "lam": 3099219,
+        "forallE": 1888451,
+        "letE": 92749,
+        "proj": 11455,
+        "bvar": 226,
+        "fvar": 0,
+        "sort": 385,
+        "lit": 1045,
+        "mdata": 0,
+        "total": 51865006,
+        "rank": 4,
+        "target": "Results.points_are_zeros_definition"
+      },
+      {
+        "app": 67877068,
+        "const": 482288,
+        "lam": 4370795,
+        "forallE": 2693600,
+        "letE": 170650,
+        "proj": 16219,
+        "bvar": 202,
+        "fvar": 0,
+        "sort": 428,
+        "lit": 2648,
+        "mdata": 0,
+        "total": 75613898,
+        "rank": 5,
+        "target": "Results.shtukas_definition"
+      },
+      {
+        "app": 11427896,
+        "const": 189310,
+        "lam": 797173,
+        "forallE": 521199,
+        "letE": 16596,
+        "proj": 3251,
+        "bvar": 184,
+        "fvar": 0,
+        "sort": 278,
+        "lit": 162,
+        "mdata": 0,
+        "total": 12956049,
+        "rank": 6,
+        "target": "Results.periodRings"
+      },
+      {
+        "app": 1490445993,
+        "const": 2930064,
+        "lam": 76424918,
+        "forallE": 44982730,
+        "letE": 3016981,
+        "proj": 167312,
+        "bvar": 691,
+        "fvar": 0,
+        "sort": 854,
+        "lit": 22161,
+        "mdata": 0,
+        "total": 1617991704,
+        "rank": 7,
+        "target": "Results.section_conjecture_theorem"
+      },
+      {
+        "app": 1143976608,
+        "const": 2444730,
+        "lam": 57903373,
+        "forallE": 34117090,
+        "letE": 2370871,
+        "proj": 138466,
+        "bvar": 691,
+        "fvar": 0,
+        "sort": 847,
+        "lit": 14689,
+        "mdata": 0,
+        "total": 1240967365,
+        "rank": 8,
+        "target": "Results.riemann_hypothesis_standard_and_pairs"
+      },
+      {
+        "app": 1146277425,
+        "const": 2448988,
+        "lam": 58050579,
+        "forallE": 34201813,
+        "letE": 2376167,
+        "proj": 138609,
+        "bvar": 691,
+        "fvar": 0,
+        "sort": 847,
+        "lit": 14695,
+        "mdata": 0,
+        "total": 1243509814,
+        "rank": 9,
+        "target": "Results.ramanujan_selberg"
+      },
+      {
+        "app": 1146277425,
+        "const": 2448989,
+        "lam": 58050579,
+        "forallE": 34201813,
+        "letE": 2376167,
+        "proj": 138609,
+        "bvar": 691,
+        "fvar": 0,
+        "sort": 847,
+        "lit": 14695,
+        "mdata": 0,
+        "total": 1243509815,
+        "rank": 10,
+        "target": "Results.ramanujan"
+      },
+      {
+        "app": 1144439491,
+        "const": 2445667,
+        "lam": 57928579,
+        "forallE": 34135416,
+        "letE": 2371628,
+        "proj": 138544,
+        "bvar": 691,
+        "fvar": 0,
+        "sort": 847,
+        "lit": 14689,
+        "mdata": 0,
+        "total": 1241475552,
+        "rank": 11,
+        "target": "Results.arithmetic_representations_de_rham"
+      },
+      {
+        "app": 1146700172,
+        "const": 2450088,
+        "lam": 58076008,
+        "forallE": 34216808,
+        "letE": 2377096,
+        "proj": 138716,
+        "bvar": 691,
+        "fvar": 0,
+        "sort": 847,
+        "lit": 14701,
+        "mdata": 0,
+        "total": 1243975127,
+        "rank": 12,
+        "target": "Results.eigenvalue_one_quarter_implies_artin"
+      },
+      {
+        "app": 1143941745,
+        "const": 2444329,
+        "lam": 57891018,
+        "forallE": 34110305,
+        "letE": 2370876,
+        "proj": 138384,
+        "bvar": 691,
+        "fvar": 0,
+        "sort": 847,
+        "lit": 14717,
+        "mdata": 0,
+        "total": 1240912912,
+        "rank": 13,
+        "target": "Results.artin_type_implies_artin"
+      },
+      {
+        "app": 1144470403,
+        "const": 2445445,
+        "lam": 57917821,
+        "forallE": 34125820,
+        "letE": 2371796,
+        "proj": 138418,
+        "bvar": 691,
+        "fvar": 0,
+        "sort": 847,
+        "lit": 14689,
+        "mdata": 0,
+        "total": 1241485930,
+        "rank": 14,
+        "target": "Results.weight_monodromy_theorem"
+      },
+      {
+        "app": 1138645815,
+        "const": 2427661,
+        "lam": 57596078,
+        "forallE": 33937632,
+        "letE": 2349885,
+        "proj": 137464,
+        "bvar": 691,
+        "fvar": 0,
+        "sort": 846,
+        "lit": 14689,
+        "mdata": 0,
+        "total": 1235110761,
+        "rank": 15,
+        "target": "Results.purity_and_riemann_hypothesis"
+      },
+      {
+        "app": 1143976587,
+        "const": 2444730,
+        "lam": 57903380,
+        "forallE": 34117094,
+        "letE": 2370871,
+        "proj": 138466,
+        "bvar": 691,
+        "fvar": 0,
+        "sort": 847,
+        "lit": 14689,
+        "mdata": 0,
+        "total": 1240967355,
+        "rank": 16,
+        "target": "Results.base_change_induction_strong_artin"
+      },
+      {
+        "app": 1133981669,
+        "const": 2415132,
+        "lam": 57393062,
+        "forallE": 33819346,
+        "letE": 2334920,
+        "proj": 136811,
+        "bvar": 691,
+        "fvar": 0,
+        "sort": 844,
+        "lit": 14228,
+        "mdata": 0,
+        "total": 1230096703,
+        "rank": 17,
+        "target": "Results.cusp_forms_are_covers"
+      },
+      {
+        "app": 1189246533,
+        "const": 2532058,
+        "lam": 60298076,
+        "forallE": 35426160,
+        "letE": 2457259,
+        "proj": 145128,
+        "bvar": 691,
+        "fvar": 0,
+        "sort": 847,
+        "lit": 20974,
+        "mdata": 0,
+        "total": 1290127726,
+        "rank": 18,
+        "target": "Results.weights_zero_one_iff_abelian_varieties"
+      },
+      {
+        "app": 1140492384,
+        "const": 2430469,
+        "lam": 57710861,
+        "forallE": 33994376,
+        "letE": 2354056,
+        "proj": 137491,
+        "bvar": 691,
+        "fvar": 0,
+        "sort": 846,
+        "lit": 14689,
+        "mdata": 0,
+        "total": 1237135863,
+        "rank": 19,
+        "target": "Results.galois_to_automorphic"
+      },
+      {
+        "app": 1141994555,
+        "const": 2431415,
+        "lam": 57803214,
+        "forallE": 34038788,
+        "letE": 2354951,
+        "proj": 137733,
+        "bvar": 691,
+        "fvar": 0,
+        "sort": 846,
+        "lit": 14693,
+        "mdata": 0,
+        "total": 1238776886,
+        "rank": 20,
+        "target": "Results.riemann_hypothesis_automorphic_and_sato_tate"
+      },
+      {
+        "app": 1145316165,
+        "const": 2439393,
+        "lam": 58017710,
+        "forallE": 34150778,
+        "letE": 2361108,
+        "proj": 138015,
+        "bvar": 691,
+        "fvar": 0,
+        "sort": 846,
+        "lit": 14693,
+        "mdata": 0,
+        "total": 1242439399,
+        "rank": 21,
+        "target": "Results.automorphic_to_galois"
+      },
+      {
+        "app": 1147009939,
+        "const": 2450507,
+        "lam": 58091691,
+        "forallE": 34225970,
+        "letE": 2377666,
+        "proj": 138759,
+        "bvar": 691,
+        "fvar": 0,
+        "sort": 847,
+        "lit": 14729,
+        "mdata": 0,
+        "total": 1244310799,
+        "rank": 22,
+        "target": "Results.eigenvalueOneQuarter"
+      },
+      {
+        "app": 1147218326,
+        "const": 2448546,
+        "lam": 58102517,
+        "forallE": 34222872,
+        "letE": 2375647,
+        "proj": 138788,
+        "bvar": 691,
+        "fvar": 0,
+        "sort": 847,
+        "lit": 14693,
+        "mdata": 0,
+        "total": 1244522927,
+        "rank": 23,
+        "target": "Results.grandRiemann"
+      },
+      {
+        "app": 1140687178,
+        "const": 2430246,
+        "lam": 57718735,
+        "forallE": 33994891,
+        "letE": 2353891,
+        "proj": 137688,
+        "bvar": 691,
+        "fvar": 0,
+        "sort": 846,
+        "lit": 14693,
+        "mdata": 0,
+        "total": 1237338859,
+        "rank": 24,
+        "target": "Results.cusp_forms_equiv_irreducible_representations"
+      },
+      {
+        "app": 1147182461,
+        "const": 2448108,
+        "lam": 58027363,
+        "forallE": 34179041,
+        "letE": 2372692,
+        "proj": 138555,
+        "bvar": 691,
+        "fvar": 0,
+        "sort": 847,
+        "lit": 14689,
+        "mdata": 0,
+        "total": 1244364447,
+        "rank": 25,
+        "target": "Results.hasse_weil_smooth_proper"
+      },
+      {
+        "app": 1144991488,
+        "const": 2446143,
+        "lam": 57962544,
+        "forallE": 34151276,
+        "letE": 2374208,
+        "proj": 138360,
+        "bvar": 691,
+        "fvar": 0,
+        "sort": 847,
+        "lit": 14689,
+        "mdata": 0,
+        "total": 1242080246,
+        "rank": 26,
+        "target": "Results.words"
+      },
+      {
+        "app": 1149871855,
+        "const": 2452863,
+        "lam": 58200173,
+        "forallE": 34270767,
+        "letE": 2378388,
+        "proj": 138789,
+        "bvar": 691,
+        "fvar": 0,
+        "sort": 847,
+        "lit": 14689,
+        "mdata": 0,
+        "total": 1247329062,
+        "rank": 27,
+        "target": "Results.automorphyOfMotives"
+      },
+      {
+        "app": 1143297089,
+        "const": 2432378,
+        "lam": 57896465,
+        "forallE": 34087117,
+        "letE": 2354629,
+        "proj": 137795,
+        "bvar": 691,
+        "fvar": 0,
+        "sort": 846,
+        "lit": 14689,
+        "mdata": 0,
+        "total": 1240221699,
+        "rank": 28,
+        "target": "Results.functoriality_all_representations"
+      },
+      {
+        "app": 1150686197,
+        "const": 2454751,
+        "lam": 58256703,
+        "forallE": 34304707,
+        "letE": 2379875,
+        "proj": 138980,
+        "bvar": 691,
+        "fvar": 0,
+        "sort": 847,
+        "lit": 14689,
+        "mdata": 0,
+        "total": 1248237440,
+        "rank": 29,
+        "target": "Results.riemannForMotives"
+      }
+    ]
+  },
+  "persistent_store": {
+    "version": "4.37.1",
+    "checker_commit": "45af676e734c2abdf6d3178f86bdf945b701b963",
+    "checker_sha256": "ef7244959fe53aa85dfab5ce08ae0d53c3830f24258871620c8c10957287d5de",
+    "references": {
+      "capacity": "https://github.com/leanprover/con-ron/blob/45af676e734c2abdf6d3178f86bdf945b701b963/crates/con-ron-core/src/arena/store.rs#L2742-L2755",
+      "handle": "https://github.com/leanprover/con-ron/blob/45af676e734c2abdf6d3178f86bdf945b701b963/crates/con-ron-core/src/arena/handle.rs#L96-L102",
+      "interning": "https://github.com/leanprover/con-ron/blob/45af676e734c2abdf6d3178f86bdf945b701b963/crates/con-ron-core/src/arena/store.rs#L3633",
+      "parsing": "https://github.com/leanprover/con-ron/blob/45af676e734c2abdf6d3178f86bdf945b701b963/crates/con-ron-core/src/frontend/export_c.rs#L530-L659",
+      "persistent": "https://github.com/leanprover/con-ron/blob/45af676e734c2abdf6d3178f86bdf945b701b963/crates/con-ron-core/src/frontend/export_c.rs#L217-L221",
+      "comparison": "https://github.com/leanprover/con-ron/blob/45af676e734c2abdf6d3178f86bdf945b701b963/crates/con-ron-core/src/driver/compare_json.rs#L177-L216"
+    },
+    "ranks": [
+      7,
+      29
+    ],
+    "scope": "Intersection of the 23 uncut single-root solution closures, one persistent tier, fixed input and parser. Structural capacity is independent of observed exit codes.",
+    "method": "A deterministic 60-bit value is computed from each parsed constructor and the values of its arguments in topological order. Binder names, binder information and the nondependency flag are discarded. By structural induction equal interned nodes have equal values. Collisions can only lower the number of different values.",
+    "count_source_sha256": "ba1086dc409e8a1f0a89f420008b761fb26dde30839b2f7ef91061e53164264d",
+    "shared_expression_rows": 1229391490,
+    "common": {
+      "app": {
+        "rows": 1133350424,
+        "lower_bound": 1133350423,
+        "capacity": 1073741824,
+        "strictly_over": true
+      },
+      "lam": {
+        "rows": 57345377,
+        "lower_bound": 57345377,
+        "capacity": 67108864,
+        "strictly_over": false
+      },
+      "forallE": {
+        "rows": 33795407,
+        "lower_bound": 33795407,
+        "capacity": 67108864,
+        "strictly_over": false
+      },
+      "letE": {
+        "rows": 2333856,
+        "lower_bound": 2333856,
+        "capacity": 67108864,
+        "strictly_over": false
+      },
+      "proj": {
+        "rows": 136684,
+        "lower_bound": 136684,
+        "capacity": 67108864,
+        "strictly_over": false
+      },
+      "bvar": {
+        "rows": 691,
+        "lower_bound": 691,
+        "capacity": 67108864,
+        "strictly_over": false
+      },
+      "sort": {
+        "rows": 844,
+        "lower_bound": 844,
+        "capacity": 67108864,
+        "strictly_over": false
+      },
+      "const": {
+        "rows": 2413979,
+        "lower_bound": 2413979,
+        "capacity": 67108864,
+        "strictly_over": false
+      },
+      "lit": {
+        "rows": 14228,
+        "lower_bound": 14228,
+        "capacity": 67108864,
+        "strictly_over": false
+      }
+    },
+    "app_excess_lower_bound": 59608599,
+    "interpretation": "The intersection alone requires more application slots than the fixed persistent store provides for each of ranks 7 through 29. A second count bounds the lambda requirement for the entire input and separately for rank 7. These inequalities do not determine the first failure or constrain other encodings. For ranks 1 through 6 the per-constructor raw expression counts fit their respective capacities. Successful replay also depends on the other inputs and on the checker.",
+    "lambdas": {
+      "procedure": "A separate pass counts distinct lambda colors using type and body, discarding binder names and metadata. No membership bit contributes to a parent color. For the two inputs below the number of distinct colors reaches the raw row count.",
+      "capacity": 67108864,
+      "count_source_sha256": "b0bd84b1d9d6061a5bfcc927994051319ebb97b1045051909ee5cb206eaa1f54",
+      "result_sha256": "5eaffcc71dc7000020a7937410cbf19cd73080d87ed69768cbe37e938bd4502e",
+      "full": {
+        "rows": 80141359,
+        "lower_bound": 80141359,
+        "excess_lower_bound": 13032495
+      },
+      "selected_rank": 7,
+      "selected_target": "Results.section_conjecture_theorem",
+      "selected": {
+        "rows": 76424918,
+        "lower_bound": 76424918,
+        "excess_lower_bound": 9316054
+      }
+    }
+  },
+  "membership": {
+    "procedure": "Compare 29 single-root decisions (lanes 35 through 63) on every record after the header against a separate run-length encoding. Cross-check totals for names, levels, expressions and declarations. The bit counts measure graph agreement.",
+    "comparator_source_sha256": "546e0f431fd5815dddd0f3b7cac84c9afdeb160a382c6e001af60a6c75754a74",
+    "challenge": {
+      "source_sha256": "8877c7ea795aab5af1b892d4075718b2ac6d5c36be3914a2c45814faa4363803",
+      "plan_sha256": "9abd8dbd25791fd4a5f4763f4d6a07c4e905f8f1b12e8768be68af41ba636b24",
+      "rows": 19844092,
+      "compared": 575478668,
+      "positive": 268899690,
+      "mismatches": 0
+    },
+    "solution": {
+      "source_sha256": "c3072ccce91fe4e6e9cd4019a5508ec39d721cca6058f24f0f20f2fb586dc5c7",
+      "plan_sha256": "69ca396bacbd667132c896e0bf931b9000f7a41f80411c313fe409972f12ca88",
+      "rows": 1714615666,
+      "compared": 49723854314,
+      "positive": 29715341337,
+      "mismatches": 0
+    },
+    "compared": 50299332982,
+    "positive": 29984241027,
+    "mismatches": 0,
+    "negative_controls": [
+      "bit",
+      "truncated",
+      "src",
+      "digest",
+      "length",
+      "cut",
+      "excess"
+    ]
+  },
+  "prefix": {
+    "procedure": "First million solution lines, including the header. The indexed C reader and the C and Rust stream readers produced byte-identical plans. The three slice digests, event counts and states agree for each policy. The indexed reader checked the boundary signatures against the original. Each stub still needs a proof.",
+    "requests": "certificates/ndjson-slicer/requests/pilot.txt",
+    "source_sha256": "9de81864c7f832e408a406fbf78e9d45963957f700b91be20b54eda7a122b0e4",
+    "lines": 1000000,
+    "bytes": 52776832,
+    "declarations": 11357,
+    "plan_sha256": "45b4f525ff2ca103ba2bd3d65812d7f38b031b5002064501c78ec6fa6f6b259b",
+    "policies": [
+      {
+        "lane": 0,
+        "keep": 100000,
+        "cut": 500000,
+        "decls": 9028,
+        "stubs": 1317,
+        "events": 2462505,
+        "state": "000978cb000a5d5f",
+        "sha256": "077c3797eeff7a6b4919506c8c2898b6c097d3a0597b504f24a8607213e94198",
+        "linked": 1317
+      },
+      {
+        "lane": 1,
+        "keep": 250000,
+        "cut": 500000,
+        "decls": 9879,
+        "stubs": 845,
+        "events": 2709231,
+        "state": "000b1e20000c258a",
+        "sha256": "0f8cf3557a370255566ba872e01038ba8a25b05a8e18794da6a6b7b72277d7a5",
+        "linked": 845
+      },
+      {
+        "lane": 2,
+        "keep": 400000,
+        "cut": 500000,
+        "decls": 10708,
+        "stubs": 237,
+        "events": 2948118,
+        "state": "000cb65c000dd8c8",
+        "sha256": "4ae287896d3fb760db38401b75fc88367cce1cdc9e43d6a66692c0f8cc290e2b",
+        "linked": 237
+      }
+    ]
+  },
+  "checks": {
+    "source_receipt_sha256": "4c3c2f427efedaa8cbb2cad32fe196f3d4bbb8e3bbb97abd5dfa477c4e82c4fe",
+    "scope": "Separate verified checks of the fixed exports with matching interfaces. See the result and assumptions in the whole_export field of docs/OBSERVATIONS.json.",
+    "whole_export_accepted": false,
+    "whole_export_definition": "Acceptance of the original unsliced pair in a single checker invocation. A false value makes no claim of such an acceptance.",
+    "original_pair_run": "no acceptance asserted",
+    "claims": [
+      "The unmodified checker accepted the first 850000000 lines of the solution with 1325686 declarations. This run omits 989233 later declarations.",
+      "The C99 and Rust readers produced identical typed projections, including the 111715 imported theorem statements. Matching the statements does not verify their proofs.",
+      "The six reference pairs and two additional groups account for 309 distinct direct comparison obligations. An obligation occurring in two groups is counted once.",
+      "In the boundary controls the first 100000 solution lines were followed by a synthetic last declaration. The controls exercise the checker and do not change the original data.",
+      "The unmodified checker accepted every producer. Local comparisons tied the 59 units to their statements. The common module is counted once.",
+      "The composed checks cover 2314919 solution declaration groups, including 1895468 theorem declarations. They justify all 111715 temporary theorem statements, 3858 requested names and 516 direct holes.",
+      "There were 126 proof checks on native data. The separate literal prefix adds one. The two graph checks and the command list are diagnostics.",
+      "This result depends on correct data translation, the import views and their correspondence to the source records. It makes no claim about source elaboration or a single checker run on the original pair.",
+      "The solution uses propext, Quot.sound and Classical.choice. The challenge contains an additional sorryAx. No requested proof is supplied by an axiom."
+    ],
+    "prefix_receipt_sha256": "e418a848462fc7b1192e1577df87e1ae81b8b6aa1c9eaf464d31ed52711c613a",
+    "literal_prefix": {
+      "source_sha256": "3a4d45e06bb16dd9c99998392c9deb5c2e8a8c36b9118e5ee6d1fbe9a7014943",
+      "kernel_sha256": "ef7244959fe53aa85dfab5ce08ae0d53c3830f24258871620c8c10957287d5de",
+      "verified_mode": true,
+      "jobs": 3,
+      "exit_code": 0,
+      "bytes": 48449545391,
+      "lines": 850000000,
+      "declarations": 1325686,
+      "stdout_sha256": "eb26452df172cb67276e145c94410272779ffa649e20a7c5e3162f78460435e6",
+      "stderr_sha256": "0ac6b08fbbadd7a3a424853c943774dab5331a4632687c304c7b5be3ee81ad16",
+      "peak_rss_kib": 29257632
+    },
+    "suffix": {
+      "original": {
+        "rows": 864615667,
+        "decls": 989233,
+        "original_bytes": 51291788155,
+        "dense_bytes": 49276155045,
+        "bytes_saved_in_suffix_by_decimal_renumbering": 2015633110,
+        "exprs": 853950617,
+        "names": 9674892,
+        "levels": 925
+      },
+      "typed_projection": {
+        "sha256": "adc4dcfc99a2c7bdfa39f0faa229593f8745b59930757ed7ca908505dd6af8c0",
+        "bytes": 51048708525,
+        "stubs": 111715,
+        "independent_ledgers": [
+          "09a7b4485dd5fe7c42e45bfdf3cc99b05e7a3d370af64968c6c43d5487a8f518",
+          "a1d27f8032789a1443d66b4755689c153bbb92f24be7123bb9b1b77a6777b9f7"
+        ],
+        "sha256_normalized": "99cf18918ee171c98568053bc86af91befe34e39db45a3afc9aa5a4e2e058bb9",
+        "name_ids": 111715,
+        "type_ids": 107520,
+        "parameters": {
+          "1": 28121,
+          "3": 10331,
+          "2": 25424,
+          "4": 4329,
+          "0": 41556,
+          "5": 970,
+          "6": 690,
+          "7": 117,
+          "9": 19,
+          "8": 88,
+          "10": 56,
+          "11": 1,
+          "14": 12,
+          "12": 1
+        },
+        "targeted": 2278,
+        "direct": 337
+      },
+      "normalization": "SHA-256 of one LF-terminated row per import in source order. The tab-separated fields are the input line, name ID, number of universe parameters, type ID, type digest and signature digest. Integers are decimal and digests are lowercase hexadecimal."
+    },
+    "selected_runs": {
+      "reference_pairs": [
+        {
+          "rank": 1,
+          "challenge_slice_sha256": "7e76ecb1361f1dff26078b8442629050250cc08573cbf0c885edb8da2321c2a3",
+          "solution_slice_sha256": "0c29ee0327d54c6f72cdd9719bbfe079eaac69d8b01216165fb6954fc0401f49",
+          "receipt_sha256": "1f6d10c39767039192689d28d350799f303f2681a4a4cc1e3de6f1e9871bee3a",
+          "justified": 3,
+          "justified_names_sha256": "768ce488edc337d823a2a3233e93a6fdc105d5599eedb6f4bf1119629568009f",
+          "full_stdout_checked": 4,
+          "exit_codes": {
+            "con_ron": 0,
+            "con_ron_compare": 0,
+            "con_leche_compare": 0,
+            "con_leche": 0
+          }
+        },
+        {
+          "rank": 2,
+          "challenge_slice_sha256": "b4106eecd13067a16b4300cd9f68491ed381cd40b5746f43f8d23685955c5d41",
+          "solution_slice_sha256": "690732fe833ec3c686752e8aed928f3a486966d786394cb8abbb7ffe80dbc4ed",
+          "receipt_sha256": "d9a2aa454ae14bfe5cac73e6c156a6668b64f58286a699bc25883bbcb9d79a3a",
+          "justified": 3,
+          "justified_names_sha256": "11e7c11e00d9cec15f3cf9f9166870a93ceae63b67da7911a69cbe7e9551ac0d",
+          "full_stdout_checked": 4,
+          "exit_codes": {
+            "con_ron": 0,
+            "con_ron_compare": 0,
+            "con_leche_compare": 0,
+            "con_leche": 0
+          }
+        },
+        {
+          "rank": 3,
+          "challenge_slice_sha256": "d31f5bcbce020f80525ec984cce17b38c66bd0d98de07415744aaa2b49e85cfe",
+          "solution_slice_sha256": "f2bb701e316a12e978038f022d702f3cf25f9950ee391c6c84ed88fc8197b8da",
+          "receipt_sha256": "61042e377850de9d20f5ba67902f7b3d85b2979d50c5c58d921bd863edfa2106",
+          "justified": 1,
+          "justified_names_sha256": "b221b4819711a7c31688adb0ae06ea094c7a861ade1edebc19ef86967f9f87ce",
+          "full_stdout_checked": 4,
+          "exit_codes": {
+            "con_ron": 0,
+            "con_ron_compare": 0,
+            "con_leche_compare": 0,
+            "con_leche": 0
+          }
+        },
+        {
+          "rank": 4,
+          "challenge_slice_sha256": "01da5d0f9bd55838ee4c093c857e8dfcf7b43d1ec95ffd14ff0be561d7e77266",
+          "solution_slice_sha256": "3fa40eaf02b6bb25f9eb098db24f0d34022b5c61a8d66f004482b241d37f9756",
+          "receipt_sha256": "b137682884eb00a42896360ab34c36b67b6bf698db792028f3da5ba3c7dc2f31",
+          "justified": 55,
+          "justified_names_sha256": "a81a98994451b4ef0fdaa31cbc3761f1e6075ea45b826cfabef2dddd1c53fff2",
+          "full_stdout_checked": 4,
+          "exit_codes": {
+            "con_ron": 0,
+            "con_ron_compare": 0,
+            "con_leche_compare": 0,
+            "con_leche": 0
+          }
+        },
+        {
+          "rank": 5,
+          "challenge_slice_sha256": "96c411062e757ef4c77f3d37b2d7ee14979e12eaae34057054f97411c57779b0",
+          "solution_slice_sha256": "79336b76e37e8af40fdb9525d1056980f043982ffe96664e4dcc60c3e7645a3a",
+          "receipt_sha256": "6c9b6642ec3450e5cba72b17671ae4a86fbfffa58653323fe8bedfd2462003ed",
+          "justified": 234,
+          "justified_names_sha256": "d880e3e7109e9a9b80f44665f90138038b0be1cbc0916ab46c3de555e64310e6",
+          "full_stdout_checked": 4,
+          "exit_codes": {
+            "con_ron": 0,
+            "con_ron_compare": 0,
+            "con_leche_compare": 0,
+            "con_leche": 0
+          }
+        },
+        {
+          "rank": 6,
+          "challenge_slice_sha256": "b732a5d0f152247af68a09046ee61f0ebf2001e5ec3384f3ba94bfb7accda12e",
+          "solution_slice_sha256": "9011c4872147e782eb41a609c8b79bea953627f26ef56344748a8e5922df07ea",
+          "receipt_sha256": "19c9fe1936aa0d7c989c909915723bbf9c49802aba42d235abd28eee2991e1a9",
+          "justified": 52,
+          "justified_names_sha256": "f51e4879089ebc79bbf7e70e6b99043b20d2b44c2bb002be1bb989eba84b59b9",
+          "full_stdout_checked": 4,
+          "exit_codes": {
+            "con_ron": 0,
+            "con_ron_compare": 0,
+            "con_leche_compare": 0,
+            "con_leche": 0
+          }
+        }
+      ],
+      "comparison_groups": [
+        {
+          "lane": 29,
+          "challenge_sha256": "34a66d630408ae382432c775a851814296ff2e3ad2cec9ee916107c92b046e7d",
+          "solution_sha256": "542277d1b35a828f17034b1023c3caa7ac96733aabda5bd48ede5933af495831",
+          "challenge_declarations": 48628,
+          "solution_declarations": 78828,
+          "solution_exit": 0,
+          "comparison_exit": 0,
+          "justified": 133,
+          "justified_indices": [
+            57,
+            187,
+            192,
+            193,
+            198,
+            344,
+            915,
+            1602,
+            1604,
+            1606,
+            1607,
+            1609,
+            1610,
+            1611,
+            1612,
+            1613,
+            1616,
+            1617,
+            1620,
+            1631,
+            1632,
+            1633,
+            1634,
+            1635,
+            1636,
+            1637,
+            1638,
+            1641,
+            1642,
+            1643,
+            1644,
+            1653,
+            1654,
+            1655,
+            1656,
+            1657,
+            1658,
+            1660,
+            1661,
+            1662,
+            1663,
+            1664,
+            1668,
+            1669,
+            1670,
+            1675,
+            1676,
+            1677,
+            1678,
+            1686,
+            1687,
+            1691,
+            1694,
+            1703,
+            1704,
+            1705,
+            1706,
+            1707,
+            1714,
+            1715,
+            1716,
+            1717,
+            1718,
+            1724,
+            1725,
+            1726,
+            1727,
+            1728,
+            1729,
+            1730,
+            1731,
+            1732,
+            1733,
+            1734,
+            1735,
+            1736,
+            1737,
+            1738,
+            1870,
+            1873,
+            1893,
+            1939,
+            1940,
+            1941,
+            1946,
+            1947,
+            1948,
+            1949,
+            1950,
+            1951,
+            1952,
+            1954,
+            1955,
+            1962,
+            1963,
+            1965,
+            1971,
+            1972,
+            1973,
+            1974,
+            1975,
+            1976,
+            1977,
+            1978,
+            1979,
+            1998,
+            1999,
+            2000,
+            2001,
+            2002,
+            2023,
+            2027,
+            2037,
+            2040,
+            2044,
+            2147,
+            2148,
+            2209,
+            2218,
+            2219,
+            2220,
+            2221,
+            2222,
+            2223,
+            2224,
+            2225,
+            2226,
+            2233,
+            2234,
+            2235,
+            2271,
+            2413,
+            3850
+          ],
+          "justified_names_sha256": "92e51155f897e7dd1edef58bbe8db2896696dbc3334dae8f2f147e5b13280379",
+          "source_receipt_sha256": "7cc60eddff523a2f24ce1a9c0d29c2f065f859e0d7b0f83ddbeb3f939af26ed2"
+        },
+        {
+          "lane": 30,
+          "challenge_sha256": "17ba2b009ca392e29e471c0ceead518f1ffbdc6a3c84b316709dcb75a30a1a7a",
+          "solution_sha256": "c0a81cf7cfc35d4e8e01948a56d5191bcbcd6e1dae2f2def2f7a0a526fbda329",
+          "challenge_declarations": 412,
+          "solution_declarations": 406,
+          "solution_exit": 0,
+          "comparison_exit": 0,
+          "justified": 0,
+          "justified_indices": [],
+          "justified_names_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "source_receipt_sha256": "b47417ac2904ce8ae77575783e51fca64ef6795b9c0b84db716755ac313ebd01"
+        }
+      ],
+      "counts": {
+        "direct_names_among_six_with_multiplicity": 348,
+        "direct_names_among_six": 292,
+        "direct_names_in_two_groups": 133,
+        "shared_names": 116,
+        "additional_names": 17,
+        "unique_direct_names": 309,
+        "reference_checks_passed": 24,
+        "additional_checks_passed": 4,
+        "unique_direct_names_sha256": "3fe4b3931522dc1af45d091e8b1a914f2b2b18031581cb617f0874bd1fd2168a"
+      },
+      "compact_excerpts": 6,
+      "timing_normalization": "Only the trailing decimal elapsed time in a diagnostic is replaced by <elapsed>.",
+      "boundary_controls": [
+        {
+          "case": "valid",
+          "exit": 0,
+          "stdout_sha256": "0d38aa89c01172fd542d549cd5bb5a0c80b2d7b8bb5477ef9c16d21b7364101e",
+          "stderr_after_timing_removed_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "case": "nonprop",
+          "exit": 1,
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr_after_timing_removed_sha256": "a2246ada8feff9d4f4649940865f2eb837ad05db767632a3cf5883ede3364a43"
+        },
+        {
+          "case": "badproof",
+          "exit": 1,
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr_after_timing_removed_sha256": "8c18c6fda182c9806cdc1d6c24222afd15cc86ed61d3fa988a02d3b72af55675"
+        },
+        {
+          "case": "extra",
+          "exit": 2,
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr_after_timing_removed_sha256": "2e2d511d78fdd1a0c1b0f2588b79596a272a5aa3ba694dee2154735cc0153530"
+        },
+        {
+          "case": "linked",
+          "exit": 0,
+          "stdout_sha256": "48f90c1a70bed37a335664469cd36280745466feff8ea0abe940bdf915c2e072",
+          "stderr_after_timing_removed_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "case": "wrong",
+          "exit": 1,
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr_after_timing_removed_sha256": "7aab1238f3ad5d4da7caafafe15a9f188c7832613716edea0da5f67d202164b4"
+        },
+        {
+          "case": "invalid_provider",
+          "exit": 1,
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr_after_timing_removed_sha256": "57d3dd0caa2ca21be1efa7712d77544621e125e50170d51b6464a77182f05eb3"
+        }
+      ]
+    },
+    "checks_completed": {
+      "description": "The common module and the local units partition the original solution. Rows are one-based in A or B, including its format header. The second row numbering restarts after the imports in B. Counts refer to declaration groups except for the separate counts of native constants.",
+      "comparison_scope": "Each body is checked before it can serve as evidence. Each local statement comparison checks declarations under the named imports. The preliminary Challenge comparison introduces placeholders and contributes no theorem witnesses. The six remaining questions can overlap.",
+      "checker": "con-ron 4.37.1",
+      "kernel_sha256": "ef7244959fe53aa85dfab5ce08ae0d53c3830f24258871620c8c10957287d5de",
+      "shared": {
+        "name": "Core",
+        "declaration_groups": 11357,
+        "constants": 12301,
+        "theorems": 7481,
+        "axioms": 3,
+        "source_sha256": "9de81864c7f832e408a406fbf78e9d45963957f700b91be20b54eda7a122b0e4",
+        "public_sha256": "8db5f5ed08006d02ba2bfa45f514864180516bdefc9bb045594516b1ebed9c12",
+        "server_sha256": "1cd675a0037df9e330707bc4bb4297401c8ac75aa7cfc31a43c9a9ed8f683f03",
+        "producer_private_sha256": "bd06cab7d77afca5271c3d700444822aa3d5f63784a82fb83bf3a0c866bbcab4",
+        "producer_exit": 0,
+        "producer_stdout_sha256": "d65183e5396ce6080e92b1d8f764dfe7fbe314529c2b26f6dd384bf94d98ff37",
+        "lines": 1000000,
+        "definitions": 3424,
+        "opaque": 4,
+        "quotients": 4,
+        "inductive_groups": 441,
+        "types": 441,
+        "constructors": 501,
+        "recursors": 443,
+        "singles": 10916
+      },
+      "units": [
+        {
+          "name": "Sol001",
+          "predecessor": "Core",
+          "first_row": 1000001,
+          "last_row": 30000000,
+          "declaration_groups": 126680,
+          "singles": 125075,
+          "inductive_groups": 1605,
+          "types": 1605,
+          "constructors": 1745,
+          "recursors": 1605,
+          "constants": 130030,
+          "statement_holes": 101318,
+          "statement_private_sha256": "bb46eaf28a5bdad8a3a676649d2bb1ced2fcbcbb93b2314a85f74cf215016936",
+          "public_sha256": "7b19a74fab4b21645894240308c4747e65fe9e5d678339e87bd08b260a72f77f",
+          "server_sha256": "cf3326dadcf2f37c5c736eb3d05420f5fa71cf8459556f44db3c5653c72e2b16",
+          "producer_private_sha256": "bfa4baa8dd1cde8d4493923c65ae21db898e819db8c16c3d3950838bd6faea5a",
+          "producer_dependencies": 1,
+          "statement_inputs_sha256": "1b8e9adb02e41a79a294aefc32518478e121b36f2d11aa8c9a60e5aa2096e80b",
+          "producer_stdout_sha256": "09992cad0096157035acdc70cf6d2546d449f2eb5bf8fe3d04f6b455ed1e36ff",
+          "producer_exit": 0,
+          "roles": {
+            "theorems": 101318,
+            "definitions": 23697,
+            "inductives": 1605,
+            "opaque": 60
+          },
+          "comparison_stdout_sha256": "c3956d827616acf33e72daa0c1a66f2f6b0027792f5be63201e4585de1ecc893",
+          "comparison_exit": 0,
+          "selection_counts": [
+            [
+              6,
+              7383
+            ],
+            [
+              7,
+              35620
+            ],
+            [
+              8,
+              8
+            ],
+            [
+              14,
+              8258
+            ],
+            [
+              15,
+              9135
+            ],
+            [
+              24,
+              4
+            ],
+            [
+              31,
+              1346
+            ],
+            [
+              56,
+              53
+            ],
+            [
+              63,
+              112
+            ]
+          ]
+        },
+        {
+          "name": "Sol002",
+          "predecessor": "Sol001",
+          "first_row": 30000001,
+          "last_row": 60000000,
+          "declaration_groups": 60709,
+          "singles": 60315,
+          "inductive_groups": 394,
+          "types": 394,
+          "constructors": 408,
+          "recursors": 394,
+          "constants": 61511,
+          "statement_holes": 50164,
+          "statement_private_sha256": "0044558f94c05f0c4a4f152fcf1e950097f80df8228b5b5055b7c75551ef750b",
+          "public_sha256": "1d916c6fc2c7d70ed9d11b5fbfa3cffcd4085d6947e6b292882dd881eaaa0d24",
+          "server_sha256": "fa86fc5d564efbf1d836937af24820a81b7f88cf5229c820b4712a8ae05a1dec",
+          "producer_private_sha256": "c312c450b91926c000a9cbbb86eb0bc1bba603a4dff9dfb7d975fc4cda9a63bd",
+          "producer_dependencies": 2,
+          "statement_inputs_sha256": "70c8d627b0cf24364b20128662c82de242aa865caf6dd512c40ce0cf1a21bae2",
+          "producer_stdout_sha256": "fd8174a060ea099c734ea741ca9b05f77aa4363c0f6d0c9989cd2daf94fbf182",
+          "producer_exit": 0,
+          "roles": {
+            "theorems": 50164,
+            "definitions": 10137,
+            "inductives": 394,
+            "opaque": 14
+          },
+          "comparison_stdout_sha256": "5d286fbf6b06fd5a703db859c6c27d314238d6710909e0dfcad1a486b26e1104",
+          "comparison_exit": 0,
+          "selection_counts": [
+            [
+              6,
+              1851
+            ],
+            [
+              7,
+              6867
+            ],
+            [
+              14,
+              368
+            ],
+            [
+              15,
+              480
+            ],
+            [
+              31,
+              5
+            ],
+            [
+              56,
+              6
+            ],
+            [
+              63,
+              1
+            ]
+          ]
+        },
+        {
+          "name": "Sol003",
+          "predecessor": "Sol002",
+          "first_row": 60000001,
+          "last_row": 90000000,
+          "declaration_groups": 45098,
+          "singles": 44905,
+          "inductive_groups": 193,
+          "types": 193,
+          "constructors": 196,
+          "recursors": 193,
+          "constants": 45487,
+          "statement_holes": 37841,
+          "statement_private_sha256": "f9728c986ece2ffda0cbb3566a91a41a2f31a83fb097a8f760613bf8e3e2be7c",
+          "public_sha256": "3760d646d460851b152b3dd265b083f990010a0a34b32c612737e62c2f09e807",
+          "server_sha256": "5592832380a866040eac6e09e008ea70234c70bd1b19387b677f8262efcc4e02",
+          "producer_private_sha256": "ec16b5c1ed0b673798399b9768264705d8c9ef1ab8c977e4be1b80a7267f0804",
+          "producer_dependencies": 3,
+          "statement_inputs_sha256": "65a049965c7375bddb9d62c5f565af4a59ae7a91e8e5963972e012c73987e714",
+          "producer_stdout_sha256": "ffad8d97c1a10f1e16cb5b40bbf55b8a3e80428e8f146533cfdf38ff5f62de58",
+          "producer_exit": 0,
+          "roles": {
+            "theorems": 37841,
+            "definitions": 7062,
+            "inductives": 193,
+            "opaque": 2
+          },
+          "comparison_stdout_sha256": "fa3cc66d346a4c40a16608c1e9831eda92035dc0e640e51af7a3b57e047d9a1a",
+          "comparison_exit": 0,
+          "selection_counts": [
+            [
+              6,
+              450
+            ],
+            [
+              7,
+              2369
+            ],
+            [
+              14,
+              91
+            ],
+            [
+              15,
+              212
+            ]
+          ]
+        },
+        {
+          "name": "Sol004",
+          "predecessor": "Sol003",
+          "first_row": 90000001,
+          "last_row": 120000000,
+          "declaration_groups": 51665,
+          "singles": 51252,
+          "inductive_groups": 413,
+          "types": 413,
+          "constructors": 423,
+          "recursors": 413,
+          "constants": 52501,
+          "statement_holes": 42902,
+          "statement_private_sha256": "84bda08fa8bd2c5559ff21d4f7b1bedf9bc5849e99c0607a333552e5e63b7f51",
+          "public_sha256": "331e441c347b49af066f7f295f8066b74d490924fdcec5f0d723af7d08731f51",
+          "server_sha256": "25c36ace1aec34bcffb1b98a40c7d2e2100c1b5cabfa75d9b45ab74ed71f5f58",
+          "producer_private_sha256": "e182c5f14066cc59bcb8705a6d103de32c21cd75ef71c9910df07298825f29c4",
+          "producer_dependencies": 4,
+          "statement_inputs_sha256": "d1015aab2c3311646ed45ae1abbe6c9d9595bde820b906c9a3b7fc0aa6aa9475",
+          "producer_stdout_sha256": "9f27a9944a9300e6973d483a42e25b65c36dbbcc5f424f395d3921c8ad6d2736",
+          "producer_exit": 0,
+          "roles": {
+            "theorems": 42902,
+            "definitions": 8350,
+            "inductives": 413,
+            "opaque": 0
+          },
+          "comparison_stdout_sha256": "d94b8ee2b9bc17f1c8e74b19fe643ae5d6dbb1102c3c652c888fb3fca5faf918",
+          "comparison_exit": 0,
+          "selection_counts": [
+            [
+              6,
+              1734
+            ],
+            [
+              7,
+              6121
+            ],
+            [
+              8,
+              1
+            ],
+            [
+              14,
+              130
+            ],
+            [
+              15,
+              51
+            ],
+            [
+              31,
+              89
+            ],
+            [
+              56,
+              9
+            ],
+            [
+              63,
+              14
+            ]
+          ]
+        },
+        {
+          "name": "Sol005",
+          "predecessor": "Sol004",
+          "first_row": 120000001,
+          "last_row": 150000000,
+          "declaration_groups": 46193,
+          "singles": 45918,
+          "inductive_groups": 275,
+          "types": 275,
+          "constructors": 281,
+          "recursors": 275,
+          "constants": 46749,
+          "statement_holes": 39379,
+          "statement_private_sha256": "d478b75193b7ce71a89fd04ff12d0f2ab53ec95d4adb5964213f5f1bb08bac78",
+          "public_sha256": "69974e48b0bb97c501b19827822d602cda543c4e7207899f6f679379b1d7502e",
+          "server_sha256": "ff8144835c1e20a230cdc6151926c9c0dcb102f93f84ee424e359de0d7c27a86",
+          "producer_private_sha256": "970a1b28ef73d37cf65ba4decfa8c96494093720ff58fbbf181cd8d1672abb53",
+          "producer_dependencies": 5,
+          "statement_inputs_sha256": "d5ed9531e71c9e88c59a77ab057017bf96a729d7cdc46582829dc3a99b8ba1df",
+          "producer_stdout_sha256": "9858abfd0ece2bceeb5f3487be41f4296b5ed709d2cad974e6f1a1a7794795f6",
+          "producer_exit": 0,
+          "roles": {
+            "theorems": 39379,
+            "definitions": 6539,
+            "inductives": 275,
+            "opaque": 0
+          },
+          "comparison_stdout_sha256": "bc39444b9b8268a6caf877c72d31a2bdccccc52a855473fd722f414fda9f405d",
+          "comparison_exit": 0,
+          "selection_counts": [
+            [
+              6,
+              313
+            ],
+            [
+              7,
+              1773
+            ],
+            [
+              14,
+              16
+            ],
+            [
+              15,
+              42
+            ]
+          ]
+        },
+        {
+          "name": "Sol006",
+          "predecessor": "Sol005",
+          "first_row": 150000001,
+          "last_row": 180000000,
+          "declaration_groups": 45841,
+          "singles": 45555,
+          "inductive_groups": 286,
+          "types": 286,
+          "constructors": 290,
+          "recursors": 286,
+          "constants": 46417,
+          "statement_holes": 39131,
+          "statement_private_sha256": "1d6fca5f1f6f1ff5a227be1a914e4d5622db4ef07dc4fba51db6bb1bccaaf33a",
+          "public_sha256": "82bea0b30970d21596fd8225b75c635133f445f12921c8b78a1cbb9a567c6feb",
+          "server_sha256": "6e52f21aa863b68ab7635de6f2709a3d9492ce19937bc5882e73853d9bd687d2",
+          "producer_private_sha256": "31c2dbdbaabb0ab21747f7720a61425f1508dca887930c9e0966dbcca6d8cf25",
+          "producer_dependencies": 6,
+          "statement_inputs_sha256": "50fbb9fdd943054a6bb17300841d395119bfb19dd261ddad7e92d31450c72f89",
+          "producer_inputs_sha256": "3ae9875eb0ed1253f3e9050df9ed589a086cfd6badc62d775791f64e83b6ddcb",
+          "producer_stdout_sha256": "1a62c758c9bc7bc6e7724a62859fffad17d3ec05d551d8fde7eb1cd2ffbae455",
+          "producer_exit": 0,
+          "roles": {
+            "theorems": 39131,
+            "definitions": 6424,
+            "inductives": 286,
+            "opaque": 0
+          },
+          "comparison_stdout_sha256": "c16a46700bec1f141732d56ca61989feb157a1194dc18277e0a6806a14fc2ade",
+          "comparison_exit": 0,
+          "selection_counts": [
+            [
+              6,
+              469
+            ],
+            [
+              7,
+              1762
+            ],
+            [
+              14,
+              14
+            ],
+            [
+              15,
+              12
+            ],
+            [
+              31,
+              15
+            ],
+            [
+              56,
+              4
+            ],
+            [
+              63,
+              1
+            ]
+          ]
+        },
+        {
+          "name": "Sol007",
+          "predecessor": "Sol006",
+          "first_row": 180000001,
+          "last_row": 210000000,
+          "declaration_groups": 56983,
+          "singles": 56246,
+          "inductive_groups": 737,
+          "types": 737,
+          "constructors": 781,
+          "recursors": 737,
+          "constants": 58501,
+          "statement_holes": 48393,
+          "statement_private_sha256": "117e483aa35679f114d61e4fdef88feb195fa9337fe587039f578316e59b4784",
+          "public_sha256": "ad2419f6cf6af5470a0611da4abdd20e341c7af39b09a68fd13f2d6adf70d46e",
+          "server_sha256": "59d5f3143c54d4d798581ada66e75f71ae5aa6ed7f6442e1b733108d6a3689dc",
+          "producer_private_sha256": "c9f2feda7a72b4772abb40b38355d827d94814ffd51a784a4ee518627a160e75",
+          "producer_dependencies": 7,
+          "statement_inputs_sha256": "fe4eb0a334aa4d040efe2004e28919713a5c44a2dc1b4aeec9cd658846fee9f5",
+          "producer_inputs_sha256": "a7f56b824ca355f3c5dc12c12bfc60a072baaa1e4f6f6bb128692924bf22a9f1",
+          "producer_stdout_sha256": "30f9e07e8f8d5e74470623657096653addd0d2bafb7a3d21e72969e8ede71535",
+          "producer_exit": 0,
+          "roles": {
+            "theorems": 48393,
+            "definitions": 7850,
+            "inductives": 737,
+            "opaque": 3
+          },
+          "comparison_stdout_sha256": "168311072db4e8dea69d9c811b1f4b2d3b8ecb30a16097376c76f34859a50b59",
+          "comparison_exit": 0,
+          "selection_counts": [
+            [
+              6,
+              1866
+            ],
+            [
+              7,
+              5549
+            ],
+            [
+              14,
+              58
+            ],
+            [
+              15,
+              35
+            ],
+            [
+              31,
+              23
+            ]
+          ]
+        },
+        {
+          "name": "Sol008",
+          "predecessor": "Sol007",
+          "first_row": 210000001,
+          "last_row": 240000000,
+          "declaration_groups": 50621,
+          "singles": 50087,
+          "inductive_groups": 534,
+          "types": 534,
+          "constructors": 554,
+          "recursors": 534,
+          "constants": 51709,
+          "statement_holes": 42183,
+          "statement_private_sha256": "0f52b29ccbbb2e744ce8b576531da2650ecb16d7406214fb37bed63ee0d22f2d",
+          "public_sha256": "e392febe946d802a3047888c8a0f884540d1996d2098a386ccb0923ed7115687",
+          "server_sha256": "c2f4037667514d9f886e08ae5730001a3dcd03cc9c33566d51358c043e457425",
+          "producer_private_sha256": "71cffdb4f6a0963264a2da1ddf2992cad6fb24eb1ec309a8afe0eab4b6549eae",
+          "producer_dependencies": 8,
+          "statement_inputs_sha256": "88466c0bfa383a796bbaa156b3ac69a726e891f75472b837901e85b1495c6fff",
+          "producer_inputs_sha256": "7ab7f7bbba6150c65c44fe256da0029804e714ffd2677f5cbb2a2e6ea317ef0d",
+          "producer_stdout_sha256": "ef287b6a9c3d000b55132b2b3d3bb79c3378aee5bde738f7d1631410f3c8b440",
+          "producer_exit": 0,
+          "roles": {
+            "theorems": 42183,
+            "definitions": 7896,
+            "inductives": 534,
+            "opaque": 8
+          },
+          "comparison_stdout_sha256": "a19f0b76eb47838d7fc820fce3ee8342b6b7fffbb4bf641736893f009a3b9be7",
+          "comparison_exit": 0,
+          "selection_counts": [
+            [
+              6,
+              1367
+            ],
+            [
+              7,
+              4043
+            ],
+            [
+              14,
+              87
+            ],
+            [
+              15,
+              76
+            ],
+            [
+              31,
+              22
+            ]
+          ]
+        },
+        {
+          "name": "Sol009",
+          "predecessor": "Sol008",
+          "first_row": 240000001,
+          "last_row": 270000000,
+          "declaration_groups": 50946,
+          "singles": 50830,
+          "inductive_groups": 116,
+          "types": 116,
+          "constructors": 117,
+          "recursors": 116,
+          "constants": 51179,
+          "statement_holes": 43712,
+          "statement_private_sha256": "ea5110e02b21b8c2cfe3638e6d0765cfd81c12a30d665275116cfe849e73c2a1",
+          "public_sha256": "e6e16c388caea8fb6c9990483c5f1e9abe4f4b2acc987ade9d1274f27fff26a7",
+          "server_sha256": "d2a19b4a0a5b2f246063f2dd7a64224a718fc5ab8fae52703d5bb4f9d659e33e",
+          "producer_private_sha256": "97cc6ca6543f19b4d91008b8f20422370957f99b0f9f1a22b588c6301e989734",
+          "producer_dependencies": 9,
+          "statement_inputs_sha256": "3eb4a0e5a2739228d98e8e8076163b811c501d2c3e6e4194f67b87f1fd375573",
+          "producer_inputs_sha256": "d38ab4392928b5609c9c85500199570e59c17bdef2bfd6f4b7bac4c10f85201d",
+          "producer_stdout_sha256": "af6752001a53b15b9b319d983f7456f94bb501bd3e060df8de6f6d7d76fe7949",
+          "producer_exit": 0,
+          "roles": {
+            "theorems": 43712,
+            "definitions": 7118,
+            "inductives": 116,
+            "opaque": 0
+          },
+          "comparison_stdout_sha256": "802351289aca20c6f55f788c628d454e4d6b9d1c74d9fdc0a33b66fa612614ee",
+          "comparison_exit": 0,
+          "selection_counts": [
+            [
+              6,
+              62
+            ],
+            [
+              7,
+              397
+            ]
+          ]
+        },
+        {
+          "name": "Sol010",
+          "predecessor": "Sol009",
+          "first_row": 270000001,
+          "last_row": 300000000,
+          "declaration_groups": 39348,
+          "singles": 39020,
+          "inductive_groups": 328,
+          "types": 328,
+          "constructors": 334,
+          "recursors": 328,
+          "constants": 40010,
+          "statement_holes": 32421,
+          "statement_private_sha256": "4afeff8f1cbb68e2822e427edda1d35f258bfd01758ca178ada12009e528f21d",
+          "public_sha256": "aeba1bb0efe73e4463a8b2323893453e03b4fb051d13b47f2699f10711bceb77",
+          "server_sha256": "f7ecf50a0500180a559269b5206d2686381dc410392a35e820f2304cac9f7692",
+          "producer_private_sha256": "5f72dbd3256f22b3c83a7cf34c3d529f1904c4cdb844bc874200ed5e1499795c",
+          "producer_dependencies": 10,
+          "statement_inputs_sha256": "b509b0c9c078d50d3f68ac0983edbd88219f57e6e34eb8c4651dc27758c5fca2",
+          "producer_inputs_sha256": "3178381aba601cf02537bd5e6ca4d86d95bbe1271e3f7455c1db3c0f792893bd",
+          "producer_stdout_sha256": "c978677f8cc267e37e840af8bf12ed3f89be6b3708a6d3a17da175223be11921",
+          "producer_exit": 0,
+          "roles": {
+            "theorems": 32421,
+            "definitions": 6599,
+            "inductives": 328,
+            "opaque": 0
+          },
+          "comparison_stdout_sha256": "642a2c893fbaa0310f13e5052448b5814eace877f8819b260b593243b3cd7a37",
+          "comparison_exit": 0,
+          "selection_counts": [
+            [
+              6,
+              97
+            ],
+            [
+              7,
+              454
+            ],
+            [
+              14,
+              3
+            ],
+            [
+              15,
+              2
+            ]
+          ]
+        },
+        {
+          "name": "Sol011",
+          "predecessor": "Sol010",
+          "first_row": 300000001,
+          "last_row": 330000000,
+          "declaration_groups": 42940,
+          "singles": 42611,
+          "inductive_groups": 329,
+          "types": 329,
+          "constructors": 329,
+          "recursors": 329,
+          "constants": 43598,
+          "statement_holes": 35903,
+          "statement_private_sha256": "a3cb11a1ae3e70419639527e4c9565e73a5e5e6eb02c1656299fcd712891c2d0",
+          "public_sha256": "ecc2a8406063d2484d646eb234c958f4af62317393e59792da842ea06711c6a8",
+          "server_sha256": "4b5b020c3a1c42305a1cf059ee1f56b6e2d9a528702254735672344887042957",
+          "producer_private_sha256": "148d63f4c9e6f318ba207abb22bb66c71e6fc5cec63b38c3d08fb53426f4a3b6",
+          "producer_dependencies": 11,
+          "statement_inputs_sha256": "75ac522efa7876adcfbf1f2e5faf1b230dde27fac839071ff7d01a30b3c0f2f1",
+          "producer_inputs_sha256": "35cec0e36b5b9dd7eb753c176f98464ea45466ca0d8df4e0083546fa17cc2df5",
+          "producer_stdout_sha256": "2c365319f5a9183241fb45393bae98514b82a918cc89aada18305da356192a8f",
+          "producer_exit": 0,
+          "roles": {
+            "theorems": 35903,
+            "definitions": 6708,
+            "inductives": 329,
+            "opaque": 0
+          },
+          "comparison_stdout_sha256": "1c471586ab1f95a5c0e0c59728961a1bc4b6579c4686463351134ee3182fedc5",
+          "comparison_exit": 0,
+          "selection_counts": [
+            [
+              6,
+              42
+            ],
+            [
+              7,
+              376
+            ],
+            [
+              14,
+              12
+            ],
+            [
+              15,
+              2
+            ],
+            [
+              31,
+              1
+            ]
+          ]
+        },
+        {
+          "name": "Sol012",
+          "predecessor": "Sol011",
+          "first_row": 330000001,
+          "last_row": 360000000,
+          "declaration_groups": 43664,
+          "singles": 43342,
+          "inductive_groups": 322,
+          "types": 322,
+          "constructors": 329,
+          "recursors": 322,
+          "constants": 44315,
+          "statement_holes": 36786,
+          "statement_private_sha256": "6c29f01df30f219cf3b85ff027372cbe7be16aa8c4dfeb247c7309ff285288a5",
+          "public_sha256": "88a94a10262ea31cfc6b3c4c4c33cefdb9ca0a2cce97918ef03d88affe33d2bc",
+          "server_sha256": "a0740ab136744377fe4e1b504ab13786e485f947c8eed39d3fc702e53ae99856",
+          "producer_private_sha256": "c3561298828ca5640809920893cede7f5ff785ccf4af44b29392e896df8983c9",
+          "producer_dependencies": 12,
+          "statement_inputs_sha256": "00d79a37575ce5dc2128822f1d2c457b9219fab1ab88a18b77a37ba1f993fd44",
+          "producer_inputs_sha256": "1857fbbb990f4a00195cc57805e5fed34849ee21e101745218d9451199715f93",
+          "producer_stdout_sha256": "e47a9449672873474250c18dd884e4130f273e29ff46cb27d7b5ccdd5caa74ab",
+          "producer_exit": 0,
+          "roles": {
+            "theorems": 36786,
+            "definitions": 6556,
+            "inductives": 322,
+            "opaque": 0
+          },
+          "comparison_stdout_sha256": "cfbb3d46e190b2bea8b9dc3a39c8cd701ad3ed9d1043d2dcf3463cef532ebde7",
+          "comparison_exit": 0,
+          "selection_counts": [
+            [
+              6,
+              171
+            ],
+            [
+              7,
+              625
+            ],
+            [
+              14,
+              44
+            ],
+            [
+              15,
+              37
+            ]
+          ]
+        },
+        {
+          "name": "Sol013",
+          "predecessor": "Sol012",
+          "first_row": 360000001,
+          "last_row": 390000000,
+          "declaration_groups": 42578,
+          "singles": 42270,
+          "inductive_groups": 308,
+          "types": 308,
+          "constructors": 314,
+          "recursors": 308,
+          "constants": 43200,
+          "statement_holes": 35750,
+          "statement_private_sha256": "111ad4ba4b9b74081ab91ca80bb688a328d866491aa1abfe7fe03f14491c0bc0",
+          "public_sha256": "1eb7a04df6e08ec15ff77da66334680299e5f36ebc36cb43edf20b82c0dadc89",
+          "server_sha256": "47f96d5399bbe5d2cd2a5fc2acdea7707c65a3709727ba2b5c24aeba88adf881",
+          "producer_private_sha256": "7244152be5c5f0e2024970207df9e3d8d9dc78f137de1dd9a26b1c682d39bf2d",
+          "producer_dependencies": 13,
+          "statement_inputs_sha256": "ea492c02c2583b541eaf2c98bd4216a9289483f7a8e2fd4ef812f4ad11ef3e8f",
+          "producer_inputs_sha256": "76a408389e933f887caa0531c8e7ffd4c87f637b5c84419d4b205a007c2d3554",
+          "producer_stdout_sha256": "361f21d3a9037dbce2da0b5b0c17962eff17a060eb58cb3cfd8bc6d705ead166",
+          "producer_exit": 0,
+          "roles": {
+            "theorems": 35750,
+            "definitions": 6520,
+            "inductives": 308,
+            "opaque": 0
+          },
+          "comparison_stdout_sha256": "8ed220cc1ed9947f921b72a2d1ef1909dba76567b39782bc32720eac2f2877c5",
+          "comparison_exit": 0,
+          "selection_counts": [
+            [
+              6,
+              46
+            ],
+            [
+              7,
+              271
+            ],
+            [
+              31,
+              1
+            ]
+          ]
+        },
+        {
+          "name": "Sol014",
+          "predecessor": "Sol013",
+          "first_row": 390000001,
+          "last_row": 420000000,
+          "declaration_groups": 39841,
+          "singles": 39531,
+          "inductive_groups": 310,
+          "types": 310,
+          "constructors": 312,
+          "recursors": 310,
+          "constants": 40463,
+          "statement_holes": 33587,
+          "statement_private_sha256": "a29bec1458c215615e259f9e47d07881e2e5faea22a669d3002cec0668252ee6",
+          "public_sha256": "c82bb31057f0474e2d1ae23e65b3fdc5dc466a3e20c7bf74d564d10b5709c339",
+          "server_sha256": "7c87ba80e8297cbd564f130053ba9531346917825811dfe3151b93eb51bd22be",
+          "producer_private_sha256": "a31f05cc737b2b91ef51a90dcdfcb80284dd950901a4bd36dc1448e126188c88",
+          "producer_dependencies": 14,
+          "statement_inputs_sha256": "f5532d213a96afffb5bcc6d1417c6257efa17b074ebfdc760d3cd0f5c9a6f573",
+          "producer_inputs_sha256": "a99b01f2759829bba47068870c82eea3c833760125af6286bc77166dbb843d20",
+          "producer_stdout_sha256": "2e68dfb9e0adce949075aca10ebb690a8f4f0bb31d11feec9034ad3af64501ee",
+          "producer_exit": 0,
+          "roles": {
+            "theorems": 33587,
+            "definitions": 5944,
+            "inductives": 310,
+            "opaque": 0
+          },
+          "comparison_stdout_sha256": "bb05b42cffc896d80097551027f81d528b7bb9ee826bce4893828605a44af9f3",
+          "comparison_exit": 0,
+          "selection_counts": [
+            [
+              6,
+              39
+            ],
+            [
+              7,
+              203
+            ],
+            [
+              14,
+              1
+            ]
+          ]
+        },
+        {
+          "name": "Sol015",
+          "predecessor": "Sol014",
+          "first_row": 420000001,
+          "last_row": 450000000,
+          "declaration_groups": 41572,
+          "singles": 41283,
+          "inductive_groups": 289,
+          "types": 289,
+          "constructors": 295,
+          "recursors": 289,
+          "constants": 42156,
+          "statement_holes": 33910,
+          "statement_private_sha256": "cc2a337276b540cf7e777834171c86aceb13da61825c7c9a4cadcb0595fcc4d4",
+          "public_sha256": "5c12d0ca8280d41c1e3b574b152d78a23f7cc939d89705204f192606c12d2c2b",
+          "server_sha256": "a1f6765013e8141b09ef33ef38401b8b14d46d89b8ebbaffbf5a2248338b75d7",
+          "producer_private_sha256": "d6c165a5da1c186df5af92a361814c00858711685a49e67b1a6721f717d832e1",
+          "producer_dependencies": 15,
+          "statement_inputs_sha256": "2b08d2d7bcc44f6f692b2b2ce4266dd5832f43e42bac56dba2bf6a2bd30a803a",
+          "producer_inputs_sha256": "34fe7bbdfc667036d838b211d648aca6e3bf3f350ec076076aff428ef06940e5",
+          "producer_stdout_sha256": "6c6e0c062b65bc74e10abf5afdafe83f6454135383cf6de2c2b7ab97980605d7",
+          "producer_exit": 0,
+          "roles": {
+            "theorems": 33910,
+            "definitions": 7373,
+            "inductives": 289,
+            "opaque": 0
+          },
+          "comparison_stdout_sha256": "34eed4c30975994d660f8b11141c8806a7bddd736f3e87fe307a351039534bf7",
+          "comparison_exit": 0,
+          "selection_counts": [
+            [
+              6,
+              19
+            ],
+            [
+              7,
+              172
+            ]
+          ]
+        },
+        {
+          "name": "Sol016",
+          "predecessor": "Sol015",
+          "first_row": 450000001,
+          "last_row": 480000000,
+          "declaration_groups": 43379,
+          "singles": 43115,
+          "inductive_groups": 264,
+          "types": 264,
+          "constructors": 265,
+          "recursors": 264,
+          "constants": 43908,
+          "statement_holes": 36298,
+          "statement_private_sha256": "e50df6bea4fce60c60ed424f4999200d63aa117de83f717995dad8f9d6414860",
+          "public_sha256": "73df33df4bafcd160a4558db0c6b98ed40973318ab66f4ae1d6501155bc26339",
+          "server_sha256": "ac204598f25cdc4cf3afaf22ee86a244daeff1376d771615ec87163e70df58ad",
+          "producer_private_sha256": "fc8a8afb168f869878d81f4897d2dd76e69173a7d71f0a398f01331d8ce22718",
+          "producer_dependencies": 16,
+          "statement_inputs_sha256": "1afea891f133a2d3c07b470512fb2433b1a4630af53c3229c1d79baf5943b273",
+          "producer_inputs_sha256": "b51d21978fed9b75176868b4f417e4f39b2a98487db69228167e4023bec7f715",
+          "producer_stdout_sha256": "a124c4a07a19ed9c73a4eefc11c1efd53fb2cb51ea8d9f559c5ba013235c6bc6",
+          "producer_exit": 0,
+          "roles": {
+            "theorems": 36298,
+            "definitions": 6817,
+            "inductives": 264,
+            "opaque": 0
+          },
+          "comparison_stdout_sha256": "c80c1ddf0bb76a294db016f06e08b29eac5a43fb7c7a3fe5578be1a4fd4e2b89",
+          "comparison_exit": 0,
+          "selection_counts": [
+            [
+              6,
+              33
+            ],
+            [
+              7,
+              215
+            ],
+            [
+              14,
+              9
+            ],
+            [
+              15,
+              17
+            ]
+          ]
+        },
+        {
+          "name": "Sol017",
+          "predecessor": "Sol016",
+          "first_row": 480000001,
+          "last_row": 510000000,
+          "declaration_groups": 36123,
+          "singles": 36012,
+          "inductive_groups": 111,
+          "types": 111,
+          "constructors": 120,
+          "recursors": 111,
+          "constants": 36354,
+          "statement_holes": 30212,
+          "statement_private_sha256": "a5e0068b03442ffc3c8dc4c8ed799cd89c3a709b8deffa2fc099a48acf1d634d",
+          "public_sha256": "b465f6b9008e58c4a9ed1b4bf2f7f19a1465d8ef4a1bef0abc13fe6ec83837aa",
+          "server_sha256": "a30deedb69050ccecd27edfd1d140433edf9bb740b72db476a6e464a52191957",
+          "producer_private_sha256": "5cdaee7633a72c358271341debc2b49d5d254c694f4d5a9964ccca667923d3cc",
+          "producer_dependencies": 17,
+          "statement_inputs_sha256": "554bd52c815305eada82c9d74a8ae7f9f26e54a12f5bddfbdcb49118b93340e2",
+          "producer_inputs_sha256": "e3e2cdca09ee341845747196c3cf03095f7738fbb73af7cefdefda55c0eda86a",
+          "producer_stdout_sha256": "90e1aa16f661e50385dcf38b0319fb891a1d314cce52d83f938d81f2c5699cfa",
+          "producer_exit": 0,
+          "roles": {
+            "theorems": 30212,
+            "definitions": 5800,
+            "inductives": 111,
+            "opaque": 0
+          },
+          "comparison_stdout_sha256": "e80f7b1bb04262991ddbe934c897ab7011fe560b4d38de7bc8d8f8ea42e7a5de",
+          "comparison_exit": 0,
+          "selection_counts": [
+            [
+              6,
+              19
+            ],
+            [
+              7,
+              162
+            ]
+          ]
+        },
+        {
+          "name": "Sol018",
+          "predecessor": "Sol017",
+          "first_row": 510000001,
+          "last_row": 540000000,
+          "declaration_groups": 46087,
+          "singles": 45414,
+          "inductive_groups": 673,
+          "types": 673,
+          "constructors": 695,
+          "recursors": 673,
+          "constants": 47455,
+          "statement_holes": 37724,
+          "statement_private_sha256": "785fea113d165a5906616faa5739bffad592bda3c7d68d1d57402898efb41285",
+          "public_sha256": "db402ce814548f232611283b015ebb784439278f893b97fad448bf91decf9ba0",
+          "server_sha256": "9d6f11c68b44407c155ee54ab2dc131bbbda31972205ff9c13916483c6745b4a",
+          "producer_private_sha256": "19195146103d794b8dc827eab6085bd142976847c69c2fa5202376e1d17da3ab",
+          "producer_dependencies": 18,
+          "statement_inputs_sha256": "79bb54cce5bc26b6928db2314cc197805c0ba3811a129da1ddb7965b5c939521",
+          "producer_inputs_sha256": "db308e9c42b6a03b9f8132bca5e7b8bf32b0e6ddfc99f1b3b23a53511e58fecf",
+          "producer_stdout_sha256": "0ff134f2a5b31bac365e90c9b36450463d5e4c817c5a344d9ec2816c1b738864",
+          "producer_exit": 0,
+          "roles": {
+            "theorems": 37724,
+            "definitions": 7680,
+            "inductives": 673,
+            "opaque": 10
+          },
+          "comparison_stdout_sha256": "43bc9e196034bba77835ac2afe93a6751f3c7678d8dfe9bf8c1a521a2744c981",
+          "comparison_exit": 0,
+          "selection_counts": [
+            [
+              6,
+              247
+            ],
+            [
+              7,
+              1146
+            ],
+            [
+              14,
+              41
+            ],
+            [
+              15,
+              19
+            ]
+          ]
+        },
+        {
+          "name": "Sol019",
+          "predecessor": "Sol018",
+          "first_row": 540000001,
+          "last_row": 570000000,
+          "declaration_groups": 36979,
+          "singles": 36357,
+          "inductive_groups": 622,
+          "types": 622,
+          "constructors": 666,
+          "recursors": 622,
+          "constants": 38267,
+          "statement_holes": 30117,
+          "statement_private_sha256": "7a4fe93bb9795c46501e91dd4aa0de40d43930f5750aa990163a3488b1827694",
+          "public_sha256": "75165d2590a0505d02aa5630aa23875cc158ac5fcb67b5b22dc320ad446e82b1",
+          "server_sha256": "e7e96608d39d80519168ad0010c1ce53557c34794bb43581f088e4904694dede",
+          "producer_private_sha256": "426de18f6d4ea81e2b73ccf02e543672fdc5e2c74a9461dfcc007b115e4898c5",
+          "producer_dependencies": 19,
+          "statement_inputs_sha256": "4fb74b3b29c1e314211c1910acfed42fcd65e1a3683f793dfd78f2b87f117e6e",
+          "producer_inputs_sha256": "30ea35ea66e9e4d3b6c60e16d2982c4b55638b282a262dbba2db63cbb67d4eaa",
+          "producer_stdout_sha256": "bdef9bbc3e7ba8f87adb52c5ae2b4c7b9627406b9f628fedec9ed6e3a3edc6f4",
+          "producer_exit": 0,
+          "roles": {
+            "theorems": 30117,
+            "definitions": 6237,
+            "inductives": 622,
+            "opaque": 3
+          },
+          "comparison_stdout_sha256": "9f2de31111a5fa566ed016301320cdf77493c441f57abb7b415df2ba3ded4a85",
+          "comparison_exit": 0,
+          "selection_counts": [
+            [
+              6,
+              62
+            ],
+            [
+              7,
+              406
+            ],
+            [
+              14,
+              1
+            ],
+            [
+              15,
+              1
+            ]
+          ]
+        },
+        {
+          "name": "Sol020",
+          "predecessor": "Sol019",
+          "first_row": 570000001,
+          "last_row": 600000000,
+          "declaration_groups": 34644,
+          "singles": 34041,
+          "inductive_groups": 603,
+          "types": 603,
+          "constructors": 636,
+          "recursors": 603,
+          "constants": 35883,
+          "statement_holes": 28488,
+          "statement_private_sha256": "bc2acafa268e6fec9c60600e4ce2b96cb5d344595f3c7979f1b4d659e9b8106c",
+          "public_sha256": "f2010abb7b494af3e621b8d065667d400071693c5053978602122fe24ca93d57",
+          "server_sha256": "173f18a23f38361701eab5d445ff2b206ef391b31d7aa83c985f37bdb5e2f8c0",
+          "producer_private_sha256": "77fd00ea94ec7bf2c65375ceebff6158b0b83317bac9ebd50f4824dc7435f9a5",
+          "producer_dependencies": 20,
+          "statement_inputs_sha256": "0011ac31a8cd383e9a0ecd16c7e530038fe5d9f6d62f48cf5561bb18db9d7e28",
+          "producer_inputs_sha256": "992b28d3627a9294136337ceb22e3a2f4993fcaf32e053d297766d7e5fa3f118",
+          "producer_stdout_sha256": "8d33cf19d5646d64af603d1275e73a5de08df54a3def40b67afbcbbdae795766",
+          "producer_exit": 0,
+          "roles": {
+            "theorems": 28488,
+            "definitions": 5552,
+            "inductives": 603,
+            "opaque": 1
+          },
+          "comparison_stdout_sha256": "3de9a29048dad834de334c5eebf801f441c41fa13d71c0b0c8e9577ac639b7aa",
+          "comparison_exit": 0,
+          "selection_counts": [
+            [
+              6,
+              16
+            ],
+            [
+              7,
+              159
+            ]
+          ]
+        },
+        {
+          "name": "Sol021",
+          "predecessor": "Sol020",
+          "first_row": 600000001,
+          "last_row": 630000000,
+          "declaration_groups": 38264,
+          "singles": 37690,
+          "inductive_groups": 574,
+          "types": 574,
+          "constructors": 611,
+          "recursors": 574,
+          "constants": 39449,
+          "statement_holes": 31691,
+          "statement_private_sha256": "9abb7bcbf6548925e29b5f37a873487116fb08ed5da1eb4e066898b2f7d5e1f3",
+          "public_sha256": "77ce34598d95badb04d68597f7ca76b6787a1b03aefab583eae9c70a57b65edc",
+          "server_sha256": "7cd4984a962bd22f241f183fb82a882cfa92e42d8085ba4e48f3880c36653418",
+          "producer_private_sha256": "ef2c80481452daee0f3c923c8aedceab474f28fe5e9c31cabac120afcdc8092b",
+          "producer_dependencies": 21,
+          "statement_inputs_sha256": "c38d3b95fca82ac6cb0b324222959f7d2bad6374368c3d86063716445b87f343",
+          "producer_inputs_sha256": "a99d19c3a421dbb6c93356f044fa980da1e03c86b605c8c8caaec30a3212f0ee",
+          "producer_stdout_sha256": "9d6ed38537cf6532c0783ddf056373ef25523f736346608589e5fc5b3102d58d",
+          "producer_exit": 0,
+          "roles": {
+            "theorems": 31691,
+            "definitions": 5999,
+            "inductives": 574,
+            "opaque": 0
+          },
+          "comparison_stdout_sha256": "3381cf879c31657baf2a092b10798b8b1cafb82b25a466c0d390e6090742a018",
+          "comparison_exit": 0,
+          "selection_counts": [
+            [
+              6,
+              36
+            ],
+            [
+              7,
+              217
+            ],
+            [
+              14,
+              1
+            ]
+          ]
+        },
+        {
+          "name": "Sol022",
+          "predecessor": "Sol021",
+          "first_row": 630000001,
+          "last_row": 660000000,
+          "declaration_groups": 27418,
+          "singles": 26967,
+          "inductive_groups": 451,
+          "types": 451,
+          "constructors": 473,
+          "recursors": 451,
+          "constants": 28342,
+          "statement_holes": 23019,
+          "statement_private_sha256": "28543f2fda95e3ad739620e5a13a3cccbf55f18ec99f793529d9cd36136a26a2",
+          "public_sha256": "9fa8f5d9898754e9a0b6c78614ef8c1571bcf3990ff7b419257255d7d8386884",
+          "server_sha256": "f9163c40937b9ad10df9e37afc959980d8a2ffe81b190728d35c359dcf691b02",
+          "producer_private_sha256": "55f215593904f7d88762e44b8be20adc3f7099646f55def84fc60873e8139184",
+          "producer_dependencies": 22,
+          "statement_inputs_sha256": "6fcfc936b3b06063af929167ec4c95a4efe387095a0689332918c9021a0c4396",
+          "producer_inputs_sha256": "f4dc4ebd7d88b84491e98511ab498c632210d9b8c15e0fe8bb9b0153c6b231c4",
+          "producer_stdout_sha256": "f62c646fde35ed29b67f33cbcf75efcd784d26cadc3bed6f160f29f5555ccbe6",
+          "producer_exit": 0,
+          "roles": {
+            "theorems": 23019,
+            "definitions": 3948,
+            "inductives": 451,
+            "opaque": 0
+          },
+          "comparison_stdout_sha256": "125b9d438af83fa11c9d8b854e486f6926f415f86ccaaab16f2ea0b4eab3498a",
+          "comparison_exit": 0,
+          "selection_counts": [
+            [
+              6,
+              19
+            ],
+            [
+              7,
+              147
+            ]
+          ]
+        },
+        {
+          "name": "Sol023",
+          "predecessor": "Sol022",
+          "first_row": 660000001,
+          "last_row": 690000000,
+          "declaration_groups": 32764,
+          "singles": 32322,
+          "inductive_groups": 442,
+          "types": 442,
+          "constructors": 458,
+          "recursors": 442,
+          "constants": 33664,
+          "statement_holes": 27207,
+          "statement_private_sha256": "3db907d04710dc925bbfba387f3839a35b36ac72606920121f2c99242b7deea6",
+          "public_sha256": "68705971b951f5639de0b4a438e4830e2d7d7ff46ee5fe19bec00d02f80672b4",
+          "server_sha256": "b417232a0285b8029aea8636a7f999ca54b7fc2d11f983f1996e21054c682bb8",
+          "producer_private_sha256": "e10cd9df3f3048fa57ab7a9b9ea9db29eda47109c034b920f02b2c17cc583621",
+          "producer_dependencies": 23,
+          "statement_inputs_sha256": "5dd8b36080bee9155268d7996a9ca037adfb9debad755c6cf871c294372eec78",
+          "producer_inputs_sha256": "c7e0335239186780e4f1df6261f0d45fad07ca161c9501a0aae0827904244faa",
+          "producer_stdout_sha256": "f0bfa50da790f30b13cb19951947f2d566d6ea4fb28a7e83e4bf97f0a94aa48c",
+          "producer_exit": 0,
+          "roles": {
+            "theorems": 27207,
+            "definitions": 5115,
+            "inductives": 442,
+            "opaque": 0
+          },
+          "comparison_stdout_sha256": "f1f9a5ec2fce7b98975138fed1cc4eac2ed25d2267fb1c69d64827187f53c1ca",
+          "comparison_exit": 0,
+          "selection_counts": [
+            [
+              6,
+              14
+            ],
+            [
+              7,
+              103
+            ]
+          ]
+        },
+        {
+          "name": "Sol024",
+          "predecessor": "Sol023",
+          "first_row": 690000001,
+          "last_row": 720000000,
+          "declaration_groups": 29361,
+          "singles": 28846,
+          "inductive_groups": 515,
+          "types": 515,
+          "constructors": 532,
+          "recursors": 515,
+          "constants": 30408,
+          "statement_holes": 24119,
+          "statement_private_sha256": "67338ca97139470f2a8ad4da14dbc394357892c6e8b26a8b7d0157ebda0dc65b",
+          "public_sha256": "c63f1a48d7ed53c0d6a72296b5335f3ab314123769d3d3ec98fd052a602ba19c",
+          "server_sha256": "ef1539f7bc45b908bf09f581aa1abb8bef2d39563500d14627a61077d78e50f2",
+          "producer_private_sha256": "44e169788053ba43eddcd7a045a68e1b1e3fe4f7bd4ff08c0ef0aece149d809e",
+          "producer_dependencies": 24,
+          "statement_inputs_sha256": "a8b8503f877069f0289ea95fbcfa9892fb683876611814722228d33e597079a3",
+          "producer_inputs_sha256": "211ad58997f51ec210b90e60abf57b166e260e6377ca81507ad759adb7a327ee",
+          "producer_stdout_sha256": "5159d47740e4588f34ea3da0726e6e4675d0c765f55d6424122e2f1f929b47a9",
+          "producer_exit": 0,
+          "roles": {
+            "theorems": 24119,
+            "definitions": 4727,
+            "inductives": 515,
+            "opaque": 0
+          },
+          "comparison_stdout_sha256": "0f02479c1cb0f815508b0cd1af6dfab6a632cf788c8db31955c65d24a35a32c5",
+          "comparison_exit": 0,
+          "selection_counts": [
+            [
+              6,
+              37
+            ],
+            [
+              7,
+              168
+            ],
+            [
+              14,
+              1
+            ],
+            [
+              15,
+              5
+            ]
+          ]
+        },
+        {
+          "name": "Sol025",
+          "predecessor": "Sol024",
+          "first_row": 720000001,
+          "last_row": 750000000,
+          "declaration_groups": 37893,
+          "singles": 37084,
+          "inductive_groups": 809,
+          "types": 809,
+          "constructors": 850,
+          "recursors": 809,
+          "constants": 39552,
+          "statement_holes": 31004,
+          "statement_private_sha256": "9989cadcb5e427faa210d0725f09816e5ddcf41335b8fbef24e0814371ff026e",
+          "public_sha256": "98a67b2d20bbe22231681b184225d9aaf6dd132f2307dbabd7ac246d5c8a4048",
+          "server_sha256": "90479edb91ec36356ebdcb1057cd1fb4b0e16a4e67b87f763fcf8cb47db75796",
+          "producer_private_sha256": "32eac7e9eb5e419f2945d67dfa84eb2125217b4556efd91afb96ccdb7f9fa78b",
+          "producer_dependencies": 25,
+          "statement_inputs_sha256": "6a5fd5ee6680ca614706f8d2ccd8f270230e787d20629c0e9aa54fedf1604826",
+          "producer_inputs_sha256": "3ee9d1ad2ce6228b501f84f01d239c9926360638f8b0a2fe73b9e6dee89be790",
+          "producer_stdout_sha256": "e40c5f57ab60eae9be0e70199ab7cef9bf49269d67fcb52dd24d2f19c243828f",
+          "producer_exit": 0,
+          "roles": {
+            "theorems": 31004,
+            "definitions": 6077,
+            "inductives": 809,
+            "opaque": 3
+          },
+          "comparison_stdout_sha256": "9c4a4737c9ec6655914bb5312aee48401159aea42d90fec86d1745bd2928b9f8",
+          "comparison_exit": 0,
+          "selection_counts": [
+            [
+              6,
+              126
+            ],
+            [
+              7,
+              466
+            ]
+          ]
+        },
+        {
+          "name": "Sol026",
+          "predecessor": "Sol025",
+          "first_row": 750000001,
+          "last_row": 780000000,
+          "declaration_groups": 49806,
+          "singles": 49301,
+          "inductive_groups": 505,
+          "types": 505,
+          "constructors": 514,
+          "recursors": 505,
+          "constants": 50825,
+          "statement_holes": 41870,
+          "statement_private_sha256": "074441a58de084a667df3268be1e937d85f8cc7ce21f9bb6596584b9013f9f6c",
+          "public_sha256": "5f10ab7f20ddad54a1ee72961c6b3292b92122fa42692e21a8012f98b66bf2cd",
+          "server_sha256": "287edd1b5cfb45e29aa53239f9385961163db2ab29306d6a4fc066347f2e4c98",
+          "producer_private_sha256": "d6c917db9d19f54e4e0bdb460ab16dc473b19460f51a7218c6110f2beb72eca6",
+          "producer_dependencies": 26,
+          "statement_inputs_sha256": "5e14f47829305c56863804cb37c6a8da062522a1712df19d241c64b498b2f30b",
+          "producer_inputs_sha256": "985fc8bc2e92b412929c806209908414ae0f444aa34816839f59d2a18b309059",
+          "producer_stdout_sha256": "ad57f37f1b5457f5b67287708852099e750977c38c048704d1bcabd8d1696994",
+          "producer_exit": 0,
+          "roles": {
+            "theorems": 41870,
+            "definitions": 7429,
+            "inductives": 505,
+            "opaque": 2
+          },
+          "comparison_stdout_sha256": "1c28762f34699bb511b21903820f14e1c2642c715afeb4587fe8e2de2ecce049",
+          "comparison_exit": 0,
+          "selection_counts": [
+            [
+              6,
+              1619
+            ],
+            [
+              7,
+              3522
+            ],
+            [
+              14,
+              437
+            ],
+            [
+              15,
+              22
+            ],
+            [
+              31,
+              236
+            ],
+            [
+              56,
+              13
+            ],
+            [
+              63,
+              95
+            ]
+          ]
+        },
+        {
+          "name": "Sol027",
+          "predecessor": "Sol026",
+          "first_row": 780000001,
+          "last_row": 810000000,
+          "declaration_groups": 54699,
+          "singles": 53978,
+          "inductive_groups": 721,
+          "types": 721,
+          "constructors": 793,
+          "recursors": 721,
+          "constants": 56213,
+          "statement_holes": 44514,
+          "statement_private_sha256": "d9b4420a4ae02605ee473da9644e860847164446f11d2387eeba9024632f83d9",
+          "public_sha256": "4a990e6dae89ee464e0ca43ca8454b27e821b2c02b37d5873dfa29360e66557d",
+          "server_sha256": "fbe8b6c2363160579ceb359407099e9b6fa8aab13ceea27bb410869b202ff36d",
+          "producer_private_sha256": "343830a1b287fb50018a2aa406cc05ef8111ed194a204834eb78ea601a45b2bc",
+          "producer_dependencies": 27,
+          "statement_inputs_sha256": "1e3bf14522fcefe2b939e8c3f0f0efbae4b1e618142529888de93b35235634ee",
+          "producer_inputs_sha256": "15397f4007afc222e248115dcf8e126e5a5ba85c30c241d8440ed53fdb28ccdd",
+          "producer_stdout_sha256": "5df6ec1bd5fba5ba2609169ae654297759b48cb2896b5e25d8ea92c386bc0c31",
+          "producer_exit": 0,
+          "roles": {
+            "theorems": 44514,
+            "definitions": 9457,
+            "inductives": 721,
+            "opaque": 7
+          },
+          "comparison_stdout_sha256": "d7bc3ca63122208dc4be65c2f82cd279f773f7bf76acb3b1d745acd4c692ec40",
+          "comparison_exit": 0,
+          "selection_counts": [
+            [
+              6,
+              3254
+            ],
+            [
+              7,
+              10070
+            ],
+            [
+              14,
+              62
+            ],
+            [
+              15,
+              2
+            ],
+            [
+              31,
+              69
+            ],
+            [
+              56,
+              1
+            ],
+            [
+              63,
+              50
+            ]
+          ]
+        },
+        {
+          "name": "Sol028",
+          "predecessor": "Sol027",
+          "first_row": 810000001,
+          "last_row": 840000000,
+          "declaration_groups": 49133,
+          "singles": 48166,
+          "inductive_groups": 967,
+          "types": 967,
+          "constructors": 1038,
+          "recursors": 967,
+          "constants": 51138,
+          "statement_holes": 39929,
+          "statement_private_sha256": "1af8a71efcc26639e278e1f94e26fba80964317f0d31d0d01655ff7571463bc0",
+          "public_sha256": "9bcf905cc4142695ef4935ce7da03c196b4cc74203d29847cacf889a5c4dcf25",
+          "server_sha256": "680d52aa79cba7bbcdaa233723703008bffc50810104982ca4a25728a0597b32",
+          "producer_private_sha256": "dd2c3e24d924a7d1bc610acfbc6de9e7936ea5f62cdbc2e4fb76c14b78f9802b",
+          "producer_dependencies": 28,
+          "statement_inputs_sha256": "e8b75786ad3be733764424ac42d802169733ca6e767c6b188b8d6c09712c7894",
+          "producer_inputs_sha256": "aeb91773250c92200811adc6d68eba2612f6a16fe8364e10fb0a9a010a0cc9bb",
+          "producer_stdout_sha256": "847625c8a6428aac2c9e3399fe69da23486c5d355a3df8320dc389c9847b3d4e",
+          "producer_exit": 0,
+          "roles": {
+            "theorems": 39929,
+            "definitions": 8217,
+            "inductives": 967,
+            "opaque": 20
+          },
+          "comparison_stdout_sha256": "1bab13933205f962993f110ba0502af35e903950de0187dca142fce9eac9cb2e",
+          "comparison_exit": 0,
+          "selection_counts": [
+            [
+              6,
+              3259
+            ],
+            [
+              7,
+              12320
+            ],
+            [
+              14,
+              351
+            ],
+            [
+              15,
+              14
+            ],
+            [
+              31,
+              132
+            ],
+            [
+              56,
+              19
+            ],
+            [
+              63,
+              63
+            ]
+          ]
+        },
+        {
+          "name": "Sol029",
+          "predecessor": "Sol028",
+          "first_row": 840000001,
+          "last_row": 850000000,
+          "declaration_groups": 13100,
+          "singles": 12813,
+          "inductive_groups": 287,
+          "types": 287,
+          "constructors": 304,
+          "recursors": 287,
+          "constants": 13691,
+          "statement_holes": 10530,
+          "statement_private_sha256": "e19b559548b355a1f0e495af370e904a1a56ffcf079edae8a89072746e0d48d2",
+          "public_sha256": "93a59757a9bc1ecd9ddaa83259a18d4f56128a98821ac9195bafcffea6c1e7b2",
+          "server_sha256": "e6cf3a57c608d0a460bb72635becac269c60b8e5ad3666f726a10288fa331216",
+          "producer_private_sha256": "366211ccb83aa0bb92a13888d2e25dc472077de47fca6a96069e93a5e9dd443e",
+          "producer_dependencies": 29,
+          "statement_inputs_sha256": "a21b42254a06ff4b8f4462e882d0dbfb88c738739991faea40f4ed48242de554",
+          "producer_inputs_sha256": "f2bd14b416bc170fb094c24fcdd35c936cd9dae746e366421fb9b2454b1bf873",
+          "producer_stdout_sha256": "140c1f1024620f013da308c0b9d2fc0b5080fcf7e6bd73860bcf0edc0b3b16c0",
+          "producer_exit": 0,
+          "roles": {
+            "theorems": 10530,
+            "definitions": 2283,
+            "inductives": 287,
+            "opaque": 0
+          },
+          "comparison_stdout_sha256": "4189b6d0b4c3dda3640bb7a95ddab3d95002954f4c741cb99cdf9143706d2f1c",
+          "comparison_exit": 0,
+          "selection_counts": [
+            [
+              6,
+              1145
+            ],
+            [
+              7,
+              3570
+            ],
+            [
+              14,
+              26
+            ],
+            [
+              31,
+              2
+            ],
+            [
+              56,
+              1
+            ],
+            [
+              63,
+              1
+            ]
+          ]
+        },
+        {
+          "name": "Sol030",
+          "predecessor": "Frontier",
+          "first_row": 33236933,
+          "last_row": 63236932,
+          "declaration_groups": 40151,
+          "singles": 39308,
+          "inductive_groups": 843,
+          "types": 843,
+          "constructors": 879,
+          "recursors": 843,
+          "constants": 41873,
+          "statement_holes": 31417,
+          "statement_private_sha256": "319893df8b72a0c1af9d4144d3881d9da5fc6f227bcdcade3801c8398ec390fa",
+          "public_sha256": "a656d4b4a8ca953b525a5c0c0795cef5d55f99c7a469234e7c2ef9ca3bb7141e",
+          "server_sha256": "c2e1e9f08c8b0c98ea496f6f967181fa0a541f5cf2612ad72ae60472d582f057",
+          "producer_private_sha256": "9180c835bdfa828d63b4395941da196a3de659d3d82e16c85fbc25c054e7c725",
+          "alternate_input_sha256": "c1eae83dd2de6dab9982c86922f95b49dcc29de6b1da06eb37683af93b4a23d1",
+          "producer_dependencies": 2,
+          "statement_inputs_sha256": "e7b7b85a0acfe0a8b012294ac45d561d8269d3ab3565f3d4e992e7cf9aee9553",
+          "producer_stdout_sha256": "b81d8a3873d788d7abc49ecd40e5d7ef67ac71b200c0222c51fe24c593f21c3b",
+          "producer_exit": 0,
+          "roles": {
+            "theorems": 31417,
+            "definitions": 7889,
+            "inductives": 843,
+            "opaque": 2
+          },
+          "comparison_stdout_sha256": "acf5b2ecb90410a2e7555793693e35d72529c1867a89710e200e8be1715a6eba",
+          "comparison_exit": 0,
+          "selection_counts": [
+            [
+              8,
+              1
+            ]
+          ]
+        },
+        {
+          "name": "Sol031",
+          "predecessor": "Sol030",
+          "first_row": 63236933,
+          "last_row": 93236932,
+          "declaration_groups": 44112,
+          "singles": 43130,
+          "inductive_groups": 982,
+          "types": 982,
+          "constructors": 1035,
+          "recursors": 982,
+          "constants": 46129,
+          "statement_holes": 34746,
+          "statement_private_sha256": "75073bfe4ebdf3df5872297e8160f1bc84d7702ff715da24bfe53616f661c023",
+          "public_sha256": "cf46eb74c03a6833d6ea80680b1cb22763828bf72c270302807c4df163614699",
+          "server_sha256": "b7e59d22ffd4ae5526dd1d29e0127d2b92751ff2ea1099d4f94c32c5f350ebe2",
+          "producer_private_sha256": "2320d336d955728cde23011e15342b1bee4a02cc1cd411ad3d3acae562794c0a",
+          "producer_dependencies": 3,
+          "statement_inputs_sha256": "7328b7d2b8af5d884589c58153394a3c13c857f75d8be89c2a1ab64ea28fda6a",
+          "producer_stdout_sha256": "815e2db92da2de2885009ec9c9edfc841b65f50c8235b915303dbb36fff759a2",
+          "producer_exit": 0,
+          "roles": {
+            "theorems": 34746,
+            "definitions": 8379,
+            "inductives": 982,
+            "opaque": 5
+          },
+          "comparison_stdout_sha256": "b577a588d5311f85c3452c9b23269efb2c58ecff80df1789687f1a2cac605500",
+          "comparison_exit": 0,
+          "selection_counts": [
+            [
+              8,
+              77
+            ],
+            [
+              24,
+              23
+            ],
+            [
+              56,
+              1
+            ]
+          ]
+        },
+        {
+          "name": "Sol032",
+          "predecessor": "Sol031",
+          "first_row": 93236933,
+          "last_row": 123236932,
+          "declaration_groups": 49256,
+          "singles": 48182,
+          "inductive_groups": 1074,
+          "types": 1074,
+          "constructors": 1130,
+          "recursors": 1074,
+          "constants": 51460,
+          "statement_holes": 40432,
+          "statement_private_sha256": "9fc95e8f39508a92e81c785febd1e27e30ca8920b46281c1101836daad01fc81",
+          "public_sha256": "b4312a23f8f86206a4b4d1a3cf6831db2732651e21ad54860fcdfd910c15a1d3",
+          "server_sha256": "152e455a73612626dd3aa5cd9a4b59739f6414ef8be7a78fd82ab49499c9bc41",
+          "producer_private_sha256": "435c3962fb161c2e21fed35b7ba0fec3959a0a1b50572e9d383ed7926a74ed58",
+          "producer_dependencies": 4,
+          "statement_inputs_sha256": "842b3d2142eebd19bd6469e4d3c2531f069b0c5cac7ba161c85547f69e411c97",
+          "producer_stdout_sha256": "74a152d59553be74d9dd9a4590ddac35b370aa64a4df378b13a05cdc4f834ae9",
+          "producer_exit": 0,
+          "roles": {
+            "theorems": 40432,
+            "definitions": 7747,
+            "inductives": 1074,
+            "opaque": 3
+          },
+          "comparison_stdout_sha256": "a9418c3197ef16c39968d07b890a5a27ba76caa7e7d735985336844c2d59f1b2",
+          "comparison_exit": 0,
+          "selection_counts": [
+            [
+              8,
+              52
+            ],
+            [
+              24,
+              20
+            ],
+            [
+              56,
+              10
+            ]
+          ]
+        },
+        {
+          "name": "Sol033",
+          "predecessor": "Sol032",
+          "first_row": 123236933,
+          "last_row": 153236932,
+          "declaration_groups": 47855,
+          "singles": 46846,
+          "inductive_groups": 1009,
+          "types": 1009,
+          "constructors": 1121,
+          "recursors": 1009,
+          "constants": 49985,
+          "statement_holes": 38045,
+          "statement_private_sha256": "bc0fa6e78402e446188a7c5fad4cdede9547e94d99865ef848592b8ddb38b514",
+          "public_sha256": "d86285606e83d8fad06745f3244dbb62de731277f15f2e2d6cdc8742c0e242fe",
+          "server_sha256": "e0357ad32dcdf4bf1955befcfd0a5dd24dba6873b05a6d72615852153ff90716",
+          "producer_private_sha256": "6c1369337efc9cde65ec80b2b93d26596b6841d8ee327bba3d537c877c6894b3",
+          "producer_dependencies": 5,
+          "statement_inputs_sha256": "b65fe0fee9c5c2034b5b0a9b73585001ef44e577377321cbc8f8048cb79a82eb",
+          "producer_stdout_sha256": "0f6801869cfc59a4d662d79cdbaef80f39343f6ed4a14ad0c2734d855c6d15d4",
+          "producer_exit": 0,
+          "roles": {
+            "theorems": 38045,
+            "definitions": 8800,
+            "inductives": 1009,
+            "opaque": 1
+          },
+          "comparison_stdout_sha256": "ec6c52ccbca829ad557510b3f9f7d74f601121f2e130f596602d4d9ac1c3abe2",
+          "comparison_exit": 0,
+          "selection_counts": []
+        },
+        {
+          "name": "Sol034",
+          "predecessor": "Sol033",
+          "first_row": 153236933,
+          "last_row": 183236932,
+          "declaration_groups": 29651,
+          "singles": 28884,
+          "inductive_groups": 767,
+          "types": 767,
+          "constructors": 833,
+          "recursors": 767,
+          "constants": 31251,
+          "statement_holes": 22600,
+          "statement_private_sha256": "af4721e73f77f3833f031ab9b11e6f90863cceea1220c72a51885904476642d0",
+          "public_sha256": "817cdbd34e7e61757196b9fb27109a851ee4b42478937d3d63066f8a2e11be3e",
+          "server_sha256": "ac670054d77e3aeed6632c1d0067e42a1c146ab5c8d034b97af61d87e69e45d7",
+          "producer_private_sha256": "77cae2e32652cd58a2bd885dbcbe62bcc18878f196a9aff060dfa113cce93f50",
+          "producer_dependencies": 6,
+          "statement_inputs_sha256": "8338abf1a80429b847aeb7b3fd31b16342fbc5b97fe2e18c70b8097393b908b9",
+          "producer_stdout_sha256": "a88413c3f9b89d948a4976ef9db133ba9a9e4b67b140f18242870f02feee8869",
+          "producer_exit": 0,
+          "roles": {
+            "theorems": 22600,
+            "definitions": 6281,
+            "inductives": 767,
+            "opaque": 3
+          },
+          "comparison_stdout_sha256": "ed1e36aceebefe0be495b174b5c5ebd13089f58c0f40c23056df4c7290dfa595",
+          "comparison_exit": 0,
+          "selection_counts": []
+        },
+        {
+          "name": "Sol035",
+          "predecessor": "Sol034",
+          "first_row": 183236933,
+          "last_row": 213236932,
+          "declaration_groups": 29950,
+          "singles": 29071,
+          "inductive_groups": 879,
+          "types": 879,
+          "constructors": 924,
+          "recursors": 879,
+          "constants": 31753,
+          "statement_holes": 22384,
+          "statement_private_sha256": "a1d3a0d937e0f9ab5275b35fb05c7ab292849d190e13f13f87d065ea9d82525b",
+          "public_sha256": "4e6ac9ac48827832e9da3f91b6abe0f5f1f322a8ce0074ae9a4069b287acd908",
+          "server_sha256": "476eefa6dfc07f4a63d0e413f8545e4294cf0f617117d88ecdeaca0d80c6941f",
+          "producer_private_sha256": "e918615ac72d64de5ec850a858d0a3a48812fa42fc08eb41cddd1eddb80b3d32",
+          "producer_dependencies": 7,
+          "statement_inputs_sha256": "9bfa31cd9839f568bc36c3c8589182069dfebc51a4701dbf2577c700fb48174f",
+          "producer_stdout_sha256": "7c01a6dd9d501abe2098f18b18166fd840bb3104f590772ad0f91863228bddf3",
+          "producer_exit": 0,
+          "roles": {
+            "theorems": 22384,
+            "definitions": 6659,
+            "inductives": 879,
+            "opaque": 28
+          },
+          "comparison_stdout_sha256": "aee5e43834ce9a6aebef0007c4a1e9fb367d05f797c57b223001875beeb2a218",
+          "comparison_exit": 0,
+          "selection_counts": []
+        },
+        {
+          "name": "Sol036",
+          "predecessor": "Sol035",
+          "first_row": 213236933,
+          "last_row": 243236932,
+          "declaration_groups": 24363,
+          "singles": 23689,
+          "inductive_groups": 674,
+          "types": 674,
+          "constructors": 715,
+          "recursors": 674,
+          "constants": 25752,
+          "statement_holes": 18005,
+          "statement_private_sha256": "3966966d51389df8f8642b5af64665982a1d6dd384569360cf829f2e96db86af",
+          "public_sha256": "fcd06323054ab3b2a430522e3ba338d18dfaa36b95f7718f4e32a93314f455ae",
+          "server_sha256": "e320eba8824c436b3a0206ba3fd229ed95fd90f7b88e5d460168cafaca82d06a",
+          "producer_private_sha256": "15563ed3f9655cd353549d508166e5ec765a090de867afa7e94a57ed531a071a",
+          "producer_dependencies": 8,
+          "statement_inputs_sha256": "b50d346befe8cdaef295c13b9084697c6914359f3104120e6ffb38378a38e327",
+          "producer_inputs_sha256": "6d33c2fe0192083cdd4921d027deadd567eeed476c31cb784dbbd716db201f15",
+          "producer_stdout_sha256": "94cee6220b298e0e8a2c2141c36cb8a8e9f4c005d8e84328f4a5e2b87c8fdf98",
+          "producer_exit": 0,
+          "roles": {
+            "theorems": 18005,
+            "definitions": 5672,
+            "inductives": 674,
+            "opaque": 12
+          },
+          "comparison_stdout_sha256": "d0e4292bb65758edd8f71a917a67d5d1925a4bf437165f616f49a3b043dec981",
+          "comparison_exit": 0,
+          "selection_counts": []
+        },
+        {
+          "name": "Sol037",
+          "predecessor": "Sol036",
+          "first_row": 243236933,
+          "last_row": 273236932,
+          "declaration_groups": 15499,
+          "singles": 15095,
+          "inductive_groups": 404,
+          "types": 404,
+          "constructors": 411,
+          "recursors": 404,
+          "constants": 16314,
+          "statement_holes": 11975,
+          "statement_private_sha256": "e5401ac0d1e3866b0739ffd880b6de73bed0d0637fc1b406fa5712a159c1f9a4",
+          "public_sha256": "00e042dc3ac39be98430a45943f10f89862a819ecfe7c2144b31c73d8434d466",
+          "server_sha256": "d6ef62afc6f88dd694ed92f13f354a8231e12fabfc8767340cda25575841272a",
+          "producer_private_sha256": "970919c480b8a14bd7b901131d03282171b076f9d5b23114d7656b40e87ee9d4",
+          "producer_dependencies": 9,
+          "statement_inputs_sha256": "bcfbe0dd7511a08daba8e5ae94a5f1028912de683605fbcacfb285e134f9ef73",
+          "producer_inputs_sha256": "9800c2e976dd9737c2bf033a2f06a8af9cd4d9db6257f0e0cfb275906062fade",
+          "producer_stdout_sha256": "bc8f782b2b0189d676f314f14d47abae28e1016f50b967fe7ff8333b45e83c15",
+          "producer_exit": 0,
+          "roles": {
+            "theorems": 11975,
+            "definitions": 3113,
+            "inductives": 404,
+            "opaque": 7
+          },
+          "comparison_stdout_sha256": "8cd097409671877e2238e51e57473db1a568e7832deef7f229c8ae9b41a76af0",
+          "comparison_exit": 0,
+          "selection_counts": []
+        },
+        {
+          "name": "Sol038",
+          "predecessor": "Sol037",
+          "first_row": 273236933,
+          "last_row": 303236932,
+          "declaration_groups": 12883,
+          "singles": 12628,
+          "inductive_groups": 255,
+          "types": 255,
+          "constructors": 267,
+          "recursors": 255,
+          "constants": 13405,
+          "statement_holes": 10181,
+          "statement_private_sha256": "9eacc8f9d55c1c402f99b60560a59745f5c47483167b6d6857e44c6cc5fd2fb2",
+          "public_sha256": "a628301ba1fab45cabe93acb3e0cb506f665e8a0c6169478194fa8fa1bcf5aef",
+          "server_sha256": "ac847b8faf9d4ee51cc421aa711d25fd66dd31d6d6268d3f1e9025d1fb22fe16",
+          "producer_private_sha256": "7afc2efd215291e2d1e04c421b265ad3c2ce98d3bf2ec006fbb93993614d38ee",
+          "producer_dependencies": 10,
+          "statement_inputs_sha256": "2a642c5618b3db8918ab49bf64bd2462d9ac2c5e230e5fad5f285d37aca479ed",
+          "producer_inputs_sha256": "4e8ea8f0af6761e2377af4b0a4b7cf4b873a57299a86283710d4b6a6f497e996",
+          "producer_stdout_sha256": "97e7e9eaa120bb587de8e73a1192822c8efa45f3c3e532a7f4d652c73b3baea4",
+          "producer_exit": 0,
+          "roles": {
+            "theorems": 10181,
+            "definitions": 2434,
+            "inductives": 255,
+            "opaque": 13
+          },
+          "comparison_stdout_sha256": "3954740026386f540b3acb2996731e79d6e0454eec0ff6c5b41f74bdce1b7a94",
+          "comparison_exit": 0,
+          "selection_counts": []
+        },
+        {
+          "name": "Sol039",
+          "predecessor": "Sol038",
+          "first_row": 303236933,
+          "last_row": 333236932,
+          "declaration_groups": 13332,
+          "singles": 12981,
+          "inductive_groups": 351,
+          "types": 351,
+          "constructors": 363,
+          "recursors": 351,
+          "constants": 14046,
+          "statement_holes": 10171,
+          "statement_private_sha256": "ee76f9617ae62151f4be7c9e715d8d1ca948159122f06c8b0c6c5541e2d95d83",
+          "public_sha256": "400073e07832a026f40acbb8c55d9eb8f11ae741bc788edc9f2e5a237417150b",
+          "server_sha256": "10bae99351b81bc1aafcc498471839cb7b1ffe664a7248e5eef49f23f79aefd4",
+          "producer_private_sha256": "a13141f9ae3e07a501f63c6afe705084750d4e2d1b5eeda24e03df6c4b412a0d",
+          "producer_dependencies": 11,
+          "statement_inputs_sha256": "ff2e48fca33ff79d7e804b0334ad888c8cf0ffbbb79045b0bbf5ca518f49c0d6",
+          "producer_inputs_sha256": "cc3a022ca2c1b99d56796832e46ba3a49f73544e27f30269ab1d874bbed3e76e",
+          "producer_stdout_sha256": "8f26a8a14dbd378e44c30d8b3e48b0228295b54feaee6e6df398ac94ca3e7326",
+          "producer_exit": 0,
+          "roles": {
+            "theorems": 10171,
+            "definitions": 2803,
+            "inductives": 351,
+            "opaque": 7
+          },
+          "comparison_stdout_sha256": "3e3753165cc9637ee7c2ea6adea492046cfd9c83f649e2ae8c24f8926c8a99a2",
+          "comparison_exit": 0,
+          "selection_counts": []
+        },
+        {
+          "name": "Sol040",
+          "predecessor": "Sol039",
+          "first_row": 333236933,
+          "last_row": 363236932,
+          "declaration_groups": 32197,
+          "singles": 31495,
+          "inductive_groups": 702,
+          "types": 702,
+          "constructors": 804,
+          "recursors": 702,
+          "constants": 33703,
+          "statement_holes": 25864,
+          "statement_private_sha256": "9f827764a2e50649933074a562f24d5db52ff69ca7a50d70c44f18ef6dc0cfcc",
+          "public_sha256": "f5f5d97805c723745d0de06346a76bdb91be78878c98d47bd9cfa31b5e215c34",
+          "server_sha256": "8096a0e007342efc605951d82bbd45a873129124ffda524772d0bcf900ed0a13",
+          "producer_private_sha256": "71fb9b122d7b82b795bff50483594d3a8acf54a3b5761e8158195872d6982b91",
+          "producer_dependencies": 12,
+          "statement_inputs_sha256": "735bbad0e6c95a0d53e8b585849789feb8a20947ccc3bde237f71ecb246b3a9a",
+          "producer_inputs_sha256": "64cd1e89b87ad3108e060ac7e4f98a3d52f46c107251a21116af7a974d3b41bb",
+          "producer_stdout_sha256": "3641f7b4297ebd87c69b27b43bf8bf6e2cc17ff1df426b7ad41fa72e54a93d82",
+          "producer_exit": 0,
+          "roles": {
+            "theorems": 25864,
+            "definitions": 5630,
+            "inductives": 702,
+            "opaque": 1
+          },
+          "comparison_stdout_sha256": "19537f5cd8f7382f727438a0891b643345ad7653c1a750469d49336b56c6efb4",
+          "comparison_exit": 0,
+          "selection_counts": [
+            [
+              56,
+              1
+            ]
+          ]
+        },
+        {
+          "name": "Sol041",
+          "predecessor": "Sol040",
+          "first_row": 363236933,
+          "last_row": 393236932,
+          "declaration_groups": 35560,
+          "singles": 34924,
+          "inductive_groups": 636,
+          "types": 636,
+          "constructors": 680,
+          "recursors": 636,
+          "constants": 36876,
+          "statement_holes": 28497,
+          "statement_private_sha256": "520ea25911d16f54d7d8b110df60c8dd65f5f7cf20b041a134170dfaae17e285",
+          "public_sha256": "bd8d43f75e99050b81bbac58469d55db5cbce5db8de6ebcd4a855c5ae85d3284",
+          "server_sha256": "b2ee190b46caaa415a102761c0a9bd62ba7df9bae9699656053f2b269ca06dc5",
+          "producer_private_sha256": "495600a82562203c984012be41d7769eec0c118fb790328c617e8534ec66becd",
+          "producer_dependencies": 13,
+          "statement_inputs_sha256": "90999f8851fcfb4c7eebc08399df7eb0f7b8dc86e40295efc8da3c8126391923",
+          "producer_inputs_sha256": "89604475a6866767db12ffcfec713950c2e3429e5fa6cc8e9a82e3d21f5c359a",
+          "producer_stdout_sha256": "a70dedf1ab333caab5c20329118e96ee65f37a074ea706a0cc6054b5b600da1b",
+          "producer_exit": 0,
+          "roles": {
+            "theorems": 28497,
+            "definitions": 6424,
+            "inductives": 636,
+            "opaque": 3
+          },
+          "comparison_stdout_sha256": "08984194b74aff47f8819314faf6539dc8fe57ad9d7b0c128f261bfecd8ca296",
+          "comparison_exit": 0,
+          "selection_counts": [
+            [
+              8,
+              170
+            ],
+            [
+              24,
+              72
+            ],
+            [
+              56,
+              3
+            ]
+          ]
+        },
+        {
+          "name": "Sol042",
+          "predecessor": "Sol041",
+          "first_row": 393236933,
+          "last_row": 423236932,
+          "declaration_groups": 31348,
+          "singles": 30824,
+          "inductive_groups": 524,
+          "types": 524,
+          "constructors": 582,
+          "recursors": 524,
+          "constants": 32454,
+          "statement_holes": 24912,
+          "statement_private_sha256": "cf50b037dc25e078206f21ccd7d4b727dee8977086ccccee15f9c5a562cbf392",
+          "public_sha256": "ebb40b4e1b2a9738a1f4fc392f1e01791093ba3e52c0ee8264c76a87a1026751",
+          "server_sha256": "f07b80cddd2d89ab035c2368523c82f31f74d0f099b650c93e38bfb59ff1425d",
+          "producer_private_sha256": "9bd2aa35cef0813c50ad6108362c87104ffadd19ee21e731ce4b49dadfccc3e8",
+          "producer_dependencies": 14,
+          "statement_inputs_sha256": "10f84c838dca5225ac6ce39e692a4fb06ee80b92bc5f8f9016e42af16116daa9",
+          "producer_inputs_sha256": "c623c0b9c8333be8dc26b3089d7337dc73087e5ef1d748e102ed944c7c944ea5",
+          "producer_stdout_sha256": "3e3cac265cd7c4fa6a4a100cf67a097be4f0fa64e2b0252936dcbec2114a801d",
+          "producer_exit": 0,
+          "roles": {
+            "theorems": 24912,
+            "definitions": 5912,
+            "inductives": 524,
+            "opaque": 0
+          },
+          "comparison_stdout_sha256": "2d9057a07626618c050ac3243defd21da938fc22c1e16b69ae1743c96e97ca5a",
+          "comparison_exit": 0,
+          "selection_counts": [
+            [
+              8,
+              23
+            ],
+            [
+              24,
+              3
+            ]
+          ]
+        },
+        {
+          "name": "Sol043",
+          "predecessor": "Sol042",
+          "first_row": 423236933,
+          "last_row": 453236932,
+          "declaration_groups": 47597,
+          "singles": 46824,
+          "inductive_groups": 773,
+          "types": 774,
+          "constructors": 798,
+          "recursors": 774,
+          "constants": 49170,
+          "statement_holes": 38308,
+          "statement_private_sha256": "59ea57ff3ef8961fc23245bd5e61933c5328a8e5126dd9237798165a3c819da0",
+          "public_sha256": "b4e5382ebd5b149bf71806943ada2d4dc02c2ea3b67b20acda7d834d773d1e72",
+          "server_sha256": "cde38a38dc0cb85c0e68b9e2485906fcfcc8670ead916b5d71f6ca52c4ec6378",
+          "producer_private_sha256": "fbdcccb0dd1c21b5201a693969cdf16aeb3478cefdef2953150cb678af925c9e",
+          "producer_dependencies": 15,
+          "statement_inputs_sha256": "2d7c5c1ade009b993f55ee90d42fc1f03cde4202244c268e5941774bbc4a24cc",
+          "producer_inputs_sha256": "d418e1bf7b567c2d34f9ab388a835d74b2a0470ce06a35b4e0a9f6997fd63bae",
+          "producer_stdout_sha256": "e877365bdc03cf7f3853a1aba5c1a70dfa671365268b3359a926b14516ee8d43",
+          "producer_exit": 0,
+          "roles": {
+            "theorems": 38308,
+            "definitions": 8513,
+            "inductives": 773,
+            "opaque": 3
+          },
+          "comparison_stdout_sha256": "b8910e660c3e26de729d607d98e071e4a84255e5d29c498b63f22198ca3b4c2b",
+          "comparison_exit": 0,
+          "selection_counts": [
+            [
+              8,
+              1269
+            ],
+            [
+              24,
+              488
+            ],
+            [
+              56,
+              13
+            ]
+          ]
+        },
+        {
+          "name": "Sol044",
+          "predecessor": "Sol043",
+          "first_row": 453236933,
+          "last_row": 483236932,
+          "declaration_groups": 44418,
+          "singles": 43733,
+          "inductive_groups": 685,
+          "types": 685,
+          "constructors": 718,
+          "recursors": 685,
+          "constants": 45821,
+          "statement_holes": 35740,
+          "statement_private_sha256": "913d1522b0577c5fa2f387d6195769d8960b7e4f91f35bbb6cc026fa61a29f06",
+          "public_sha256": "98a31a3ae4960b086c7d4ad3f0827997b37c497aa42c175e1973e8b4e7333ceb",
+          "server_sha256": "8788c5ffe78298525363b9b1f25f464b4ec022a626ae81cc814df4b64ccd5bd5",
+          "producer_private_sha256": "3242041a3fbfd6975696f1f220ce06e30273ec515cf7b8e8c31b565f08d31055",
+          "producer_dependencies": 16,
+          "statement_inputs_sha256": "d720ab019cab77de069cefa0bf8d6597c64e7ddc1c7d6f7bcdcbb3b0f0a73176",
+          "producer_inputs_sha256": "ff93a5bd11c044ccff4c45f31d3ece65c63c35305455276f255563b496405bc6",
+          "producer_stdout_sha256": "d46c49ade375f77f7ffe530cdaa8caa568651e9e4bc5c3481936f1624d40c255",
+          "producer_exit": 0,
+          "roles": {
+            "theorems": 35740,
+            "definitions": 7993,
+            "inductives": 685,
+            "opaque": 0
+          },
+          "comparison_stdout_sha256": "7093741b8df65df57e8061b5f29c4eacb8e8500a3d464925f2d0a1e2a948f17d",
+          "comparison_exit": 0,
+          "selection_counts": [
+            [
+              8,
+              401
+            ],
+            [
+              24,
+              173
+            ],
+            [
+              56,
+              20
+            ]
+          ]
+        },
+        {
+          "name": "Sol045",
+          "predecessor": "Sol044",
+          "first_row": 483236933,
+          "last_row": 513236932,
+          "declaration_groups": 55788,
+          "singles": 55215,
+          "inductive_groups": 573,
+          "types": 573,
+          "constructors": 611,
+          "recursors": 573,
+          "constants": 56972,
+          "statement_holes": 46654,
+          "statement_private_sha256": "535d6bcc518d6e59430075e5d5154c134c581b0fbeec3265a13d07a1539b68b3",
+          "public_sha256": "662458b932c4dc860bd0cefb16e49ff245a0ec6b268b215fb473d045556f6748",
+          "server_sha256": "3e200875eb0d542bb1e9ae31b929140bc0160cba13bba9478c2107140fd313f2",
+          "producer_private_sha256": "fdd7e3cb19f55446f3ab7ce4da4de5ea17d86961a2bf4827e7f6c0493fee404f",
+          "producer_dependencies": 17,
+          "statement_inputs_sha256": "b357a02de8e79d94a29417032165eecd452bf11b1624c3efd5f78f3ea0907cc6",
+          "producer_inputs_sha256": "1c3af4115493b7b2974c461dc1e52a334ae8dbb2df979c51085b1e2ae662d31a",
+          "producer_stdout_sha256": "743970b28f4d515150246810771ba86cfa6f8d5ab6135136765faa7d7c789de3",
+          "producer_exit": 0,
+          "roles": {
+            "theorems": 46654,
+            "definitions": 8561,
+            "inductives": 573,
+            "opaque": 0
+          },
+          "comparison_stdout_sha256": "d4095f734ab042dd16377cb54793dad15f9a5a1ba4308abd20dc14ebbd4caf91",
+          "comparison_exit": 0,
+          "selection_counts": []
+        },
+        {
+          "name": "Sol046",
+          "predecessor": "Sol045",
+          "first_row": 513236933,
+          "last_row": 543236932,
+          "declaration_groups": 47491,
+          "singles": 47199,
+          "inductive_groups": 292,
+          "types": 292,
+          "constructors": 296,
+          "recursors": 292,
+          "constants": 48079,
+          "statement_holes": 39221,
+          "statement_private_sha256": "84189cd6ff5e2eec232ad4808779f04e88a64cb16372b2627c22be54dc02496a",
+          "public_sha256": "b45bb40e3bab63835dfab02fd1ca80dbd145d31828ac117519978c9fcfef3088",
+          "server_sha256": "7301558aeba2e735bc08f242c946f826b7a7a11cdeca827466b4513780ab6b6e",
+          "producer_private_sha256": "bc442cfbdb655d131f4234a048ff5eba6deaad7756c64ec984e7db750bb83fb8",
+          "producer_dependencies": 18,
+          "statement_inputs_sha256": "651353767ad56af74516ba1285c7d19ee20c0307b97f03aade6865ee73db6fbb",
+          "producer_inputs_sha256": "7a9534ba5bc6b76859c482d1dc2ada69edaeb30db0085820a25cb2491473af0f",
+          "producer_stdout_sha256": "d294f4d5e187197a2f8f9efe7bdc9002087861dd68da2fdcfc2e8e515a9ed5f8",
+          "producer_exit": 0,
+          "roles": {
+            "theorems": 39221,
+            "definitions": 7978,
+            "inductives": 292,
+            "opaque": 0
+          },
+          "comparison_stdout_sha256": "72834ba9bdd856875da1881a97b543174fb1b6ae2e1a9f1a6f9a44acd8516249",
+          "comparison_exit": 0,
+          "selection_counts": [
+            [
+              8,
+              957
+            ],
+            [
+              24,
+              545
+            ],
+            [
+              56,
+              10
+            ]
+          ]
+        },
+        {
+          "name": "Sol047",
+          "predecessor": "Sol046",
+          "first_row": 543236933,
+          "last_row": 573236932,
+          "declaration_groups": 32679,
+          "singles": 32442,
+          "inductive_groups": 237,
+          "types": 237,
+          "constructors": 241,
+          "recursors": 237,
+          "constants": 33157,
+          "statement_holes": 27597,
+          "statement_private_sha256": "7cf7ece8037696e52522dad33a035431f9278b95c9d37aa43ae5af38f5bc5ef6",
+          "public_sha256": "f92598a78822b9c55ce60bb07e6c4673a9c447895e682eb7fd9517c3a24c45b2",
+          "server_sha256": "51d137d3ad6a7a7b4eb14274dd8f6d1a1850bb67d7c4a0f947945b3f335633b5",
+          "producer_private_sha256": "29cb8034878562ca8c408ada2cf5d11ceb12fc21ed571e8ac247297ebc3b7095",
+          "producer_dependencies": 19,
+          "statement_inputs_sha256": "7553f5438f2f4f3ef7d2a6f5fe4d60333502562631842e0c0d76d6b336c2c004",
+          "producer_inputs_sha256": "5d6ca5db1a57bb66eaa711f0f9c253c8d21875e14b574ce2b4c8dee27eabd22c",
+          "producer_stdout_sha256": "292220f81a52a1d8bc97ecad77d290d489f3e087cfab21312bc8e6893bafa941",
+          "producer_exit": 0,
+          "roles": {
+            "theorems": 27597,
+            "definitions": 4845,
+            "inductives": 237,
+            "opaque": 0
+          },
+          "comparison_stdout_sha256": "95be5082932b75c01a51eb13fea05dafbd0fc66df64a1bb91bae4c53c4ac2820",
+          "comparison_exit": 0,
+          "selection_counts": []
+        },
+        {
+          "name": "Sol048",
+          "predecessor": "Sol047",
+          "first_row": 573236933,
+          "last_row": 603236932,
+          "declaration_groups": 29169,
+          "singles": 28982,
+          "inductive_groups": 187,
+          "types": 187,
+          "constructors": 189,
+          "recursors": 187,
+          "constants": 29545,
+          "statement_holes": 24010,
+          "statement_private_sha256": "9daa939327fd3d38dc501c0bb79145c58afb4584d68b790a5928256c2db04646",
+          "public_sha256": "7b897591fb1b66e1410a077dfa9b18bbdbb502c172071a9a2e8426e4da7e1338",
+          "server_sha256": "ba258277cdaa521313a141a304e44aa5868744e99dd248b4d6c6fe042cea6d3f",
+          "producer_private_sha256": "819d9e689e1d04309a28ea921bfc1a518db085654c327522c07d2c4e54e29069",
+          "producer_dependencies": 20,
+          "statement_inputs_sha256": "9e9da1df26fe592eb44d11097d6a19570b300e5ecd36c9a1f18c7d4264695407",
+          "producer_inputs_sha256": "83d3d2c22d23d98f0d75fc51d56711918443a766b03950c9757f760a0e8d12e0",
+          "producer_stdout_sha256": "938c2acc88231680a84756785a5c4978824b33059f3d90b997f0e73eb528663b",
+          "producer_exit": 0,
+          "roles": {
+            "theorems": 24010,
+            "definitions": 4971,
+            "inductives": 187,
+            "opaque": 1
+          },
+          "comparison_stdout_sha256": "7deadd48e61449d473c6f39d87532cf0aef0def7d94efe178692fd3abd4981a9",
+          "comparison_exit": 0,
+          "selection_counts": []
+        },
+        {
+          "name": "Sol049",
+          "predecessor": "Sol048",
+          "first_row": 603236933,
+          "last_row": 633236932,
+          "declaration_groups": 31128,
+          "singles": 31026,
+          "inductive_groups": 102,
+          "types": 102,
+          "constructors": 102,
+          "recursors": 102,
+          "constants": 31332,
+          "statement_holes": 26594,
+          "statement_private_sha256": "207a2b0983278886677374cdb250c4aea95a317d0880d77c4dd6bc8150d21492",
+          "public_sha256": "3bf76c9d16a3b0b0d6be5e93264654e670b875be6b3c44b2818604cd8bb13275",
+          "server_sha256": "475d6abb273ec253b9f541e88bcde6c2daf19a1167f01855c402604d3ddfc148",
+          "producer_private_sha256": "30196584b15bd916bc41ef49079d0fbeeb24a649fbcb72536700dc18553bd581",
+          "producer_dependencies": 21,
+          "statement_inputs_sha256": "3679a13cb6d3ccfc2b0f24a7e8de39d153c7a12400d12633b98ffdd4ec6473cf",
+          "producer_inputs_sha256": "05ae9d6c51e0ae2493d90df9cce48c20218ccbb8e1db06bedc1916389185e7d5",
+          "producer_stdout_sha256": "37ea15345a9ee84a5ed2973cfa93f49324781ec17d5204937caf398acb4f589b",
+          "producer_exit": 0,
+          "roles": {
+            "theorems": 26594,
+            "definitions": 4432,
+            "inductives": 102,
+            "opaque": 0
+          },
+          "comparison_stdout_sha256": "93b7324a9657ba2e01f92bfbe7871cbcfda1cad49c485fe4b0d3a6a499b76450",
+          "comparison_exit": 0,
+          "selection_counts": []
+        },
+        {
+          "name": "Sol050",
+          "predecessor": "Sol049",
+          "first_row": 633236933,
+          "last_row": 663236932,
+          "declaration_groups": 23713,
+          "singles": 23583,
+          "inductive_groups": 130,
+          "types": 130,
+          "constructors": 132,
+          "recursors": 130,
+          "constants": 23975,
+          "statement_holes": 19298,
+          "statement_private_sha256": "5880ad2a77be6f204c8c4634626d0a111058a54fa9bde523ba72e63f73c3fe3e",
+          "public_sha256": "170247c80d7d458f1e7664ed8878e3b4e47f0e3ee0c9b95d66ceb42ad0400f8b",
+          "server_sha256": "b0afab187d6e1c666f6996a326484243b60c577e1b5debc7e1bc41abe1a8b148",
+          "producer_private_sha256": "ab15fb2cddc82c23719aecfd872ebb933285a54d463d685cd84f335c3e17d521",
+          "producer_dependencies": 22,
+          "statement_inputs_sha256": "10a5f146c066cba77ef714f5539fbf9feef568d97f7d916cd020a60748f33cf3",
+          "producer_inputs_sha256": "4c4b2c42a5aace0bc3fd3bdaf2440968c7ef63287897ac8caec0e6930836d06f",
+          "producer_stdout_sha256": "644ab2bef874f5dfd0a4c3875598d2ea76d0a9cb80538a7dc364ac81896ea49d",
+          "producer_exit": 0,
+          "roles": {
+            "theorems": 19298,
+            "definitions": 4285,
+            "inductives": 130,
+            "opaque": 0
+          },
+          "comparison_stdout_sha256": "9ff6b10a94c8c994615dc63b98fedbccfbac60794170f281cd4a03b0bcfbd3cb",
+          "comparison_exit": 0,
+          "selection_counts": []
+        },
+        {
+          "name": "Sol051",
+          "predecessor": "Sol050",
+          "first_row": 663236933,
+          "last_row": 693236932,
+          "declaration_groups": 25372,
+          "singles": 25277,
+          "inductive_groups": 95,
+          "types": 95,
+          "constructors": 96,
+          "recursors": 95,
+          "constants": 25563,
+          "statement_holes": 20629,
+          "statement_private_sha256": "9158b3c57d03318f93db31ccb7ec8a46695fd786b3b7f05972b1f3f7ed0968a2",
+          "public_sha256": "7137accf05dbc0c9b69ec8b4f42779f41b09ee013724daff4f80141701b49549",
+          "server_sha256": "4b2780e2e6f02f4994271e970b86c9292786c38e3e8baf7701a891fe92c2944c",
+          "producer_private_sha256": "45d30d8194dff607c0b11314b7ba3578a32caf56015ac386baac8c12f4b0ed6c",
+          "producer_dependencies": 23,
+          "statement_inputs_sha256": "9c4326e82f418abfba8a42affd561da21ded9b7ab82df8fd377112a05eba32ff",
+          "producer_inputs_sha256": "0df2513079b2b301c068ebb8f276834071b0cf2f737a536e1f1d321f757dfe55",
+          "producer_stdout_sha256": "78c88669e561aadc80b5f4c8ae159f5a70a03ce94828166c616bcebd58835747",
+          "producer_exit": 0,
+          "roles": {
+            "theorems": 20629,
+            "definitions": 4648,
+            "inductives": 95,
+            "opaque": 0
+          },
+          "comparison_stdout_sha256": "634ce62996ddb4baccd069b15954b64bbd0e7873674cf305167a31005af50478",
+          "comparison_exit": 0,
+          "selection_counts": []
+        },
+        {
+          "name": "Sol052",
+          "predecessor": "Sol051",
+          "first_row": 693236933,
+          "last_row": 723236932,
+          "declaration_groups": 29649,
+          "singles": 29580,
+          "inductive_groups": 69,
+          "types": 69,
+          "constructors": 70,
+          "recursors": 69,
+          "constants": 29788,
+          "statement_holes": 24854,
+          "statement_private_sha256": "75c3ef278de46d39b53b06dd714a9e4bab54261df982ab1588856c7187c55e43",
+          "public_sha256": "f06f0d5ab968320606ed68bc28ca6848fb1349126ea09b59c04196d3553402cc",
+          "server_sha256": "6f0d5f0240e257a6d249491d67cbdd5caa25c51d294746b3e6a03c221918ee55",
+          "producer_private_sha256": "e5014d2f21bcc2925bf6bd482b9c87b1dc8b7b45e177cda01026936796628a0a",
+          "producer_dependencies": 24,
+          "statement_inputs_sha256": "6f92b8a82868f094910522484c15618bedcaa7a414f0b097e0dc41d39544df0e",
+          "producer_inputs_sha256": "2585bdadf847e6f0c13c26e0ee45f7e827b8f1d788d3e259fe4647cadf2f7130",
+          "producer_stdout_sha256": "816d11bb09006e18952843601738cb8137a8684235a009e780d8c055b69cd03c",
+          "producer_exit": 0,
+          "roles": {
+            "theorems": 24854,
+            "definitions": 4726,
+            "inductives": 69,
+            "opaque": 0
+          },
+          "comparison_stdout_sha256": "e503f0b9e5470b6db7c7ea94a7dbac0771b9cc81ff3b03911f0b8a2079b53127",
+          "comparison_exit": 0,
+          "selection_counts": []
+        },
+        {
+          "name": "Sol053",
+          "predecessor": "Sol052",
+          "first_row": 723236933,
+          "last_row": 753236932,
+          "declaration_groups": 35513,
+          "singles": 34930,
+          "inductive_groups": 583,
+          "types": 583,
+          "constructors": 599,
+          "recursors": 583,
+          "constants": 36695,
+          "statement_holes": 29381,
+          "statement_private_sha256": "dcdbe1ee07319700fec3fe1b07c2cbd775f96a587041e57f38517f50ecd26fca",
+          "public_sha256": "959417b9e6db182d193e11caf4b9a19f186d5388fe700a3265618824b80f1e42",
+          "server_sha256": "9d98f9f6d1bdb78096b149d41e06aff46a335d9fae18b29ed3878275330c24ea",
+          "producer_private_sha256": "b9d7bfe43ca51682b896969b25a1c5eca05e0b60200bb4dba86666c69f5d6053",
+          "producer_dependencies": 25,
+          "statement_inputs_sha256": "3cc177f5f2820bb2b8e190818ef32a95c4767e0844608dbe6b387251891033c5",
+          "producer_inputs_sha256": "eb107a43b5cf9742b7651fc5912c255893e7638f64d39b78fd3da5cb525a3f38",
+          "producer_stdout_sha256": "a076d395cdd85fca5194765f6da9fe5dffe56d3f88a21dd2152a27c64d584d59",
+          "producer_exit": 0,
+          "roles": {
+            "theorems": 29381,
+            "definitions": 5549,
+            "inductives": 583,
+            "opaque": 0
+          },
+          "comparison_stdout_sha256": "1e7378b21fa055d5a7b14b3769787021165887b5e4dc6412e95782829802c5be",
+          "comparison_exit": 0,
+          "selection_counts": []
+        },
+        {
+          "name": "Sol054",
+          "predecessor": "Sol053",
+          "first_row": 753236933,
+          "last_row": 783236932,
+          "declaration_groups": 44100,
+          "singles": 43628,
+          "inductive_groups": 472,
+          "types": 472,
+          "constructors": 483,
+          "recursors": 472,
+          "constants": 45055,
+          "statement_holes": 36430,
+          "statement_private_sha256": "cb9707c3588fa8df2c2711393ba81a97f8d0c2d7e33a2910dbc415fb1ec8b5c5",
+          "public_sha256": "e30c82daa7a0f8f65dbad392ae2e1da07f7becd942a09b01493757ac51cf2e41",
+          "server_sha256": "4e45ebcde89d05ff531584408a6dba5a36c00eccfcae8f7142088ba48a883a9a",
+          "producer_private_sha256": "99c80b833efb5c01ab897334b90fc6bdf477274a8bed1b45297d9eec2a28e862",
+          "producer_dependencies": 26,
+          "statement_inputs_sha256": "4732489d69828e4c580cd7b29fdfd489427cbc1a1d1aa001f9aff65eb01cc78f",
+          "producer_inputs_sha256": "bb867617d461dd0e6b41e19f0c38039759027c37debfd056d3953231ac91c0e6",
+          "producer_stdout_sha256": "81d2417401c42ee5de4cd3acf1f8ad2e12393b6c24b084ce49b17c18e74ec340",
+          "producer_exit": 0,
+          "roles": {
+            "theorems": 36430,
+            "definitions": 7198,
+            "inductives": 472,
+            "opaque": 0
+          },
+          "comparison_stdout_sha256": "0b7e206ecb40ace1b02ea766893e12fe9525353185efe4e28469db0e758e0697",
+          "comparison_exit": 0,
+          "selection_counts": []
+        },
+        {
+          "name": "Sol055",
+          "predecessor": "Sol054",
+          "first_row": 783236933,
+          "last_row": 813236932,
+          "declaration_groups": 35091,
+          "singles": 34684,
+          "inductive_groups": 407,
+          "types": 407,
+          "constructors": 426,
+          "recursors": 407,
+          "constants": 35924,
+          "statement_holes": 28232,
+          "statement_private_sha256": "43c173823def41aab69769c0d029daccbace49beb27ee050306d5bd418a1557c",
+          "public_sha256": "2bbd07d9e6679aceca4dc971c92a5468850f3449979ee045144c4c17062b3a9f",
+          "server_sha256": "78f72dfeca09f1e00bd72efb36c8896d5014a685f04ebf5c61fc8cee298262ef",
+          "producer_private_sha256": "7085c095ba6cbdb055b7fc2328e1c7a59f2ebb27a28f763d62358cf9b01df343",
+          "producer_dependencies": 27,
+          "statement_inputs_sha256": "fc44544bc978f302c4c2478cd18bb1890945ae7fee76c522ca4d6e90f31a01f2",
+          "producer_inputs_sha256": "86704574b34617d54f684ea855ff03e386adfbe20f4b5ea86eb95a318dfc1975",
+          "producer_stdout_sha256": "afad8a388d57df4cc46b0924c529c8cdfc75c338c8a957c9b38fc1ed92d3ec05",
+          "producer_exit": 0,
+          "roles": {
+            "theorems": 28232,
+            "definitions": 6452,
+            "inductives": 407,
+            "opaque": 0
+          },
+          "comparison_stdout_sha256": "11b22186e851b0e6d539d7b5d9a566a1df6a62ace1233b58a740319600ad7447",
+          "comparison_exit": 0,
+          "selection_counts": []
+        },
+        {
+          "name": "Sol056",
+          "predecessor": "Sol055",
+          "first_row": 813236933,
+          "last_row": 843236932,
+          "declaration_groups": 30408,
+          "singles": 30148,
+          "inductive_groups": 260,
+          "types": 260,
+          "constructors": 271,
+          "recursors": 260,
+          "constants": 30939,
+          "statement_holes": 24914,
+          "statement_private_sha256": "f5a5293d39f139c3c530b4bb43afca3534d006d9d4775cd997cf26e3b69a6bc0",
+          "public_sha256": "616fd1de9da9633c3e23527310fec699fe1e38d4da9dc28046f6432af1f9dc0e",
+          "server_sha256": "42203a1aa16ff9b2f69eedc2f51846fbf6e19563318513261a6c27914316fb6f",
+          "producer_private_sha256": "d476834304750dc3fee4a5a47e8d49a526734b04c3f64b0163459bcc7c3efe0d",
+          "producer_dependencies": 28,
+          "statement_inputs_sha256": "98eadf620f3f4e8ef086fa193c09b431d533f9f2fd168a77023ee71cdc145b4a",
+          "producer_inputs_sha256": "c46b17198a6e19f981eb7eab97f29cf557d728748882a12461b1dfa276ff0048",
+          "producer_stdout_sha256": "08430b0df7b13dc4e7f04d32052dcf436fc171b7bf4ff9a28fd29b12369aaef9",
+          "producer_exit": 0,
+          "roles": {
+            "theorems": 24914,
+            "definitions": 5234,
+            "inductives": 260,
+            "opaque": 0
+          },
+          "comparison_stdout_sha256": "3cdc505671eb16e37229a2ec8271c62ec2ba2321e3cfacd238171172c5b9a91d",
+          "comparison_exit": 0,
+          "selection_counts": []
+        },
+        {
+          "name": "Sol057",
+          "predecessor": "Sol056",
+          "first_row": 843236933,
+          "last_row": 853236932,
+          "declaration_groups": 13142,
+          "singles": 12993,
+          "inductive_groups": 149,
+          "types": 149,
+          "constructors": 161,
+          "recursors": 149,
+          "constants": 13452,
+          "statement_holes": 10517,
+          "statement_private_sha256": "7467182f1479979c184702bdbbd47ab9b1398b38192b0589bae44e0516251959",
+          "public_sha256": "bdc9eaf59423a31490e4d2388f778bb7f19bb390a63962f14c12cca6f8e25130",
+          "server_sha256": "d93d46f66914114ab29be511ff08044ed334a413a7e56c4af3671c2b9da7bccb",
+          "producer_private_sha256": "b9c94c54ebaacd5a2bde7c8656f2c48d7197e6681c48bd5b4d521d152d638512",
+          "producer_dependencies": 29,
+          "statement_inputs_sha256": "d2a605f9bd388c4d9f5f7524e0ad0739917d17ffcaa62173c5e2d7c08b1081ac",
+          "producer_inputs_sha256": "1fc2fc215af08d39c6b45bd6c1c81f8eaede58df0117937ffc3bb5ea18065b37",
+          "producer_stdout_sha256": "a2c7eb150ff96f519183f93d95c656f69b1de550bb502f90d465cb1813551d39",
+          "producer_exit": 0,
+          "roles": {
+            "theorems": 10517,
+            "definitions": 2476,
+            "inductives": 149,
+            "opaque": 0
+          },
+          "comparison_stdout_sha256": "7782c093005a1d0075eefba7da4104a118de953acb89d7eef76922f2a33a1fdf",
+          "comparison_exit": 0,
+          "selection_counts": [
+            [
+              8,
+              91
+            ],
+            [
+              24,
+              17
+            ],
+            [
+              56,
+              1
+            ]
+          ]
+        },
+        {
+          "name": "Sol058",
+          "predecessor": "Sol057",
+          "first_row": 853236933,
+          "last_row": 883236932,
+          "declaration_groups": 42301,
+          "singles": 41451,
+          "inductive_groups": 850,
+          "types": 850,
+          "constructors": 886,
+          "recursors": 850,
+          "constants": 44037,
+          "statement_holes": 34138,
+          "statement_private_sha256": "bb96b4f74588f163ce887cdda4ce039bcc04b77ef174c1241775b05bbb03232e",
+          "public_sha256": "62897aee857e2e40ad6f0693cca2209ab905765c5547dca123d915db2edc18f6",
+          "server_sha256": "fd2429b643e1af5c5c6b46ce34ae6cf73c4433d092c0f1589f462c00100ac72a",
+          "producer_private_sha256": "b771aba54c86b1ebb118dff2487280c039556fe7a2a2c5a39dcbf953b72471c6",
+          "producer_dependencies": 30,
+          "statement_inputs_sha256": "b5346ed5902474ee7e1f0833d319e1edf4c5470d8899b3337e702d2d0618b399",
+          "producer_inputs_sha256": "d65f932370a05deac9f790029448a38bf65743046e9086e4c48da1c4378daafb",
+          "producer_stdout_sha256": "d5a097959ba6f0c8d03da50aefee727c6b97359edb1df4400494b95de20de6e2",
+          "producer_exit": 0,
+          "roles": {
+            "theorems": 34138,
+            "definitions": 7312,
+            "inductives": 850,
+            "opaque": 1
+          },
+          "comparison_stdout_sha256": "bc95d3e0189896226a041367c0f6f5ddc395565db98470d21e64dd227be3f728",
+          "comparison_exit": 0,
+          "selection_counts": [
+            [
+              8,
+              142
+            ],
+            [
+              24,
+              50
+            ],
+            [
+              56,
+              12
+            ]
+          ]
+        },
+        {
+          "name": "Sol059",
+          "predecessor": "Sol058",
+          "first_row": 883236933,
+          "last_row": 897852599,
+          "declaration_groups": 15517,
+          "singles": 15267,
+          "inductive_groups": 250,
+          "types": 250,
+          "constructors": 261,
+          "recursors": 250,
+          "constants": 16028,
+          "statement_holes": 12139,
+          "statement_private_sha256": "3b60b5e1a28145ecfd8d08328c6bf4228bc5c068cdceef0fee50c33879eaed42",
+          "public_sha256": "e074fa1bd8a6cdf11f1b402d23b16bc9fe0659bf5151131b610a3e5dd5f18209",
+          "server_sha256": "8b1b10f6f0dd2ae8d630571d4c788329b4c297df361db630ef22924d2547083d",
+          "producer_private_sha256": "3f6cf1a3c9591f9266a0bf1af3fa39f17946b419fc42a39972c90f5f856cef30",
+          "producer_dependencies": 31,
+          "statement_inputs_sha256": "481dd0e73152699da72775cc2cc0df69b869af3148993090d5e79e4f8b3085b2",
+          "producer_inputs_sha256": "e8a0459c18ee2f0c75c124c5c4c98f89c5fec0b74738b754d0fdf20eab148482",
+          "producer_stdout_sha256": "9e440db2ac13feb7171942a1534f20469f61a72313ff44cdccf456cc34b7bb70",
+          "producer_exit": 0,
+          "roles": {
+            "theorems": 12139,
+            "definitions": 3126,
+            "inductives": 250,
+            "opaque": 2
+          },
+          "comparison_stdout_sha256": "12794b24ad6d9c36bb3ff163b9521a9cde7788dc2daf897cfdc468c9ca77992f",
+          "comparison_exit": 0,
+          "selection_counts": [
+            [
+              8,
+              9
+            ],
+            [
+              24,
+              6
+            ],
+            [
+              56,
+              2
+            ]
+          ]
+        }
+      ],
+      "comparisons": [
+        {
+          "question": "Challenge",
+          "provider": "Surface",
+          "matched_groups": 27234,
+          "theorem_answers": 0,
+          "initial_placeholders": 14167,
+          "exit_code": 0,
+          "stdout_sha256": "70f84fe3309045e43b597b0ba94d5284d67d3c2a9116a8b3f674affbbedc06ba",
+          "stderr_sha256": "dba81d2071ac6ea428f748ae8041a01742ee524fe6bc04f9d7231a47c003a3a7"
+        },
+        {
+          "question": "Boundary",
+          "provider": "Sol029",
+          "matched_groups": 111715,
+          "theorem_answers": 111715,
+          "initial_placeholders": 0,
+          "exit_code": 0,
+          "stdout_sha256": "2cac4c1363f38443a77f9230d98fddfb92ae97cdc61bd477e4450f4521c4e579",
+          "stderr_sha256": "b46b1fb90359b679947d0f4376bb3e20cedc1b4a03fd450a1f95fcecdcd35449"
+        },
+        {
+          "question": "Signed",
+          "provider": "Sol029",
+          "matched_groups": 147521,
+          "theorem_answers": 111715,
+          "initial_placeholders": 0,
+          "exit_code": 0,
+          "stdout_sha256": "fb952969df38851dd17a62a790646369de4eb7718c607d1069392ca86b13d5ec",
+          "stderr_sha256": "185e7afd97ab554d9a4679b16529d8c40dd895683355410ed7b49b49563b72ec"
+        },
+        {
+          "question": "Frontier",
+          "provider": "Sol029",
+          "matched_groups": 147521,
+          "theorem_answers": 111715,
+          "initial_placeholders": 0,
+          "exit_code": 0,
+          "stdout_sha256": "66343c058917919282cd1ba89736305d734c8362e0dd2f43593167ca10696b0b",
+          "stderr_sha256": "eea083cfc2b672c3915a87e802390b2a86feb8fae36e22d30a7dfe6a1f36a5c1"
+        },
+        {
+          "question": "Surface",
+          "provider": "Sol059",
+          "matched_groups": 27234,
+          "theorem_answers": 14167,
+          "initial_placeholders": 0,
+          "exit_code": 0,
+          "stdout_sha256": "349eff195781128039a8367073b77b0e1488d0ee4c44800ae3f3af4158098766",
+          "stderr_sha256": "2f21fc36a5e625a869a6d49deb99dcce3ead8141b701c7d0f6a6dcaa760c9bf4"
+        },
+        {
+          "question": "Targets",
+          "provider": "Sol059",
+          "matched_groups": 3858,
+          "theorem_answers": 3858,
+          "initial_placeholders": 0,
+          "exit_code": 0,
+          "stdout_sha256": "9ed1c2e0f94bc3ea4aa62c4021df6d4bfb02f7aebc3750f8551508d3ba9905c9",
+          "stderr_sha256": "cae18ac42aab82460250cb036d49932a2465ff5ccf0689626d5e2b65f2059657"
+        },
+        {
+          "question": "Directs",
+          "provider": "Sol059",
+          "matched_groups": 516,
+          "theorem_answers": 516,
+          "initial_placeholders": 0,
+          "exit_code": 0,
+          "stdout_sha256": "6cbfc70a9dc2af0f0766427b1e89e0cd7884a3b39e067f3332c1ce6063450f49",
+          "stderr_sha256": "cb55541ac88a8405060d17e7ec08d4449561fc8239c36b2df0501410aa30db86"
+        }
+      ],
+      "diagnostics": [
+        {
+          "mode": "graph",
+          "names": [
+            "Surface",
+            "Sol059"
+          ],
+          "stdout_sha256": "2447c59fa327a992c751beac6f018090003fe471e8686ca6bd03231b9da3ec92",
+          "exit_code": 0
+        },
+        {
+          "mode": "graph",
+          "names": [
+            "Sol059",
+            "Sol029"
+          ],
+          "stdout_sha256": "2447c59fa327a992c751beac6f018090003fe471e8686ca6bd03231b9da3ec92",
+          "exit_code": 0
+        },
+        {
+          "mode": "schedule",
+          "names": [
+            "Surface",
+            "Sol059"
+          ],
+          "stdout_sha256": "41ee59fb2f3125ba6da15a5e4283d1809f8890b9eaee985dcc1a7de81a9bd825",
+          "exit_code": 0
+        }
+      ],
+      "overlap": {
+        "bit_order": [
+          "Boundary",
+          "Signed",
+          "Frontier",
+          "Surface",
+          "Targets",
+          "Directs"
+        ],
+        "cells": [
+          {
+            "mask": 6,
+            "groups": 25795
+          },
+          {
+            "mask": 7,
+            "groups": 99273
+          },
+          {
+            "mask": 8,
+            "groups": 3201
+          },
+          {
+            "mask": 14,
+            "groups": 10011
+          },
+          {
+            "mask": 15,
+            "groups": 10164
+          },
+          {
+            "mask": 24,
+            "groups": 1401
+          },
+          {
+            "mask": 31,
+            "groups": 1941
+          },
+          {
+            "mask": 56,
+            "groups": 179
+          },
+          {
+            "mask": 63,
+            "groups": 337
+          }
+        ],
+        "layout": "Each unit lists [mask, count] pairs. Bit zero denotes the first question. The table digest covers the unit name, decimal mask and decimal count separated by tabs, one LF per pair in unit and mask order. Empty units contribute no bytes.",
+        "unit_tsv_sha256": "4e63a542be0f131a5bfa78d6b13ed444c40c714f12fd1e4e023f76381527ab04",
+        "units_with_answers": 41,
+        "nonempty_cells": 159,
+        "dense_rows_sha256": "553ababc9e5be347d971561890c2bafc15a49b87900ea8795eb93a25159d2264",
+        "target_positions_sha256": "dcc6352f91204de0e33eb823227c73136144e3f9a0ccba5d0a82b63a779fbf1a",
+        "target_position_fields": "In comparator order, one LF per row. Use tabs between index, challenge line, solution group, solution line, solution name ID, unit name and six-bit mask. Write integers in decimal. No header.",
+        "distinct_groups": 152302,
+        "occurrences": 438365,
+        "shared_by_full_interfaces": 22453,
+        "source_flags_sha256": "4f340743c9677a0c85e429716ab571d2794e728b0b94acc4f2c4627dff5cb8da"
+      },
+      "digest_order": "One lowercase SHA-256 per line, ending each line with LF. For Core and then each unit take public, server and producer private. For a unit add statement private and statement inputs. Append producer stdout and, for a unit, comparison stdout. For each of the seven comparisons take stdout and stderr. For each diagnostic take stdout.",
+      "ordered_sha256": "0f686a831f4792cfabaede60e1e5340f6079988c5f6029384ce47ca0ffaf3626",
+      "counts": {
+        "native": 129,
+        "body": 60,
+        "local_comparisons": 59,
+        "cut_comparisons": 3,
+        "problem_comparisons": 4,
+        "native_adjudications": 126,
+        "graphs": 2,
+        "command_list": 1
+      },
+      "native_constants": 2375809,
+      "all_comparisons_accounted_for": true
+    }
+  }
+}

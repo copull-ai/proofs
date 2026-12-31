@@ -1,6 +1,6 @@
 {
   "armWord": {
-    "entry": "trism_relax_arm",
+    "entry": "copull_relax_arm",
     "examples": [
       [
         0,
@@ -142,7 +142,7 @@
     "result": 32
   },
   "decayWord": {
-    "entry": "trism_relax_decay",
+    "entry": "copull_relax_decay",
     "examples": [
       [
         0,
@@ -318,7 +318,7 @@
     "result": 32
   },
   "scaleWord": {
-    "entry": "trism_relax_scale",
+    "entry": "copull_relax_scale",
     "examples": [
       [
         0,

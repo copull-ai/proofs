@@ -71,7 +71,7 @@
   "lean": "4.36.0",
   "number": 5,
   "readback": "a753f9c3ba65b2fe49733dfeabb215bc187315514f0db2ce01f7dc8f695ec117",
-  "schema": "trism-originals/1",
+  "schema": "copull-originals/1",
   "signal": {
     "line": 2129,
     "tag": "C68",

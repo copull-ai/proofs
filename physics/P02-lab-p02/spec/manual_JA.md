@@ -24,11 +24,11 @@ p=5、q=2 で 1,3,7 から 4,6,4 へ移すと、循環は8と10でヘリシテ�
 
 各入力と出力は符号なし整数。数値はビット幅。括弧内は引数の順序。
 
-checkWord → trism_kelvin_check(old u8, p u8, proposal u8, q u8) → u8
+checkWord → copull_kelvin_check(old u8, p u8, proposal u8, q u8) → u8
 
-helicityWord → trism_kelvin_helicity(x u8, y u8, z u8) → u32
+helicityWord → copull_kelvin_helicity(x u8, y u8, z u8) → u32
 
-periodWord → trism_kelvin_period(forward u8, back u8) → u32
+periodWord → copull_kelvin_period(forward u8, back u8) → u32
 
 ## 数値の根拠
 

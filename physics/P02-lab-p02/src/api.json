@@ -1,6 +1,6 @@
 {
   "checkWord": {
-    "entry": "trism_kelvin_check",
+    "entry": "copull_kelvin_check",
     "examples": [
       [
         0,
@@ -210,7 +210,7 @@
     "result": 8
   },
   "helicityWord": {
-    "entry": "trism_kelvin_helicity",
+    "entry": "copull_kelvin_helicity",
     "examples": [
       [
         0,
@@ -386,7 +386,7 @@
     "result": 32
   },
   "periodWord": {
-    "entry": "trism_kelvin_period",
+    "entry": "copull_kelvin_period",
     "examples": [
       [
         0,

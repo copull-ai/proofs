@@ -7,9 +7,9 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-uint8_t trism_transport_mode(uint8_t q, uint8_t d, uint8_t v);
-uint8_t trism_transport_monotone(uint8_t q, uint8_t d, uint8_t v);
-uint32_t trism_transport_sum(uint8_t q, uint8_t d, uint8_t v, uint8_t x, uint8_t y, uint8_t z);
+uint8_t copull_transport_mode(uint8_t q, uint8_t d, uint8_t v);
+uint8_t copull_transport_monotone(uint8_t q, uint8_t d, uint8_t v);
+uint32_t copull_transport_sum(uint8_t q, uint8_t d, uint8_t v, uint8_t x, uint8_t y, uint8_t z);
 #ifdef __cplusplus
 }
 #endif

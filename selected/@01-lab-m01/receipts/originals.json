@@ -23,15 +23,15 @@
       "name": "proof/R70.lean",
       "receipt": "4db88885ab317f9f26d12fc8b0cebd09c63353eccfa94ec97955ed0da72ce298",
       "roots": [
-        "Erdos231.Cube.combined",
-        "Erdos231.Cube.running_clock",
-        "Erdos231.Cube.physical_equivalence",
-        "Erdos231.Cube.wired_statement"
+        "Erdos_231.Cube.combined",
+        "Erdos_231.Cube.running_clock",
+        "Erdos_231.Cube.physical_equivalence",
+        "Erdos_231.Cube.wired_statement"
       ],
       "slots": [
         1
       ],
-      "source": "018f7f05b293f117b21cf85f91276e4510f9e8e7a709420ce095b67d0c694925",
+      "source": "abb51ff895e9fa2c3de58a4f7fc2e8964bd5829cdf71da404db1c58ce2d29f3a",
       "tag": "R70",
       "archived_source": "2374998a3e8f06fa29e479d9861e088e318abfe4f2acb6066fb158ae7e72a4a6"
     }
@@ -40,7 +40,7 @@
   "lean": "4.36.0",
   "number": 1,
   "readback": "a753f9c3ba65b2fe49733dfeabb215bc187315514f0db2ce01f7dc8f695ec117",
-  "schema": "trism-originals/1",
+  "schema": "copull-originals/1",
   "signal": {
     "line": 2140,
     "tag": "R70",

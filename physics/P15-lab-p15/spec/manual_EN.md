@@ -24,11 +24,11 @@ The proof gives an integer inequality for ∏ fᵢ^(pᵢfᵢ). To read relative 
 
 Arguments and results are unsigned. The number gives the width in bits. Parentheses give argument order.
 
-flowWord → trism_markov_flow(p u8, a u8, x u8) → u32
+flowWord → copull_markov_flow(p u8, a u8, x u8) → u32
 
-termWord → trism_markov_term(a u8, x u8) → u16
+termWord → copull_markov_term(a u8, x u8) → u16
 
-testWord → trism_markov_balance(p u8, a u8, r u8, b u8) → u8
+testWord → copull_markov_balance(p u8, a u8, r u8, b u8) → u8
 
 ## What was checked
 

@@ -24,11 +24,11 @@ The inverse-square case requires r²=b·b, r>0 and kr³=dμh²D³. Area conserva
 
 Arguments and results are unsigned. The number gives the width in bits. Parentheses give argument order.
 
-carryWord → trism_kepler_carry(d u8, x u8) → u16
+carryWord → copull_kepler_carry(d u8, x u8) → u16
 
-forceWord → trism_kepler_force(d u8, k u8, a u8, b u8) → u32
+forceWord → copull_kepler_force(d u8, k u8, a u8, b u8) → u32
 
-radialWord → trism_kepler_radial(k u8, radius u8) → u32
+radialWord → copull_kepler_radial(k u8, radius u8) → u32
 
 ## What was checked
 

@@ -24,11 +24,11 @@ d=b=1、a=0 の一段で、振幅 (1,0) は (0,−i) に移ります。
 
 各入力と出力は符号なし整数。数値はビット幅。括弧内は引数の順序。
 
-radiusWord → trism_dimer_radius(d u8, a u8, b u8) → u32
+radiusWord → copull_dimer_radius(d u8, a u8, b u8) → u32
 
-squareWord → trism_dimer_square(a u8, x u8) → u32
+squareWord → copull_dimer_square(a u8, x u8) → u32
 
-transferWord → trism_dimer_transfer(d u8, b u8, x u8) → u32
+transferWord → copull_dimer_transfer(d u8, b u8, x u8) → u32
 
 ## 数値の根拠
 

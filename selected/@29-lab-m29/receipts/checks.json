@@ -7,8 +7,8 @@
         "receipts/experiment.json": "602a1f2df3389687e218d67b5b0d42e3096acaabe582f956d463ccb801bc81f7",
         "src/api.json": "b903e0684d0c714f81b42748cd5d58059b5d411160522e2316e8cfcdb917f7f1",
         "src/kernels.c": "ac5da5aa348efed867c4e4c3dbeacfb8d86978f387d0139fa5b1845661a31665",
-        "src/oracle.c": "460be912e90a1eadc68a9e357ca6696cd8c10d3e9d7e66068fc7546bd4e1ad56",
-        "src/test.c": "a88e0385afb732d08043c63a30a9359a01ee2b71d78c9b669e930fc87e359359"
+        "src/oracle.c": "6206ab5ac6bacd833dfe3516cb35309c16fa0c72ecc8f1d6daf818f0ec03c203",
+        "src/test.c": "e951f0979e4f5bcb7c52042a343d3e21d6d3b48d5369d6cbb2cf073e30b7e4e1"
       },
       "cases": 2136,
       "id": "experiment",
@@ -19,7 +19,7 @@
       "accepted": true,
       "basis": {
         "proof/C63.lean": "9cd17d611eb536f9b8ee1dc16a8a2ce94f7235e2c7ec4e6c057561092122be8b",
-        "receipts/originals.json": "6fe1c2b3588bb2ece8035f979fb2b0e0aea2b8892bbcee6d5d29fe64b08746e7"
+        "receipts/originals.json": "59651f003c65255c4dff09fb725162c1368e9938bd265890162836f8135ff4be"
       },
       "cases": 432,
       "id": "image-readback",
@@ -29,10 +29,10 @@
     {
       "accepted": true,
       "basis": {
-        "proof/scope.json": "002f03ba20f15649287212bb7f3f264e39eaa0a0de836d9ed3aeeab1a3f613d9",
+        "proof/scope.json": "f6ddb12a382daa2d4eec9a31abd8e0d1e8949b2a280878e564fa889cb616a3cb",
         "receipts/observations.json": "54b057f12f8ddd4ab250fe09afe650e20364143f2a59a74c68ab9d485f78e705",
         "src/kernels.c": "ac5da5aa348efed867c4e4c3dbeacfb8d86978f387d0139fa5b1845661a31665",
-        "src/oracle.c": "460be912e90a1eadc68a9e357ca6696cd8c10d3e9d7e66068fc7546bd4e1ad56"
+        "src/oracle.c": "6206ab5ac6bacd833dfe3516cb35309c16fa0c72ecc8f1d6daf818f0ec03c203"
       },
       "cases": 9274,
       "id": "reference",
@@ -52,7 +52,7 @@
       "scope": "Freestanding links on x86-64 at -O0, -Os, -O2 and -O3. The host tests also use ASan and UBSan."
     }
   ],
-  "schema": "trism-checks/1",
+  "schema": "copull-checks/1",
   "provenance": {
     "commit": "6841051fb583596aa56b5c671d104d9f3c039cc5",
     "note": "The observations are historical. The basis hashes identify the corresponding files here. Below are the original digests for files changed since the observations. This revision separately replays the C99 checks in verify.sh.",

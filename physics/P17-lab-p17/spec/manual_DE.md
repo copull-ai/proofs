@@ -24,11 +24,11 @@ Das Abstandsquadratgesetz verlangt r²=b·b, r>0 und kr³=dμh²D³. Der Fläche
 
 Argumente und Ergebnisse sind vorzeichenlos. Die Zahl gibt die Bitbreite an. Die Klammer zeigt die Reihenfolge.
 
-carryWord → trism_kepler_carry(d u8, x u8) → u16
+carryWord → copull_kepler_carry(d u8, x u8) → u16
 
-forceWord → trism_kepler_force(d u8, k u8, a u8, b u8) → u32
+forceWord → copull_kepler_force(d u8, k u8, a u8, b u8) → u32
 
-radialWord → trism_kepler_radial(k u8, radius u8) → u32
+radialWord → copull_kepler_radial(k u8, radius u8) → u32
 
 ## Prüfumfang
 

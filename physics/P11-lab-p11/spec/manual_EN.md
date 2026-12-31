@@ -24,11 +24,11 @@ No heat sources. Index i at step t represents physical site i+t. The 40-bit cell
 
 Arguments and results are unsigned. The number gives the width in bits. Parentheses give argument order.
 
-cellWord → trism_thermal_cell(k u8, c u8, left u8, center u8, right u8) → u32
+cellWord → copull_thermal_cell(k u8, c u8, left u8, center u8, right u8) → u32
 
-guardWord → trism_thermal_bound(q u16, k u8) → u8
+guardWord → copull_thermal_bound(q u16, k u8) → u8
 
-massWord → trism_thermal_weight(k u8, c u8) → u16
+massWord → copull_thermal_weight(k u8, c u8) → u16
 
 ## What was checked
 

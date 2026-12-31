@@ -24,11 +24,11 @@ Der Anfangspunkt liegt im offenen Quader mit Halbbreiten 54,36,36. Die Randzone 
 
 Argumente und Ergebnisse sind vorzeichenlos. Die Zahl gibt die Bitbreite an. Die Klammer zeigt die Reihenfolge.
 
-sourceWord → trism_jacobi_source(k u16, r u8, s u8) → u32
+sourceWord → copull_jacobi_source(k u16, r u8, s u8) → u32
 
-speedWord → trism_jacobi_speed(v u16) → u32
+speedWord → copull_jacobi_speed(v u16) → u32
 
-spinWord → trism_jacobi_spin(w u8, x u8) → u32
+spinWord → copull_jacobi_spin(w u8, x u8) → u32
 
 ## Prüfumfang
 

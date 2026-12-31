@@ -24,13 +24,13 @@ W=4、q=12 で h=3 なら上限の分子は96。h=4 では112となり、2Wの�
 
 各入力と出力は符号なし整数。数値はビット幅。括弧内は引数の順序。
 
-growthWord → trism_vortex_growth(omega u8, step u8, scale_minus_one u16) → u32
+growthWord → copull_vortex_growth(omega u8, step u8, scale_minus_one u16) → u32
 
-maximumWord → trism_vortex_maximum(x u8, y u8) → u8
+maximumWord → copull_vortex_maximum(x u8, y u8) → u8
 
-observeWord → trism_vortex_observe(peak u16, omega u8, step u8) → u16
+observeWord → copull_vortex_observe(peak u16, omega u8, step u8) → u16
 
-safeWord → trism_vortex_safe(peak u16, scale_minus_one u16) → u8
+safeWord → copull_vortex_safe(peak u16, scale_minus_one u16) → u8
 
 ## 数値の根拠
 

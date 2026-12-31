@@ -1,0 +1,9 @@
+{
+  "lean": "4.36.0",
+  "author": "Natsuki Yamaguchi",
+  "website": "https://copull.ai",
+  "repository": "https://github.com/copull-ai/proofs",
+  "subjects": {
+    "proof/LanglandsRamanujanShtukaBridge.lean": "5aa3b844cb7eb368a54d28f962a1dbd0911a855fdc9f6d169f0954b6c262dfc4"
+  }
+}

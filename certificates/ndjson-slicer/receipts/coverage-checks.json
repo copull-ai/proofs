@@ -1,0 +1,286 @@
+{
+  "schema": "coverage-audits/1",
+  "active_plan_origin": "Challenge from the portable hosts, solution from an indexed implementation. Original IDs compared with a distinct selector.",
+  "scope": "These checks concern membership and resource limits. They assign no checker verdict to the original inputs.",
+  "original_id_intersections": {
+    "by_side": {
+      "challenge": {
+        "bits": 575478668,
+        "positive": 268899690,
+        "source_sha256": "8877c7ea795aab5af1b892d4075718b2ac6d5c36be3914a2c45814faa4363803",
+        "compared_plan_sha256": "9abd8dbd25791fd4a5f4763f4d6a07c4e905f8f1b12e8768be68af41ba636b24",
+        "local_index_sha256": "7f7a3340b7ee3b3705f5c1453c626d800529094ed1bb4d6cc65bfdf20a522404",
+        "matcher_sha256": "546e0f431fd5815dddd0f3b7cac84c9afdeb160a382c6e001af60a6c75754a74",
+        "paired_extras": 0,
+        "paired_omissions": 0,
+        "single_mismatches": 0
+      },
+      "solution": {
+        "bits": 49723854314,
+        "positive": 29715341337,
+        "source_sha256": "c3072ccce91fe4e6e9cd4019a5508ec39d721cca6058f24f0f20f2fb586dc5c7",
+        "compared_plan_sha256": "69ca396bacbd667132c896e0bf931b9000f7a41f80411c313fe409972f12ca88",
+        "local_index_sha256": "ca339e06e42b49f9b23f075e595d17cfc1aad3b9371915c411b51fcd343a8dc5",
+        "matcher_sha256": "546e0f431fd5815dddd0f3b7cac84c9afdeb160a382c6e001af60a6c75754a74",
+        "paired_extras": 0,
+        "paired_omissions": 0,
+        "single_mismatches": 0
+      }
+    },
+    "comparisons": 50299332982,
+    "positive": 29984241027,
+    "mismatches": 0,
+    "method": "All original table IDs at 29 ranks, intersecting runs of equal membership without hashing the vectors. On these inputs the paired and single-root masks coincide per rank."
+  },
+  "closure_check": {
+    "file": "c99/verify_memberships.c",
+    "sha256": "250d244f8c8de18df6f29252ff58ac1a55235fbc411aaa227eb4ba317c676351",
+    "controls": {
+      "cases": 218,
+      "reject": 55,
+      "accept": 163,
+      "executions": 872,
+      "engines": [
+        "c-verify",
+        "clang-verify",
+        "asan-gcc-verify",
+        "asan-cl-verify"
+      ],
+      "sha256": "dc6a5b42a4f004fb6e9a552f95b545693cdfd5a32767e214a8c1264f3966970c"
+    },
+    "method": "Every required wire reference checked against the selected bits. All uses of a constant collected before testing its declaration membership. An uncut cover must include every row. The same decoder as the streaming host is used. Minimality is outside this check.",
+    "results": {
+      "challenge": {
+        "verification": {
+          "source_sha256": "8877c7ea795aab5af1b892d4075718b2ac6d5c36be3914a2c45814faa4363803",
+          "plan_body_sha256": "fa60320e2afff2239928ab31838c38b4bef22808679a7556994551bfee41b9ed",
+          "active": "fffffffc7fffffff",
+          "cover": "000000007fffffff",
+          "bytes": 1081293505,
+          "lines": 19844093,
+          "names": 711324,
+          "levels": 8906,
+          "expressions": 19009484,
+          "declarations": 114378,
+          "applications": 16388528,
+          "abstractions": 1309139,
+          "wire_edges": 42096972,
+          "implicit": 56833,
+          "required_explicit_lane_edges": 1196843558,
+          "owner_references": 471236,
+          "referenced_bindings": 117683,
+          "target_names": 3858,
+          "target_rows": 3858,
+          "residual_seeds": 14,
+          "cut_instances": 0,
+          "common_uncut_lanes_for_cuts": "0000000000000000",
+          "closure": true,
+          "covered": true
+        },
+        "sorted_witness_sha256": "a9d8f736f330c596db740c4829d18f905179cfc2ada363a7f08b1c3d27e36ce8",
+        "measurements": {
+          "c": {
+            "elapsed": "0:24.79",
+            "peak_rss_KiB": 18560
+          },
+          "clang": {
+            "elapsed": "0:21.34",
+            "peak_rss_KiB": 18688
+          },
+          "asan-gcc": {
+            "elapsed": "1:43.45",
+            "peak_rss_KiB": 31872
+          },
+          "asan-cl": {
+            "elapsed": "0:41.28",
+            "peak_rss_KiB": 30592
+          }
+        }
+      },
+      "solution": {
+        "verification": {
+          "source_sha256": "c3072ccce91fe4e6e9cd4019a5508ec39d721cca6058f24f0f20f2fb586dc5c7",
+          "plan_body_sha256": "4caaa462a214e2c10034a4f99eabe47a1066689de6e9a8e6cd4e4ad51b6495a8",
+          "active": "ffffffffffffffff",
+          "cover": "000000007fffffff",
+          "bytes": 99741333546,
+          "lines": 1714615667,
+          "names": 20514150,
+          "levels": 23558,
+          "expressions": 1691763039,
+          "declarations": 2314919,
+          "applications": 1558188331,
+          "abstractions": 80141359,
+          "wire_edges": 3547353573,
+          "implicit": 640925,
+          "required_explicit_lane_edges": 133656784438,
+          "owner_references": 5669750,
+          "referenced_bindings": 2349788,
+          "target_names": 3858,
+          "target_rows": 3858,
+          "residual_seeds": 11,
+          "cut_instances": 111715,
+          "common_uncut_lanes_for_cuts": "1000000582000000",
+          "closure": true,
+          "covered": true
+        },
+        "sorted_witness_sha256": "62203e11527eb11dcd213ca114e937eebdb86f19289696657d59ced95beafd4b",
+        "measurements": {
+          "c": {
+            "elapsed": "32:06.42",
+            "peak_rss_KiB": 601856
+          }
+        }
+      }
+    }
+  },
+  "both_hosts_solution_summary": [
+    {
+      "lane": "union",
+      "mask": "000000007fffffff",
+      "expression_limit_ok": false,
+      "decls": 2314919,
+      "expressions": 1691763039,
+      "rows": 1714615666,
+      "keep": 0,
+      "cut": 0
+    },
+    {
+      "lane": 5,
+      "mask": "0000000000000020",
+      "expression_limit_ok": true,
+      "decls": 67206,
+      "expressions": 12956049,
+      "rows": 13466097,
+      "keep": 0,
+      "cut": 0
+    },
+    {
+      "lane": 29,
+      "mask": "0000000020000000",
+      "expression_limit_ok": true,
+      "decls": 78828,
+      "expressions": 12741146,
+      "rows": 13352066,
+      "keep": 0,
+      "cut": 0
+    },
+    {
+      "lane": 30,
+      "mask": "0000000040000000",
+      "expression_limit_ok": true,
+      "decls": 406,
+      "expressions": 13373,
+      "rows": 16453,
+      "keep": 0,
+      "cut": 0
+    },
+    {
+      "lane": 31,
+      "mask": "0000000080000000",
+      "expression_limit_ok": true,
+      "decls": 1325686,
+      "expressions": 837809610,
+      "rows": 849997169,
+      "keep": 0,
+      "cut": 0
+    },
+    {
+      "lane": 32,
+      "mask": "0000000100000000",
+      "expression_limit_ok": false,
+      "decls": 2314919,
+      "expressions": 1691763039,
+      "rows": 1714615666,
+      "keep": 0,
+      "cut": 0
+    },
+    {
+      "lane": 33,
+      "mask": "0000000200000000",
+      "expression_limit_ok": true,
+      "decls": 1148099,
+      "expressions": 886115519,
+      "rows": 897852598,
+      "keep": 1000000,
+      "cut": 850000000
+    },
+    {
+      "lane": 34,
+      "mask": "0000000400000000",
+      "expression_limit_ok": false,
+      "decls": 2314916,
+      "expressions": 1691763034,
+      "rows": 1714615655,
+      "keep": 0,
+      "cut": 0
+    },
+    {
+      "lane": 40,
+      "mask": "0000010000000000",
+      "expression_limit_ok": true,
+      "decls": 67206,
+      "expressions": 12956049,
+      "rows": 13466097,
+      "keep": 0,
+      "cut": 0
+    },
+    {
+      "lane": 41,
+      "mask": "0000020000000000",
+      "expression_limit_ok": false,
+      "decls": 2211676,
+      "expressions": 1617991704,
+      "rows": 1639744959,
+      "keep": 0,
+      "cut": 0
+    },
+    {
+      "lane": 51,
+      "mask": "0008000000000000",
+      "expression_limit_ok": false,
+      "decls": 1741625,
+      "expressions": 1230096703,
+      "rows": 1246639260,
+      "keep": 0,
+      "cut": 0
+    }
+  ],
+  "both_hosts_preflight_refusals": [
+    "union of 0 through 30",
+    "lane 41",
+    "lane 51",
+    "lane 33 without explicit consent"
+  ],
+  "independent_capacity_census": {
+    "revision": "45af676e734c2abdf6d3178f86bdf945b701b963",
+    "method": "Equal interned nodes must have equal structural values. A collision can only reduce the number of distinct values. Distinct counts are lower bounds within the indicated selections.",
+    "intersection_ranks_7_to_29": {
+      "expressions": 1229391490,
+      "application": {
+        "rows": 1133350424,
+        "lower_bound": 1133350423,
+        "capacity": 1073741824,
+        "strictly_over": true
+      },
+      "excess": 59608599,
+      "census_source_sha256": "ba1086dc409e8a1f0a89f420008b761fb26dde30839b2f7ef91061e53164264d",
+      "result_sha256": "3aa6564148bb79d7333ca74913b5047a460c317143d80e61d9258bf3d3e529ab"
+    },
+    "lambda": {
+      "capacity": 67108864,
+      "solution": {
+        "rows": 80141359,
+        "lower_bound": 80141359,
+        "excess_lower_bound": 13032495
+      },
+      "rank_7": {
+        "rows": 76424918,
+        "lower_bound": 76424918,
+        "excess_lower_bound": 9316054
+      },
+      "census_source_sha256": "b0bd84b1d9d6061a5bfcc927994051319ebb97b1045051909ee5cb206eaa1f54",
+      "result_sha256": "5eaffcc71dc7000020a7937410cbf19cd73080d87ed69768cbe37e938bd4502e"
+    }
+  }
+}

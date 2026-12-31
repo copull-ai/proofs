@@ -24,11 +24,11 @@ Der Test sagt keine Divergenz jeder einzelnen Eingabe voraus. Die Nenner mehrere
 
 Argumente und Ergebnisse sind vorzeichenlos. Die Zahl gibt die Bitbreite an. Die Klammer zeigt die Reihenfolge.
 
-centerWord → trism_cfl_center(q u8, k u8, same u8, opposite u8) → u16
+centerWord → copull_cfl_center(q u8, k u8, same u8, opposite u8) → u16
 
-guardWord → trism_cfl_guard(active u8, q u8, k u8) → u8
+guardWord → copull_cfl_guard(active u8, q u8, k u8) → u8
 
-sumWord → trism_cfl_sum(center u16, k u8, upstream u8) → u32
+sumWord → copull_cfl_sum(center u16, k u8, upstream u8) → u32
 
 ## Prüfumfang
 

@@ -1,4 +1,7 @@
-/* SPDX-License-Identifier: MIT */
+/* SPDX-License-Identifier: MIT
+ * SPDX-FileCopyrightText: 2026 Natsuki Yamaguchi <https://copull.ai>
+ * https://github.com/copull-ai/proofs
+ */
 #include "arithmetic.h"
 #include <stdlib.h>
 #include <string.h>
@@ -104,11 +107,14 @@ static void export_root(const Piece *g,FILE *f)
 int main(int argc,char **argv)
 {
     Audit *a=calloc(1,sizeof *a);
-    Piece *g=calloc(1,sizeof *g);
+    Piece *g;
+    require(a != NULL,"audit allocation");
+    g=calloc(1,sizeof *g);
+    require(g != NULL,"piece allocation");
     Network *net;
     unsigned pin[508],sq[2][256],u[256],i,k;
     FILE *f,*out;
-    require(a && g && argc==6,"usage check hyp.blif identities.txt left.cnf right.cnf root.blif");
+    require(argc==6,"usage check hyp.blif identities.txt left.cnf right.cnf root.blif");
     net=blif(argv[1]);f=fopen(argv[2],"rb");
     require(f!=NULL,"open witness");bind_original(a,net,f);free(net);
     for(k=0;k<2;++k){

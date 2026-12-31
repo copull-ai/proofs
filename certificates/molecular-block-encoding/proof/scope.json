@@ -1,9 +1,9 @@
 {
-  "lean": "4.36.0",
-  "subjects": {
-    "proof/MolecularBlockEncoding.lean": "f3e0401841a50914cb6332dbaacfd36ef871cb76036c41af76bbbab537ffa48d"
-  },
   "author": "Natsuki Yamaguchi",
-  "website": "https://copull.ai",
-  "repository": "https://github.com/copull-ai/proofs"
+  "lean": "4.36.0",
+  "repository": "https://github.com/copull-ai/proofs",
+  "subjects": {
+    "proof/MolecularBlockEncoding.lean": "92847e53ed4e1647901d734d8700bd23215cb2df87fb962842a8222baab1ce54"
+  },
+  "website": "https://copull.ai"
 }

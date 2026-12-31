@@ -1,22 +1,28 @@
 /* SPDX-License-Identifier: MIT */
-/* Copyright (c) 2026 Natsuki Yamaguchi */
-/* ATmega328P only. Compile this file instead of the portable .c file. */
-#if !defined(__AVR_ATmega328P__)
-#error "Use the C99 directory for this target"
-#endif
-#include "sha256.h"
+/* Copyright (c) 2026 Natsuki Yamaguchi | https://copull.ai | https://github.com/copull-ai/proofs */
+#include "../c99/sha256.h"
+#if defined(__AVR_ATmega328P__)
 #include <avr/pgmspace.h>
+#define TABLE_MEMORY PROGMEM
+#define READ_WORD(addr) pgm_read_dword(addr)
+#elif defined(__AVR__)
+#error "This layout targets the ATmega328P"
+#else
+/* The host replay reads the same tables through ordinary C pointers. */
+#define TABLE_MEMORY
+#define READ_WORD(addr) (*(addr))
+#endif
 
 /* Handwritten reference implementation for arithmetic model tests.
    The compiler and harness are trusted for execution. The Lean proof
    does not certify compiler output equivalence, hardware constant-time
    behavior or physical memory erasure. */
 /* SHA-256 on whole bytes, FIPS 180-4, sections 4 to 6. */
-static const uint32_t initial[8] PROGMEM = {
+static const uint32_t initial[8] TABLE_MEMORY = {
     0x6a09e667u, 0xbb67ae85u, 0x3c6ef372u, 0xa54ff53au,
     0x510e527fu, 0x9b05688cu, 0x1f83d9abu, 0x5be0cd19u
 };
-static const uint32_t round_word[64] PROGMEM = {
+static const uint32_t round_word[64] TABLE_MEMORY = {
     0x428a2f98u, 0x71374491u, 0xb5c0fbcfu, 0xe9b5dba5u,
     0x3956c25bu, 0x59f111f1u, 0x923f82a4u, 0xab1c5ed5u,
     0xd807aa98u, 0x12835b01u, 0x243185beu, 0x550c7dc3u,
@@ -37,7 +43,7 @@ static const uint32_t round_word[64] PROGMEM = {
 
 /* All call sites have 1 <= r <= 31. */
 static uint32_t rotr(uint32_t x, unsigned int r) {
-    return (x >> r) | (x << (32u - r));
+    return (x >> (r & 31u)) | (x << ((0u - r) & 31u));
 }
 
 static uint32_t load_be(const uint8_t *p) {
@@ -70,7 +76,7 @@ static void compress(sha256_ctx *ctx) {
             w[i] += s0 + w[(i + 9u) & 15u] + s1;
         }
         t1 = h + (rotr(e, 6u) ^ rotr(e, 11u) ^ rotr(e, 25u))
-             + ((e & f) ^ (~e & g)) + pgm_read_dword(&round_word[j]) + w[i];
+             + ((e & f) ^ (~e & g)) + READ_WORD(&round_word[j]) + w[i];
         t2 = (rotr(a, 2u) ^ rotr(a, 13u) ^ rotr(a, 22u))
              + ((a & b) ^ (a & c) ^ (b & c));
         h = g; g = f; f = e; e = d + t1;
@@ -83,7 +89,7 @@ static void compress(sha256_ctx *ctx) {
 int sha256_init(sha256_ctx *ctx) {
     unsigned int i;
     if (ctx == NULL) return 0;
-    for (i = 0; i < 8u; ++i) ctx->h[i] = pgm_read_dword(&initial[i]);
+    for (i = 0; i < 8u; ++i) ctx->h[i] = READ_WORD(&initial[i]);
     ctx->lo = 0u;
     ctx->hi = 0u;
     return 1;

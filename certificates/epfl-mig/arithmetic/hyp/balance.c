@@ -1,4 +1,7 @@
-/* SPDX-License-Identifier: MIT */
+/* SPDX-License-Identifier: MIT
+ * SPDX-FileCopyrightText: 2026 Natsuki Yamaguchi <https://copull.ai>
+ * https://github.com/copull-ai/proofs
+ */
 #include "arithmetic.h"
 #include <stdlib.h>
 #include <string.h>
@@ -6,12 +9,14 @@
 enum { ROWS=260000, TERMS=350000 };
 typedef struct { uint64_t key; Word w; } Monomial;
 typedef struct { Mask key; Word w; } Term;
-static Monomial terms[ROWS];
-static Term pool[TERMS];
-static unsigned used,bad[38][4],tests,cells,exc,generated;
-static uint64_t top;
+typedef struct {
+    Monomial terms[ROWS];
+    Term pool[TERMS];
+    unsigned used,bad[38][4],tests,cells,exc,generated;
+    uint64_t top;
+} EquationWork;
 
-static Word plus(Word x,Word y)
+static Word plus(EquationWork *ctx, Word x,Word y)
 {
     uint64_t c=0;
     unsigned i;
@@ -20,14 +25,14 @@ static Word plus(Word x,Word y)
         c=(uint64_t)(t<x.limb[i] || a<t);
         x.limb[i]=a;
     }
-    x.limb[3]&=top;
+    x.limb[3]&=ctx->top;
     return x;
 }
-static Word negate(Word x)
+static Word negate(EquationWork *ctx, Word x)
 {
     unsigned i;
     for(i=0;i<4;++i)x.limb[i]=~x.limb[i];
-    return plus(x,(Word){{1,0,0,0}});
+    return plus(ctx, x,(Word){{1,0,0,0}});
 }
 static int nonzero(Word x){
     return (x.limb[0]|x.limb[1]|x.limb[2]|x.limb[3])!=0;
@@ -38,17 +43,17 @@ static Word power(unsigned i){
     x.limb[i/64u]=UINT64_C(1)<<(i%64u);
     return x;
 }
-static Word mul(Word x,int v){
+static Word mul(EquationWork *ctx, Word x,int v){
     Word z={{0}};
     unsigned k=(unsigned)(v<0?-v:v);
     while(k){
-        if(k&1u)z=plus(z,x);
-        x=plus(x,x);
+        if(k&1u)z=plus(ctx, z,x);
+        x=plus(ctx, x,x);
         k>>=1;
     }
-    return v<0?negate(z):z;
+    return v<0?negate(ctx, z):z;
 }
-static Word read_factor(FILE *in){
+static Word read_factor(EquationWork *ctx, FILE *in){
     Word x={{0}};
     unsigned i;
     for(i=0;i<64;++i){
@@ -57,7 +62,7 @@ static Word read_factor(FILE *in){
         require((c>='0'&&c<='9')||(c>='a'&&c<='f'),"factor");
         x.limb[j]=(x.limb[j]<<4)|(unsigned)(c<='9'?c-'0':c-'a'+10);
     }
-    require(fgetc(in)=='\n' && nonzero(x) && !(x.limb[3]&~top),"factor range");
+    require(fgetc(in)=='\n' && nonzero(x) && !(x.limb[3]&~ctx->top),"factor range");
     return x;
 }
 static void difference(int *val,unsigned m){
@@ -66,38 +71,38 @@ static void difference(int *val,unsigned m){
         for(j=0;j<(1u<<m);++j)
             if((j>>k)&1u)val[j]-=val[j^(1u<<k)];
 }
-static void cell(Piece *a,FILE *f,unsigned id)
+static void cell(EquationWork *ctx, Piece *a,FILE *f,unsigned id)
 {
     unsigned v[3],head=0,t=0,j,k,m;
     int val[8]={0};
     Word w;
-    if(id<cells)head=number(f);
+    if(id<ctx->cells)head=number(f);
     for(j=0;j<3;++j)v[j]=number(f);
     m=v[2]?3u:2u;
     require(v[0]>0 && v[0]<v[1] && v[1]<a->limit &&
             (!v[2] || (v[1]<v[2] && v[2]<a->limit)),"cut indices");
-    if(id<cells){
+    if(id<ctx->cells){
         require(head>a->ni && head<a->limit && head>v[m-1u],"cut root");
         for(j=0;j<(1u<<m);++j){
             row_start(a,v,m,j);
             val[j]=(int)read_lit(a,2u*head);
-            ++tests;
+            ++ctx->tests;
         }
     }else{
-        unsigned b=id-cells;
+        unsigned b=id-ctx->cells;
         t=number(f);require(b<38 && m==3 && t<8,"exception");
-        for(k=0;k<3;++k)bad[b][k]=v[k];
-        bad[b][3]=t;
+        for(k=0;k<3;++k)ctx->bad[b][k]=v[k];
+        ctx->bad[b][3]=t;
         val[t]=1;
     }
-    w=read_factor(f);
-    if(head)a->weight[head]=plus(a->weight[head],negate(w));
+    w=read_factor(ctx, f);
+    if(head)a->weight[head]=plus(ctx, a->weight[head],negate(ctx, w));
     difference(val,m);
     for(j=0;j<(1u<<m);++j)if(val[j]){
         uint64_t key=0;
         for(k=0;k<m;++k)if((j>>k)&1u)key=(key<<20)|v[k];
-        require(used<ROWS,"term capacity");
-        terms[used++]=(Monomial){key,mul(w,val[j])};
+        require(ctx->used<ROWS,"term capacity");
+        ctx->terms[ctx->used++]=(Monomial){key,mul(ctx, w,val[j])};
     }
 }
 static int cmp(const void *p,const void *q)
@@ -105,15 +110,15 @@ static int cmp(const void *p,const void *q)
     const Monomial *a=p,*b=q;
     return (a->key>b->key)-(a->key<b->key);
 }
-static void reduce(Piece *a)
+static void reduce(EquationWork *ctx, Piece *a)
 {
     unsigned i=0;
-    qsort(terms,used,sizeof(*terms),cmp);
-    while (i<used) {
-        uint64_t key=terms[i].key;
+    qsort(ctx->terms,ctx->used,sizeof(*ctx->terms),cmp);
+    while (i<ctx->used) {
+        uint64_t key=ctx->terms[i].key;
         Word s={{0}};
-        do { s=plus(s,terms[i++].w); } while(i<used && terms[i].key==key);
-        if (key<a->limit) a->weight[key]=plus(a->weight[key],s);
+        do { s=plus(ctx, s,ctx->terms[i++].w); } while(i<ctx->used && ctx->terms[i].key==key);
+        if (key<a->limit) a->weight[key]=plus(ctx, a->weight[key],s);
         else require(!nonzero(s),"internal nonlinear coefficient");
     }
 }
@@ -122,24 +127,24 @@ static int lit(unsigned w)
     int x=(int)(w/2u);
     return w%2u?-x:x;
 }
-static void cnf(const Piece *a,FILE *f)
+static void cnf(EquationWork *ctx, const Piece *a,FILE *f)
 {
     unsigned i,j;
-    fprintf(f,"p cnf %u %u\n",a->limit-1u+exc,3u*((a->limit-1u-a->ni)+exc)+1u);
+    fprintf(f,"p cnf %u %u\n",a->limit-1u+ctx->exc,3u*((a->limit-1u-a->ni)+ctx->exc)+1u);
     for (i=a->ni+1u;i<a->limit;++i) {
         int x=lit(a->gate[i].a),y=lit(a->gate[i].b);
         fprintf(f,"-%u %d 0\n-%u %d 0\n%u %d %d 0\n",i,x,i,y,i,-x,-y);
     }
-    for (i=0;i<exc;++i)
+    for (i=0;i<ctx->exc;++i)
         for (j=0;j<3;++j)
-            fprintf(f,"-%u %s%u 0\n",i+a->limit,((bad[i][3]>>j)&1u)?"":"-",bad[i][j]);
-    for (i=0;i<exc;++i) fprintf(f,"%u ",i+a->limit);
+            fprintf(f,"-%u %s%u 0\n",i+a->limit,((ctx->bad[i][3]>>j)&1u)?"":"-",ctx->bad[i][j]);
+    for (i=0;i<ctx->exc;++i) fprintf(f,"%u ",i+a->limit);
     fputs("0\n",f);
 }
-static void append(Mask key,Word w)
+static void append(EquationWork *ctx, Mask key,Word w)
 {
-    require(generated<TERMS,"square term budget");
-    pool[generated++]=(Term){key,w};
+    require(ctx->generated<TERMS,"square term budget");
+    ctx->pool[ctx->generated++]=(Term){key,w};
 }
 static int compare_mask(const void *p,const void *q)
 {
@@ -148,10 +153,10 @@ static int compare_mask(const void *p,const void *q)
     return (a.lo>b.lo)-(a.lo<b.lo);
 }
 static Mask union_mask(Mask a,Mask b){return (Mask){a.lo|b.lo,a.hi|b.hi};}
-static void square(Piece *a)
+static void square(EquationWork *ctx, Piece *a)
 {
     unsigned i,j,k,rows=0,live=0;
-    if(nonzero(a->weight[0]))append((Mask){0,0},a->weight[0]);
+    if(nonzero(a->weight[0]))append(ctx, (Mask){0,0},a->weight[0]);
     for(i=1;i<a->limit;++i)if(nonzero(a->weight[i])){
         unsigned v[6],n=0;
         Mask m=a->support[i];
@@ -173,49 +178,53 @@ static void square(Piece *a)
         for(j=0;j<(1u<<n);++j)if(val[j]){
             Mask z={0,0};
             for(k=0;k<n;++k)if((j>>k)&1u)z=union_mask(z,a->support[v[k]]);
-            append(z,mul(a->weight[i],val[j]));
+            append(ctx, z,mul(ctx, a->weight[i],val[j]));
         }
     }
     for(i=1;i<=128;++i){
-        append(a->support[i],negate(power(2u*i-2u)));
+        append(ctx, a->support[i],negate(ctx, power(2u*i-2u)));
         for(j=i+1u;j<=128;++j)
-            append(union_mask(a->support[i],a->support[j]),negate(power(i+j-1u)));
+            append(ctx, union_mask(a->support[i],a->support[j]),negate(ctx, power(i+j-1u)));
     }
-    qsort(pool,generated,sizeof(*pool),compare_mask);
-    for(i=0;i<generated;){
+    qsort(ctx->pool,ctx->generated,sizeof(*ctx->pool),compare_mask);
+    for(i=0;i<ctx->generated;){
         unsigned base=i;
         Word z={{0}};
-        do{z=plus(z,pool[i++].w);}while(i<generated && !compare_mask(&pool[base],&pool[i]));
+        do{z=plus(ctx, z,ctx->pool[i++].w);}while(i<ctx->generated && !compare_mask(&ctx->pool[base],&ctx->pool[i]));
         require(!nonzero(z),"residual square coefficient");
     }
-    printf("square 128 to 256, %u residual wires, %u rows, %u terms\n",live,rows,generated);
+    printf("square 128 to 256, %u residual wires, %u rows, %u terms\n",live,rows,ctx->generated);
 }
 
 void balance(Piece *a,unsigned count,unsigned exceptions,FILE *in,const char *name)
 {
     unsigned i;
-    cells=count;exc=exceptions;used=tests=generated=0;
-    require((a->no==256 && a->ni==128 && exc && exc<=38)||
-            (a->no==254 && a->ni==508 && !exc),"equation dimensions");
-    top=UINT64_MAX>>(256u-a->no);
+    EquationWork *ctx=calloc(1,sizeof *ctx);
+    require(ctx != NULL,"equation work allocation");
+    ctx->cells=count;
+    ctx->exc=exceptions;
+    require((a->no==256 && a->ni==128 && ctx->exc && ctx->exc<=38)||
+            (a->no==254 && a->ni==508 && !ctx->exc),"equation dimensions");
+    ctx->top=UINT64_MAX>>(256u-a->no);
     for(i=0;i<a->no;++i){
         unsigned w=a->output[i];
         Word z=power(i);
-        if(w&1u){a->weight[0]=plus(a->weight[0],z);z=negate(z);}
-        if(w>=2u)a->weight[w>>1]=plus(a->weight[w>>1],z);
+        if(w&1u){a->weight[0]=plus(ctx, a->weight[0],z);z=negate(ctx, z);}
+        if(w>=2u)a->weight[w>>1]=plus(ctx, a->weight[w>>1],z);
     }
-    for(i=0;i<cells+exc;++i)cell(a,in,i);
-    reduce(a);
-    printf("%u cuts, %u truth rows, %u excluded rows\n",cells,tests,exc);
-    if(exc){
+    for(i=0;i<ctx->cells+ctx->exc;++i)cell(ctx, a,in,i);
+    reduce(ctx, a);
+    printf("%u cuts, %u truth rows, %u excluded rows\n",ctx->cells,ctx->tests,ctx->exc);
+    if(ctx->exc){
         FILE *cn;
-        square(a);
+        square(ctx, a);
         cn=fopen(name,"wb");
-        require(cn!=NULL,"write CNF");cnf(a,cn);
+        require(cn!=NULL,"write CNF");cnf(ctx, a,cn);
         require(!ferror(cn) && fclose(cn)==0,"finish CNF");
     }else{
-        for(i=1;i<=508;++i)a->weight[i]=plus(a->weight[i],negate(power((i-1u)%254u)));
+        for(i=1;i<=508;++i)a->weight[i]=plus(ctx, a->weight[i],negate(ctx, power((i-1u)%254u)));
         for(i=0;i<a->limit;++i)require(!nonzero(a->weight[i]),"residual sum coefficient");
         puts("addition modulo 2^254");
     }
+    free(ctx);
 }

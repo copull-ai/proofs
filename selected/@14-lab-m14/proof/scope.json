@@ -11,13 +11,13 @@
   "level": "archival",
   "limits": "A tie has zero gap in both directions. The order bit is not complemented there. The Lean result concerns each original module. The separate C99 experiment has finite comparisons only.",
   "original_count": 1,
-  "originals": "067025442c85c38b3d3db54c250e4c1e04dcacfe048fdb1cda857e01dba2bde0",
+  "originals": "528aaafa5dba9879bdf45281a72d38ac0d6a9fc598612b034e30770bcbe7481b",
   "subjects": {
     "proof/Argument.md": "9ff7f85375b45247971cf310282ddffa19329bb40aec53275d98c1fd89ad970c",
-    "proof/B51.lean": "2d18a262d9982c71279233fb5a9ce367aca543c907f5f6038559526c4125d89e",
-    "receipts/originals.json": "067025442c85c38b3d3db54c250e4c1e04dcacfe048fdb1cda857e01dba2bde0",
+    "proof/B51.lean": "e3b374d2e1d7a8a706feb2a7d2ef8409789255ebd1e2607f504795cee853dea7",
+    "receipts/originals.json": "528aaafa5dba9879bdf45281a72d38ac0d6a9fc598612b034e30770bcbe7481b",
     "src/kernels.c": "6a6149ab98fb3a74e699b02de7be8d455d88c37e5bef83162407451b3dc29577",
-    "src/oracle.c": "b666ccb3552ba8edc69afde765bee5455fb8fa80f244b6a050f086dbd36bfe44"
+    "src/oracle.c": "4b1d28d48622f8398eecd02452028851dc35c95bb63c46eeecf7759443011c68"
   },
   "version": "1"
 }

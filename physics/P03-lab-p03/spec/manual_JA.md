@@ -24,11 +24,11 @@ POSIX 環境で ISO C99 コンパイラを用意し（Python 不要）、展開�
 
 各入力と出力は符号なし整数。数値はビット幅。括弧内は引数の順序。
 
-pickWord → trism_hodge_pick(control u8, at_zero u8, otherwise u8) → u8
+pickWord → copull_hodge_pick(control u8, at_zero u8, otherwise u8) → u8
 
-pressureWord → trism_hodge_pressure(repeated u8, other u8) → u32
+pressureWord → copull_hodge_pressure(repeated u8, other u8) → u32
 
-projectWord → trism_hodge_project(x u8, y u8, z u8) → u32
+projectWord → copull_hodge_project(x u8, y u8, z u8) → u32
 
 ## 数値の根拠
 

@@ -35,6 +35,11 @@ while IFS= read -r -d '' path; do
         certificates/quantum-kernels/*|certificates/molecular-block-encoding/*|certificates/reflected-factors/*)
             IFS=/ read -r shelf edition rest <<< "$path"
             echo "$edition" >> "$PLAN/native" ;;
+        certificates/gaussian-positivity/*|certificates/langlands-ramanujan/*|certificates/ndjson-slicer/*)
+            IFS=/ read -r shelf edition rest <<< "$path"
+            echo "$edition" >> "$PLAN/native" ;;
+        certificates/heavyweight-quantum/*|certificates/kagome-nmr/*)
+            echo quantum >> "$PLAN/native" ;;
         certificates/rocket-landing/*) echo rocket-landing >> "$PLAN/native" ;;
         certificates/sign-uncertainty/*Spline*.lean|certificates/sign-uncertainty/verify_93_spline_record.c)
             echo spline >> "$PLAN/native" ;;
@@ -69,8 +74,14 @@ fi
 while read -r dir source module; do
     src=certificates/$dir/proof/$module.lean
     c=certificates/$dir/$source.c
-    if [[ -v changed[$src] || -v changed[$c] ]]; then
-        [[ -f $c && -f $src ]]
+    host=$c
+    case "$dir" in
+        gaussian-positivity) host=certificates/$dir/c99/gaussian_kernel_cert.c ;;
+        langlands-ramanujan) host=certificates/$dir/c99/langlands_bridge_cert.c ;;
+        ndjson-slicer) host=certificates/$dir/c99/export_cone_slicer_cert.c ;;
+    esac
+    if [[ -v changed[$src] || -v changed[$c] || -v changed[$host] ]]; then
+        [[ -f $host && -f $c && -f $src ]]
         echo "$c $src -" >> "$PLAN/pairs"
     fi
 done <<'PAIRS'
@@ -87,6 +98,12 @@ fermion-hopping c99/fermion_hopping_cert FermionHopping
 quantum-kernels c99/quantum_kernels_cert QuantumKernels
 molecular-block-encoding c99/molecular_block_cert MolecularBlockEncoding
 reflected-factors c99/reflected_factors_cert ReflectedFactorBounds
+spin-exchange spin_cert SpinExchange
+heavyweight-quantum c99/heavyweight_quantum_cert HeavyweightQuantumBounds
+kagome-nmr c99/kagome_nmr_cert KagomeNmrBounds
+gaussian-positivity c99/gaussian_kernel_scalar GaussianKernelPositivityCore
+langlands-ramanujan c99/langlands_bridge_scalar LanglandsRamanujanShtukaBridge
+ndjson-slicer c99/export_cone_slicer_kernel ExportConeSlicerCore
 PAIRS
 for list in lean native pairs; do
     sort -u -o "$PLAN/$list" "$PLAN/$list"

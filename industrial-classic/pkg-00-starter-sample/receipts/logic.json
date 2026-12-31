@@ -6,7 +6,7 @@
       "Python"
     ],
     "core_clauses": 3659,
-    "format": "LRAT with positive RUP hints",
+    "format": "RUP with ordered positive clause hints",
     "full_replay": true,
     "hints": 100928,
     "learned": 2512

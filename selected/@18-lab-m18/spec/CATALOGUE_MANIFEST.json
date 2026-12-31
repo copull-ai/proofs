@@ -26,7 +26,7 @@
   "sources": [
     {
       "filename": "proof/S59.lean",
-      "source_sha256": "ac69234e1734e4eaa8a2352bf93edefc37212dcd8eb76344ab66a27afe199cf5",
+      "source_sha256": "cb6657aad6e0741260600c8b8352b7ed271d1dbcf977c1c3513b70008df2be4d",
       "signatures": [
         {
           "declaration": "theorem cubic_shell_integer : RawConfiguration 3 12 2 (unpackCloud (roots 1))",

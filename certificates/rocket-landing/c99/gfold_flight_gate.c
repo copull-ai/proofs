@@ -136,7 +136,7 @@ static void advance(Flight *f, const GFoldProblem *p, const GFoldCertificate *c,
     f->fuel += c->sigma[k];
 }
 
-/* The dual bound is compared to the unweighted sum of slacks.
+/* The estimate from duality is compared to the unweighted sum of slacks.
  * Multiplying both by the positive time step preserves the ratio. */
 static uint32_t terminal_check(const Flight *f)
 {

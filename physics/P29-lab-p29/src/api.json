@@ -1,6 +1,6 @@
 {
   "bondWord": {
-    "entry": "trism_toda_bond",
+    "entry": "copull_toda_bond",
     "examples": [
       [
         0,
@@ -142,7 +142,7 @@
     "result": 32
   },
   "edgeWord": {
-    "entry": "trism_toda_edge",
+    "entry": "copull_toda_edge",
     "examples": [
       [
         0,
@@ -318,7 +318,7 @@
     "result": 32
   },
   "pivotWord": {
-    "entry": "trism_toda_pivot",
+    "entry": "copull_toda_pivot",
     "examples": [
       [
         0,

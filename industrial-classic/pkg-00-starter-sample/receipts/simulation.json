@@ -1,6 +1,6 @@
 {
   "blocks": {
-    "trism_word": {
+    "copull_word": {
       "checks": {
         "O0": "13d3697be63a3efd68bfeafb632c93983564854943cf7d00ce64ddb8f7e8be21",
         "O2": "4414d873ff47b46ad942762e6078fb41f1bae7183bcf8c11c6c797c765ec1996",
@@ -15,7 +15,7 @@
       ],
       "sha256": "c2bc7ec1c64f9a095e9947b5c552152e9769ccd0a265528aacaa17fed002ebd7",
       "shape": "scalar",
-      "wrapper": "sf_trism_word.c"
+      "wrapper": "sf_copull_word.c"
     }
   },
   "dependencies": {
@@ -23,7 +23,7 @@
   },
   "files": {
     "HOWTO.md": "c4da853d79ae6102a3f362331e4dba2d66ee95a1d15ae4dede7999f9ed3958e4",
-    "sf_trism_word.c": "c2bc7ec1c64f9a095e9947b5c552152e9769ccd0a265528aacaa17fed002ebd7"
+    "sf_copull_word.c": "c2bc7ec1c64f9a095e9947b5c552152e9769ccd0a265528aacaa17fed002ebd7"
   },
   "kind": "C99 simulated callbacks, no proprietary runtime",
   "documentation": {

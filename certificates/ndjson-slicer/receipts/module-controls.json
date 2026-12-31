@@ -1,0 +1,306 @@
+{
+  "schema": "module-view-checks/1",
+  "checker": {
+    "name": "con-ron",
+    "distribution": "leanprover/lean4:v4.37.1",
+    "revision": "45af676e734c2abdf6d3178f86bdf945b701b963",
+    "binary_sha256": "ef7244959fe53aa85dfab5ce08ae0d53c3830f24258871620c8c10957287d5de",
+    "flags": [
+      "--verified",
+      "--jobs=1"
+    ]
+  },
+  "mode": "--olean --modular, with and without --compare. The graph-only commands omit --olean. All checks use the same search directory per fixture.",
+  "data": "Locally serialized, extension-free module data. Every module has isModule=true. Imports are exported without importAll. An empty solution root imports the final proof module. The theorem views expose safe signatures with the original name, type and universes. All original constant records remain in the private part in the positive controls.",
+  "scope": "Data protocol controls only. One artificial obligation on a real theorem from the solution prefix. These checks do not certify the full solution, the original challenge or a data converter.",
+  "synthetic": {
+    "modules": 3,
+    "with_challenge": 4,
+    "tests": {
+      "graph-ok": {
+        "exit": 0,
+        "output_sha256": "df094e1844c3bfe9d22db293a393440c660ff8ac613bb4ce338f71182762d22e"
+      },
+      "compared-graph-ok": {
+        "exit": 0,
+        "output_sha256": "7523642ce0b55e14025d4e1497e23f3426383ba10f8258be00d3fb35aedd782a"
+      },
+      "cycle-reject": {
+        "exit": 1,
+        "output_sha256": "05769eeeaab0c6d1853d4b359d20cddb1214ba2d4bb70c53d91595fc78b7a23f"
+      },
+      "standalone-one": {
+        "exit": 0,
+        "output_sha256": "98b65a664788112207e9bc5efa25790f80d1cb383773f2ad02ad2864dfba1c23"
+      },
+      "standalone-two": {
+        "exit": 0,
+        "output_sha256": "98b65a664788112207e9bc5efa25790f80d1cb383773f2ad02ad2864dfba1c23"
+      },
+      "standalone-end": {
+        "exit": 0,
+        "output_sha256": "905b366968efe1d66224949e92f1256b5baff65b50e5be827cc824ac7ff3adb8"
+      },
+      "full": {
+        "exit": 0,
+        "output_sha256": "1c41d3458cceb438a6df991435ae8cf98981539938a24564fc2796552545e3c9"
+      },
+      "cmp": {
+        "exit": 0,
+        "output_sha256": "3cd2edc45b90df8261a04b138d3f22ba274c3dc18d5a5d05abe1f1ea79c6bb8c"
+      },
+      "claim-check": {
+        "exit": 0,
+        "output_sha256": "ee7a3b08097b13667c423a30f7f0013d9049137ba2adfffc851dbf983374ae07"
+      },
+      "bad-goal": {
+        "exit": 1,
+        "output_sha256": "0947326b9386797b0a2923da842ed26683f088a0fb3a58f3d1220b2e6d14dc56"
+      },
+      "bad-producer": {
+        "exit": 1,
+        "output_sha256": "fcca4a5b903103bba9f5c8eed58e31090a77fb94dd2bc997e4e92e83e894bb42"
+      },
+      "bad-context": {
+        "exit": 0,
+        "output_sha256": "98b65a664788112207e9bc5efa25790f80d1cb383773f2ad02ad2864dfba1c23"
+      },
+      "bad-combined": {
+        "exit": 1,
+        "output_sha256": "05bdd4122efac8be3096b9ad20a8dd3c6c6ef4a25a28991d1918b4a8eb87b89d"
+      },
+      "bad-combined-cmp": {
+        "exit": 1,
+        "output_sha256": "355527c5095eb53271eebcbbfa7ee6236f7e4dd0e6dbbbe87048c56f55431185"
+      },
+      "bad-signature": {
+        "exit": 1,
+        "output_sha256": "6d8a594558c1c23ab88ad97ed94bf8e69d1f40cb9641ae560f0d1e6aeb1bade4"
+      },
+      "bare": {
+        "exit": 2,
+        "output_sha256": "69d9e231baa0c9c7bce45e1b20fe1450911a0e7414582e071405f624b6e5e2d4"
+      }
+    },
+    "file_sha256": {
+      "BareInterface.olean": "1d558380622679b3a08e0e543ba8134a89d0e987f25e3672ae694b44e1fe395b",
+      "BrokenConsumer.olean": "82d2c8269a9c8d6dd9348e0a2c9725ff2e6c9fad80a7ab5c1a2c453a56eb714e",
+      "BrokenEnd.olean": "de80879825459214de1821bd23ff55bbeb96c7e3e97a0049a41e3a72f8b95173",
+      "BrokenProducer.olean": "b716590152d4a568a15daf37dceece3f0f562efc35f356f803bea42a63611464",
+      "Claim.olean": "6004557a9dee1db3698c207407a7ed750ffb068ef8465e549ee5d6931823e642",
+      "CycleA.olean": "e2ec2ee0e20938a46653223dac9e61a76f84c2ac9550d4066eb92feb1d211fff",
+      "CycleB.olean": "d19c50039d09ea1dcfed24c708892b711103c55f8414e1e0149f0af910f2ce34",
+      "DifferentType.olean": "78b25a97bc6adc62cfc25094ffec3aa67f139359b73ab47e41eb4b46cf1f78c2",
+      "StableEnd.olean": "74a782e998dd60a841ff4a41a9e97171455883b10a1022e8b130fc214c551774",
+      "StableOne.olean": "35fc9370deab1a4a7b0d0d40562ffe0912b742f1f004706bda4bdc0500f3900a",
+      "StableTwo.olean": "e4df4281dda74cace447c2cb7bfc1d1a0e5cab9b0d6a74ed6575116d23aad553",
+      "WrongClaim.olean": "0dd7123467a40b4d16e5550196c34aa7f6b182568bb026a4562db1c90885bee3",
+      "BareInterface.olean.server": "9f7b602d82b68370b20001daa18d668c159d07e97b607dac260aefd4c1bbfe41",
+      "BrokenConsumer.olean.server": "c2487d27ac967438616fae49137714454f0b86294663732bc8ceee5cfddbd5bd",
+      "BrokenEnd.olean.server": "5b1bf39e9daeb4afade3dda7411de0e01b5fbdcd8207f067497098ba2d9545dd",
+      "BrokenProducer.olean.server": "daaa959ec636b676e68f76dc677399689605651059293d79f08be58cb8953569",
+      "Claim.olean.server": "6fa0ed55456f3f145ad32bbf0a08b41378c26875564b40bc99f6f3e8f75feaec",
+      "CycleA.olean.server": "2f40e3afa9d8631727aea645214fe896724b96b4a2897c20bee3209abaf320cf",
+      "CycleB.olean.server": "cf2190c336f29dad7aedd28ac0db46979bdbba7dd42ec61e33c13b6e7a08e39f",
+      "DifferentType.olean.server": "18b015a42a91572c0f9c6fd9ead07df3249a68ba26c4e3e75485928561cc86cd",
+      "StableEnd.olean.server": "893831a2380a33f1b85aea4c9a536e3c5049f481c22fce49073035f479d602b9",
+      "StableOne.olean.server": "b0c6b961ff7d94152c031630e027063f0bcb1be4d39c5cb05e7aa707db5d7a4a",
+      "StableTwo.olean.server": "43130336c9e1b3c178f8cda51d03b3f1d15340403c0aa7de2cf254c46a3bfc8e",
+      "WrongClaim.olean.server": "8e59157a02fdc5de4917ae30d3aec76ae947c4e01c499af446197515ef9140bf",
+      "BareInterface.olean.private": "0d530de25cb47cb5305da4727e78a2dbadf420e2cbd79f19c91aba9aad25e938",
+      "BrokenConsumer.olean.private": "521a963c068a9ea8ba98cecf4ae1c225aefabb54dcb53c978553a8a4f41f2af9",
+      "BrokenEnd.olean.private": "829ef300d9a4aa1c7029ddddead8ccdd333613c52d764e61b2286c6fac488878",
+      "BrokenProducer.olean.private": "4cf639198469336ae7fc1e5bf6678574b667f2b48b55df640bbb47c28baff76d",
+      "Claim.olean.private": "69cd55e9347b7e05d5bef578102d9ec65090d71c53b75a59b44d52abe2e3aea8",
+      "CycleA.olean.private": "de3657134e089c62ec5fdf40ec92521febb2a7b465862bbe1aaf925df3de002b",
+      "CycleB.olean.private": "d233e2207a4d3e20bbc27d6914240ce318333929886c9ae14bf3b46e1f89e780",
+      "DifferentType.olean.private": "ed656b9720ea1443b3cf6c6da5831c8e1762bb28f5aee84cd459e2844547658c",
+      "StableEnd.olean.private": "abe103f4b6de2d76610cb8b760d99d1f0eb5f7daac8d35e0131cda6ea751e358",
+      "StableOne.olean.private": "1647de410d88b4eb1020c11854cdd43475fda418dbbd3846cd7eb279bc8f0e9f",
+      "StableTwo.olean.private": "02c41231936e9a62e53cdc37cd67d31c5549e7e3635aa69896661e2b5b06c0d6",
+      "WrongClaim.olean.private": "792c3cd640dc1a84a44ae0e631a2d041ade89608e248067e8f2a3bebfed33326"
+    },
+    "negative_cases": [
+      "cycle",
+      "wrong goal",
+      "bad producer",
+      "type mismatch in an exported view",
+      "unsupported axiom"
+    ]
+  },
+  "real_prefix": {
+    "source": {
+      "complete": true,
+      "source_sha256": "9de81864c7f832e408a406fbf78e9d45963957f700b91be20b54eda7a122b0e4",
+      "modules": 4,
+      "rows": 1000000,
+      "decls": 11357
+    },
+    "constants_per_module": [
+      {
+        "module": "RealOne",
+        "constants": 3961,
+        "theorems": 1834
+      },
+      {
+        "module": "RealTwo",
+        "constants": 3014,
+        "theorems": 1858
+      },
+      {
+        "module": "RealThree",
+        "constants": 2769,
+        "theorems": 1867
+      },
+      {
+        "module": "RealFour",
+        "constants": 2557,
+        "theorems": 1922
+      }
+    ],
+    "theorems": 7481,
+    "constant_records": 12301,
+    "declaration_groups": 11357,
+    "modules_with_facade": 5,
+    "compared_modules": 6,
+    "obligations": 1,
+    "target": "_private.Init.Prelude.0.noConfusion_of_Nat.aux",
+    "tests": {
+      "graph": {
+        "exit": 0,
+        "output_sha256": "5b4e63f777712df021b5a51be0d00d1e5b77ef693e5eeb9e9f8aac15b2195ba1"
+      },
+      "compared-graph": {
+        "exit": 0,
+        "output_sha256": "e6b95e411a393c5ae86195f35c5da5314175296e35ec97537ae90a637632e49d"
+      },
+      "module-one": {
+        "exit": 0,
+        "output_sha256": "27496e483f992e14fc11866119e02e25080c7474eb5f213f3dfa658a26f3fff0"
+      },
+      "module-four": {
+        "exit": 0,
+        "output_sha256": "d4c2171770f4f00faf4af91c78b37a74af8d839442f75fd40d511fb1c51115f6"
+      },
+      "full": {
+        "exit": 0,
+        "output_sha256": "ed8eab919c590536ef6160086a686ac4631a70d0a152d75f31cfef2dbddbb9ca",
+        "elapsed": "0:05.79",
+        "peak_rss_KiB": 172088
+      },
+      "cmp": {
+        "exit": 0,
+        "output_sha256": "cc652c1638065289a5bdf4155f1da06a4be701cda32230e65aabbb5c4f986860",
+        "elapsed": "0:06.20",
+        "peak_rss_KiB": 172092
+      },
+      "claim-check": {
+        "exit": 0,
+        "output_sha256": "8b7e9ee99bba4addca99680033323f6911f9b7f6aa0bae98849a9c1efca7d57c"
+      },
+      "bad-alone": {
+        "exit": 1,
+        "output_sha256": "e9d7d8145d8b1eb9440f0ff50046c97c8bd35ffd21a545dbdb441bce1d86d0c9"
+      },
+      "bad-combined": {
+        "exit": 1,
+        "output_sha256": "8e020bb47307164fc266f4013ac26a18bb1a58106ae77cd95d102a3fe1d68636"
+      },
+      "bad-comparison": {
+        "exit": 1,
+        "output_sha256": "e0fe7a6ba6f936a97b7ba1422b14e1ad1ffcc22739761a5a61eccb78a92a37fb"
+      },
+      "cmp-consumer-only": {
+        "exit": 0,
+        "output_sha256": "ddf20017ee192112dac0deeaae6fac321efd1813237bf36646adb39c7359dfca"
+      }
+    },
+    "input_sha256": {
+      "Part001.olean": "632b8c9d7ff2d5723449a75b3e1eb6875f5cceb23fc8b6df9cfc4d576b6d4fe5",
+      "Part002.olean": "447bcaced87e6feab6b2bd721c15539f559c0c70651cc5fe61183f72aba00e48",
+      "Part003.olean": "1cb82689efb67c1b0e61d2b6b2783c79ff593b418a556867a864dd5e86f9d754",
+      "Part004.olean": "cb1ae5bac928d1efaa37e745192b99fafde429b71046348a0f9559de3160190a",
+      "W9Check.olean": "e36a40a0325d38e952bbcf9a5acb78266330e23f9bd27c9de00d923d6bc87442"
+    },
+    "view_round_trip": "Read all three serialized parts and checked the imports, names and constants against their expected views. Hashes of the fixtures agreed before and after the checks.",
+    "file_sha256": {
+      "BadEnd.olean": "1b5e47f0efdbcf798b6dd22c4ff56064d7cbad240c7d9be730157c06cd6a954e",
+      "BadRealOne.olean": "e5f79a965bb3fa26aade05e0a66a4bc993d84970924227d587dcae1444d81aa4",
+      "FirstClaim.olean": "452e81dd528814f1916c69b44fc70e68082583b85dbd9663662bf44bb707e7ad",
+      "RealEnd.olean": "3d7da737dacd68d69d89ce8c61bb52e416777a9f8c1d9a40e8fdae6e8be604da",
+      "RealFour.olean": "2d7ffb4a885f10076d8ef6ee8b9b820500cc126db96842c5ce08cb55d32cfe6a",
+      "RealOne.olean": "9855c2dc6678dc45e1789fd97c51463e0076cd765b29b3d18f5ea8ecd48451d2",
+      "RealThree.olean": "eaae884b787f7ec1c88ee0bdf3c64a747969181bf5e984ad2c13d84df2c6a5ee",
+      "RealTwo.olean": "1edec9cc4078e6386cf90bf4c82053cf79062e798473359b25e8d5a9c42a7ae6",
+      "BadEnd.olean.server": "bddc18a2c1aeebcdd5d05dc2ca3276e7b8401b468c960b098c3e6dc765793670",
+      "BadRealOne.olean.server": "4e3b2c0b7822966bc8d494ecb143b33bb40f49d720a8c2fd5d53eeea52e182c4",
+      "FirstClaim.olean.server": "2f460c1433cb456339e22f2c8d969703cf03eb407e249ab365f3addec3e075d4",
+      "RealEnd.olean.server": "f2b51210057b0aa779cec276a1b7649d6077b9987da3da04f8bcbcb9faee2fdf",
+      "RealFour.olean.server": "a5adc7bc44affa4e6924ff71ce9185667bb89233f542c16a00e49a24fccd14ac",
+      "RealOne.olean.server": "7b29580cc91f3e0cb6aeed779c4f1bcdfc0e796cb70b7836531275c0d2cae416",
+      "RealThree.olean.server": "676a4a97e9981183c0ba597d882c5cd5ee2a7553ced623bc717db183557de9f5",
+      "RealTwo.olean.server": "68a1f91067d2f4b5dca6a5fefba71868ccc84058b43bde3971702f6922d0b3c4",
+      "BadEnd.olean.private": "ae03a1ee77cd132fc23cbb40a88a8a8eaf80dff8ebe4852dba85089750eb3919",
+      "BadRealOne.olean.private": "cbcfa68e9413ad69bc099685a8540992405d201cd507120a013b9c9fd18398f8",
+      "FirstClaim.olean.private": "e504c5876d0790e7f090e8f5ec6fbd00cdf1c1c0a3d60c6332a6fb0099edf544",
+      "RealEnd.olean.private": "c1b730c704f575ad2579dba5c6b8554659296caf0e8c759409dd6df58d6ac852",
+      "RealFour.olean.private": "8f535e9bff1ff48d50f316be92647b175c94d63c8b690d410ab9eaa596140535",
+      "RealOne.olean.private": "e479f7ef73a47776deb9c0ead96095f6bb738a38acfd39eff3fd2abf4e6142b9",
+      "RealThree.olean.private": "447b4b56b3125f74a16d706e4d650382f86a2ca731780ab437d06b84c913afd7",
+      "RealTwo.olean.private": "2f487edf7b56511ce8b0fe7e7ad3f00692c2a134caf1af6c7ced8f4d45657286"
+    },
+    "negative_control": "Damaging proof values in the first module caused the combined checks to reject. Testing the consumer alone still exited successfully. Logical discharge requires the producers."
+  },
+  "queue_control": {
+    "schema": "queue-controls/1",
+    "fragment_sha256": "24a5a89f6fcc6dd433aba69696daf819c8239938c048d10001b71646a1e8ab50",
+    "scope": "Control flow tests with a deterministic status fixture. No kernel used for this subset.",
+    "runs": [
+      {
+        "control": "complete",
+        "rc": 0,
+        "as_expected": true
+      },
+      {
+        "control": "reject",
+        "rc": 1,
+        "as_expected": true
+      },
+      {
+        "control": "decline",
+        "rc": 1,
+        "as_expected": true
+      },
+      {
+        "control": "io",
+        "rc": 1,
+        "as_expected": true
+      },
+      {
+        "control": "missing",
+        "rc": 1,
+        "as_expected": true
+      },
+      {
+        "control": "duplicate",
+        "rc": 1,
+        "as_expected": true
+      },
+      {
+        "control": "extra",
+        "rc": 1,
+        "as_expected": true
+      },
+      {
+        "control": "permuted",
+        "rc": 0,
+        "as_expected": true
+      },
+      {
+        "control": "digest-mismatch",
+        "rc": 1,
+        "as_expected": true
+      }
+    ]
+  }
+}

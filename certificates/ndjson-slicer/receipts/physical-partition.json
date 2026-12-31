@@ -1,0 +1,87 @@
+{
+  "schema": "physical-partition/1",
+  "source_sha256": "c3072ccce91fe4e6e9cd4019a5508ec39d721cca6058f24f0f20f2fb586dc5c7",
+  "plan_sha256": "69ca396bacbd667132c896e0bf931b9000f7a41f80411c313fe409972f12ca88",
+  "plan_body_sha256": "4caaa462a214e2c10034a4f99eabe47a1066689de6e9a8e6cd4e4ad51b6495a8",
+  "interval": {
+    "first_line": 1,
+    "first_proof_cut_after": 1000000,
+    "prefix_through_line": 850000000,
+    "last_line": 1714615667
+  },
+  "physical_layout_including_header": {
+    "literal_prefix": {
+      "rows": 850000000,
+      "exprs": 837812422,
+      "decls": 1325686,
+      "names": 10839258,
+      "levels": 22633
+    },
+    "dense_B": {
+      "rows": 897852599,
+      "exprs": 886115519,
+      "decls": 1148099,
+      "names": 10578860,
+      "levels": 10120
+    },
+    "retained_prefix_in_B": {
+      "rows": 33236932,
+      "exprs": 32164902,
+      "decls": 158866,
+      "names": 903968,
+      "levels": 9195
+    }
+  },
+  "tables_excluding_header_and_implicit_zeros": {
+    "names": {
+      "original": 20514150,
+      "literal_prefix": 10839258,
+      "prefix_lane": 10839240,
+      "prefix_outside_lane_before_split": 18,
+      "dense_suffix_with_imports": 10578860,
+      "origins_in_prefix": 903968,
+      "suffix_unique": 9674892,
+      "suffix_missing": 0
+    },
+    "levels": {
+      "original": 23558,
+      "literal_prefix": 22633,
+      "prefix_lane": 22633,
+      "prefix_outside_lane_before_split": 0,
+      "dense_suffix_with_imports": 10120,
+      "origins_in_prefix": 9195,
+      "suffix_unique": 925,
+      "suffix_missing": 0
+    },
+    "expressions": {
+      "original": 1691763039,
+      "literal_prefix": 837812422,
+      "prefix_lane": 837809610,
+      "prefix_outside_lane_before_split": 2812,
+      "dense_suffix_with_imports": 886115519,
+      "origins_in_prefix": 32164902,
+      "suffix_unique": 853950617,
+      "suffix_missing": 0
+    },
+    "declarations": {
+      "original": 2314919,
+      "literal_prefix": 1325686,
+      "prefix_lane": 1325686,
+      "prefix_outside_lane_before_split": 0,
+      "dense_suffix_with_imports": 1148099,
+      "origins_in_prefix": 158866,
+      "suffix_unique": 989233,
+      "suffix_missing": 0
+    }
+  },
+  "comparator": {
+    "prefix": 2388,
+    "suffix": 1470,
+    "prefix_in_suffix": 2278,
+    "typed_comparator_imports": 2278
+  },
+  "typed_import_obligations": 111715,
+  "retained_original_imports": 47151,
+  "scope": "The input split positions are given by the literal prefix census. Every run in the full plan was reread. Lane 31 is supported on the prefix. Lane 32 contains all records. Lane 33 contains every suffix ID, plus typed or original imports from the prefix. This is a selection and origin audit only. An imported signature still requires a checked producer.",
+  "matched_against_second_id_census": true
+}

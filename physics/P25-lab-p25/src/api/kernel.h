@@ -7,10 +7,10 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-uint32_t trism_optics_square(uint8_t n, uint8_t p);
-uint8_t trism_optics_domain(uint8_t n, uint8_t p, uint8_t m, uint8_t d);
-uint32_t trism_optics_gap(uint8_t n, uint8_t p, uint8_t m, uint8_t d);
-uint8_t trism_optics_mode(uint8_t n, uint8_t p, uint8_t m, uint8_t d);
+uint32_t copull_optics_square(uint8_t n, uint8_t p);
+uint8_t copull_optics_domain(uint8_t n, uint8_t p, uint8_t m, uint8_t d);
+uint32_t copull_optics_gap(uint8_t n, uint8_t p, uint8_t m, uint8_t d);
+uint8_t copull_optics_mode(uint8_t n, uint8_t p, uint8_t m, uint8_t d);
 #ifdef __cplusplus
 }
 #endif

@@ -56,6 +56,17 @@ while read -r target; do
         block-encoding|lattice-cohomology|fermion-hopping|quantum-kernels|molecular-block-encoding|reflected-factors)
             (cd "certificates/$target" && sha256sum --strict --check --quiet SHA256SUMS)
             ./scripts/test_bounds.sh "$target" ;;
+        quantum) ./scripts/test_quantum.sh ;;
+        gaussian-positivity) ./scripts/test_gaussian.sh ;;
+        langlands-ramanujan)
+            ./scripts/test_bridge.sh
+            SANITIZE=1 ./scripts/test_bridge.sh --quick ;;
+        ndjson-slicer)
+            if command -v zstd >/dev/null && pkg-config --exists libzstd; then
+                ./scripts/test_cone.sh --zstd
+            else
+                ./scripts/test_cone.sh
+            fi ;;
         *) ./scripts/test_bounds.sh "$target" ;;
     esac
 done < "$PLAN/native"

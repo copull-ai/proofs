@@ -24,11 +24,11 @@ POSIX 環境で ISO C99 コンパイラを用意し（Python 不要）、展開�
 
 各入力と出力は符号なし整数。数値はビット幅。括弧内は引数の順序。
 
-flowWord → trism_markov_flow(p u8, a u8, x u8) → u32
+flowWord → copull_markov_flow(p u8, a u8, x u8) → u32
 
-termWord → trism_markov_term(a u8, x u8) → u16
+termWord → copull_markov_term(a u8, x u8) → u16
 
-testWord → trism_markov_balance(p u8, a u8, r u8, b u8) → u8
+testWord → copull_markov_balance(p u8, a u8, r u8, b u8) → u8
 
 ## 数値の根拠
 

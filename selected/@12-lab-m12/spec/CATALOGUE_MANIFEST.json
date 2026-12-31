@@ -26,7 +26,7 @@
   "sources": [
     {
       "filename": "proof/S57.lean",
-      "source_sha256": "6b9805ba91e8c08b488b0ffbe9b9de6a3aabd588da3277644c62360743bde9f1",
+      "source_sha256": "ab7a57c972b31574bc93c7055a0dfbcc93150e7e077ca19c9549d9772ee9bd12",
       "signatures": [
         {
           "declaration": "theorem sharp_cost (a : Q5) (b : U → Q5) (c : U → U → Q5) (h : LegalPlan a b c) :\n    (∀ z, z∈bank → decodeTag (scanWord z)=readTag z) ∧\n    (∀ decode : U × U × U → U, ¬∀ z, z∈bank → decode (reads a b c z)=readTag z)",

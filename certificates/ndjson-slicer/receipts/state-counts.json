@@ -1,0 +1,87 @@
+{
+  "schema": "packed-word-state-counts/1",
+  "domain": "Total t fixed and known before the scan. Initial biased word. Any finite list of event tuples including malformed inputs. Observe the state word at any prefix. Excludes the graph and parser. These are counts over the event alphabet, without a claim about a fixed physical archive.",
+  "widths": {
+    "input": [
+      64,
+      64,
+      64,
+      64,
+      64,
+      64
+    ],
+    "intermediate": [
+      64,
+      64,
+      64,
+      64
+    ],
+    "output": [
+      64
+    ],
+    "state": [
+      64
+    ]
+  },
+  "bound_ports": 8,
+  "intermediate_widths_without_abi_ports": 4,
+  "count_argument": "Live states have coordinates (ordinary, expressions). A nonempty event word is either rejecting everywhere or a singleton map from one live state to a componentwise larger or equal one. Every such pair is reached by the required increments or a zero-mark row. The empty word acts as the identity. All inputs to these maps are reachable and their output words are distinct observations.",
+  "closed_form": "For m=min(t+1,cap), a=t-m+1, live=m(a+1)+choose(m,2). Singleton maps number choose(a+2,2) choose(m+1,2) + (a+2) choose(m+1,3) + choose(m+1,4). The absorbing zero map and the identity add two, except that at t=0 the identity is already a singleton map.",
+  "small": {
+    "total": 3,
+    "strict_expression_limit": 1073741824,
+    "live": 10,
+    "failure": 1,
+    "forward": 11,
+    "backward": 37,
+    "parallel": 37,
+    "forward_bits": 4,
+    "backward_bits": 6,
+    "parallel_bits": 6,
+    "singleton_maps": 35,
+    "identity_overlaps_singleton": false
+  },
+  "largest_total": {
+    "total": 4294967295,
+    "strict_expression_limit": 1073741824,
+    "live": 4035225266660835328,
+    "failure": 1,
+    "forward": 4035225266660835329,
+    "backward": 3710761494113105334341386005328691202,
+    "parallel": 3710761494113105334341386005328691202,
+    "forward_bits": 62,
+    "backward_bits": 122,
+    "parallel_bits": 122,
+    "singleton_maps": 3710761494113105334341386005328691200,
+    "identity_overlaps_singleton": false
+  },
+  "controls": {
+    "small_grid": 360,
+    "totals": [
+      0,
+      17
+    ],
+    "caps": [
+      1,
+      20
+    ],
+    "transition_tuples": 5632,
+    "states": 11,
+    "alphabet": 512,
+    "distinct_letter_maps": 23,
+    "maps_from_closure": 37,
+    "repeated_letter_success_after_one": 4,
+    "repeated_letter_success_after_four": 2,
+    "change_at_letters": [
+      256,
+      320
+    ],
+    "test": "The original compiler C, the Rust scalar and the finite model agree on all 11 x 512 transitions. The alphabet enumerates (m,k,d,s,e) in lexicographic order over 2 x 4 x 4 x 4 x 4. Every other tuple rejects at total 3.",
+    "compiler_C_sha256": "b665eda14b298b7ac9a4071a9429d9ba12036dde9280c41dcb95995314f5c88e",
+    "compiler_C_body_edits": 0,
+    "matrix_decimal_sha256": "17ba0ae849dd6e868c265839422791a8555287ba2ad3ba9af9126b00715fa95f",
+    "twenty_four_times_largest_monoid": "0x43000001c80000035000000180000030",
+    "direct_integer_recheck": true
+  },
+  "scope": "Supplementary counting argument and executable checks. The analytic minimality formula is not a theorem in the slicing proof."
+}

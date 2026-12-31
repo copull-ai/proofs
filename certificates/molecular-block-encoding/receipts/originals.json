@@ -1,21 +1,23 @@
 {
-  "lean": "4.36.0",
+  "author": "Natsuki Yamaguchi",
+  "basis": "Independent replay of this edition. The axiom audit counts all module constants, including generated declarations. The external count covers the public theorem closure including dependencies from Init. The parent digest identifies the previous source, without carrying forward its verification result.",
   "constants_elaboration": "lean -j1 -D Elab.async=false",
-  "basis": "The public interface has 44 named theorem roots. The strict source ledger also counts two proposition-valued instances. The elaborated count includes generated public theorems. External replay counts include dependencies from Init.",
   "images": [
     {
-      "name": "proof/MolecularBlockEncoding.lean",
-      "sha256": "f3e0401841a50914cb6332dbaacfd36ef871cb76036c41af76bbbab537ffa48d",
-      "bytes": 147757,
-      "lines": 3891,
-      "explicit_imports": 0,
-      "constants": 819,
       "axioms": [],
-      "public_theorems": 46,
+      "bytes": 147777,
+      "constants": 819,
+      "edition_change": "One private theorem was renamed and two arguments in a private proof now use their parameter names. The public statements are unchanged.",
       "elaborated_public_theorems": 138,
+      "elegance": "pass",
+      "explicit_imports": 0,
       "leanchecker": "pass",
+      "lines": 3891,
+      "name": "proof/MolecularBlockEncoding.lean",
       "nanoda_declarations": 1255,
-      "source_ledger_nanoda_declarations": 1181,
+      "parent_sha256": "f3e0401841a50914cb6332dbaacfd36ef871cb76036c41af76bbbab537ffa48d",
+      "permitted_axioms": [],
+      "public_theorems": 46,
       "roots": [
         "Molecular.sectorProjection",
         "Molecular.controlledExchange",
@@ -61,10 +63,12 @@
         "Molecular.printedTags",
         "Molecular.scalarBanks",
         "Molecular.energies"
-      ]
+      ],
+      "sha256": "92847e53ed4e1647901d734d8700bd23215cb2df87fb962842a8222baab1ce54",
+      "verification_log_sha256": "aca43aa197007144eccf793bb2a82d5a03e9b04678e9c26e9add0e41c3f902f7"
     }
   ],
-  "author": "Natsuki Yamaguchi",
-  "website": "https://copull.ai",
-  "repository": "https://github.com/copull-ai/proofs"
+  "lean": "4.36.0",
+  "repository": "https://github.com/copull-ai/proofs",
+  "website": "https://copull.ai"
 }

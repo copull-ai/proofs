@@ -1,10 +1,10 @@
 {
   "abi": {
-    "l_Shock_entropyWord": "trism_shock_entropy",
-    "l_Shock_heatWord": "trism_shock_weight",
-    "l_Shock_massWord": "trism_shock_mass",
-    "l_Shock_powerWord": "trism_shock_energy",
-    "l_Shock_thrustWord": "trism_shock_momentum"
+    "l_Shock_entropyWord": "copull_shock_entropy",
+    "l_Shock_heatWord": "copull_shock_weight",
+    "l_Shock_massWord": "copull_shock_mass",
+    "l_Shock_powerWord": "copull_shock_energy",
+    "l_Shock_thrustWord": "copull_shock_momentum"
   },
   "author_sha256": "2ae9c4f6ad4703e1ba01e206248f1a732d80000998e621072c8d8bd211abbd1e",
   "closure": 535,

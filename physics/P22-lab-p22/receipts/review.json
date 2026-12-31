@@ -1,7 +1,7 @@
 {
   "abi": {
-    "l_Frozen_axialWord": "trism_mhd_axial",
-    "l_Frozen_minorWord": "trism_mhd_minor"
+    "l_Frozen_axialWord": "copull_mhd_axial",
+    "l_Frozen_minorWord": "copull_mhd_minor"
   },
   "author_sha256": "d6dfd16cf6176ba2ccb4d3aa47f22e8ec2058abe150f712bcd632d90ac47f0cf",
   "closure": 735,

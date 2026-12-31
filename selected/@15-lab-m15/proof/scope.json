@@ -11,13 +11,13 @@
   "level": "archival",
   "limits": "Signed overflow and propagation through several words are excluded. The Lean result concerns each original module. The separate C99 experiment has finite comparisons only.",
   "original_count": 1,
-  "originals": "ff8589d8d7dcb6e40308a33a50e9129cdbc0c52a2731621242467096ae450c00",
+  "originals": "74d9408b86d6754b75cc2a8457d79e38183f5b435e1849e68241ce98770a73c7",
   "subjects": {
     "proof/Argument.md": "d0e8a789ddfad788549a8893ce80c3b43986acb34a4e4f555364f8125a2ca260",
     "proof/R72.lean": "5f617c833f7e6dfff10e6f3cfeb548577796e7c1118d8dd853d46fc713dfc59c",
-    "receipts/originals.json": "ff8589d8d7dcb6e40308a33a50e9129cdbc0c52a2731621242467096ae450c00",
+    "receipts/originals.json": "74d9408b86d6754b75cc2a8457d79e38183f5b435e1849e68241ce98770a73c7",
     "src/kernels.c": "c85f97d76a6b610d17f149069b0bfaa1769dc9fe5e68adc80e9264bee471ef15",
-    "src/oracle.c": "eb158d041945eee18be41570174de7eb6bec5e181443fba7f992675d7549829c"
+    "src/oracle.c": "a7b89b560b87247fc3da2915a253cd13fc7b64df989b35015c45454172f0d70c"
   },
   "version": "1"
 }

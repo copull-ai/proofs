@@ -1,13 +1,20 @@
 /* SPDX-License-Identifier: MIT */
-/* Copyright (c) 2026 Natsuki Yamaguchi */
+/* Copyright (c) 2026 Natsuki Yamaguchi | https://copull.ai | https://github.com/copull-ai/proofs */
 /* Integer bus, one input port and one output port. Simulation only.
  * Tag, reset, state and all validity inputs are supplied by the caller.
  * Nondelayed direct feedthrough. Insert an explicit state delay for feedback. */
+#include <stdint.h>
+#include "../c99/wordguard.h"
+
+/* Direct integer bus interface, also used by the simulator callback. */
+uint32_t sf_wg_choose_output(const uint32_t in[4]) {
+    return wg_choose(in[0], in[1], in[2], in[3]);
+}
+
+#ifdef MATLAB_MEX_FILE
 #define S_FUNCTION_NAME sf_wg_choose
 #define S_FUNCTION_LEVEL 2
 #include "simstruc.h"
-#include <stdint.h>
-#include "../c99/wordguard.h"
 
 static void mdlInitializeSizes(SimStruct *S) {
     ssSetNumSFcnParams(S,0);
@@ -43,13 +50,10 @@ static void mdlOutputs(SimStruct *S,int_T tid) {
     (void)tid;
     uint32_t u[4],v[1];
     for (j=0; j<4u; j++) u[j]=(uint32_t)in[j];
-    v[0]=wg_choose(u[0],u[1],u[2],u[3]);
+    v[0]=sf_wg_choose_output(u);
     for (j=0; j<1u; j++) out[j]=(uint32_T)v[j];
 }
 static void mdlTerminate(SimStruct *S) { (void)S; }
 
-#ifdef MATLAB_MEX_FILE
 #include "simulink.c"
-#else
-#error "Simulation block only. Build as a Level 2 MEX S-function."
 #endif

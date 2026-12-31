@@ -24,11 +24,11 @@ Unique byte labels give at most 256 nodes. With unit capacitance and midpoint po
 
 Arguments and results are unsigned. The number gives the width in bits. Parentheses give argument order.
 
-branchWord → trism_circuit_branch(a u8, b u8, i u8) → u32
+branchWord → copull_circuit_branch(a u8, b u8, i u8) → u32
 
-pointWord → trism_circuit_node(v u8, i u8) → u16
+pointWord → copull_circuit_node(v u8, i u8) → u16
 
-routeWord → trism_circuit_route(p u8, q u8, i u8) → u8
+routeWord → copull_circuit_route(p u8, q u8, i u8) → u8
 
 ## What was checked
 

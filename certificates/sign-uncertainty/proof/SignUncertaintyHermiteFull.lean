@@ -1,14 +1,14 @@
 set_option genInjectivity false
 set_option autoImplicit false
-
--- [trism-project] module Core.Word
-
+-- SPDX-License-Identifier: MIT
+-- SPDX-FileCopyrightText: 2026 Natsuki Yamaguchi <https://copull.ai>
+-- SPDX-FileComment: https://github.com/copull-ai/proofs
 /-!
 # Core.Word — L0 Root Module (Zero Imports, Zero Axioms)
 
-Unifies the `TrismCore`, `WordRecoveryBasis`, and `LeanWebPosetCore` Nat and
-unboxed machine-word (`UInt8` / `UInt32` / `UInt64`) arithmetic bases into a
-single zero-axiom root module.
+This module combines natural number arithmetic and
+unboxed machine-word (`UInt8` / `UInt32` / `UInt64`) arithmetic in a
+single arithmetic library.
 -/
 
 namespace Core.Word
@@ -154,7 +154,7 @@ theorem sub_eq_zero_of_le_w {a b : Nat} (h : a ≤ b) : a - b = 0 := by
 
 end Core.Word
 
--- [trism-project] module Core.Algebra
+-- Module Core.Algebra
 
 /-!
 # Core.Algebra — L0 Polymorphic Algebra & Quotient-Free Signed Pair `Rep`
@@ -352,7 +352,7 @@ theorem repLeft_distrib (x y z : Rep) :
 
 end Core.Algebra
 
--- [trism-project] module Core.IntervalWord
+-- Module Core.IntervalWord
 
 /-!
 # Core.IntervalWord — L0 Continuum Bounds from Grid Evaluations and Word-Level Lifts
@@ -396,7 +396,7 @@ theorem mul_le_mul_left {α : Type} (O : OrderedRing α) {a b c : α}
 
 end Core.IntervalWord
 
--- [trism-project] module Core.Poly
+-- Module Core.Poly
 
 /-!
 # Core.Poly — L0 coefficient lists, exact products and packed certificates
@@ -429,7 +429,7 @@ theorem div_one_w (n : Nat) : n / 1 = n :=
 
 end Core.Poly
 
--- [trism-project] module Core.StepConv
+-- Module Core.StepConv
 
 /-!
 # Core.StepConv — L0 autoconvolution of a signed step function, at every shift
@@ -539,7 +539,7 @@ noncomputable def natsOf : List UInt64 → List Nat
 
 end Core.StepConv
 
--- [trism-project] module Core.RingNF
+-- Module Core.RingNF
 
 /-!
 # Core.RingNF — L0 identities of commutative (semi)rings by evaluation of normal forms
@@ -956,7 +956,7 @@ theorem ring_eq {α : Type} (R : CRing α) (env : List α) (x y : E)
 
 end Core.RingNF
 
--- [trism-project] module Core.ChebBound
+-- Module Core.ChebBound
 
 /-!
 # Core.ChebBound — L0 Chebyshev envelope: a polynomial is bounded below by its coefficients
@@ -1381,7 +1381,7 @@ theorem envSum_eq_cap : ∀ hs : List UInt64, envSum hs = capSum (natsOf hs)
 
 end Core.ChebBound
 
--- [trism-project] module Core.IntRing
+-- Module Core.IntRing
 
 /-!
 # Core.IntRing — L0 the integers as a commutative ring, their absolute values and their images
@@ -1750,7 +1750,7 @@ theorem cast_isub {α : Type} (O : OrderedRing α) (a b : Int) :
 
 end Core.IntRing
 
--- [trism-project] module Core.PolyK
+-- Module Core.PolyK
 
 /-!
 # Core.PolyK — L0 polynomials as coefficient lists over a commutative ring or an ordered field
@@ -1958,7 +1958,7 @@ theorem inv_mul {α : Type} (F : OField α) (a : α) (h : a = F.zero → False) 
 
 end Core.PolyK
 
--- [trism-project] module Core.AcorrCert
+-- Module Core.AcorrCert
 
 /-!
 # Core.AcorrCert — L0 autocorrelation certificates of a spike plus a piecewise polynomial
@@ -2230,7 +2230,7 @@ theorem matched_nonneg {α : Type} (O : OrderedRing α) (h01 : O.le O.zero O.one
 
 end Core.AcorrCert
 
--- [trism-project] module Core.Quad
+-- Module Core.Quad
 
 /-!
 # Core.Quad — L0 the fundamental theorem of calculus for polynomials, without limits
@@ -2325,7 +2325,7 @@ theorem cast_lt {α : Type} (F : OField α) {a b : Nat} (h : a < b) :
 
 end Core.Quad
 
--- [trism-project] module Core.Kernel
+-- Module Core.Kernel
 
 /-!
 # Core.Kernel — L0 the overlap integral of two polynomials as a polynomial
@@ -2365,7 +2365,7 @@ theorem pw_add {α : Type} (R : CRing α) (z : α) (k : Nat) : ∀ l, pw R z (k 
 
 end Core.Kernel
 
--- [trism-project] module Core.Long
+-- Module Core.Long
 
 /-!
 # Core.Long — the packed certificate for very long lists
@@ -2423,7 +2423,7 @@ theorem low_eq (n k : Nat) : n - (n >>> k) <<< k = n % 2 ^ k := by
 
 end Core.Long
 
--- [trism-project] module Core.Kron
+-- Module Core.Kron
 
 /-!
 # Core.Kron — L0 a list of small integers and its value at a power of two are the same thing
@@ -3073,7 +3073,7 @@ theorem chebH_eq (wd : Nat) (hw : 2 ^ (wd - 1) + 2 ^ (wd - 1) = 2 ^ wd) (w s2 : 
 
 end Core.Kron
 
--- [trism-project] module Core.ChebSem
+-- Module Core.ChebSem
 
 /-!
 # Core.ChebSem — L0 what a Chebyshev certificate says about its polynomial
@@ -3433,14 +3433,14 @@ theorem cert_right {α : Type} (F : OField α) (w : Int) (r : List Int)
 
 end Core.ChebSem
 
--- [trism-project] entry SignUncertaintyHermiteFull.lean
+-- Main file SignUncertaintyHermiteFull.lean
 
 /-!
 # SignUncertaintyHermiteFull — a Hermite combination, negative at the origin, nonnegative from a threshold on
 
 The sign uncertainty constant in dimension one is the infimum of `A(f) A(f^)` over nonzero, even,
 continuous, integrable real functions `f` with integrable Fourier transform `f^`, `f(0) ≤ 0` and
-`f^(0) ≤ 0`, where `A(g)` is the least radius from which `g` is nonnegative. Any admissible
+`f^(0) ≤ 0`, where `A(g)` is the smallest radius from which `g` is nonnegative. Any admissible
 function gives an upper bound.
 
 Here `f(x) = P(y) exp(-y^2 / 2)`, `y = sqrt(2 π) x`, with `P = Σ_j a_j H_(4j)` a combination of

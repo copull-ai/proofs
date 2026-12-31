@@ -26,7 +26,7 @@
   "sources": [
     {
       "filename": "proof/C61.lean",
-      "source_sha256": "9cd33a43df06dd8c993e1d31b6e6a72debc4a7c77e5a3fcdf89eb5caf5aaa21f",
+      "source_sha256": "248acf9d21f101e5585765a977c485236dc7b47e34d591a898357701071d0ee9",
       "signatures": [
         {
           "declaration": "theorem imo1988p6 (a b : Nat) (_ha : 0<a) (_hb : 0<b)\n    (divides : a*b+1 ∣ a^2+b^2) : ∃ t, (a^2+b^2)/(a*b+1)=t^2",

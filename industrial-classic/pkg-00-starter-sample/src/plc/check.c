@@ -1,7 +1,8 @@
 /* SPDX-License-Identifier: MIT */
-/* Copyright (c) 2026 Natsuki Yamaguchi */
+/* Copyright (c) 2026 Natsuki Yamaguchi | https://copull.ai | https://github.com/copull-ai/proofs */
 #include "../driver.h"
 #include <stdlib.h>
+#ifdef COPULL_USE_MATIEC
 #include "iec_std_lib.h"
 #include "accessor.h"
 #include "POUS.h"
@@ -22,3 +23,11 @@ int main(void) {
     if (sizeof(UDINT) != sizeof(uint32_t) || (UDINT)-1 != UINT32_MAX) return 7;
     return exercise(call_step);
 }
+
+#else
+/* Portable reference for the same input sequence. */
+#include "../c99/word.h"
+int main(void) {
+    return exercise(copull_word);
+}
+#endif

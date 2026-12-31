@@ -64,7 +64,7 @@ For $m=d^T d$, $u=gd$ and $z=(d^T u)d-2mu$, the tensor $2m^2g+zd^T+dz^T$ has zer
 
 The [C99 checker](c99/block_shift_cert.c) exercises all 256 bit classes with four choices of representative words. It tests affine reversals, integer contractions for sizes 1 through 54, and lookup in full and padded tables with up to five high and five low address bits.
 
-For a four-mode example, it independently forms the columns of $A'$ for $n=0,\ldots,4$. A Walsh transform expands $16A'$ in the 256 signed permutations $Z^zX^d$. The checker reconstructs each column by looking up signs and running two rows per term. On the sector it compares against $16A$ and tests the residual and dual bound after removing a smallest nonzero term. It also checks that the shift changes at least one entry outside the selected sector.
+For a four-mode example, it independently forms the columns of $A'$ for $n=0,\ldots,4$. A Walsh transform expands $16A'$ in the 256 signed permutations $Z^zX^d$. The checker reconstructs each column by looking up signs and running two rows per term. On the sector it compares against $16A$ and tests the residual and the bound from the dual problem after removing a smallest nonzero term. It also checks that the shift changes at least one entry outside the selected sector.
 
 Use Lean 4.36.0 and an ISO C99 compiler. From this directory run
 

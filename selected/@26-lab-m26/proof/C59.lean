@@ -2255,7 +2255,7 @@ theorem unique_prefix {p : UInt64} {s : State} {n : Nat} :
 theorem resumed {p : UInt64} {s : State} {n : Nat} (e : Conserves p n s) (i : Nat) :
     restart p s i = machine p (n+i) := unique_prefix.mp (continuation e i)
 
-theorem forged_state :
+theorem inconsistent_state :
     wilsonStatusWord 25 24 24=2 ∧ ¬Prime 25 ∧ ¬Conserves 25 24 (24,24) := by
   have announced : wilsonStatusWord 25 24 24=2 := by decide
   have no : ¬Prime (25:UInt64).toNat := by

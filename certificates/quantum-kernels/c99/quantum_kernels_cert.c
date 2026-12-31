@@ -2,6 +2,7 @@
  * SPDX-FileCopyrightText: 2026 Natsuki Yamaguchi <https://copull.ai>
  * SPDX-FileComment: https://github.com/copull-ai/proofs
  */
+#include <errno.h>
 #include <inttypes.h>
 #include <stdint.h>
 #include <stdio.h>
@@ -666,335 +667,34 @@ static int certify(Totals *totals) {
     }
     return 1;
 }
-static const char *const verify_text[] = {
-    "# SPDX-License-Identifier: MIT\n",
-    "# Copyright (c) 2026 Natsuki Yamaguchi <https://copull.ai>\n",
-    "# https://github.com/copull-ai/proofs\n",
-    "\"\"\"Compare complex entries directly. No fitted phases or relative tolerances.\"\"\"\n",
-    "from decimal import Decimal, localcontext\n",
-    "from importlib.metadata import version\n",
-    "from itertools import combinations\n",
-    "from pathlib import Path\n",
-    "import argparse\n",
-    "import json\n",
-    "import numpy as np\n",
-    "import cudaq\n",
-    "import qiskit\n",
-    "from qiskit import qasm3\n",
-    "from qiskit.quantum_info import Operator, Statevector\n",
-    "\n",
-    "cudaq.set_target(\"qpp-cpu\")\n",
-    "import kernels\n",
-    "\n",
-    "TOL = 1e-15\n",
-    "SHOTS = 128\n",
-    "\n",
-    "def require(test, message):\n",
-    "    if not test:\n",
-    "        raise ValueError(message)\n",
-    "\n",
-    "def error(label, actual, expected):\n",
-    "    a, b = np.asarray(actual), np.asarray(expected)\n",
-    "    require(a.shape == b.shape, f\"{label} shape {a.shape} vs {b.shape}\")\n",
-    "    e = float(np.max(np.abs(a-b)))\n",
-    "    require(np.isfinite(e) and e <= TOL, f\"{label} absolute error {e:.17g}\")\n",
-    "    return e\n",
-    "\n",
-    "def matrix(rows):\n",
-    "    name, height, width, h = next(rows).split()\n",
-    "    n, m, k = map(int, (height, width, h))\n",
-    "    require(n in (2, 4, 8) and m in (2, 4, 8) and 0 <= k <= 12, name)\n",
-    "    nums = []\n",
-    "    with localcontext() as ctx:\n",
-    "        ctx.prec = 80\n",
-    "        s, den = Decimal(2).sqrt()/2, 1 << k\n",
-    "        for _ in range(n*m):\n",
-    "            a, b, c, d = map(int, next(rows).split())\n",
-    "            nums.append(complex((a+(b-d)*s)/den, (c+(b+d)*s)/den))\n",
-    "    return name, np.array(nums).reshape(n, m)\n",
-    "\n",
-    "def reversal(n):\n",
-    "    width = n.bit_length()-1\n",
-    "    return [int(format(i, f\"0{width}b\")[::-1], 2) for i in range(n)]\n",
-    "\n",
-    "def from_trace(u, n, name):\n",
-    "    # A trace contains only touched wires. The empty trace is scalar.\n",
-    "    if name == \"empty_pair\" and u.shape == (1, 1):\n",
-    "        return u[0, 0] * np.eye(n)\n",
-    "    require(u.shape == (n, n), f\"{name} incomplete trace\")\n",
-    "    rev = reversal(n)\n",
-    "    return u[np.ix_(rev, rev)]\n",
-    "\n",
-    "def native(rows, n, name):\n",
-    "    label, dim, size = next(rows).split()\n",
-    "    require(label == name and int(dim) == n and int(size) in (1, n), name)\n",
-    "    m = int(size)\n",
-    "    def numbers(k):\n",
-    "        return np.array([complex(*map(float, next(rows).split())) for _ in range(k*k)]).reshape(k, k)\n",
-    "    # C++ state::operator[] reads q[0] as MSB. Preparation already uses\n",
-    "    # q[0] as LSB, so only output rows need reindexing on this path.\n",
-    "    return from_trace(numbers(m), n, name), numbers(n).T[reversal(n), :]\n",
-    "\n",
-    "def compare(name, expected, cpp):\n",
-    "    n = len(expected)\n",
-    "    qc = qasm3.load(name+\".qasm\")\n",
-    "    require(1 << qc.num_qubits == n and not qc.num_clbits, name)\n",
-    "    kernel = getattr(kernels, \"ck_\"+name)\n",
-    "    traces = {\n",
-    "        \"qiskit_operator\": Operator(qc).data,\n",
-    "        \"qiskit_states\": np.column_stack([Statevector.from_int(j, n).evolve(qc).data for j in range(n)]),\n",
-    "        \"cudaq_unitary\": from_trace(np.asarray(cudaq.get_unitary(kernel, 0)), n, name),\n",
-    "        \"cudaq_states\": np.column_stack([np.array(cudaq.get_state(kernel, j), copy=True) for j in range(n)])\n",
-    "    }\n",
-    "    if cpp is not None:\n",
-    "        traces[\"cpp_unitary\"], traces[\"cpp_states\"] = native(cpp, n, name)\n",
-    "    scores = {k: error(name+\" \"+k, v, expected) for k, v in traces.items()}\n",
-    "    scores[\"pairwise\"] = max(error(name+\" \"+a+\" \"+b, traces[a], traces[b])\n",
-    "                             for a, b in combinations(traces, 2))\n",
-    "    print(json.dumps(dict(program=name, columns=n, max_abs=scores), sort_keys=True))\n",
-    "    return scores\n",
-    "\n",
-    "def counts(label, outcomes):\n",
-    "    outcomes = list(outcomes)\n",
-    "    require(len(outcomes) == SHOTS and set(outcomes) == {0, 8}, f\"{label} dirty or missing branch\")\n",
-    "    return [outcomes.count(0), outcomes.count(8)]\n",
-    "\n",
-    "def dynamic(expected, cpp):\n",
-    "    # Qiskit imports the conditional. Evolve its actual block on the parent\n",
-    "    # qubits in block order. Keep the two projections unnormalised for K_m.\n",
-    "    qc = qasm3.load(\"cleanup.qasm\")\n",
-    "    require(qc.num_qubits == 3 and qc.num_clbits == 1 and qc.global_phase == 0, \"dynamic ports\")\n",
-    "    ops = [inst.operation.name for inst in qc.data]\n",
-    "    idx = ops.index(\"measure\")\n",
-    "    require(ops.count(\"measure\") == ops.count(\"if_else\") == 1 and ops[idx+1] == \"if_else\",\n",
-    "            \"expected one measurement followed by feedback\")\n",
-    "    measure, cond = qc.data[idx], qc.data[idx+1]\n",
-    "    require(tuple(measure.qubits) == (qc.qubits[2],), \"work wire\")\n",
-    "    require(cond.operation.condition == (measure.clbits[0], True) and len(cond.operation.blocks) == 1,\n",
-    "            \"feedback condition\")\n",
-    "    block = cond.operation.blocks[0]\n",
-    "    positions = [qc.find_bit(q).index for q in cond.qubits]\n",
-    "    def evolve(state, instructions):\n",
-    "        for item in instructions:\n",
-    "            state = state.evolve(item.operation, qargs=[qc.find_bit(q).index for q in item.qubits])\n",
-    "        return state\n",
-    "    def finish(state, m):\n",
-    "        if m:\n",
-    "            state = state.evolve(block, qargs=positions)\n",
-    "        return evolve(state, qc.data[idx+2:])\n",
-    "    pre = [evolve(Statevector.from_int(j, 8), qc.data[:idx]) for j in range(4)]\n",
-    "    errors = []\n",
-    "    for m in (0, 1):\n",
-    "        keep = (np.arange(8) >> 2) == m\n",
-    "        out = np.column_stack([finish(Statevector(x.data*keep), m).data for x in pre])\n",
-    "        errors.append(error(f\"branch {m}\", out, expected[m]))\n",
-    "        error(f\"clean {m}\", out, np.eye(8, 4)/np.sqrt(2.0))\n",
-    "    rng = np.random.default_rng(1729)\n",
-    "    qiskit_samples = []\n",
-    "    for _ in range(SHOTS):\n",
-    "        pre[0].seed(rng)\n",
-    "        bit, state = pre[0].measure([2])\n",
-    "        result = finish(state, int(bit))\n",
-    "        result.seed(rng)\n",
-    "        value, _ = result.measure()\n",
-    "        qiskit_samples.append((int(bit) << 3) | int(value, 2))\n",
-    "    cudaq.set_random_seed(1729)\n",
-    "    samples = dict(qiskit=counts(\"Qiskit\", qiskit_samples),\n",
-    "                   cudaq=counts(\"CUDA-Q\", cudaq.run(kernels.ck_cleanup, shots_count=SHOTS)))\n",
-    "    if cpp is not None:\n",
-    "        samples[\"cpp\"] = counts(\"C++\", map(int, cpp))\n",
-    "    print(json.dumps(dict(branch_max_abs=errors, clean_by_outcome=samples), sort_keys=True))\n",
-    "    return max(errors)\n",
-    "\n",
-    "def main():\n",
-    "    parser = argparse.ArgumentParser()\n",
-    "    parser.add_argument(\"--cpp\", type=Path, help=\"output of the C++ driver\")\n",
-    "    args = parser.parse_args()\n",
-    "    cpp = iter(args.cpp.read_text().splitlines()) if args.cpp else None\n",
-    "    versions = {k: version(k) for k in (\"cudaq-core\", \"qiskit\", \"qiskit-qasm3-import\", \"numpy\")}\n",
-    "    require(versions[\"cudaq-core\"] == \"0.17.0\" and qiskit.__version__ == \"2.6.3\", \"version mismatch\")\n",
-    "    print(json.dumps(dict(versions=versions, target=\"qpp-cpu\", tolerance=TOL), sort_keys=True))\n",
-    "    rows = iter(Path(\"exact.txt\").read_text().splitlines())\n",
-    "    count = int(next(rows))\n",
-    "    require(count == 23, \"program count\")\n",
-    "    names = set()\n",
-    "    columns = entries = 0\n",
-    "    peak = {}\n",
-    "    for _ in range(count):\n",
-    "        name, expected = matrix(rows)\n",
-    "        require(name not in names and expected.shape[0] == expected.shape[1], \"static record\")\n",
-    "        names.add(name)\n",
-    "        for key, e in compare(name, expected, cpp).items():\n",
-    "            peak[key] = max(peak.get(key, 0), e)\n",
-    "        columns += len(expected)\n",
-    "        entries += expected.size\n",
-    "    require(names == {n[3:] for n in dir(kernels) if n.startswith(\"ck_\")} - {\"cleanup\"}, \"kernel names\")\n",
-    "    branches = [matrix(rows) for _ in range(2)]\n",
-    "    require([n for n, _ in branches] == [\"branch0\", \"branch1\"] and next(rows, None) is None,\n",
-    "            \"branch records\")\n",
-    "    peak[\"dynamic\"] = dynamic([v for _, v in branches], cpp)\n",
-    "    print(json.dumps(dict(status=\"PASS\", programs=count, basis_columns=columns, entries=entries,\n",
-    "                          peak=peak, cpp=cpp is not None), sort_keys=True))\n",
-    "\n",
-    "if __name__ == \"__main__\":\n",
-    "    main()\n",
-};
 
-static const char *const replay_text[] = {
-    "// SPDX-License-Identifier: MIT\n",
-    "// Copyright (c) 2026 Natsuki Yamaguchi <https://copull.ai>\n",
-    "// https://github.com/copull-ai/proofs\n",
-    "#include \"kernels.hpp\"\n",
-    "#include <cudaq/algorithms/get_state.h>\n",
-    "#include <cudaq/algorithms/unitary.h>\n",
-    "#include <cudaq/algorithms/run.h>\n",
-    "#include <iomanip>\n",
-    "#include <iostream>\n",
-    "#include <stdexcept>\n",
-    "\n",
-    "template <class Kernel>\n",
-    "void check(const char *name, Kernel kernel, int n) {\n",
-    "    auto u = cudaq::contrib::get_unitary_cmat(kernel, 0);\n",
-    "    if (u.rows() != u.cols()) throw std::runtime_error(\"non-square trace\");\n",
-    "    std::cout << name << ' ' << n << ' ' << u.rows() << '\\n';\n",
-    "    for (std::size_t i = 0; i < u.rows(); ++i)\n",
-    "        for (std::size_t j = 0; j < u.cols(); ++j)\n",
-    "            std::cout << u(i,j).real() << ' ' << u(i,j).imag() << '\\n';\n",
-    "    for (int j = 0; j < n; ++j) {\n",
-    "        auto psi = cudaq::get_state(kernel, j);\n",
-    "        for (int i = 0; i < n; ++i) {\n",
-    "            auto a = psi[i];\n",
-    "            std::cout << a.real() << ' ' << a.imag() << '\\n';\n",
-    "        }\n",
-    "    }\n",
-    "}\n",
-    "\n",
-    "int main() {\n",
-    "    std::cout << std::setprecision(17);\n",
-    "    cudaq::set_random_seed(1729);\n",
-};
-
-
-enum Language { PYTHON, CPP, QASM };
-static const char *const header_text[] = {
-    "SPDX-License-Identifier: MIT\n",
-    "Copyright (c) 2026 Natsuki Yamaguchi <https://copull.ai>\n",
-    "https://github.com/copull-ai/proofs\n"
-};
-static void credit(FILE *f, enum Language l) {
-    size_t i;
-    for (i = 0; i < COUNT(header_text); ++i)
-        fprintf(f,"%s%s",l == PYTHON ? "# " : "// ",header_text[i]);
+static void credit(FILE *f) {
+    fputs("// SPDX-License-Identifier: MIT\n"
+          "// Copyright (c) 2026 Natsuki Yamaguchi <https://copull.ai>\n"
+          "// https://github.com/copull-ai/proofs\n",f);
 }
-
-/* The caller provides a new, empty, private directory. No path is taken
- * from the command line. Refuse existing readable output files.
- */
-static FILE *create(const char *name) {
-    FILE *old = fopen(name,"rb");
-    if (old) { fclose(old); return NULL; }
-    return fopen(name,"wb");
-}
-static int finish(FILE *f) {
-    const int ok = !ferror(f);
-    return fclose(f) == 0 && ok;
-}
-
-static void gates(FILE *f, enum Language l, const Program *p, const char *pad) {
-    static const char *const spelling[][REJECT] = {
-        {"h","s","s.adj","x","y","z","t","t.adj","x.ctrl","z.ctrl"},
-        {"h","s","s<cudaq::adj>","x","y","z","t","t<cudaq::adj>",
-         "x<cudaq::ctrl>","z<cudaq::ctrl>"},
-        {"h","s","sdg","x","y","z","t","tdg","cx","cz"}
-    };
+static void gates(FILE *f, const Program *p, const char *pad) {
+    static const char *const spelling[REJECT] =
+        {"h","s","sdg","x","y","z","t","tdg","cx","cz"};
     size_t i;
     for (i = 0; i < p->count; ++i) {
         const Gate g = p->code[i];
-        fprintf(f,"%s%s%s",pad,spelling[l][g.op],l == QASM ? " " : "(");
+        fprintf(f,"%s%s ",pad,spelling[g.op]);
         if (g.op >= CX) fprintf(f,"q[%u], ",g.c);
-        fprintf(f,"q[%u]%s\n",g.t,l == QASM ? ";" : l == CPP ? ");" : ")");
+        fprintf(f,"q[%u];\n",g.t);
     }
 }
-
-static void kernel(FILE *f, enum Language l, const Program *p) {
-    unsigned i;
-    if (l == QASM) {
-        fprintf(f,"OPENQASM 3.0;\ninclude \"stdgates.inc\";\nqubit[%u] q;\n",p->wires);
-        gates(f,l,p,"");
-        return;
-    }
-    if (l == PYTHON) {
-        fprintf(f,"\n@cudaq.kernel\ndef ck_%s(col: int):\n    q = cudaq.qvector(%u)\n",
-                p->name,p->wires);
-        for (i = 0; i < p->wires; ++i)
-            fprintf(f,"    if col & %u:\n        x(q[%u])\n",1u << i,i);
-    } else {
-        fprintf(f,"\nstruct ck_%s {\n  void operator()(int col) __qpu__ {\n"
-                  "    cudaq::qvector q(%u);\n",p->name,p->wires);
-        for (i = 0; i < p->wires; ++i)
-            fprintf(f,"    if (col & %u) x(q[%u]);\n",1u << i,i);
-    }
-    gates(f,l,p,"    ");
-    if (l == CPP) fputs("  }\n};\n",f);
+static void kernel(FILE *f, const Program *p) {
+    fprintf(f,"OPENQASM 3.0;\ninclude \"stdgates.inc\";\nqubit[%u] q;\n",p->wires);
+    gates(f,p,"");
 }
-
-static void dynamic_kernel(FILE *f, enum Language l) {
-    if (l == QASM) {
-        fputs("OPENQASM 3.0;\ninclude \"stdgates.inc\";\nqubit[3] q;\nbit m;\n",f);
-        gates(f,l,stages,"");
-        fputs("m = measure q[2];\nif (m) {\n",f);
-        gates(f,l,stages+1,"    ");
-        fputs("}\n",f);
-        gates(f,l,stages+2,"");
-    } else if (l == PYTHON) {
-        fputs("\n@cudaq.kernel\ndef ck_cleanup() -> int:\n    q = cudaq.qvector(3)\n",f);
-        gates(f,l,stages,"    ");
-        fputs("    result = 0\n    m = mz(q[2])\n    if m:\n        result = 8\n",f);
-        gates(f,l,stages+1,"        ");
-        gates(f,l,stages+2,"    ");
-        fputs("    if mz(q[0]):\n        result += 1\n    if mz(q[1]):\n"
-              "        result += 2\n    if mz(q[2]):\n        result += 4\n"
-              "    return result\n",f);
-    } else {
-        fputs("\nstruct ck_cleanup {\n  int operator()() __qpu__ {\n    cudaq::qvector q(3);\n",f);
-        gates(f,l,stages,"    ");
-        fputs("    int result = 0;\n    auto m = mz(q[2]);\n    if (m) {\n      result = 8;\n",f);
-        gates(f,l,stages+1,"      ");
-        fputs("    }\n",f);
-        gates(f,l,stages+2,"    ");
-        fputs("    if (mz(q[0])) result += 1;\n    if (mz(q[1])) result += 2;\n"
-              "    if (mz(q[2])) result += 4;\n    return result;\n  }\n};\n",f);
-    }
-}
-
-static int write_kernels(enum Language l) {
-    size_t i;
-    FILE *f = create(l == PYTHON ? "kernels.py" : "kernels.hpp");
-    if (!f) return 0;
-    credit(f,l);
-    fputs(l == PYTHON ? "import cudaq\n" :
-          "#ifndef COPULL_EIGHTH_KERNELS_HPP\n#define COPULL_EIGHTH_KERNELS_HPP\n#include <cudaq.h>\n",f);
-    for (i = 0; i < COUNT(programs); ++i) kernel(f,l,programs+i);
-    dynamic_kernel(f,l);
-    if (l == CPP) fputs("#endif\n",f);
-    return finish(f);
-}
-static int write_qasm(void) {
-    size_t i;
-    for (i = 0; i <= COUNT(programs); ++i) {
-        char file[96];
-        FILE *f;
-        const int dynamic = i == COUNT(programs);
-        const int n = snprintf(file,sizeof(file),"%s.qasm",dynamic ? "cleanup" : programs[i].name);
-        if (n <= 0 || (size_t)n >= sizeof(file)) return 0;
-        f = create(file);
-        if (!f) return 0;
-        credit(f,QASM);
-        if (dynamic) dynamic_kernel(f,QASM);
-        else kernel(f,QASM,programs+i);
-        if (!finish(f)) return 0;
-    }
-    return 1;
+static void dynamic_kernel(FILE *f) {
+    fputs("OPENQASM 3.0;\ninclude \"stdgates.inc\";\nqubit[3] q;\nbit m;\n",f);
+    gates(f,stages,"");
+    fputs("m = measure q[2];\nif (m) {\n",f);
+    gates(f,stages+1,"    ");
+    fputs("}\n",f);
+    gates(f,stages+2,"");
 }
 
 static void write_matrix(FILE *f, const char *name, const Matrix *u, unsigned cols) {
@@ -1005,43 +705,54 @@ static void write_matrix(FILE *f, const char *name, const Matrix *u, unsigned co
         fprintf(f,"%" PRId64 " %" PRId64 " %" PRId64 " %" PRId64 "\n",a[0],a[1],a[2],a[3]);
     }
 }
-static int write_oracle(void) {
+static int write_oracle(FILE *f) {
     size_t i;
     unsigned m;
-    FILE *f = create("exact.txt");
     Matrix u;
-    if (!f) return 0;
     fprintf(f,"%u\n",(unsigned)COUNT(programs));
     for (i = 0; i < COUNT(programs); ++i) {
-        if (!evaluate(programs+i,&u)) { fclose(f); return 0; }
+        if (!evaluate(programs+i,&u)) return 0;
         write_matrix(f,programs[i].name,&u,u.d);
     }
     for (m = 0; m < 2; ++m) {
-        if (!branch(&u,m,3)) { fclose(f); return 0; }
+        if (!branch(&u,m,3)) return 0;
         write_matrix(f,m ? "branch1" : "branch0",&u,4);
     }
-    return finish(f);
+    return !ferror(f);
 }
 
-static int write_drivers(void) {
-    FILE *f = create("replay.cpp");
-    size_t i;
-    if (!f) return 0;
-    for (i = 0; i < COUNT(replay_text); ++i) fputs(replay_text[i],f);
-    for (i = 0; i < COUNT(programs); ++i)
-        fprintf(f,"    check(\"%s\", ck_%s{}, %u);\n",
-                programs[i].name,programs[i].name,1u << programs[i].wires);
-    fputs("    for (int v : cudaq::run(128, ck_cleanup{})) std::cout << v << '\\n';\n"
-          "    return std::cout.flush() ? 0 : 1;\n}\n",f);
-    if (!finish(f)) return 0;
-    f = create("verify.py");
-    if (!f) return 0;
-    for (i = 0; i < COUNT(verify_text); ++i) fputs(verify_text[i],f);
-    return finish(f);
-}
+/* Run in an empty private directory. Check for collisions before writing. */
 static int export_all(void) {
-    return write_oracle() && write_kernels(PYTHON) && write_kernels(CPP) &&
-           write_qasm() && write_drivers();
+    char names[COUNT(programs)+2][96] = {"exact.txt"};
+    size_t i;
+    for (i = 0; i < COUNT(names); ++i) {
+        FILE *old;
+        if (i) {
+            const char *base = i == COUNT(names)-1 ? "cleanup" : programs[i-1].name;
+            int n = snprintf(names[i],sizeof(names[i]),"%s.qasm",base);
+            if (n <= 0 || (size_t)n >= sizeof(names[i])) return 0;
+        }
+        errno = 0;
+        old = fopen(names[i],"rb");
+        if (old) { fclose(old); return 0; }
+#if defined(ENOENT)
+        if (errno != ENOENT) return 0;
+#endif
+    }
+    for (i = 0; i < COUNT(names); ++i) {
+        int ok = 1;
+        FILE *f = fopen(names[i],"wb");
+        if (!f) return 0;
+        if (!i) ok = write_oracle(f);
+        else {
+            credit(f);
+            if (i == COUNT(names)-1) dynamic_kernel(f);
+            else kernel(f,programs+i-1);
+        }
+        if (ferror(f)) ok = 0;
+        if (fclose(f) != 0 || !ok) return 0;
+    }
+    return 1;
 }
 
 static int report(const Totals *t) {

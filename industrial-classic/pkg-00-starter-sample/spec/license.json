@@ -28,7 +28,7 @@
   "release": "final",
   "repository": "https://github.com/copull-ai/proofs",
   "royalty": "none",
-  "schema": "trism-license/1",
+  "schema": "copull-license/1",
   "shelves": [
     "industrial-classic"
   ],
@@ -51,7 +51,7 @@
     "src/rtl/word.v",
     "src/rust/check.rs",
     "src/rust/ramp.rs",
-    "src/simulation/sf_trism_word.c",
+    "src/simulation/sf_copull_word.c",
     "src/test.c",
     "src/wasm/build.c",
     "src/wasm/check.mjs",

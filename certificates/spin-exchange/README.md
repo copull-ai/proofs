@@ -8,10 +8,17 @@
 - `Exchange.tallyExact` evaluates the recorded per-step T counts and T depths over 4,240 steps. The paired layout uses 946,117,840 T gates at depth 20,640,320. The parallel layout uses 731,255,840 at depth 11,723,600.
 - `Exchange.spinError` assumes a triangle inequality, a nonexpansive ideal step and three local bounds. In units of 10⁻¹⁸ the resulting total bounds are 880,592,028,022,880 and 859,388,514,203,440 respectively. Both are below 10⁻³ in unscaled units. Deriving the three analytical inputs from a Hamiltonian is outside this theorem.
 
+The phase check calls the generated Boolean functions `Exchange.toggle`,
+`Exchange.first` and `Exchange.second` on all 16 input patterns. Their
+C representation uses `uint8_t` values 0 and 1. The proof of the paired
+phase identity applies to every natural repetition count. The other
+finite checks in the program use handwritten integer arithmetic.
+
 The [C99 checker](spin_cert.c) verifies the phase identities, signed products on three sites, the 100-site ring and its nonzero ordered commutators through four terms. It checks the recorded gate counts and outward rounding of six binary64 input bounds using integer arithmetic. Exit status zero means all embedded checks passed.
 
 ```sh
-lean proof/SpinExchange.lean
+# From this certificate directory, using the repository tools
+../../scripts/recheck.sh --strict-lexical --elegance certificates/spin-exchange
 cc -std=c99 -O2 -Wall -Wextra -Werror -pedantic-errors spin_cert.c -o spin_cert
 ./spin_cert
 ```

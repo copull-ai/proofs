@@ -1,9 +1,9 @@
 {
   "abi": {
-    "l_Snell_capacityWord": "trism_optics_square",
-    "l_Snell_domainWord": "trism_optics_domain",
-    "l_Snell_marginWord": "trism_optics_gap",
-    "l_Snell_modeWord": "trism_optics_mode"
+    "l_Snell_capacityWord": "copull_optics_square",
+    "l_Snell_domainWord": "copull_optics_domain",
+    "l_Snell_marginWord": "copull_optics_gap",
+    "l_Snell_modeWord": "copull_optics_mode"
   },
   "author_sha256": "56980a2eb06661d63f9b30fb75cb26325d286e719a32f665ddddbfd3926c9278",
   "closure": 705,

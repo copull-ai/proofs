@@ -7,9 +7,9 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-uint8_t trism_bernoulli_crest(uint8_t old, uint8_t potential);
-uint32_t trism_bernoulli_flux(uint8_t area, uint8_t speed);
-uint32_t trism_bernoulli_head(uint16_t pressure, uint8_t speed);
+uint8_t copull_bernoulli_crest(uint8_t old, uint8_t potential);
+uint32_t copull_bernoulli_flux(uint8_t area, uint8_t speed);
+uint32_t copull_bernoulli_head(uint16_t pressure, uint8_t speed);
 #ifdef __cplusplus
 }
 #endif

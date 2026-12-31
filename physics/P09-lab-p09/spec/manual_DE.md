@@ -24,17 +24,17 @@ Ein trockener Scheitel kann zwei Becken trennen. Aus dem Gleichgewicht aller Kan
 
 Argumente und Ergebnisse sind vorzeichenlos. Die Zahl gibt die Bitbreite an. Die Klammer zeigt die Reihenfolge.
 
-crestWord → trism_lake_crest(b u8, c u8) → u8
+crestWord → copull_lake_crest(b u8, c u8) → u8
 
-depthWord → trism_lake_depth(h u8, b u8, c u8) → u8
+depthWord → copull_lake_depth(h u8, b u8, c u8) → u8
 
-fluxWord → trism_lake_flux(speed u8, depth u8) → u16
+fluxWord → copull_lake_flux(speed u8, depth u8) → u16
 
-forceWord → trism_lake_force(h u8, d u8, e u8) → u32
+forceWord → copull_lake_force(h u8, d u8, e u8) → u32
 
-levelWord → trism_lake_level(bottom u8, depth u8) → u16
+levelWord → copull_lake_level(bottom u8, depth u8) → u16
 
-sourceWord → trism_lake_source(h u8, d u8) → u16
+sourceWord → copull_lake_source(h u8, d u8) → u16
 
 ## Prüfumfang
 

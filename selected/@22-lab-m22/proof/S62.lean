@@ -2412,23 +2412,23 @@ theorem bit_complete (u : U) : bit u=1 ↔ digit (boolOf u)=u := by
   · intro h
     rw [←h];exact digit_ok _
 
-theorem same_encode {x y : F} (h : encode x=encode y) : x=y :=
-  (restore_trit x).symm.trans ((congrArg fieldOf h).trans (restore_trit y))
+theorem same_encode {lhs y : F} (h : encode lhs=encode y) : lhs=y :=
+  (restore_trit lhs).symm.trans ((congrArg fieldOf h).trans (restore_trit y))
 
-theorem tri_plus (x y : F) : CubeMeter.plus (encode x) (encode y)=encode (x ⊞ y) := by
-  cases x <;> cases y <;> rfl
+theorem tri_plus (lhs y : F) : CubeMeter.plus (encode lhs) (encode y)=encode (lhs ⊞ y) := by
+  cases lhs <;> cases y <;> rfl
 
-theorem tri_times (x y : F) : CubeMeter.times (encode x) (encode y)=encode (x ⊠ y) := by
-  cases x <;> cases y <;> rfl
+theorem tri_times (lhs y : F) : CubeMeter.times (encode lhs) (encode y)=encode (lhs ⊠ y) := by
+  cases lhs <;> cases y <;> rfl
 
-theorem tri_opposite (x : F) : CubeMeter.opp (encode x)=encode (∼x) := by
-  cases x <;> rfl
+theorem tri_opposite (lhs : F) : CubeMeter.opp (encode lhs)=encode (∼lhs) := by
+  cases lhs <;> rfl
 
 theorem tri_sign (x y : Bool) : phase (digit x) (digit y)=encode (bitChar x y) := by
   cases x <;> cases y <;> rfl
 
-theorem tri_test (x y : F) : equal (encode x) (encode y)=digit (decide (x=y)) := by
-  cases x <;> cases y <;> rfl
+theorem tri_test (lhs y : F) : equal (encode lhs) (encode y)=digit (decide (lhs=y)) := by
+  cases lhs <;> cases y <;> rfl
 
 theorem tri_negate (x : Bool) : CubeMeter.flip (digit x)=digit (!x) := by
   cases x <;> rfl

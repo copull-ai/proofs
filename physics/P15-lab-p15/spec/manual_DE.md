@@ -24,11 +24,11 @@ Der Beweis liefert eine ganzzahlige Ungleichung für ∏ fᵢ^(pᵢfᵢ). Für r
 
 Argumente und Ergebnisse sind vorzeichenlos. Die Zahl gibt die Bitbreite an. Die Klammer zeigt die Reihenfolge.
 
-flowWord → trism_markov_flow(p u8, a u8, x u8) → u32
+flowWord → copull_markov_flow(p u8, a u8, x u8) → u32
 
-termWord → trism_markov_term(a u8, x u8) → u16
+termWord → copull_markov_term(a u8, x u8) → u16
 
-testWord → trism_markov_balance(p u8, a u8, r u8, b u8) → u8
+testWord → copull_markov_balance(p u8, a u8, r u8, b u8) → u8
 
 ## Prüfumfang
 

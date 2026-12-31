@@ -7,8 +7,8 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-uint32_t trism_yee_drive(uint8_t d, uint8_t h, uint8_t e, uint8_t j);
-uint32_t trism_yee_curl(uint8_t h, uint8_t a, uint8_t b);
+uint32_t copull_yee_drive(uint8_t d, uint8_t h, uint8_t e, uint8_t j);
+uint32_t copull_yee_curl(uint8_t h, uint8_t a, uint8_t b);
 #ifdef __cplusplus
 }
 #endif

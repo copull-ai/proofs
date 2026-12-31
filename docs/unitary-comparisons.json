@@ -1,0 +1,3693 @@
+{
+  "schema": "copull-circuit-comparisons/1",
+  "version": "0.38",
+  "as_of_utc": "2026-12-31",
+  "repository": "https://github.com/unitaryfoundation/synthesis-challenge",
+  "revision": "b45af82ba23a3aa023cbd30c553638cf08e2e977",
+  "verifier_suite": "0.18.0",
+  "reference_list": "https://github.com/unitaryfoundation/synthesis-challenge/blob/b45af82ba23a3aa023cbd30c553638cf08e2e977/suite/suite.json",
+  "suite_sha256": "ee7f7035c516b036eb3f8c6543f17fa1b809b4aa4b8796b31e10f16844ccb5c0",
+  "tasks_manifest_sha256": "f6fd4cba75a21831616554acdb325b113c2e05e39c430550cb298dddead60dff",
+  "rule": "Use every baseline for the same task and task digest. The README selects the lexicographically smallest tuple of the three ranked costs, then submission ID. T per use is an extra diagnostic for block encoding.",
+  "percentage": "100 times (reference minus submission) divided by reference. Null means zero reference. Fractions use exact integer values or the binary64 value returned for the weighted cost. Display rounds halves away from zero.",
+  "ranked_axes": {
+    "arithmetic": [
+      "and_count",
+      "and_depth",
+      "ancillas"
+    ],
+    "block-encoding": [
+      "alpha_x_t",
+      "t_depth",
+      "logical_qubits"
+    ],
+    "lattice-evolution": [
+      "t_count",
+      "t_depth",
+      "ancillas"
+    ],
+    "molecular-evolution": [
+      "t_count",
+      "t_depth",
+      "ancillas"
+    ]
+  },
+  "entries": [
+    {
+      "id": "arcsin-16b-parallel-sums",
+      "task": "arithmetic.arcsin-16b",
+      "task_sha256": "472eb7100acbf42aab644f8fb090136aae7d3d6bca0b2787a23620d980f9b98c",
+      "baseline": false,
+      "descriptor": "https://github.com/unitaryfoundation/synthesis-challenge/blob/b45af82ba23a3aa023cbd30c553638cf08e2e977/submissions/arcsin-16b-parallel-sums/submission.json",
+      "descriptor_sha256": "e4c9cc896ee7465cf6de47fd17e186c9022e9ed4edfc301bfd30c7c83c912c88",
+      "artifact_sha256": "54ecf70a4074ec47f11f323280a5de969063e546a9424e12db9def2d9a5fea16",
+      "metrics": {
+        "and_count": 204,
+        "and_depth": 15,
+        "ancillas": 172
+      },
+      "pull_request": 613,
+      "commit": "8074fe4620e37594c04ef5af0574aca52e83d9e7",
+      "merged_utc": "2026-12-30T20:29:23+00:00"
+    },
+    {
+      "id": "arcsin-16b-signed-rows",
+      "task": "arithmetic.arcsin-16b",
+      "task_sha256": "472eb7100acbf42aab644f8fb090136aae7d3d6bca0b2787a23620d980f9b98c",
+      "baseline": false,
+      "descriptor": "https://github.com/unitaryfoundation/synthesis-challenge/blob/b45af82ba23a3aa023cbd30c553638cf08e2e977/submissions/arcsin-16b-signed-rows/submission.json",
+      "descriptor_sha256": "e276a367bce976ff6378424b9cd68079fbdd8fb016fcefc3a0fadf84916c3b35",
+      "artifact_sha256": "f70046bbad5b2ddfb911274470f1b334da63c75e23a49881ba6f81d2cd13026a",
+      "metrics": {
+        "and_count": 232,
+        "and_depth": 23,
+        "ancillas": 197
+      },
+      "pull_request": 592,
+      "commit": "a09ae6b67336fcfc68ea53cb31a5e3b6a3e7e918",
+      "merged_utc": "2026-12-30T10:32:29+00:00"
+    },
+    {
+      "id": "baseline-arith-arcsin-16b-ahammad-mult",
+      "task": "arithmetic.arcsin-16b",
+      "task_sha256": "472eb7100acbf42aab644f8fb090136aae7d3d6bca0b2787a23620d980f9b98c",
+      "baseline": true,
+      "descriptor": "https://github.com/unitaryfoundation/synthesis-challenge/blob/b45af82ba23a3aa023cbd30c553638cf08e2e977/submissions/baseline-arith-arcsin-16b-ahammad-mult/submission.json",
+      "descriptor_sha256": "1ba4ff21382971a52993e15352fa47f045854828b75ba51b257040004fcb72bb",
+      "artifact_sha256": "dc3107389e586000041a0996a58aa3f53ccf45e3ddaafc124ce2ca63da63d92a",
+      "metrics": {
+        "and_count": 488,
+        "and_depth": 55,
+        "ancillas": 641
+      }
+    },
+    {
+      "id": "baseline-arith-arcsin-16b-ahammad-shift",
+      "task": "arithmetic.arcsin-16b",
+      "task_sha256": "472eb7100acbf42aab644f8fb090136aae7d3d6bca0b2787a23620d980f9b98c",
+      "baseline": true,
+      "descriptor": "https://github.com/unitaryfoundation/synthesis-challenge/blob/b45af82ba23a3aa023cbd30c553638cf08e2e977/submissions/baseline-arith-arcsin-16b-ahammad-shift/submission.json",
+      "descriptor_sha256": "078b6fcd8cdbc73703f6fe8cbe791f1a4bda7d73a7ce41369182e5ea5adbb07e",
+      "artifact_sha256": "f7b70a1dbb9d2b85f7db4512316b0e3f8b4490447be8d9e7778172dc6d0787c6",
+      "metrics": {
+        "and_count": 466,
+        "and_depth": 48,
+        "ancillas": 597
+      }
+    },
+    {
+      "id": "baseline-arith-arcsin-16b-ahammad-shift-searched-1",
+      "task": "arithmetic.arcsin-16b",
+      "task_sha256": "472eb7100acbf42aab644f8fb090136aae7d3d6bca0b2787a23620d980f9b98c",
+      "baseline": true,
+      "descriptor": "https://github.com/unitaryfoundation/synthesis-challenge/blob/b45af82ba23a3aa023cbd30c553638cf08e2e977/submissions/baseline-arith-arcsin-16b-ahammad-shift-searched-1/submission.json",
+      "descriptor_sha256": "0d800fb92e433138d4dc6646b5ca811071635d615c6436f90148df5e156b3612",
+      "artifact_sha256": "974d28995bf524998c082b528c1828055e84d48fff734ccc3ab545b487648c81",
+      "metrics": {
+        "and_count": 409,
+        "and_depth": 44,
+        "ancillas": 495
+      }
+    },
+    {
+      "id": "baseline-arith-arcsin-16b-ahammad-shift-searched-2",
+      "task": "arithmetic.arcsin-16b",
+      "task_sha256": "472eb7100acbf42aab644f8fb090136aae7d3d6bca0b2787a23620d980f9b98c",
+      "baseline": true,
+      "descriptor": "https://github.com/unitaryfoundation/synthesis-challenge/blob/b45af82ba23a3aa023cbd30c553638cf08e2e977/submissions/baseline-arith-arcsin-16b-ahammad-shift-searched-2/submission.json",
+      "descriptor_sha256": "9defb8aff6bd25c9af51bbb56f2054bb09e2b9fc2a8f4620c62d8ab9c2a98b92",
+      "artifact_sha256": "198f1cb2e2a2e19a23a60edc244c4e7d8608c1d1e101e294e5488efbbb65b1c0",
+      "metrics": {
+        "and_count": 466,
+        "and_depth": 77,
+        "ancillas": 438
+      }
+    },
+    {
+      "id": "baseline-arith-arcsin-16b-combined",
+      "task": "arithmetic.arcsin-16b",
+      "task_sha256": "472eb7100acbf42aab644f8fb090136aae7d3d6bca0b2787a23620d980f9b98c",
+      "baseline": true,
+      "descriptor": "https://github.com/unitaryfoundation/synthesis-challenge/blob/b45af82ba23a3aa023cbd30c553638cf08e2e977/submissions/baseline-arith-arcsin-16b-combined/submission.json",
+      "descriptor_sha256": "5fd4eb5e17990537768bb9b06a3835a5376b4b39497a428b34cbc8237b373fdf",
+      "artifact_sha256": "198d2a034f9cb5720e783d811f0b8773ce38cef4cc595d2b1649d228b22889b9",
+      "metrics": {
+        "and_count": 435,
+        "and_depth": 40,
+        "ancillas": 519
+      }
+    },
+    {
+      "id": "baseline-arith-arcsin-16b-haner",
+      "task": "arithmetic.arcsin-16b",
+      "task_sha256": "472eb7100acbf42aab644f8fb090136aae7d3d6bca0b2787a23620d980f9b98c",
+      "baseline": true,
+      "descriptor": "https://github.com/unitaryfoundation/synthesis-challenge/blob/b45af82ba23a3aa023cbd30c553638cf08e2e977/submissions/baseline-arith-arcsin-16b-haner/submission.json",
+      "descriptor_sha256": "082d79a6ce646df15c13df2094fd66650bba3b63029216a5e4ccf8ff55e118ee",
+      "artifact_sha256": "0b629714033cb33727a91487fa96f81c4550b076eb84834216cfd9a033c2b0b5",
+      "metrics": {
+        "and_count": 816,
+        "and_depth": 160,
+        "ancillas": 898
+      }
+    },
+    {
+      "id": "baseline-arith-arcsin-16b-sanders",
+      "task": "arithmetic.arcsin-16b",
+      "task_sha256": "472eb7100acbf42aab644f8fb090136aae7d3d6bca0b2787a23620d980f9b98c",
+      "baseline": true,
+      "descriptor": "https://github.com/unitaryfoundation/synthesis-challenge/blob/b45af82ba23a3aa023cbd30c553638cf08e2e977/submissions/baseline-arith-arcsin-16b-sanders/submission.json",
+      "descriptor_sha256": "fc1737cd71be53a3ecdec908de2cadb7ab4702f4cedca63efcd760a89e7d0490",
+      "artifact_sha256": "41666a9ec0bcb58300e1fd95e42f12e9584e6c121f2947951fd70452c061be52",
+      "metrics": {
+        "and_count": 647,
+        "and_depth": 217,
+        "ancillas": 694
+      }
+    },
+    {
+      "id": "baseline-arith-mod-mul-12b-shift-add",
+      "task": "arithmetic.mod-mul-12b",
+      "task_sha256": "f491c6e62035bb1444b2b6ea91320bb967379bfad158ad811b802e06c63a664e",
+      "baseline": true,
+      "descriptor": "https://github.com/unitaryfoundation/synthesis-challenge/blob/b45af82ba23a3aa023cbd30c553638cf08e2e977/submissions/baseline-arith-mod-mul-12b-shift-add/submission.json",
+      "descriptor_sha256": "5aa1001f8de018cf3376160cb01ec0119d5fda10f762cef62657a61e490ac5d5",
+      "artifact_sha256": "75f2a8de4d25e70fc155a663a47e4f34b843a1de4f7e85af2c7db572b2669b5e",
+      "metrics": {
+        "and_count": 576,
+        "and_depth": 576,
+        "ancillas": 40
+      }
+    },
+    {
+      "id": "baseline-arith-mod-mul-12b-win4",
+      "task": "arithmetic.mod-mul-12b",
+      "task_sha256": "f491c6e62035bb1444b2b6ea91320bb967379bfad158ad811b802e06c63a664e",
+      "baseline": true,
+      "descriptor": "https://github.com/unitaryfoundation/synthesis-challenge/blob/b45af82ba23a3aa023cbd30c553638cf08e2e977/submissions/baseline-arith-mod-mul-12b-win4/submission.json",
+      "descriptor_sha256": "1f80c8e24845e8188d2b632599b7065370e478e667a1dd66d56bd90be0e13056",
+      "artifact_sha256": "d2fc9b6f275efe9b8c0d1b51b0314a6265e2d5517bafdafa67797abbe3f23603",
+      "metrics": {
+        "and_count": 228,
+        "and_depth": 228,
+        "ancillas": 40
+      }
+    },
+    {
+      "id": "baseline-arith-rsqrt-10b-ahammad-mult-1",
+      "task": "arithmetic.rsqrt-10b",
+      "task_sha256": "2ae96fce7dd82a22b01f37819c74ecc0487fc6f6484e1349ae350a7b7956be31",
+      "baseline": true,
+      "descriptor": "https://github.com/unitaryfoundation/synthesis-challenge/blob/b45af82ba23a3aa023cbd30c553638cf08e2e977/submissions/baseline-arith-rsqrt-10b-ahammad-mult-1/submission.json",
+      "descriptor_sha256": "5ebd53d812ff8919962e5a08ccfd617296e80404e083754d02972028dec052ab",
+      "artifact_sha256": "b8860bc85a45c7f7fa043fbcef49e40acec6c11633187eafaa9421f53491d4ea",
+      "metrics": {
+        "and_count": 85,
+        "and_depth": 22,
+        "ancillas": 119
+      }
+    },
+    {
+      "id": "baseline-arith-rsqrt-10b-ahammad-mult-2",
+      "task": "arithmetic.rsqrt-10b",
+      "task_sha256": "2ae96fce7dd82a22b01f37819c74ecc0487fc6f6484e1349ae350a7b7956be31",
+      "baseline": true,
+      "descriptor": "https://github.com/unitaryfoundation/synthesis-challenge/blob/b45af82ba23a3aa023cbd30c553638cf08e2e977/submissions/baseline-arith-rsqrt-10b-ahammad-mult-2/submission.json",
+      "descriptor_sha256": "b6f50caea8d508384a0d5ab4b196a53a620696e77cd2a064f02a9e57a4c8853f",
+      "artifact_sha256": "a61298f9afe2654cb259357df4df564b72543afafb4e46aaa1a579f40bfb4695",
+      "metrics": {
+        "and_count": 89,
+        "and_depth": 21,
+        "ancillas": 109
+      }
+    },
+    {
+      "id": "baseline-arith-rsqrt-10b-ahammad-shift",
+      "task": "arithmetic.rsqrt-10b",
+      "task_sha256": "2ae96fce7dd82a22b01f37819c74ecc0487fc6f6484e1349ae350a7b7956be31",
+      "baseline": true,
+      "descriptor": "https://github.com/unitaryfoundation/synthesis-challenge/blob/b45af82ba23a3aa023cbd30c553638cf08e2e977/submissions/baseline-arith-rsqrt-10b-ahammad-shift/submission.json",
+      "descriptor_sha256": "7f8a7983763c99967d3b9f97845a16f26dacdc78e55de934e679c749e80ec52d",
+      "artifact_sha256": "09f7e1411389fdfe7af2196838b920fd13870a9b0d121cb9e1d4fb7fb3f261eb",
+      "metrics": {
+        "and_count": 93,
+        "and_depth": 25,
+        "ancillas": 132
+      }
+    },
+    {
+      "id": "baseline-arith-rsqrt-10b-ahammad-shift-searched",
+      "task": "arithmetic.rsqrt-10b",
+      "task_sha256": "2ae96fce7dd82a22b01f37819c74ecc0487fc6f6484e1349ae350a7b7956be31",
+      "baseline": true,
+      "descriptor": "https://github.com/unitaryfoundation/synthesis-challenge/blob/b45af82ba23a3aa023cbd30c553638cf08e2e977/submissions/baseline-arith-rsqrt-10b-ahammad-shift-searched/submission.json",
+      "descriptor_sha256": "fc42fd166947b32aea9430f0b2625a979adbbeee608e3026e72e3466f849ed50",
+      "artifact_sha256": "68b69f9f041d4ef820b8ff0543ce847059d4a6b51671484a314be2f6ba272c9d",
+      "metrics": {
+        "and_count": 84,
+        "and_depth": 23,
+        "ancillas": 106
+      }
+    },
+    {
+      "id": "baseline-arith-rsqrt-10b-combined",
+      "task": "arithmetic.rsqrt-10b",
+      "task_sha256": "2ae96fce7dd82a22b01f37819c74ecc0487fc6f6484e1349ae350a7b7956be31",
+      "baseline": true,
+      "descriptor": "https://github.com/unitaryfoundation/synthesis-challenge/blob/b45af82ba23a3aa023cbd30c553638cf08e2e977/submissions/baseline-arith-rsqrt-10b-combined/submission.json",
+      "descriptor_sha256": "50087afd7b06088b8eb3272b47535d941c59622ef0eb11f0ea3a533a13aa066c",
+      "artifact_sha256": "fae12b257e9c47001a8e24227199356b3bd225738bbdb7c3d5e35ab1dadd2ede",
+      "metrics": {
+        "and_count": 96,
+        "and_depth": 22,
+        "ancillas": 129
+      }
+    },
+    {
+      "id": "baseline-arith-rsqrt-10b-haner",
+      "task": "arithmetic.rsqrt-10b",
+      "task_sha256": "2ae96fce7dd82a22b01f37819c74ecc0487fc6f6484e1349ae350a7b7956be31",
+      "baseline": true,
+      "descriptor": "https://github.com/unitaryfoundation/synthesis-challenge/blob/b45af82ba23a3aa023cbd30c553638cf08e2e977/submissions/baseline-arith-rsqrt-10b-haner/submission.json",
+      "descriptor_sha256": "74f7a3c74aa0a19c3dda257632ec426fd67747cc2ed05f71b48345c9b8a39c91",
+      "artifact_sha256": "7bd9cf15c90a7e85cb08cb9f7575566890a5fb2efe716f661517d3aff0379429",
+      "metrics": {
+        "and_count": 132,
+        "and_depth": 61,
+        "ancillas": 166
+      }
+    },
+    {
+      "id": "baseline-arith-rsqrt-10b-lookup",
+      "task": "arithmetic.rsqrt-10b",
+      "task_sha256": "2ae96fce7dd82a22b01f37819c74ecc0487fc6f6484e1349ae350a7b7956be31",
+      "baseline": true,
+      "descriptor": "https://github.com/unitaryfoundation/synthesis-challenge/blob/b45af82ba23a3aa023cbd30c553638cf08e2e977/submissions/baseline-arith-rsqrt-10b-lookup/submission.json",
+      "descriptor_sha256": "6ea48fea127b1d1fd267efe83eae1f7d62a1ca5e584cf5dc5ed7243b6d0f9a3b",
+      "artifact_sha256": "2dbc096604f5a55fa253b8150bf1828c992f07e000fd7cc66076edf061ef28ef",
+      "metrics": {
+        "and_count": 176,
+        "and_depth": 15,
+        "ancillas": 216
+      }
+    },
+    {
+      "id": "baseline-arith-rsqrt-10b-sanders",
+      "task": "arithmetic.rsqrt-10b",
+      "task_sha256": "2ae96fce7dd82a22b01f37819c74ecc0487fc6f6484e1349ae350a7b7956be31",
+      "baseline": true,
+      "descriptor": "https://github.com/unitaryfoundation/synthesis-challenge/blob/b45af82ba23a3aa023cbd30c553638cf08e2e977/submissions/baseline-arith-rsqrt-10b-sanders/submission.json",
+      "descriptor_sha256": "4b4e6727e96ae526f54cf766a6fa6421ecb38e0f0824aa518770acb31c4234a9",
+      "artifact_sha256": "8a8a7aed5210fd06900de59c174e85a64e6556c5130afbdf64c9360ebec9116c",
+      "metrics": {
+        "and_count": 137,
+        "and_depth": 72,
+        "ancillas": 160
+      }
+    },
+    {
+      "id": "baseline-arith-rsqrt-16b-ahammad-mult",
+      "task": "arithmetic.rsqrt-16b",
+      "task_sha256": "a9fb270598afed45fbfd6caae83bdffaa0874a22308e6f607dcf114ad521792a",
+      "baseline": true,
+      "descriptor": "https://github.com/unitaryfoundation/synthesis-challenge/blob/b45af82ba23a3aa023cbd30c553638cf08e2e977/submissions/baseline-arith-rsqrt-16b-ahammad-mult/submission.json",
+      "descriptor_sha256": "6575fea3c850bd607664dcc9a810777490f757aab4b2a1020ba3e9335b7190a8",
+      "artifact_sha256": "2d93327e36b248867b1aef5152c2fc5326312f17f3fa35d62ce88ff1de8fab93",
+      "metrics": {
+        "and_count": 252,
+        "and_depth": 31,
+        "ancillas": 312
+      }
+    },
+    {
+      "id": "baseline-arith-rsqrt-16b-ahammad-shift",
+      "task": "arithmetic.rsqrt-16b",
+      "task_sha256": "a9fb270598afed45fbfd6caae83bdffaa0874a22308e6f607dcf114ad521792a",
+      "baseline": true,
+      "descriptor": "https://github.com/unitaryfoundation/synthesis-challenge/blob/b45af82ba23a3aa023cbd30c553638cf08e2e977/submissions/baseline-arith-rsqrt-16b-ahammad-shift/submission.json",
+      "descriptor_sha256": "23b39bda17492ef995f18a527ba3b9df1b5be55cefa22642c37c6abe6e6c221f",
+      "artifact_sha256": "cdd4709e3178d8a05610f3bbf5c1d6af4f306bf1f294c23dbe66cccc1c05426e",
+      "metrics": {
+        "and_count": 279,
+        "and_depth": 37,
+        "ancillas": 358
+      }
+    },
+    {
+      "id": "baseline-arith-rsqrt-16b-combined-1",
+      "task": "arithmetic.rsqrt-16b",
+      "task_sha256": "a9fb270598afed45fbfd6caae83bdffaa0874a22308e6f607dcf114ad521792a",
+      "baseline": true,
+      "descriptor": "https://github.com/unitaryfoundation/synthesis-challenge/blob/b45af82ba23a3aa023cbd30c553638cf08e2e977/submissions/baseline-arith-rsqrt-16b-combined-1/submission.json",
+      "descriptor_sha256": "0ad3adc4e98e96aed6c27088652703d4a1a3c54ca47d13255b01c5ab3f6ca225",
+      "artifact_sha256": "b8a59aa80a9f4a9f789a5f194f50a4a607196fa44233940b593cf45a3684ae33",
+      "metrics": {
+        "and_count": 256,
+        "and_depth": 37,
+        "ancillas": 321
+      }
+    },
+    {
+      "id": "baseline-arith-rsqrt-16b-combined-2",
+      "task": "arithmetic.rsqrt-16b",
+      "task_sha256": "a9fb270598afed45fbfd6caae83bdffaa0874a22308e6f607dcf114ad521792a",
+      "baseline": true,
+      "descriptor": "https://github.com/unitaryfoundation/synthesis-challenge/blob/b45af82ba23a3aa023cbd30c553638cf08e2e977/submissions/baseline-arith-rsqrt-16b-combined-2/submission.json",
+      "descriptor_sha256": "c064f60fd94da8bafc7e0f09d8c40f89a75153f4f007b9995da16df51faed8eb",
+      "artifact_sha256": "ee01e968df3ffb79f1833edcc8cc6c3cbe8bb0c8862c7e3bf827a1a57f4246ee",
+      "metrics": {
+        "and_count": 285,
+        "and_depth": 32,
+        "ancillas": 289
+      }
+    },
+    {
+      "id": "baseline-arith-rsqrt-16b-haner",
+      "task": "arithmetic.rsqrt-16b",
+      "task_sha256": "a9fb270598afed45fbfd6caae83bdffaa0874a22308e6f607dcf114ad521792a",
+      "baseline": true,
+      "descriptor": "https://github.com/unitaryfoundation/synthesis-challenge/blob/b45af82ba23a3aa023cbd30c553638cf08e2e977/submissions/baseline-arith-rsqrt-16b-haner/submission.json",
+      "descriptor_sha256": "4872684627e1ed2a0f20d3f8e4c1eee949a48d90717c0b6c3a4e8c5eed730a3c",
+      "artifact_sha256": "b1e5af61693e824daf0f7e8173844f3e0e3914a8d345cc81148a659c05ea2b8b",
+      "metrics": {
+        "and_count": 361,
+        "and_depth": 86,
+        "ancillas": 422
+      }
+    },
+    {
+      "id": "baseline-arith-rsqrt-16b-sanders",
+      "task": "arithmetic.rsqrt-16b",
+      "task_sha256": "a9fb270598afed45fbfd6caae83bdffaa0874a22308e6f607dcf114ad521792a",
+      "baseline": true,
+      "descriptor": "https://github.com/unitaryfoundation/synthesis-challenge/blob/b45af82ba23a3aa023cbd30c553638cf08e2e977/submissions/baseline-arith-rsqrt-16b-sanders/submission.json",
+      "descriptor_sha256": "d716a4ec60079a54c938dcb4e259fdc2bda3c4ccbf43c3b39180f245fed9045c",
+      "artifact_sha256": "a08e2034d4991f7e25c2e9292746763d78c2e28a6c00f57a6a62b983ff090ef3",
+      "metrics": {
+        "and_count": 311,
+        "and_depth": 108,
+        "ancillas": 352
+      }
+    },
+    {
+      "id": "baseline-be-femoco-reiher-108q-delta8e-4-df-reflected",
+      "task": "block-encoding.femoco-reiher-108q-delta8e-4",
+      "task_sha256": "3453e7317edb53d556434330a38586a396a838bbf67fa952ff32202b4aaa839f",
+      "baseline": true,
+      "descriptor": "https://github.com/unitaryfoundation/synthesis-challenge/blob/b45af82ba23a3aa023cbd30c553638cf08e2e977/submissions/baseline-be-femoco-reiher-108q-delta8e-4-df-reflected/submission.json",
+      "descriptor_sha256": "ba59a1e1000d3a9c1629b9f84dfe56b6b727eeab6a04c0daab877ac5893d3959",
+      "artifact_sha256": "21129a804c38277b9c407aa599c0ef7ddbc7bef58ca6aa423fca78f1dec1869f",
+      "metrics": {
+        "alpha_x_t": 308522518.51378477,
+        "t_depth": 418400,
+        "logical_qubits": 15083,
+        "t_per_use": 1039112,
+        "alpha": 296.9097830780366
+      }
+    },
+    {
+      "id": "baseline-be-femoco-reiher-108q-df-reflected",
+      "task": "block-encoding.femoco-reiher-108q-delta1e-2",
+      "task_sha256": "ffb7cb40d51b40143931ab3a2a65c2a810338d19d25adb81ed52b502c22616b8",
+      "baseline": true,
+      "descriptor": "https://github.com/unitaryfoundation/synthesis-challenge/blob/b45af82ba23a3aa023cbd30c553638cf08e2e977/submissions/baseline-be-femoco-reiher-108q-df-reflected/submission.json",
+      "descriptor_sha256": "8cb123616c2cbbbe2f3080059bfcf051a23ad9e1a4b5cead8b05e727e5128588",
+      "artifact_sha256": "f529c5a96f51c415be68aa682b146b5e3c6e944a2b08a077f55d0cb75631b384",
+      "metrics": {
+        "alpha_x_t": 253881561.90624136,
+        "t_depth": 345367,
+        "logical_qubits": 12705,
+        "t_per_use": 855080,
+        "alpha": 296.9097182792737
+      }
+    },
+    {
+      "id": "baseline-be-h4-chain-8q-df-plain",
+      "task": "block-encoding.h4-chain-sto3g-8q-delta1e-2",
+      "task_sha256": "2e8f48c43e077fbe4ac45e5567d5bcd1b7c15635592bbaf1a4a0f56f66373e5e",
+      "baseline": true,
+      "descriptor": "https://github.com/unitaryfoundation/synthesis-challenge/blob/b45af82ba23a3aa023cbd30c553638cf08e2e977/submissions/baseline-be-h4-chain-8q-df-plain/submission.json",
+      "descriptor_sha256": "37a9cb278d75f80c3fc0153d4987bcd7b58a8b4ae5650f5b70d23537ea6ba5bc",
+      "artifact_sha256": "e3c4dce1b591c486971ac2e1890d5802e0a8f1b65c283b949f4c39548cb64264",
+      "metrics": {
+        "alpha_x_t": 130960.89700044302,
+        "t_depth": 6244,
+        "logical_qubits": 163,
+        "t_per_use": 17960,
+        "alpha": 7.291809409824221
+      }
+    },
+    {
+      "id": "baseline-be-h4-chain-8q-df-reflected",
+      "task": "block-encoding.h4-chain-sto3g-8q-delta1e-2",
+      "task_sha256": "2e8f48c43e077fbe4ac45e5567d5bcd1b7c15635592bbaf1a4a0f56f66373e5e",
+      "baseline": true,
+      "descriptor": "https://github.com/unitaryfoundation/synthesis-challenge/blob/b45af82ba23a3aa023cbd30c553638cf08e2e977/submissions/baseline-be-h4-chain-8q-df-reflected/submission.json",
+      "descriptor_sha256": "99f3e5fa6d9d0b4001536020b20ea464641ef11617097c4b17b6aa451e53ba39",
+      "artifact_sha256": "15c9d8c7ced7113513be2cf91aa7d7b4c9d387aa8b317d1af19040094ba6c1ed",
+      "metrics": {
+        "alpha_x_t": 36649.63516238042,
+        "t_depth": 2311,
+        "logical_qubits": 159,
+        "t_per_use": 7680,
+        "alpha": 4.772087911768284
+      }
+    },
+    {
+      "id": "baseline-be-h4-chain-8q-pauli-lcu",
+      "task": "block-encoding.h4-chain-sto3g-8q-delta1e-2",
+      "task_sha256": "2e8f48c43e077fbe4ac45e5567d5bcd1b7c15635592bbaf1a4a0f56f66373e5e",
+      "baseline": true,
+      "descriptor": "https://github.com/unitaryfoundation/synthesis-challenge/blob/b45af82ba23a3aa023cbd30c553638cf08e2e977/submissions/baseline-be-h4-chain-8q-pauli-lcu/submission.json",
+      "descriptor_sha256": "4301d9aa3746ae2ec667e85af30b297d18e8a93270b4ee7bb1bad2b32d707ea3",
+      "artifact_sha256": "374aa38c6fdf30eee6dbbde786656b27d7fda44af556b21e87dc192f0dc30e1e",
+      "metrics": {
+        "alpha_x_t": 79267.93195840018,
+        "t_depth": 5227,
+        "logical_qubits": 78,
+        "t_per_use": 14056,
+        "alpha": 5.63943739032443
+      }
+    },
+    {
+      "id": "baseline-be-h8-chain-16q-df-plain",
+      "task": "block-encoding.h8-chain-sto3g-16q-delta1e-2",
+      "task_sha256": "7ef7b4bcf45559f3dbe0bcfa38a2a7f952708ec69b4385bacc1c3cb9e40de5ce",
+      "baseline": true,
+      "descriptor": "https://github.com/unitaryfoundation/synthesis-challenge/blob/b45af82ba23a3aa023cbd30c553638cf08e2e977/submissions/baseline-be-h8-chain-16q-df-plain/submission.json",
+      "descriptor_sha256": "4d06cd526dc9231dde5a92df5382a550b6033a67b204489c37b5cb75101e40cc",
+      "artifact_sha256": "27a3e0001def0ad51688e81ae68599c6e3fee31f633e1ed14b96b499243cdfb6",
+      "metrics": {
+        "alpha_x_t": 4038724.1216114964,
+        "t_depth": 52272,
+        "logical_qubits": 575,
+        "t_per_use": 147368,
+        "alpha": 27.405706270095926
+      }
+    },
+    {
+      "id": "baseline-be-h8-chain-16q-df-reflected",
+      "task": "block-encoding.h8-chain-sto3g-16q-delta1e-2",
+      "task_sha256": "7ef7b4bcf45559f3dbe0bcfa38a2a7f952708ec69b4385bacc1c3cb9e40de5ce",
+      "baseline": true,
+      "descriptor": "https://github.com/unitaryfoundation/synthesis-challenge/blob/b45af82ba23a3aa023cbd30c553638cf08e2e977/submissions/baseline-be-h8-chain-16q-df-reflected/submission.json",
+      "descriptor_sha256": "922d123dc1a2ef678efa313dbb01a7722738cf86fa91c2633950f7685dd632b7",
+      "artifact_sha256": "c36419f79b1b37e07dbddd46b8ce2d3e8a62bc27781aca0ad09de54eb5db9d90",
+      "metrics": {
+        "alpha_x_t": 405189.9792104133,
+        "t_depth": 8378,
+        "logical_qubits": 409,
+        "t_per_use": 25088,
+        "alpha": 16.150748533578337
+      }
+    },
+    {
+      "id": "baseline-be-h8-chain-16q-pauli-lcu",
+      "task": "block-encoding.h8-chain-sto3g-16q-delta1e-2",
+      "task_sha256": "7ef7b4bcf45559f3dbe0bcfa38a2a7f952708ec69b4385bacc1c3cb9e40de5ce",
+      "baseline": true,
+      "descriptor": "https://github.com/unitaryfoundation/synthesis-challenge/blob/b45af82ba23a3aa023cbd30c553638cf08e2e977/submissions/baseline-be-h8-chain-16q-pauli-lcu/submission.json",
+      "descriptor_sha256": "24b9a01591a073945bf019423258bd184777cdce9b427a0477ba29bc883250d2",
+      "artifact_sha256": "6a499dd4a6e0866e29d68e50013d1aae8c94f0b03cd269fd64ca72cb9487ac94",
+      "metrics": {
+        "alpha_x_t": 3631004.436001169,
+        "t_depth": 83766,
+        "logical_qubits": 124,
+        "t_per_use": 223560,
+        "alpha": 16.241744659157135
+      }
+    },
+    {
+      "id": "baseline-h4-chain-8q-multirate",
+      "task": "molecular-evolution.h4-chain-8q-uncontrolled-t0.62-eps1e-3",
+      "task_sha256": "5e712f6757f2acc9683216e9d98be66b2109219f3e1a9b825d7a0c2673578173",
+      "baseline": true,
+      "descriptor": "https://github.com/unitaryfoundation/synthesis-challenge/blob/b45af82ba23a3aa023cbd30c553638cf08e2e977/submissions/baseline-h4-chain-8q-multirate/submission.json",
+      "descriptor_sha256": "db27c823d5ead437d2998bc17810c4461ce17f7b762177cab1439daa6378d6c1",
+      "artifact_sha256": "90f010810fa6247c50d80b4c26a37ae6e9fb152762eff7651e1a2727dcc7ede8",
+      "metrics": {
+        "t_count": 66864,
+        "t_depth": 55946,
+        "ancillas": 0
+      }
+    },
+    {
+      "id": "baseline-heisenberg-10x10-100q-o4-certified",
+      "task": "lattice-evolution.heisenberg-10x10-100q-t0.4-eps1e-3",
+      "task_sha256": "07e809f5102692726ab5d8a533d49d0345e7164512159f890b24977ad1a83d64",
+      "baseline": true,
+      "descriptor": "https://github.com/unitaryfoundation/synthesis-challenge/blob/b45af82ba23a3aa023cbd30c553638cf08e2e977/submissions/baseline-heisenberg-10x10-100q-o4-certified/submission.json",
+      "descriptor_sha256": "afd21bfee6c564ef5b81d6ccd3f9f62b930ea5e78dba6f90d149687afbfe699e",
+      "artifact_sha256": "265afd4c2f2f7ee973216b657fe4b13fd5ab815e064c589c5c212212b553c623",
+      "metrics": {
+        "t_count": 18336096,
+        "t_depth": 384000,
+        "ancillas": 0
+      }
+    },
+    {
+      "id": "baseline-heisenberg-10x10-100q-suzuki4-certified",
+      "task": "lattice-evolution.heisenberg-10x10-100q-t0.4-eps1e-3",
+      "task_sha256": "07e809f5102692726ab5d8a533d49d0345e7164512159f890b24977ad1a83d64",
+      "baseline": true,
+      "descriptor": "https://github.com/unitaryfoundation/synthesis-challenge/blob/b45af82ba23a3aa023cbd30c553638cf08e2e977/submissions/baseline-heisenberg-10x10-100q-suzuki4-certified/submission.json",
+      "descriptor_sha256": "f0bccd7ab2dd73c4a09dc08c58349c599fd092f21e2a7c48a510982d56fb9574",
+      "artifact_sha256": "041ac1d8460a395070fc933e131b532527954cd9ac2b7ba877335f07da2ffdb9",
+      "metrics": {
+        "t_count": 23215438,
+        "t_depth": 487340,
+        "ancillas": 0
+      }
+    },
+    {
+      "id": "baseline-heisenberg-ring-100q-suzuki4-11216-steps-certified",
+      "task": "lattice-evolution.heisenberg-ring-100q-t100-eps1e-3",
+      "task_sha256": "5311b9f8abe323dd2560103123b725143a6fe1fc3cae345c443db23060afcb45",
+      "baseline": true,
+      "descriptor": "https://github.com/unitaryfoundation/synthesis-challenge/blob/b45af82ba23a3aa023cbd30c553638cf08e2e977/submissions/baseline-heisenberg-ring-100q-suzuki4-11216-steps-certified/submission.json",
+      "descriptor_sha256": "4625a80d6836d0926bf193f0d9c3eb1bf038cafbd665199f9ab8c2a675f3b97a",
+      "artifact_sha256": "45afee441e85b66c31a2a7fa892f993764fb662da56d16b9c4e441d7183b6604",
+      "metrics": {
+        "t_count": 3333350336,
+        "t_depth": 54689216,
+        "ancillas": 0
+      }
+    },
+    {
+      "id": "baseline-heisenberg-ring-100q-suzuki4-certified",
+      "task": "lattice-evolution.heisenberg-ring-100q-t100-eps1e-3",
+      "task_sha256": "5311b9f8abe323dd2560103123b725143a6fe1fc3cae345c443db23060afcb45",
+      "baseline": true,
+      "descriptor": "https://github.com/unitaryfoundation/synthesis-challenge/blob/b45af82ba23a3aa023cbd30c553638cf08e2e977/submissions/baseline-heisenberg-ring-100q-suzuki4-certified/submission.json",
+      "descriptor_sha256": "035e4c886741af7779f2678875e12c7dd3e6fa79dffe6d34f3bd8bc8f5b81c7d",
+      "artifact_sha256": "1f104fd63617dc3b74f76c2154f42d3542bb907b44b2b2d000b97010c41718fd",
+      "metrics": {
+        "t_count": 3464707648,
+        "t_depth": 56673384,
+        "ancillas": 0
+      }
+    },
+    {
+      "id": "baseline-hubbard-10x5-100q-suzuki4-certified",
+      "task": "lattice-evolution.hubbard-10x5-100q-t0.97-eps1e-3",
+      "task_sha256": "7dd06f9e8454c123b5a157824bb2f4ce8d9a3b0048a5cbb1065176ed837b4c7d",
+      "baseline": true,
+      "descriptor": "https://github.com/unitaryfoundation/synthesis-challenge/blob/b45af82ba23a3aa023cbd30c553638cf08e2e977/submissions/baseline-hubbard-10x5-100q-suzuki4-certified/submission.json",
+      "descriptor_sha256": "7a2e34e300fe6e03b3b88386aae3cbb5c4746512381b49f4c560d519c9d08ed5",
+      "artifact_sha256": "d0424789ac4edbae6ec44ae3986ff39897b94bacd5e9047e800bdb726cd66c0a",
+      "metrics": {
+        "t_count": 18419620,
+        "t_depth": 2271580,
+        "ancillas": 0
+      }
+    },
+    {
+      "id": "baseline-hubbard-honeycomb-100q-bm4-certified",
+      "task": "lattice-evolution.hubbard-honeycomb-100q-t0.97-eps1e-3",
+      "task_sha256": "64901aeddaed88154c4ab5663839c7af78192ab95a9c88746c864ee9161c26b4",
+      "baseline": true,
+      "descriptor": "https://github.com/unitaryfoundation/synthesis-challenge/blob/b45af82ba23a3aa023cbd30c553638cf08e2e977/submissions/baseline-hubbard-honeycomb-100q-bm4-certified/submission.json",
+      "descriptor_sha256": "6f02364c2a3225f1c898d63d96a52aa6a11f21dccf46337a2e390ff070827a56",
+      "artifact_sha256": "b0e53e0f00602c10ccaf51e622e35f3e85ea5f9b3d775c43d92813a9e7751f11",
+      "metrics": {
+        "t_count": 8754984,
+        "t_depth": 576056,
+        "ancillas": 0
+      }
+    },
+    {
+      "id": "baseline-hubbard-honeycomb-100q-suzuki4-certified",
+      "task": "lattice-evolution.hubbard-honeycomb-100q-t0.97-eps1e-3",
+      "task_sha256": "64901aeddaed88154c4ab5663839c7af78192ab95a9c88746c864ee9161c26b4",
+      "baseline": true,
+      "descriptor": "https://github.com/unitaryfoundation/synthesis-challenge/blob/b45af82ba23a3aa023cbd30c553638cf08e2e977/submissions/baseline-hubbard-honeycomb-100q-suzuki4-certified/submission.json",
+      "descriptor_sha256": "70e78a3a2ae9dd583d48743cdb9a6cc344a732a1954f4951d53e9a23cd13000e",
+      "artifact_sha256": "e19d44847296ae48150528d793f7358e9104a204c1c96dbaade539e4e879cbb0",
+      "metrics": {
+        "t_count": 11476528,
+        "t_depth": 756800,
+        "ancillas": 0
+      }
+    },
+    {
+      "id": "baseline-ising-mixed-chain-100q-bm4-certified",
+      "task": "lattice-evolution.ising-mixed-chain-100q-t50-eps1e-3",
+      "task_sha256": "b510e161d2be587be2e7a7bc3fe213d543caea8c93e5747293568c7d8a00b398",
+      "baseline": true,
+      "descriptor": "https://github.com/unitaryfoundation/synthesis-challenge/blob/b45af82ba23a3aa023cbd30c553638cf08e2e977/submissions/baseline-ising-mixed-chain-100q-bm4-certified/submission.json",
+      "descriptor_sha256": "8194071f5567e2685596682d17491c290b27584a56ae3c5b48e42f10830b6872",
+      "artifact_sha256": "7d3e652c47e863f21392e8546abda68516d06ab68d29f932e181f6e519986af0",
+      "metrics": {
+        "t_count": 219926720,
+        "t_depth": 72233200,
+        "ancillas": 0
+      }
+    },
+    {
+      "id": "baseline-ising-mixed-chain-100q-suzuki4-certified",
+      "task": "lattice-evolution.ising-mixed-chain-100q-t50-eps1e-3",
+      "task_sha256": "b510e161d2be587be2e7a7bc3fe213d543caea8c93e5747293568c7d8a00b398",
+      "baseline": true,
+      "descriptor": "https://github.com/unitaryfoundation/synthesis-challenge/blob/b45af82ba23a3aa023cbd30c553638cf08e2e977/submissions/baseline-ising-mixed-chain-100q-suzuki4-certified/submission.json",
+      "descriptor_sha256": "0e8f992f79f740d23ba29a8c29db7b03a823e0806f5d3577cdc565bbdfe05c34",
+      "artifact_sha256": "cd636f06f161109f985416119909292da91b0bf8654d5e43ff4eed59b86f55d4",
+      "metrics": {
+        "t_count": 418621960,
+        "t_depth": 132395990,
+        "ancillas": 0
+      }
+    },
+    {
+      "id": "baseline-lih-8q-ancilla-fanout",
+      "task": "molecular-evolution.lih-8q-controlled-t0.63-eps1e-3",
+      "task_sha256": "e2faa027817e58d4996ab069ee9c31bfce67de990937057b8793d0e631626228",
+      "baseline": true,
+      "descriptor": "https://github.com/unitaryfoundation/synthesis-challenge/blob/b45af82ba23a3aa023cbd30c553638cf08e2e977/submissions/baseline-lih-8q-ancilla-fanout/submission.json",
+      "descriptor_sha256": "7000d64566372bdd1d11c76ae7a03e21d468787fe82769311673cb47ed118c20",
+      "artifact_sha256": "e3b3afd16cc0705864257e837b65da807a3e1635e06e1fa9bd41433a6becbc97",
+      "metrics": {
+        "t_count": 19688,
+        "t_depth": 12126,
+        "ancillas": 3
+      }
+    },
+    {
+      "id": "baseline-lih-8q-commuting-groups",
+      "task": "molecular-evolution.lih-8q-controlled-t0.63-eps1e-3",
+      "task_sha256": "e2faa027817e58d4996ab069ee9c31bfce67de990937057b8793d0e631626228",
+      "baseline": true,
+      "descriptor": "https://github.com/unitaryfoundation/synthesis-challenge/blob/b45af82ba23a3aa023cbd30c553638cf08e2e977/submissions/baseline-lih-8q-commuting-groups/submission.json",
+      "descriptor_sha256": "50cf59dbda1c38dd36a362534910d6d181d3cccd2095985aaf797b7f2d36edc4",
+      "artifact_sha256": "dc9af07d2073c5f24dc13887fc76ac430347e103e87e4459003d0756eee58599",
+      "metrics": {
+        "t_count": 19688,
+        "t_depth": 14998,
+        "ancillas": 0
+      }
+    },
+    {
+      "id": "baseline-n2-stretched-10q-layered",
+      "task": "molecular-evolution.n2-stretched-10q-uncontrolled-t0.64-eps1e-3",
+      "task_sha256": "70533b683a504c2f566f426f5e30f8a643eadfc1dce77de1ee7ef3f1f8cffef6",
+      "baseline": true,
+      "descriptor": "https://github.com/unitaryfoundation/synthesis-challenge/blob/b45af82ba23a3aa023cbd30c553638cf08e2e977/submissions/baseline-n2-stretched-10q-layered/submission.json",
+      "descriptor_sha256": "3f9785fbee050d7c52b6036220aea8ca68485560f205189f27518dc81857cdfb",
+      "artifact_sha256": "21c7fda64402ccca52538591b8cea9c9f4f7eb475af3aa8ddf73cc16e2ea56d3",
+      "metrics": {
+        "t_count": 58936,
+        "t_depth": 8448,
+        "ancillas": 0
+      }
+    },
+    {
+      "id": "baseline-n2-stretched-10q-layered-1-ancilla",
+      "task": "molecular-evolution.n2-stretched-10q-uncontrolled-t0.64-eps1e-3",
+      "task_sha256": "70533b683a504c2f566f426f5e30f8a643eadfc1dce77de1ee7ef3f1f8cffef6",
+      "baseline": true,
+      "descriptor": "https://github.com/unitaryfoundation/synthesis-challenge/blob/b45af82ba23a3aa023cbd30c553638cf08e2e977/submissions/baseline-n2-stretched-10q-layered-1-ancilla/submission.json",
+      "descriptor_sha256": "cb844b1a23eff5e4dc10f9e0ed8652b394d4d492e3c85793d2612304ecf78002",
+      "artifact_sha256": "4078b4c493b4dd847d04c68ddab692da330711adbf8636407e88bec88fb3904c",
+      "metrics": {
+        "t_count": 58936,
+        "t_depth": 7892,
+        "ancillas": 1
+      }
+    },
+    {
+      "id": "baseline-n2-stretched-10q-layered-pairs",
+      "task": "molecular-evolution.n2-stretched-10q-uncontrolled-t0.64-eps1e-3",
+      "task_sha256": "70533b683a504c2f566f426f5e30f8a643eadfc1dce77de1ee7ef3f1f8cffef6",
+      "baseline": true,
+      "descriptor": "https://github.com/unitaryfoundation/synthesis-challenge/blob/b45af82ba23a3aa023cbd30c553638cf08e2e977/submissions/baseline-n2-stretched-10q-layered-pairs/submission.json",
+      "descriptor_sha256": "adb0fd71e3582d236c2f665b8e168ac90ca4dddc38f4eb75d3045eca7b3dde09",
+      "artifact_sha256": "5c301b8a90a78ebd8abac867a661e90b0b9ef18446589189a551179953999156",
+      "metrics": {
+        "t_count": 35264,
+        "t_depth": 10516,
+        "ancillas": 0
+      }
+    },
+    {
+      "id": "baseline-n2-stretched-10q-layered-pairs-1-ancilla",
+      "task": "molecular-evolution.n2-stretched-10q-uncontrolled-t0.64-eps1e-3",
+      "task_sha256": "70533b683a504c2f566f426f5e30f8a643eadfc1dce77de1ee7ef3f1f8cffef6",
+      "baseline": true,
+      "descriptor": "https://github.com/unitaryfoundation/synthesis-challenge/blob/b45af82ba23a3aa023cbd30c553638cf08e2e977/submissions/baseline-n2-stretched-10q-layered-pairs-1-ancilla/submission.json",
+      "descriptor_sha256": "0480cfd2a9f0e55b14c2bad00b20fa49639841c4f1e7a7be9ed5237613787299",
+      "artifact_sha256": "e6b2336f1794459c2f5ac24472c7456021af80b99f728dbe07435c727c311b87",
+      "metrics": {
+        "t_count": 35264,
+        "t_depth": 9630,
+        "ancillas": 1
+      }
+    },
+    {
+      "id": "baseline-schwinger-truncated-100q-t14-bm4-certified",
+      "task": "lattice-evolution.schwinger-truncated-100q-t14-eps1e-3",
+      "task_sha256": "385045151685aaf809a8944a0e35d5f483a1510eb0cb96d09e3796af1e9dcac1",
+      "baseline": true,
+      "descriptor": "https://github.com/unitaryfoundation/synthesis-challenge/blob/b45af82ba23a3aa023cbd30c553638cf08e2e977/submissions/baseline-schwinger-truncated-100q-t14-bm4-certified/submission.json",
+      "descriptor_sha256": "19df8c49e677f575558bf5904e7ec023748e15c7fb33e98b39e4d44a7cdea6b9",
+      "artifact_sha256": "92e04099df9debec5aff999109a310285596bba366856107ef12bdede4fad991",
+      "metrics": {
+        "t_count": 94619936,
+        "t_depth": 1804448,
+        "ancillas": 0
+      }
+    },
+    {
+      "id": "baseline-schwinger-truncated-100q-t14-o4-certified",
+      "task": "lattice-evolution.schwinger-truncated-100q-t14-eps1e-3",
+      "task_sha256": "385045151685aaf809a8944a0e35d5f483a1510eb0cb96d09e3796af1e9dcac1",
+      "baseline": true,
+      "descriptor": "https://github.com/unitaryfoundation/synthesis-challenge/blob/b45af82ba23a3aa023cbd30c553638cf08e2e977/submissions/baseline-schwinger-truncated-100q-t14-o4-certified/submission.json",
+      "descriptor_sha256": "803512393d75d445c2c9927c53162d5e1890a31873ae0fdfd80c11c53def7b9c",
+      "artifact_sha256": "d6dd1d6fea1b4684dc6ccc49254f527ec6aa320a18761e7408e9c2edac66d9bb",
+      "metrics": {
+        "t_count": 115556672,
+        "t_depth": 2195972,
+        "ancillas": 0
+      }
+    },
+    {
+      "id": "baseline-schwinger-truncated-100q-t14-suzuki4-certified",
+      "task": "lattice-evolution.schwinger-truncated-100q-t14-eps1e-3",
+      "task_sha256": "385045151685aaf809a8944a0e35d5f483a1510eb0cb96d09e3796af1e9dcac1",
+      "baseline": true,
+      "descriptor": "https://github.com/unitaryfoundation/synthesis-challenge/blob/b45af82ba23a3aa023cbd30c553638cf08e2e977/submissions/baseline-schwinger-truncated-100q-t14-suzuki4-certified/submission.json",
+      "descriptor_sha256": "6157748c17cd86bf89dc918c5b5c3292098e9609e73a953be908c3e28def733c",
+      "artifact_sha256": "441b469f73fbd5b877b658e595ebacbce1656d745651f744714a1876cb2b87ae",
+      "metrics": {
+        "t_count": 155015344,
+        "t_depth": 2978008,
+        "ancillas": 0
+      }
+    },
+    {
+      "id": "femoco-reiher-108q-delta1e-2-balanced-factors",
+      "task": "block-encoding.femoco-reiher-108q-delta1e-2",
+      "task_sha256": "ffb7cb40d51b40143931ab3a2a65c2a810338d19d25adb81ed52b502c22616b8",
+      "baseline": false,
+      "descriptor": "https://github.com/unitaryfoundation/synthesis-challenge/blob/b45af82ba23a3aa023cbd30c553638cf08e2e977/submissions/femoco-reiher-108q-delta1e-2-balanced-factors/submission.json",
+      "descriptor_sha256": "fc96f88a788ffc29d0e43d27ec4e4195a9498ca85d9866e9b957a107dd06d1ad",
+      "artifact_sha256": "c0c5841bc3cff91549f8667b1c4b94f3929d6ffd78912c88de3fcdbe9e1fd1aa",
+      "metrics": {
+        "alpha_x_t": 27873709.847203113,
+        "t_depth": 140566,
+        "logical_qubits": 17351,
+        "t_per_use": 498976,
+        "alpha": 55.8618247114152
+      },
+      "pull_request": 582,
+      "commit": "864f4daf58cdd2d14b0bc0b245eb6841b7363ca6",
+      "merged_utc": "2026-12-31T00:58:15+00:00"
+    },
+    {
+      "id": "femoco-reiher-108q-delta1e-2-df-16-bit",
+      "task": "block-encoding.femoco-reiher-108q-delta1e-2",
+      "task_sha256": "ffb7cb40d51b40143931ab3a2a65c2a810338d19d25adb81ed52b502c22616b8",
+      "baseline": false,
+      "descriptor": "https://github.com/unitaryfoundation/synthesis-challenge/blob/b45af82ba23a3aa023cbd30c553638cf08e2e977/submissions/femoco-reiher-108q-delta1e-2-df-16-bit/submission.json",
+      "descriptor_sha256": "f8a6135047b63ee3c2802728bab9844c16c666744b2e4d46b78a5e6dcf299fbe",
+      "artifact_sha256": "bbbbd8abe91ad24d8ba29b21d7c25be318c9a320542f4505f8df015188b0ab0f",
+      "metrics": {
+        "alpha_x_t": 26717748.774669338,
+        "t_depth": 131628,
+        "logical_qubits": 18095,
+        "t_per_use": 474720,
+        "alpha": 56.281068365919566
+      },
+      "pull_request": 616,
+      "commit": "84d36b940901aa0bbaa45151c08abf4b34b6decd",
+      "merged_utc": "2026-12-31T00:59:04+00:00"
+    },
+    {
+      "id": "femoco-reiher-108q-delta8e-4-balanced-factors",
+      "task": "block-encoding.femoco-reiher-108q-delta8e-4",
+      "task_sha256": "3453e7317edb53d556434330a38586a396a838bbf67fa952ff32202b4aaa839f",
+      "baseline": false,
+      "descriptor": "https://github.com/unitaryfoundation/synthesis-challenge/blob/b45af82ba23a3aa023cbd30c553638cf08e2e977/submissions/femoco-reiher-108q-delta8e-4-balanced-factors/submission.json",
+      "descriptor_sha256": "9c87449ab8f25130c14462c2c1f5440344662ae6a54a9ec1912fa84340c9cca2",
+      "artifact_sha256": "4a8889269bf4663990fe1e0a4a02ac0ba7a55a7c8b7695021df162842d59d304",
+      "metrics": {
+        "alpha_x_t": 33429396.361396447,
+        "t_depth": 170574,
+        "logical_qubits": 19563,
+        "t_per_use": 594976,
+        "alpha": 56.18612576204157
+      },
+      "pull_request": 583,
+      "commit": "fca68225710e433fafa05978289cb696a786fbfd",
+      "merged_utc": "2026-12-31T00:58:46+00:00"
+    },
+    {
+      "id": "femoco-reiher-108q-delta8e-4-df-18-bit",
+      "task": "block-encoding.femoco-reiher-108q-delta8e-4",
+      "task_sha256": "3453e7317edb53d556434330a38586a396a838bbf67fa952ff32202b4aaa839f",
+      "baseline": false,
+      "descriptor": "https://github.com/unitaryfoundation/synthesis-challenge/blob/b45af82ba23a3aa023cbd30c553638cf08e2e977/submissions/femoco-reiher-108q-delta8e-4-df-18-bit/submission.json",
+      "descriptor_sha256": "1496bba30c09956323998e7d310ddca548eda7144ef2d9f5581226f267728d0e",
+      "artifact_sha256": "71d19d487e14f1292088742e9bb755c2fb83a39f021e65816f29fd4aa5b9afc9",
+      "metrics": {
+        "alpha_x_t": 31738594.94465983,
+        "t_depth": 161024,
+        "logical_qubits": 19997,
+        "t_per_use": 567688,
+        "alpha": 55.908518314038396
+      },
+      "pull_request": 617,
+      "commit": "b45af82ba23a3aa023cbd30c553638cf08e2e977",
+      "merged_utc": "2026-12-31T00:59:17+00:00"
+    },
+    {
+      "id": "h4-chain-pauli-orbits",
+      "task": "block-encoding.h4-chain-sto3g-8q-delta1e-2",
+      "task_sha256": "2e8f48c43e077fbe4ac45e5567d5bcd1b7c15635592bbaf1a4a0f56f66373e5e",
+      "baseline": false,
+      "descriptor": "https://github.com/unitaryfoundation/synthesis-challenge/blob/b45af82ba23a3aa023cbd30c553638cf08e2e977/submissions/h4-chain-pauli-orbits/submission.json",
+      "descriptor_sha256": "1b547d549649f013bac2c1568ee4aa2613731c42b42ed08a4562eca928a59a52",
+      "artifact_sha256": "64a6ac8ddeafa38b6d41c61ecbf1d817bf49f1c2a06fb00454a2fa71168a7810",
+      "metrics": {
+        "alpha_x_t": 1242.0777900006467,
+        "t_depth": 30,
+        "logical_qubits": 74,
+        "t_per_use": 360,
+        "alpha": 3.4502160833351296
+      },
+      "pull_request": 551,
+      "commit": "e1e04ba5af385064bb11d97b88903a2f2d7e0bb4",
+      "merged_utc": "2026-12-29T10:18:30+00:00"
+    },
+    {
+      "id": "h4-excitation-sweeps",
+      "task": "molecular-evolution.h4-chain-8q-uncontrolled-t0.62-eps1e-3",
+      "task_sha256": "5e712f6757f2acc9683216e9d98be66b2109219f3e1a9b825d7a0c2673578173",
+      "baseline": false,
+      "descriptor": "https://github.com/unitaryfoundation/synthesis-challenge/blob/b45af82ba23a3aa023cbd30c553638cf08e2e977/submissions/h4-excitation-sweeps/submission.json",
+      "descriptor_sha256": "1bf65799cc22f42345f5c95c691d8f5e647c3b464bcae163066bdda63862cc90",
+      "artifact_sha256": "ee11e45da872cd3b59b9e484a23a13b5f9008b6627c8969f09e59c3a008f6169",
+      "metrics": {
+        "t_count": 21844,
+        "t_depth": 2875,
+        "ancillas": 4
+      },
+      "pull_request": 493,
+      "commit": "602d40b2f38306d33a25cea91a8addac7ca94f90",
+      "merged_utc": "2026-12-28T20:44:22+00:00"
+    },
+    {
+      "id": "h4-translated-cosets",
+      "task": "block-encoding.h4-chain-sto3g-8q-delta1e-2",
+      "task_sha256": "2e8f48c43e077fbe4ac45e5567d5bcd1b7c15635592bbaf1a4a0f56f66373e5e",
+      "baseline": false,
+      "descriptor": "https://github.com/unitaryfoundation/synthesis-challenge/blob/b45af82ba23a3aa023cbd30c553638cf08e2e977/submissions/h4-translated-cosets/submission.json",
+      "descriptor_sha256": "58e681688ae21f3e4cf24662c970ed64f022c4b3b348fddafbfd862a3ed61b95",
+      "artifact_sha256": "31188c5b1c6a1e69ff44db8a4c0bcff15f47783c4763f7c345a79db9de4cd95a",
+      "metrics": {
+        "alpha_x_t": 1647.5845906046156,
+        "t_depth": 8,
+        "logical_qubits": 84,
+        "t_per_use": 384,
+        "alpha": 4.290584871366186
+      },
+      "pull_request": 614,
+      "commit": "ec89e294feb49344a4766811c49e948e9a39c037",
+      "merged_utc": "2026-12-30T20:29:27+00:00"
+    },
+    {
+      "id": "h8-chain-pauli-orbits",
+      "task": "block-encoding.h8-chain-sto3g-16q-delta1e-2",
+      "task_sha256": "7ef7b4bcf45559f3dbe0bcfa38a2a7f952708ec69b4385bacc1c3cb9e40de5ce",
+      "baseline": false,
+      "descriptor": "https://github.com/unitaryfoundation/synthesis-challenge/blob/b45af82ba23a3aa023cbd30c553638cf08e2e977/submissions/h8-chain-pauli-orbits/submission.json",
+      "descriptor_sha256": "36b950d093dfe230085d3f19b502dccce2e5b338843cef92ac741577c6e697fb",
+      "artifact_sha256": "9f3d386a9308c8de6829dd16ca4112c40952502b63f7487c682ac79bc929e96d",
+      "metrics": {
+        "alpha_x_t": 14510.61787909345,
+        "t_depth": 44,
+        "logical_qubits": 212,
+        "t_per_use": 1320,
+        "alpha": 10.992892332646553
+      },
+      "pull_request": 553,
+      "commit": "d6c7b11812e90b6cd1b9da5d041cf008e8d9c840",
+      "merged_utc": "2026-12-29T10:44:05+00:00"
+    },
+    {
+      "id": "h8-pauli-lcu-158-22-205",
+      "task": "block-encoding.h8-chain-sto3g-16q-delta1e-2",
+      "task_sha256": "7ef7b4bcf45559f3dbe0bcfa38a2a7f952708ec69b4385bacc1c3cb9e40de5ce",
+      "baseline": false,
+      "descriptor": "https://github.com/unitaryfoundation/synthesis-challenge/blob/b45af82ba23a3aa023cbd30c553638cf08e2e977/submissions/h8-pauli-lcu-158-22-205/submission.json",
+      "descriptor_sha256": "288a8b278294e8d5900ca52e81f3a1606b65559f4bd595b7a781983ecee70ae2",
+      "artifact_sha256": "ea2bdfaf9eb2ba65299e5c353ce328b4c29b32c808c6373ec726505194a09ce0",
+      "metrics": {
+        "alpha_x_t": 13978.404076202825,
+        "t_depth": 22,
+        "logical_qubits": 205,
+        "t_per_use": 1264,
+        "alpha": 11.058863984337679
+      },
+      "pull_request": 615,
+      "commit": "79e79eec294f1eb6a4957badbefaca140fea641f",
+      "merged_utc": "2026-12-30T20:29:31+00:00"
+    },
+    {
+      "id": "heisenberg-10x10-100q-compressed-matchings",
+      "task": "lattice-evolution.heisenberg-10x10-100q-t0.4-eps1e-3",
+      "task_sha256": "07e809f5102692726ab5d8a533d49d0345e7164512159f890b24977ad1a83d64",
+      "baseline": false,
+      "descriptor": "https://github.com/unitaryfoundation/synthesis-challenge/blob/b45af82ba23a3aa023cbd30c553638cf08e2e977/submissions/heisenberg-10x10-100q-compressed-matchings/submission.json",
+      "descriptor_sha256": "b5feeedbb4634f00d3c0ee34920e0d40849b1445ab5d42ffa03159dc983e6d10",
+      "artifact_sha256": "b6725676bbb0a68f95e855677ffe19fe22620c05bcbfe64b49fd25845088a054",
+      "metrics": {
+        "t_count": 4510142,
+        "t_depth": 79326,
+        "ancillas": 50
+      },
+      "pull_request": 622,
+      "commit": "fcbbfd3f09b255744cfbff5704b8620bb7a35d4a",
+      "merged_utc": "2026-12-30T20:29:52+00:00"
+    },
+    {
+      "id": "heisenberg-10x10-100q-plaquette-sums",
+      "task": "lattice-evolution.heisenberg-10x10-100q-t0.4-eps1e-3",
+      "task_sha256": "07e809f5102692726ab5d8a533d49d0345e7164512159f890b24977ad1a83d64",
+      "baseline": false,
+      "descriptor": "https://github.com/unitaryfoundation/synthesis-challenge/blob/b45af82ba23a3aa023cbd30c553638cf08e2e977/submissions/heisenberg-10x10-100q-plaquette-sums/submission.json",
+      "descriptor_sha256": "936948ab31bc6e20873b618040114bf1f4b5d54cf62a740aae8682132eaea3a4",
+      "artifact_sha256": "c46d7a5f2a8c2d56a2b302e738046aba28053382840f1512e0189fd00c44bc0c",
+      "metrics": {
+        "t_count": 4297020,
+        "t_depth": 92690,
+        "ancillas": 50
+      },
+      "pull_request": 595,
+      "commit": "0f11f71f1869945fcc8f1ed96bd85f85e8fd4151",
+      "merged_utc": "2026-12-30T10:32:43+00:00"
+    },
+    {
+      "id": "hubbard-10x5-100q-tuned-layers",
+      "task": "lattice-evolution.hubbard-10x5-100q-t0.97-eps1e-3",
+      "task_sha256": "7dd06f9e8454c123b5a157824bb2f4ce8d9a3b0048a5cbb1065176ed837b4c7d",
+      "baseline": false,
+      "descriptor": "https://github.com/unitaryfoundation/synthesis-challenge/blob/b45af82ba23a3aa023cbd30c553638cf08e2e977/submissions/hubbard-10x5-100q-tuned-layers/submission.json",
+      "descriptor_sha256": "6b206ca18181ce6e3fce85400066d89cbe4c9177b0a61736def4866ed20d855d",
+      "artifact_sha256": "4214ecf12ffeb5de1d124066e53ba8fdd785df821d10c4eb679d1ec6ff355114",
+      "metrics": {
+        "t_count": 4729672,
+        "t_depth": 324156,
+        "ancillas": 40
+      },
+      "pull_request": 621,
+      "commit": "bde26a95790c59eff2aa3478c78b9de5135a8c1a",
+      "merged_utc": "2026-12-30T20:29:48+00:00"
+    },
+    {
+      "id": "hubbard-10x5-100q-weight-phasing",
+      "task": "lattice-evolution.hubbard-10x5-100q-t0.97-eps1e-3",
+      "task_sha256": "7dd06f9e8454c123b5a157824bb2f4ce8d9a3b0048a5cbb1065176ed837b4c7d",
+      "baseline": false,
+      "descriptor": "https://github.com/unitaryfoundation/synthesis-challenge/blob/b45af82ba23a3aa023cbd30c553638cf08e2e977/submissions/hubbard-10x5-100q-weight-phasing/submission.json",
+      "descriptor_sha256": "248df554c9b95012dab8c3fff1579013fb451e8bd34f9912cb164d1f4a969b2c",
+      "artifact_sha256": "05f22a2ec0e452b438d26c8fe22fe985e9e4713abcdaf2e41b0d7750bd54aa7a",
+      "metrics": {
+        "t_count": 5061257,
+        "t_depth": 318325,
+        "ancillas": 40
+      },
+      "pull_request": 587,
+      "commit": "ae000d400acec22e9d8a2a21c9682bee44746255",
+      "merged_utc": "2026-12-30T10:32:09+00:00"
+    },
+    {
+      "id": "hubbard-honeycomb-100q-charge-splitting",
+      "task": "lattice-evolution.hubbard-honeycomb-100q-t0.97-eps1e-3",
+      "task_sha256": "64901aeddaed88154c4ab5663839c7af78192ab95a9c88746c864ee9161c26b4",
+      "baseline": false,
+      "descriptor": "https://github.com/unitaryfoundation/synthesis-challenge/blob/b45af82ba23a3aa023cbd30c553638cf08e2e977/submissions/hubbard-honeycomb-100q-charge-splitting/submission.json",
+      "descriptor_sha256": "038585ddcd411d212b21915911b45dc8a02570793aa00640cce3d8b1cd3ce987",
+      "artifact_sha256": "81a47f0b1168f7628c12c6050b15ff780bcd45898da8c43d77dc2b4dc5ff5ca7",
+      "metrics": {
+        "t_count": 2925008,
+        "t_depth": 129856,
+        "ancillas": 50
+      },
+      "pull_request": 588,
+      "commit": "cdaf68872f1081288e89e95445274b2323059be2",
+      "merged_utc": "2026-12-30T10:32:14+00:00"
+    },
+    {
+      "id": "hubbard-honeycomb-100q-paired-hopping",
+      "task": "lattice-evolution.hubbard-honeycomb-100q-t0.97-eps1e-3",
+      "task_sha256": "64901aeddaed88154c4ab5663839c7af78192ab95a9c88746c864ee9161c26b4",
+      "baseline": false,
+      "descriptor": "https://github.com/unitaryfoundation/synthesis-challenge/blob/b45af82ba23a3aa023cbd30c553638cf08e2e977/submissions/hubbard-honeycomb-100q-paired-hopping/submission.json",
+      "descriptor_sha256": "be6a4390a145f814f3f1895d57c9e03c7c819d63a16fe2c4e85c48dd18d49296",
+      "artifact_sha256": "c3c1d78f6ca3884e73d7155401398fa07dc0698b73f64ce9f174892c1bcab9bd",
+      "metrics": {
+        "t_count": 2576362,
+        "t_depth": 128269,
+        "ancillas": 50
+      },
+      "pull_request": 620,
+      "commit": "b9120b97284890e216977002cb2c38de84efe65a",
+      "merged_utc": "2026-12-30T20:29:44+00:00"
+    },
+    {
+      "id": "ising-mixed-chain-100q-hamming-splitting",
+      "task": "lattice-evolution.ising-mixed-chain-100q-t50-eps1e-3",
+      "task_sha256": "b510e161d2be587be2e7a7bc3fe213d543caea8c93e5747293568c7d8a00b398",
+      "baseline": false,
+      "descriptor": "https://github.com/unitaryfoundation/synthesis-challenge/blob/b45af82ba23a3aa023cbd30c553638cf08e2e977/submissions/ising-mixed-chain-100q-hamming-splitting/submission.json",
+      "descriptor_sha256": "49643079046e0104678f574bcc646bd6e1d54b535a12cba5c4e709f867e4dc34",
+      "artifact_sha256": "1044c5186e0499f79fa6b77e17da9d78b00c93f78899fbee94d30900d2000450",
+      "metrics": {
+        "t_count": 60057600,
+        "t_depth": 1311000,
+        "ancillas": 50
+      },
+      "pull_request": 596,
+      "commit": "71ceed63bfe6f042d2228fed7898545646fa8e9f",
+      "merged_utc": "2026-12-30T10:32:47+00:00"
+    },
+    {
+      "id": "ising-mixed-chain-100q-joint-counts",
+      "task": "lattice-evolution.ising-mixed-chain-100q-t50-eps1e-3",
+      "task_sha256": "b510e161d2be587be2e7a7bc3fe213d543caea8c93e5747293568c7d8a00b398",
+      "baseline": false,
+      "descriptor": "https://github.com/unitaryfoundation/synthesis-challenge/blob/b45af82ba23a3aa023cbd30c553638cf08e2e977/submissions/ising-mixed-chain-100q-joint-counts/submission.json",
+      "descriptor_sha256": "1dd3b693b2efa02e6f505f944b582b659ba5babd040d7c1b7de7f28a1a546905",
+      "artifact_sha256": "a1882722b19ff437c92dd3c8ed089ffc1b735963f5eaba08e124346a8a731931",
+      "metrics": {
+        "t_count": 55991016,
+        "t_depth": 1142640,
+        "ancillas": 50
+      },
+      "pull_request": 624,
+      "commit": "0a02ea5235fcd599dd2f88df613bdd1cbf9b1468",
+      "merged_utc": "2026-12-30T20:30:00+00:00"
+    },
+    {
+      "id": "lih-parity-echo",
+      "task": "molecular-evolution.lih-8q-controlled-t0.63-eps1e-3",
+      "task_sha256": "e2faa027817e58d4996ab069ee9c31bfce67de990937057b8793d0e631626228",
+      "baseline": false,
+      "descriptor": "https://github.com/unitaryfoundation/synthesis-challenge/blob/b45af82ba23a3aa023cbd30c553638cf08e2e977/submissions/lih-parity-echo/submission.json",
+      "descriptor_sha256": "5b761e5fa667d96b12e9ceb07b9f2c666bd7686fa49439800c9da2a7bfd22507",
+      "artifact_sha256": "b75c339fc9b461b259d97355c2cb1ef315c255a2cc09a2d349b0c2fe991baa37",
+      "metrics": {
+        "t_count": 6221,
+        "t_depth": 1012,
+        "ancillas": 3
+      },
+      "pull_request": 494,
+      "commit": "03d82da434a71ff99c4989ba0e191942e971b5cc",
+      "merged_utc": "2026-12-28T20:44:33+00:00"
+    },
+    {
+      "id": "mod-mul-12b-mersenne-folding",
+      "task": "arithmetic.mod-mul-12b",
+      "task_sha256": "f491c6e62035bb1444b2b6ea91320bb967379bfad158ad811b802e06c63a664e",
+      "baseline": false,
+      "descriptor": "https://github.com/unitaryfoundation/synthesis-challenge/blob/b45af82ba23a3aa023cbd30c553638cf08e2e977/submissions/mod-mul-12b-mersenne-folding/submission.json",
+      "descriptor_sha256": "a68802bd9be820a03adef60b897d52e49f3b94c9fa2177593ae267dafca37815",
+      "artifact_sha256": "63868171656807c7c6a6e4671b428d1fb8f416e7a9db2ae1fa70e07a8188f93c",
+      "metrics": {
+        "and_count": 58,
+        "and_depth": 19,
+        "ancillas": 24
+      },
+      "pull_request": 593,
+      "commit": "ec12e0d1acefec4937c4af5560aac3d52174595b",
+      "merged_utc": "2026-12-30T10:32:33+00:00"
+    },
+    {
+      "id": "mod-mul-12b-suffix-prediction",
+      "task": "arithmetic.mod-mul-12b",
+      "task_sha256": "f491c6e62035bb1444b2b6ea91320bb967379bfad158ad811b802e06c63a664e",
+      "baseline": false,
+      "descriptor": "https://github.com/unitaryfoundation/synthesis-challenge/blob/b45af82ba23a3aa023cbd30c553638cf08e2e977/submissions/mod-mul-12b-suffix-prediction/submission.json",
+      "descriptor_sha256": "940d951907d05db2ab0a53d36720c9c5b9a824b007c1a737322edb99a3a0879e",
+      "artifact_sha256": "f7bdc90e9867237d178c4a31db4ae0ed5339fdba96540953f28996a9117e37d5",
+      "metrics": {
+        "and_count": 44,
+        "and_depth": 17,
+        "ancillas": 17
+      },
+      "pull_request": 610,
+      "commit": "342b6d74b2e4a8e5c0acb1a648dc56444643b250",
+      "merged_utc": "2026-12-30T20:29:10+00:00"
+    },
+    {
+      "id": "n2-excitation-sweeps",
+      "task": "molecular-evolution.n2-stretched-10q-uncontrolled-t0.64-eps1e-3",
+      "task_sha256": "70533b683a504c2f566f426f5e30f8a643eadfc1dce77de1ee7ef3f1f8cffef6",
+      "baseline": false,
+      "descriptor": "https://github.com/unitaryfoundation/synthesis-challenge/blob/b45af82ba23a3aa023cbd30c553638cf08e2e977/submissions/n2-excitation-sweeps/submission.json",
+      "descriptor_sha256": "71018bc8fd16aff1dc27fb2c3f7669df050f52ef0dcba07cbe81a53446c4c11c",
+      "artifact_sha256": "59f120e28e5004c2699f544a534892ad55cf471513b5a144f51cf2509f9f95bd",
+      "metrics": {
+        "t_count": 15791,
+        "t_depth": 4726,
+        "ancillas": 1
+      },
+      "pull_request": 495,
+      "commit": "221d76ff96ee55b690e73da3c23c75fda844293d",
+      "merged_utc": "2026-12-28T20:44:44+00:00"
+    },
+    {
+      "id": "ring100-balanced-transport",
+      "task": "lattice-evolution.heisenberg-ring-100q-t100-eps1e-3",
+      "task_sha256": "5311b9f8abe323dd2560103123b725143a6fe1fc3cae345c443db23060afcb45",
+      "baseline": false,
+      "descriptor": "https://github.com/unitaryfoundation/synthesis-challenge/blob/b45af82ba23a3aa023cbd30c553638cf08e2e977/submissions/ring100-balanced-transport/submission.json",
+      "descriptor_sha256": "d155f459f3f46e05076bbbc579a47d71d28b5b85f0ba421aca5a5a4ed96117fb",
+      "artifact_sha256": "b43e21e2e65fcbbc07f195a58f64f48da8cf8392d970db3971028e0fc9db5c38",
+      "metrics": {
+        "t_count": 491093746,
+        "t_depth": 11569052,
+        "ancillas": 0
+      },
+      "pull_request": 619,
+      "commit": "ea7f9b52ca4f6c232b3115f9fb2ca692e06ed81b",
+      "merged_utc": "2026-12-30T20:29:40+00:00"
+    },
+    {
+      "id": "ring100-paired-singlets",
+      "task": "lattice-evolution.heisenberg-ring-100q-t100-eps1e-3",
+      "task_sha256": "5311b9f8abe323dd2560103123b725143a6fe1fc3cae345c443db23060afcb45",
+      "baseline": false,
+      "descriptor": "https://github.com/unitaryfoundation/synthesis-challenge/blob/b45af82ba23a3aa023cbd30c553638cf08e2e977/submissions/ring100-paired-singlets/submission.json",
+      "descriptor_sha256": "cefd2e1ef58fa49ab2bda4ee201ea0d9918666f6853bd9ca921535f6e5638bdf",
+      "artifact_sha256": "de4a26bbf75f7bc46ae78cd6e267d194795c7b650c8fba0148a8acd1dc9cdd34",
+      "metrics": {
+        "t_count": 946117840,
+        "t_depth": 20640320,
+        "ancillas": 0
+      },
+      "pull_request": 492,
+      "commit": "e64830da7e2dde20177ff84838040e5a21d9efaa",
+      "merged_utc": "2026-12-28T20:44:11+00:00"
+    },
+    {
+      "id": "ring100-parallel-singlets",
+      "task": "lattice-evolution.heisenberg-ring-100q-t100-eps1e-3",
+      "task_sha256": "5311b9f8abe323dd2560103123b725143a6fe1fc3cae345c443db23060afcb45",
+      "baseline": false,
+      "descriptor": "https://github.com/unitaryfoundation/synthesis-challenge/blob/b45af82ba23a3aa023cbd30c553638cf08e2e977/submissions/ring100-parallel-singlets/submission.json",
+      "descriptor_sha256": "4782f9efa98110b440aa167ea7663a3459885d37ad049d3812fb979a6f088241",
+      "artifact_sha256": "6a99ece9b113591a1e9f418e0e92365b32792f640de1d08d8614791c0bb76eeb",
+      "metrics": {
+        "t_count": 731255840,
+        "t_depth": 11723600,
+        "ancillas": 50
+      },
+      "pull_request": 491,
+      "commit": "b8304c2fb5af2d0e6b89254758292e7380894526",
+      "merged_utc": "2026-12-28T20:43:58+00:00"
+    },
+    {
+      "id": "ring100-transported-fields",
+      "task": "lattice-evolution.heisenberg-ring-100q-t100-eps1e-3",
+      "task_sha256": "5311b9f8abe323dd2560103123b725143a6fe1fc3cae345c443db23060afcb45",
+      "baseline": false,
+      "descriptor": "https://github.com/unitaryfoundation/synthesis-challenge/blob/b45af82ba23a3aa023cbd30c553638cf08e2e977/submissions/ring100-transported-fields/submission.json",
+      "descriptor_sha256": "73ab89bf71624572dc5b757efd1b42ed7e7d580cb5894c3863d1a4cfde26cc48",
+      "artifact_sha256": "e43657a90863f3a78aaca2a0ad38e8049aa3e87c24a13eeb1acb7a536b8054d8",
+      "metrics": {
+        "t_count": 345472996,
+        "t_depth": 7381352,
+        "ancillas": 50
+      },
+      "pull_request": 618,
+      "commit": "3bd8fcfb6cc7c15d8677a936158d730f8e085786",
+      "merged_utc": "2026-12-30T20:29:35+00:00"
+    },
+    {
+      "id": "rsqrt-10b-pivot-lifetime",
+      "task": "arithmetic.rsqrt-10b",
+      "task_sha256": "2ae96fce7dd82a22b01f37819c74ecc0487fc6f6484e1349ae350a7b7956be31",
+      "baseline": false,
+      "descriptor": "https://github.com/unitaryfoundation/synthesis-challenge/blob/b45af82ba23a3aa023cbd30c553638cf08e2e977/submissions/rsqrt-10b-pivot-lifetime/submission.json",
+      "descriptor_sha256": "9a2926339fc9695280ed07b4a855a6cf105b8d25233ff01216c3fe3ed720b7cd",
+      "artifact_sha256": "ae6baf414523496e2c640a11b514b683c857e809467b2d10c074c45cf3023f55",
+      "metrics": {
+        "and_count": 43,
+        "and_depth": 12,
+        "ancillas": 18
+      },
+      "pull_request": 611,
+      "commit": "ae397555c7eb594670c0fb844380b8f7de8260ca",
+      "merged_utc": "2026-12-30T20:29:15+00:00"
+    },
+    {
+      "id": "rsqrt-10b-signed-rows",
+      "task": "arithmetic.rsqrt-10b",
+      "task_sha256": "2ae96fce7dd82a22b01f37819c74ecc0487fc6f6484e1349ae350a7b7956be31",
+      "baseline": false,
+      "descriptor": "https://github.com/unitaryfoundation/synthesis-challenge/blob/b45af82ba23a3aa023cbd30c553638cf08e2e977/submissions/rsqrt-10b-signed-rows/submission.json",
+      "descriptor_sha256": "b0616faa141b979c6b24f9ea6b1a3a9529f4142b6fda90581ac5d4d5ba4ba436",
+      "artifact_sha256": "f01dbff0a634fafc71c152c80b5c0c38e2e7a1d002caea7a6b9398fe1b11cef9",
+      "metrics": {
+        "and_count": 52,
+        "and_depth": 13,
+        "ancillas": 43
+      },
+      "pull_request": 589,
+      "commit": "3929aaf2c65030a2dc8ebadd22b20eec0e18bf1e",
+      "merged_utc": "2026-12-30T10:32:19+00:00"
+    },
+    {
+      "id": "rsqrt-16b-paired-curvature",
+      "task": "arithmetic.rsqrt-16b",
+      "task_sha256": "a9fb270598afed45fbfd6caae83bdffaa0874a22308e6f607dcf114ad521792a",
+      "baseline": false,
+      "descriptor": "https://github.com/unitaryfoundation/synthesis-challenge/blob/b45af82ba23a3aa023cbd30c553638cf08e2e977/submissions/rsqrt-16b-paired-curvature/submission.json",
+      "descriptor_sha256": "2101af2c283d3ee1328c7cbadb5cfd1b36b347f8e808a7a70e1e5a72a7a999bc",
+      "artifact_sha256": "58a473a85284d71ba0d536738b1f8ea930e001691af233b612ccf58e2ae66f2b",
+      "metrics": {
+        "and_count": 139,
+        "and_depth": 13,
+        "ancillas": 103
+      },
+      "pull_request": 612,
+      "commit": "100df7a8bd386885a81cb82d6d97d155781ecc7c",
+      "merged_utc": "2026-12-30T20:29:19+00:00"
+    },
+    {
+      "id": "rsqrt-16b-signed-rows",
+      "task": "arithmetic.rsqrt-16b",
+      "task_sha256": "a9fb270598afed45fbfd6caae83bdffaa0874a22308e6f607dcf114ad521792a",
+      "baseline": false,
+      "descriptor": "https://github.com/unitaryfoundation/synthesis-challenge/blob/b45af82ba23a3aa023cbd30c553638cf08e2e977/submissions/rsqrt-16b-signed-rows/submission.json",
+      "descriptor_sha256": "0f75722473dfe12476a047f14c38c4dfd5a4ad2da11c0d2d7f14d5ebeeb65972",
+      "artifact_sha256": "73b8d673e31be8c92790ffdd15c366d00cf943e5c140576ab3b14f0e3de8a8e5",
+      "metrics": {
+        "and_count": 180,
+        "and_depth": 20,
+        "ancillas": 167
+      },
+      "pull_request": 590,
+      "commit": "abf9e0a6c2c7cc4095f1f40433119dff860d491d",
+      "merged_utc": "2026-12-30T10:32:23+00:00"
+    },
+    {
+      "id": "schwinger-truncated-100q-t14-charge-counters",
+      "task": "lattice-evolution.schwinger-truncated-100q-t14-eps1e-3",
+      "task_sha256": "385045151685aaf809a8944a0e35d5f483a1510eb0cb96d09e3796af1e9dcac1",
+      "baseline": false,
+      "descriptor": "https://github.com/unitaryfoundation/synthesis-challenge/blob/b45af82ba23a3aa023cbd30c553638cf08e2e977/submissions/schwinger-truncated-100q-t14-charge-counters/submission.json",
+      "descriptor_sha256": "dabeafea3a0ab10c0cbd490a79fb80763417ee6690c72619f0b0a97a65f77151",
+      "artifact_sha256": "a19ad532658a11e593a5c230af4e634a2b61cd83598fabd58b19b95ed89f785a",
+      "metrics": {
+        "t_count": 52106560,
+        "t_depth": 934284,
+        "ancillas": 50
+      },
+      "pull_request": 594,
+      "commit": "000c7f9fb36c8ce8ba106faffe075693c1618855",
+      "merged_utc": "2026-12-30T10:32:38+00:00"
+    },
+    {
+      "id": "schwinger-truncated-100q-t14-folded-charges",
+      "task": "lattice-evolution.schwinger-truncated-100q-t14-eps1e-3",
+      "task_sha256": "385045151685aaf809a8944a0e35d5f483a1510eb0cb96d09e3796af1e9dcac1",
+      "baseline": false,
+      "descriptor": "https://github.com/unitaryfoundation/synthesis-challenge/blob/b45af82ba23a3aa023cbd30c553638cf08e2e977/submissions/schwinger-truncated-100q-t14-folded-charges/submission.json",
+      "descriptor_sha256": "7702e0e17e8f1de14d906868975727dffb2b732c8ac633b3881f2b12bd96541b",
+      "artifact_sha256": "4d83ab18845a2e0933efe222a0cceb04d245a124d20a5c769e18c1643bd7d0b5",
+      "metrics": {
+        "t_count": 47155102,
+        "t_depth": 813413,
+        "ancillas": 50
+      },
+      "pull_request": 623,
+      "commit": "24f52134f88ced6549b0764c9fb6b16a6eb14a0d",
+      "merged_utc": "2026-12-30T20:29:56+00:00"
+    }
+  ],
+  "comparisons": [
+    {
+      "submission": "ring100-parallel-singlets",
+      "reference": "baseline-heisenberg-ring-100q-suzuki4-11216-steps-certified",
+      "readme_reference": true,
+      "reduction_percent": {
+        "t_count": {
+          "numerator": 4065772650,
+          "denominator": 52083599,
+          "two_decimals": "78.06",
+          "six_decimals": "78.062437"
+        },
+        "t_depth": {
+          "numerator": 1266675,
+          "denominator": 16123,
+          "two_decimals": "78.56",
+          "six_decimals": "78.563233"
+        },
+        "ancillas": null
+      }
+    },
+    {
+      "submission": "ring100-parallel-singlets",
+      "reference": "baseline-heisenberg-ring-100q-suzuki4-certified",
+      "readme_reference": false,
+      "reduction_percent": {
+        "t_count": {
+          "numerator": 4271018450,
+          "denominator": 54136057,
+          "two_decimals": "78.89",
+          "six_decimals": "78.894155"
+        },
+        "t_depth": {
+          "numerator": 561872300,
+          "denominator": 7084173,
+          "two_decimals": "79.31",
+          "six_decimals": "79.313746"
+        },
+        "ancillas": null
+      }
+    },
+    {
+      "submission": "ring100-paired-singlets",
+      "reference": "baseline-heisenberg-ring-100q-suzuki4-11216-steps-certified",
+      "readme_reference": true,
+      "reduction_percent": {
+        "t_count": {
+          "numerator": 3730050775,
+          "denominator": 52083599,
+          "two_decimals": "71.62",
+          "six_decimals": "71.616610"
+        },
+        "t_depth": {
+          "numerator": 1003800,
+          "denominator": 16123,
+          "two_decimals": "62.26",
+          "six_decimals": "62.258885"
+        },
+        "ancillas": null
+      }
+    },
+    {
+      "submission": "ring100-paired-singlets",
+      "reference": "baseline-heisenberg-ring-100q-suzuki4-certified",
+      "readme_reference": false,
+      "reduction_percent": {
+        "t_count": {
+          "numerator": 3935296575,
+          "denominator": 54136057,
+          "two_decimals": "72.69",
+          "six_decimals": "72.692708"
+        },
+        "t_depth": {
+          "numerator": 450413300,
+          "denominator": 7084173,
+          "two_decimals": "63.58",
+          "six_decimals": "63.580223"
+        },
+        "ancillas": null
+      }
+    },
+    {
+      "submission": "h4-excitation-sweeps",
+      "reference": "baseline-h4-chain-8q-multirate",
+      "readme_reference": true,
+      "reduction_percent": {
+        "t_count": {
+          "numerator": 281375,
+          "denominator": 4179,
+          "two_decimals": "67.33",
+          "six_decimals": "67.330701"
+        },
+        "t_depth": {
+          "numerator": 2653550,
+          "denominator": 27973,
+          "two_decimals": "94.86",
+          "six_decimals": "94.861116"
+        },
+        "ancillas": null
+      }
+    },
+    {
+      "submission": "lih-parity-echo",
+      "reference": "baseline-lih-8q-ancilla-fanout",
+      "readme_reference": true,
+      "reduction_percent": {
+        "t_count": {
+          "numerator": 336675,
+          "denominator": 4922,
+          "two_decimals": "68.40",
+          "six_decimals": "68.402072"
+        },
+        "t_depth": {
+          "numerator": 555700,
+          "denominator": 6063,
+          "two_decimals": "91.65",
+          "six_decimals": "91.654297"
+        },
+        "ancillas": {
+          "numerator": 0,
+          "denominator": 1,
+          "two_decimals": "0.00",
+          "six_decimals": "0.000000"
+        }
+      }
+    },
+    {
+      "submission": "lih-parity-echo",
+      "reference": "baseline-lih-8q-commuting-groups",
+      "readme_reference": false,
+      "reduction_percent": {
+        "t_count": {
+          "numerator": 336675,
+          "denominator": 4922,
+          "two_decimals": "68.40",
+          "six_decimals": "68.402072"
+        },
+        "t_depth": {
+          "numerator": 699300,
+          "denominator": 7499,
+          "two_decimals": "93.25",
+          "six_decimals": "93.252434"
+        },
+        "ancillas": null
+      }
+    },
+    {
+      "submission": "n2-excitation-sweeps",
+      "reference": "baseline-n2-stretched-10q-layered",
+      "readme_reference": false,
+      "reduction_percent": {
+        "t_count": {
+          "numerator": 1078625,
+          "denominator": 14734,
+          "two_decimals": "73.21",
+          "six_decimals": "73.206529"
+        },
+        "t_depth": {
+          "numerator": 46525,
+          "denominator": 1056,
+          "two_decimals": "44.06",
+          "six_decimals": "44.057765"
+        },
+        "ancillas": null
+      }
+    },
+    {
+      "submission": "n2-excitation-sweeps",
+      "reference": "baseline-n2-stretched-10q-layered-1-ancilla",
+      "readme_reference": false,
+      "reduction_percent": {
+        "t_count": {
+          "numerator": 1078625,
+          "denominator": 14734,
+          "two_decimals": "73.21",
+          "six_decimals": "73.206529"
+        },
+        "t_depth": {
+          "numerator": 79150,
+          "denominator": 1973,
+          "two_decimals": "40.12",
+          "six_decimals": "40.116574"
+        },
+        "ancillas": {
+          "numerator": 0,
+          "denominator": 1,
+          "two_decimals": "0.00",
+          "six_decimals": "0.000000"
+        }
+      }
+    },
+    {
+      "submission": "n2-excitation-sweeps",
+      "reference": "baseline-n2-stretched-10q-layered-pairs",
+      "readme_reference": false,
+      "reduction_percent": {
+        "t_count": {
+          "numerator": 486825,
+          "denominator": 8816,
+          "two_decimals": "55.22",
+          "six_decimals": "55.220622"
+        },
+        "t_depth": {
+          "numerator": 144750,
+          "denominator": 2629,
+          "two_decimals": "55.06",
+          "six_decimals": "55.058958"
+        },
+        "ancillas": null
+      }
+    },
+    {
+      "submission": "n2-excitation-sweeps",
+      "reference": "baseline-n2-stretched-10q-layered-pairs-1-ancilla",
+      "readme_reference": true,
+      "reduction_percent": {
+        "t_count": {
+          "numerator": 486825,
+          "denominator": 8816,
+          "two_decimals": "55.22",
+          "six_decimals": "55.220622"
+        },
+        "t_depth": {
+          "numerator": 49040,
+          "denominator": 963,
+          "two_decimals": "50.92",
+          "six_decimals": "50.924195"
+        },
+        "ancillas": {
+          "numerator": 0,
+          "denominator": 1,
+          "two_decimals": "0.00",
+          "six_decimals": "0.000000"
+        }
+      }
+    },
+    {
+      "submission": "h4-chain-pauli-orbits",
+      "reference": "baseline-be-h4-chain-8q-df-plain",
+      "readme_reference": false,
+      "reduction_percent": {
+        "alpha_x_t": {
+          "numerator": 14262735006325414825,
+          "denominator": 143993029035962176,
+          "two_decimals": "99.05",
+          "six_decimals": "99.051566"
+        },
+        "t_depth": {
+          "numerator": 155350,
+          "denominator": 1561,
+          "two_decimals": "99.52",
+          "six_decimals": "99.519539"
+        },
+        "logical_qubits": {
+          "numerator": 8900,
+          "denominator": 163,
+          "two_decimals": "54.60",
+          "six_decimals": "54.601227"
+        },
+        "t_per_use": {
+          "numerator": 44000,
+          "denominator": 449,
+          "two_decimals": "98.00",
+          "six_decimals": "97.995546"
+        }
+      }
+    },
+    {
+      "submission": "h4-chain-pauli-orbits",
+      "reference": "baseline-be-h4-chain-8q-df-reflected",
+      "readme_reference": true,
+      "reduction_percent": {
+        "alpha_x_t": {
+          "numerator": 432566900467526625,
+          "denominator": 4477411112753936,
+          "two_decimals": "96.61",
+          "six_decimals": "96.610941"
+        },
+        "t_depth": {
+          "numerator": 228100,
+          "denominator": 2311,
+          "two_decimals": "98.70",
+          "six_decimals": "98.701861"
+        },
+        "logical_qubits": {
+          "numerator": 8500,
+          "denominator": 159,
+          "two_decimals": "53.46",
+          "six_decimals": "53.459119"
+        },
+        "t_per_use": {
+          "numerator": 1525,
+          "denominator": 16,
+          "two_decimals": "95.31",
+          "six_decimals": "95.312500"
+        }
+      }
+    },
+    {
+      "submission": "h4-chain-pauli-orbits",
+      "reference": "baseline-be-h4-chain-8q-pauli-lcu",
+      "readme_reference": false,
+      "reduction_percent": {
+        "alpha_x_t": {
+          "numerator": 953225932503441825,
+          "denominator": 9684001433113088,
+          "two_decimals": "98.43",
+          "six_decimals": "98.433064"
+        },
+        "t_depth": {
+          "numerator": 519700,
+          "denominator": 5227,
+          "two_decimals": "99.43",
+          "six_decimals": "99.426057"
+        },
+        "logical_qubits": {
+          "numerator": 200,
+          "denominator": 39,
+          "two_decimals": "5.13",
+          "six_decimals": "5.128205"
+        },
+        "t_per_use": {
+          "numerator": 171200,
+          "denominator": 1757,
+          "two_decimals": "97.44",
+          "six_decimals": "97.438816"
+        }
+      }
+    },
+    {
+      "submission": "h8-chain-pauli-orbits",
+      "reference": "baseline-be-h8-chain-16q-df-plain",
+      "readme_reference": false,
+      "reduction_percent": {
+        "alpha_x_t": {
+          "numerator": 1728386539065224475,
+          "denominator": 17346188019887704,
+          "two_decimals": "99.64",
+          "six_decimals": "99.640713"
+        },
+        "t_depth": {
+          "numerator": 29675,
+          "denominator": 297,
+          "two_decimals": "99.92",
+          "six_decimals": "99.915825"
+        },
+        "logical_qubits": {
+          "numerator": 1452,
+          "denominator": 23,
+          "two_decimals": "63.13",
+          "six_decimals": "63.130435"
+        },
+        "t_per_use": {
+          "numerator": 1825600,
+          "denominator": 18421,
+          "two_decimals": "99.10",
+          "six_decimals": "99.104283"
+        }
+      }
+    },
+    {
+      "submission": "h8-chain-pauli-orbits",
+      "reference": "baseline-be-h8-chain-16q-df-reflected",
+      "readme_reference": true,
+      "reduction_percent": {
+        "alpha_x_t": {
+          "numerator": 33559101602803715,
+          "denominator": 348055541875129,
+          "two_decimals": "96.42",
+          "six_decimals": "96.418811"
+        },
+        "t_depth": {
+          "numerator": 416700,
+          "denominator": 4189,
+          "two_decimals": "99.47",
+          "six_decimals": "99.474815"
+        },
+        "logical_qubits": {
+          "numerator": 19700,
+          "denominator": 409,
+          "two_decimals": "48.17",
+          "six_decimals": "48.166259"
+        },
+        "t_per_use": {
+          "numerator": 74275,
+          "denominator": 784,
+          "two_decimals": "94.74",
+          "six_decimals": "94.738520"
+        }
+      }
+    },
+    {
+      "submission": "h8-chain-pauli-orbits",
+      "reference": "baseline-be-h8-chain-16q-pauli-lcu",
+      "readme_reference": false,
+      "reduction_percent": {
+        "alpha_x_t": {
+          "numerator": 1553272267502048675,
+          "denominator": 15595045304255946,
+          "two_decimals": "99.60",
+          "six_decimals": "99.600369"
+        },
+        "t_depth": {
+          "numerator": 4186100,
+          "denominator": 41883,
+          "two_decimals": "99.95",
+          "six_decimals": "99.947473"
+        },
+        "logical_qubits": {
+          "numerator": -2200,
+          "denominator": 31,
+          "two_decimals": "-70.97",
+          "six_decimals": "-70.967742"
+        },
+        "t_per_use": {
+          "numerator": 185200,
+          "denominator": 1863,
+          "two_decimals": "99.41",
+          "six_decimals": "99.409554"
+        }
+      }
+    },
+    {
+      "submission": "femoco-reiher-108q-delta1e-2-balanced-factors",
+      "reference": "baseline-be-femoco-reiher-108q-df-reflected",
+      "readme_reference": true,
+      "reduction_percent": {
+        "alpha_x_t": {
+          "numerator": 108336644334015125,
+          "denominator": 1216978800719538,
+          "two_decimals": "89.02",
+          "six_decimals": "89.020979"
+        },
+        "t_depth": {
+          "numerator": 20480100,
+          "denominator": 345367,
+          "two_decimals": "59.30",
+          "six_decimals": "59.299528"
+        },
+        "logical_qubits": {
+          "numerator": -92920,
+          "denominator": 2541,
+          "two_decimals": "-36.57",
+          "six_decimals": "-36.568280"
+        },
+        "t_per_use": {
+          "numerator": 890260,
+          "denominator": 21377,
+          "two_decimals": "41.65",
+          "six_decimals": "41.645694"
+        }
+      }
+    },
+    {
+      "submission": "femoco-reiher-108q-delta8e-4-balanced-factors",
+      "reference": "baseline-be-femoco-reiher-108q-delta8e-4-df-reflected",
+      "readme_reference": true,
+      "reduction_percent": {
+        "alpha_x_t": {
+          "numerator": 461529673046500375,
+          "denominator": 5176148933969766,
+          "two_decimals": "89.16",
+          "six_decimals": "89.164682"
+        },
+        "t_depth": {
+          "numerator": 123913,
+          "denominator": 2092,
+          "two_decimals": "59.23",
+          "six_decimals": "59.231836"
+        },
+        "logical_qubits": {
+          "numerator": -448000,
+          "denominator": 15083,
+          "two_decimals": "-29.70",
+          "six_decimals": "-29.702314"
+        },
+        "t_per_use": {
+          "numerator": 5551700,
+          "denominator": 129889,
+          "two_decimals": "42.74",
+          "six_decimals": "42.741880"
+        }
+      }
+    },
+    {
+      "submission": "hubbard-10x5-100q-weight-phasing",
+      "reference": "baseline-hubbard-10x5-100q-suzuki4-certified",
+      "readme_reference": true,
+      "reduction_percent": {
+        "t_count": {
+          "numerator": 66791815,
+          "denominator": 920981,
+          "two_decimals": "72.52",
+          "six_decimals": "72.522468"
+        },
+        "t_depth": {
+          "numerator": 9766275,
+          "denominator": 113579,
+          "two_decimals": "85.99",
+          "six_decimals": "85.986626"
+        },
+        "ancillas": null
+      }
+    },
+    {
+      "submission": "hubbard-honeycomb-100q-charge-splitting",
+      "reference": "baseline-hubbard-honeycomb-100q-bm4-certified",
+      "readme_reference": true,
+      "reduction_percent": {
+        "t_count": {
+          "numerator": 72874700,
+          "denominator": 1094373,
+          "two_decimals": "66.59",
+          "six_decimals": "66.590367"
+        },
+        "t_depth": {
+          "numerator": 5577500,
+          "denominator": 72007,
+          "two_decimals": "77.46",
+          "six_decimals": "77.457747"
+        },
+        "ancillas": null
+      }
+    },
+    {
+      "submission": "hubbard-honeycomb-100q-charge-splitting",
+      "reference": "baseline-hubbard-honeycomb-100q-suzuki4-certified",
+      "readme_reference": false,
+      "reduction_percent": {
+        "t_count": {
+          "numerator": 53447000,
+          "denominator": 717283,
+          "two_decimals": "74.51",
+          "six_decimals": "74.513128"
+        },
+        "t_depth": {
+          "numerator": 39184,
+          "denominator": 473,
+          "two_decimals": "82.84",
+          "six_decimals": "82.841438"
+        },
+        "ancillas": null
+      }
+    },
+    {
+      "submission": "rsqrt-10b-signed-rows",
+      "reference": "baseline-arith-rsqrt-10b-ahammad-mult-1",
+      "readme_reference": false,
+      "reduction_percent": {
+        "and_count": {
+          "numerator": 660,
+          "denominator": 17,
+          "two_decimals": "38.82",
+          "six_decimals": "38.823529"
+        },
+        "and_depth": {
+          "numerator": 450,
+          "denominator": 11,
+          "two_decimals": "40.91",
+          "six_decimals": "40.909091"
+        },
+        "ancillas": {
+          "numerator": 7600,
+          "denominator": 119,
+          "two_decimals": "63.87",
+          "six_decimals": "63.865546"
+        }
+      }
+    },
+    {
+      "submission": "rsqrt-10b-signed-rows",
+      "reference": "baseline-arith-rsqrt-10b-ahammad-mult-2",
+      "readme_reference": false,
+      "reduction_percent": {
+        "and_count": {
+          "numerator": 3700,
+          "denominator": 89,
+          "two_decimals": "41.57",
+          "six_decimals": "41.573034"
+        },
+        "and_depth": {
+          "numerator": 800,
+          "denominator": 21,
+          "two_decimals": "38.10",
+          "six_decimals": "38.095238"
+        },
+        "ancillas": {
+          "numerator": 6600,
+          "denominator": 109,
+          "two_decimals": "60.55",
+          "six_decimals": "60.550459"
+        }
+      }
+    },
+    {
+      "submission": "rsqrt-10b-signed-rows",
+      "reference": "baseline-arith-rsqrt-10b-ahammad-shift",
+      "readme_reference": false,
+      "reduction_percent": {
+        "and_count": {
+          "numerator": 4100,
+          "denominator": 93,
+          "two_decimals": "44.09",
+          "six_decimals": "44.086022"
+        },
+        "and_depth": {
+          "numerator": 48,
+          "denominator": 1,
+          "two_decimals": "48.00",
+          "six_decimals": "48.000000"
+        },
+        "ancillas": {
+          "numerator": 2225,
+          "denominator": 33,
+          "two_decimals": "67.42",
+          "six_decimals": "67.424242"
+        }
+      }
+    },
+    {
+      "submission": "rsqrt-10b-signed-rows",
+      "reference": "baseline-arith-rsqrt-10b-ahammad-shift-searched",
+      "readme_reference": true,
+      "reduction_percent": {
+        "and_count": {
+          "numerator": 800,
+          "denominator": 21,
+          "two_decimals": "38.10",
+          "six_decimals": "38.095238"
+        },
+        "and_depth": {
+          "numerator": 1000,
+          "denominator": 23,
+          "two_decimals": "43.48",
+          "six_decimals": "43.478261"
+        },
+        "ancillas": {
+          "numerator": 3150,
+          "denominator": 53,
+          "two_decimals": "59.43",
+          "six_decimals": "59.433962"
+        }
+      }
+    },
+    {
+      "submission": "rsqrt-10b-signed-rows",
+      "reference": "baseline-arith-rsqrt-10b-combined",
+      "readme_reference": false,
+      "reduction_percent": {
+        "and_count": {
+          "numerator": 275,
+          "denominator": 6,
+          "two_decimals": "45.83",
+          "six_decimals": "45.833333"
+        },
+        "and_depth": {
+          "numerator": 450,
+          "denominator": 11,
+          "two_decimals": "40.91",
+          "six_decimals": "40.909091"
+        },
+        "ancillas": {
+          "numerator": 200,
+          "denominator": 3,
+          "two_decimals": "66.67",
+          "six_decimals": "66.666667"
+        }
+      }
+    },
+    {
+      "submission": "rsqrt-10b-signed-rows",
+      "reference": "baseline-arith-rsqrt-10b-haner",
+      "readme_reference": false,
+      "reduction_percent": {
+        "and_count": {
+          "numerator": 2000,
+          "denominator": 33,
+          "two_decimals": "60.61",
+          "six_decimals": "60.606061"
+        },
+        "and_depth": {
+          "numerator": 4800,
+          "denominator": 61,
+          "two_decimals": "78.69",
+          "six_decimals": "78.688525"
+        },
+        "ancillas": {
+          "numerator": 6150,
+          "denominator": 83,
+          "two_decimals": "74.10",
+          "six_decimals": "74.096386"
+        }
+      }
+    },
+    {
+      "submission": "rsqrt-10b-signed-rows",
+      "reference": "baseline-arith-rsqrt-10b-lookup",
+      "readme_reference": false,
+      "reduction_percent": {
+        "and_count": {
+          "numerator": 775,
+          "denominator": 11,
+          "two_decimals": "70.45",
+          "six_decimals": "70.454545"
+        },
+        "and_depth": {
+          "numerator": 40,
+          "denominator": 3,
+          "two_decimals": "13.33",
+          "six_decimals": "13.333333"
+        },
+        "ancillas": {
+          "numerator": 4325,
+          "denominator": 54,
+          "two_decimals": "80.09",
+          "six_decimals": "80.092593"
+        }
+      }
+    },
+    {
+      "submission": "rsqrt-10b-signed-rows",
+      "reference": "baseline-arith-rsqrt-10b-sanders",
+      "readme_reference": false,
+      "reduction_percent": {
+        "and_count": {
+          "numerator": 8500,
+          "denominator": 137,
+          "two_decimals": "62.04",
+          "six_decimals": "62.043796"
+        },
+        "and_depth": {
+          "numerator": 1475,
+          "denominator": 18,
+          "two_decimals": "81.94",
+          "six_decimals": "81.944444"
+        },
+        "ancillas": {
+          "numerator": 585,
+          "denominator": 8,
+          "two_decimals": "73.13",
+          "six_decimals": "73.125000"
+        }
+      }
+    },
+    {
+      "submission": "rsqrt-16b-signed-rows",
+      "reference": "baseline-arith-rsqrt-16b-ahammad-mult",
+      "readme_reference": true,
+      "reduction_percent": {
+        "and_count": {
+          "numerator": 200,
+          "denominator": 7,
+          "two_decimals": "28.57",
+          "six_decimals": "28.571429"
+        },
+        "and_depth": {
+          "numerator": 1100,
+          "denominator": 31,
+          "two_decimals": "35.48",
+          "six_decimals": "35.483871"
+        },
+        "ancillas": {
+          "numerator": 3625,
+          "denominator": 78,
+          "two_decimals": "46.47",
+          "six_decimals": "46.474359"
+        }
+      }
+    },
+    {
+      "submission": "rsqrt-16b-signed-rows",
+      "reference": "baseline-arith-rsqrt-16b-ahammad-shift",
+      "readme_reference": false,
+      "reduction_percent": {
+        "and_count": {
+          "numerator": 1100,
+          "denominator": 31,
+          "two_decimals": "35.48",
+          "six_decimals": "35.483871"
+        },
+        "and_depth": {
+          "numerator": 1700,
+          "denominator": 37,
+          "two_decimals": "45.95",
+          "six_decimals": "45.945946"
+        },
+        "ancillas": {
+          "numerator": 9550,
+          "denominator": 179,
+          "two_decimals": "53.35",
+          "six_decimals": "53.351955"
+        }
+      }
+    },
+    {
+      "submission": "rsqrt-16b-signed-rows",
+      "reference": "baseline-arith-rsqrt-16b-combined-1",
+      "readme_reference": false,
+      "reduction_percent": {
+        "and_count": {
+          "numerator": 475,
+          "denominator": 16,
+          "two_decimals": "29.69",
+          "six_decimals": "29.687500"
+        },
+        "and_depth": {
+          "numerator": 1700,
+          "denominator": 37,
+          "two_decimals": "45.95",
+          "six_decimals": "45.945946"
+        },
+        "ancillas": {
+          "numerator": 15400,
+          "denominator": 321,
+          "two_decimals": "47.98",
+          "six_decimals": "47.975078"
+        }
+      }
+    },
+    {
+      "submission": "rsqrt-16b-signed-rows",
+      "reference": "baseline-arith-rsqrt-16b-combined-2",
+      "readme_reference": false,
+      "reduction_percent": {
+        "and_count": {
+          "numerator": 700,
+          "denominator": 19,
+          "two_decimals": "36.84",
+          "six_decimals": "36.842105"
+        },
+        "and_depth": {
+          "numerator": 75,
+          "denominator": 2,
+          "two_decimals": "37.50",
+          "six_decimals": "37.500000"
+        },
+        "ancillas": {
+          "numerator": 12200,
+          "denominator": 289,
+          "two_decimals": "42.21",
+          "six_decimals": "42.214533"
+        }
+      }
+    },
+    {
+      "submission": "rsqrt-16b-signed-rows",
+      "reference": "baseline-arith-rsqrt-16b-haner",
+      "readme_reference": false,
+      "reduction_percent": {
+        "and_count": {
+          "numerator": 18100,
+          "denominator": 361,
+          "two_decimals": "50.14",
+          "six_decimals": "50.138504"
+        },
+        "and_depth": {
+          "numerator": 3300,
+          "denominator": 43,
+          "two_decimals": "76.74",
+          "six_decimals": "76.744186"
+        },
+        "ancillas": {
+          "numerator": 12750,
+          "denominator": 211,
+          "two_decimals": "60.43",
+          "six_decimals": "60.426540"
+        }
+      }
+    },
+    {
+      "submission": "rsqrt-16b-signed-rows",
+      "reference": "baseline-arith-rsqrt-16b-sanders",
+      "readme_reference": false,
+      "reduction_percent": {
+        "and_count": {
+          "numerator": 13100,
+          "denominator": 311,
+          "two_decimals": "42.12",
+          "six_decimals": "42.122186"
+        },
+        "and_depth": {
+          "numerator": 2200,
+          "denominator": 27,
+          "two_decimals": "81.48",
+          "six_decimals": "81.481481"
+        },
+        "ancillas": {
+          "numerator": 4625,
+          "denominator": 88,
+          "two_decimals": "52.56",
+          "six_decimals": "52.556818"
+        }
+      }
+    },
+    {
+      "submission": "arcsin-16b-signed-rows",
+      "reference": "baseline-arith-arcsin-16b-ahammad-mult",
+      "readme_reference": false,
+      "reduction_percent": {
+        "and_count": {
+          "numerator": 3200,
+          "denominator": 61,
+          "two_decimals": "52.46",
+          "six_decimals": "52.459016"
+        },
+        "and_depth": {
+          "numerator": 640,
+          "denominator": 11,
+          "two_decimals": "58.18",
+          "six_decimals": "58.181818"
+        },
+        "ancillas": {
+          "numerator": 44400,
+          "denominator": 641,
+          "two_decimals": "69.27",
+          "six_decimals": "69.266771"
+        }
+      }
+    },
+    {
+      "submission": "arcsin-16b-signed-rows",
+      "reference": "baseline-arith-arcsin-16b-ahammad-shift",
+      "readme_reference": false,
+      "reduction_percent": {
+        "and_count": {
+          "numerator": 11700,
+          "denominator": 233,
+          "two_decimals": "50.21",
+          "six_decimals": "50.214592"
+        },
+        "and_depth": {
+          "numerator": 625,
+          "denominator": 12,
+          "two_decimals": "52.08",
+          "six_decimals": "52.083333"
+        },
+        "ancillas": {
+          "numerator": 40000,
+          "denominator": 597,
+          "two_decimals": "67.00",
+          "six_decimals": "67.001675"
+        }
+      }
+    },
+    {
+      "submission": "arcsin-16b-signed-rows",
+      "reference": "baseline-arith-arcsin-16b-ahammad-shift-searched-1",
+      "readme_reference": true,
+      "reduction_percent": {
+        "and_count": {
+          "numerator": 17700,
+          "denominator": 409,
+          "two_decimals": "43.28",
+          "six_decimals": "43.276284"
+        },
+        "and_depth": {
+          "numerator": 525,
+          "denominator": 11,
+          "two_decimals": "47.73",
+          "six_decimals": "47.727273"
+        },
+        "ancillas": {
+          "numerator": 5960,
+          "denominator": 99,
+          "two_decimals": "60.20",
+          "six_decimals": "60.202020"
+        }
+      }
+    },
+    {
+      "submission": "arcsin-16b-signed-rows",
+      "reference": "baseline-arith-arcsin-16b-ahammad-shift-searched-2",
+      "readme_reference": false,
+      "reduction_percent": {
+        "and_count": {
+          "numerator": 11700,
+          "denominator": 233,
+          "two_decimals": "50.21",
+          "six_decimals": "50.214592"
+        },
+        "and_depth": {
+          "numerator": 5400,
+          "denominator": 77,
+          "two_decimals": "70.13",
+          "six_decimals": "70.129870"
+        },
+        "ancillas": {
+          "numerator": 12050,
+          "denominator": 219,
+          "two_decimals": "55.02",
+          "six_decimals": "55.022831"
+        }
+      }
+    },
+    {
+      "submission": "arcsin-16b-signed-rows",
+      "reference": "baseline-arith-arcsin-16b-combined",
+      "readme_reference": false,
+      "reduction_percent": {
+        "and_count": {
+          "numerator": 140,
+          "denominator": 3,
+          "two_decimals": "46.67",
+          "six_decimals": "46.666667"
+        },
+        "and_depth": {
+          "numerator": 85,
+          "denominator": 2,
+          "two_decimals": "42.50",
+          "six_decimals": "42.500000"
+        },
+        "ancillas": {
+          "numerator": 32200,
+          "denominator": 519,
+          "two_decimals": "62.04",
+          "six_decimals": "62.042389"
+        }
+      }
+    },
+    {
+      "submission": "arcsin-16b-signed-rows",
+      "reference": "baseline-arith-arcsin-16b-haner",
+      "readme_reference": false,
+      "reduction_percent": {
+        "and_count": {
+          "numerator": 3650,
+          "denominator": 51,
+          "two_decimals": "71.57",
+          "six_decimals": "71.568627"
+        },
+        "and_depth": {
+          "numerator": 685,
+          "denominator": 8,
+          "two_decimals": "85.63",
+          "six_decimals": "85.625000"
+        },
+        "ancillas": {
+          "numerator": 35050,
+          "denominator": 449,
+          "two_decimals": "78.06",
+          "six_decimals": "78.062361"
+        }
+      }
+    },
+    {
+      "submission": "arcsin-16b-signed-rows",
+      "reference": "baseline-arith-arcsin-16b-sanders",
+      "readme_reference": false,
+      "reduction_percent": {
+        "and_count": {
+          "numerator": 41500,
+          "denominator": 647,
+          "two_decimals": "64.14",
+          "six_decimals": "64.142195"
+        },
+        "and_depth": {
+          "numerator": 19400,
+          "denominator": 217,
+          "two_decimals": "89.40",
+          "six_decimals": "89.400922"
+        },
+        "ancillas": {
+          "numerator": 24850,
+          "denominator": 347,
+          "two_decimals": "71.61",
+          "six_decimals": "71.613833"
+        }
+      }
+    },
+    {
+      "submission": "mod-mul-12b-mersenne-folding",
+      "reference": "baseline-arith-mod-mul-12b-shift-add",
+      "readme_reference": false,
+      "reduction_percent": {
+        "and_count": {
+          "numerator": 6475,
+          "denominator": 72,
+          "two_decimals": "89.93",
+          "six_decimals": "89.930556"
+        },
+        "and_depth": {
+          "numerator": 13925,
+          "denominator": 144,
+          "two_decimals": "96.70",
+          "six_decimals": "96.701389"
+        },
+        "ancillas": {
+          "numerator": 40,
+          "denominator": 1,
+          "two_decimals": "40.00",
+          "six_decimals": "40.000000"
+        }
+      }
+    },
+    {
+      "submission": "mod-mul-12b-mersenne-folding",
+      "reference": "baseline-arith-mod-mul-12b-win4",
+      "readme_reference": true,
+      "reduction_percent": {
+        "and_count": {
+          "numerator": 4250,
+          "denominator": 57,
+          "two_decimals": "74.56",
+          "six_decimals": "74.561404"
+        },
+        "and_depth": {
+          "numerator": 275,
+          "denominator": 3,
+          "two_decimals": "91.67",
+          "six_decimals": "91.666667"
+        },
+        "ancillas": {
+          "numerator": 40,
+          "denominator": 1,
+          "two_decimals": "40.00",
+          "six_decimals": "40.000000"
+        }
+      }
+    },
+    {
+      "submission": "schwinger-truncated-100q-t14-charge-counters",
+      "reference": "baseline-schwinger-truncated-100q-t14-bm4-certified",
+      "readme_reference": true,
+      "reduction_percent": {
+        "t_count": {
+          "numerator": 132854300,
+          "denominator": 2956873,
+          "two_decimals": "44.93",
+          "six_decimals": "44.930675"
+        },
+        "t_depth": {
+          "numerator": 5438525,
+          "denominator": 112778,
+          "two_decimals": "48.22",
+          "six_decimals": "48.223279"
+        },
+        "ancillas": null
+      }
+    },
+    {
+      "submission": "schwinger-truncated-100q-t14-charge-counters",
+      "reference": "baseline-schwinger-truncated-100q-t14-o4-certified",
+      "readme_reference": false,
+      "reduction_percent": {
+        "t_count": {
+          "numerator": 68800,
+          "denominator": 1253,
+          "two_decimals": "54.91",
+          "six_decimals": "54.908220"
+        },
+        "t_depth": {
+          "numerator": 31542200,
+          "denominator": 548993,
+          "two_decimals": "57.45",
+          "six_decimals": "57.454649"
+        },
+        "ancillas": null
+      }
+    },
+    {
+      "submission": "schwinger-truncated-100q-t14-charge-counters",
+      "reference": "baseline-schwinger-truncated-100q-t14-suzuki4-certified",
+      "readme_reference": false,
+      "reduction_percent": {
+        "t_count": {
+          "numerator": 58470900,
+          "denominator": 880769,
+          "two_decimals": "66.39",
+          "six_decimals": "66.386192"
+        },
+        "t_depth": {
+          "numerator": 25546550,
+          "denominator": 372251,
+          "two_decimals": "68.63",
+          "six_decimals": "68.627217"
+        },
+        "ancillas": null
+      }
+    },
+    {
+      "submission": "heisenberg-10x10-100q-plaquette-sums",
+      "reference": "baseline-heisenberg-10x10-100q-o4-certified",
+      "readme_reference": true,
+      "reduction_percent": {
+        "t_count": {
+          "numerator": 29248075,
+          "denominator": 382002,
+          "two_decimals": "76.57",
+          "six_decimals": "76.565240"
+        },
+        "t_depth": {
+          "numerator": 29131,
+          "denominator": 384,
+          "two_decimals": "75.86",
+          "six_decimals": "75.861979"
+        },
+        "ancillas": null
+      }
+    },
+    {
+      "submission": "heisenberg-10x10-100q-plaquette-sums",
+      "reference": "baseline-heisenberg-10x10-100q-suzuki4-certified",
+      "readme_reference": false,
+      "reduction_percent": {
+        "t_count": {
+          "numerator": 945920900,
+          "denominator": 11607719,
+          "two_decimals": "81.49",
+          "six_decimals": "81.490679"
+        },
+        "t_depth": {
+          "numerator": 1973250,
+          "denominator": 24367,
+          "two_decimals": "80.98",
+          "six_decimals": "80.980424"
+        },
+        "ancillas": null
+      }
+    },
+    {
+      "submission": "ising-mixed-chain-100q-hamming-splitting",
+      "reference": "baseline-ising-mixed-chain-100q-bm4-certified",
+      "readme_reference": true,
+      "reduction_percent": {
+        "t_count": {
+          "numerator": 49959100,
+          "denominator": 687271,
+          "two_decimals": "72.69",
+          "six_decimals": "72.691995"
+        },
+        "t_depth": {
+          "numerator": 17730550,
+          "denominator": 180583,
+          "two_decimals": "98.19",
+          "six_decimals": "98.185045"
+        },
+        "ancillas": null
+      }
+    },
+    {
+      "submission": "ising-mixed-chain-100q-hamming-splitting",
+      "reference": "baseline-ising-mixed-chain-100q-suzuki4-certified",
+      "readme_reference": false,
+      "reduction_percent": {
+        "t_count": {
+          "numerator": 896410900,
+          "denominator": 10465549,
+          "two_decimals": "85.65",
+          "six_decimals": "85.653500"
+        },
+        "t_depth": {
+          "numerator": 68992100,
+          "denominator": 696821,
+          "two_decimals": "99.01",
+          "six_decimals": "99.009789"
+        },
+        "ancillas": null
+      }
+    },
+    {
+      "submission": "mod-mul-12b-suffix-prediction",
+      "reference": "baseline-arith-mod-mul-12b-shift-add",
+      "readme_reference": false,
+      "reduction_percent": {
+        "and_count": {
+          "numerator": 3325,
+          "denominator": 36,
+          "two_decimals": "92.36",
+          "six_decimals": "92.361111"
+        },
+        "and_depth": {
+          "numerator": 13975,
+          "denominator": 144,
+          "two_decimals": "97.05",
+          "six_decimals": "97.048611"
+        },
+        "ancillas": {
+          "numerator": 115,
+          "denominator": 2,
+          "two_decimals": "57.50",
+          "six_decimals": "57.500000"
+        }
+      }
+    },
+    {
+      "submission": "mod-mul-12b-suffix-prediction",
+      "reference": "baseline-arith-mod-mul-12b-win4",
+      "readme_reference": true,
+      "reduction_percent": {
+        "and_count": {
+          "numerator": 4600,
+          "denominator": 57,
+          "two_decimals": "80.70",
+          "six_decimals": "80.701754"
+        },
+        "and_depth": {
+          "numerator": 5275,
+          "denominator": 57,
+          "two_decimals": "92.54",
+          "six_decimals": "92.543860"
+        },
+        "ancillas": {
+          "numerator": 115,
+          "denominator": 2,
+          "two_decimals": "57.50",
+          "six_decimals": "57.500000"
+        }
+      }
+    },
+    {
+      "submission": "rsqrt-10b-pivot-lifetime",
+      "reference": "baseline-arith-rsqrt-10b-ahammad-mult-1",
+      "readme_reference": false,
+      "reduction_percent": {
+        "and_count": {
+          "numerator": 840,
+          "denominator": 17,
+          "two_decimals": "49.41",
+          "six_decimals": "49.411765"
+        },
+        "and_depth": {
+          "numerator": 500,
+          "denominator": 11,
+          "two_decimals": "45.45",
+          "six_decimals": "45.454545"
+        },
+        "ancillas": {
+          "numerator": 10100,
+          "denominator": 119,
+          "two_decimals": "84.87",
+          "six_decimals": "84.873950"
+        }
+      }
+    },
+    {
+      "submission": "rsqrt-10b-pivot-lifetime",
+      "reference": "baseline-arith-rsqrt-10b-ahammad-mult-2",
+      "readme_reference": false,
+      "reduction_percent": {
+        "and_count": {
+          "numerator": 4600,
+          "denominator": 89,
+          "two_decimals": "51.69",
+          "six_decimals": "51.685393"
+        },
+        "and_depth": {
+          "numerator": 300,
+          "denominator": 7,
+          "two_decimals": "42.86",
+          "six_decimals": "42.857143"
+        },
+        "ancillas": {
+          "numerator": 9100,
+          "denominator": 109,
+          "two_decimals": "83.49",
+          "six_decimals": "83.486239"
+        }
+      }
+    },
+    {
+      "submission": "rsqrt-10b-pivot-lifetime",
+      "reference": "baseline-arith-rsqrt-10b-ahammad-shift",
+      "readme_reference": false,
+      "reduction_percent": {
+        "and_count": {
+          "numerator": 5000,
+          "denominator": 93,
+          "two_decimals": "53.76",
+          "six_decimals": "53.763441"
+        },
+        "and_depth": {
+          "numerator": 52,
+          "denominator": 1,
+          "two_decimals": "52.00",
+          "six_decimals": "52.000000"
+        },
+        "ancillas": {
+          "numerator": 950,
+          "denominator": 11,
+          "two_decimals": "86.36",
+          "six_decimals": "86.363636"
+        }
+      }
+    },
+    {
+      "submission": "rsqrt-10b-pivot-lifetime",
+      "reference": "baseline-arith-rsqrt-10b-ahammad-shift-searched",
+      "readme_reference": true,
+      "reduction_percent": {
+        "and_count": {
+          "numerator": 1025,
+          "denominator": 21,
+          "two_decimals": "48.81",
+          "six_decimals": "48.809524"
+        },
+        "and_depth": {
+          "numerator": 1100,
+          "denominator": 23,
+          "two_decimals": "47.83",
+          "six_decimals": "47.826087"
+        },
+        "ancillas": {
+          "numerator": 4400,
+          "denominator": 53,
+          "two_decimals": "83.02",
+          "six_decimals": "83.018868"
+        }
+      }
+    },
+    {
+      "submission": "rsqrt-10b-pivot-lifetime",
+      "reference": "baseline-arith-rsqrt-10b-combined",
+      "readme_reference": false,
+      "reduction_percent": {
+        "and_count": {
+          "numerator": 1325,
+          "denominator": 24,
+          "two_decimals": "55.21",
+          "six_decimals": "55.208333"
+        },
+        "and_depth": {
+          "numerator": 500,
+          "denominator": 11,
+          "two_decimals": "45.45",
+          "six_decimals": "45.454545"
+        },
+        "ancillas": {
+          "numerator": 3700,
+          "denominator": 43,
+          "two_decimals": "86.05",
+          "six_decimals": "86.046512"
+        }
+      }
+    },
+    {
+      "submission": "rsqrt-10b-pivot-lifetime",
+      "reference": "baseline-arith-rsqrt-10b-haner",
+      "readme_reference": false,
+      "reduction_percent": {
+        "and_count": {
+          "numerator": 2225,
+          "denominator": 33,
+          "two_decimals": "67.42",
+          "six_decimals": "67.424242"
+        },
+        "and_depth": {
+          "numerator": 4900,
+          "denominator": 61,
+          "two_decimals": "80.33",
+          "six_decimals": "80.327869"
+        },
+        "ancillas": {
+          "numerator": 7400,
+          "denominator": 83,
+          "two_decimals": "89.16",
+          "six_decimals": "89.156627"
+        }
+      }
+    },
+    {
+      "submission": "rsqrt-10b-pivot-lifetime",
+      "reference": "baseline-arith-rsqrt-10b-lookup",
+      "readme_reference": false,
+      "reduction_percent": {
+        "and_count": {
+          "numerator": 3325,
+          "denominator": 44,
+          "two_decimals": "75.57",
+          "six_decimals": "75.568182"
+        },
+        "and_depth": {
+          "numerator": 20,
+          "denominator": 1,
+          "two_decimals": "20.00",
+          "six_decimals": "20.000000"
+        },
+        "ancillas": {
+          "numerator": 275,
+          "denominator": 3,
+          "two_decimals": "91.67",
+          "six_decimals": "91.666667"
+        }
+      }
+    },
+    {
+      "submission": "rsqrt-10b-pivot-lifetime",
+      "reference": "baseline-arith-rsqrt-10b-sanders",
+      "readme_reference": false,
+      "reduction_percent": {
+        "and_count": {
+          "numerator": 9400,
+          "denominator": 137,
+          "two_decimals": "68.61",
+          "six_decimals": "68.613139"
+        },
+        "and_depth": {
+          "numerator": 250,
+          "denominator": 3,
+          "two_decimals": "83.33",
+          "six_decimals": "83.333333"
+        },
+        "ancillas": {
+          "numerator": 355,
+          "denominator": 4,
+          "two_decimals": "88.75",
+          "six_decimals": "88.750000"
+        }
+      }
+    },
+    {
+      "submission": "rsqrt-16b-paired-curvature",
+      "reference": "baseline-arith-rsqrt-16b-ahammad-mult",
+      "readme_reference": true,
+      "reduction_percent": {
+        "and_count": {
+          "numerator": 2825,
+          "denominator": 63,
+          "two_decimals": "44.84",
+          "six_decimals": "44.841270"
+        },
+        "and_depth": {
+          "numerator": 1800,
+          "denominator": 31,
+          "two_decimals": "58.06",
+          "six_decimals": "58.064516"
+        },
+        "ancillas": {
+          "numerator": 5225,
+          "denominator": 78,
+          "two_decimals": "66.99",
+          "six_decimals": "66.987179"
+        }
+      }
+    },
+    {
+      "submission": "rsqrt-16b-paired-curvature",
+      "reference": "baseline-arith-rsqrt-16b-ahammad-shift",
+      "readme_reference": false,
+      "reduction_percent": {
+        "and_count": {
+          "numerator": 14000,
+          "denominator": 279,
+          "two_decimals": "50.18",
+          "six_decimals": "50.179211"
+        },
+        "and_depth": {
+          "numerator": 2400,
+          "denominator": 37,
+          "two_decimals": "64.86",
+          "six_decimals": "64.864865"
+        },
+        "ancillas": {
+          "numerator": 12750,
+          "denominator": 179,
+          "two_decimals": "71.23",
+          "six_decimals": "71.229050"
+        }
+      }
+    },
+    {
+      "submission": "rsqrt-16b-paired-curvature",
+      "reference": "baseline-arith-rsqrt-16b-combined-1",
+      "readme_reference": false,
+      "reduction_percent": {
+        "and_count": {
+          "numerator": 2925,
+          "denominator": 64,
+          "two_decimals": "45.70",
+          "six_decimals": "45.703125"
+        },
+        "and_depth": {
+          "numerator": 2400,
+          "denominator": 37,
+          "two_decimals": "64.86",
+          "six_decimals": "64.864865"
+        },
+        "ancillas": {
+          "numerator": 21800,
+          "denominator": 321,
+          "two_decimals": "67.91",
+          "six_decimals": "67.912773"
+        }
+      }
+    },
+    {
+      "submission": "rsqrt-16b-paired-curvature",
+      "reference": "baseline-arith-rsqrt-16b-combined-2",
+      "readme_reference": false,
+      "reduction_percent": {
+        "and_count": {
+          "numerator": 2920,
+          "denominator": 57,
+          "two_decimals": "51.23",
+          "six_decimals": "51.228070"
+        },
+        "and_depth": {
+          "numerator": 475,
+          "denominator": 8,
+          "two_decimals": "59.38",
+          "six_decimals": "59.375000"
+        },
+        "ancillas": {
+          "numerator": 18600,
+          "denominator": 289,
+          "two_decimals": "64.36",
+          "six_decimals": "64.359862"
+        }
+      }
+    },
+    {
+      "submission": "rsqrt-16b-paired-curvature",
+      "reference": "baseline-arith-rsqrt-16b-haner",
+      "readme_reference": false,
+      "reduction_percent": {
+        "and_count": {
+          "numerator": 22200,
+          "denominator": 361,
+          "two_decimals": "61.50",
+          "six_decimals": "61.495845"
+        },
+        "and_depth": {
+          "numerator": 3650,
+          "denominator": 43,
+          "two_decimals": "84.88",
+          "six_decimals": "84.883721"
+        },
+        "ancillas": {
+          "numerator": 15950,
+          "denominator": 211,
+          "two_decimals": "75.59",
+          "six_decimals": "75.592417"
+        }
+      }
+    },
+    {
+      "submission": "rsqrt-16b-paired-curvature",
+      "reference": "baseline-arith-rsqrt-16b-sanders",
+      "readme_reference": false,
+      "reduction_percent": {
+        "and_count": {
+          "numerator": 17200,
+          "denominator": 311,
+          "two_decimals": "55.31",
+          "six_decimals": "55.305466"
+        },
+        "and_depth": {
+          "numerator": 2375,
+          "denominator": 27,
+          "two_decimals": "87.96",
+          "six_decimals": "87.962963"
+        },
+        "ancillas": {
+          "numerator": 6225,
+          "denominator": 88,
+          "two_decimals": "70.74",
+          "six_decimals": "70.738636"
+        }
+      }
+    },
+    {
+      "submission": "arcsin-16b-parallel-sums",
+      "reference": "baseline-arith-arcsin-16b-ahammad-mult",
+      "readme_reference": false,
+      "reduction_percent": {
+        "and_count": {
+          "numerator": 3550,
+          "denominator": 61,
+          "two_decimals": "58.20",
+          "six_decimals": "58.196721"
+        },
+        "and_depth": {
+          "numerator": 800,
+          "denominator": 11,
+          "two_decimals": "72.73",
+          "six_decimals": "72.727273"
+        },
+        "ancillas": {
+          "numerator": 46900,
+          "denominator": 641,
+          "two_decimals": "73.17",
+          "six_decimals": "73.166927"
+        }
+      }
+    },
+    {
+      "submission": "arcsin-16b-parallel-sums",
+      "reference": "baseline-arith-arcsin-16b-ahammad-shift",
+      "readme_reference": false,
+      "reduction_percent": {
+        "and_count": {
+          "numerator": 13100,
+          "denominator": 233,
+          "two_decimals": "56.22",
+          "six_decimals": "56.223176"
+        },
+        "and_depth": {
+          "numerator": 275,
+          "denominator": 4,
+          "two_decimals": "68.75",
+          "six_decimals": "68.750000"
+        },
+        "ancillas": {
+          "numerator": 42500,
+          "denominator": 597,
+          "two_decimals": "71.19",
+          "six_decimals": "71.189280"
+        }
+      }
+    },
+    {
+      "submission": "arcsin-16b-parallel-sums",
+      "reference": "baseline-arith-arcsin-16b-ahammad-shift-searched-1",
+      "readme_reference": true,
+      "reduction_percent": {
+        "and_count": {
+          "numerator": 20500,
+          "denominator": 409,
+          "two_decimals": "50.12",
+          "six_decimals": "50.122249"
+        },
+        "and_depth": {
+          "numerator": 725,
+          "denominator": 11,
+          "two_decimals": "65.91",
+          "six_decimals": "65.909091"
+        },
+        "ancillas": {
+          "numerator": 6460,
+          "denominator": 99,
+          "two_decimals": "65.25",
+          "six_decimals": "65.252525"
+        }
+      }
+    },
+    {
+      "submission": "arcsin-16b-parallel-sums",
+      "reference": "baseline-arith-arcsin-16b-ahammad-shift-searched-2",
+      "readme_reference": false,
+      "reduction_percent": {
+        "and_count": {
+          "numerator": 13100,
+          "denominator": 233,
+          "two_decimals": "56.22",
+          "six_decimals": "56.223176"
+        },
+        "and_depth": {
+          "numerator": 6200,
+          "denominator": 77,
+          "two_decimals": "80.52",
+          "six_decimals": "80.519481"
+        },
+        "ancillas": {
+          "numerator": 13300,
+          "denominator": 219,
+          "two_decimals": "60.73",
+          "six_decimals": "60.730594"
+        }
+      }
+    },
+    {
+      "submission": "arcsin-16b-parallel-sums",
+      "reference": "baseline-arith-arcsin-16b-combined",
+      "readme_reference": false,
+      "reduction_percent": {
+        "and_count": {
+          "numerator": 1540,
+          "denominator": 29,
+          "two_decimals": "53.10",
+          "six_decimals": "53.103448"
+        },
+        "and_depth": {
+          "numerator": 125,
+          "denominator": 2,
+          "two_decimals": "62.50",
+          "six_decimals": "62.500000"
+        },
+        "ancillas": {
+          "numerator": 34700,
+          "denominator": 519,
+          "two_decimals": "66.86",
+          "six_decimals": "66.859345"
+        }
+      }
+    },
+    {
+      "submission": "arcsin-16b-parallel-sums",
+      "reference": "baseline-arith-arcsin-16b-haner",
+      "readme_reference": false,
+      "reduction_percent": {
+        "and_count": {
+          "numerator": 75,
+          "denominator": 1,
+          "two_decimals": "75.00",
+          "six_decimals": "75.000000"
+        },
+        "and_depth": {
+          "numerator": 725,
+          "denominator": 8,
+          "two_decimals": "90.63",
+          "six_decimals": "90.625000"
+        },
+        "ancillas": {
+          "numerator": 36300,
+          "denominator": 449,
+          "two_decimals": "80.85",
+          "six_decimals": "80.846325"
+        }
+      }
+    },
+    {
+      "submission": "arcsin-16b-parallel-sums",
+      "reference": "baseline-arith-arcsin-16b-sanders",
+      "readme_reference": false,
+      "reduction_percent": {
+        "and_count": {
+          "numerator": 44300,
+          "denominator": 647,
+          "two_decimals": "68.47",
+          "six_decimals": "68.469861"
+        },
+        "and_depth": {
+          "numerator": 20200,
+          "denominator": 217,
+          "two_decimals": "93.09",
+          "six_decimals": "93.087558"
+        },
+        "ancillas": {
+          "numerator": 26100,
+          "denominator": 347,
+          "two_decimals": "75.22",
+          "six_decimals": "75.216138"
+        }
+      }
+    },
+    {
+      "submission": "h4-translated-cosets",
+      "reference": "baseline-be-h4-chain-8q-df-plain",
+      "readme_reference": false,
+      "reduction_percent": {
+        "alpha_x_t": {
+          "numerator": 7109074531042392025,
+          "denominator": 71996514517981088,
+          "two_decimals": "98.74",
+          "six_decimals": "98.741926"
+        },
+        "t_depth": {
+          "numerator": 155900,
+          "denominator": 1561,
+          "two_decimals": "99.87",
+          "six_decimals": "99.871877"
+        },
+        "logical_qubits": {
+          "numerator": 7900,
+          "denominator": 163,
+          "two_decimals": "48.47",
+          "six_decimals": "48.466258"
+        },
+        "t_per_use": {
+          "numerator": 43940,
+          "denominator": 449,
+          "two_decimals": "97.86",
+          "six_decimals": "97.861915"
+        }
+      }
+    },
+    {
+      "submission": "h4-translated-cosets",
+      "reference": "baseline-be-h4-chain-8q-df-reflected",
+      "readme_reference": true,
+      "reduction_percent": {
+        "alpha_x_t": {
+          "numerator": 1924258079983554425,
+          "denominator": 20148350007392712,
+          "two_decimals": "95.50",
+          "six_decimals": "95.504499"
+        },
+        "t_depth": {
+          "numerator": 230300,
+          "denominator": 2311,
+          "two_decimals": "99.65",
+          "six_decimals": "99.653830"
+        },
+        "logical_qubits": {
+          "numerator": 2500,
+          "denominator": 53,
+          "two_decimals": "47.17",
+          "six_decimals": "47.169811"
+        },
+        "t_per_use": {
+          "numerator": 95,
+          "denominator": 1,
+          "two_decimals": "95.00",
+          "six_decimals": "95.000000"
+        }
+      }
+    },
+    {
+      "submission": "h4-translated-cosets",
+      "reference": "baseline-be-h4-chain-8q-pauli-lcu",
+      "readme_reference": false,
+      "reduction_percent": {
+        "alpha_x_t": {
+          "numerator": 4267223724145172825,
+          "denominator": 43578006449008896,
+          "two_decimals": "97.92",
+          "six_decimals": "97.921499"
+        },
+        "t_depth": {
+          "numerator": 521900,
+          "denominator": 5227,
+          "two_decimals": "99.85",
+          "six_decimals": "99.846949"
+        },
+        "logical_qubits": {
+          "numerator": -100,
+          "denominator": 13,
+          "two_decimals": "-7.69",
+          "six_decimals": "-7.692308"
+        },
+        "t_per_use": {
+          "numerator": 170900,
+          "denominator": 1757,
+          "two_decimals": "97.27",
+          "six_decimals": "97.268071"
+        }
+      }
+    },
+    {
+      "submission": "h8-pauli-lcu-158-22-205",
+      "reference": "baseline-be-h8-chain-16q-df-plain",
+      "readme_reference": false,
+      "reduction_percent": {
+        "alpha_x_t": {
+          "numerator": 55315683940896447275,
+          "denominator": 555078016636406528,
+          "two_decimals": "99.65",
+          "six_decimals": "99.653891"
+        },
+        "t_depth": {
+          "numerator": 59375,
+          "denominator": 594,
+          "two_decimals": "99.96",
+          "six_decimals": "99.957912"
+        },
+        "logical_qubits": {
+          "numerator": 1480,
+          "denominator": 23,
+          "two_decimals": "64.35",
+          "six_decimals": "64.347826"
+        },
+        "t_per_use": {
+          "numerator": 1826300,
+          "denominator": 18421,
+          "two_decimals": "99.14",
+          "six_decimals": "99.142283"
+        }
+      }
+    },
+    {
+      "submission": "h8-pauli-lcu-158-22-205",
+      "reference": "baseline-be-h8-chain-16q-df-reflected",
+      "readme_reference": true,
+      "reduction_percent": {
+        "alpha_x_t": {
+          "numerator": 1075354189451571695,
+          "denominator": 11137777340004128,
+          "two_decimals": "96.55",
+          "six_decimals": "96.550160"
+        },
+        "t_depth": {
+          "numerator": 417800,
+          "denominator": 4189,
+          "two_decimals": "99.74",
+          "six_decimals": "99.737407"
+        },
+        "logical_qubits": {
+          "numerator": 20400,
+          "denominator": 409,
+          "two_decimals": "49.88",
+          "six_decimals": "49.877751"
+        },
+        "t_per_use": {
+          "numerator": 37225,
+          "denominator": 392,
+          "two_decimals": "94.96",
+          "six_decimals": "94.961735"
+        }
+      }
+    },
+    {
+      "submission": "h8-pauli-lcu-158-22-205",
+      "reference": "baseline-be-h8-chain-16q-pauli-lcu",
+      "readme_reference": false,
+      "reduction_percent": {
+        "alpha_x_t": {
+          "numerator": 16570675750291607225,
+          "denominator": 166347149912063424,
+          "two_decimals": "99.62",
+          "six_decimals": "99.615027"
+        },
+        "t_depth": {
+          "numerator": 4187200,
+          "denominator": 41883,
+          "two_decimals": "99.97",
+          "six_decimals": "99.973736"
+        },
+        "logical_qubits": {
+          "numerator": -2025,
+          "denominator": 31,
+          "two_decimals": "-65.32",
+          "six_decimals": "-65.322581"
+        },
+        "t_per_use": {
+          "numerator": 555740,
+          "denominator": 5589,
+          "two_decimals": "99.43",
+          "six_decimals": "99.434604"
+        }
+      }
+    },
+    {
+      "submission": "femoco-reiher-108q-delta1e-2-df-16-bit",
+      "reference": "baseline-be-femoco-reiher-108q-df-reflected",
+      "readme_reference": true,
+      "reduction_percent": {
+        "alpha_x_t": {
+          "numerator": 508156848038936025,
+          "denominator": 5679234403357844,
+          "two_decimals": "89.48",
+          "six_decimals": "89.476294"
+        },
+        "t_depth": {
+          "numerator": 21373900,
+          "denominator": 345367,
+          "two_decimals": "61.89",
+          "six_decimals": "61.887499"
+        },
+        "logical_qubits": {
+          "numerator": -1400,
+          "denominator": 33,
+          "two_decimals": "-42.42",
+          "six_decimals": "-42.424242"
+        },
+        "t_per_use": {
+          "numerator": 950900,
+          "denominator": 21377,
+          "two_decimals": "44.48",
+          "six_decimals": "44.482388"
+        }
+      }
+    },
+    {
+      "submission": "femoco-reiher-108q-delta8e-4-df-18-bit",
+      "reference": "baseline-be-femoco-reiher-108q-delta8e-4-df-reflected",
+      "readme_reference": true,
+      "reduction_percent": {
+        "alpha_x_t": {
+          "numerator": 8599377168605000,
+          "denominator": 95854609888329,
+          "two_decimals": "89.71",
+          "six_decimals": "89.712714"
+        },
+        "t_depth": {
+          "numerator": 32172,
+          "denominator": 523,
+          "two_decimals": "61.51",
+          "six_decimals": "61.514340"
+        },
+        "logical_qubits": {
+          "numerator": -491400,
+          "denominator": 15083,
+          "two_decimals": "-32.58",
+          "six_decimals": "-32.579726"
+        },
+        "t_per_use": {
+          "numerator": 5892800,
+          "denominator": 129889,
+          "two_decimals": "45.37",
+          "six_decimals": "45.367968"
+        }
+      }
+    },
+    {
+      "submission": "ring100-transported-fields",
+      "reference": "baseline-heisenberg-ring-100q-suzuki4-11216-steps-certified",
+      "readme_reference": true,
+      "reduction_percent": {
+        "t_count": {
+          "numerator": 18674233375,
+          "denominator": 208334396,
+          "two_decimals": "89.64",
+          "six_decimals": "89.635863"
+        },
+        "t_depth": {
+          "numerator": 147837075,
+          "denominator": 1709038,
+          "two_decimals": "86.50",
+          "six_decimals": "86.503094"
+        },
+        "ancillas": null
+      }
+    },
+    {
+      "submission": "ring100-transported-fields",
+      "reference": "baseline-heisenberg-ring-100q-suzuki4-certified",
+      "readme_reference": false,
+      "reduction_percent": {
+        "t_count": {
+          "numerator": 19495216575,
+          "denominator": 216544228,
+          "two_decimals": "90.03",
+          "six_decimals": "90.028798"
+        },
+        "t_depth": {
+          "numerator": 616150400,
+          "denominator": 7084173,
+          "two_decimals": "86.98",
+          "six_decimals": "86.975629"
+        },
+        "ancillas": null
+      }
+    },
+    {
+      "submission": "ring100-balanced-transport",
+      "reference": "baseline-heisenberg-ring-100q-suzuki4-11216-steps-certified",
+      "readme_reference": true,
+      "reduction_percent": {
+        "t_count": {
+          "numerator": 35528207375,
+          "denominator": 416668792,
+          "two_decimals": "85.27",
+          "six_decimals": "85.267263"
+        },
+        "t_depth": {
+          "numerator": 5084925,
+          "denominator": 64492,
+          "two_decimals": "78.85",
+          "six_decimals": "78.845826"
+        },
+        "ancillas": null
+      }
+    },
+    {
+      "submission": "ring100-balanced-transport",
+      "reference": "baseline-heisenberg-ring-100q-suzuki4-certified",
+      "readme_reference": false,
+      "reduction_percent": {
+        "t_count": {
+          "numerator": 37170173775,
+          "denominator": 433088456,
+          "two_decimals": "85.83",
+          "six_decimals": "85.825824"
+        },
+        "t_depth": {
+          "numerator": 563804150,
+          "denominator": 7084173,
+          "two_decimals": "79.59",
+          "six_decimals": "79.586446"
+        },
+        "ancillas": null
+      }
+    },
+    {
+      "submission": "hubbard-honeycomb-100q-paired-hopping",
+      "reference": "baseline-hubbard-honeycomb-100q-bm4-certified",
+      "readme_reference": true,
+      "reduction_percent": {
+        "t_count": {
+          "numerator": 77232775,
+          "denominator": 1094373,
+          "two_decimals": "70.57",
+          "six_decimals": "70.572625"
+        },
+        "t_depth": {
+          "numerator": 11194675,
+          "denominator": 144014,
+          "two_decimals": "77.73",
+          "six_decimals": "77.733241"
+        },
+        "ancillas": null
+      }
+    },
+    {
+      "submission": "hubbard-honeycomb-100q-paired-hopping",
+      "reference": "baseline-hubbard-honeycomb-100q-suzuki4-certified",
+      "readme_reference": false,
+      "reduction_percent": {
+        "t_count": {
+          "numerator": 111252075,
+          "denominator": 1434566,
+          "two_decimals": "77.55",
+          "six_decimals": "77.551033"
+        },
+        "t_depth": {
+          "numerator": 14617,
+          "denominator": 176,
+          "two_decimals": "83.05",
+          "six_decimals": "83.051136"
+        },
+        "ancillas": null
+      }
+    },
+    {
+      "submission": "hubbard-10x5-100q-tuned-layers",
+      "reference": "baseline-hubbard-10x5-100q-suzuki4-certified",
+      "readme_reference": true,
+      "reduction_percent": {
+        "t_count": {
+          "numerator": 68449740,
+          "denominator": 920981,
+          "two_decimals": "74.32",
+          "six_decimals": "74.322641"
+        },
+        "t_depth": {
+          "numerator": 9737120,
+          "denominator": 113579,
+          "two_decimals": "85.73",
+          "six_decimals": "85.729932"
+        },
+        "ancillas": null
+      }
+    },
+    {
+      "submission": "heisenberg-10x10-100q-compressed-matchings",
+      "reference": "baseline-heisenberg-10x10-100q-o4-certified",
+      "readme_reference": true,
+      "reduction_percent": {
+        "t_count": {
+          "numerator": 172824425,
+          "denominator": 2292012,
+          "two_decimals": "75.40",
+          "six_decimals": "75.402932"
+        },
+        "t_depth": {
+          "numerator": 50779,
+          "denominator": 640,
+          "two_decimals": "79.34",
+          "six_decimals": "79.342188"
+        },
+        "ancillas": null
+      }
+    },
+    {
+      "submission": "heisenberg-10x10-100q-compressed-matchings",
+      "reference": "baseline-heisenberg-10x10-100q-suzuki4-certified",
+      "readme_reference": false,
+      "reduction_percent": {
+        "t_count": {
+          "numerator": 935264800,
+          "denominator": 11607719,
+          "two_decimals": "80.57",
+          "six_decimals": "80.572660"
+        },
+        "t_depth": {
+          "numerator": 2040070,
+          "denominator": 24367,
+          "two_decimals": "83.72",
+          "six_decimals": "83.722658"
+        },
+        "ancillas": null
+      }
+    },
+    {
+      "submission": "schwinger-truncated-100q-t14-folded-charges",
+      "reference": "baseline-schwinger-truncated-100q-t14-bm4-certified",
+      "readme_reference": true,
+      "reduction_percent": {
+        "t_count": {
+          "numerator": 593310425,
+          "denominator": 11827492,
+          "two_decimals": "50.16",
+          "six_decimals": "50.163672"
+        },
+        "t_depth": {
+          "numerator": 24775875,
+          "denominator": 451112,
+          "two_decimals": "54.92",
+          "six_decimals": "54.921782"
+        },
+        "ancillas": null
+      }
+    },
+    {
+      "submission": "schwinger-truncated-100q-t14-folded-charges",
+      "reference": "baseline-schwinger-truncated-100q-t14-o4-certified",
+      "readme_reference": false,
+      "reduction_percent": {
+        "t_count": {
+          "numerator": 855019625,
+          "denominator": 14444584,
+          "two_decimals": "59.19",
+          "six_decimals": "59.193094"
+        },
+        "t_depth": {
+          "numerator": 34563975,
+          "denominator": 548993,
+          "two_decimals": "62.96",
+          "six_decimals": "62.958863"
+        },
+        "ancillas": null
+      }
+    },
+    {
+      "submission": "schwinger-truncated-100q-t14-folded-charges",
+      "reference": "baseline-schwinger-truncated-100q-t14-suzuki4-certified",
+      "readme_reference": false,
+      "reduction_percent": {
+        "t_count": {
+          "numerator": 1348253025,
+          "denominator": 19376918,
+          "two_decimals": "69.58",
+          "six_decimals": "69.580365"
+        },
+        "t_depth": {
+          "numerator": 54114875,
+          "denominator": 744502,
+          "two_decimals": "72.69",
+          "six_decimals": "72.686004"
+        },
+        "ancillas": null
+      }
+    },
+    {
+      "submission": "ising-mixed-chain-100q-joint-counts",
+      "reference": "baseline-ising-mixed-chain-100q-bm4-certified",
+      "readme_reference": true,
+      "reduction_percent": {
+        "t_count": {
+          "numerator": 102459815,
+          "denominator": 1374542,
+          "two_decimals": "74.54",
+          "six_decimals": "74.541058"
+        },
+        "t_depth": {
+          "numerator": 17772640,
+          "denominator": 180583,
+          "two_decimals": "98.42",
+          "six_decimals": "98.418124"
+        },
+        "ancillas": null
+      }
+    },
+    {
+      "submission": "ising-mixed-chain-100q-joint-counts",
+      "reference": "baseline-ising-mixed-chain-100q-suzuki4-certified",
+      "readme_reference": false,
+      "reduction_percent": {
+        "t_count": {
+          "numerator": 906577360,
+          "denominator": 10465549,
+          "two_decimals": "86.62",
+          "six_decimals": "86.624921"
+        },
+        "t_depth": {
+          "numerator": 1312533500,
+          "denominator": 13239599,
+          "two_decimals": "99.14",
+          "six_decimals": "99.136953"
+        },
+        "ancillas": null
+      }
+    }
+  ]
+}

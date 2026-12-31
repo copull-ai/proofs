@@ -1,0 +1,99 @@
+{
+  "schema": "byte-for-byte-slice-replay/1",
+  "lane": 5,
+  "name": "Results.periodRings",
+  "numbering": "in and il begin at 1 for explicit names and levels. ie begins at 0. Canonical field order.",
+  "procedure": "Two independent processes consumed the same complete decoded stream. A third process checked each byte, counted LF and hashed the common output. No uncompressed archive required. Observed timings include pipe stalls and concurrent activity.",
+  "results": {
+    "challenge": {
+      "both_ledgers": {
+        "mode": "slice",
+        "source_sha256": "8877c7ea795aab5af1b892d4075718b2ac6d5c36be3914a2c45814faa4363803",
+        "plan_body_sha256": "fa60320e2afff2239928ab31838c38b4bef22808679a7556994551bfee41b9ed",
+        "lanes": "0000000000000020",
+        "source_lines": 19844093,
+        "raw_edges": 42096972,
+        "lines": 4991317,
+        "bytes": 267919173,
+        "sha256": "4cec0251053cbdcebb2155462375a130318159d4df12fa61e02cc5d14f93f989",
+        "names": 260669,
+        "levels": 1913,
+        "exprs": 4686318,
+        "decls": 42416,
+        "theorems": 31893,
+        "axioms": 4,
+        "stubs": 0,
+        "keep": 0,
+        "cut": 0,
+        "canonical": true,
+        "edges": 10617464,
+        "implicit": 19362,
+        "owner_refs": 156555,
+        "events": 30461557,
+        "state": "004781ef004c2954"
+      },
+      "comparison": {
+        "comparison": "bytewise",
+        "identical": true,
+        "bytes": 267919173,
+        "lines": 4991317,
+        "sha256": "4cec0251053cbdcebb2155462375a130318159d4df12fa61e02cc5d14f93f989",
+        "max_queued": 323288
+      },
+      "c99": {
+        "elapsed": "0:54.90",
+        "peak_rss_KiB": 6912
+      },
+      "rust": {
+        "elapsed": "0:54.90",
+        "peak_rss_KiB": 9216
+      },
+      "checker_invoked_by_this_test": false
+    },
+    "solution": {
+      "both_ledgers": {
+        "mode": "slice",
+        "source_sha256": "c3072ccce91fe4e6e9cd4019a5508ec39d721cca6058f24f0f20f2fb586dc5c7",
+        "plan_body_sha256": "4caaa462a214e2c10034a4f99eabe47a1066689de6e9a8e6cd4e4ad51b6495a8",
+        "lanes": "0000000000000020",
+        "source_lines": 1714615667,
+        "raw_edges": 3547353573,
+        "lines": 13466098,
+        "bytes": 716978877,
+        "sha256": "bb6324bab75d62cf208cc815166661ac87d89c3d20ad257f4576382091cd8620",
+        "names": 438628,
+        "levels": 4214,
+        "exprs": 12956049,
+        "decls": 67206,
+        "theorems": 52622,
+        "axioms": 3,
+        "stubs": 0,
+        "keep": 0,
+        "cut": 0,
+        "canonical": true,
+        "edges": 28214617,
+        "implicit": 36058,
+        "owner_refs": 264477,
+        "events": 1742830284,
+        "state": "00c5b19200cd79f1"
+      },
+      "comparison": {
+        "comparison": "bytewise",
+        "identical": true,
+        "bytes": 716978877,
+        "lines": 13466098,
+        "sha256": "bb6324bab75d62cf208cc815166661ac87d89c3d20ad257f4576382091cd8620",
+        "max_queued": 309444
+      },
+      "c99": {
+        "elapsed": "47:43.53",
+        "peak_rss_KiB": 162688
+      },
+      "rust": {
+        "elapsed": "47:43.53",
+        "peak_rss_KiB": 341120
+      },
+      "checker_invoked_by_this_test": false
+    }
+  }
+}

@@ -24,15 +24,15 @@ POSIX 環境で ISO C99 コンパイラを用意し（Python 不要）、展開�
 
 各入力と出力は符号なし整数。数値はビット幅。括弧内は引数の順序。
 
-entropyWord → trism_shock_entropy(r u8, P u8, s u8, Q u8) → u8
+entropyWord → copull_shock_entropy(r u8, P u8, s u8, Q u8) → u8
 
-heatWord → trism_shock_weight(P u8, u u8) → u32
+heatWord → copull_shock_weight(P u8, u u8) → u32
 
-massWord → trism_shock_mass(rho u8, u u8) → u16
+massWord → copull_shock_mass(rho u8, u u8) → u16
 
-powerWord → trism_shock_energy(rho u8, u u8, P u8) → u32
+powerWord → copull_shock_energy(rho u8, u u8, P u8) → u32
 
-thrustWord → trism_shock_momentum(rho u8, u u8, P u8) → u32
+thrustWord → copull_shock_momentum(rho u8, u u8, P u8) → u32
 
 ## 数値の根拠
 

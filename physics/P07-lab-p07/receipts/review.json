@@ -1,11 +1,11 @@
 {
   "abi": {
-    "l_SplitFlow_leftEnergy": "trism_flux_west_energy",
-    "l_SplitFlow_leftMass": "trism_flux_west_mass",
-    "l_SplitFlow_leftMomentum": "trism_flux_west_momentum",
-    "l_SplitFlow_rightEnergy": "trism_flux_east_energy",
-    "l_SplitFlow_rightMass": "trism_flux_east_mass",
-    "l_SplitFlow_rightMomentum": "trism_flux_east_momentum"
+    "l_SplitFlow_leftEnergy": "copull_flux_west_energy",
+    "l_SplitFlow_leftMass": "copull_flux_west_mass",
+    "l_SplitFlow_leftMomentum": "copull_flux_west_momentum",
+    "l_SplitFlow_rightEnergy": "copull_flux_east_energy",
+    "l_SplitFlow_rightMass": "copull_flux_east_mass",
+    "l_SplitFlow_rightMomentum": "copull_flux_east_momentum"
   },
   "author_sha256": "f3debecbd8d7a02e212597fccc6cecae8bc4bbdfea798e783a9907099c176b4c",
   "closure": 582,

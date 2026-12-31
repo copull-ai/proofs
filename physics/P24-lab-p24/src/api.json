@@ -1,6 +1,6 @@
 {
   "branchWord": {
-    "entry": "trism_circuit_branch",
+    "entry": "copull_circuit_branch",
     "examples": [
       [
         0,
@@ -176,7 +176,7 @@
     "result": 32
   },
   "pointWord": {
-    "entry": "trism_circuit_node",
+    "entry": "copull_circuit_node",
     "examples": [
       [
         0,
@@ -318,7 +318,7 @@
     "result": 16
   },
   "routeWord": {
-    "entry": "trism_circuit_route",
+    "entry": "copull_circuit_route",
     "examples": [
       [
         0,

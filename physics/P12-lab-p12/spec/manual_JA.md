@@ -24,15 +24,15 @@ POSIX 環境で ISO C99 コンパイラを用意し（Python 不要）、展開�
 
 各入力と出力は符号なし整数。数値はビット幅。括弧内は引数の順序。
 
-creditWord → trism_lattice_credit(x u8) → u8
+creditWord → copull_lattice_credit(x u8) → u8
 
-debitWord → trism_lattice_debit(x u8) → u8
+debitWord → copull_lattice_debit(x u8) → u8
 
-gateWord → trism_lattice_gate(a u8, b u8, c u8, d u8) → u8
+gateWord → copull_lattice_gate(a u8, b u8, c u8, d u8) → u8
 
-massWord → trism_lattice_mass(a u8, b u8, c u8, d u8) → u16
+massWord → copull_lattice_mass(a u8, b u8, c u8, d u8) → u16
 
-pairWord → trism_lattice_pair(x u8, y u8) → u16
+pairWord → copull_lattice_pair(x u8, y u8) → u16
 
 ## 数値の根拠
 

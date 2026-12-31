@@ -1,7 +1,7 @@
 /* SPDX-License-Identifier: MIT */
 /* Copyright (c) 2026 Natsuki Yamaguchi | https://copull.ai */
 /* Repository & Zero-Axiom Lean 4.36.0 Proofs: https://github.com/copull-ai/proofs */
-/* Edition dispatch entry; shared replay runner lives in ../../scripts/copull_test_harness.h */
+/* Edition dispatch entry; shared replay runner lives in ../../../scripts/copull_test_harness.h */
 
 #ifndef _XOPEN_SOURCE
 #define _XOPEN_SOURCE 700
@@ -16,21 +16,21 @@
 #include "api/kernel.h"
 
 static uint64_t call_kernel(const char *entry, const uint64_t *a, size_t nargs) {
-    if (strcmp(entry, "trism_line_match") == 0 && nargs == 2u) {
-        return (uint64_t)trism_line_match((uint8_t)a[0], (uint8_t)a[1]);
+    if (strcmp(entry, "copull_line_match") == 0 && nargs == 2u) {
+        return (uint64_t)copull_line_match((uint8_t)a[0], (uint8_t)a[1]);
     }
-    if (strcmp(entry, "trism_line_junction") == 0 && nargs == 4u) {
-        return (uint64_t)trism_line_junction((uint8_t)a[0], (uint8_t)a[1], (uint8_t)a[2], (uint8_t)a[3]);
+    if (strcmp(entry, "copull_line_junction") == 0 && nargs == 4u) {
+        return (uint64_t)copull_line_junction((uint8_t)a[0], (uint8_t)a[1], (uint8_t)a[2], (uint8_t)a[3]);
     }
-    if (strcmp(entry, "trism_line_passive") == 0 && nargs == 2u) {
-        return (uint64_t)trism_line_passive((uint8_t)a[0], (uint8_t)a[1]);
+    if (strcmp(entry, "copull_line_passive") == 0 && nargs == 2u) {
+        return (uint64_t)copull_line_passive((uint8_t)a[0], (uint8_t)a[1]);
     }
-    if (strcmp(entry, "trism_line_span") == 0 && nargs == 3u) {
-        return (uint64_t)trism_line_span((uint8_t)a[0], (uint8_t)a[1], (uint8_t)a[2]);
+    if (strcmp(entry, "copull_line_span") == 0 && nargs == 3u) {
+        return (uint64_t)copull_line_span((uint8_t)a[0], (uint8_t)a[1], (uint8_t)a[2]);
     }
     fprintf(stderr, "unknown kernel entry: %s\n", entry);
     exit(2);
     return 0u;
 }
 
-#include "copull_test_harness.h"
+#include "../../../scripts/copull_test_harness.h"

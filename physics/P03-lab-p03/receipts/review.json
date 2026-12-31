@@ -1,8 +1,8 @@
 {
   "abi": {
-    "l_CycleHodge_pickWord": "trism_hodge_pick",
-    "l_CycleHodge_pressureWord": "trism_hodge_pressure",
-    "l_CycleHodge_projectWord": "trism_hodge_project"
+    "l_CycleHodge_pickWord": "copull_hodge_pick",
+    "l_CycleHodge_pressureWord": "copull_hodge_pressure",
+    "l_CycleHodge_projectWord": "copull_hodge_project"
   },
   "author_sha256": "08e3ef43e386d941614213ce35e02e89af63024a4938c1141faa4d847e50fe10",
   "closure": 496,

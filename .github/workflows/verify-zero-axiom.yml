@@ -68,6 +68,8 @@ jobs:
           done
           ./scripts/check_manifest.sh
           ./scripts/check_release_history.sh
+      - name: Check release metadata with independent negative controls
+        run: ./scripts/test_release.sh
       - name: Replay the C99 verification across all 63 editions and run every pure-math ISO C99 certifier
         if: env.FULL_REPLAY == '1'
         run: |
@@ -104,6 +106,22 @@ jobs:
           sh certificates/epfl/verify.sh --ubsan
           sh certificates/epfl-mig/replay.sh short
           SANITIZE=1 sh certificates/epfl-mig/replay.sh short
+      - name: Inspect C99 and Rust scalar objects
+        if: env.FULL_REPLAY == '1' || env.NEED_LEAN == '1'
+        run: ./scripts/check_scalar_objects.sh
+      - name: Replay the new integer certificates and compare both stream implementations
+        if: env.FULL_REPLAY == '1'
+        run: |
+          set -euo pipefail
+          ./scripts/test_quantum.sh
+          ./scripts/test_gaussian.sh
+          ./scripts/test_bridge.sh
+          SANITIZE=1 ./scripts/test_bridge.sh --quick
+          if command -v zstd >/dev/null && pkg-config --exists libzstd; then
+            ./scripts/test_cone.sh --zstd
+          else
+            ./scripts/test_cone.sh
+          fi
       - name: Run the affected C99 checks with and without UBSan
         if: env.FULL_REPLAY == '0'
         run: bash .github/ci/native.sh
@@ -115,8 +133,11 @@ jobs:
           curl --proto '=https' --proto-redir '=https' -fsSL --retry 3 https://github.com/leanprover/elan/releases/download/v4.5.0/elan-x86_64-unknown-linux-gnu.tar.gz -o elan.tgz
           echo '797beeb1244d07a6887942f85b32b5c03339c5a69adbb24ffa6ca747eb6bd5e4  elan.tgz' | sha256sum --check
           tar xzf elan.tgz elan-init
-          ./elan-init -y --no-modify-path --default-toolchain leanprover/lean4:v4.36.0
-          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          export ELAN_HOME="$RUNNER_TEMP/elan-home"
+          ./elan-init -y --no-modify-path --default-toolchain none
+          "$ELAN_HOME/bin/elan" toolchain install leanprover/lean4:v4.36.0
+          printf 'ELAN_HOME=%s\n' "$ELAN_HOME" >> "$GITHUB_ENV"
+          echo "$ELAN_HOME/bin" >> "$GITHUB_PATH"
       - name: Replay certificates, pure mathematics and archived editions
         if: env.FULL_REPLAY == '1'
         run: |
@@ -172,21 +193,12 @@ jobs:
           lean --root="$folder/proof" -o "$RUNNER_TEMP/$unit.olean" -c "$RUNNER_TEMP/$unit.c" "$folder/proof/$unit.lean"
           "$RUNNER_TEMP/slice_verbatim" "$folder/bsd_euler_selmer_cert.c" "$RUNNER_TEMP/$unit.c" |
             grep -Fx "ok  $folder/bsd_euler_selmer_cert.c  1 slice(s), 8 definitions (230 lines) verbatim, 0 forward declarations"
-      - name: Compare circuit and factor arithmetic with the Lean outputs
+      - name: Compare the twelve certificate sources with the embedded functions
         if: env.FULL_REPLAY == '1'
         run: |
           set -euo pipefail
-          # Use the same module-specific elaboration settings as incremental runs.
-          export LC_ALL=C
-          PLAN=$(mktemp -d "$RUNNER_TEMP/circuits.XXXXXXXX")
-          export PLAN
-          git ls-files -z -- 'certificates/*/c99/*_cert.c' > "$PLAN/changed"
-          test -s "$PLAN/changed"
-          bash .github/ci/select.sh
-          tr '\0' '\n' < "$PLAN/changed" | sort > "$PLAN/expected"
-          cut -d' ' -f1 "$PLAN/pairs" | sort > "$PLAN/selected"
-          diff -u "$PLAN/expected" "$PLAN/selected"
-          bash .github/ci/slices.sh
+          ./scripts/check_quantum_slices.sh
+          ./scripts/check_companion_slices.sh
       - name: Verify the changed Lean modules
         if: env.FULL_REPLAY == '0' && env.NEED_LEAN == '1'
         run: bash .github/ci/lean.sh

@@ -24,11 +24,11 @@ u=2、v=1 なら上の準位から 16/25 が移り、9/25 が残ります。
 
 各入力と出力は符号なし整数。数値はビット幅。括弧内は引数の順序。
 
-armWord → trism_relax_arm(u u8, x u8) → u32
+armWord → copull_relax_arm(u u8, x u8) → u32
 
-decayWord → trism_relax_decay(u u8, v u8, x u8) → u32
+decayWord → copull_relax_decay(u u8, v u8, x u8) → u32
 
-scaleWord → trism_relax_scale(u u8, v u8, x u8) → u32
+scaleWord → copull_relax_scale(u u8, v u8, x u8) → u32
 
 ## 数値の根拠
 

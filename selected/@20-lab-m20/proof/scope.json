@@ -11,13 +11,13 @@
   "level": "archival",
   "limits": "Arbitrary scales and real limits are outside the exercise. The Lean result concerns each original module. The separate C99 experiment has finite comparisons only.",
   "original_count": 1,
-  "originals": "d02154bd86e18c19af39a6ef3c40cefb987990ccbd1195266e1a89a7ad6d1b24",
+  "originals": "20b4dc887487ea4151c21ef22c0f0b1a82cff248ea746b0ea100f39528415296",
   "subjects": {
     "proof/Argument.md": "ee9b5d340069c61cd314ed2487c1c1c138f48090b445250f902579e058c011df",
     "proof/R65.lean": "934a29f65165be9929dca8baa73fb6f030cf157ca355f9b8f8f9f1ff908b35aa",
-    "receipts/originals.json": "d02154bd86e18c19af39a6ef3c40cefb987990ccbd1195266e1a89a7ad6d1b24",
+    "receipts/originals.json": "20b4dc887487ea4151c21ef22c0f0b1a82cff248ea746b0ea100f39528415296",
     "src/kernels.c": "86a76f32ae59bb33d268ae3f8d616aad8e41997a6acd0b3fa8598f68769c35f0",
-    "src/oracle.c": "7275afecf3323ce36ab2f26c1ce06f73eca792ac6f51677a8a286433ffeecac7"
+    "src/oracle.c": "87101df548d2ac200dd6147bf7185a5174ed73d8c8ebad5337e1937edfd47303"
   },
   "version": "1"
 }

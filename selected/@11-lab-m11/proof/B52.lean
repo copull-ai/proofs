@@ -1679,7 +1679,7 @@ def tag : Pin → UInt64
   | p5 => 5
   | p6 => 6
 
-def label (x : UInt64) : Pin := decode x.toNat
+def label (packed : UInt64) : Pin := decode packed.toNat
 
 theorem read_tag (i : Pin) : (tag i).toNat=idx i := by cases i <;> rfl
 

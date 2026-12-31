@@ -1,0 +1,409 @@
+{
+  "schema": "independent-checks/1",
+  "checker": {
+    "name": "con-ron",
+    "distribution": "leanprover/lean4:v4.37.1",
+    "revision": "45af676e734c2abdf6d3178f86bdf945b701b963"
+  },
+  "scope": "Each entry concerns only the identified input. Use the distinct positions and direct obligations of the union. Module boundary tests are recorded separately. No inference to either whole-export verdict.",
+  "justification_audit": "Exact set equality between names in comparison output and direct holes in the selected challenge, with no duplicates. Indices start at 1 in the pinned comparator. Hash is over sorted UTF-8 names with LF.",
+  "inputs": {
+    "challenge": {
+      "raw_sha256": "8877c7ea795aab5af1b892d4075718b2ac6d5c36be3914a2c45814faa4363803",
+      "plan_body_sha256": "fa60320e2afff2239928ab31838c38b4bef22808679a7556994551bfee41b9ed",
+      "comparator_sha256": "ed38cb3f4b485b1110c11b77529d609d00f75b31283bc1e75ced2452e8e7b18e"
+    },
+    "solution": {
+      "raw_sha256": "c3072ccce91fe4e6e9cd4019a5508ec39d721cca6058f24f0f20f2fb586dc5c7",
+      "plan_body_sha256": "4caaa462a214e2c10034a4f99eabe47a1066689de6e9a8e6cd4e4ad51b6495a8",
+      "comparator_sha256": "ed38cb3f4b485b1110c11b77529d609d00f75b31283bc1e75ced2452e8e7b18e"
+    }
+  },
+  "dense_groups": [
+    {
+      "lane_mask": "0000000040000000",
+      "selected_comparator_positions": {
+        "challenge": 0,
+        "solution": 0
+      },
+      "justified": 0,
+      "justified_indices": [],
+      "justified_names_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "group": 4,
+      "lane": 30,
+      "checker_binary_sha256": "ef7244959fe53aa85dfab5ce08ae0d53c3830f24258871620c8c10957287d5de",
+      "solution": {
+        "names": 2649,
+        "levels": 25,
+        "exprs": 13373,
+        "decls": 406,
+        "bytes": 894753,
+        "lines": 16454,
+        "sha256": "c0a81cf7cfc35d4e8e01948a56d5191bcbcd6e1dae2f2def2f7a0a526fbda329",
+        "stubs": 0,
+        "canonical": true,
+        "frames_selected": 4,
+        "full_input_rehashed": false
+      },
+      "challenge": {
+        "names": 2666,
+        "levels": 25,
+        "exprs": 13445,
+        "decls": 412,
+        "bytes": 900916,
+        "lines": 16549,
+        "sha256": "17ba2b009ca392e29e471c0ceead518f1ffbdc6a3c84b316709dcb75a30a1a7a",
+        "stubs": 0,
+        "canonical": true
+      },
+      "independent_challenge_replay_C_and_Rust": true,
+      "standalone": {
+        "verified_mode": true,
+        "jobs": 1,
+        "exit_code": 0,
+        "stdout_sha256": "db1a9af9125a472ed2420b11700a1b309e4e3d6c32aadf28407c1c7382d7f4ec",
+        "started": "2026-12-30T19:14:51Z",
+        "finished": "2026-12-30T19:14:52Z",
+        "peak_rss_kib": 57372,
+        "bytes_consumed": 894753
+      },
+      "comparison": {
+        "verified_mode": true,
+        "jobs": 1,
+        "exit_code": 0,
+        "stdout_sha256": "4d666bc8e3894a8047e57ff215f7ee839d8141b2b44fc150e8eb95669b7def10",
+        "started": "2026-12-30T19:15:57Z",
+        "finished": "2026-12-30T19:15:59Z",
+        "peak_rss_kib": 59644,
+        "bytes_consumed": 894753
+      }
+    }
+  ],
+  "dense_scope": "Independent indexed source and link pass. Lane 30 skipped unused frames after authenticating the index. The consistency checks for these reads remain distinct from hashing every source byte. Its output SHA-256 also matches the bytes consumed by each checker. The portable hosts independently reproduced the challenge hashes.",
+  "reference_pairs": [
+    {
+      "lane_mask": "0000000000000001",
+      "selected_comparator_positions": {
+        "challenge": 21,
+        "solution": 361
+      },
+      "justified": 3,
+      "justified_indices": [
+        29,
+        3830,
+        3840
+      ],
+      "justified_names_sha256": "768ce488edc337d823a2a3233e93a6fdc105d5599eedb6f4bf1119629568009f",
+      "rank": 1,
+      "name": "Results.genericTempered",
+      "challenge_declarations": 41958,
+      "solution_declarations": 196844,
+      "reference_challenge_sha256": "7192667d9446d5714487fb3907e57df3184e74b949f0810ab0477fc7f0b54e1d",
+      "reference_solution_sha256": "0c29ee0327d54c6f72cdd9719bbfe079eaac69d8b01216165fb6954fc0401f49",
+      "solution_bytes": 3720585242,
+      "exit_codes": {
+        "con_ron": 0,
+        "con_ron_compare": 0,
+        "con_leche_compare": 0,
+        "con_leche": 0
+      },
+      "reference_receipt_sha256": "1f6d10c39767039192689d28d350799f303f2681a4a4cc1e3de6f1e9871bee3a"
+    },
+    {
+      "lane_mask": "0000000000000002",
+      "selected_comparator_positions": {
+        "challenge": 29,
+        "solution": 364
+      },
+      "justified": 3,
+      "justified_indices": [
+        28,
+        3830,
+        3840
+      ],
+      "justified_names_sha256": "11e7c11e00d9cec15f3cf9f9166870a93ceae63b67da7911a69cbe7e9551ac0d",
+      "rank": 2,
+      "name": "Results.arthurForm",
+      "challenge_declarations": 37662,
+      "solution_declarations": 197008,
+      "reference_challenge_sha256": "7192667d9446d5714487fb3907e57df3184e74b949f0810ab0477fc7f0b54e1d",
+      "reference_solution_sha256": "690732fe833ec3c686752e8aed928f3a486966d786394cb8abbb7ffe80dbc4ed",
+      "solution_bytes": 3690948180,
+      "exit_codes": {
+        "con_ron": 0,
+        "con_ron_compare": 0,
+        "con_leche_compare": 0,
+        "con_leche": 0
+      },
+      "reference_receipt_sha256": "d9a2aa454ae14bfe5cac73e6c156a6668b64f58286a699bc25883bbcb9d79a3a"
+    }
+  ],
+  "reference_scope": "Separate implementation using the published comparison layout, with positive level IDs starting at 2 in these files. Cross-checked by original membership. The dense hosts here begin at 1. Reference digests must not be used as dense output pins.",
+  "union": {
+    "lane_mask": "0000000040000003",
+    "selected_comparator_positions": {
+      "challenge": 36,
+      "solution": 371
+    },
+    "justified": 4,
+    "justified_indices": [
+      28,
+      29,
+      3830,
+      3840
+    ],
+    "justified_names_sha256": "b68659a04f4cf03986be46f659e16fcfd0e2d58a4dcaaab2a6b52b1bb4eb2fed",
+    "original_id_counts": {
+      "challenge": {
+        "declarations": 42338,
+        "direct_holes": 4,
+        "expressions": 4558813,
+        "levels": 2248,
+        "names": 259064,
+        "targets": 36
+      },
+      "solution": {
+        "declarations": 200173,
+        "direct_holes": null,
+        "expressions": 68608981,
+        "levels": 10285,
+        "names": 1491101,
+        "targets": 371
+      }
+    },
+    "lanes": [
+      0,
+      1,
+      30
+    ]
+  },
+  "module_relay_pilot": {
+    "verified_decls": 11357,
+    "individual_exit": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "comparison_exit": 0,
+    "boundary_exit": 0,
+    "boundary_justifications": 1317,
+    "boundary_names_sha256": "5f75abc39af0e79b88f99a0c9f5128fb1f64d88bf21b1d29dc66b33411acb7ba",
+    "byte_identical_before_and_after_cut": {
+      "common_parts": 3,
+      "solution_parts": 12,
+      "original_challenge": 1
+    },
+    "comparison_output_sha256": "49ea16ec48a4a1959d74df9a8544431a06ca66f245a17b8bce6258fbea4ca8a4",
+    "source_records": 1000000,
+    "source_sha256": "9de81864c7f832e408a406fbf78e9d45963957f700b91be20b54eda7a122b0e4",
+    "omitted_physical_suffix_rows": 13,
+    "omitted_declarations": 0,
+    "scope": "Separate data-only module projection of a common source prefix. The boundary count is internal to that trial."
+  },
+  "eight_lane_selection": {
+    "lanes": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      29,
+      30
+    ],
+    "planning_only": true,
+    "both_hosts_match": true,
+    "records": {
+      "challenge": {
+        "declarations": 85124,
+        "direct_holes": 309,
+        "expressions": 12069312,
+        "levels": 6297,
+        "names": 534916,
+        "targets": 1335
+      },
+      "solution": {
+        "declarations": 362550,
+        "direct_holes": null,
+        "expressions": 158280380,
+        "levels": 12761,
+        "names": 2958724,
+        "targets": 1833
+      }
+    },
+    "new_direct_holes_from_29_after_six": 17,
+    "method": "Count the union in original ID space, one copy of each table entry. These totals describe the selection even when its checker runs are incomplete.",
+    "matching_id_counts_in_separate_censuses": 3
+  },
+  "additional_inputs": {
+    "lane_mask": "0000000020000000",
+    "selected_comparator_positions": {
+      "challenge": 333,
+      "solution": 354
+    },
+    "solution": {
+      "names": 528244,
+      "levels": 3848,
+      "exprs": 12741146,
+      "decls": 78828,
+      "bytes": 720881372,
+      "lines": 13352067,
+      "sha256": "542277d1b35a828f17034b1023c3caa7ac96733aabda5bd48ede5933af495831",
+      "stubs": 0,
+      "canonical": true,
+      "frames_selected": 199,
+      "full_input_rehashed": false
+    },
+    "challenge": {
+      "names": 300071,
+      "levels": 2376,
+      "exprs": 5464031,
+      "decls": 48628,
+      "bytes": 313337996,
+      "lines": 5815107,
+      "sha256": "34a66d630408ae382432c775a851814296ff2e3ad2cec9ee916107c92b046e7d",
+      "stubs": 0,
+      "canonical": true
+    },
+    "names_to_check": 133,
+    "candidate_indices": [
+      57,
+      187,
+      192,
+      193,
+      198,
+      344,
+      915,
+      1602,
+      1604,
+      1606,
+      1607,
+      1609,
+      1610,
+      1611,
+      1612,
+      1613,
+      1616,
+      1617,
+      1620,
+      1631,
+      1632,
+      1633,
+      1634,
+      1635,
+      1636,
+      1637,
+      1638,
+      1641,
+      1642,
+      1643,
+      1644,
+      1653,
+      1654,
+      1655,
+      1656,
+      1657,
+      1658,
+      1660,
+      1661,
+      1662,
+      1663,
+      1664,
+      1668,
+      1669,
+      1670,
+      1675,
+      1676,
+      1677,
+      1678,
+      1686,
+      1687,
+      1691,
+      1694,
+      1703,
+      1704,
+      1705,
+      1706,
+      1707,
+      1714,
+      1715,
+      1716,
+      1717,
+      1718,
+      1724,
+      1725,
+      1726,
+      1727,
+      1728,
+      1729,
+      1730,
+      1731,
+      1732,
+      1733,
+      1734,
+      1735,
+      1736,
+      1737,
+      1738,
+      1870,
+      1873,
+      1893,
+      1939,
+      1940,
+      1941,
+      1946,
+      1947,
+      1948,
+      1949,
+      1950,
+      1951,
+      1952,
+      1954,
+      1955,
+      1962,
+      1963,
+      1965,
+      1971,
+      1972,
+      1973,
+      1974,
+      1975,
+      1976,
+      1977,
+      1978,
+      1979,
+      1998,
+      1999,
+      2000,
+      2001,
+      2002,
+      2023,
+      2027,
+      2037,
+      2040,
+      2044,
+      2147,
+      2148,
+      2209,
+      2218,
+      2219,
+      2220,
+      2221,
+      2222,
+      2223,
+      2224,
+      2225,
+      2226,
+      2233,
+      2234,
+      2235,
+      2271,
+      2413,
+      3850
+    ],
+    "expected_names_sha256": "92e51155f897e7dd1edef58bbe8db2896696dbc3334dae8f2f147e5b13280379",
+    "note": "Two independently emitted dense pairs matched. The solution producer and link check used the same original selection. This section documents inputs. Consult dense_groups for actual results."
+  }
+}

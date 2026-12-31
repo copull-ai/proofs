@@ -24,11 +24,11 @@ A zero determinant prevents unique recovery. Carry enough digits for the accumul
 
 Arguments and results are unsigned. The number gives the width in bits. Parentheses give argument order.
 
-bondWord → trism_bar_bond(c u8, x u8) → u32
+bondWord → copull_bar_bond(c u8, x u8) → u32
 
-diagonalWord → trism_bar_diagonal(k u8, c u8, x u8) → u32
+diagonalWord → copull_bar_diagonal(k u8, c u8, x u8) → u32
 
-divisorWord → trism_bar_determinant(k u8, c u8) → u32
+divisorWord → copull_bar_determinant(k u8, c u8) → u32
 
 ## What was checked
 

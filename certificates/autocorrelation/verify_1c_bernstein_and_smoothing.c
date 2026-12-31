@@ -303,9 +303,9 @@ static const char NUM[] =
 static const char WIT_HASH[] =
     "06a50a96968b21360595af5dbe0a90c8f92a09227d8b105a08d5dfea45f4469a";
 static const char FIRST_HASH[] =
-    "132fe9b2ca9c304c9b229cb931d3a8c5d28d044e94dd04245c7ccd936b13c642";
+    "1745851331e99b66634b582efdc3ccb8e507a2df0575231b8c84f0b1136b63fe";
 static const char SECOND_HASH[] =
-    "2f8eb92da96a508e7dffc1c69bcbfb4e316d12737f4d59ba6ec94e51770e563f";
+    "82ed15ea5a8843df08ce66c5d049761f92ed947220e8daa76011fef02a404819";
 
 typedef struct {
     big knot[KNOTS], delta[DIFFS], width[PIECES], atom, cnum, cden, qnum, qden;

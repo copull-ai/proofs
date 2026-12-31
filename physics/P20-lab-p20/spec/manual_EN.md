@@ -24,11 +24,11 @@ Start strictly inside the box with half widths 54,36,36. A step must not jump ov
 
 Arguments and results are unsigned. The number gives the width in bits. Parentheses give argument order.
 
-sourceWord → trism_jacobi_source(k u16, r u8, s u8) → u32
+sourceWord → copull_jacobi_source(k u16, r u8, s u8) → u32
 
-speedWord → trism_jacobi_speed(v u16) → u32
+speedWord → copull_jacobi_speed(v u16) → u32
 
-spinWord → trism_jacobi_spin(w u8, x u8) → u32
+spinWord → copull_jacobi_spin(w u8, x u8) → u32
 
 ## What was checked
 

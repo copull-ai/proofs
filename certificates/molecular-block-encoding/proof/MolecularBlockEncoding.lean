@@ -2406,7 +2406,7 @@ private theorem perRow (p : Row 4) (u : R)
   · rw [h]
     exact price.mono (price.lower u) (price.lower u)
 
-private theorem dualBound (e : Expansion R) :
+private theorem dualEstimate (e : Expansion R) :
     dual2 (entries e) ≤ cost price e + cost price e := by
   induction e with
   | nil =>
@@ -2442,7 +2442,7 @@ private theorem lowerBound (u : R) (e : Expansion R)
     unfold dual2
     rw [agree s3 s3 rfl,agree s12 s12 rfl,agree s5 s5 rfl,agree s10 s10 rfl,
       agree s10 s5 rfl]
-  have d := dualBound price e
+  have d := dualEstimate price e
   rw [h,calibration] at d
   exact price.halve d
 
@@ -3788,7 +3788,7 @@ private theorem packedRead (a b l m c : Bool) (x y : Row 4) :
     w.toNat < 1024 := by
   have cap := (validRequest a b l m c x y).2.2.2.2.2
   have law := routeArithmetic a b l m c _ _ cap.1 cap.2
-  have e := (recordCode x y a b l m c).2.2.2.2
+  have e := (recordCode (p := x) (q := y) a b l m c).2.2.2.2
   exact ⟨e.1,e.2.2.1,law.2.2⟩
 
 theorem scalarBanks (e d a b l k u v s t : Bool) :

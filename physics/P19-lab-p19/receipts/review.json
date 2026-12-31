@@ -1,8 +1,8 @@
 {
   "abi": {
-    "l_Guide_blendWord": "trism_guide_blend",
-    "l_Guide_mixedWord": "trism_guide_mixed",
-    "l_Guide_weightWord": "trism_guide_weight"
+    "l_Guide_blendWord": "copull_guide_blend",
+    "l_Guide_mixedWord": "copull_guide_mixed",
+    "l_Guide_weightWord": "copull_guide_weight"
   },
   "author_sha256": "7ae75c5935c64af4c958c24dbeff0041679d7504068fdec311e026e8f41de667",
   "closure": 658,

@@ -1,9 +1,9 @@
 {
   "abi": {
-    "l_Engine_checkWord": "trism_engine_bound",
-    "l_Engine_heatWord": "trism_engine_input",
-    "l_Engine_pairWord": "trism_engine_product",
-    "l_Engine_scaleWord": "trism_engine_weight"
+    "l_Engine_checkWord": "copull_engine_bound",
+    "l_Engine_heatWord": "copull_engine_input",
+    "l_Engine_pairWord": "copull_engine_product",
+    "l_Engine_scaleWord": "copull_engine_weight"
   },
   "author_sha256": "d028b01d6ecf0222146368de24843645096dea238c251fed87f799126ad16836",
   "closure": 538,

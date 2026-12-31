@@ -1,8 +1,9 @@
 /* SPDX-License-Identifier: MIT */
-/* Copyright (c) 2026 Natsuki Yamaguchi */
+/* Copyright (c) 2026 Natsuki Yamaguchi | https://copull.ai | https://github.com/copull-ai/proofs */
 /* Host-only test driver for the MatIEC translation, with EN and ENO enabled. */
 #include <inttypes.h>
 #include <stdio.h>
+#ifdef COPULL_USE_MATIEC
 #include "iec_std_lib.h"
 #include "accessor.h"
 #include "POUS.h"
@@ -36,3 +37,19 @@ int main(void) {
     }
     return ferror(stdin) || ferror(stdout);
 }
+
+#else
+/* Portable reference for the same input sequence. */
+#include "../c99/wordguard.h"
+int main(void) {
+    uint32_t a, b, x, y;
+    for (;;) {
+        const int got = scanf("%8" SCNx32 "%8" SCNx32 "%8" SCNx32 "%8" SCNx32, &a, &b, &x, &y);
+        if (got == EOF) break;
+        if (got != 4) return 2;
+        if (printf("%08" PRIx32 " %08" PRIx32 " %08" PRIx32 "\n",
+                   wg_equal_mask(a,b), wg_choose(a,b,x,y), wg_erase_word(x)) < 0) return 3;
+    }
+    return ferror(stdin) || fflush(stdout) == EOF;
+}
+#endif

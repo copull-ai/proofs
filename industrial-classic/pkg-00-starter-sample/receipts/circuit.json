@@ -14,7 +14,7 @@
   },
   "inputs": 4,
   "outputs": 1,
-  "schema": "trism-ramp-combinational/1",
+  "schema": "copull-ramp-combinational/1",
   "status": "UNSAT",
   "variables": 1220,
   "width": 32

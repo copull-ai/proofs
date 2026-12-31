@@ -13,7 +13,10 @@ while read -r cert src digest; do
     flags=()
     # These slices include identifiers assigned during synchronous elaboration.
     if [[ $unit == ReciprocalFourierBound || $unit == LatticeCohomology || $unit == QuantumKernels ||
-          $unit == MolecularBlockEncoding || $unit == ReflectedFactorBounds ]]; then
+          $unit == MolecularBlockEncoding || $unit == ReflectedFactorBounds ||
+          $unit == SpinExchange || $unit == HeavyweightQuantumBounds || $unit == KagomeNmrBounds ||
+          $unit == GaussianKernelPositivityCore || $unit == LanglandsRamanujanShtukaBridge ||
+          $unit == ExportConeSlicerCore ]]; then
         flags=(-j1 -DElab.async=false)
     fi
     lean "${flags[@]}" --root="${src%/*}" -o "$out/$unit.olean" -c "$out/$unit.c" "$src"

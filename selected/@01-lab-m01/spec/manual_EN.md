@@ -34,10 +34,10 @@ R70_spend → lesson_r70_spend(x u64, y u64) → u64
 
 The counts below come from the archived comparison of generated C, the C99 exercise and an integer reference. Each function counts distinct inputs. Local replay compares the exercise with a C99 integer reference on a separate finite sample. The two Lean 4.36.0 image records in receipts/originals.json refer to the archived sources before editorial changes. The proofs concern the Lean sources. Sample tests do not establish C99 equivalence for all inputs.
 
-R70_changes   ·   4637   ·   Erdos231.Cube.changes
+R70_changes   ·   4637   ·   Erdos_231.Cube.changes
 
-R70_gap   ·   4637   ·   Erdos231.Cube.gap
+R70_gap   ·   4637   ·   Erdos_231.Cube.gap
 
-R70_ready   ·   69648   ·   Erdos231.Cube.ready
+R70_ready   ·   69648   ·   Erdos_231.Cube.ready
 
-R70_spend   ·   4637   ·   Erdos231.Cube.spend
+R70_spend   ·   4637   ·   Erdos_231.Cube.spend

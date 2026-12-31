@@ -1,8 +1,8 @@
 {
   "abi": {
-    "l_Dimer_radiusWord": "trism_dimer_radius",
-    "l_Dimer_squareWord": "trism_dimer_square",
-    "l_Dimer_transferWord": "trism_dimer_transfer"
+    "l_Dimer_radiusWord": "copull_dimer_radius",
+    "l_Dimer_squareWord": "copull_dimer_square",
+    "l_Dimer_transferWord": "copull_dimer_transfer"
   },
   "author_sha256": "ed1c95ae5c9c74521dc74b1b72965c38a79c6998ac1a8cd0d706c75f9dd13b4d",
   "closure": 658,

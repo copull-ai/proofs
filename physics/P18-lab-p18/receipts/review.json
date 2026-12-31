@@ -1,8 +1,8 @@
 {
   "abi": {
-    "l_Top_axisWord": "trism_top_axis",
-    "l_Top_couplingWord": "trism_top_coupling",
-    "l_Top_diagonalWord": "trism_top_diagonal"
+    "l_Top_axisWord": "copull_top_axis",
+    "l_Top_couplingWord": "copull_top_coupling",
+    "l_Top_diagonalWord": "copull_top_diagonal"
   },
   "author_sha256": "7173f1c77730647f1409405ebf17dc10d4c2849191ba3e13437ac8a53971eabd",
   "closure": 658,

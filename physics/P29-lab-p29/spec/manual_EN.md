@@ -24,11 +24,11 @@ The spectrum alone cannot distinguish orientations. Singular pivots and general 
 
 Arguments and results are unsigned. The number gives the width in bits. Parentheses give argument order.
 
-bondWord → trism_toda_bond(x u8, y u8) → u32
+bondWord → copull_toda_bond(x u8, y u8) → u32
 
-edgeWord → trism_toda_edge(x u8, u u8, y u8) → u32
+edgeWord → copull_toda_edge(x u8, u u8, y u8) → u32
 
-pivotWord → trism_toda_pivot(x u8, u u8, y u8, v u8) → u32
+pivotWord → copull_toda_pivot(x u8, u u8, y u8, v u8) → u32
 
 ## What was checked
 

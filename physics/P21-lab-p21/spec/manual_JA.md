@@ -24,9 +24,9 @@ d=2、h=1 なら磁束発散の分子は4倍で、もとが0なら次も0です�
 
 各入力と出力は符号なし整数。数値はビット幅。括弧内は引数の順序。
 
-ampWord → trism_yee_drive(d u8, h u8, e u8, j u8) → u32
+ampWord → copull_yee_drive(d u8, h u8, e u8, j u8) → u32
 
-curlWord → trism_yee_curl(h u8, a u8, b u8) → u32
+curlWord → copull_yee_curl(h u8, a u8, b u8) → u32
 
 ## 数値の根拠
 

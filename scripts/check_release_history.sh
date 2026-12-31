@@ -9,7 +9,7 @@ cd "$(dirname "$0")/.."
 fail() { printf 'Release history: %s\n' "$*" >&2; exit 1; }
 [[ $(git rev-parse --is-shallow-repository) == false ]] || fail 'full history required'
 mapfile -t rows < <(awk '/^## / {inside=($0=="## Release History")} inside && /^\| v/ {print}' README.md)
-(( ${#rows[@]} >= 12 )) || fail 'missing releases'
+(( ${#rows[@]} >= 14 )) || fail 'missing releases'
 
 date_link='^\[([0-9]{4}-[0-9]{2}-[0-9]{2})\]\(https://github\.com/copull-ai/proofs/commit/([0-9a-f]{40})\)$'
 source_link='^\[([A-Za-z0-9_.-]+)\]\(([A-Za-z0-9_./-]+\.(lean|c))\)'

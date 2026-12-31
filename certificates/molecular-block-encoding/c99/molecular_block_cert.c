@@ -741,509 +741,40 @@ static int certify(Circuit *p, Oracle *q) {
            address_test(p+BLOCK_M,q) && walsh(q) &&
            complete(p[LOOKUP_M].measurements) && complete(p[BLOCK_M].measurements);
 }
-static const char *const replay_source[] = {
-    "// SPDX-License-Identifier: MIT\n",
-    "// Copyright (c) 2026 Natsuki Yamaguchi <https://copull.ai>\n",
-    "// https://github.com/copull-ai/proofs\n",
-    "#include \"kernels.hpp\"\n",
-    "#include <cudaq/algorithms/get_state.h>\n",
-    "#include <cudaq/algorithms/run.h>\n",
-    "#include <cudaq/algorithms/unitary.h>\n",
-    "#include <complex>\n",
-    "#include <iomanip>\n",
-    "#include <iostream>\n",
-    "#include <limits>\n",
-    "#include <stdexcept>\n",
-    "#include <vector>\n",
-    "\n",
-    "using amplitude = std::complex<double>;\n",
-    "\n",
-    "static void emit(amplitude a) {\n",
-    "    std::cout << a.real() << ' ' << a.imag() << '\\n';\n",
-    "}\n",
-    "\n",
-    "// The trace API uses q[0] as the most significant bit on both axes.\n",
-    "template <class Kernel>\n",
-    "static void unitary(const char *name, Kernel kernel, std::size_t n) {\n",
-    "    auto u = cudaq::contrib::get_unitary_cmat(kernel, 0);\n",
-    "    if (u.rows() != n || u.cols() != n) throw std::runtime_error(\"trace size\");\n",
-    "    std::cout << \"trace \" << name << ' ' << n << '\\n';\n",
-    "    for (std::size_t i = 0; i < n; ++i)\n",
-    "        for (std::size_t j = 0; j < n; ++j) emit(u(i, j));\n",
-    "}\n",
-    "\n",
-    "// Raw state tensors on these two targets have q[0] as the low bit.\n",
-    "// Require double precision and declare the actual storage for each column.\n",
-    "template <class Kernel, class... Args>\n",
-    "static void states(const char *name, Kernel kernel, int wires, int count, Args... args) {\n",
-    "    const std::size_t n = std::size_t(1) << wires;\n",
-    "    std::vector<amplitude> host(n);\n",
-    "    for (int j = 0; j < count; ++j) {\n",
-    "        auto psi = cudaq::get_state(kernel, j, args...);\n",
-    "        const auto tensor = psi.get_tensor();\n",
-    "        if (psi.get_num_qubits() != std::size_t(wires) || tensor.get_num_elements() != n ||\n",
-    "            psi.get_precision() != cudaq::SimulationState::precision::fp64)\n",
-    "            throw std::runtime_error(\"state format\");\n",
-    "        const auto device = cudaq::state_helper::getSimulationState(&psi)->isDeviceData();\n",
-    "        const auto *v = static_cast<const amplitude *>(tensor.data);\n",
-    "        if (device) {\n",
-    "            psi.to_host(host.data(), n);\n",
-    "            v = host.data();\n",
-    "        }\n",
-    "        std::cout << \"state \" << name << ' ' << j << ' ' << n << ' ' << device << '\\n';\n",
-    "        for (std::size_t i = 0; i < n; ++i) emit(v[i]);\n",
-    "    }\n",
-    "}\n",
-    "\n",
-    "template <class Kernel>\n",
-    "static void shots(const char *name, Kernel kernel, int col) {\n",
-    "    const auto results = cudaq::run(128, kernel, col, 1);\n",
-    "    std::cout << \"shots \" << name << ' ' << col << ' ' << results.size() << '\\n';\n",
-    "    for (int v : results) std::cout << v << '\\n';\n",
-    "}\n",
-    "\n",
-    "int main() {\n",
-    "    std::cout << std::setprecision(std::numeric_limits<double>::max_digits10);\n",
-    "    cudaq::set_random_seed(1729);\n",
-    "    unitary(\"temporary_and\", ck_temporary_and{}, 8);\n",
-    "    unitary(\"toffoli\", ck_toffoli{}, 8);\n",
-    "    unitary(\"fredkin\", ck_fredkin{}, 8);\n",
-    "    unitary(\"lookup\", ck_lookup{}, 128);\n",
-    "    states(\"temporary_and\", ck_temporary_and{}, 3, 8);\n",
-    "    states(\"toffoli\", ck_toffoli{}, 3, 8);\n",
-    "    states(\"fredkin\", ck_fredkin{}, 3, 8);\n",
-    "    states(\"lookup\", ck_lookup{}, 7, 16);\n",
-    "    states(\"lookup_feedback\", ck_lookup_feedback{}, 7, 16, 0);\n",
-    "    states(\"molecule\", ck_molecule{}, 13, 16);\n",
-    "    states(\"molecule_feedback\", ck_molecule_feedback{}, 13, 16, 0);\n",
-    "    shots(\"lookup_feedback\", ck_lookup_feedback{}, 7);\n",
-    "    shots(\"molecule_feedback\", ck_molecule_feedback{}, 5);\n",
-    "    std::cout.flush();\n",
-    "    return std::cout ? 0 : 1;\n",
-    "}\n",
-};
-static const char *const reference_source[] = {
-    "# SPDX-License-Identifier: MIT\n",
-    "# Copyright (c) 2026 Natsuki Yamaguchi <https://copull.ai>\n",
-    "# https://github.com/copull-ai/proofs\n",
-    "\"\"\"Replay the seven programs with a strict absolute error bound.\"\"\"\n",
-    "import argparse\n",
-    "from decimal import Decimal, localcontext\n",
-    "from importlib.metadata import version\n",
-    "import json\n",
-    "import math\n",
-    "from pathlib import Path\n",
-    "\n",
-    "import cudaq\n",
-    "import numpy as np\n",
-    "\n",
-    "RAW_TOL = 1e-14\n",
-    "UNIT_TOL = 1e-15\n",
-    "SHOTS = 128\n",
-    "SMALL = (\"temporary_and\", \"toffoli\", \"fredkin\")\n",
-    "SAMPLES = {\"lookup_feedback\": 7, \"molecule_feedback\": 5}\n",
-    "SECTOR = [3, 5, 6, 9, 10, 12]\n",
-    "\n",
-    "\n",
-    "def require(cond, label):\n",
-    "    if not cond:\n",
-    "        raise ValueError(label)\n",
-    "\n",
-    "\n",
-    "def error(label, actual, expected, limit):\n",
-    "    a, b = np.asarray(actual), np.asarray(expected)\n",
-    "    require(a.shape == b.shape, f\"{label} shape {a.shape} vs {b.shape}\")\n",
-    "    e = float(np.max(np.abs(a - b)))\n",
-    "    require(math.isfinite(e) and e < limit, f\"{label} absolute error {e:.17g}\")\n",
-    "    return e\n",
-    "\n",
-    "\n",
-    "def primitive(name, record):\n",
-    "    # The unrestricted 4-T product has a nontrivial phase for a dirty target.\n",
-    "    a = np.zeros((8, 8, 4), dtype=int)\n",
-    "    for j in range(8):\n",
-    "        ab = (j & 3) == 3\n",
-    "        if name == \"fredkin\":\n",
-    "            flip = 6 if j & 1 and (j >> 1) in (1, 2) else 0\n",
-    "        else:\n",
-    "            flip = 4 * ab\n",
-    "        dirty = name == \"temporary_and\" and (j & 4) != 0\n",
-    "        a[j ^ flip, j, int(dirty) * 2] = -4 if ab and dirty else 4\n",
-    "    require(record == {\"h\": 2, \"entries\": a.reshape(-1, 4).tolist()}, name)\n",
-    "    return (a[:, :, 0] + 1j * a[:, :, 2]) / 4\n",
-    "\n",
-    "\n",
-    "def model(d):\n",
-    "    # Rebuild the unshifted electronic model (including the constant)\n",
-    "    # using occupations, independently of the signed Pauli table.\n",
-    "    h = np.zeros((16, 16), dtype=int)\n",
-    "    for j in range(16):\n",
-    "        a, b, c, e = [(j >> i) & 1 for i in range(4)]\n",
-    "        h[j, j] = (28 - 52*(a+c) - 18*(b+e) + 20*(a*b+c*e) + 28*(a+b)*(c+e))\n",
-    "        if a != b and c != e:\n",
-    "            h[j ^ 15, j] = 8\n",
-    "    n = np.array([j.bit_count() - 2 for j in range(16)])\n",
-    "    shifted = h - np.diag(14*n*n + 20*n)\n",
-    "    require(d[\"H\"] == h.tolist() and d[\"shifted\"] == shifted.tolist(), \"H, H'\")\n",
-    "    require(d[\"sector\"] == SECTOR and d[\"unit\"] == [3, 128], \"sector or units\")\n",
-    "    require(d[\"alpha\"] == 64 and d[\"l1_before\"] == 84, \"normalization\")\n",
-    "    roots = [[-14, -2], [-22, 0], [-22, 0], [-22, 0], [-6, 0], [-14, 2]]\n",
-    "    require(d[\"radicand\"] == 305 and d[\"spectrum\"] == roots, \"spectrum\")\n",
-    "    require(d[\"expectation\"] == {\"ground\": roots[0], \"reference\": [-48, 0]}, \"energy\")\n",
-    "\n",
-    "    # A Walsh coefficient is an integer 16-by-16 matrix. For arbitrary\n",
-    "    # address input j and output k, use coefficient k xor j.\n",
-    "    table = [256]*16 + [16]*16 + [64]*16 + [256, 256, 16, 64]\n",
-    "    table += [304, 304, 448, 448, 15, 15, 63, 63, 207, 207, 255, 255]\n",
-    "    require(d[\"pauli\"] == table, \"address order\")\n",
-    "    rows = np.zeros((64, 16, 16), dtype=int)\n",
-    "    for j, p in enumerate(table):\n",
-    "        x, z = p & 15, (p >> 4) & 15\n",
-    "        phase = (-1)**(p >> 8) * 1j**((x & z).bit_count())\n",
-    "        for col in range(16):\n",
-    "            rows[j, col ^ x, col] = int(phase.real) * (-1)**((z & col).bit_count())\n",
-    "    w = np.array([[(-1)**((j & k).bit_count()) for j in range(64)] for k in range(64)])\n",
-    "    blocks = (w @ rows.reshape(64, 256)).reshape(64, 16, 16)\n",
-    "    require(d[\"unitary\"] == {\"h\": 6, \"xor_blocks\": blocks.tolist()}, \"unitary\")\n",
-    "    require(np.array_equal(shifted, blocks[0]), \"top block\")\n",
-    "    y = np.zeros((8192, 16), dtype=complex)\n",
-    "    y[:1024] = blocks.reshape(1024, 16) / 64\n",
-    "    return y, h\n",
-    "\n",
-    "\n",
-    "def reference():\n",
-    "    d = json.loads(Path(\"exact.txt\").read_text())\n",
-    "    require(set(d[\"primitives\"]) == set(SMALL) and set(d[\"kraus\"]) == set(SAMPLES),\n",
-    "            \"programs\")\n",
-    "    refs = {name: primitive(name, d[\"primitives\"][name]) for name in SMALL}\n",
-    "    table = [0, 0, 0, 1, 0, 1, 1, 1]\n",
-    "    dest = [j ^ (8 * table[j % 8]) for j in range(16)]\n",
-    "    require(d[\"lookup\"] == dest, \"lookup\")\n",
-    "    refs[\"lookup\"] = refs[\"lookup_feedback\"] = np.eye(128, dtype=complex)[:, dest]\n",
-    "    y, h = model(d)\n",
-    "    refs[\"molecule\"] = refs[\"molecule_feedback\"] = y\n",
-    "    weights = {}\n",
-    "    for name, count, factor in [(\"lookup_feedback\", 1, [0, 1, 0, -1]),\n",
-    "                                (\"molecule_feedback\", 2, [2, 0, 0, 0])]:\n",
-    "        branches = [{\"outcome\": i, \"h\": count, \"factor\": factor} for i in range(1 << count)]\n",
-    "        require(d[\"kraus\"][name] == branches, name + \" factors\")\n",
-    "        weights[name] = math.sqrt(2)/2 if count == 1 else 0.5\n",
-    "    return refs, h, weights\n",
-    "\n",
-    "\n",
-};
-static const char *const comparison_source[] = {
-    "def energy(block):\n",
-    "    # Contract with the analytic ground projector on determinants 5 and 10.\n",
-    "    # Extended precision is used for this classical contraction.\n",
-    "    with localcontext() as ctx:\n",
-    "        ctx.prec = 70\n",
-    "        r = Decimal(305).sqrt()\n",
-    "        target = (-14 - 2*r) / 64\n",
-    "\n",
-    "        def contract(a):\n",
-    "            p, q, b, c = [Decimal.from_float(float(a[i, j]))\n",
-    "                          for i, j in [(5, 5), (10, 10), (5, 10), (10, 5)]]\n",
-    "            return (p + q + (17*(p-q) - 4*(b+c))/r) / 2\n",
-    "\n",
-    "        re, im = contract(block.real), contract(block.imag)\n",
-    "        diff = complex(re-target, im)\n",
-    "        return float(re*3/2), abs(diff), abs(diff*1.5)\n",
-    "\n",
-    "\n",
-    "def metrics(label, value, ref, h, factor, limit):\n",
-    "    scores = {\"entries\": error(label, value, factor * ref, limit)}\n",
-    "    if ref.shape[0] > 8:\n",
-    "        split = 16 if len(ref) == 128 else 1024\n",
-    "        scores[\"work\"] = error(label+\" work\", value[split:], ref[split:], limit)\n",
-    "    if len(ref) == 8192:\n",
-    "        # A QASM molecular projection has the exact, known factor 1/2.\n",
-    "        # CUDA-Q returns a collapsed state, with no such factor.\n",
-    "        block = value[:16] / factor\n",
-    "        scores[\"sector\"] = error(label+\" sector\", block[:, SECTOR], h[:, SECTOR]/64, limit)\n",
-    "        actual, norm, ha = energy(block)\n",
-    "        scores[\"expectation\"] = error(label+\" expectation\", norm, 0, limit)\n",
-    "        scores[\"energy_Eh\"] = error(label+\" energy\", ha, 0, limit)\n",
-    "        return scores, actual\n",
-    "    return scores, None\n",
-    "\n",
-    "\n",
-    "def compare(label, value, ref, h, factor=1.0):\n",
-    "    # First check all unmodified entries, including the branch weights.\n",
-    "    raw, raw_ground = metrics(label, value, ref, h, factor, RAW_TOL)\n",
-    "    # A second check removes only common norm drift. Use one positive\n",
-    "    # scalar for the entire matrix, including all work and address rows.\n",
-    "    # No phase fit, per-column adjustment or sector-dependent rescaling.\n",
-    "    a = value.astype(np.clongdouble)\n",
-    "    rms = np.sqrt(np.sum(a.real**2 + a.imag**2) / a.shape[1])\n",
-    "    raw[\"norm\"] = error(label+\" norm\", rms, factor, RAW_TOL)\n",
-    "    unit = np.asarray(a / rms, dtype=np.complex128)\n",
-    "    scaled, ground = metrics(label, unit, ref, h, 1.0, UNIT_TOL)\n",
-    "    print(json.dumps(dict(program=label, expected_rms=factor,\n",
-    "                          measured_rms=format(rms, \".17g\"), raw=raw, unit=scaled,\n",
-    "                          raw_ground_Eh=raw_ground, unit_ground_Eh=ground)), flush=True)\n",
-    "    return max(raw.values()), max(scaled.values())\n",
-    "\n",
-    "\n",
-    "def reorder(trace, ref, name):\n",
-    "    n = len(ref)\n",
-    "    require(trace.shape == (n, n), name+\" trace dimensions\")\n",
-    "    bits = n.bit_length() - 1\n",
-    "    rev = [int(format(i, f\"0{bits}b\")[::-1], 2) for i in range(n)]\n",
-    "    return trace[np.ix_(rev, rev)][:, :ref.shape[1]]\n",
-    "\n",
-    "\n",
-    "def check_shots(label, results, ref, col):\n",
-    "    n = len(ref)\n",
-    "    counts = [0] * (2 if n == 128 else 4)\n",
-    "    require(len(results) == SHOTS, label+\" shots\")\n",
-    "    for result in results:\n",
-    "        m, row = divmod(int(result), n)\n",
-    "        require(0 <= m < len(counts) and ref[row, col] != 0, label+\" dirty or impossible shot\")\n",
-    "        counts[m] += 1\n",
-    "    require(min(counts) > 0, label+\" missing outcome\")\n",
-    "    return counts\n",
-    "\n",
-    "\n",
-    "def native(path, refs, h, device):\n",
-    "    scores, counts = {}, {}\n",
-    "    with open(path) as rows:\n",
-    "        def header(expected):\n",
-    "            require(next(rows).strip() == expected, expected)\n",
-    "\n",
-    "        def amplitudes(n):\n",
-    "            values = np.empty(n, dtype=complex)\n",
-    "            for i in range(n):\n",
-    "                re, im = next(rows).split()\n",
-    "                values[i] = complex(float(re), float(im))\n",
-    "            return values\n",
-    "\n",
-    "        for name in SMALL + (\"lookup\",):\n",
-    "            ref = refs[name]\n",
-    "            n = len(ref)\n",
-    "            header(f\"trace {name} {n}\")\n",
-    "            trace = amplitudes(n*n).reshape(n, n)\n",
-    "            scores[name+\"_trace\"] = compare(\"cpp trace \"+name, reorder(trace, ref, name), ref, h)\n",
-    "        for name, ref in refs.items():\n",
-    "            n = len(ref)\n",
-    "            value = np.empty_like(ref)\n",
-    "            for col in range(ref.shape[1]):\n",
-    "                header(f\"state {name} {col} {n} {int(device)}\")\n",
-    "                value[:, col] = amplitudes(n)\n",
-    "            scores[name] = compare(\"cpp \"+name, value, ref, h)\n",
-    "        for name, col in SAMPLES.items():\n",
-    "            header(f\"shots {name} {col} {SHOTS}\")\n",
-    "            outcomes = [int(next(rows)) for _ in range(SHOTS)]\n",
-    "            counts[name] = check_shots(\"cpp \"+name, outcomes, refs[name], col)\n",
-    "        require(not rows.read(), \"trailing native output\")\n",
-    "    return scores, counts\n",
-    "\n",
-    "\n",
-    "def python_replay(refs, h):\n",
-    "    import kernels\n",
-    "    scores, counts = {}, {}\n",
-    "    cudaq.set_random_seed(1729)\n",
-    "    for name, ref in refs.items():\n",
-    "        kernel = getattr(kernels, \"ck_\"+name)\n",
-    "        if name in SMALL + (\"lookup\",):\n",
-    "            trace = np.asarray(cudaq.get_unitary(kernel, 0))\n",
-    "            scores[name+\"_trace\"] = compare(\"python trace \"+name, reorder(trace, ref, name), ref, h)\n",
-    "        value = np.empty_like(ref)\n",
-    "        args = [0] if name in SAMPLES else []\n",
-    "        for col in range(ref.shape[1]):\n",
-    "            psi = cudaq.get_state(kernel, col, *args)\n",
-    "            a = psi.to_numpy()\n",
-    "            require(a.shape == (len(ref),) and a.dtype == np.complex128, name+\" fp64 state\")\n",
-    "            value[:, col] = a\n",
-    "        scores[name] = compare(\"python \"+name, value, ref, h)\n",
-    "    for name, col in SAMPLES.items():\n",
-    "        kernel = getattr(kernels, \"ck_\"+name)\n",
-    "        outcomes = cudaq.run(kernel, col, 1, shots_count=SHOTS)\n",
-    "        counts[name] = check_shots(\"python \"+name, outcomes, refs[name], col)\n",
-    "    return scores, counts\n",
-    "\n",
-    "\n",
-};
-static const char *const qasm_source[] = {
-    "def branch(qc, col, outcome):\n",
-    "    # Project without rescaling and evolve the actual imported conditional\n",
-    "    # bodies. Wire indices in each body are local to that body.\n",
-    "    from qiskit.quantum_info import Statevector\n",
-    "    size = 1 << qc.num_qubits\n",
-    "    psi = Statevector.from_int(col, size)\n",
-    "    seen, corrected = {}, set()\n",
-    "    for inst in qc.data:\n",
-    "        op = inst.operation\n",
-    "        wires = [qc.find_bit(q).index for q in inst.qubits]\n",
-    "        if op.name == \"measure\":\n",
-    "            key, = inst.clbits\n",
-    "            require(key == qc.clbits[len(seen)] and key not in seen, \"measurement order\")\n",
-    "            bit = (outcome >> len(seen)) & 1\n",
-    "            seen[key] = bit\n",
-    "            mask = ((np.arange(size) >> wires[0]) & 1) == bit\n",
-    "            psi = Statevector(psi.data * mask)\n",
-    "        elif op.name == \"if_else\":\n",
-    "            key, test = op.condition\n",
-    "            require(key in seen and key not in corrected and test and len(op.blocks) == 1,\n",
-    "                    \"feedback condition\")\n",
-    "            corrected.add(key)\n",
-    "            if seen[key]:\n",
-    "                psi = psi.evolve(op.blocks[0], qargs=wires)\n",
-    "        else:\n",
-    "            require(not inst.clbits, \"unexpected classical input\")\n",
-    "            psi = psi.evolve(op, qargs=wires)\n",
-    "    require(set(qc.clbits) == corrected and qc.global_phase == 0, \"feedback coverage\")\n",
-    "    return psi.data\n",
-    "\n",
-    "\n",
-    "def qasm_replay(refs, h, weights):\n",
-    "    from qiskit import qasm3\n",
-    "    from qiskit.quantum_info import Operator, Statevector\n",
-    "    scores = {}\n",
-    "    for name, ref in refs.items():\n",
-    "        qc = qasm3.load(name+\".qasm\")\n",
-    "        n, columns = ref.shape\n",
-    "        bits = 1 if name == \"lookup_feedback\" else 2 if name == \"molecule_feedback\" else 0\n",
-    "        require(1 << qc.num_qubits == n and qc.num_clbits == bits, name+\" registers\")\n",
-    "        if not bits:\n",
-    "            if n <= 128:\n",
-    "                scores[name+\"_operator\"] = compare(\"qasm operator \"+name, Operator(qc).data[:, :columns], ref, h)\n",
-    "            vectors = [Statevector.from_int(i, n).evolve(qc).data for i in range(columns)]\n",
-    "            scores[name] = compare(\"qasm \"+name, np.column_stack(vectors), ref, h)\n",
-    "        else:\n",
-    "            for m in range(1 << bits):\n",
-    "                key = f\"{name}_{m}\"\n",
-    "                values = np.column_stack([branch(qc, i, m) for i in range(columns)])\n",
-    "                scores[key] = compare(\"qasm \"+key, values, ref, h, weights[name])\n",
-    "    return scores\n",
-    "\n",
-    "\n",
-    "def main():\n",
-    "    parser = argparse.ArgumentParser(description=__doc__)\n",
-    "    parser.add_argument(\"--cpp\", metavar=\"FILE\", help=\"native replay output\")\n",
-    "    parser.add_argument(\"--backend\", choices=[\"qpp-cpu\", \"nvidia\"], default=\"qpp-cpu\")\n",
-    "    args = parser.parse_args()\n",
-    "    device = args.backend == \"nvidia\"\n",
-    "    versions = {\"cudaq\": version(\"cudaq-core\"), \"numpy\": np.__version__}\n",
-    "    require(versions[\"cudaq\"] == \"0.17.0\", \"CUDA-Q version\")\n",
-    "    cudaq.set_target(args.backend, **({\"option\": \"fp64\"} if device else {}))\n",
-    "    target = cudaq.get_target()\n",
-    "    require(target.name == args.backend and target.get_precision() == cudaq.SimulationPrecision.fp64,\n",
-    "            \"backend or precision\")\n",
-    "    refs, h, weights = reference()\n",
-    "    scores, counts = {}, {}\n",
-    "    if args.cpp:\n",
-    "        scores[\"cpp\"], counts[\"cpp\"] = native(args.cpp, refs, h, device)\n",
-    "    if not device:\n",
-    "        versions[\"qiskit\"] = version(\"qiskit\")\n",
-    "        versions[\"importer\"] = version(\"qiskit-qasm3-import\")\n",
-    "        require(versions[\"qiskit\"] == \"2.6.3\", \"Qiskit version\")\n",
-    "        scores[\"qiskit\"] = qasm_replay(refs, h, weights)\n",
-    "    scores[\"python\"], counts[\"python\"] = python_replay(refs, h)\n",
-    "    peaks = {name: {\"raw\": max(x for x, _ in row.values()),\n",
-    "                    \"unit\": max(y for _, y in row.values())} for name, row in scores.items()}\n",
-    "    print(json.dumps(dict(status=\"PASS\", programs=len(refs), versions=versions,\n",
-    "                          target=target.name, precision=\"fp64\", cpp=bool(args.cpp),\n",
-    "                          qasm=not device, sector=SECTOR, shots=counts,\n",
-    "                          limits=dict(raw=RAW_TOL, unit=UNIT_TOL), peaks=peaks,\n",
-    "                          peak_raw=max(row[\"raw\"] for row in peaks.values()),\n",
-    "                          peak_unit=max(row[\"unit\"] for row in peaks.values())), sort_keys=True))\n",
-    "\n",
-    "\n",
-    "if __name__ == \"__main__\":\n",
-    "    main()\n",
-};
 
-enum Language { PYTHON, CPP, QASM };
-static const char *const common[] = {
-    "exact.txt", "kernels.py", "kernels.hpp", "replay.cpp", "verify.py"
-};
-static void credit(FILE *f, enum Language l) {
-    const char *prefix = l == PYTHON ? "#" : "//";
-    fprintf(f,"%s SPDX-License-Identifier: MIT\n"
-              "%s Copyright (c) 2026 Natsuki Yamaguchi <https://copull.ai>\n"
-              "%s https://github.com/copull-ai/proofs\n",prefix,prefix,prefix);
-}
-static void instruction(FILE *f, enum Language l, Gate g, const char *pad) {
-    static const char *const spelling[][CCZ] = {
-        {"x","z","h","t","t.adj","s","s.adj","x.ctrl","z.ctrl"},
-        {"x","z","h","t","t<cudaq::adj>","s","s<cudaq::adj>","x<cudaq::ctrl>","z<cudaq::ctrl>"},
-        {"x","z","h","t","tdg","s","sdg","cx","cz"}
-    };
-    fprintf(f,"%s%s%s",pad,spelling[l][g.op],l == QASM ? " " : "(");
+static void instruction(FILE *f, Gate g, const char *pad) {
+    static const char *const spelling[CCZ] =
+        {"x","z","h","t","tdg","s","sdg","cx","cz"};
+    fprintf(f,"%s%s ",pad,spelling[g.op]);
     if (g.op >= CX) fprintf(f,"q[%u], ",g.a);
-    fprintf(f,"q[%u]%s\n",g.t,l == QASM ? ";" : l == CPP ? ");" : ")");
+    fprintf(f,"q[%u];\n",g.t);
 }
 
-static void feedback(FILE *f, enum Language l, Gate g, unsigned m, unsigned wires) {
-    instruction(f,l,(Gate){H,0,0,g.t},l == QASM ? "" : "    ");
-    if (l == QASM) {
-        fprintf(f,"m%u = measure q[%u];\nif (m%u) {\n",m,g.t,m);
-    } else if (l == PYTHON) {
-        fprintf(f,"    m%u = mz(q[%u])\n    if m%u:\n        result += %u\n",m,g.t,m,1u << (wires+m));
-    } else {
-        fprintf(f,"    auto m%u = mz(q[%u]);\n    if (m%u) {\n        result += %u;\n",m,g.t,m,1u << (wires+m));
-    }
-    instruction(f,l,(Gate){CZ,g.a,0,g.b},l == QASM ? "    " : "        ");
-    instruction(f,l,(Gate){X,0,0,g.t},l == QASM ? "    " : "        ");
-    if (l != PYTHON) fputs(l == QASM ? "}\n" : "    }\n",f);
+static void feedback(FILE *f, Gate g, unsigned m) {
+    instruction(f,(Gate){H,0,0,g.t},"");
+    fprintf(f,"m%u = measure q[%u];\nif (m%u) {\n",m,g.t,m);
+    instruction(f,(Gate){CZ,g.a,0,g.b},"    ");
+    instruction(f,(Gate){X,0,0,g.t},"    ");
+    fputs("}\n",f);
 }
-static void begin(FILE *f, enum Language l, const Circuit *p) {
-    unsigned i;
-    const unsigned m = p->measurements;
-    if (l == QASM) {
-        fprintf(f,"OPENQASM 3.0;\ninclude \"stdgates.inc\";\nqubit[%u] q;\n",p->wires);
-        for (i = 0; i < m; ++i) fprintf(f,"bit m%u;\n",i);
-    } else if (l == PYTHON) {
-        fprintf(f,"\n@cudaq.kernel\ndef ck_%s(col: int%s:\n    q = cudaq.qvector(%u)\n",
-                p->name,m ? ", readout: int) -> int" : ")",p->wires);
-        for (i = 0; i < p->input; ++i)
-            fprintf(f,"    if col & %u:\n        x(q[%u])\n",1u << i,i);
-        if (m) fputs("    result = 0\n",f);
-    } else {
-        fprintf(f,"\nstruct ck_%s {\n  %s operator()(int col%s) __qpu__ {\n    cudaq::qvector q(%u);\n",
-                p->name,m ? "int" : "void",m ? ", int readout" : "",p->wires);
-        for (i = 0; i < p->input; ++i)
-            fprintf(f,"    if (col & %u) x(q[%u]);\n",1u << i,i);
-        if (m) fputs("    int result = 0;\n",f);
-    }
-}
-static void kernel(FILE *f, enum Language l, const Circuit *p) {
-    const char *pad = l == QASM ? "" : "    ";
+static void kernel(FILE *f, const Circuit *p) {
     unsigned i, m = 0;
-    begin(f,l,p);
+    fputs("// SPDX-License-Identifier: MIT\n"
+          "// Copyright (c) 2026 Natsuki Yamaguchi <https://copull.ai>\n"
+          "// https://github.com/copull-ai/proofs\n",f);
+    fprintf(f,"OPENQASM 3.0;\ninclude \"stdgates.inc\";\nqubit[%u] q;\n",p->wires);
+    for (i = 0; i < p->measurements; ++i) fprintf(f,"bit m%u;\n",i);
     for (i = 0; i < p->count; ++i) {
         Gate g = p->code[i];
         if (g.op >= CCZ && g.op < ERASE) {
             Circuit piece = {0};
             unsigned j;
             expand(&piece,g);
-            for (j = 0; j < piece.count; ++j) instruction(f,l,piece.code[j],pad);
+            for (j = 0; j < piece.count; ++j) instruction(f,piece.code[j],"");
         } else if (g.op == ERASE) {
-            feedback(f,l,g,m++,p->wires);
-        } else instruction(f,l,g,pad);
+            feedback(f,g,m++);
+        } else instruction(f,g,"");
     }
-    if (m && l == PYTHON) {
-        fputs("    if readout:\n",f);
-        for (i = 0; i < p->wires; ++i)
-            fprintf(f,"        if mz(q[%u]):\n            result += %u\n",i,1u << i);
-        fputs("    return result\n",f);
-    }
-    if (m && l == CPP) {
-        fputs("    if (readout) {\n",f);
-        for (i = 0; i < p->wires; ++i)
-            fprintf(f,"        if (mz(q[%u])) result += %u;\n",i,1u << i);
-        fputs("    }\n    return result;\n",f);
-    }
-    if (l == CPP) fputs("  }\n};\n",f);
-}
-static void kernels(FILE *f, enum Language l, const Circuit *p) {
-    unsigned i;
-    credit(f,l);
-    fputs(l == PYTHON ? "import cudaq\n" :
-          "#ifndef COPULL_MOLECULAR_HPP\n#define COPULL_MOLECULAR_HPP\n#include <cudaq.h>\n",f);
-    for (i = 0; i < PROGRAMS; ++i) kernel(f,l,p+i);
-    if (l == CPP) fputs("#endif\n",f);
 }
 static void four(FILE *f, Four a) {
     fprintf(f,"[%" PRId64 ",%" PRId64 ",%" PRId64 ",%" PRId64 "]",a.v[0],a.v[1],a.v[2],a.v[3]);
@@ -1318,35 +849,20 @@ static int available(const char *name) {
     return 1;
 #endif
 }
-static void source(FILE *f, const char *const *lines, size_t count) {
-    size_t i;
-    for (i = 0; i < count; ++i) fputs(lines[i],f);
-}
 static int emit(const Circuit *p, const Oracle *q) {
-    char qasm[PROGRAMS][64];
+    char names[PROGRAMS+1][64] = {"exact.txt"};
     size_t i;
-    for (i = 0; i < COUNT(common); ++i) if (!available(common[i])) return 0;
-    for (i = 0; i < PROGRAMS; ++i) {
-        const int n = snprintf(qasm[i],sizeof(qasm[i]),"%s.qasm",p[i].name);
-        if (n <= 0 || (size_t)n >= sizeof(qasm[i]) || !available(qasm[i])) return 0;
+    for (i = 1; i < COUNT(names); ++i) {
+        const int n = snprintf(names[i],sizeof(names[i]),"%s.qasm",p[i-1].name);
+        if (n <= 0 || (size_t)n >= sizeof(names[i])) return 0;
     }
-    for (i = 0; i < COUNT(common)+PROGRAMS; ++i) {
-        const char *name = i < COUNT(common) ? common[i] : qasm[i-COUNT(common)];
-        FILE *f = fopen(name,"wb");
+    for (i = 0; i < COUNT(names); ++i) if (!available(names[i])) return 0;
+    for (i = 0; i < COUNT(names); ++i) {
+        FILE *f = fopen(names[i],"wb");
         int ok;
         if (!f) return 0;
-        switch (i) {
-            case 0: oracle(f,p,q); break;
-            case 1: kernels(f,PYTHON,p); break;
-            case 2: kernels(f,CPP,p); break;
-            case 3: source(f,replay_source,COUNT(replay_source)); break;
-            case 4:
-                source(f,reference_source,COUNT(reference_source));
-                source(f,comparison_source,COUNT(comparison_source));
-                source(f,qasm_source,COUNT(qasm_source));
-                break;
-            default: credit(f,QASM); kernel(f,QASM,p+(i-COUNT(common))); break;
-        }
+        if (i == 0) oracle(f,p,q);
+        else kernel(f,p+i-1);
         ok = !ferror(f);
         if (fclose(f) != 0 || !ok) return 0;
     }

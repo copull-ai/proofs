@@ -5,10 +5,10 @@
       "accepted": true,
       "basis": {
         "receipts/experiment.json": "280736b5da6d7047f25a96775cefd5f38cfd8094ebda82fd61f6ce286c235444",
-        "src/api.json": "22d99de399190f20afc54f74f980f00000fb271cb8137b399d3da39eaa78e60d",
-        "src/kernels.c": "5aae3324f993e8de79a6b708a072015c094e259d1ea176358836e2b524ba2557",
-        "src/oracle.c": "7c61eee028441f623ad697802fa23f9388b9bb10b111e525777ef5c9e22c9f9f",
-        "src/test.c": "48006a62cc018a702d1a7d997d6fd1bd5d5bcd2dcdfc1ef5deb9c03796af2604"
+        "src/api.json": "1596021a0a323188e04b74c9994f42f687fcd2521a5fb318cd485d3ff6551d7b",
+        "src/kernels.c": "8e83c1680b7d246ac8cceb217ba904d21408ab31b5a997bae4bf9ce0725fda80",
+        "src/oracle.c": "3ed569f1879588e66f0eacf88301af50788289e96b5b883c7e94b6a29373c95d",
+        "src/test.c": "99f611747f1bee3f0f55c963a0e2a723839ecdf151fcea263a4d651e29153ccf"
       },
       "cases": 3301,
       "id": "experiment",
@@ -30,7 +30,7 @@
       "accepted": true,
       "basis": {
         "proof/Thermal.lean": "c0943454312a00416f87b0537038f6f5ae0957947dbc4c984032d12fe771554d",
-        "receipts/targets.json": "473dc6ad5801a1c4e83e26c7937e780a0edd03e7edfd175d7339e8d531776352"
+        "receipts/targets.json": "338106741ea0dd0d9f41ccf6be066a180e6056584f472ef67dd9176c7729e5ad"
       },
       "cases": 96,
       "id": "model",
@@ -40,9 +40,9 @@
     {
       "accepted": true,
       "basis": {
-        "receipts/review.json": "388da49b5b2c00f3c47c70da554c72aa0f87bc009c9a307272481122a97591f8",
-        "src/api.json": "22d99de399190f20afc54f74f980f00000fb271cb8137b399d3da39eaa78e60d",
-        "src/kernels.c": "5aae3324f993e8de79a6b708a072015c094e259d1ea176358836e2b524ba2557"
+        "receipts/review.json": "1571526698739bd5da55c4ee46fe5dfce206f0824f885b3f8d134d63edd38f82",
+        "src/api.json": "1596021a0a323188e04b74c9994f42f687fcd2521a5fb318cd485d3ff6551d7b",
+        "src/kernels.c": "8e83c1680b7d246ac8cceb217ba904d21408ab31b5a997bae4bf9ce0725fda80"
       },
       "cases": 17891328,
       "id": "integer-check",
@@ -53,7 +53,7 @@
       "accepted": true,
       "basis": {
         "proof/scope.json": "998c8486189cc6898308de1887fbdbbb38d70db1eaa2cd4659440bbf94dfe345",
-        "receipts/review.json": "388da49b5b2c00f3c47c70da554c72aa0f87bc009c9a307272481122a97591f8"
+        "receipts/review.json": "1571526698739bd5da55c4ee46fe5dfce206f0824f885b3f8d134d63edd38f82"
       },
       "cases": 16,
       "id": "mutants",
@@ -63,8 +63,8 @@
     {
       "accepted": false,
       "basis": {
-        "receipts/targets.json": "473dc6ad5801a1c4e83e26c7937e780a0edd03e7edfd175d7339e8d531776352",
-        "spec/manual_EN.md": "d9fc3e5762c9b050daf9e56c8f587d5e29de9256e585e1f2af6ca14c48a192ff"
+        "receipts/targets.json": "338106741ea0dd0d9f41ccf6be066a180e6056584f472ef67dd9176c7729e5ad",
+        "spec/manual_EN.md": "e8cbc46780a0a8c0041a7253f6bcaf8e6b6ec8a8ac0a0d82ab87d5ce3eecec38"
       },
       "cases": 0,
       "id": "hardware",
@@ -72,7 +72,7 @@
       "scope": "No hardware timing or continuous model claim."
     }
   ],
-  "schema": "trism-checks/1",
+  "schema": "copull-checks/1",
   "provenance": {
     "commit": "6841051fb583596aa56b5c671d104d9f3c039cc5",
     "note": "The observations are historical. The basis hashes identify the corresponding files here. Below are the original digests for files changed since the observations. This revision separately replays the C99 checks in verify.sh.",

@@ -429,7 +429,7 @@ theorem sum_scale (a : α) (f : Nat → α) (n : Nat) :
     change sum (fun k => a * f k) n + a * f n = a * (sum f n + f n)
     rw [ih, mul_add]
 
-theorem constant_dual_bound {n : Nat} {d : Vec3 α} {S : α}
+theorem constant_velocity_estimate {n : Nat} {d : Vec3 α} {S : α}
     {u : Nat → Vec3 α} {σ : Nat → α}
     (hd : InCone3 d S) (hu : ∀ k, k < n → InCone3 (u k) (σ k)) :
     sum (fun k => dot d (u k)) n ≤ S * sum σ n := by
@@ -477,14 +477,14 @@ theorem common_projection {n : Nat} {τ g : α} {u v u' v' : Nat → Vec3 α}
   exact add_right_cancel (mul_left_cancel (ne_zero_of_pos hτ) (add_left_cancel t))
 
 /-- All feasible controls reaching the same terminal velocity share this dual lower bound. -/
-theorem common_dual_bound {n : Nat} {τ g S : α} {d : Vec3 α}
+theorem common_velocity_estimate {n : Nat} {τ g S : α} {d : Vec3 α}
     {u v u' v' : Nat → Vec3 α} {σ' : Nat → α}
     (hτ : 0 < τ) (hd : InCone3 d S) (h : Moves n τ g v u) (h' : Moves n τ g v' u')
     (h0 : v' 0 = v 0) (hn : v' n = v n)
     (hu' : ∀ k, k < n → InCone3 (u' k) (σ' k)) :
     sum (fun k => dot d (u k)) n ≤ S * sum σ' n := by
   rw [common_projection d hτ h h' h0 hn]
-  exact constant_dual_bound hd hu'
+  exact constant_velocity_estimate hd hu'
 
 end GFold
 
@@ -4144,7 +4144,7 @@ theorem full_step (n h : Nat) :
   change (n+1)*h - h + least h n ((n+1)*h - h) = _
   rw [Nat.succ_mul, sub_sum]
 
-theorem least_ramp (n h r : Nat) (hr : r ≤ h) :
+theorem minimal_ramp (n h r : Nat) (hr : r ≤ h) :
     least h (n+1) (n*h+r) = least h n (n*h) + n*r := by
   induction n with
   | zero =>
@@ -4177,7 +4177,7 @@ theorem right_step (n h t : Nat) :
 theorem reflect_ramp (n h r : Nat) (hr : r ≤ h)
     (ih : greatest h n (n*h) + least h n (n*h) + n*h = n * (n*h)) :
     greatest h (n+1) (n*h+r) + least h (n+1) (n*h+r) + (n*h+r) = (n+1)*(n*h+r) := by
-  rw [right_step, smaller_right (Nat.le_add_right _ _), least_ramp n h r hr,
+  rw [right_step, smaller_right (Nat.le_add_right _ _), minimal_ramp n h r hr,
     ← Nat.add_assoc (n*h + greatest h n _), Nat.add_comm (n*h) (greatest h n _), Nat.add_assoc (greatest h n _),
     Nat.add_comm (n*h) (least h n _), ← Nat.add_assoc (greatest h n _), ih, Nat.succ_mul, Nat.mul_add]
 
@@ -4257,7 +4257,7 @@ theorem packed_minimum {n h q r : Nat} (hr : r < h) (e : q*h + r ≤ n*h) :
     have a : q*h+r ≤ (q+1)*h := by
       rw [Nat.succ_mul]
       exact Nat.add_le_add_left (Nat.le_of_lt hr) _
-    exact (padding z a).trans (least_ramp q h r (Nat.le_of_lt hr))
+    exact (padding z a).trans (minimal_ramp q h r (Nat.le_of_lt hr))
   | inr z =>
     subst n
     have d : q*h + r ≤ q*h + 0 := e
@@ -4428,7 +4428,7 @@ theorem accepted_velocity (c : CertPacket) :
       (fun k => ((path c).x k).v) (fun k => ((path c).j k).u) :=
   fun k _ => congrArg Point.v (dynamics c k)
 
-/-- The dual bound needs only the velocity equations and a nonnegative
+/-- The estimate needs only the velocity equations and a nonnegative
 majorant of the control norm. Competitor mass, position and slack are free. -/
 theorem velocity_lower {c : CertPacket} {t : Trajectory α} (h : Checked c)
     (initial : (t.x 0).v = (mission c).start.v) (final : (t.x 32).v = origin α)
@@ -4441,7 +4441,7 @@ theorem velocity_lower {c : CertPacket} {t : Trajectory α} (h : Checked c)
   have v : dualValue (mission c) (dual c : Certificate α) =
       sum (fun k => dot (times uScale (vec c.d)) ((path c).j k).u) 32 :=
     projection_dual p (ne_zero_of_pos dtPos) hd
-  have b := common_dual_bound (v' := fun k => (t.x k).v) (u' := fun k => (t.j k).u)
+  have b := common_velocity_estimate (v' := fun k => (t.x k).v) (u' := fun k => (t.j k).u)
     dtPos hd (accepted_velocity c) dyn initial (final.trans p.velocity.symm) cone
   rw [one_mul] at b
   rw [v]
@@ -6204,7 +6204,7 @@ structure PhysicalResult {α : Type} [OField α] (c : CertPacket) (q : Nat → �
     (mission c).dry ≤ (mission c).start.z - dropAt c q k t ∧
     ∃ w, ExpNeg (dropAt c q k t) w ∧ ∀ m, 0 < m → PhysicalForce c k m w
   lowerRatio : ExpNeg (lowerLoss c) u
-  finalRatio : ExpNeg (logLoss c q) v
+  endpointRatio : ExpNeg (logLoss c q) v
   precision : ∀ m, 0 < m → Within (m*(1-v)) (m*(1-u))
   lower : ∀ s : Trajectory α, ∀ r, Competes c s r → ∀ w, ExpNeg (logLoss c r) w →
     ∀ m, 0 < m → m*(1-u) ≤ m*(1-w)
@@ -11899,10 +11899,10 @@ namespace Wire
 
 open Words
 
-variable {x y : Bytes}
+variable {packet y : Bytes}
 
-theorem certificate_words (h : Vote.Same (decode x) (decode y)) : Before (load x) (load y) 146 := by
-  let f := load x
+theorem certificate_words (h : Vote.Same (decode packet) (decode y)) : Before (load packet) (load y) 146 := by
+  let f := load packet
   let g := load y
   have accel : ∀ k, k ≤ 32 → Before f g (15+3*k) := by
     intro k hk
@@ -11921,8 +11921,8 @@ theorem certificate_words (h : Vote.Same (decode x) (decode y)) : Before (load x
 
 /-- Two well-sized base records match exactly when all problem and
 certificate fields match, including all 32 rounded magnitudes. -/
-theorem same_record (a : x.length = 1168) (b : y.length = 1168) :
-    x = y ↔ Vote.Same (decode x) (decode y) :=
+theorem same_record (a : packet.length = 1168) (b : y.length = 1168) :
+    packet = y ↔ Vote.Same (decode packet) (decode y) :=
   ⟨fun h => by subst y; exact ⟨rfl,rfl,fun _ _ => rfl⟩,
     fun h => (byte_equality (n := 146) a b).mpr (certificate_words h)⟩
 
@@ -11932,8 +11932,8 @@ theorem endpoint_words {f g : Fields} (h : Before f g 146)
     Before f g 152 :=
   extend3 (extend3 h (congrArg Affine.Endpoints.left t)) (congrArg Affine.Endpoints.right t)
 
-theorem same_affine_record (a : x.length = 1216) (b : y.length = 1216) :
-    x = y ↔ Vote.Same (decode x) (decode y) ∧ ends x = ends y := by
+theorem same_affine_record (a : packet.length = 1216) (b : y.length = 1216) :
+    packet = y ↔ Vote.Same (decode packet) (decode y) ∧ ends packet = ends y := by
   constructor
   · intro h
     subst y
@@ -11982,21 +11982,21 @@ theorem prefix_pack {n : Nat} {xs : Bytes} (h : 8*n ≤ xs.length) :
 
 /-- The first fifteen words must encode the trusted common input,
 even when all three lanes agree on the wrong problem. -/
-theorem problem_match {p xs : Bytes} (a : p.length = 120) (b : 120 ≤ xs.length) :
-    takeBytes 120 xs = p ↔ (decode xs).problem = problem (load p) := by
+theorem problem_match {p payload : Bytes} (a : p.length = 120) (b : 120 ≤ payload.length) :
+    takeBytes 120 payload = p ↔ (decode payload).problem = problem (load p) := by
   have t := prefix_pack (n := 15) b
   have u := pack_load (n := 15) a
-  have fitsAt : ∀ i, i < 15 → fits (load xs i) := by
+  have fitsAt : ∀ i, i < 15 → fits (load payload i) := by
     intro i hi
     have f : ∀ z : Bytes, ∀ j, fits (load z j) := by
       intro z j
       induction j generalizing z with
       | zero => exact (signed_decoding (read 8 0 z).1.toNat_lt).1
       | succ j ih => exact ih (parse z).2
-    exact f xs i
+    exact f payload i
   constructor
   · intro e
-    have s : Sized 15 (load xs) := fitsAt
+    have s : Sized 15 (load payload) := fitsAt
     apply prefix_initial
     intro i hi
     rw [← load_pack s i hi,← t,e]
@@ -12203,9 +12203,9 @@ namespace Wire
 
 open Words
 
-abbrev regular (xs : Bytes) := checkContinuousWords (decode xs)
+abbrev regular (payload : Bytes) := checkContinuousWords (decode payload)
 
-abbrev varying (xs : Bytes) := Affine.checkAffineContinuous (decode xs) (ends xs)
+abbrev varying (payload : Bytes) := Affine.checkAffineContinuous (decode payload) (ends payload)
 
 variable {α : Type} [OField α] {p x y z : Bytes}
 
@@ -12661,19 +12661,19 @@ open Int (ofNat)
 
 def decode (x : UInt64) := Wire.signed x.toNat
 
-theorem decoded (x : UInt64) : Represents x (decode x) := by
+theorem decoded (operand : UInt64) : Represents operand (decode operand) := by
   unfold decode Wire.signed
   split
-  · exact digits x
+  · exact digits operand
   · next h =>
     refine ⟨-1,?_⟩
-    change -ofNat (Wire.top - x.toNat + 1) = _
+    change -ofNat (Wire.top - operand.toNat + 1) = _
     rw [mul_neg,swap modulus,Int.one_mul]
-    have t : x.toNat + (Wire.top - x.toNat+1) = width := by
-      rw [← Nat.add_assoc,restore (Nat.le_of_lt_succ x.toNat_lt)]
-    have d : ofNat x.toNat + ofNat (Wire.top - x.toNat + 1) = modulus :=
+    have t : operand.toNat + (Wire.top - operand.toNat+1) = width := by
+      rw [← Nat.add_assoc,restore (Nat.le_of_lt_succ operand.toNat_lt)]
+    have d : ofNat operand.toNat + ofNat (Wire.top - operand.toNat + 1) = modulus :=
       congrArg ofNat t
-    rw [← d,commute (ofNat x.toNat) (ofNat _),neg_sum,commute (-ofNat _),← associate,
+    rw [← d,commute (ofNat operand.toNat) (ofNat _),neg_sum,commute (-ofNat _),← associate,
       cancel,zero_add]
 
 def invertWord (x : UInt64) : UInt64 := 18446744073709551615 * x
@@ -12689,13 +12689,13 @@ def encode : Int → UInt64
   | .ofNat n => n.toUInt64
   | .negSucc n => invertWord (n+1).toUInt64
 
-theorem encoded (x : Int) : Represents (encode x) x := by
-  cases x with
+theorem encoded (operand : Int) : Represents (encode operand) operand := by
+  cases operand with
   | ofNat n => exact reduce n
   | negSucc n => exact invert (reduce (n+1))
 
-theorem decoding {v : Int} {x : UInt64} (h : Represents x v)
-    (b : Wire.fits v) : decode x = v := by
+theorem decoding {v : Int} {operand : UInt64} (h : Represents operand v)
+    (b : Wire.fits v) : decode operand = v := by
   have t := Wire.signed_encoding b
   let z := (Wire.unsigned v).toUInt64
   have u : z.toNat = Wire.unsigned v := short t.1
@@ -12711,9 +12711,9 @@ theorem fits_of_abs {v : Int} {m : Nat} (h : v.natAbs ≤ m) (t : m ≤ Wire.lim
   | ofNat n => exact Nat.le_trans h t
   | negSucc n => exact Nat.le_trans (Nat.le_of_succ_le h) t
 
-theorem decoded_small {x : UInt64} {v : Int} {m : Nat} (a : Represents x v)
+theorem decoded_small {operand : UInt64} {v : Int} {m : Nat} (a : Represents operand v)
     (h : v.natAbs ≤ m) (t : m ≤ Wire.limit) :
-    decode x = v := decoding a (fits_of_abs h t)
+    decode operand = v := decoding a (fits_of_abs h t)
 
 end Machine
 
@@ -12894,10 +12894,10 @@ def absolute (x : UInt64) := if signOK x then x else invertWord x
 
 def positive (x : UInt64) := signOK x && decide (0 < x)
 
-theorem identity (x : UInt64) : encode (decode x) = x :=
-  unique (encoded _) (decoded x)
+theorem identity (operand : UInt64) : encode (decode operand) = operand :=
+  unique (encoded _) (decoded operand)
 
-theorem sign_equiv (x : UInt64) : signOK x = true ↔ 0 ≤ decode x := by
+theorem sign_equiv (operand : UInt64) : signOK operand = true ↔ 0 ≤ decode operand := by
   unfold decode Wire.signed
   split
   · next t => exact ⟨fun _ => Int.natCast_nonneg _,fun _ =>
@@ -12906,35 +12906,35 @@ theorem sign_equiv (x : UInt64) : signOK x = true ↔ 0 ≤ decode x := by
     exact ⟨fun h => False.elim (t (UInt64.le_iff_toNat_le.mp (certified h))),
       fun e => (by change Int.NonNeg (Int.negSucc _) at e; cases e)⟩
 
-theorem as_unsigned {x : UInt64} (h : 0 ≤ decode x) : decode x = asInt x := by
-  have t : x.toNat ≤ Wire.limit := UInt64.le_iff_toNat_le.mp (certified ((sign_equiv x).mpr h))
+theorem as_unsigned {operand : UInt64} (h : 0 ≤ decode operand) : decode operand = asInt operand := by
+  have t : operand.toNat ≤ Wire.limit := UInt64.le_iff_toNat_le.mp (certified ((sign_equiv operand).mpr h))
   unfold decode Wire.signed
   rw [ite_eq_left t]; rfl
 
-theorem positive_equiv (x : UInt64) : positive x = true ↔ 0 < decode x := by
+theorem positive_equiv (operand : UInt64) : positive operand = true ↔ 0 < decode operand := by
   constructor
   · intro h
     have t := unpackAnd h
-    rw [as_unsigned ((sign_equiv x).mp t.1)]
+    rw [as_unsigned ((sign_equiv operand).mp t.1)]
     exact (naturalLT _ _).mp (UInt64.lt_iff_toNat_lt.mp (certified t.2))
   · intro h
     have t := FixedCut.weak h
     rw [as_unsigned t] at h
-    exact andT ((sign_equiv x).mpr t)
+    exact andT ((sign_equiv operand).mpr t)
       (decideT (UInt64.lt_iff_toNat_lt.mpr ((naturalLT _ _).mpr h)))
 
-theorem absolute_exact (x : UInt64) : absolute x = magnitudeWord (decode x) := by
+theorem absolute_exact (operand : UInt64) : absolute operand = magnitudeWord (decode operand) := by
   unfold absolute
   split
   · next h =>
     rw [as_unsigned ((sign_equiv _).mp h)]
-    exact Wire.word_eq (short x.toNat_lt).symm
+    exact Wire.word_eq (short operand.toNat_lt).symm
   · next h =>
-    have t := invert (decoded x)
-    generalize u : decode x = v at t ⊢
+    have t := invert (decoded operand)
+    generalize u : decode operand = v at t ⊢
     cases v with
     | ofNat n =>
-      have e : 0 ≤ decode x := by rw [u]; exact Int.natCast_nonneg _
+      have e : 0 ≤ decode operand := by rw [u]; exact Int.natCast_nonneg _
       exact False.elim (h ((sign_equiv _).mpr e))
     | negSucc n => exact unique t (reduce (n+1))
 
@@ -12955,18 +12955,18 @@ def inside (x y z cap : UInt64) := within x cap && within y cap && within z cap
 
 def boundedPositive (x cap : UInt64) := positive x && decide (x ≤ cap)
 
-theorem low_magnitude (x : UInt64) : (decode x).natAbs < width := by
-  have t := (Wire.signed_decoding x.toNat_lt).1
-  change Wire.fits (decode x) at t
-  generalize decode x = v at t ⊢
+theorem low_magnitude (operand : UInt64) : (decode operand).natAbs < width := by
+  have t := (Wire.signed_decoding operand.toNat_lt).1
+  change Wire.fits (decode operand) at t
+  generalize decode operand = v at t ⊢
   cases v with
   | ofNat n => exact Nat.lt_of_le_of_lt (show n ≤ Wire.limit from t) (by decide)
   | negSucc n =>
     exact Nat.lt_of_le_of_lt (Nat.succ_le_succ (show n ≤ Wire.limit from t)) (by decide)
 
-theorem magnitude (x : UInt64) : (absolute x).toNat = (decode x).natAbs := by
+theorem magnitude (operand : UInt64) : (absolute operand).toNat = (decode operand).natAbs := by
   rw [absolute_exact]
-  exact short (low_magnitude x)
+  exact short (low_magnitude operand)
 
 theorem in_range {n : Nat} {x : Int} (h : x.natAbs ≤ n) : InRange (ofNat n) x := by
   cases x with
@@ -12983,9 +12983,9 @@ theorem in_range {n : Nat} {x : Int} (h : x.natAbs ≤ n) : InRange (ofNat n) x 
     · change Int.NonNeg (ofNat n + -Int.negSucc a)
       exact .mk _
 
-theorem scalar_equiv (x b : UInt64) :
-    within x b = true ↔ InRange (asInt b) (decode x) := by
-  have t : absolute x ≤ b ↔ (decode x).natAbs ≤ b.toNat := by
+theorem scalar_equiv (operand b : UInt64) :
+    within operand b = true ↔ InRange (asInt b) (decode operand) := by
+  have t : absolute operand ≤ b ↔ (decode operand).natAbs ≤ b.toNat := by
     rw [← magnitude]
     exact UInt64.le_iff_toNat_le
   exact ⟨fun h => in_range (t.mp (certified h)),fun h => decideT (t.mpr (rangeAbs h))⟩
@@ -12999,8 +12999,8 @@ theorem vector_equiv (v : Vec3 UInt64) (b : UInt64) :
    fun h => andT (andT ((scalar_equiv _ _).mpr h.1) ((scalar_equiv _ _).mpr h.2.1))
      ((scalar_equiv _ _).mpr h.2.2)⟩
 
-theorem bounded_equiv (x cap : UInt64) :
-    boundedPositive x cap = true ↔ 0 < decode x ∧ decode x ≤ asInt cap := by
+theorem bounded_equiv (operand cap : UInt64) :
+    boundedPositive operand cap = true ↔ 0 < decode operand ∧ decode operand ≤ asInt cap := by
   constructor
   · intro h
     have d := unpackAnd h
@@ -13034,18 +13034,18 @@ def parameterCheck (g lo hi : UInt64) :=
 def rationalCheck (a b p q : UInt64) :=
   boundedPositive a 1000 && boundedPositive b 1000 && tiltBounds p q
 
-theorem orderLE {x y : UInt64} (a : 0 < decode x) (b : 0 < decode y) :
-    x ≤ y ↔ decode x ≤ decode y := by
+theorem orderLE {operand y : UInt64} (a : 0 < decode operand) (b : 0 < decode y) :
+    operand ≤ y ↔ decode operand ≤ decode y := by
   rw [as_unsigned (FixedCut.weak a),as_unsigned (FixedCut.weak b)]
-  exact wordLE x y
+  exact wordLE operand y
 
-theorem orderLT {x y : UInt64} (a : 0 < decode x) (b : 0 < decode y) :
-    x < y ↔ decode x < decode y := by
+theorem orderLT {operand y : UInt64} (a : 0 < decode operand) (b : 0 < decode y) :
+    operand < y ↔ decode operand < decode y := by
   rw [as_unsigned (FixedCut.weak a),as_unsigned (FixedCut.weak b)]
   exact UInt64.lt_iff_toNat_lt.trans (naturalLT _ _)
 
-theorem throttle_equiv (x y : UInt64) :
-    throttleBounds x y = true ↔ 0 < decode x ∧ decode x ≤ decode y ∧ decode y ≤ 20000000 := by
+theorem throttle_equiv (operand y : UInt64) :
+    throttleBounds operand y = true ↔ 0 < decode operand ∧ decode operand ≤ decode y ∧ decode y ≤ 20000000 := by
   constructor
   · intro h
     have u := unpackAnd h
@@ -13055,11 +13055,11 @@ theorem throttle_equiv (x y : UInt64) :
     exact ⟨a,(orderLE a b.1).mp (certified u.2),b.2⟩
   · intro h
     have b : 0 < decode y := FixedCut.trans h.1 h.2.1
-    exact andT (andT ((positive_equiv x).mpr h.1) ((bounded_equiv _ _).mpr ⟨b,h.2.2⟩))
+    exact andT (andT ((positive_equiv operand).mpr h.1) ((bounded_equiv _ _).mpr ⟨b,h.2.2⟩))
       (decideT ((orderLE h.1 b).mpr h.2.1))
 
-theorem tilt_equiv (x y : UInt64) :
-    tiltBounds x y = true ↔ 0 < decode x ∧ decode x < decode y ∧ decode y ≤ 1000 := by
+theorem tilt_equiv (operand y : UInt64) :
+    tiltBounds operand y = true ↔ 0 < decode operand ∧ decode operand < decode y ∧ decode y ≤ 1000 := by
   constructor
   · intro h
     have u := unpackAnd h
@@ -13069,7 +13069,7 @@ theorem tilt_equiv (x y : UInt64) :
     exact ⟨a,(orderLT a b.1).mp (certified u.2),b.2⟩
   · intro h
     have b := positiveUpper h.1 h.2.1
-    exact andT (andT ((positive_equiv x).mpr h.1) ((bounded_equiv _ _).mpr ⟨b,h.2.2⟩))
+    exact andT (andT ((positive_equiv operand).mpr h.1) ((bounded_equiv _ _).mpr ⟨b,h.2.2⟩))
       (decideT ((orderLT h.1 b).mpr h.2.1))
 
 end Machine
@@ -13224,10 +13224,10 @@ def dualCheck (x y z : UInt64) :=
 def stateCheck (a b c u v w : UInt64) :=
   inside a b c 10000000000000 && inside u v w 40000000000
 
-theorem weighted_exact {x b : UInt64} (h : (decode x).natAbs ≤ 24320000000000)
+theorem weighted_exact {operand b : UInt64} (h : (decode operand).natAbs ≤ 24320000000000)
     (a : 0 < decode b) (t : decode b ≤ 1000) :
-    weightedAbs x b = magnitudeWord (decode x * decode b) := by
-  have v := decoded_small (multiplication (decoded x) (decoded b))
+    weightedAbs operand b = magnitudeWord (decode operand * decode b) := by
+  have v := decoded_small (multiplication (decoded operand) (decoded b))
     (prodBound h (positiveAbs (n := 1000) a t)) (by decide)
   rw [weightedAbs,absolute_exact,v]
 
@@ -13239,9 +13239,9 @@ theorem knot_equiv {f : Source} {r : Vec3 UInt64} (m : Coefficients (plan f))
   have b := weightedMagnitude h.2.1 t.2.2.1 t.2.2.2.1
   have c := weightedMagnitude h.2.2 t.1 t.2.1
   unfold conePosition
-  rw [weighted_exact (x := r.x) (b := f 12) h.1 t.2.2.1 t.2.2.2.1,
-    weighted_exact (x := r.y) (b := f 12) h.2.1 t.2.2.1 t.2.2.2.1,
-    weighted_exact (x := r.z) (b := f 11) h.2.2 t.1 t.2.1]
+  rw [weighted_exact (operand := r.x) (b := f 12) h.1 t.2.2.1 t.2.2.2.1,
+    weighted_exact (operand := r.y) (b := f 12) h.2.1 t.2.2.1 t.2.2.2.1,
+    weighted_exact (operand := r.z) (b := f 11) h.2.2 t.1 t.2.1]
   constructor
   · intro u
     have d := unpackAnd u
@@ -13527,13 +13527,13 @@ def touchdown (s : Registers) :=
 
 def terminal (s : Registers) := touchdown s && fixedAccuracy s.f s.d
 
-theorem origin (x : UInt64) : decide (x = 0) = true ↔ decode x = 0 := by
+theorem origin (operand : UInt64) : decide (operand = 0) = true ↔ decode operand = 0 := by
   constructor
   · intro h
     rw [certified h]
     rfl
   · intro h
-    exact decideT ((identity x).symm.trans (congrArg encode h))
+    exact decideT ((identity operand).symm.trans (congrArg encode h))
 
 theorem vector_zero (r : Vec3 UInt64) : atOrigin r.x r.y r.z = true ↔ ZeroAt (pull r) :=
   ⟨fun h =>
@@ -13542,8 +13542,8 @@ theorem vector_zero (r : Vec3 UInt64) : atOrigin r.x r.y r.z = true ↔ ZeroAt (
     ⟨(origin _).mp a.1,(origin _).mp a.2,(origin _).mp t.2⟩,
     fun h => andT (andT ((origin _).mpr h.1) ((origin _).mpr h.2.1)) ((origin _).mpr h.2.2)⟩
 
-theorem unsigned_fuel {x : UInt64} (h : FuelRange (decode x)) :
-    MaxFuel x ∧ asInt x = decode x := by
+theorem unsigned_fuel {operand : UInt64} (h : FuelRange (decode operand)) :
+    MaxFuel operand ∧ asInt operand = decode operand := by
   have t := as_unsigned h.1
   have b := h.2
   rw [t] at b
@@ -13664,16 +13664,16 @@ def swept (f : Source) (k : Nat) (s next : Registers) : Bool :=
   conePosition r.x r.y r.z (f 11) (f 12) &&
     envelope (f 9) (f 10) s.f k.toUInt64 next.f v.x v.y v.z
 
-theorem as_magnitude {x : UInt64} (h : FuelRange (decode x)) :
-    x = magnitudeWord (decode x) := by
+theorem as_magnitude {operand : UInt64} (h : FuelRange (decode operand)) :
+    operand = magnitudeWord (decode operand) := by
   rw [as_unsigned h.1]
-  exact Wire.word_eq (short x.toNat_lt).symm
+  exact Wire.word_eq (short operand.toNat_lt).symm
 
-theorem earliest_equiv {x : UInt64} {k : Nat} (h : FuelRange (decode x)) (t : k < 32) :
-    earliestWord x k.toUInt64 = magnitudeWord (earliest (decode x) k) := by
+theorem earliest_equiv {operand : UInt64} {k : Nat} (h : FuelRange (decode operand)) (t : k < 32) :
+    earliestWord operand k.toUInt64 = magnitudeWord (earliest (decode operand) k) := by
   have a : k.toUInt64.toNat = k := short (Nat.lt_trans t (by decide))
   have b : asInt k.toUInt64 = ofNat k := congrArg ofNat a
-  have d := wordLE x k.toUInt64
+  have d := wordLE operand k.toUInt64
   rw [(unsigned_fuel h).2,b] at d
   unfold earliestWord earliest
   split
@@ -13682,12 +13682,12 @@ theorem earliest_equiv {x : UInt64} {k : Nat} (h : FuelRange (decode x)) (t : k 
     rw [ite_eq_right (fun v => e (d.mpr v))]
     have q := Nat.le_of_lt (Nat.lt_of_not_ge (fun u => e (UInt64.le_iff_toNat_le.mpr u)))
     rw [← b,← (unsigned_fuel h).2]
-    have w : asInt x - asInt k.toUInt64 = ofNat (x.toNat - k.toUInt64.toNat) :=
+    have w : asInt operand - asInt k.toUInt64 = ofNat (operand.toNat - k.toUInt64.toNat) :=
       (naturalSub q).symm
     rw [w]
     apply Wire.word_eq
     exact (subExact _ _ q).trans
-      (short (Nat.lt_of_le_of_lt (Nat.sub_le ..) x.toNat_lt)).symm
+      (short (Nat.lt_of_le_of_lt (Nat.sub_le ..) operand.toNat_lt)).symm
 
 theorem midpoint_test {f : Source} {k : Nat} (h : Prefix (packet f) k) (t : k ≤ 32) :
     let r := midpoint (registers (packet f) k)
@@ -15751,7 +15751,7 @@ theorem next_range {c : CertPacket} {s : Bool} {t : Int}
   have u : Applies middle c := ⟨standard h,no_premium _⟩
   exact interval h u middle_radii (by decide) p cap12 cap34 (by decide) (by decide) lo hi
 
-theorem last_range {c : CertPacket} {s : Bool} {t : Int}
+theorem terminal_range {c : CertPacket} {s : Bool} {t : Int}
     (h : Scene c s t) {e : Affine.Endpoints} (p : Affine.AffineOK c e)
     (lo : 27200000 ≤ t) (hi : t ≤ 100000000) : False := by
   have u : Applies outer c := ⟨standard h,no_premium _⟩
@@ -15773,7 +15773,7 @@ theorem exclusion {v : Int} (wide : 24028000 ≤ v ∨ v ≤ -24028000)
     | inl x => exact next_range g a y x
     | inr z =>
       cases Pivot.either_order t 100000000 with
-      | inl x => exact last_range g a z x
+      | inl x => exact terminal_range g a z x
       | inr x => exact tilt_limit g x
 
 end GFold.Crosswind

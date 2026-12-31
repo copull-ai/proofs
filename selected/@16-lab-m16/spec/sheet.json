@@ -42,7 +42,7 @@
     "ja": "倍増で失う一ビット"
   },
   "revision": "1.2.0",
-  "schema": "trism-sheet/1",
+  "schema": "copull-sheet/1",
   "scope": "local-only",
   "status": "tested",
   "summary": {

@@ -24,13 +24,13 @@ The proof assumes reversible reference engines, scaling, composition and the Kel
 
 Arguments and results are unsigned. The number gives the width in bits. Parentheses give argument order.
 
-checkWord → trism_engine_bound(c u8, d u8, x u8, y u8) → u8
+checkWord → copull_engine_bound(c u8, d u8, x u8, y u8) → u8
 
-heatWord → trism_engine_input(x u8, y u8) → u16
+heatWord → copull_engine_input(x u8, y u8) → u16
 
-pairWord → trism_engine_product(a u8, b u8) → u16
+pairWord → copull_engine_product(a u8, b u8) → u16
 
-scaleWord → trism_engine_weight(a u8, b u8, t u8) → u32
+scaleWord → copull_engine_weight(a u8, b u8, t u8) → u32
 
 ## What was checked
 

@@ -24,9 +24,9 @@ Die explizite Diffusionsdeutung verlangt denselben Schritt s/q mit positivem q, 
 
 Argumente und Ergebnisse sind vorzeichenlos. Die Zahl gibt die Bitbreite an. Die Klammer zeigt die Reihenfolge.
 
-capWord → trism_modal_cap(amplitude u8, cap u8) → u8
+capWord → copull_modal_cap(amplitude u8, cap u8) → u8
 
-measureWord → trism_modal_measure(weight u8, low u8, high u8) → u32
+measureWord → copull_modal_measure(weight u8, low u8, high u8) → u32
 
 ## Prüfumfang
 

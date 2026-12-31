@@ -52,14 +52,14 @@ for name in sin mem_ctrl div sqrt log2;do
         fi
     else
         "$out/compare" mig "$ref" "$cand" "$tmp/problem.cnf"
-        gzip -cd "$name/proof.lrat.gz" >"$tmp/proof.lrat"
+        gzip -cd "$name/proof.rup.gz" >"$tmp/proof.rup"
         (cd "$tmp";digest "$here/$name/replay.sha256" inputs)
-        "$out/rup" proof "$tmp/problem.cnf" "$tmp/proof.lrat" >"$tmp/success.log"
+        "$out/rup" proof "$tmp/problem.cnf" "$tmp/proof.rup" >"$tmp/success.log"
         grep '^UNSAT .*final empty ' "$tmp/success.log"
         "$out/compare" mig "$ref" "$tmp/flipped.v" "$tmp/wrong.cnf" >"$tmp/flip.log"
-        reject flip "$out/rup" proof "$tmp/wrong.cnf" "$tmp/proof.lrat"
-        head -c 1024 "$tmp/proof.lrat" >"$tmp/truncated.lrat"
-        reject truncated "$out/rup" proof "$tmp/problem.cnf" "$tmp/truncated.lrat"
+        reject flip "$out/rup" proof "$tmp/wrong.cnf" "$tmp/proof.rup"
+        head -c 1024 "$tmp/proof.rup" >"$tmp/truncated.rup"
+        reject truncated "$out/rup" proof "$tmp/problem.cnf" "$tmp/truncated.rup"
         if [ "$name" = sin ];then
             "$out/all24" "$ref" "$cand"
             reject bit "$out/all24" "$ref" "$tmp/flipped.v"

@@ -30,7 +30,7 @@
       "slots": [
         11
       ],
-      "source": "5e2ea6e1718cd5900b8c02bdcab6b720c3dbf4b777e772de34edf3f5c07634c4",
+      "source": "1c27802e47eb62584e93e4c224d9c1e3e34fcfe359ba9a4693c1882f0be1974a",
       "tag": "B52",
       "archived_source": "6508d12c5096e3314be572555fa057bdb5f5e19a4e52fdfa199d9734b2f58798"
     }
@@ -39,7 +39,7 @@
   "lean": "4.36.0",
   "number": 11,
   "readback": "a753f9c3ba65b2fe49733dfeabb215bc187315514f0db2ce01f7dc8f695ec117",
-  "schema": "trism-originals/1",
+  "schema": "copull-originals/1",
   "signal": {
     "line": 1173,
     "tag": "B52",

@@ -1779,7 +1779,7 @@ theorem at_most (a b c d : UInt64) (ha : a.toNat â‰¤ 4294967295) (hb : b.toNat â
     exact Nat.lt_of_le_of_lt (Nat.add_le_add (Nat.add_le_add (Nat.mul_le_mul ha hb) hc) hd) (by decide)
   rw [small_add _ _ total,ab]
 
-theorem residual_bound (x y : UInt64) :
+theorem remainder_estimate (x y : UInt64) :
     radix*(bottom x).toNat+(bottom y).toNat < width :=
   Nat.lt_of_le_of_lt (Nat.add_le_add (Nat.mul_le_mul_left radix (low_bound x)) (low_bound y))
     (by decide)
@@ -1807,7 +1807,7 @@ theorem core (a b : UInt64) :
       (top c).toNat (bottom c).toNat (top d).toNat (bottom d).toNat
       ((natural_halves (x*y)).trans xy) ((natural_halves c).trans uc) ((natural_halves d).trans vd)).trans
       (congr (congrArg Nat.mul (natural_halves a)) (natural_halves b))
-  have pair := recover _ _ _ r (by decide : 0 < width) (residual_bound d (x*y)) all
+  have pair := recover _ _ _ r (by decide : 0 < width) (remainder_estimate d (x*y)) all
   rw [pair.2]
   exact all
 

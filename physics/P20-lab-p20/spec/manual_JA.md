@@ -24,11 +24,11 @@ z=7 で静止すると両距離は25。z=0、速さ672では両距離は24で、
 
 各入力と出力は符号なし整数。数値はビット幅。括弧内は引数の順序。
 
-sourceWord → trism_jacobi_source(k u16, r u8, s u8) → u32
+sourceWord → copull_jacobi_source(k u16, r u8, s u8) → u32
 
-speedWord → trism_jacobi_speed(v u16) → u32
+speedWord → copull_jacobi_speed(v u16) → u32
 
-spinWord → trism_jacobi_spin(w u8, x u8) → u32
+spinWord → copull_jacobi_spin(w u8, x u8) → u32
 
 ## 数値の根拠
 

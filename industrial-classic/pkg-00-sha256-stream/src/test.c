@@ -303,27 +303,30 @@ static void check_flash(const char *root) {
     avr = read_text_file(avr_p, NULL);
     portable = read_text_file(c99_p, NULL);
 
-    sep = strstr(avr, "#include \"sha256.h\"");
-    require(sep != NULL, "avr8 include marker");
-    {
-        size_t glen = (size_t)(sep - avr);
-        char *guard = (char *)malloc(glen + 1u);
-        require(guard != NULL, "oom");
-        memcpy(guard, avr, glen);
-        guard[glen] = '\0';
-        require(strstr(guard, "#if !defined(__AVR_ATmega328P__)") != NULL &&
-                strstr(guard, "#error ") != NULL, "avr8 guard");
-        nl1 = strchr(portable, '\n'); require(nl1 != NULL, "portable notice");
-        nl2 = strchr(nl1 + 1, '\n'); require(nl2 != NULL, "portable notice");
-        notice_len = (size_t)((nl2 + 1) - portable);
-        require(glen >= notice_len && memcmp(guard, portable, notice_len) == 0, "avr8 notice");
-        free(guard);
-    }
+    nl1 = strchr(portable, '\n'); require(nl1 != NULL, "portable notice");
+    nl2 = strchr(nl1 + 1, '\n'); require(nl2 != NULL, "portable notice");
+    notice_len = (size_t)((nl2 + 1) - portable);
+    require(strlen(avr) >= notice_len && memcmp(avr, portable, notice_len) == 0, "avr8 notice");
 
-    t1 = replace_exact(sep, "#include <avr/pgmspace.h>\n", "", 1u);
-    t2 = replace_exact(t1, " PROGMEM =", " =", 2u); free(t1);
-    t3 = replace_exact(t2, "pgm_read_dword(&round_word[j])", "round_word[j]", 1u); free(t2);
-    t4 = replace_exact(t3, "pgm_read_dword(&initial[i])", "initial[i]", 1u); free(t3);
+    /* Match both memory access paths and the target restriction, including
+       their order. Only these exact storage differences may be normalized. */
+    sep = avr + notice_len;
+    t1 = replace_exact(sep,
+        "#include \"../c99/sha256.h\"\n"
+        "#if defined(__AVR_ATmega328P__)\n"
+        "#include <avr/pgmspace.h>\n"
+        "#define TABLE_MEMORY PROGMEM\n"
+        "#define READ_WORD(addr) pgm_read_dword(addr)\n"
+        "#elif defined(__AVR__)\n"
+        "#error \"This layout targets the ATmega328P\"\n"
+        "#else\n"
+        "/* The host replay reads the same tables through ordinary C pointers. */\n"
+        "#define TABLE_MEMORY\n"
+        "#define READ_WORD(addr) (*(addr))\n"
+        "#endif\n", "#include \"sha256.h\"\n", 1u);
+    t2 = replace_exact(t1, " TABLE_MEMORY =", " =", 2u); free(t1);
+    t3 = replace_exact(t2, "READ_WORD(&round_word[j])", "round_word[j]", 1u); free(t2);
+    t4 = replace_exact(t3, "READ_WORD(&initial[i])", "initial[i]", 1u); free(t3);
 
     require(strcmp(portable + notice_len, t4) == 0, "avr8 body differs from portable c99");
     free(t4); free(avr); free(portable);

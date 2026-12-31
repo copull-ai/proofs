@@ -1,0 +1,1 @@
+{"programs":7,"static":5,"dynamic":2,"max_qubits":13,"lookup_high_bits":2,"lookup_low_bits":1,"lookup_rows":8,"addresses":64,"pauli_rows":9,"kraus_branches":6,"sector_dimension":6,"logical_dimension":1024,"valid_word_inputs":8388608,"rejected_masks":63,"outside_sector_witnesses":10,"l1_before":84,"l1_after":64,"dual_lower_bound":64,"unit":[3,128]}

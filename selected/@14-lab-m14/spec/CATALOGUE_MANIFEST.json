@@ -26,7 +26,7 @@
   "sources": [
     {
       "filename": "proof/B51.lean",
-      "source_sha256": "2d18a262d9982c71279233fb5a9ce367aca543c907f5f6038559526c4125d89e",
+      "source_sha256": "e3b374d2e1d7a8a706feb2a7d2ef8409789255ebd1e2607f504795cee853dea7",
       "signatures": [
         {
           "declaration": "theorem exact_W_3_6 : IsExactVdW3 6 32",

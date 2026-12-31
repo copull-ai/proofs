@@ -2,8 +2,8 @@ cff-version: 1.2.0
 # Natsuki Yamaguchi | https://copull.ai | https://github.com/copull-ai/proofs
 type: software
 message: "Cite the exact Git revision and file. Please also credit the original matrix or circuit authors when using their data."
-title: "Lean formalizations and exact certificates"
-version: "0.37"
+title: "Lean 4.36.0 proofs with empty axiom ledgers and exact C99 certificates"
+version: "0.38"
 authors:
   - family-names: "Yamaguchi"
     given-names: "Natsuki"
@@ -11,5 +11,8 @@ keywords:
   - "Lean 4.36.0"
   - "formal proof"
   - "certificate verification"
+  - "quantum circuits"
+  - "integer arithmetic"
+  - "ISO C99"
 url: "https://copull.ai"
 repository-code: "https://github.com/copull-ai/proofs"

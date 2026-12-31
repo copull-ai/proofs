@@ -1,8 +1,8 @@
 {
   "abi": {
-    "l_Relax_armWord": "trism_relax_arm",
-    "l_Relax_decayWord": "trism_relax_decay",
-    "l_Relax_scaleWord": "trism_relax_scale"
+    "l_Relax_armWord": "copull_relax_arm",
+    "l_Relax_decayWord": "copull_relax_decay",
+    "l_Relax_scaleWord": "copull_relax_scale"
   },
   "author_sha256": "cedfc0b8d194cc07d559e2e63a8d96e86baa8da8c19e4245397ba4d08c9d12ac",
   "closure": 687,

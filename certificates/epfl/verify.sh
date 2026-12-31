@@ -33,8 +33,7 @@ if command -v shasum >/dev/null 2>&1; then
 else
     sha256sum -c SHA256SUMS > "$work/hashes"
 fi
-find . -type f ! -path './SHA256SUMS' ! -path './receipts/originals.json' \
-    ! -path './proof/scope.json' -print | sed 's@^\./@@' | sort > "$work/list"
+find . -type f ! -path './SHA256SUMS' -print | sed 's@^\./@@' | sort > "$work/list"
 cut -c 67- SHA256SUMS | sort > "$work/expected"
 cmp "$work/expected" "$work/list"
 echo 'PASS  verification input hashes and file list'
@@ -120,8 +119,8 @@ proofs=0
 models=0
 while IFS= read -r cnf; do
     case "$cnf" in
-    */problem.cnf) proof=$(dirname "$cnf")/proof.lrat; model=$(dirname "$cnf")/model.txt;;
-    *) proof=$(dirname "$cnf")/$(basename "$cnf" .cnf).lrat; model=$(dirname "$cnf")/$(basename "$cnf" .cnf).model;;
+    */problem.cnf) proof=$(dirname "$cnf")/proof.rup; model=$(dirname "$cnf")/model.txt;;
+    *) proof=$(dirname "$cnf")/$(basename "$cnf" .cnf).rup; model=$(dirname "$cnf")/$(basename "$cnf" .cnf).model;;
     esac
     printf '%s  ' "$cnf"
     if [ -s "$proof" ]; then
@@ -153,8 +152,8 @@ awk '/^\.end/ {print ".names spare"; print "1"} {print}' "$c" > "$work/dead.blif
 reject 'unused or non-LUT' "$work/small" cavlc reference/epfl/cavlc.blif "$work/dead.blif"
 sed 's/assign y0 = n/assign y0 = ~n/' "$v" > "$work/inverted.v"
 reject 'output polarity' "$work/voter" "$work/inverted.v"
-printf '17985 0 0\n' > "$work/no-hints.lrat"
-reject 'missing contradiction' "$work/rup" proof proofs/isolation/n8/problem.cnf "$work/no-hints.lrat"
+printf '17985 0 0\n' > "$work/no-hints.rup"
+reject 'missing contradiction' "$work/rup" proof proofs/isolation/n8/problem.cnf "$work/no-hints.rup"
 printf 's SATISFIABLE\nv 1 0\n' > "$work/partial.model"
 reject 'model size' "$work/rup" model proofs/isolation/n7/problem.cnf "$work/partial.model"
 awk 'NR==1 {$1=3} {print}' proofs/square/aig/witness.txt > "$work/swapped.txt"

@@ -1,9 +1,9 @@
 {
   "abi": {
-    "l_VortexClock_growthWord": "trism_vortex_growth",
-    "l_VortexClock_maximumWord": "trism_vortex_maximum",
-    "l_VortexClock_observeWord": "trism_vortex_observe",
-    "l_VortexClock_safeWord": "trism_vortex_safe"
+    "l_VortexClock_growthWord": "copull_vortex_growth",
+    "l_VortexClock_maximumWord": "copull_vortex_maximum",
+    "l_VortexClock_observeWord": "copull_vortex_observe",
+    "l_VortexClock_safeWord": "copull_vortex_safe"
   },
   "author_sha256": "86a8d9e26d3ff65d04f3f3ffaa1ae3272c2ef9bcba1990b4fa8d81814a6aeda3",
   "closure": 527,

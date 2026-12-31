@@ -190,7 +190,7 @@ int main(int argc, char **argv) {
         l_argv[n++] = "stack-size=0";
         l_argv[n++] = "--initial-memory=65536";
         l_argv[n++] = "--max-memory=65536";
-        l_argv[n++] = "--export=trism_word";
+        l_argv[n++] = "--export=copull_word";
         l_argv[n++] = "word.o";
         l_argv[n++] = "-o";
         l_argv[n++] = "ramp.wasm";

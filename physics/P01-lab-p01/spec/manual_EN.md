@@ -24,9 +24,9 @@ The heat interpretation requires one step s/q with q positive, q(x−a)=sx and q
 
 Arguments and results are unsigned. The number gives the width in bits. Parentheses give argument order.
 
-capWord → trism_modal_cap(amplitude u8, cap u8) → u8
+capWord → copull_modal_cap(amplitude u8, cap u8) → u8
 
-measureWord → trism_modal_measure(weight u8, low u8, high u8) → u32
+measureWord → copull_modal_measure(weight u8, low u8, high u8) → u32
 
 ## What was checked
 

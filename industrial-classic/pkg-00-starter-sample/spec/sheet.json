@@ -39,7 +39,7 @@
     "simulation": [
       "src/cpp20/rampstep.cpp",
       "src/simulation/HOWTO.md",
-      "src/simulation/sf_trism_word.c"
+      "src/simulation/sf_copull_word.c"
     ],
     "wasm": [
       "src/wasm/ramp.wasm",
@@ -64,7 +64,7 @@
     "ja": "1カウント刻みの変化率制限"
   },
   "revision": "1.0.2",
-  "schema": "trism-sheet/1",
+  "schema": "copull-sheet/1",
   "scope": "local-only",
   "status": "sealed",
   "summary": {

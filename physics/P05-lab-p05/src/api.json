@@ -1,6 +1,6 @@
 {
   "crestWord": {
-    "entry": "trism_bernoulli_crest",
+    "entry": "copull_bernoulli_crest",
     "examples": [
       [
         0,
@@ -142,7 +142,7 @@
     "result": 8
   },
   "fluxWord": {
-    "entry": "trism_bernoulli_flux",
+    "entry": "copull_bernoulli_flux",
     "examples": [
       [
         0,
@@ -284,7 +284,7 @@
     "result": 32
   },
   "headWord": {
-    "entry": "trism_bernoulli_head",
+    "entry": "copull_bernoulli_head",
     "examples": [
       [
         0,

@@ -24,15 +24,15 @@ Ein positiver gemeinsamer Massenfluss ist nötig. Ein Bezugssystemwechsel oder d
 
 Argumente und Ergebnisse sind vorzeichenlos. Die Zahl gibt die Bitbreite an. Die Klammer zeigt die Reihenfolge.
 
-entropyWord → trism_shock_entropy(r u8, P u8, s u8, Q u8) → u8
+entropyWord → copull_shock_entropy(r u8, P u8, s u8, Q u8) → u8
 
-heatWord → trism_shock_weight(P u8, u u8) → u32
+heatWord → copull_shock_weight(P u8, u u8) → u32
 
-massWord → trism_shock_mass(rho u8, u u8) → u16
+massWord → copull_shock_mass(rho u8, u u8) → u16
 
-powerWord → trism_shock_energy(rho u8, u u8, P u8) → u32
+powerWord → copull_shock_energy(rho u8, u u8, P u8) → u32
 
-thrustWord → trism_shock_momentum(rho u8, u u8, P u8) → u32
+thrustWord → copull_shock_momentum(rho u8, u u8, P u8) → u32
 
 ## Prüfumfang
 

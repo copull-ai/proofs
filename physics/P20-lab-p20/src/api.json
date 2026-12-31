@@ -1,6 +1,6 @@
 {
   "sourceWord": {
-    "entry": "trism_jacobi_source",
+    "entry": "copull_jacobi_source",
     "examples": [
       [
         0,
@@ -176,7 +176,7 @@
     "result": 32
   },
   "speedWord": {
-    "entry": "trism_jacobi_speed",
+    "entry": "copull_jacobi_speed",
     "examples": [
       [
         0
@@ -284,7 +284,7 @@
     "result": 32
   },
   "spinWord": {
-    "entry": "trism_jacobi_spin",
+    "entry": "copull_jacobi_spin",
     "examples": [
       [
         0,

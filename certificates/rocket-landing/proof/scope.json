@@ -1,6 +1,6 @@
 {
   "lean": "4.36.0",
   "subjects": {
-    "proof/GFoldLosslessSOCP.lean": "2eb93e1bccdd67e614d083db76ab6846b780a352832db011e4e760d1548da560"
+    "proof/GFoldLosslessSOCP.lean": "a77843d8a86d6408fc33aaf3707634f824274e8788a9766a14a0debf5cc3a6f7"
   }
 }

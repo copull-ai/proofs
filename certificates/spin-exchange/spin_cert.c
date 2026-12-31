@@ -8,11 +8,175 @@
 typedef uint32_t Word;
 typedef uint64_t Wide;
 
-/* Each local phase is measured in units of pi/4. */
-static Word toggle(Word x, Word y, Word a) {
-    return a ^ (x & y);
+/* The Boolean inputs below are exactly 0 or 1. The three functions
+ * implement Exchange.toggle, Exchange.first and Exchange.second. */
+#define LEAN_EXPORT static inline
+#if defined(__GNUC__)
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Wunused-label"
+#endif
+LEAN_EXPORT uint8_t l_Exchange_toggle(uint8_t v_x_7_, uint8_t v_y_8_, uint8_t v_a_9_){
+_start:
+{
+uint8_t v___y_11_; uint8_t v___y_15_; 
+if (v_x_7_ == 0)
+{
+v___y_15_ = v_x_7_;
+goto v___jp_14_;
 }
+else
+{
+if (v_y_8_ == 0)
+{
+v___y_15_ = v_y_8_;
+goto v___jp_14_;
+}
+else
+{
+v___y_11_ = v_a_9_;
+goto v___jp_10_;
+}
+}
+v___jp_10_:
+{
+if (v___y_11_ == 0)
+{
+uint8_t v___x_12_; 
+v___x_12_ = 1;
+return v___x_12_;
+}
+else
+{
+uint8_t v___x_13_; 
+v___x_13_ = 0;
+return v___x_13_;
+}
+}
+v___jp_14_:
+{
+if (v_a_9_ == 0)
+{
+return v_a_9_;
+}
+else
+{
+v___y_11_ = v___y_15_;
+goto v___jp_10_;
+}
+}
+}
+}
+LEAN_EXPORT uint8_t l_Exchange_first(uint8_t v_a_24_, uint8_t v_b_25_, uint8_t v_c_26_){
+_start:
+{
+if (v_c_26_ == 0)
+{
+if (v_a_24_ == 0)
+{
+goto v___jp_30_;
+}
+else
+{
+goto v___jp_27_;
+}
+}
+else
+{
+if (v_a_24_ == 0)
+{
+goto v___jp_27_;
+}
+else
+{
+goto v___jp_30_;
+}
+}
+v___jp_27_:
+{
+uint8_t v___x_28_; uint8_t v___x_29_; 
+v___x_28_ = 1;
+v___x_29_ = l_Exchange_toggle(v_b_25_, v___x_28_, v_c_26_);
+return v___x_29_;
+}
+v___jp_30_:
+{
+uint8_t v___x_31_; uint8_t v___x_32_; 
+v___x_31_ = 0;
+v___x_32_ = l_Exchange_toggle(v_b_25_, v___x_31_, v_c_26_);
+return v___x_32_;
+}
+}
+}
+LEAN_EXPORT uint8_t l_Exchange_second(uint8_t v_b_41_, uint8_t v_c_42_, uint8_t v_d_43_){
+_start:
+{
+uint8_t v___y_45_; 
+if (v_d_43_ == 0)
+{
+if (v_b_41_ == 0)
+{
+goto v___jp_50_;
+}
+else
+{
+goto v___jp_48_;
+}
+}
+else
+{
+if (v_b_41_ == 0)
+{
+goto v___jp_48_;
+}
+else
+{
+goto v___jp_50_;
+}
+}
+v___jp_44_:
+{
+uint8_t v___x_46_; 
+v___x_46_ = l_Exchange_toggle(v_c_42_, v___y_45_, v_d_43_);
+if (v_c_42_ == 0)
+{
+if (v___x_46_ == 0)
+{
+uint8_t v___x_47_; 
+v___x_47_ = 1;
+return v___x_47_;
+}
+else
+{
+return v_c_42_;
+}
+}
+else
+{
+return v___x_46_;
+}
+}
+v___jp_48_:
+{
+uint8_t v___x_49_; 
+v___x_49_ = 1;
+v___y_45_ = v___x_49_;
+goto v___jp_44_;
+}
+v___jp_50_:
+{
+uint8_t v___x_51_; 
+v___x_51_ = 0;
+v___y_45_ = v___x_51_;
+goto v___jp_44_;
+}
+}
+}
+#if defined(__GNUC__)
+#pragma GCC diagnostic pop
+#endif
+#undef LEAN_EXPORT
 
+/* Each local phase is measured in units of pi/4. */
 static int phase_test(void) {
     Word row;
     for (row = 0u; row < 16u; ++row) {
@@ -20,11 +184,13 @@ static int phase_test(void) {
         const Word b = row >> 1u & 1u;
         const Word c = row >> 2u & 1u;
         const Word d = row >> 3u;
-        const Word p = toggle(b, a ^ c, c);
-        const Word q = toggle(c, b ^ d, d) ^ c ^ 1u;
+        const Word p = l_Exchange_first((uint8_t)a, (uint8_t)b, (uint8_t)c);
+        const Word q = l_Exchange_second((uint8_t)b, (uint8_t)c, (uint8_t)d);
         if (p != (b ? a : c) || q != (c ? b : (1u - d))) return 1;
         if (d + p + q != 1u + a*b + c*d) return 2;
-        if (toggle(b, a ^ c, p) != c || toggle(c, b ^ d, q ^ c ^ 1u) != d) return 3;
+        if (l_Exchange_toggle((uint8_t)b, (uint8_t)(a ^ c), (uint8_t)p) != c ||
+            l_Exchange_toggle((uint8_t)c, (uint8_t)(b ^ d), (uint8_t)(q ^ c ^ 1u)) != d)
+            return 3;
         if (c + (c ^ a ^ b) + 2u*a*b != (c ^ a) + (c ^ b) + 4u*a*b*c) return 4;
     }
     return 0;

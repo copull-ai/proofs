@@ -24,11 +24,11 @@ The physical energy has time-independent bounds in the positive definite range. 
 
 Arguments and results are unsigned. The number gives the width in bits. Parentheses give argument order.
 
-kickWord → trism_verlet_kick(t u8, x u8) → u16
+kickWord → copull_verlet_kick(t u8, x u8) → u16
 
-scaleWord → trism_verlet_scale(s u8, x u8) → u32
+scaleWord → copull_verlet_scale(s u8, x u8) → u32
 
-stableWord → trism_verlet_stable(s u8, t u8) → u8
+stableWord → copull_verlet_stable(s u8, t u8) → u8
 
 ## What was checked
 

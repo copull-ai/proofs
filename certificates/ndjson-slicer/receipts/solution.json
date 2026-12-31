@@ -1,0 +1,766 @@
+{
+  "schema": "export-cover/1",
+  "source": "solution",
+  "raw_sha256": "c3072ccce91fe4e6e9cd4019a5508ec39d721cca6058f24f0f20f2fb586dc5c7",
+  "plan_sha256": "69ca396bacbd667132c896e0bf931b9000f7a41f80411c313fe409972f12ca88",
+  "plan_body_sha256": "4caaa462a214e2c10034a4f99eabe47a1066689de6e9a8e6cd4e4ad51b6495a8",
+  "indices_sha256": "9f9a36eaca76ef558e0f4774bf6b809bd92a2e18540902c6c7b16b1a3ccff1d0",
+  "request_sha256": "341428fd6f23b84e8ca8b078dfff2963baf9b7beca7c22f821096b2156da2792",
+  "runs": {
+    "names": 293087,
+    "levels": 4516,
+    "expressions": 18124530,
+    "declarations": 117880
+  },
+  "inventory": {
+    "comparator": 3858,
+    "declarations": 2314919,
+    "direct_proofs_with_sorryAx": null,
+    "kinds": {
+      "axiom": 3,
+      "def": 389577,
+      "inductive": 29638,
+      "opaque": 229,
+      "quot": 4,
+      "thm": 1895468
+    },
+    "last_scanned_row": 1714615667,
+    "names": 20514150,
+    "side": "solution",
+    "sorryAx_in": null,
+    "target_kinds": {
+      "thm": 3858
+    }
+  },
+  "headline_unaugmented": {
+    "mask_hex": "fffffff800000000",
+    "names": 20514147,
+    "levels": 23558,
+    "expressions": 1691763034,
+    "declarations": 2314916,
+    "targets": 3858,
+    "direct_holes": null
+  },
+  "headline_paired": {
+    "mask_hex": "000000001fffffff",
+    "names": 20514147,
+    "levels": 23558,
+    "expressions": 1691763034,
+    "declarations": 2314916,
+    "targets": 3858,
+    "direct_holes": null
+  },
+  "additional_group": {
+    "mask_hex": "0000000020000000",
+    "names": 528244,
+    "levels": 3848,
+    "expressions": 12741146,
+    "declarations": 78828,
+    "targets": 354,
+    "direct_holes": null
+  },
+  "residual": {
+    "mask_hex": "0000000040000000",
+    "names": 2649,
+    "levels": 25,
+    "expressions": 13373,
+    "declarations": 406,
+    "targets": 0,
+    "direct_holes": null
+  },
+  "before_residual": {
+    "mask_hex": "000000003fffffff",
+    "names": 20514147,
+    "levels": 23558,
+    "expressions": 1691763034,
+    "declarations": 2314916,
+    "targets": 3858,
+    "direct_holes": null
+  },
+  "union": {
+    "mask_hex": "000000007fffffff",
+    "names": 20514150,
+    "levels": 23558,
+    "expressions": 1691763039,
+    "declarations": 2314919,
+    "targets": 3858,
+    "direct_holes": null
+  },
+  "additional_comparator_positions": [
+    57,
+    344,
+    915,
+    1633,
+    1676,
+    1678,
+    1726,
+    1736,
+    2023,
+    2025,
+    2026,
+    2027,
+    2147,
+    2148,
+    2209,
+    2225,
+    2271,
+    2413,
+    3850
+  ],
+  "outside_original_29_count": 0,
+  "common_7_to_29": {
+    "names": 14766891,
+    "levels": 22949,
+    "expressions": 1229391490,
+    "declarations": 1740522
+  },
+  "lanes": [
+    {
+      "lane": 0,
+      "mask_hex": "0000000000000001",
+      "names": 1459795,
+      "levels": 10235,
+      "expressions": 66502843,
+      "declarations": 196844,
+      "targets": 361,
+      "direct_holes": null
+    },
+    {
+      "lane": 1,
+      "mask_hex": "0000000000000002",
+      "names": 1460512,
+      "levels": 10262,
+      "expressions": 65941173,
+      "declarations": 197008,
+      "targets": 364,
+      "direct_holes": null
+    },
+    {
+      "lane": 2,
+      "mask_hex": "0000000000000004",
+      "names": 1603840,
+      "levels": 10468,
+      "expressions": 65990471,
+      "declarations": 214116,
+      "targets": 655,
+      "direct_holes": null
+    },
+    {
+      "lane": 3,
+      "mask_hex": "0000000000000008",
+      "names": 1266807,
+      "levels": 6111,
+      "expressions": 51865006,
+      "declarations": 163270,
+      "targets": 608,
+      "direct_holes": null
+    },
+    {
+      "lane": 4,
+      "mask_hex": "0000000000000010",
+      "names": 1713765,
+      "levels": 7144,
+      "expressions": 75613898,
+      "declarations": 221906,
+      "targets": 827,
+      "direct_holes": null
+    },
+    {
+      "lane": 5,
+      "mask_hex": "0000000000000020",
+      "names": 438628,
+      "levels": 4214,
+      "expressions": 12956049,
+      "declarations": 67206,
+      "targets": 927,
+      "direct_holes": null
+    },
+    {
+      "lane": 6,
+      "mask_hex": "0000000000000040",
+      "names": 19518255,
+      "levels": 23324,
+      "expressions": 1617991704,
+      "declarations": 2211676,
+      "targets": 3152,
+      "direct_holes": null
+    },
+    {
+      "lane": 7,
+      "mask_hex": "0000000000000080",
+      "names": 14944489,
+      "levels": 23044,
+      "expressions": 1240967365,
+      "declarations": 1763643,
+      "targets": 2682,
+      "direct_holes": null
+    },
+    {
+      "lane": 8,
+      "mask_hex": "0000000000000100",
+      "names": 14984140,
+      "levels": 23046,
+      "expressions": 1243509814,
+      "declarations": 1767791,
+      "targets": 2697,
+      "direct_holes": null
+    },
+    {
+      "lane": 9,
+      "mask_hex": "0000000000000200",
+      "names": 14984141,
+      "levels": 23046,
+      "expressions": 1243509815,
+      "declarations": 1767792,
+      "targets": 2698,
+      "direct_holes": null
+    },
+    {
+      "lane": 10,
+      "mask_hex": "0000000000000400",
+      "names": 14951741,
+      "levels": 23044,
+      "expressions": 1241475552,
+      "declarations": 1764556,
+      "targets": 2694,
+      "direct_holes": null
+    },
+    {
+      "lane": 11,
+      "mask_hex": "0000000000000800",
+      "names": 14991450,
+      "levels": 23055,
+      "expressions": 1243975127,
+      "declarations": 1768506,
+      "targets": 2704,
+      "direct_holes": null
+    },
+    {
+      "lane": 12,
+      "mask_hex": "0000000000001000",
+      "names": 14940134,
+      "levels": 23044,
+      "expressions": 1240912912,
+      "declarations": 1763232,
+      "targets": 2676,
+      "direct_holes": null
+    },
+    {
+      "lane": 13,
+      "mask_hex": "0000000000002000",
+      "names": 14949521,
+      "levels": 23044,
+      "expressions": 1241485930,
+      "declarations": 1764379,
+      "targets": 2677,
+      "direct_holes": null
+    },
+    {
+      "lane": 14,
+      "mask_hex": "0000000000004000",
+      "names": 14846114,
+      "levels": 22983,
+      "expressions": 1235110761,
+      "declarations": 1750277,
+      "targets": 2538,
+      "direct_holes": null
+    },
+    {
+      "lane": 15,
+      "mask_hex": "0000000000008000",
+      "names": 14944491,
+      "levels": 23044,
+      "expressions": 1240967355,
+      "declarations": 1763643,
+      "targets": 2682,
+      "direct_holes": null
+    },
+    {
+      "lane": 16,
+      "mask_hex": "0000000000010000",
+      "names": 14777983,
+      "levels": 22949,
+      "expressions": 1230096703,
+      "declarations": 1741625,
+      "targets": 2514,
+      "direct_holes": null
+    },
+    {
+      "lane": 17,
+      "mask_hex": "0000000000020000",
+      "names": 15697019,
+      "levels": 23061,
+      "expressions": 1290127726,
+      "declarations": 1844325,
+      "targets": 2721,
+      "direct_holes": null
+    },
+    {
+      "lane": 18,
+      "mask_hex": "0000000000040000",
+      "names": 14869041,
+      "levels": 22984,
+      "expressions": 1237135863,
+      "declarations": 1753030,
+      "targets": 2593,
+      "direct_holes": null
+    },
+    {
+      "lane": 19,
+      "mask_hex": "0000000000080000",
+      "names": 14884210,
+      "levels": 22986,
+      "expressions": 1238776886,
+      "declarations": 1753757,
+      "targets": 2707,
+      "direct_holes": null
+    },
+    {
+      "lane": 20,
+      "mask_hex": "0000000000100000",
+      "names": 14953342,
+      "levels": 22985,
+      "expressions": 1242439399,
+      "declarations": 1761657,
+      "targets": 2655,
+      "direct_holes": null
+    },
+    {
+      "lane": 21,
+      "mask_hex": "0000000000200000",
+      "names": 14994770,
+      "levels": 23055,
+      "expressions": 1244310799,
+      "declarations": 1768867,
+      "targets": 2708,
+      "direct_holes": null
+    },
+    {
+      "lane": 22,
+      "mask_hex": "0000000000400000",
+      "names": 14982330,
+      "levels": 23047,
+      "expressions": 1244522927,
+      "declarations": 1767246,
+      "targets": 2823,
+      "direct_holes": null
+    },
+    {
+      "lane": 23,
+      "mask_hex": "0000000000800000",
+      "names": 14871871,
+      "levels": 22983,
+      "expressions": 1237338859,
+      "declarations": 1752665,
+      "targets": 2642,
+      "direct_holes": null
+    },
+    {
+      "lane": 24,
+      "mask_hex": "0000000001000000",
+      "names": 14971086,
+      "levels": 23059,
+      "expressions": 1244364447,
+      "declarations": 1766005,
+      "targets": 2737,
+      "direct_holes": null
+    },
+    {
+      "lane": 25,
+      "mask_hex": "0000000002000000",
+      "names": 14957228,
+      "levels": 22993,
+      "expressions": 1242080246,
+      "declarations": 1765581,
+      "targets": 2655,
+      "direct_holes": null
+    },
+    {
+      "lane": 26,
+      "mask_hex": "0000000004000000",
+      "names": 15010610,
+      "levels": 23060,
+      "expressions": 1247329062,
+      "declarations": 1770624,
+      "targets": 2818,
+      "direct_holes": null
+    },
+    {
+      "lane": 27,
+      "mask_hex": "0000000008000000",
+      "names": 14892772,
+      "levels": 22986,
+      "expressions": 1240221699,
+      "declarations": 1754676,
+      "targets": 2811,
+      "direct_holes": null
+    },
+    {
+      "lane": 28,
+      "mask_hex": "0000000010000000",
+      "names": 15026756,
+      "levels": 23060,
+      "expressions": 1248237440,
+      "declarations": 1772446,
+      "targets": 2843,
+      "direct_holes": null
+    },
+    {
+      "lane": 29,
+      "mask_hex": "0000000020000000",
+      "names": 528244,
+      "levels": 3848,
+      "expressions": 12741146,
+      "declarations": 78828,
+      "targets": 354,
+      "direct_holes": null
+    },
+    {
+      "lane": 30,
+      "mask_hex": "0000000040000000",
+      "names": 2649,
+      "levels": 25,
+      "expressions": 13373,
+      "declarations": 406,
+      "targets": 0,
+      "direct_holes": null
+    },
+    {
+      "lane": 31,
+      "mask_hex": "0000000080000000",
+      "names": 10839240,
+      "levels": 22633,
+      "expressions": 837809610,
+      "declarations": 1325686,
+      "targets": 2388,
+      "direct_holes": null
+    },
+    {
+      "lane": 32,
+      "mask_hex": "0000000100000000",
+      "names": 20514150,
+      "levels": 23558,
+      "expressions": 1691763039,
+      "declarations": 2314919,
+      "targets": 3858,
+      "direct_holes": null
+    },
+    {
+      "lane": 33,
+      "mask_hex": "0000000200000000",
+      "names": 10578860,
+      "levels": 10120,
+      "expressions": 886115519,
+      "declarations": 1148099,
+      "targets": 3748,
+      "direct_holes": null
+    },
+    {
+      "lane": 34,
+      "mask_hex": "0000000400000000",
+      "names": 20514147,
+      "levels": 23558,
+      "expressions": 1691763034,
+      "declarations": 2314916,
+      "targets": 3858,
+      "direct_holes": null
+    },
+    {
+      "lane": 35,
+      "mask_hex": "0000000800000000",
+      "names": 1459795,
+      "levels": 10235,
+      "expressions": 66502843,
+      "declarations": 196844,
+      "targets": 361,
+      "direct_holes": null
+    },
+    {
+      "lane": 36,
+      "mask_hex": "0000001000000000",
+      "names": 1460512,
+      "levels": 10262,
+      "expressions": 65941173,
+      "declarations": 197008,
+      "targets": 364,
+      "direct_holes": null
+    },
+    {
+      "lane": 37,
+      "mask_hex": "0000002000000000",
+      "names": 1603840,
+      "levels": 10468,
+      "expressions": 65990471,
+      "declarations": 214116,
+      "targets": 655,
+      "direct_holes": null
+    },
+    {
+      "lane": 38,
+      "mask_hex": "0000004000000000",
+      "names": 1266807,
+      "levels": 6111,
+      "expressions": 51865006,
+      "declarations": 163270,
+      "targets": 608,
+      "direct_holes": null
+    },
+    {
+      "lane": 39,
+      "mask_hex": "0000008000000000",
+      "names": 1713765,
+      "levels": 7144,
+      "expressions": 75613898,
+      "declarations": 221906,
+      "targets": 827,
+      "direct_holes": null
+    },
+    {
+      "lane": 40,
+      "mask_hex": "0000010000000000",
+      "names": 438628,
+      "levels": 4214,
+      "expressions": 12956049,
+      "declarations": 67206,
+      "targets": 927,
+      "direct_holes": null
+    },
+    {
+      "lane": 41,
+      "mask_hex": "0000020000000000",
+      "names": 19518255,
+      "levels": 23324,
+      "expressions": 1617991704,
+      "declarations": 2211676,
+      "targets": 3152,
+      "direct_holes": null
+    },
+    {
+      "lane": 42,
+      "mask_hex": "0000040000000000",
+      "names": 14944489,
+      "levels": 23044,
+      "expressions": 1240967365,
+      "declarations": 1763643,
+      "targets": 2682,
+      "direct_holes": null
+    },
+    {
+      "lane": 43,
+      "mask_hex": "0000080000000000",
+      "names": 14984140,
+      "levels": 23046,
+      "expressions": 1243509814,
+      "declarations": 1767791,
+      "targets": 2697,
+      "direct_holes": null
+    },
+    {
+      "lane": 44,
+      "mask_hex": "0000100000000000",
+      "names": 14984141,
+      "levels": 23046,
+      "expressions": 1243509815,
+      "declarations": 1767792,
+      "targets": 2698,
+      "direct_holes": null
+    },
+    {
+      "lane": 45,
+      "mask_hex": "0000200000000000",
+      "names": 14951741,
+      "levels": 23044,
+      "expressions": 1241475552,
+      "declarations": 1764556,
+      "targets": 2694,
+      "direct_holes": null
+    },
+    {
+      "lane": 46,
+      "mask_hex": "0000400000000000",
+      "names": 14991450,
+      "levels": 23055,
+      "expressions": 1243975127,
+      "declarations": 1768506,
+      "targets": 2704,
+      "direct_holes": null
+    },
+    {
+      "lane": 47,
+      "mask_hex": "0000800000000000",
+      "names": 14940134,
+      "levels": 23044,
+      "expressions": 1240912912,
+      "declarations": 1763232,
+      "targets": 2676,
+      "direct_holes": null
+    },
+    {
+      "lane": 48,
+      "mask_hex": "0001000000000000",
+      "names": 14949521,
+      "levels": 23044,
+      "expressions": 1241485930,
+      "declarations": 1764379,
+      "targets": 2677,
+      "direct_holes": null
+    },
+    {
+      "lane": 49,
+      "mask_hex": "0002000000000000",
+      "names": 14846114,
+      "levels": 22983,
+      "expressions": 1235110761,
+      "declarations": 1750277,
+      "targets": 2538,
+      "direct_holes": null
+    },
+    {
+      "lane": 50,
+      "mask_hex": "0004000000000000",
+      "names": 14944491,
+      "levels": 23044,
+      "expressions": 1240967355,
+      "declarations": 1763643,
+      "targets": 2682,
+      "direct_holes": null
+    },
+    {
+      "lane": 51,
+      "mask_hex": "0008000000000000",
+      "names": 14777983,
+      "levels": 22949,
+      "expressions": 1230096703,
+      "declarations": 1741625,
+      "targets": 2514,
+      "direct_holes": null
+    },
+    {
+      "lane": 52,
+      "mask_hex": "0010000000000000",
+      "names": 15697019,
+      "levels": 23061,
+      "expressions": 1290127726,
+      "declarations": 1844325,
+      "targets": 2721,
+      "direct_holes": null
+    },
+    {
+      "lane": 53,
+      "mask_hex": "0020000000000000",
+      "names": 14869041,
+      "levels": 22984,
+      "expressions": 1237135863,
+      "declarations": 1753030,
+      "targets": 2593,
+      "direct_holes": null
+    },
+    {
+      "lane": 54,
+      "mask_hex": "0040000000000000",
+      "names": 14884210,
+      "levels": 22986,
+      "expressions": 1238776886,
+      "declarations": 1753757,
+      "targets": 2707,
+      "direct_holes": null
+    },
+    {
+      "lane": 55,
+      "mask_hex": "0080000000000000",
+      "names": 14953342,
+      "levels": 22985,
+      "expressions": 1242439399,
+      "declarations": 1761657,
+      "targets": 2655,
+      "direct_holes": null
+    },
+    {
+      "lane": 56,
+      "mask_hex": "0100000000000000",
+      "names": 14994770,
+      "levels": 23055,
+      "expressions": 1244310799,
+      "declarations": 1768867,
+      "targets": 2708,
+      "direct_holes": null
+    },
+    {
+      "lane": 57,
+      "mask_hex": "0200000000000000",
+      "names": 14982330,
+      "levels": 23047,
+      "expressions": 1244522927,
+      "declarations": 1767246,
+      "targets": 2823,
+      "direct_holes": null
+    },
+    {
+      "lane": 58,
+      "mask_hex": "0400000000000000",
+      "names": 14871871,
+      "levels": 22983,
+      "expressions": 1237338859,
+      "declarations": 1752665,
+      "targets": 2642,
+      "direct_holes": null
+    },
+    {
+      "lane": 59,
+      "mask_hex": "0800000000000000",
+      "names": 14971086,
+      "levels": 23059,
+      "expressions": 1244364447,
+      "declarations": 1766005,
+      "targets": 2737,
+      "direct_holes": null
+    },
+    {
+      "lane": 60,
+      "mask_hex": "1000000000000000",
+      "names": 14957228,
+      "levels": 22993,
+      "expressions": 1242080246,
+      "declarations": 1765581,
+      "targets": 2655,
+      "direct_holes": null
+    },
+    {
+      "lane": 61,
+      "mask_hex": "2000000000000000",
+      "names": 15010610,
+      "levels": 23060,
+      "expressions": 1247329062,
+      "declarations": 1770624,
+      "targets": 2818,
+      "direct_holes": null
+    },
+    {
+      "lane": 62,
+      "mask_hex": "4000000000000000",
+      "names": 14892772,
+      "levels": 22986,
+      "expressions": 1240221699,
+      "declarations": 1754676,
+      "targets": 2811,
+      "direct_holes": null
+    },
+    {
+      "lane": 63,
+      "mask_hex": "8000000000000000",
+      "names": 15026756,
+      "levels": 23060,
+      "expressions": 1248237440,
+      "declarations": 1772446,
+      "targets": 2843,
+      "direct_holes": null
+    }
+  ],
+  "status": "Coverage of records and presence of requested names. No inference of kernel acceptance.",
+  "locator": "solution-locator.tsv",
+  "locator_sha256": "c0358297507903769247e747937038e5d2fbb8caec2d0add10b54d4ca3bcdb70",
+  "comparator_sha256": "ed38cb3f4b485b1110c11b77529d609d00f75b31283bc1e75ced2452e8e7b18e",
+  "conventions": "One-based comparator, declaration, line and name. The metadata header is line one. Each declaration group is one record. Lane i is bit i of the 16-digit mask. The challenge-only indicator follows expression children of the theorem value to the designated constant, without expanding referenced declarations.",
+  "scope": "Both plans were decoded with a separate run-length reader. Every run in all four tables intersects lanes 0 through 30. Each of the 3,858 requested theorems has the required bits. The 29 single-root row counts agree with a separate planner. Plan bytes encode memberships. Replay checks actual references.",
+  "plan_provenance": "Computed with an indexed reader. Full raw digest, name locations, declaration counts and plan membership cross-checked independently. The portable hosts read this same plan."
+}

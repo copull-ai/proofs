@@ -24,11 +24,11 @@ Ein expliziter Schritt. sumWord nutzt insgesamt 48 Eingabebits und 32 Ausgabebit
 
 Argumente und Ergebnisse sind vorzeichenlos. Die Zahl gibt die Bitbreite an. Die Klammer zeigt die Reihenfolge.
 
-modeWord → trism_transport_mode(q u8, d u8, v u8) → u8
+modeWord → copull_transport_mode(q u8, d u8, v u8) → u8
 
-orderWord → trism_transport_monotone(q u8, d u8, v u8) → u8
+orderWord → copull_transport_monotone(q u8, d u8, v u8) → u8
 
-sumWord → trism_transport_sum(q u8, d u8, v u8, x u8, y u8, z u8) → u32
+sumWord → copull_transport_sum(q u8, d u8, v u8, x u8, y u8, z u8) → u32
 
 ## Prüfumfang
 

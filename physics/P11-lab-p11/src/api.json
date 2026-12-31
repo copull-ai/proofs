@@ -1,6 +1,6 @@
 {
   "cellWord": {
-    "entry": "trism_thermal_cell",
+    "entry": "copull_thermal_cell",
     "examples": [
       [
         0,
@@ -244,7 +244,7 @@
     "result": 32
   },
   "guardWord": {
-    "entry": "trism_thermal_bound",
+    "entry": "copull_thermal_bound",
     "examples": [
       [
         0,
@@ -386,7 +386,7 @@
     "result": 8
   },
   "massWord": {
-    "entry": "trism_thermal_weight",
+    "entry": "copull_thermal_weight",
     "examples": [
       [
         0,

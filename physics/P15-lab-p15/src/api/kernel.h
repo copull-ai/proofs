@@ -7,9 +7,9 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-uint32_t trism_markov_flow(uint8_t p, uint8_t a, uint8_t x);
-uint16_t trism_markov_term(uint8_t a, uint8_t x);
-uint8_t trism_markov_balance(uint8_t p, uint8_t a, uint8_t r, uint8_t b);
+uint32_t copull_markov_flow(uint8_t p, uint8_t a, uint8_t x);
+uint16_t copull_markov_term(uint8_t a, uint8_t x);
+uint8_t copull_markov_balance(uint8_t p, uint8_t a, uint8_t r, uint8_t b);
 #ifdef __cplusplus
 }
 #endif

@@ -24,11 +24,11 @@ The test does not predict divergence of every individual input. Multistep denomi
 
 Arguments and results are unsigned. The number gives the width in bits. Parentheses give argument order.
 
-centerWord → trism_cfl_center(q u8, k u8, same u8, opposite u8) → u16
+centerWord → copull_cfl_center(q u8, k u8, same u8, opposite u8) → u16
 
-guardWord → trism_cfl_guard(active u8, q u8, k u8) → u8
+guardWord → copull_cfl_guard(active u8, q u8, k u8) → u8
 
-sumWord → trism_cfl_sum(center u16, k u8, upstream u8) → u32
+sumWord → copull_cfl_sum(center u16, k u8, upstream u8) → u32
 
 ## What was checked
 

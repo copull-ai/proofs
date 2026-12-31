@@ -1,8 +1,8 @@
 {
   "abi": {
-    "l_Kepler_carryWord": "trism_kepler_carry",
-    "l_Kepler_forceWord": "trism_kepler_force",
-    "l_Kepler_radialWord": "trism_kepler_radial"
+    "l_Kepler_carryWord": "copull_kepler_carry",
+    "l_Kepler_forceWord": "copull_kepler_force",
+    "l_Kepler_radialWord": "copull_kepler_radial"
   },
   "author_sha256": "a6ec37b0033ba6909d1c7a2b7eed1af9b8509b57d233271ef1aba4bbd356d169",
   "closure": 662,

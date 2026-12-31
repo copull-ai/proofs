@@ -11,13 +11,13 @@
   "level": "archival",
   "limits": "No duration or speed is inferred. The Lean result concerns each original module. The separate C99 experiment has finite comparisons only.",
   "original_count": 1,
-  "originals": "f352fc2eaf4702ba47e933ecae513407ee7f4306200367990b77dbe73a4d1e91",
+  "originals": "e0783ca9de468011573a61369209fce5171516aeded35a220155df5510281335",
   "subjects": {
     "proof/Argument.md": "e058939610ba499f348627a5c4343e44944a084ed0fa10e9a23044081b469c89",
-    "proof/R70.lean": "018f7f05b293f117b21cf85f91276e4510f9e8e7a709420ce095b67d0c694925",
-    "receipts/originals.json": "f352fc2eaf4702ba47e933ecae513407ee7f4306200367990b77dbe73a4d1e91",
+    "proof/R70.lean": "abb51ff895e9fa2c3de58a4f7fc2e8964bd5829cdf71da404db1c58ce2d29f3a",
+    "receipts/originals.json": "e0783ca9de468011573a61369209fce5171516aeded35a220155df5510281335",
     "src/kernels.c": "5c7feec7a38af905e683e09885b4e9b3954ffd85de9617fe7bf4eeda7173c738",
-    "src/oracle.c": "f5881a71bda7274317aceef1e27f3af81f220aed4c840249f98722aa6ad0b020"
+    "src/oracle.c": "39cacab3f6766967a29539c5460944f0cdf653d16a3b88f5ead39eaf941e2464"
   },
   "version": "1"
 }

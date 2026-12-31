@@ -1,6 +1,6 @@
 {
   "lean": "4.36.0",
   "subjects": {
-    "proof/ErdosOverlapPure.lean": "8afb651bc82ccaafd707313ae7d73b706aad70ca956ef6cccef9bf321360758a"
+    "proof/ErdosOverlapPure.lean": "d5a015ec563e9496a7e51cadee8d6d5abc8909be604e974ee5b09b2efe102c4d"
   }
 }

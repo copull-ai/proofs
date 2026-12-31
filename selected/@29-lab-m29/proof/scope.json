@@ -11,13 +11,13 @@
   "level": "archival",
   "limits": "Actual magnitudes and history cannot be recovered. The Lean result concerns each original module. The separate C99 experiment has finite comparisons only.",
   "original_count": 1,
-  "originals": "6fe1c2b3588bb2ece8035f979fb2b0e0aea2b8892bbcee6d5d29fe64b08746e7",
+  "originals": "59651f003c65255c4dff09fb725162c1368e9938bd265890162836f8135ff4be",
   "subjects": {
     "proof/Argument.md": "4628bef63a5040447d4181c877d7a7f711cf3fe499222d7b1efe904228c5d683",
     "proof/C63.lean": "9cd17d611eb536f9b8ee1dc16a8a2ce94f7235e2c7ec4e6c057561092122be8b",
-    "receipts/originals.json": "6fe1c2b3588bb2ece8035f979fb2b0e0aea2b8892bbcee6d5d29fe64b08746e7",
+    "receipts/originals.json": "59651f003c65255c4dff09fb725162c1368e9938bd265890162836f8135ff4be",
     "src/kernels.c": "ac5da5aa348efed867c4e4c3dbeacfb8d86978f387d0139fa5b1845661a31665",
-    "src/oracle.c": "460be912e90a1eadc68a9e357ca6696cd8c10d3e9d7e66068fc7546bd4e1ad56"
+    "src/oracle.c": "6206ab5ac6bacd833dfe3516cb35309c16fa0c72ecc8f1d6daf818f0ec03c203"
   },
   "version": "1"
 }

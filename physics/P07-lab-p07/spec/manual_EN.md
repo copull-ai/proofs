@@ -24,17 +24,17 @@ Time balance requires all three conserved components to agree with the next inpu
 
 Arguments and results are unsigned. The number gives the width in bits. Parentheses give argument order.
 
-leftEnergy → trism_flux_west_energy(a u8, r u8, v u8) → u32
+leftEnergy → copull_flux_west_energy(a u8, r u8, v u8) → u32
 
-leftMass → trism_flux_west_mass(a u8, r u8, v u8) → u16
+leftMass → copull_flux_west_mass(a u8, r u8, v u8) → u16
 
-leftMomentum → trism_flux_west_momentum(a u8, r u8, v u8) → u32
+leftMomentum → copull_flux_west_momentum(a u8, r u8, v u8) → u32
 
-rightEnergy → trism_flux_east_energy(a u8, r u8, v u8) → u32
+rightEnergy → copull_flux_east_energy(a u8, r u8, v u8) → u32
 
-rightMass → trism_flux_east_mass(a u8, r u8, v u8) → u16
+rightMass → copull_flux_east_mass(a u8, r u8, v u8) → u16
 
-rightMomentum → trism_flux_east_momentum(a u8, r u8, v u8) → u32
+rightMomentum → copull_flux_east_momentum(a u8, r u8, v u8) → u32
 
 ## What was checked
 

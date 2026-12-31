@@ -1,17 +1,17 @@
+set_option genInjectivity false
+set_option autoImplicit false
 /- SPDX-License-Identifier: MIT -/
 /- Copyright (c) 2026 Natsuki Yamaguchi | https://copull.ai -/
 /- Repository & Zero-Axiom Lean 4.36.0 Proofs: https://github.com/copull-ai/proofs -/
-set_option genInjectivity false
-set_option autoImplicit false
 
--- [trism-project] module Core.Word
+-- Module Core.Word
 
 /-!
 # Core.Word — L0 Root Module (Zero Imports, Zero Axioms)
 
-Unifies the `TrismCore`, `WordRecoveryBasis`, and `LeanWebPosetCore` Nat and
-unboxed machine-word (`UInt8` / `UInt32` / `UInt64`) arithmetic bases into a
-single zero-axiom root module.
+This module combines natural number arithmetic and
+unboxed machine-word (`UInt8` / `UInt32` / `UInt64`) arithmetic in a
+single arithmetic library.
 -/
 
 namespace Core.Word
@@ -134,7 +134,7 @@ theorem sub_eq_zero_of_le_w {a b : Nat} (h : a ≤ b) : a - b = 0 := by
 
 end Core.Word
 
--- [trism-project] module Core.Algebra
+-- Module Core.Algebra
 
 /-!
 # Core.Algebra — L0 Polymorphic Algebra & Quotient-Free Signed Pair `Rep`
@@ -329,7 +329,7 @@ theorem repLeft_distrib (x y z : Rep) :
 
 end Core.Algebra
 
--- [trism-project] module Core.IntervalWord
+-- Module Core.IntervalWord
 
 /-!
 # Core.IntervalWord — L0 Continuum Bounds from Grid Evaluations and Word-Level Lifts
@@ -373,7 +373,7 @@ theorem mul_le_mul_left {α : Type} (O : OrderedRing α) {a b c : α}
 
 end Core.IntervalWord
 
--- [trism-project] module Core.Poly
+-- Module Core.Poly
 
 /-!
 # Core.Poly — L0 coefficient lists, exact products and packed certificates
@@ -406,7 +406,7 @@ theorem div_one_w (n : Nat) : n / 1 = n :=
 
 end Core.Poly
 
--- [trism-project] module Core.StepConv
+-- Module Core.StepConv
 
 /-!
 # Core.StepConv — L0 autoconvolution of a signed step function, at every shift
@@ -521,7 +521,7 @@ theorem cast_le {α : Type} (O : OrderedRing α) (h01 : O.le O.zero O.one) {a b 
 
 end Core.StepConv
 
--- [trism-project] module Core.RingNF
+-- Module Core.RingNF
 
 /-!
 # Core.RingNF — L0 identities of commutative (semi)rings by evaluation of normal forms
@@ -938,7 +938,7 @@ theorem ring_eq {α : Type} (R : CRing α) (env : List α) (x y : E)
 
 end Core.RingNF
 
--- [trism-project] module Core.ChebBound
+-- Module Core.ChebBound
 
 /-!
 # Core.ChebBound — L0 Chebyshev envelope: a polynomial is bounded below by its coefficients
@@ -1050,7 +1050,7 @@ def absSum : List Int → Nat
 
 end Core.ChebBound
 
--- [trism-project] module Core.IntRing
+-- Module Core.IntRing
 
 /-!
 # Core.IntRing — L0 the integers as a commutative ring, their absolute values and their images
@@ -1429,7 +1429,7 @@ theorem cast_isub {α : Type} (O : OrderedRing α) (a b : Int) :
 
 end Core.IntRing
 
--- [trism-project] module Core.PolyK
+-- Module Core.PolyK
 
 /-!
 # Core.PolyK — L0 polynomials as coefficient lists over a commutative ring or an ordered field
@@ -1752,7 +1752,7 @@ theorem len_compAff {α : Type} (R : CRing α) (a d : α) : ∀ p, (compAff R a 
 
 end Core.PolyK
 
--- [trism-project] module Core.AcorrCert
+-- Module Core.AcorrCert
 
 /-!
 # Core.AcorrCert — L0 autocorrelation certificates of a spike plus a piecewise polynomial
@@ -1824,7 +1824,7 @@ noncomputable def headI : List Int → Int
 
 end Core.AcorrCert
 
--- [trism-project] module Core.Quad
+-- Module Core.Quad
 
 /-!
 # Core.Quad — L0 the fundamental theorem of calculus for polynomials, without limits
@@ -1934,7 +1934,7 @@ theorem inv_nonneg {α : Type} (F : OField α) {u : α} (hu : Lt F F.zero u) : F
 
 end Core.Quad
 
--- [trism-project] module Core.Piecewise
+-- Module Core.Piecewise
 
 /-!
 # Core.Piecewise — L0 piecewise polynomial functions, their products and their formal integrals
@@ -1992,7 +1992,7 @@ theorem len_mulK_le {α : Type} (R : CRing α) : ∀ (a b : List α),
 
 end Core.Piecewise
 
--- [trism-project] module Core.Long
+-- Module Core.Long
 
 /-!
 # Core.Long — the packed certificate for very long lists
@@ -2033,7 +2033,7 @@ theorem shr_eq (n : Nat) : ∀ k, n >>> k = n / 2 ^ k
 
 end Core.Long
 
--- [trism-project] module Core.Kron
+-- Module Core.Kron
 
 /-!
 # Core.Kron — L0 a list of small integers and its value at a power of two are the same thing
@@ -2217,7 +2217,7 @@ theorem len_revI : ∀ (t acc : List Int), (revI t acc).length = t.length + acc.
 
 end Core.Kron
 
--- [trism-project] module Core.TrigBase
+-- Module Core.TrigBase
 
 /-!
 # Core.TrigBase — L0 two-sided bounds, images of integers, and pairs standing for `x + i y`
@@ -2438,7 +2438,7 @@ theorem bd2_mul {α : Type} (F : OField α) {e d : α} {p q : α × α} (hp : Bd
 
 end Core.TrigBase
 
--- [trism-project] module Core.TrigPair
+-- Module Core.TrigPair
 
 /-!
 # Core.TrigPair — L0 a cosine and a sine on an ordered field, by their laws
@@ -2843,7 +2843,7 @@ theorem tmDen_pos (q : Nat) (hq : 0 < q) : ∀ ds, Pos ds → 0 < tmDen q ds
 
 end Core.TrigPair
 
--- [trism-project] module Core.TrigRot
+-- Module Core.TrigRot
 
 /-!
 # Core.TrigRot — L0 the points `(cos k c, sin k c)` in integers, with a proved error
@@ -3233,7 +3233,7 @@ theorem base_sound {α : Type} {F : OField α} (T : TrigPair F) (D B nb cn : Nat
 
 end Core.TrigRot
 
--- [trism-project] module Core.TrigTerm
+-- Module Core.TrigTerm
 
 /-!
 # Core.TrigTerm — L0 one knot of a trigonometric sum as an integer polynomial
@@ -3730,7 +3730,7 @@ theorem term_bd {α : Type} (F : OField α) (Z e zh eh : α × α) (a b wa wb ε
 
 end Core.TrigTerm
 
--- [trism-project] module Core.TrigInterval
+-- Module Core.TrigInterval
 
 /-!
 # Core.TrigInterval — L0 a trigonometric sum with polynomial amplitudes is nonnegative on an interval
@@ -4883,7 +4883,7 @@ theorem run_sound {α : Type} {F : OField α} (T : TrigPair F) (P : Par) (tab : 
 
 end Core.TrigInterval
 
--- [trism-project] module Core.TrigFourier
+-- Module Core.TrigFourier
 
 /-!
 # Core.TrigFourier — L0 the cosine integral of a piecewise polynomial as a sum over its knots
@@ -5300,7 +5300,7 @@ theorem tsum_hom {α : Type} {F : OField α} (T : TrigPair F) (D : Nat) (θ : α
 
 end Core.TrigFourier
 
--- [trism-project] module Core.TrigCircle
+-- Module Core.TrigCircle
 
 /-!
 # Core.TrigCircle — L0 a trigonometric sum with polynomial amplitudes is nonnegative on a half-line
@@ -6122,7 +6122,7 @@ theorem circle_sound {α : Type} {F : OField α} (T : TrigPair F) (N wd n θ0 : 
 
 end Core.TrigCircle
 
--- [trism-project] module Core.TrigPi
+-- Module Core.TrigPi
 
 /-!
 # Core.TrigPi — L0 rational bounds for the first zero of the cosine and for a square root
@@ -6502,7 +6502,7 @@ theorem cast_nn_of {α : Type} (F : OField α) : ∀ z : Int, Nat.beq (natOf (In
 
 end Core.TrigPi
 
--- [trism-project] module Core.TrigSpline
+-- Module Core.TrigSpline
 
 /-!
 # Core.TrigSpline — L0 a spline in Bernstein form, its cosine integral and their sum on the pieces
@@ -7535,7 +7535,7 @@ theorem r_bd {α : Type} (F : OField α) (xb rn : Nat) (r : α) (h1 : F.le (natC
 
 end Core.TrigSpline
 
--- [trism-project] entry SignUncertaintySplineRecord.lean
+-- Main file SignUncertaintySplineRecord.lean
 
 /-!
 # SignUncertaintySplineRecord — the four sign conditions of a 64-piece spline witness

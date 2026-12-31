@@ -24,17 +24,17 @@ Der Nachweis gilt für Fächerwerte und zulässige Charakteristiken. Existenz un
 
 Argumente und Ergebnisse sind vorzeichenlos. Die Zahl gibt die Bitbreite an. Die Klammer zeigt die Reihenfolge.
 
-densityWord → trism_fan_density(a u16, b u16) → u16
+densityWord → copull_fan_density(a u16, b u16) → u16
 
-lowerWord → trism_fan_lower(lower u16, x u16) → u16
+lowerWord → copull_fan_lower(lower u16, x u16) → u16
 
-scaleWord → trism_fan_scale(t u8, invariant u8) → u16
+scaleWord → copull_fan_scale(t u8, invariant u8) → u16
 
-slopeWord → trism_fan_slope(a u16, b u16) → u8
+slopeWord → copull_fan_slope(a u16, b u16) → u8
 
-upperWord → trism_fan_upper(upper u16, x u16) → u16
+upperWord → copull_fan_upper(upper u16, x u16) → u16
 
-velocityWord → trism_fan_velocity(a u16, b u16) → u32
+velocityWord → copull_fan_velocity(a u16, b u16) → u32
 
 ## Prüfumfang
 

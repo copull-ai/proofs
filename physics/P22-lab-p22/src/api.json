@@ -1,6 +1,6 @@
 {
   "axialWord": {
-    "entry": "trism_mhd_axial",
+    "entry": "copull_mhd_axial",
     "examples": [
       [
         0,
@@ -142,7 +142,7 @@
     "result": 16
   },
   "minorWord": {
-    "entry": "trism_mhd_minor",
+    "entry": "copull_mhd_minor",
     "examples": [
       [
         0,

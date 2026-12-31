@@ -24,11 +24,11 @@ Die Paarung setzt diese beiden festen Schleifen voraus. Aus der Helizität allei
 
 Argumente und Ergebnisse sind vorzeichenlos. Die Zahl gibt die Bitbreite an. Die Klammer zeigt die Reihenfolge.
 
-checkWord → trism_kelvin_check(old u8, p u8, proposal u8, q u8) → u8
+checkWord → copull_kelvin_check(old u8, p u8, proposal u8, q u8) → u8
 
-helicityWord → trism_kelvin_helicity(x u8, y u8, z u8) → u32
+helicityWord → copull_kelvin_helicity(x u8, y u8, z u8) → u32
 
-periodWord → trism_kelvin_period(forward u8, back u8) → u32
+periodWord → copull_kelvin_period(forward u8, back u8) → u32
 
 ## Prüfumfang
 

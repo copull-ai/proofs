@@ -1,6 +1,6 @@
 {
   "matchWord": {
-    "entry": "trism_line_match",
+    "entry": "copull_line_match",
     "examples": [
       [
         0,
@@ -142,7 +142,7 @@
     "result": 8
   },
   "nodeWord": {
-    "entry": "trism_line_junction",
+    "entry": "copull_line_junction",
     "examples": [
       [
         0,
@@ -352,7 +352,7 @@
     "result": 32
   },
   "passiveWord": {
-    "entry": "trism_line_passive",
+    "entry": "copull_line_passive",
     "examples": [
       [
         0,
@@ -494,7 +494,7 @@
     "result": 8
   },
   "spanWord": {
-    "entry": "trism_line_span",
+    "entry": "copull_line_span",
     "examples": [
       [
         0,

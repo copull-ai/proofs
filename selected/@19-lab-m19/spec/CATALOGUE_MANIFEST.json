@@ -26,7 +26,7 @@
   "sources": [
     {
       "filename": "proof/S60.lean",
-      "source_sha256": "056070bf39e643e80f0339f7252adab4cade5e726301a7916fd25a315e0e92b9",
+      "source_sha256": "01724dd816f710431acd5729c5ce732050ec2c72d978b643523c8c33882d3f03",
       "signatures": [
         {
           "declaration": "theorem square_exact : independenceNumber 2=10",

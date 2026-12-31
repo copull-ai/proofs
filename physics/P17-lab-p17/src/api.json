@@ -1,6 +1,6 @@
 {
   "carryWord": {
-    "entry": "trism_kepler_carry",
+    "entry": "copull_kepler_carry",
     "examples": [
       [
         0,
@@ -142,7 +142,7 @@
     "result": 16
   },
   "forceWord": {
-    "entry": "trism_kepler_force",
+    "entry": "copull_kepler_force",
     "examples": [
       [
         0,
@@ -352,7 +352,7 @@
     "result": 32
   },
   "radialWord": {
-    "entry": "trism_kepler_radial",
+    "entry": "copull_kepler_radial",
     "examples": [
       [
         0,

@@ -24,11 +24,11 @@ The pairing is specific to these two fixed loops. Helicity alone does not determ
 
 Arguments and results are unsigned. The number gives the width in bits. Parentheses give argument order.
 
-checkWord → trism_kelvin_check(old u8, p u8, proposal u8, q u8) → u8
+checkWord → copull_kelvin_check(old u8, p u8, proposal u8, q u8) → u8
 
-helicityWord → trism_kelvin_helicity(x u8, y u8, z u8) → u32
+helicityWord → copull_kelvin_helicity(x u8, y u8, z u8) → u32
 
-periodWord → trism_kelvin_period(forward u8, back u8) → u32
+periodWord → copull_kelvin_period(forward u8, back u8) → u32
 
 ## What was checked
 

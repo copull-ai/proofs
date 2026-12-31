@@ -1,8 +1,8 @@
 {
   "abi": {
-    "l_ExchangeLaw_flowWord": "trism_markov_flow",
-    "l_ExchangeLaw_termWord": "trism_markov_term",
-    "l_ExchangeLaw_testWord": "trism_markov_balance"
+    "l_ExchangeLaw_flowWord": "copull_markov_flow",
+    "l_ExchangeLaw_termWord": "copull_markov_term",
+    "l_ExchangeLaw_testWord": "copull_markov_balance"
   },
   "author_sha256": "73f0821b18718e40e5807446a125d4af5e93968e6c797d168bd2f349153ebfc9",
   "closure": 641,

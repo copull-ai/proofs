@@ -1,6 +1,6 @@
 {
   "densityWord": {
-    "entry": "trism_fan_density",
+    "entry": "copull_fan_density",
     "examples": [
       [
         0,
@@ -142,7 +142,7 @@
     "result": 16
   },
   "lowerWord": {
-    "entry": "trism_fan_lower",
+    "entry": "copull_fan_lower",
     "examples": [
       [
         0,
@@ -284,7 +284,7 @@
     "result": 16
   },
   "scaleWord": {
-    "entry": "trism_fan_scale",
+    "entry": "copull_fan_scale",
     "examples": [
       [
         0,
@@ -426,7 +426,7 @@
     "result": 16
   },
   "slopeWord": {
-    "entry": "trism_fan_slope",
+    "entry": "copull_fan_slope",
     "examples": [
       [
         0,
@@ -568,7 +568,7 @@
     "result": 8
   },
   "upperWord": {
-    "entry": "trism_fan_upper",
+    "entry": "copull_fan_upper",
     "examples": [
       [
         0,
@@ -710,7 +710,7 @@
     "result": 16
   },
   "velocityWord": {
-    "entry": "trism_fan_velocity",
+    "entry": "copull_fan_velocity",
     "examples": [
       [
         0,

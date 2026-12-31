@@ -7,12 +7,18 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-uint16_t trism_fan_density(uint16_t a, uint16_t b);
-uint16_t trism_fan_lower(uint16_t lower, uint16_t x);
-uint16_t trism_fan_scale(uint8_t t, uint8_t invariant);
-uint8_t trism_fan_slope(uint16_t a, uint16_t b);
-uint16_t trism_fan_upper(uint16_t upper, uint16_t x);
-uint32_t trism_fan_velocity(uint16_t a, uint16_t b);
+/* For t > 0, scale the two endpoint pairs by t and clip x to each
+ * interval with lower (maximum) and upper (minimum). For the resulting
+ * a <= b, density and velocity return b - a and a + b, respectively.
+ * Both are numerators with denominator 2t. An 8-bit pair scales to at
+ * most 65025. The sum of two arbitrary 16-bit inputs can reach 131070.
+ * For reversed inputs the density routine returns zero. */
+uint16_t copull_fan_density(uint16_t a, uint16_t b);
+uint16_t copull_fan_lower(uint16_t lower, uint16_t x);
+uint16_t copull_fan_scale(uint8_t t, uint8_t invariant);
+uint8_t copull_fan_slope(uint16_t a, uint16_t b);
+uint16_t copull_fan_upper(uint16_t upper, uint16_t x);
+uint32_t copull_fan_velocity(uint16_t a, uint16_t b);
 #ifdef __cplusplus
 }
 #endif

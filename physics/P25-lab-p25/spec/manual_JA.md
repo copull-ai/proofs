@@ -24,13 +24,13 @@ n=3、m=2、d=9 のとき p を3、4、5と増やすと、Δは9、0、−9に�
 
 各入力と出力は符号なし整数。数値はビット幅。括弧内は引数の順序。
 
-capacityWord → trism_optics_square(n u8, p u8) → u32
+capacityWord → copull_optics_square(n u8, p u8) → u32
 
-domainWord → trism_optics_domain(n u8, p u8, m u8, d u8) → u8
+domainWord → copull_optics_domain(n u8, p u8, m u8, d u8) → u8
 
-marginWord → trism_optics_gap(n u8, p u8, m u8, d u8) → u32
+marginWord → copull_optics_gap(n u8, p u8, m u8, d u8) → u32
 
-modeWord → trism_optics_mode(n u8, p u8, m u8, d u8) → u8
+modeWord → copull_optics_mode(n u8, p u8, m u8, d u8) → u8
 
 ## 数値の根拠
 

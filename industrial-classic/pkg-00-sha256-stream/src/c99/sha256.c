@@ -1,5 +1,5 @@
 /* SPDX-License-Identifier: MIT */
-/* Copyright (c) 2026 Natsuki Yamaguchi */
+/* Copyright (c) 2026 Natsuki Yamaguchi | https://copull.ai | https://github.com/copull-ai/proofs */
 #include "sha256.h"
 
 /* Handwritten reference implementation for arithmetic model tests.
@@ -32,7 +32,7 @@ static const uint32_t round_word[64] = {
 
 /* All call sites have 1 <= r <= 31. */
 static uint32_t rotr(uint32_t x, unsigned int r) {
-    return (x >> r) | (x << (32u - r));
+    return (x >> (r & 31u)) | (x << ((0u - r) & 31u));
 }
 
 static uint32_t load_be(const uint8_t *p) {

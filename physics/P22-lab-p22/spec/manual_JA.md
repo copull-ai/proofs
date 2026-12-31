@@ -24,9 +24,9 @@ A=diag(2,1,1)、a=b=(1,0,0) なら内積の分子は2で、J=2 で割ると磁�
 
 各入力と出力は符号なし整数。数値はビット幅。括弧内は引数の順序。
 
-axialWord → trism_mhd_axial(z u8, w u8) → u16
+axialWord → copull_mhd_axial(z u8, w u8) → u16
 
-minorWord → trism_mhd_minor(a u8, b u8, x u8, y u8) → u32
+minorWord → copull_mhd_minor(a u8, b u8, x u8, y u8) → u32
 
 ## 数値の根拠
 

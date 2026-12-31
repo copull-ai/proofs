@@ -43,7 +43,7 @@
     "ja": "上限制御と重み付き二乗和"
   },
   "revision": "1.0.3",
-  "schema": "trism-sheet/1",
+  "schema": "copull-sheet/1",
   "scope": "local-only",
   "status": "sealed",
   "summary": {

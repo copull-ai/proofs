@@ -7,8 +7,8 @@
         "receipts/experiment.json": "363416a5861ce4bde7e32a33e17744748c688bacef0551b8b16d2b64765da46f",
         "src/api.json": "d94ae223c05061fe8946af0ffe06970a3631be14470967c8b9ac038e84a91cee",
         "src/kernels.c": "4efbf0cb36ef99e95be713dc4ab3a966b32c4ee736df192d96074391910080c5",
-        "src/oracle.c": "b3724d554aee845e524afab1b666453ac4c38d33d95147c36b22d5d04b62a70a",
-        "src/test.c": "32d524c4aced9d009f515323be965a7d029975f587f775896666be5b5704bd4d"
+        "src/oracle.c": "c29d434e07414e0d573a87025308aaf6b939e23cd4db01c74ac8a71490ce253c",
+        "src/test.c": "a1ef6cfe2ed463902217d76414ede9da1514fab2eb4b1737d50dca5ae900a972"
       },
       "cases": 2138,
       "id": "experiment",
@@ -18,8 +18,8 @@
     {
       "accepted": true,
       "basis": {
-        "proof/S56.lean": "dec0dd6c25611b9fc95d658299381435a2e210b9170937b525106cc89977c296",
-        "receipts/originals.json": "3b3475879af2636809fbbda195f395de077e6d61060aa0a9fcdb73690eed8166"
+        "proof/S56.lean": "f381a3bacd1b99f7d117d7389e27924919fc3d271cf69729c4ba53d40a3c7dc6",
+        "receipts/originals.json": "ae713edbc01a7a29d291301a4ae0cca74b2c9115021c1d0f87109bb5974ac6db"
       },
       "cases": 656,
       "id": "image-readback",
@@ -29,10 +29,10 @@
     {
       "accepted": true,
       "basis": {
-        "proof/scope.json": "a23ce111873908ccd89121a4df2969b7eeda7ccf177c49147a0014818d495729",
+        "proof/scope.json": "f9ee390338cacd39cbb4cee867ae6568137f128190acec332a94451b209becd0",
         "receipts/observations.json": "e7a282bd54bb4c3e042469c27d665ac6cfc2cf2144f10273e71faa5ba9dc7096",
         "src/kernels.c": "4efbf0cb36ef99e95be713dc4ab3a966b32c4ee736df192d96074391910080c5",
-        "src/oracle.c": "b3724d554aee845e524afab1b666453ac4c38d33d95147c36b22d5d04b62a70a"
+        "src/oracle.c": "c29d434e07414e0d573a87025308aaf6b939e23cd4db01c74ac8a71490ce253c"
       },
       "cases": 9274,
       "id": "reference",
@@ -52,7 +52,7 @@
       "scope": "Freestanding links on x86-64 at -O0, -Os, -O2 and -O3. The host tests also use ASan and UBSan."
     }
   ],
-  "schema": "trism-checks/1",
+  "schema": "copull-checks/1",
   "provenance": {
     "commit": "6841051fb583596aa56b5c671d104d9f3c039cc5",
     "note": "The observations are historical. The basis hashes identify the corresponding files here. Below are the original digests for files changed since the observations. This revision separately replays the C99 checks in verify.sh.",

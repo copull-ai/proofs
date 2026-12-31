@@ -1,8 +1,8 @@
 {
   "abi": {
-    "l_Toda_bondWord": "trism_toda_bond",
-    "l_Toda_edgeWord": "trism_toda_edge",
-    "l_Toda_pivotWord": "trism_toda_pivot"
+    "l_Toda_bondWord": "copull_toda_bond",
+    "l_Toda_edgeWord": "copull_toda_edge",
+    "l_Toda_pivotWord": "copull_toda_pivot"
   },
   "author_sha256": "9b16a0fa166b539a67f885509eb63f864e6a1c6bd4cfd76307ca7519c768e537",
   "closure": 719,

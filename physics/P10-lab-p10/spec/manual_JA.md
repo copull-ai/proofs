@@ -24,17 +24,17 @@ POSIX 環境で ISO C99 コンパイラを用意し（Python 不要）、展開�
 
 各入力と出力は符号なし整数。数値はビット幅。括弧内は引数の順序。
 
-densityWord → trism_fan_density(a u16, b u16) → u16
+densityWord → copull_fan_density(a u16, b u16) → u16
 
-lowerWord → trism_fan_lower(lower u16, x u16) → u16
+lowerWord → copull_fan_lower(lower u16, x u16) → u16
 
-scaleWord → trism_fan_scale(t u8, invariant u8) → u16
+scaleWord → copull_fan_scale(t u8, invariant u8) → u16
 
-slopeWord → trism_fan_slope(a u16, b u16) → u8
+slopeWord → copull_fan_slope(a u16, b u16) → u8
 
-upperWord → trism_fan_upper(upper u16, x u16) → u16
+upperWord → copull_fan_upper(upper u16, x u16) → u16
 
-velocityWord → trism_fan_velocity(a u16, b u16) → u32
+velocityWord → copull_fan_velocity(a u16, b u16) → u32
 
 ## 数値の根拠
 

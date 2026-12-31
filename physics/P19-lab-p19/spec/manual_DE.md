@@ -24,11 +24,11 @@ Verwende für Geschwindigkeitsänderungen den aktuellen Nenner. Multipliziere ih
 
 Argumente und Ergebnisse sind vorzeichenlos. Die Zahl gibt die Bitbreite an. Die Klammer zeigt die Reihenfolge.
 
-blendWord → trism_guide_blend(a u8, b u8, x u8, c u8) → u32
+blendWord → copull_guide_blend(a u8, b u8, x u8, c u8) → u32
 
-mixedWord → trism_guide_mixed(a u8, b u8, y u8) → u32
+mixedWord → copull_guide_mixed(a u8, b u8, y u8) → u32
 
-weightWord → trism_guide_weight(a u8, b u8, c u8) → u32
+weightWord → copull_guide_weight(a u8, b u8, c u8) → u32
 
 ## Prüfumfang
 

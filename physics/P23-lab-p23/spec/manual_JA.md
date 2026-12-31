@@ -24,13 +24,13 @@ l=1、r=3、入射 4,0 なら出射は 2,6。電力は 16=4+12 で釣り合い�
 
 各入力と出力は符号なし整数。数値はビット幅。括弧内は引数の順序。
 
-matchWord → trism_line_match(l u8, r u8) → u8
+matchWord → copull_line_match(l u8, r u8) → u8
 
-nodeWord → trism_line_junction(l u8, r u8, x u8, y u8) → u32
+nodeWord → copull_line_junction(l u8, r u8, x u8, y u8) → u32
 
-passiveWord → trism_line_passive(d u8, m u8) → u8
+passiveWord → copull_line_passive(d u8, m u8) → u8
 
-spanWord → trism_line_span(l u8, r u8, x u8) → u32
+spanWord → copull_line_span(l u8, r u8, x u8) → u32
 
 ## 数値の根拠
 

@@ -26,7 +26,7 @@
   "sources": [
     {
       "filename": "proof/C59.lean",
-      "source_sha256": "7256e8a21f20d0a20618b609f09517b85b2e684428d55e917b4fc4ee77f65c6b",
+      "source_sha256": "5e4147cd977de1ea741277d37577e05192f1f127e448ca3a328e090dc299884a",
       "signatures": [
         {
           "declaration": "theorem wilson_iff (p : Nat) :\n    Prime p ↔ 2≤p ∧ factorial (p-1)%p=p-1",

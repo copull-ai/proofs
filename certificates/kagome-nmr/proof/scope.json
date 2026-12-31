@@ -1,0 +1,9 @@
+{
+  "lean": "4.36.0",
+  "author": "Natsuki Yamaguchi",
+  "website": "https://copull.ai",
+  "repository": "https://github.com/copull-ai/proofs",
+  "subjects": {
+    "proof/KagomeNmrBounds.lean": "f366d9269dfbecc42d8fdce9c22ebd357ed217fff1024871c2ee6cec9c673034"
+  }
+}

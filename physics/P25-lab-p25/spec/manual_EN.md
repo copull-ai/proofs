@@ -24,13 +24,13 @@ The initial case p=d is already grazing and stops. Amplitudes, transmission fact
 
 Arguments and results are unsigned. The number gives the width in bits. Parentheses give argument order.
 
-capacityWord → trism_optics_square(n u8, p u8) → u32
+capacityWord → copull_optics_square(n u8, p u8) → u32
 
-domainWord → trism_optics_domain(n u8, p u8, m u8, d u8) → u8
+domainWord → copull_optics_domain(n u8, p u8, m u8, d u8) → u8
 
-marginWord → trism_optics_gap(n u8, p u8, m u8, d u8) → u32
+marginWord → copull_optics_gap(n u8, p u8, m u8, d u8) → u32
 
-modeWord → trism_optics_mode(n u8, p u8, m u8, d u8) → u8
+modeWord → copull_optics_mode(n u8, p u8, m u8, d u8) → u8
 
 ## What was checked
 

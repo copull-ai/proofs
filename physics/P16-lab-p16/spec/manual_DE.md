@@ -24,11 +24,11 @@ Im positiv definiten Bereich hat die physikalische Energie zeitunabhängige Schr
 
 Argumente und Ergebnisse sind vorzeichenlos. Die Zahl gibt die Bitbreite an. Die Klammer zeigt die Reihenfolge.
 
-kickWord → trism_verlet_kick(t u8, x u8) → u16
+kickWord → copull_verlet_kick(t u8, x u8) → u16
 
-scaleWord → trism_verlet_scale(s u8, x u8) → u32
+scaleWord → copull_verlet_scale(s u8, x u8) → u32
 
-stableWord → trism_verlet_stable(s u8, t u8) → u8
+stableWord → copull_verlet_stable(s u8, t u8) → u8
 
 ## Prüfumfang
 

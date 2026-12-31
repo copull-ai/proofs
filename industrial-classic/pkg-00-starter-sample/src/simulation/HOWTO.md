@@ -1,6 +1,6 @@
 # Level 2 S-function / Simulationsblock / シミュレーションブロック
 
-    sf_trism_word   uint32[4] -> uint32[1]
+    sf_copull_word   uint32[4] -> uint32[1]
 
 In `src`, use a C99 MEX toolchain for offline simulation. The four input words are the previous code, target, rise permission and fall permission. The output is the next code.
 The block uses direct feedthrough, inherits the sample time and has no internal state. Add a delay on feedback. Earlier tests used simulated integer callbacks. Simulink and hardware remain untested.
@@ -12,5 +12,5 @@ Der Baustein hat direkten Durchgriff, erbt die Abtastzeit und hat keinen interne
 直達で動作し、周期は継承します。内部状態はありません。帰還には遅延を入れます。過去の試験は整数ポートのコールバックを模擬したものです。Simulink 本体と実機は未確認です。
 
 ```matlab
-mex simulation/sf_trism_word.c c99/word.c -output sf_trism_word
+mex simulation/sf_copull_word.c c99/word.c -output sf_copull_word
 ```

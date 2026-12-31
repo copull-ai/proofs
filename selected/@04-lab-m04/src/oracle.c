@@ -1,9 +1,9 @@
 /* SPDX-License-Identifier: MIT */
 /* Copyright (c) 2026 Natsuki Yamaguchi | https://copull.ai */
 /* Repository & Zero-Axiom Lean 4.36.0 Proofs: https://github.com/copull-ai/proofs */
-/* Edition oracle; shared exact-integer helpers live in ../../scripts/copull_u128.h */
+/* Edition oracle; shared exact-integer helpers live in ../../../scripts/copull_u128.h */
 
-#include "copull_u128.h"
+#include "../../../scripts/copull_u128.h"
 
 static uint64_t b51_donate(uint64_t a, uint64_t b, uint64_t q) {
     return (a >= b && (a - b) >= q) ? q : 0u;

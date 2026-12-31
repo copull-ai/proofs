@@ -1,0 +1,33 @@
+{
+  "lean": "4.36.0",
+  "author": "Natsuki Yamaguchi",
+  "website": "https://copull.ai",
+  "repository": "https://github.com/copull-ai/proofs",
+  "basis": "The module audit covers all constants, including generated declarations. The external replay covers the dependency closure of the exported public theorems, including dependencies from Init. The roots are the entry points for the structural check.",
+  "images": [
+    {
+      "name": "proof/ExportConeSlicerCore.lean",
+      "sha256": "9b5594423c049a7787a25a46c094da8ad2105934235f8d4de1474b36b955fd37",
+      "bytes": 51953,
+      "lines": 1066,
+      "explicit_imports": 0,
+      "constants": 135,
+      "axioms": [],
+      "elaborated_public_theorems": 72,
+      "leanchecker": "pass",
+      "nanoda_declarations": 603,
+      "permitted_axioms": [],
+      "elegance": "pass",
+      "verification_log_sha256": "9e8d5436e65031ecc28e08cfc62ea3dc6fda2502fb83ba1ae69fbb5a0d0a4b98",
+      "roots": [
+        "ConeReplay.one_missing_reference",
+        "ConeReplay.dense_ordinal_bijection",
+        "ConeReplay.residual_lane_completes_replay",
+        "ConeReplay.all_word_trajectories",
+        "ConeReplay.verified_stream_cover",
+        "ConeReplay.accepted_reference",
+        "ConeReplay.typed_lookup"
+      ]
+    }
+  ]
+}

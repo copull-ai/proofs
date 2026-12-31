@@ -1,6 +1,6 @@
 {
   "centerWord": {
-    "entry": "trism_cfl_center",
+    "entry": "copull_cfl_center",
     "examples": [
       [
         0,
@@ -210,7 +210,7 @@
     "result": 16
   },
   "guardWord": {
-    "entry": "trism_cfl_guard",
+    "entry": "copull_cfl_guard",
     "examples": [
       [
         0,
@@ -386,7 +386,7 @@
     "result": 8
   },
   "sumWord": {
-    "entry": "trism_cfl_sum",
+    "entry": "copull_cfl_sum",
     "examples": [
       [
         0,

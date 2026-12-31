@@ -1,0 +1,9 @@
+{
+  "lean": "4.36.0",
+  "author": "Natsuki Yamaguchi",
+  "website": "https://copull.ai",
+  "repository": "https://github.com/copull-ai/proofs",
+  "subjects": {
+    "proof/GaussianKernelPositivityCore.lean": "3f5509163cdb91859bd5852b3b03b9af309f9f66e6481c0245a4008f055d36b0"
+  }
+}

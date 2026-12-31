@@ -696,8 +696,8 @@ def shortQuot (t d : UInt64) : UInt64 :=
   let q12 := takePart t d q11 16
   let q13 := takePart t d q12 8
   let q14 := takePart t d q13 4
-  let q15 := takePart t d q14 2
-  let q16 := takePart t d q15 1
+  let bitOne := takePart t d q14 2
+  let q16 := takePart t d bitOne 1
   q16
 def smallInput (n : UInt64) : UInt64 := if 10000 < n then 0 else 1
 def checkDigit (digit a carry : UInt64) : UInt64 :=

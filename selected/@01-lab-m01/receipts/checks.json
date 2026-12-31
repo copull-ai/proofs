@@ -7,8 +7,8 @@
         "receipts/experiment.json": "975262497a0584afc18f2110937457a51da07b7922e6ad84e98f6d9ae83bfa9d",
         "src/api.json": "25a3b6627ad872efcff8b633c5cade3d97af2358e3dd92b9dc481344a32ac0c8",
         "src/kernels.c": "5c7feec7a38af905e683e09885b4e9b3954ffd85de9617fe7bf4eeda7173c738",
-        "src/oracle.c": "f5881a71bda7274317aceef1e27f3af81f220aed4c840249f98722aa6ad0b020",
-        "src/test.c": "e7718b3d8402065adff7100507a6f94c88fe5ffae3253e967e9346aeec7370b3"
+        "src/oracle.c": "39cacab3f6766967a29539c5460944f0cdf653d16a3b88f5ead39eaf941e2464",
+        "src/test.c": "9f1cc0d77e54823599d9ce307ee9f7364fbff5faebeefbba43e3490171ba6700"
       },
       "cases": 4249,
       "id": "experiment",
@@ -18,8 +18,8 @@
     {
       "accepted": true,
       "basis": {
-        "proof/R70.lean": "018f7f05b293f117b21cf85f91276e4510f9e8e7a709420ce095b67d0c694925",
-        "receipts/originals.json": "f352fc2eaf4702ba47e933ecae513407ee7f4306200367990b77dbe73a4d1e91"
+        "proof/R70.lean": "abb51ff895e9fa2c3de58a4f7fc2e8964bd5829cdf71da404db1c58ce2d29f3a",
+        "receipts/originals.json": "e0783ca9de468011573a61369209fce5171516aeded35a220155df5510281335"
       },
       "cases": 424,
       "id": "image-readback",
@@ -29,10 +29,10 @@
     {
       "accepted": true,
       "basis": {
-        "proof/scope.json": "f4dbb2f8f8a562b8e533e33ad4383c19054dca7bbd829924398ab9bee212c45f",
-        "receipts/observations.json": "d03136f7622f77ef11899cdaa4934e2cfdf1b711ed1d2a45eea25918665be8ae",
+        "proof/scope.json": "adda0d5a8dc8200c1fa6b837ab8f29fdace157f51f3cf2fb62d590f5bd2a070b",
+        "receipts/observations.json": "1eaae2f38abb761e00b9a2968ca60fbb430df4402c0a23ebeb8b26cad7242285",
         "src/kernels.c": "5c7feec7a38af905e683e09885b4e9b3954ffd85de9617fe7bf4eeda7173c738",
-        "src/oracle.c": "f5881a71bda7274317aceef1e27f3af81f220aed4c840249f98722aa6ad0b020"
+        "src/oracle.c": "39cacab3f6766967a29539c5460944f0cdf653d16a3b88f5ead39eaf941e2464"
       },
       "cases": 83559,
       "id": "reference",
@@ -43,7 +43,7 @@
       "accepted": true,
       "basis": {
         "receipts/measure.json": "a15f32b11c69b2fc8d7523f218f7e6f0b69e4bd892822a54c387d31efc943c05",
-        "receipts/observations.json": "d03136f7622f77ef11899cdaa4934e2cfdf1b711ed1d2a45eea25918665be8ae",
+        "receipts/observations.json": "1eaae2f38abb761e00b9a2968ca60fbb430df4402c0a23ebeb8b26cad7242285",
         "src/kernels.c": "5c7feec7a38af905e683e09885b4e9b3954ffd85de9617fe7bf4eeda7173c738"
       },
       "cases": 4,
@@ -52,7 +52,7 @@
       "scope": "Freestanding links on x86-64 at -O0, -Os, -O2 and -O3. The host tests also use ASan and UBSan."
     }
   ],
-  "schema": "trism-checks/1",
+  "schema": "copull-checks/1",
   "provenance": {
     "commit": "6841051fb583596aa56b5c671d104d9f3c039cc5",
     "note": "The observations are historical. The basis hashes identify the corresponding files here. Below are the original digests for files changed since the observations. This revision separately replays the C99 checks in verify.sh.",

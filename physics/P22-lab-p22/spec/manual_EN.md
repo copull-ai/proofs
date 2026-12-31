@@ -24,9 +24,9 @@ Assume deformations consistent with ideal induction and equal reference cell vol
 
 Arguments and results are unsigned. The number gives the width in bits. Parentheses give argument order.
 
-axialWord → trism_mhd_axial(z u8, w u8) → u16
+axialWord → copull_mhd_axial(z u8, w u8) → u16
 
-minorWord → trism_mhd_minor(a u8, b u8, x u8, y u8) → u32
+minorWord → copull_mhd_minor(a u8, b u8, x u8, y u8) → u32
 
 ## What was checked
 

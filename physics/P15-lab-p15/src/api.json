@@ -1,6 +1,6 @@
 {
   "flowWord": {
-    "entry": "trism_markov_flow",
+    "entry": "copull_markov_flow",
     "examples": [
       [
         0,
@@ -176,7 +176,7 @@
     "result": 32
   },
   "termWord": {
-    "entry": "trism_markov_term",
+    "entry": "copull_markov_term",
     "examples": [
       [
         0,
@@ -318,7 +318,7 @@
     "result": 16
   },
   "testWord": {
-    "entry": "trism_markov_balance",
+    "entry": "copull_markov_balance",
     "examples": [
       [
         0,

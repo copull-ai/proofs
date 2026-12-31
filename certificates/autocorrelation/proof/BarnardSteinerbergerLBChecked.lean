@@ -1,14 +1,14 @@
 set_option genInjectivity false
 set_option autoImplicit false
-
--- [trism-project] module Core.Word
-
+-- SPDX-License-Identifier: MIT
+-- SPDX-FileCopyrightText: 2026 Natsuki Yamaguchi <https://copull.ai>
+-- SPDX-FileComment: https://github.com/copull-ai/proofs
 /-!
 # Core.Word — L0 Root Module (Zero Imports, Zero Axioms)
 
-Unifies the `TrismCore`, `WordRecoveryBasis`, and `LeanWebPosetCore` Nat and
-unboxed machine-word (`UInt8` / `UInt32` / `UInt64`) arithmetic bases into a
-single zero-axiom root module.
+This module combines natural number arithmetic and
+unboxed machine-word (`UInt8` / `UInt32` / `UInt64`) arithmetic in a
+single arithmetic library.
 -/
 
 namespace Core.Word
@@ -58,7 +58,7 @@ theorem u64_add_noWrap (a b : UInt64) (h : noWrap64 (a.toNat + b.toNat)) :
 
 end Core.Word
 
--- [trism-project] module Core.Algebra
+-- Module Core.Algebra
 
 /-!
 # Core.Algebra — L0 Polymorphic Algebra & Quotient-Free Signed Pair `Rep`
@@ -149,7 +149,7 @@ theorem OrderedRing.nonneg_sub_of_le {α : Type} (O : OrderedRing α) {a b : α}
 
 end Core.Algebra
 
--- [trism-project] module Core.IntervalWord
+-- Module Core.IntervalWord
 
 /-!
 # Core.IntervalWord — L0 Continuum Bounds from Grid Evaluations and Word-Level Lifts
@@ -193,7 +193,7 @@ theorem mul_le_mul_left {α : Type} (O : OrderedRing α) {a b c : α}
 
 end Core.IntervalWord
 
--- [trism-project] module Core.StepConv
+-- Module Core.StepConv
 
 /-!
 # Core.StepConv — L0 autoconvolution of a signed step function, at every shift
@@ -295,7 +295,7 @@ noncomputable def natsOf : List UInt64 → List Nat
 
 end Core.StepConv
 
--- [trism-project] module Core.ChebBound
+-- Module Core.ChebBound
 
 /-!
 # Core.ChebBound — L0 Chebyshev envelope: a polynomial is bounded below by its coefficients
@@ -720,7 +720,7 @@ theorem envSum_eq_cap : ∀ hs : List UInt64, envSum hs = capSum (natsOf hs)
 
 end Core.ChebBound
 
--- [trism-project] module Core.AcorrCert
+-- Module Core.AcorrCert
 
 /-!
 # Core.AcorrCert — L0 autocorrelation certificates of a spike plus a piecewise polynomial
@@ -1276,7 +1276,7 @@ theorem matched_nonneg {α : Type} (O : OrderedRing α) (h01 : O.le O.zero O.one
 
 end Core.AcorrCert
 
--- [trism-project] entry BarnardSteinerbergerLBChecked.lean
+-- Main file BarnardSteinerbergerLBChecked.lean
 
 /-!
 # BarnardSteinerbergerLBChecked — a spike plus a piecewise polynomial whose autocorrelation stays above a bound

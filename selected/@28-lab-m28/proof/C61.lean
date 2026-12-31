@@ -2260,8 +2260,8 @@ theorem pair33 : line 4 2 33=(4322235651404355330,16130803053326616712) := by
   have s20 : gaps 4 2 20=(158631825968,433390208242) := congrArg (grow 4) s19
   have s21 : gaps 4 2 21=(592022034210,1617434276662) := congrArg (grow 4) s20
   have s22 : gaps 4 2 22=(2209456310872,6036346898406) := congrArg (grow 4) s21
-  have s23 : gaps 4 2 23=(8245803209278,22527953316962) := congrArg (grow 4) s22
-  have s24 : gaps 4 2 24=(30773756526240,84075466369442) := congrArg (grow 4) s23
+  have step23 : gaps 4 2 23=(8245803209278,22527953316962) := congrArg (grow 4) s22
+  have s24 : gaps 4 2 24=(30773756526240,84075466369442) := congrArg (grow 4) step23
   have s25 : gaps 4 2 25=(114849222895682,313773912160806) := congrArg (grow 4) s24
   have s26 : gaps 4 2 26=(428623135056488,1171020182273782) := congrArg (grow 4) s25
   have s27 : gaps 4 2 27=(1599643317330270,4370306816934322) := congrArg (grow 4) s26
@@ -2395,9 +2395,9 @@ theorem halt_iff (k : UInt64) (s : Words) (n t : Nat) :
   · intro h
     have eq := h.2.1
     have u : (run k s n).2.toNat=t := congrArg Prod.snd eq
-    have last := ((phase_stop _ _ _).mp h.2.2).2
-    rw [u] at last
-    refine ⟨?_,(all_times k s n).symm.trans eq,last.symm⟩
+    have terminal := ((phase_stop _ _ _).mp h.2.2).2
+    rw [u] at terminal
+    refine ⟨?_,(all_times k s n).symm.trans eq,terminal.symm⟩
     intro i hi
     rw [←signal_rule,h.1 i hi]
     rfl

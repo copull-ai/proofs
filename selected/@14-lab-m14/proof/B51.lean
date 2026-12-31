@@ -99,9 +99,9 @@ private theorem div_le_from {k x y : Nat} (hk : 0<k) (h : x*k≤y) : x≤y/k := 
   intro less
   have next := Nat.mul_le_mul_left k less
   change k*(y/k)+k≤k*x at next
-  have last := Nat.add_lt_add_left (remainder_lt y k hk) (k*(y/k))
-  rw [division y k hk] at last
-  exact Nat.not_lt_of_ge h (Nat.lt_of_lt_of_le last ((Nat.mul_comm k x) ▸ next))
+  have upper := Nat.add_lt_add_left (remainder_lt y k hk) (k*(y/k))
+  rw [division y k hk] at upper
+  exact Nat.not_lt_of_ge h (Nat.lt_of_lt_of_le upper ((Nat.mul_comm k x) ▸ next))
 
 end NaturalProof
 namespace SmallArithmetic

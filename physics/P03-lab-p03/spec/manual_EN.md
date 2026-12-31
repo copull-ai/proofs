@@ -24,11 +24,11 @@ Entries return numerators. Pressure is free up to an additive constant. Other do
 
 Arguments and results are unsigned. The number gives the width in bits. Parentheses give argument order.
 
-pickWord → trism_hodge_pick(control u8, at_zero u8, otherwise u8) → u8
+pickWord → copull_hodge_pick(control u8, at_zero u8, otherwise u8) → u8
 
-pressureWord → trism_hodge_pressure(repeated u8, other u8) → u32
+pressureWord → copull_hodge_pressure(repeated u8, other u8) → u32
 
-projectWord → trism_hodge_project(x u8, y u8, z u8) → u32
+projectWord → copull_hodge_project(x u8, y u8, z u8) → u32
 
 ## What was checked
 

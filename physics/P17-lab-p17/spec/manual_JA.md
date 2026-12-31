@@ -24,11 +24,11 @@ d=1、k=2、f=0 と置き、(1,0) と (0,1) で始めると、4段で元の対�
 
 各入力と出力は符号なし整数。数値はビット幅。括弧内は引数の順序。
 
-carryWord → trism_kepler_carry(d u8, x u8) → u16
+carryWord → copull_kepler_carry(d u8, x u8) → u16
 
-forceWord → trism_kepler_force(d u8, k u8, a u8, b u8) → u32
+forceWord → copull_kepler_force(d u8, k u8, a u8, b u8) → u32
 
-radialWord → trism_kepler_radial(k u8, radius u8) → u32
+radialWord → copull_kepler_radial(k u8, radius u8) → u32
 
 ## 数値の根拠
 

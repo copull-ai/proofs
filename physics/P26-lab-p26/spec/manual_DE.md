@@ -24,11 +24,11 @@ Bei verschwindender Determinante ist die Verschiebung nicht eindeutig. Für die 
 
 Argumente und Ergebnisse sind vorzeichenlos. Die Zahl gibt die Bitbreite an. Die Klammer zeigt die Reihenfolge.
 
-bondWord → trism_bar_bond(c u8, x u8) → u32
+bondWord → copull_bar_bond(c u8, x u8) → u32
 
-diagonalWord → trism_bar_diagonal(k u8, c u8, x u8) → u32
+diagonalWord → copull_bar_diagonal(k u8, c u8, x u8) → u32
 
-divisorWord → trism_bar_determinant(k u8, c u8) → u32
+divisorWord → copull_bar_determinant(k u8, c u8) → u32
 
 ## Prüfumfang
 
