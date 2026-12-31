@@ -1,12 +1,9 @@
 {
   "author": "Natsuki Yamaguchi",
-  "base_commit": "630c1c4320202f2bc55de98368ee5420284cdb68",
+  "base_commit": "3794c58b929210669f9facacd3867e7830288494",
   "changes": [
-    "Preserved the previous edition of the order 2572 construction and its notices at the parent revision. This checkout includes the order 2396 construction.",
-    "Updated the public identifiers, attribution and source records in the carried editions. The archive guide describes the interface changes.",
-    "Extended the edition verifier to check the release inventory, source records and the contribution ledger. Added host, export and negative tests.",
-    "Retained the 32 ordered proof traces under .rup and .rup.gz names with byte-identical contents. Updated the replay commands and indexes.",
-    "Nine circuit source files now use checked workspace allocations or scoped state. The original formulas, circuit descriptions and proof traces are unchanged."
+    "Added seven zero-axiom Lean 4.36.0 certificate packages (ten Lean modules) covering stabilizer tradeoff bounds, single-layer weight-four non-CSS codes, two-layer planar stabilizer codes, cyclic weight-eight CSS codes, fault-tolerant syndrome schedules, heighted place-mark thresholds and a thirty-theorem proof-spine extractor.",
+    "Added seven verbatim Lean 4.36.0 scalar C99 companion slices and standalone ISO C99 verification programs with UndefinedBehaviorSanitizer tests."
   ],
   "credits": [
     {
@@ -70,6 +67,30 @@
     },
     {
       "author": "Natsuki Yamaguchi",
+      "checker": "certificates/ftqc-fullstack-system/c99/ftqc_fullstack_cert.c",
+      "checker_license": "LicenseRef-NatsukiYamaguchi-Academic-NC-1.0",
+      "checker_sha256": "82352c76d9075470ed1c63e4f9a6e0c3f8da02af62537f773a1e9d0cae1c3fff",
+      "guide": "certificates/ftqc-fullstack-system/README.md",
+      "guide_sha256": "d14f635d629ab8857957f03e87de1de4ada270e17233aa83f647279f67c393e2",
+      "id": "ftqc-fullstack-system",
+      "introduced": "0.39",
+      "kernel": "certificates/ftqc-fullstack-system/c99/ftqc_fullstack_scalar.c",
+      "kernel_license": "MIT",
+      "kernel_sha256": "a13fb2f3d081d9c698903d1c4865a39927c8354cb42d7f76e4196d0af46c0838",
+      "license": "LicenseRef-NatsukiYamaguchi-Academic-NC-1.0",
+      "source": "certificates/ftqc-fullstack-system/proof/FtqcFullstackSystemCore.lean",
+      "source_sha256": "0f5cab9675b618b8fecff8513dcefb4f9143614f769f2db430cd81bf28094240",
+      "summary": "Deterministic syndrome readout, conflict-free parallel gate scheduling, flag-hook bounds and resource worksheets.",
+      "symbols": [
+        "l_FaultTolerant_toggle",
+        "l_FaultTolerant_increasing",
+        "l_FaultTolerant_oriented",
+        "l_FaultTolerant_correction"
+      ],
+      "title": "Fault-tolerant syndrome scheduling, hook bounds and resource worksheets"
+    },
+    {
+      "author": "Natsuki Yamaguchi",
       "checker": "certificates/gaussian-positivity/c99/gaussian_kernel_cert.c",
       "checker_license": "LicenseRef-NatsukiYamaguchi-Academic-NC-1.0",
       "checker_sha256": "22a72de1b9d1ee0f4ca6392b0e275ace673f5b15d828e6c192af6acb3326ceac",
@@ -91,6 +112,27 @@
     },
     {
       "author": "Natsuki Yamaguchi",
+      "checker": "certificates/gln-rh-spine/c99/mellin_residue_cert.c",
+      "checker_license": "LicenseRef-NatsukiYamaguchi-Academic-NC-1.0",
+      "checker_sha256": "34bb1df577a49b859208ecbb3bc5ef491543d31d11632ec82e5eb35786f4c851",
+      "guide": "certificates/gln-rh-spine/README.md",
+      "guide_sha256": "225b0191e4f7309280b08e703ab10cc354e1769c8399f6091b5e5826b68cd407",
+      "id": "gln-rh-spine",
+      "introduced": "0.39",
+      "kernel": "certificates/gln-rh-spine/c99/mellin_residue_scalar.c",
+      "kernel_license": "MIT",
+      "kernel_sha256": "090af310f97030d46f921e3a4a043250dc57f4b216d7d25474abdd3ad1ad0645",
+      "license": "LicenseRef-NatsukiYamaguchi-Academic-NC-1.0",
+      "source": "certificates/gln-rh-spine/proof/MellinResidueClearanceCore.lean",
+      "source_sha256": "23160bdf11d4f167ba8c64f9d11a9c5e6e1e997969ebbc3636ccaa599e45153f",
+      "summary": "Steiner-arborescence spine extraction, minimal 8-query root separation and conditional Mellin residue clearance.",
+      "symbols": [
+        "l_Mellin_push"
+      ],
+      "title": "Thirty-theorem dependency spine extractor and Mellin residue clearance"
+    },
+    {
+      "author": "Natsuki Yamaguchi",
       "checker": "certificates/heavyweight-quantum/c99/heavyweight_quantum_cert.c",
       "checker_license": "LicenseRef-NatsukiYamaguchi-Academic-NC-1.0",
       "checker_sha256": "1b297b1c001ebac7ee38f50f1d72ca22459373ed1aecdbc5f0fc1be41b20b3a7",
@@ -109,6 +151,27 @@
         "l_SelectSwap_kernel"
       ],
       "title": "Spectral bounds and two exact lookup minima"
+    },
+    {
+      "author": "Natsuki Yamaguchi",
+      "checker": "certificates/heighted-place-marks/c99/heighted_place_mark_cert.c",
+      "checker_license": "LicenseRef-NatsukiYamaguchi-Academic-NC-1.0",
+      "checker_sha256": "4e454c657d1e694b6ceabdee5e1ff5bbaaf82c822766ed397292a0b0293bb31e",
+      "guide": "certificates/heighted-place-marks/README.md",
+      "guide_sha256": "66015ed76587fcffe6db6ddaf2a2f4145a5ade13ffdb0366e589f4f760626799",
+      "id": "heighted-place-marks",
+      "introduced": "0.39",
+      "kernel": "certificates/heighted-place-marks/c99/heighted_place_mark_scalar.c",
+      "kernel_license": "MIT",
+      "kernel_sha256": "2d986f20c19279c15be852185b6e05248ce089a344a78102d496cc816a27ee29",
+      "license": "LicenseRef-NatsukiYamaguchi-Academic-NC-1.0",
+      "source": "certificates/heighted-place-marks/proof/HeightedPlaceMarkThresholdCore.lean",
+      "source_sha256": "8fea719bcdeaed5cf0da3208da5bac69ddcd9acba90c9e852701d319e0a1faa2",
+      "summary": "Exclusion of one or two neutral marks and a single price comparison for three complementary half-rank marks.",
+      "symbols": [
+        "l_Marked_Measurement_clears"
+      ],
+      "title": "Two neutral marks and the three-mark breakpoint"
     },
     {
       "author": "Natsuki Yamaguchi",
@@ -348,6 +411,97 @@
     },
     {
       "author": "Natsuki Yamaguchi",
+      "checker": "certificates/qldpc-bilayer/c99/bilayer_cert.c",
+      "checker_license": "LicenseRef-NatsukiYamaguchi-Academic-NC-1.0",
+      "checker_sha256": "ab8eb5b9a7998dbf66196906fbc973dd031074e89346afd29ae8a79489b9ef3c",
+      "guide": "certificates/qldpc-bilayer/README.md",
+      "guide_sha256": "03ef709224575ace044223c06908f973d9a86a18ae473fd1304ae37e3cf17a0c",
+      "id": "qldpc-bilayer",
+      "introduced": "0.39",
+      "kernel": "certificates/qldpc-bilayer/c99/bilayer_scalar.c",
+      "kernel_license": "MIT",
+      "kernel_sha256": "ea5d2804137af941d4a38fa007ea6500f67717f45ba960d7db0c950f9532a9c3",
+      "license": "LicenseRef-NatsukiYamaguchi-Academic-NC-1.0",
+      "source": "certificates/qldpc-bilayer/proof/BilayerCodeBounds.lean",
+      "source_sha256": "e299c86b5edacec53ffdfaf21acfd2293bf11733ba774a3d0134a75810584ced",
+      "summary": "Folded two-layer Euclidean locality, orbit expansion, quaternary dual checks and sixteen code records.",
+      "symbols": [
+        "l_QldpcCongruentProof_Letter_bitX",
+        "l_QldpcCongruentProof_Letter_bitZ",
+        "l_QldpcCongruentProof_Letter_bits"
+      ],
+      "title": "Two-layer folded planar stabilizer and CSS codes of weight six and eight"
+    },
+    {
+      "author": "Natsuki Yamaguchi",
+      "checker": "certificates/qldpc-bounds/c99/qldpc_bounds_cert.c",
+      "checker_license": "LicenseRef-NatsukiYamaguchi-Academic-NC-1.0",
+      "checker_sha256": "555d5e0d9a0d80a38b79e3232888e33ac6c736324e988dbd862244f85efd2a2f",
+      "guide": "certificates/qldpc-bounds/README.md",
+      "guide_sha256": "b597c3896cb5be9900bc644cc568c4ad673827a94754b13f57f072636077f03d",
+      "id": "qldpc-bounds",
+      "introduced": "0.39",
+      "kernel": "certificates/qldpc-bounds/c99/qldpc_bounds_scalar.c",
+      "kernel_license": "MIT",
+      "kernel_sha256": "ef84ff4b75bb3f5d54d4b21a47037c8705020cdf1aa557bc66668974e48df58c",
+      "license": "LicenseRef-NatsukiYamaguchi-Academic-NC-1.0",
+      "source": "certificates/qldpc-bounds/proof/QldpcWeightFourAndBptBounds.lean",
+      "source_sha256": "1df4315809d4b6b2e15f3c08b14904ff31fd406acf5456ecf63e664ad1ac0c88",
+      "summary": "Planar spatial tradeoffs, weight-four structural obstructions, quaternary dual identities and a word step.",
+      "symbols": [
+        "l_QuantumBounds_wordStep"
+      ],
+      "title": "Weight-four and planar tradeoff bounds for qubit stabilizer codes"
+    },
+    {
+      "author": "Natsuki Yamaguchi",
+      "checker": "certificates/qldpc-square-cover/c99/square_cover_cert.c",
+      "checker_license": "MIT",
+      "checker_sha256": "21f3c1c004848baf774ebcb154fe76f34fff9c52b260b22d0d668f95c6b6256e",
+      "guide": "certificates/qldpc-square-cover/README.md",
+      "guide_sha256": "a18c8422cfc813d9235433b2b9510668fbb7b4e478e6f98494c4d6e5ee89c655",
+      "id": "qldpc-square-cover",
+      "introduced": "0.39",
+      "kernel": "certificates/qldpc-square-cover/c99/square_cover_scalar.c",
+      "kernel_license": "MIT",
+      "kernel_sha256": "37825751c0e52f6de868513e359d676d8df7bcb04095215cee546314d54cbffc",
+      "license": "LicenseRef-NatsukiYamaguchi-Academic-NC-1.0",
+      "source": "certificates/qldpc-square-cover/proof/SquareCover.lean",
+      "source_sha256": "b0fda5c82273f860b10c3b304b1aef005f629e9d476d094087217c6f3e8bcdce",
+      "summary": "Rank, symplectic commutation, single-layer locality, local CSS obstructions and conditional Pauli minima.",
+      "symbols": [
+        "l_QldpcCongruentProof_toggle",
+        "l_QldpcCongruentProof_bit",
+        "l_QldpcCongruentProof_flag"
+      ],
+      "title": "Sixteen single-layer weight-four non-CSS square-cover stabilizer codes"
+    },
+    {
+      "author": "Natsuki Yamaguchi",
+      "checker": "certificates/qldpc-unrestricted/c99/css_cert.c",
+      "checker_license": "LicenseRef-NatsukiYamaguchi-Academic-NC-1.0",
+      "checker_sha256": "c7d2160114d6c4f2cb8e23d2893dbc70a060109b4e3057c1fcfcf252a7f59f27",
+      "guide": "certificates/qldpc-unrestricted/README.md",
+      "guide_sha256": "acb0dd6fe176941ab51d292e025fd381c0faa603be000e87e27bb870860a5ca5",
+      "id": "qldpc-unrestricted",
+      "introduced": "0.39",
+      "kernel": "certificates/qldpc-unrestricted/c99/unrestricted_parity_scalar.c",
+      "kernel_license": "MIT",
+      "kernel_sha256": "5074a259e1127e4eaabfe349f365e77f05bb28519f3ea3038f7bffa870586974",
+      "license": "LicenseRef-NatsukiYamaguchi-Academic-NC-1.0",
+      "source": "certificates/qldpc-unrestricted/proof/Code300.lean",
+      "source_sha256": "f08b8c869d128a50033cd3f94d2b54378c4bed3cc91da8b3fb33212cb37056b2",
+      "summary": "Cyclic seed tables, orbit orthogonality, distance bounds and a four-function word parity kernel.",
+      "symbols": [
+        "l_QldpcCongruentProof_active",
+        "l_QldpcCongruentProof_encode",
+        "l_QldpcCongruentProof_pulse",
+        "l_QldpcCongruentProof_crossed"
+      ],
+      "title": "Cyclic weight-eight CSS codes at lengths 300, 324, 520 and 576"
+    },
+    {
+      "author": "Natsuki Yamaguchi",
       "checker": "certificates/quantum-kernels/c99/quantum_kernels_cert.c",
       "checker_license": "MIT",
       "checker_sha256": "14c221a8393963399b8c9a4cbaa415a1a2540cc5a1635f2a7d6966ceb07eb295",
@@ -414,7 +568,7 @@
   ],
   "repository": "https://github.com/copull-ai/proofs",
   "schema": "copull-contributions/1",
-  "scope": "Five additions in version 0.38 and seven related quantum certificates first published in versions 0.34 through 0.37. Each entry identifies its first release. The catalogue lists all 34 active certificate sources.",
-  "version": "0.38",
+  "scope": "Seven additions in version 0.39 and twelve certificates first published in versions 0.34 through 0.38. Each entry identifies its first release. The catalogue lists all 44 active certificate sources.",
+  "version": "0.39",
   "website": "https://copull.ai"
 }

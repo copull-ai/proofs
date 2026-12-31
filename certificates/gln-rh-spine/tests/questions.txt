@@ -1,0 +1,9 @@
+providers=41 mask_cells=159 question_cells=162
+unique=152302 occurrences=438365 overlap=22453
+Boundary=111715 theorems=111715 other=0
+Signed=147521 theorems=111715 other=35806
+Frontier=147521 theorems=111715 other=35806
+Surface=27234 theorems=14167 other=13067
+Targets=3858 theorems=3858 other=0
+Directs=516 theorems=516 other=0
+target_early=2388 direct_early=443 target_boundary=2278 direct_boundary=337

@@ -1,0 +1,52 @@
+{
+  "lean": "4.36.0",
+  "author": "Natsuki Yamaguchi",
+  "website": "https://copull.ai",
+  "repository": "https://github.com/copull-ai/proofs",
+  "constants_elaboration": "lean -j1 -D Elab.async=false",
+  "basis": "The module audit covers all constants, including generated declarations. The external replay covers the dependency closure of the exported public theorems, including dependencies from Init. The roots are the entry points for the structural check.",
+  "images": [
+    {
+      "name": "proof/SquareCover.lean",
+      "sha256": "b0fda5c82273f860b10c3b304b1aef005f629e9d476d094087217c6f3e8bcdce",
+      "bytes": 158203,
+      "lines": 2841,
+      "explicit_imports": 0,
+      "constants": 324,
+      "axioms": [],
+      "elaborated_public_theorems": 178,
+      "leanchecker": "pass",
+      "nanoda_declarations": 796,
+      "permitted_axioms": [],
+      "elegance": "pass",
+      "roots": [
+        "QldpcCongruentProof.scan_map",
+        "QldpcCongruentProof.degree_bound",
+        "QldpcCongruentProof.dimension_limit",
+        "QldpcCongruentProof.tests_iff",
+        "QldpcCongruentProof.trajectory",
+        "QldpcCongruentProof.normal_form",
+        "QldpcCongruentProof.flag_reversed",
+        "QldpcCongruentProof.lost_input",
+        "QldpcCongruentProof.conservation",
+        "QldpcCongruentProof.code_38_2_7",
+        "QldpcCongruentProof.code_62_2_9",
+        "QldpcCongruentProof.code_92_2_11",
+        "QldpcCongruentProof.code_114_6_7",
+        "QldpcCongruentProof.code_128_2_13",
+        "QldpcCongruentProof.code_152_8_7",
+        "QldpcCongruentProof.code_170_2_15",
+        "QldpcCongruentProof.code_186_6_9",
+        "QldpcCongruentProof.code_190_10_7",
+        "QldpcCongruentProof.code_228_12_7",
+        "QldpcCongruentProof.code_248_8_9",
+        "QldpcCongruentProof.code_276_6_11",
+        "QldpcCongruentProof.code_310_10_9",
+        "QldpcCongruentProof.code_368_8_11",
+        "QldpcCongruentProof.code_372_12_9",
+        "QldpcCongruentProof.code_384_6_13",
+        "QldpcCongruentProof.threshold"
+      ]
+    }
+  ]
+}

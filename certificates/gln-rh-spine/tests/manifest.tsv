@@ -1,0 +1,29 @@
+manifest-v1	12	16
+v	1	1	axiom	Core.Base	0	1	4294967297	60	safe	u	Type0	-
+v	2	2	thm	Core.Rule	0	3	4294967397	60	safe	u	Lemma0	Proof0
+v	3	3	def	Mut.left	1	6	4294967597	150	safe	u,v	TLeft	FLeft
+v	4	3	def	Mut.right	1	6	4294967597	150	safe	u,v	TRight	FRight
+v	5	4	ind	Tree	1	8	4294967897	195	safe	u	IT	-
+v	6	4	ctor	Tree.leaf	1	8	4294967897	195	safe	u	ITC	-
+v	7	4	rec	Tree.rec	1	8	4294967897	195	safe	u,v	ITR	-
+v	8	5	def	Sim.s:1	1	10	4294968197	50	safe	u	TS	FS
+v	9	6	def	Sim.n:1	1	11	4294968297	50	safe	u	TN	FN
+v	10	7	thm	Bridge	1	12	4294968397	50	safe	u,v	Claim	Proof1
+v	11	8	opaque	Wrapper	1	14	4294968497	50	safe	u	TW	FW
+v	12	9	thm	Goal	2	16	4294968597	50	safe	-	Target	Proof2
+e	2	1	both
+e	3	2	value
+e	3	4	value
+e	4	3	value
+e	5	6	value
+e	6	5	type
+e	7	5	type
+e	8	1	type
+e	9	1	type
+e	10	8	type
+e	10	9	value
+e	11	4	value
+e	11	5	type
+e	12	2	type
+e	12	10	value
+e	12	11	value

@@ -1,0 +1,9 @@
+{
+  "lean": "4.36.0",
+  "author": "Natsuki Yamaguchi",
+  "website": "https://copull.ai",
+  "repository": "https://github.com/copull-ai/proofs",
+  "subjects": {
+    "proof/HeightedPlaceMarkThresholdCore.lean": "8fea719bcdeaed5cf0da3208da5bac69ddcd9acba90c9e852701d319e0a1faa2"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "lean": "4.36.0",
+  "author": "Natsuki Yamaguchi",
+  "website": "https://copull.ai",
+  "repository": "https://github.com/copull-ai/proofs",
+  "subjects": {
+    "proof/SquareCover.lean": "b0fda5c82273f860b10c3b304b1aef005f629e9d476d094087217c6f3e8bcdce"
+  }
+}

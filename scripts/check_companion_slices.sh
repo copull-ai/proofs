@@ -28,6 +28,13 @@ compare() {
 compare gaussian-positivity GaussianKernelPositivityCore gaussian_kernel_scalar
 compare langlands-ramanujan LanglandsRamanujanShtukaBridge langlands_bridge_scalar
 compare ndjson-slicer ExportConeSlicerCore export_cone_slicer_kernel
+compare qldpc-bounds QldpcWeightFourAndBptBounds qldpc_bounds_scalar
+compare qldpc-square-cover SquareCover square_cover_scalar
+compare qldpc-bilayer BilayerCodeBounds bilayer_scalar
+compare qldpc-unrestricted Code300 unrestricted_parity_scalar
+compare ftqc-fullstack-system FtqcFullstackSystemCore ftqc_fullstack_scalar
+compare heighted-place-marks HeightedPlaceMarkThresholdCore heighted_place_mark_scalar
+compare gln-rh-spine MellinResidueClearanceCore mellin_residue_scalar
 
 # A numerically identical but differently spelled limit changes the bytes.
 # This checks that the comparison really uses the compiler's spelling.

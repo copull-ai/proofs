@@ -1,6 +1,6 @@
 {
   "author": "Natsuki Yamaguchi",
-  "base_commit": "630c1c4320202f2bc55de98368ee5420284cdb68",
+  "base_commit": "3794c58b929210669f9facacd3867e7830288494",
   "certificates": [
     {
       "lean_path": "certificates/autocorrelation/proof/BarnardSteinerbergerComplete.lean",
@@ -292,6 +292,45 @@
       ]
     },
     {
+      "lean_path": "certificates/ftqc-fullstack-system/proof/FtqcFullstackSystemCore.lean",
+      "license": "LicenseRef-NatsukiYamaguchi-Academic-NC-1.0",
+      "source_sha256": "0f5cab9675b618b8fecff8513dcefb4f9143614f769f2db430cd81bf28094240",
+      "theorems": [
+        "FaultTolerant.separate",
+        "FaultTolerant.deterministicReadout",
+        "FaultTolerant.completeBranch",
+        "FaultTolerant.spanLower",
+        "FaultTolerant.hookWitness",
+        "FaultTolerant.bareLower",
+        "FaultTolerant.spanWitness",
+        "FaultTolerant.faultDistance",
+        "FaultTolerant.observedDistance",
+        "FaultTolerant.lattice",
+        "FaultTolerant.chemistry",
+        "FaultTolerant.bilayer",
+        "FaultTolerant.traceLimits",
+        "FaultTolerant.squareOrders",
+        "FaultTolerant.squarePorts",
+        "FaultTolerant.foldOrders",
+        "FaultTolerant.foldPorts",
+        "FaultTolerant.pairAction",
+        "FaultTolerant.control158site38",
+        "FaultTolerant.control102site175",
+        "FaultTolerant.neutral",
+        "FaultTolerant.oneFault",
+        "FaultTolerant.control146site26",
+        "FaultTolerant.injectionBudget",
+        "FaultTolerant.projection",
+        "FaultTolerant.correctionExact",
+        "FaultTolerant.legal",
+        "FaultTolerant.spanCovers",
+        "FaultTolerant.safeCuts",
+        "FaultTolerant.noSmaller",
+        "FaultTolerant.control114site187",
+        "FaultTolerant.wrongOrder"
+      ]
+    },
+    {
       "lean_path": "certificates/gaussian-positivity/proof/GaussianKernelPositivityCore.lean",
       "license": "LicenseRef-NatsukiYamaguchi-Academic-NC-1.0",
       "source_sha256": "3f5509163cdb91859bd5852b3b03b9af309f9f66e6481c0245a4008f055d36b0",
@@ -335,6 +374,23 @@
       ]
     },
     {
+      "lean_path": "certificates/gln-rh-spine/proof/MellinResidueClearanceCore.lean",
+      "license": "LicenseRef-NatsukiYamaguchi-Academic-NC-1.0",
+      "source_sha256": "23160bdf11d4f167ba8c64f9d11a9c5e6e1e997969ebbc3636ccaa599e45153f",
+      "theorems": [
+        "Mellin.clearance",
+        "Mellin.sharp",
+        "Mellin.certified_residue",
+        "Mellin.integer_threshold",
+        "Mellin.integer_alarm",
+        "Mellin.exact_alarm",
+        "Mellin.read_all",
+        "Mellin.comparison",
+        "Mellin.permanent",
+        "Mellin.recover_block"
+      ]
+    },
+    {
       "lean_path": "certificates/hadamard/proof/Hadamard2396.lean",
       "license": "CC-BY-4.0",
       "source_sha256": "784dd1b5c37bcc222e80cc4458545a1c429f8ab66a01f42cf6faf83f5d3b2752",
@@ -361,6 +417,37 @@
         "LocalPhase.exchange",
         "SelectSwap.readLoose",
         "SelectSwap.readTight"
+      ]
+    },
+    {
+      "lean_path": "certificates/heighted-place-marks/proof/HeightedPlaceMarkThresholdCore.lean",
+      "license": "LicenseRef-NatsukiYamaguchi-Academic-NC-1.0",
+      "source_sha256": "8fea719bcdeaed5cf0da3208da5bac69ddcd9acba90c9e852701d319e0a1faa2",
+      "theorems": [
+        "Marked.threePairs",
+        "Marked.least_overlap",
+        "Marked.exact_projection",
+        "Marked.least_base",
+        "Marked.gain_window",
+        "Marked.rank_budget",
+        "Marked.Geometry.barrier",
+        "Marked.Geometry.Pair.pick",
+        "Marked.Geometry.two_marks",
+        "Marked.Geometry.one_mark",
+        "Marked.Geometry.Three.pairSum",
+        "Marked.Geometry.Three.neutralFee",
+        "Marked.Geometry.Three.totalFee",
+        "Marked.Geometry.Three.cheapest",
+        "Marked.Geometry.Three.costs",
+        "Marked.Costs.limits",
+        "Marked.Geometry.Three.sharp",
+        "Marked.Geometry.Three.neutral_envelope",
+        "Marked.Geometry.Three.at_turn_iff",
+        "Marked.Geometry.Three.single_threshold",
+        "Marked.Geometry.Three.equality_excluded",
+        "Marked.Geometry.Three.ordinary_price",
+        "Marked.Geometry.Three.bundle_test",
+        "Marked.Geometry.Three.four_conditions"
       ]
     },
     {
@@ -576,6 +663,209 @@
         "ConeReplay.verified_stream_cover",
         "ConeReplay.accepted_reference",
         "ConeReplay.typed_lookup"
+      ]
+    },
+    {
+      "lean_path": "certificates/qldpc-bilayer/proof/BilayerCodeBounds.lean",
+      "license": "LicenseRef-NatsukiYamaguchi-Academic-NC-1.0",
+      "source_sha256": "e299c86b5edacec53ffdfaf21acfd2293bf11733ba774a3d0134a75810584ced",
+      "theorems": [
+        "QldpcCongruentProof.Q200K25D11.record",
+        "QldpcCongruentProof.Q200K25D11.rate",
+        "QldpcCongruentProof.Q208K27D12.record",
+        "QldpcCongruentProof.Q208K27D12.rate",
+        "QldpcCongruentProof.Q216K24D13.record",
+        "QldpcCongruentProof.Q216K24D13.rate",
+        "QldpcCongruentProof.Q216K26D12.record",
+        "QldpcCongruentProof.Q216K26D12.rate",
+        "QldpcCongruentProof.Q216K28D12.record",
+        "QldpcCongruentProof.Q216K28D12.rate",
+        "QldpcCongruentProof.Q216K36D14.record",
+        "QldpcCongruentProof.Q216K36D14.rate",
+        "QldpcCongruentProof.Q225K25D13.record",
+        "QldpcCongruentProof.Q225K25D13.rate",
+        "QldpcCongruentProof.Q234K26D14.record",
+        "QldpcCongruentProof.Q234K26D14.rate",
+        "QldpcCongruentProof.Q234K28D12.record",
+        "QldpcCongruentProof.Q234K28D12.rate",
+        "QldpcCongruentProof.Q243K27D13.record",
+        "QldpcCongruentProof.Q243K27D13.rate",
+        "QldpcCongruentProof.Q252K42D14.record",
+        "QldpcCongruentProof.Q252K42D14.rate",
+        "QldpcCongruentProof.Q264K44D14.record",
+        "QldpcCongruentProof.Q264K44D14.rate"
+      ]
+    },
+    {
+      "lean_path": "certificates/qldpc-bounds/proof/QldpcWeightFourAndBptBounds.lean",
+      "license": "LicenseRef-NatsukiYamaguchi-Academic-NC-1.0",
+      "source_sha256": "1df4315809d4b6b2e15f3c08b14904ff31fd406acf5456ecf63e664ad1ac0c88",
+      "theorems": [
+        "QuantumBounds.wordBody",
+        "QuantumBounds.appendOrder",
+        "QuantumBounds.compareBody",
+        "QuantumBounds.numberBound",
+        "QuantumBounds.comparison",
+        "QuantumBounds.wordOrder",
+        "QuantumBounds.wordEvaluation",
+        "QuantumBounds.parallelBody",
+        "QuantumBounds.reflectWord",
+        "QuantumBounds.planes",
+        "QuantumBounds.packedBound",
+        "QuantumBounds.unpack",
+        "QuantumBounds.planeStep",
+        "QuantumBounds.planeTrajectory",
+        "QuantumBounds.parallelTruth",
+        "QuantumBounds.transpose",
+        "QuantumBounds.transposePrice",
+        "QuantumBounds.billLe",
+        "QuantumBounds.spectralExclusion",
+        "QuantumBounds.excludedSize",
+        "QuantumBounds.rateFromSize",
+        "QuantumBounds.checkedRate",
+        "QuantumBounds.qubitRate",
+        "QuantumBounds.signedRate"
+      ]
+    },
+    {
+      "lean_path": "certificates/qldpc-square-cover/proof/SquareCover.lean",
+      "license": "LicenseRef-NatsukiYamaguchi-Academic-NC-1.0",
+      "source_sha256": "b0fda5c82273f860b10c3b304b1aef005f629e9d476d094087217c6f3e8bcdce",
+      "theorems": [
+        "QldpcCongruentProof.scan_map",
+        "QldpcCongruentProof.degree_bound",
+        "QldpcCongruentProof.dimension_limit",
+        "QldpcCongruentProof.tests_iff",
+        "QldpcCongruentProof.trajectory",
+        "QldpcCongruentProof.normal_form",
+        "QldpcCongruentProof.flag_reversed",
+        "QldpcCongruentProof.lost_input",
+        "QldpcCongruentProof.conservation",
+        "QldpcCongruentProof.code_38_2_7",
+        "QldpcCongruentProof.code_62_2_9",
+        "QldpcCongruentProof.code_92_2_11",
+        "QldpcCongruentProof.code_114_6_7",
+        "QldpcCongruentProof.code_128_2_13",
+        "QldpcCongruentProof.code_152_8_7",
+        "QldpcCongruentProof.code_170_2_15",
+        "QldpcCongruentProof.code_186_6_9",
+        "QldpcCongruentProof.code_190_10_7",
+        "QldpcCongruentProof.code_228_12_7",
+        "QldpcCongruentProof.code_248_8_9",
+        "QldpcCongruentProof.code_276_6_11",
+        "QldpcCongruentProof.code_310_10_9",
+        "QldpcCongruentProof.code_368_8_11",
+        "QldpcCongruentProof.code_372_12_9",
+        "QldpcCongruentProof.code_384_6_13",
+        "QldpcCongruentProof.threshold"
+      ]
+    },
+    {
+      "lean_path": "certificates/qldpc-unrestricted/proof/Code300.lean",
+      "license": "LicenseRef-NatsukiYamaguchi-Academic-NC-1.0",
+      "source_sha256": "f08b8c869d128a50033cd3f94d2b54378c4bed3cc91da8b3fb33212cb37056b2",
+      "theorems": [
+        "QldpcCongruentProof.Code300Certified",
+        "QldpcCongruentProof.exclude300At16",
+        "QldpcCongruentProof.physicalDistance",
+        "QldpcCongruentProof.detectorSound",
+        "QldpcCongruentProof.oddSeparates",
+        "QldpcCongruentProof.coverLength",
+        "QldpcCongruentProof.detectorPlaced",
+        "QldpcCongruentProof.observationLaw",
+        "QldpcCongruentProof.pulseLaw",
+        "QldpcCongruentProof.machineLaw",
+        "QldpcCongruentProof.physicalBalance",
+        "QldpcCongruentProof.measuredBalance",
+        "QldpcCongruentProof.fullTurn",
+        "QldpcCongruentProof.incidenceLaw",
+        "QldpcCongruentProof.readParity",
+        "QldpcCongruentProof.rowInvariant",
+        "QldpcCongruentProof.motionSound",
+        "QldpcCongruentProof.movePoint",
+        "QldpcCongruentProof.movePair",
+        "QldpcCongruentProof.moveDistinct"
+      ]
+    },
+    {
+      "lean_path": "certificates/qldpc-unrestricted/proof/Code324.lean",
+      "license": "LicenseRef-NatsukiYamaguchi-Academic-NC-1.0",
+      "source_sha256": "547e781ef3b50e83c25067e2280435336117cf74e317d56d2e34eb1a1fc4ae61",
+      "theorems": [
+        "QldpcCongruentProof.Code324Certified",
+        "QldpcCongruentProof.exclude324At18",
+        "QldpcCongruentProof.physicalDistance",
+        "QldpcCongruentProof.detectorSound",
+        "QldpcCongruentProof.oddSeparates",
+        "QldpcCongruentProof.coverLength",
+        "QldpcCongruentProof.detectorPlaced",
+        "QldpcCongruentProof.observationLaw",
+        "QldpcCongruentProof.pulseLaw",
+        "QldpcCongruentProof.machineLaw",
+        "QldpcCongruentProof.physicalBalance",
+        "QldpcCongruentProof.measuredBalance",
+        "QldpcCongruentProof.fullTurn",
+        "QldpcCongruentProof.incidenceLaw",
+        "QldpcCongruentProof.readParity",
+        "QldpcCongruentProof.rowInvariant",
+        "QldpcCongruentProof.motionSound",
+        "QldpcCongruentProof.movePoint",
+        "QldpcCongruentProof.movePair",
+        "QldpcCongruentProof.moveDistinct"
+      ]
+    },
+    {
+      "lean_path": "certificates/qldpc-unrestricted/proof/Code520.lean",
+      "license": "LicenseRef-NatsukiYamaguchi-Academic-NC-1.0",
+      "source_sha256": "b82b6f6c1216e084dad1b4b8438e2841fe314e2f41b44062fb3d3dbb051fcafd",
+      "theorems": [
+        "QldpcCongruentProof.Code520Certified",
+        "QldpcCongruentProof.exclude520At20",
+        "QldpcCongruentProof.physicalDistance",
+        "QldpcCongruentProof.detectorSound",
+        "QldpcCongruentProof.oddSeparates",
+        "QldpcCongruentProof.coverLength",
+        "QldpcCongruentProof.detectorPlaced",
+        "QldpcCongruentProof.observationLaw",
+        "QldpcCongruentProof.pulseLaw",
+        "QldpcCongruentProof.machineLaw",
+        "QldpcCongruentProof.physicalBalance",
+        "QldpcCongruentProof.measuredBalance",
+        "QldpcCongruentProof.fullTurn",
+        "QldpcCongruentProof.incidenceLaw",
+        "QldpcCongruentProof.readParity",
+        "QldpcCongruentProof.rowInvariant",
+        "QldpcCongruentProof.motionSound",
+        "QldpcCongruentProof.movePoint",
+        "QldpcCongruentProof.movePair",
+        "QldpcCongruentProof.moveDistinct"
+      ]
+    },
+    {
+      "lean_path": "certificates/qldpc-unrestricted/proof/Code576.lean",
+      "license": "LicenseRef-NatsukiYamaguchi-Academic-NC-1.0",
+      "source_sha256": "a6137e9ba5b002585e7956460878da96c23a83b277262d86ed1db4c3bf7187d5",
+      "theorems": [
+        "QldpcCongruentProof.Code576Certified",
+        "QldpcCongruentProof.exclude576At24",
+        "QldpcCongruentProof.physicalDistance",
+        "QldpcCongruentProof.detectorSound",
+        "QldpcCongruentProof.oddSeparates",
+        "QldpcCongruentProof.coverLength",
+        "QldpcCongruentProof.detectorPlaced",
+        "QldpcCongruentProof.observationLaw",
+        "QldpcCongruentProof.pulseLaw",
+        "QldpcCongruentProof.machineLaw",
+        "QldpcCongruentProof.physicalBalance",
+        "QldpcCongruentProof.measuredBalance",
+        "QldpcCongruentProof.fullTurn",
+        "QldpcCongruentProof.incidenceLaw",
+        "QldpcCongruentProof.readParity",
+        "QldpcCongruentProof.rowInvariant",
+        "QldpcCongruentProof.motionSound",
+        "QldpcCongruentProof.movePoint",
+        "QldpcCongruentProof.movePair",
+        "QldpcCongruentProof.moveDistinct"
       ]
     },
     {
@@ -1743,7 +2033,7 @@
       "id": "TaoS6MubCore",
       "lean_path": "pure-math/proof/TaoS6MubCore.lean",
       "prior_formal_proofs": [],
-      "scope_note": "The standalone proof uses local definitions over ordered fields with square roots of 3 and 15 and constructs Q(sqrt 3, sqrt 5). A separate contribution in OIerYangJZ/mub6-triples-lean PR #2 proves taoNoThird (H3) over Mathlib’s complex numbers. H1 and H2 are separate requirements for the assembly.",
+      "scope_note": "The standalone proof uses local definitions over ordered fields with square roots of 3 and 15 and constructs Q(sqrt 3, sqrt 5). A separate contribution in OIerYangJZ/mub6-triples-lean PR #2 proves taoNoThird (H3) over Mathlib\u2019s complex numbers. H1 and H2 are separate requirements for the assembly.",
       "source_sha256": "7c33f6a31f1a29b0ca7ece3b796b589d07e178f4ff7a11ee25a23e29f78a11a9",
       "target_problem_url": "https://github.com/google-deepmind/formal-conjectures/issues/6918"
     },
@@ -1754,7 +2044,7 @@
       "id": "GrasslF6MubCore",
       "lean_path": "pure-math/proof/GrasslF6MubCore.lean",
       "prior_formal_proofs": [],
-      "scope_note": "Local definitions over ordered fields with a positive fourth root of 12. The file constructs Q(12^(1/4)) and excludes a fourth basis through the scaled orbit of F_2 ⊗ F_3. The full two-parameter Fourier family and its Mathlib formulation remain outside this proof.",
+      "scope_note": "Local definitions over ordered fields with a positive fourth root of 12. The file constructs Q(12^(1/4)) and excludes a fourth basis through the scaled orbit of F_2 \u2297 F_3. The full two-parameter Fourier family and its Mathlib formulation remain outside this proof.",
       "source_sha256": "f203ce1a6a3bbbaba91923b8e4c2ab5f2498d3cd2703c7d80bcd417e29b74567",
       "target_problem_url": "https://github.com/OIerYangJZ/mub6-triples-lean/tree/829bd858785d2d36bb0b9033aa3e76ee8e8ed212"
     },
@@ -1767,7 +2057,7 @@
       "prior_formal_proofs": [
         "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-25-000235&version=1"
       ],
-      "scope_note": "A bit-mask verification of Li’s nine-vertex example for the chromatic version, part (ii). The statement uses local definitions. The linked Palomar entry provides a separate formalization of the upstream statement.",
+      "scope_note": "A bit-mask verification of Li\u2019s nine-vertex example for the chromatic version, part (ii). The statement uses local definitions. The linked Palomar entry provides a separate formalization of the upstream statement.",
       "source_sha256": "db5bef21161a2fe528221425f7018db142da703ec20dd95a0da47476055a2cd5",
       "target_problem_url": "https://github.com/google-deepmind/formal-conjectures/blob/d3dbc6f0a6e87ee69238d653b045db30ca5a6c63/FormalConjectures/ErdosProblems/834.lean#L52-L65"
     },
@@ -1784,7 +2074,7 @@
         "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-06-000048&version=1",
         "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-18-000041&version=1"
       ],
-      "scope_note": "Green14Small proves the values for k = 3, 4, 5 and lower bounds for 7 through 10. MixedFirst and MixedB through MixedD give lower bounds for 11 through 39. The separate selected edition 14 covers k = 6. These are local predicates. The thresholds at 21–32 and 34–39 match the named lower-bound statements at the linked revision. Stronger colourings exist, including W(3,33) ≥ 1089 versus 1064 here. See pure-math/README.md for comparisons.",
+      "scope_note": "Green14Small proves the values for k = 3, 4, 5 and lower bounds for 7 through 10. MixedFirst and MixedB through MixedD give lower bounds for 11 through 39. The separate selected edition 14 covers k = 6. These are local predicates. The thresholds at 21\u201332 and 34\u201339 match the named lower-bound statements at the linked revision. Stronger colourings exist, including W(3,33) \u2265 1089 versus 1064 here. See pure-math/README.md for comparisons.",
       "source_sha256": "f077d13cf3052bedece7077e8d4aaf8a2de36a4ab49488d8fa9242c19166bade",
       "target_problem_url": "https://github.com/google-deepmind/formal-conjectures/blob/d3dbc6f0a6e87ee69238d653b045db30ca5a6c63/FormalConjectures/GreensOpenProblems/14.lean#L164-L378"
     },
@@ -1795,7 +2085,7 @@
       "id": "Green22Two",
       "lean_path": "pure-math/proof/Green22Two.lean",
       "prior_formal_proofs": [],
-      "scope_note": "For x, y ≥ 3 the numbers receiving the same colour must be x+y and xy. The files Green22Formal, Green22Two and Green22Three give thresholds 9 and 54 for one and two colours and a lower bound of 774 for three colours. They do not determine the growth of N₀(r).",
+      "scope_note": "For x, y \u2265 3 the numbers receiving the same colour must be x+y and xy. The files Green22Formal, Green22Two and Green22Three give thresholds 9 and 54 for one and two colours and a lower bound of 774 for three colours. They do not determine the growth of N\u2080(r).",
       "source_sha256": "c5367969858bfa69ffeca94ef641c4e5959553a5771cf6275b411bae67c3b88a",
       "target_problem_url": "https://github.com/google-deepmind/formal-conjectures/blob/d3dbc6f0a6e87ee69238d653b045db30ca5a6c63/FormalConjectures/GreensOpenProblems/22.lean"
     },
@@ -1806,7 +2096,7 @@
       "id": "OpenAiQuarticQueryCore",
       "lean_path": "pure-math/proof/OpenAiQuarticQueryCore.lean",
       "prior_formal_proofs": [],
-      "scope_note": "For a uniform mixture of k > 0 decision trees of depth at most L with success at least 2/3 on each allowed input, the search theorem gives n ≤ 3L. The motivating topic is Family 284. The file proves discrete lemmas and makes no separation claim.",
+      "scope_note": "For a uniform mixture of k > 0 decision trees of depth at most L with success at least 2/3 on each allowed input, the search theorem gives n \u2264 3L. The motivating topic is Family 284. The file proves discrete lemmas and makes no separation claim.",
       "source_sha256": "22a327b3591543705aa859fb71ec906172bd39051766a645a1fbdbaa75b91a2e",
       "target_problem_url": "https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/CONTENTS.md#L7093-L7102"
     },
@@ -1821,7 +2111,7 @@
         "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-29-000139&version=1",
         "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-18-000154&version=1"
       ],
-      "scope_note": "The directed three-dimensional torus admits a decomposition into three Hamiltonian cycles exactly for m ≥ 3 among m ≥ 2. Earlier formal proofs cover all cases. This file uses its own definitions. No equivalence to the external statements is proved.",
+      "scope_note": "The directed three-dimensional torus admits a decomposition into three Hamiltonian cycles exactly for m \u2265 3 among m \u2265 2. Earlier formal proofs cover all cases. This file uses its own definitions. No equivalence to the external statements is proved.",
       "source_sha256": "32cf1162553d4ae69c912a2239671c03fd0fe396e8abb6b417efdfeb7c21d311",
       "target_problem_url": "https://github.com/google-deepmind/formal-conjectures/tree/d3dbc6f0a6e87ee69238d653b045db30ca5a6c63/FormalConjectures/Paper"
     },
@@ -1863,7 +2153,7 @@
           "source_sha256": "abb51ff895e9fa2c3de58a4f7fc2e8964bd5829cdf71da404db1c58ce2d29f3a"
         }
       ],
-      "title": "Erdős #231 · Abelian squares"
+      "title": "Erd\u0151s #231 \u00b7 Abelian squares"
     },
     {
       "folder": "selected/@02-lab-m02",
@@ -1874,7 +2164,7 @@
           "source_sha256": "a0104fb5411c49d18d61f6d7d2fb992d41178b9c358cab7fe323ee68864a45ca"
         }
       ],
-      "title": "Erdős #493 · Product minus sum"
+      "title": "Erd\u0151s #493 \u00b7 Product minus sum"
     },
     {
       "folder": "selected/@03-lab-m03",
@@ -1889,7 +2179,7 @@
           "source_sha256": "f1290dbd62bb9ec2eda6b397b549865462dc43f1cb81ebc601fa15b01e3a716d"
         }
       ],
-      "title": "Erdős #619 · Triangle-free extensions of diameter at most two"
+      "title": "Erd\u0151s #619 \u00b7 Triangle-free extensions of diameter at most two"
     },
     {
       "folder": "selected/@04-lab-m04",
@@ -1900,7 +2190,7 @@
           "source_sha256": "e3b374d2e1d7a8a706feb2a7d2ef8409789255ebd1e2607f504795cee853dea7"
         }
       ],
-      "title": "Erdős #645 · Sparse progressions"
+      "title": "Erd\u0151s #645 \u00b7 Sparse progressions"
     },
     {
       "folder": "selected/@05-lab-m05",
@@ -1915,7 +2205,7 @@
           "source_sha256": "cc437bf83707f97565514e11653b9a182c280edab7d615036018bd9ed7c572c5"
         }
       ],
-      "title": "Erdős #674 · Solutions to xˣ yʸ = zᶻ"
+      "title": "Erd\u0151s #674 \u00b7 Solutions to x\u02e3 y\u02b8 = z\u1dbb"
     },
     {
       "folder": "selected/@06-lab-m06",
@@ -1926,7 +2216,7 @@
           "source_sha256": "1b5bdb68a18d71d337f18ef4f2f9345e7e3ec04bded27f6e74a242ffe68127fb"
         }
       ],
-      "title": "Erdős #794 · A nine-vertex hypergraph counterexample"
+      "title": "Erd\u0151s #794 \u00b7 A nine-vertex hypergraph counterexample"
     },
     {
       "folder": "selected/@07-lab-m07",
@@ -1937,7 +2227,7 @@
           "source_sha256": "3e4ffa0800635d8fb103715baca8f725ddc931ff8c3ca60694525ea4743e0c87"
         }
       ],
-      "title": "Erdős #878 (iii) · A counterexample at 210"
+      "title": "Erd\u0151s #878 (iii) \u00b7 A counterexample at 210"
     },
     {
       "folder": "selected/@08-lab-m08",
@@ -1952,7 +2242,7 @@
           "source_sha256": "28e4161c66ec550ef3ec287de9ecdd5e712fb2a2b5ae74b27abe6643e32199af"
         }
       ],
-      "title": "Erdős #939 · Explicit sums for r = 7 and 8"
+      "title": "Erd\u0151s #939 \u00b7 Explicit sums for r = 7 and 8"
     },
     {
       "folder": "selected/@09-lab-m09",
@@ -1963,7 +2253,7 @@
           "source_sha256": "71243d95c48236ad4bfe3eee4e921c41bbd8e424d67f7c69ffbb438e7fb2f96d"
         }
       ],
-      "title": "Erdős #441 · A counterexample for LCM families"
+      "title": "Erd\u0151s #441 \u00b7 A counterexample for LCM families"
     },
     {
       "folder": "selected/@10-lab-m10",
@@ -1974,7 +2264,7 @@
           "source_sha256": "63f9a277eb9735895d4274970abf3a55565f2eea2cf2b13f298272de3ed6c2d2"
         }
       ],
-      "title": "Erdős #150 · Minimal vertex cuts of a pentagon"
+      "title": "Erd\u0151s #150 \u00b7 Minimal vertex cuts of a pentagon"
     },
     {
       "folder": "selected/@11-lab-m11",
@@ -1985,7 +2275,7 @@
           "source_sha256": "1c27802e47eb62584e93e4c224d9c1e3e34fcfe359ba9a4693c1882f0be1974a"
         }
       ],
-      "title": "Equational Theories · #677 ⇏ #255"
+      "title": "Equational Theories \u00b7 #677 \u21cf #255"
     },
     {
       "folder": "selected/@12-lab-m12",
@@ -2018,7 +2308,7 @@
           "source_sha256": "e3b374d2e1d7a8a706feb2a7d2ef8409789255ebd1e2607f504795cee853dea7"
         }
       ],
-      "title": "Ben Green #14 · W(3,6) = 32"
+      "title": "Ben Green #14 \u00b7 W(3,6) = 32"
     },
     {
       "folder": "selected/@15-lab-m15",
@@ -2029,7 +2319,7 @@
           "source_sha256": "5f617c833f7e6dfff10e6f3cfeb548577796e7c1118d8dd853d46fc713dfc59c"
         }
       ],
-      "title": "MathOverflow #75792 · ‖3ⁿ‖ = 3n for n ≥ 1"
+      "title": "MathOverflow #75792 \u00b7 \u20163\u207f\u2016 = 3n for n \u2265 1"
     },
     {
       "folder": "selected/@16-lab-m16",
@@ -2051,7 +2341,7 @@
           "source_sha256": "70da45ef8333b69d6f1ca9ef4462461ee404fb6f3e5fd55735ca30776555d924"
         }
       ],
-      "title": "Lonely runner · A finite test for four speeds and a runner at rest"
+      "title": "Lonely runner \u00b7 A finite test for four speeds and a runner at rest"
     },
     {
       "folder": "selected/@18-lab-m18",
@@ -2073,7 +2363,7 @@
           "source_sha256": "01724dd816f710431acd5729c5ce732050ec2c72d978b643523c8c33882d3f03"
         }
       ],
-      "title": "The independence number of the strong square of C₇"
+      "title": "The independence number of the strong square of C\u2087"
     },
     {
       "folder": "selected/@20-lab-m20",
@@ -2121,7 +2411,7 @@
           "source_sha256": "f9d4faae1269738a14148d8bb9d51322cb9b77a3ff7136e804c0759bc9cbf676"
         }
       ],
-      "title": "Fermat’s two-square theorem for primes congruent to 1 modulo 4"
+      "title": "Fermat\u2019s two-square theorem for primes congruent to 1 modulo 4"
     },
     {
       "folder": "selected/@24-lab-m24",
@@ -2136,7 +2426,7 @@
           "source_sha256": "8d661193e5d9522e68c279b78743cca08624d88de83d84f9159bee5b69f67a4d"
         }
       ],
-      "title": "Sylvester · Frobenius coin problem"
+      "title": "Sylvester \u00b7 Frobenius coin problem"
     },
     {
       "folder": "selected/@25-lab-m25",
@@ -2147,7 +2437,7 @@
           "source_sha256": "3e0a31189c9125dee43cda10721a797ea68564728bb6c2f6416fc6cd23b531b4"
         }
       ],
-      "title": "Erdős–Szekeres · Monotone subsequences"
+      "title": "Erd\u0151s\u2013Szekeres \u00b7 Monotone subsequences"
     },
     {
       "folder": "selected/@26-lab-m26",
@@ -2162,7 +2452,7 @@
           "source_sha256": "47074dd75205df53b4d99c60d2d2684627969608161df3732d345cdde71acff2"
         }
       ],
-      "title": "Wilson · Primality"
+      "title": "Wilson \u00b7 Primality"
     },
     {
       "folder": "selected/@27-lab-m27",
@@ -2173,7 +2463,7 @@
           "source_sha256": "c8d614f3dc969767f88b3a5ab58f1ab9691d84b0e74316844e5425413ac798f4"
         }
       ],
-      "title": "Pell · Brahmagupta"
+      "title": "Pell \u00b7 Brahmagupta"
     },
     {
       "folder": "selected/@28-lab-m28",
@@ -2184,7 +2474,7 @@
           "source_sha256": "248acf9d21f101e5585765a977c485236dc7b47e34d591a898357701071d0ee9"
         }
       ],
-      "title": "IMO 1988 · P6"
+      "title": "IMO 1988 \u00b7 P6"
     },
     {
       "folder": "selected/@29-lab-m29",
@@ -2195,7 +2485,7 @@
           "source_sha256": "9cd17d611eb536f9b8ee1dc16a8a2ce94f7235e2c7ec4e6c057561092122be8b"
         }
       ],
-      "title": "IMO 1977 · P6"
+      "title": "IMO 1977 \u00b7 P6"
     },
     {
       "folder": "selected/@30-lab-m30",
@@ -2206,9 +2496,9 @@
           "source_sha256": "c44aa6f776db22b103fe0bee4d7ed275390184970afe8a8561034a137b274bf8"
         }
       ],
-      "title": "IMO 2001 · P6"
+      "title": "IMO 2001 \u00b7 P6"
     }
   ],
-  "version": "0.38",
+  "version": "0.39",
   "website": "https://copull.ai"
 }

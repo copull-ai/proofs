@@ -1,0 +1,26 @@
+graph-v1	11	14
+v	1	1	thm	Root
+v	2	2	thm	D1
+v	3	3	thm	D2
+v	4	4	thm	D3
+v	5	5	thm	D4
+v	6	6	thm	Common1
+v	7	7	thm	A
+v	8	8	thm	B
+v	9	9	thm	C
+v	10	10	thm	D
+v	11	11	thm	Common2
+e	1	5	value
+e	1	6	value
+e	1	4	value
+e	1	2	value
+e	1	3	value
+e	2	7	value
+e	3	8	value
+e	4	9	value
+e	5	10	value
+e	6	11	value
+e	11	7	value
+e	11	8	value
+e	11	9	value
+e	11	10	value

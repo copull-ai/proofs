@@ -1,0 +1,9 @@
+{
+  "lean": "4.36.0",
+  "author": "Natsuki Yamaguchi",
+  "website": "https://copull.ai",
+  "repository": "https://github.com/copull-ai/proofs",
+  "subjects": {
+    "proof/BilayerCodeBounds.lean": "e299c86b5edacec53ffdfaf21acfd2293bf11733ba774a3d0134a75810584ced"
+  }
+}

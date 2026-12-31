@@ -1,0 +1,36 @@
+{
+  "lean": "4.36.0",
+  "author": "Natsuki Yamaguchi",
+  "website": "https://copull.ai",
+  "repository": "https://github.com/copull-ai/proofs",
+  "constants_elaboration": "lean -j1 -D Elab.async=false",
+  "basis": "The module audit covers all constants, including generated declarations. The external replay covers the dependency closure of the exported public theorems, including dependencies from Init. The roots are the entry points for the structural check.",
+  "images": [
+    {
+      "name": "proof/MellinResidueClearanceCore.lean",
+      "sha256": "23160bdf11d4f167ba8c64f9d11a9c5e6e1e997969ebbc3636ccaa599e45153f",
+      "bytes": 21640,
+      "lines": 512,
+      "explicit_imports": 0,
+      "constants": 82,
+      "axioms": [],
+      "elaborated_public_theorems": 63,
+      "leanchecker": "pass",
+      "nanoda_declarations": 493,
+      "permitted_axioms": [],
+      "elegance": "pass",
+      "roots": [
+        "Mellin.clearance",
+        "Mellin.sharp",
+        "Mellin.certified_residue",
+        "Mellin.integer_threshold",
+        "Mellin.integer_alarm",
+        "Mellin.exact_alarm",
+        "Mellin.read_all",
+        "Mellin.comparison",
+        "Mellin.permanent",
+        "Mellin.recover_block"
+      ]
+    }
+  ]
+}

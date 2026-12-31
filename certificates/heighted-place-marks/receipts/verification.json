@@ -1,0 +1,222 @@
+{
+  "schema": "marked-layer-verification/1",
+  "title": "Two neutral marks and the three-mark breakpoint",
+  "version": "1.0",
+  "status": "Local verification of a conditional abstract result. No concrete GLN instance or arithmetic witness is asserted.",
+  "files": {
+    "HeightedPlaceMarkThresholdCore.lean": "8fea719bcdeaed5cf0da3208da5bac69ddcd9acba90c9e852701d319e0a1faa2",
+    "heighted_place_mark_cert.c": "4e454c657d1e694b6ceabdee5e1ff5bbaaf82c822766ed397292a0b0293bb31e",
+    "HeightedPlaceMarkThresholdCore.lean.license": "8fd896f84c228f47bd07e32d029b3472d56817ffbbe4abd5c4afacf2e63e1f30"
+  },
+  "logic": {
+    "lean": "4.36.0",
+    "explicit_imports": [],
+    "extra_axioms": [],
+    "warnings": 0,
+    "leanchecker": "pass including fresh replay of Init",
+    "module_constants": 728,
+    "constants_with_axioms": 0,
+    "all_constants_scope": "Every definition, theorem and automatically generated constant in this module",
+    "source_theorems": 305,
+    "public_theorem_entries_including_generated": 467,
+    "generated_theorem_entries": 162,
+    "all_source_theorems_included": true,
+    "independent_kernel": "Separate Rust kernel, transitive closure of all public theorem entries including projections and generated helpers",
+    "independent_kernel_declarations": 1073,
+    "independent_kernel_axioms": [],
+    "source_controls": {
+      "accepted": 34,
+      "rejected": 34
+    }
+  },
+  "arithmetic": {
+    "verified_definition": "Marked.Measurement.clears",
+    "specification": "Marked.Measurement.all_words",
+    "argument_types": [
+      "UInt64",
+      "UInt64",
+      "UInt64",
+      "UInt64",
+      "UInt64"
+    ],
+    "return_type": "UInt64",
+    "domain": "All five input words, with explicit rejection outside the numerical predicate",
+    "division_operations": 0,
+    "standalone_object_external_symbols": 0,
+    "linked_generated_function_tests": "pass",
+    "arm_emulation": {
+      "cases": 420,
+      "builds": 6,
+      "targets": [
+        "cortex-m0",
+        "cortex-m4"
+      ],
+      "flags": [
+        "-O2",
+        "-O3",
+        "-Os"
+      ],
+      "single_bit_controls_rejected": true,
+      "scope": "User-mode emulation only"
+    }
+  },
+  "c99": {
+    "mode": "ISO C99 with uint64_t",
+    "flags": [
+      "-std=c99",
+      "-O2",
+      "-pedantic-errors",
+      "-Wall",
+      "-Wextra",
+      "-Werror"
+    ],
+    "compilers": [
+      "GCC",
+      "Clang"
+    ],
+    "address_sanitizer": "pass",
+    "undefined_behavior_sanitizer": "pass",
+    "checks": "Finite tests of independent code. The C program itself is outside the formal Lean proof.",
+    "expected_stdout_sha256": "4017a7019b3cb7ecc22e4de1e29733a538e86079defd9b899f73897038bd1258",
+    "expected_last_line": "All finite checks passed.",
+    "command_line_tests": 33,
+    "invalid_invocations_refused": 15,
+    "arithmetic_mutations_detected": 5,
+    "generated_function_differential_samples": 250000,
+    "subspaces_by_dimension": {
+      "1": 2,
+      "2": 5,
+      "3": 16,
+      "4": 67
+    },
+    "mark_trials": {
+      "one": {
+        "conditions": 6120,
+        "scores": 324632
+      },
+      "two": {
+        "conditions": 811580,
+        "scores": 51848640
+      },
+      "three": {
+        "conditions": 171666,
+        "scores": 11482650
+      }
+    },
+    "all_ordered_half_rank_triples": [
+      {
+        "n": 2,
+        "total": 27,
+        "complementary": 6,
+        "obstructed": 21
+      },
+      {
+        "n": 4,
+        "total": 42875,
+        "complementary": 3360,
+        "obstructed": 39515
+      }
+    ],
+    "polynomials": [
+      {
+        "target_order": "123",
+        "ambient_section_subspaces": 417199,
+        "layers": 417417,
+        "admissible": 406,
+        "strict": 1
+      },
+      {
+        "target_order": "132",
+        "ambient_section_subspaces": 417199,
+        "layers": 417417,
+        "admissible": 392,
+        "strict": 0
+      },
+      {
+        "target_order": "213",
+        "ambient_section_subspaces": 417199,
+        "layers": 417417,
+        "admissible": 392,
+        "strict": 0
+      },
+      {
+        "target_order": "231",
+        "ambient_section_subspaces": 417199,
+        "layers": 417417,
+        "admissible": 391,
+        "strict": 0
+      },
+      {
+        "target_order": "312",
+        "ambient_section_subspaces": 417199,
+        "layers": 417417,
+        "admissible": 391,
+        "strict": 0
+      },
+      {
+        "target_order": "321",
+        "ambient_section_subspaces": 417199,
+        "layers": 417417,
+        "admissible": 392,
+        "strict": 0
+      }
+    ],
+    "pair_conditions": {
+      "box": 1125,
+      "all_three": 0,
+      "drop_first": 16,
+      "lexicographic_minimum": [
+        1,
+        1,
+        1,
+        0
+      ]
+    },
+    "height_boundary": {
+      "P": 6,
+      "Z": 8,
+      "H7": 0,
+      "H7_without_last_inequality": 9,
+      "H8": 1,
+      "unique_costs": [
+        2,
+        2,
+        2,
+        2
+      ]
+    },
+    "projection": {
+      "triples": 1439425,
+      "valid": 990145,
+      "strict": 89440
+    },
+    "local_costs": {
+      "rows": 5409984,
+      "valid": 3143448,
+      "strict": 5328,
+      "sharp": 4,
+      "scores": 55340632
+    },
+    "binary_maps": {
+      "constant": 18,
+      "invertible": 36,
+      "strict": 6
+    },
+    "word_edges": {
+      "total": 1889568,
+      "zero": 1888111,
+      "one": 1457
+    },
+    "small_words": {
+      "tuples": 6055400
+    },
+    "price_bands": {
+      "rows": 36392,
+      "intervals": 5194392
+    },
+    "price_tables": {
+      "tables": 1575,
+      "tests": 429975
+    }
+  }
+}

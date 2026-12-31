@@ -1,0 +1,14 @@
+00400080	1	111073	20078229	MainClauses.ArithmeticGeometry.RankinSelbergFactors._proof_1
+00400080	1	111074	20078237	MainClauses.ArithmeticGeometry.RankinSelbergFactors._proof_2
+00400080	1	111099	20080031	MainClauses.ArithmeticGeometry.GrandRiemannPairs._proof_1
+0081001a	1	14978	1435656	Finite.of_fintype
+175e4440	1	74925	10899886	MainClauses.ArithmeticGeometry.Field.IsChart._proof_1
+1aebcf40	1	75053	10917539	RamanujanSelberg.HasInfinitesimalCharacter._proof_1
+1d006000	7	402300	188604951	MainClauses.ArithmeticGeometry.HasSerreLFunction._proof_1
+1e343070	1	30453	3560965	Valued.toIsUniformAddGroup
+1e343070	1	30480	3566813	Valued.isTopologicalDivisionRing
+1f6ed080	1	74863	10896011	CompletedLFunctionResults.ArchLocalLFactorInv._proof_1
+1fb6f77c	1	14962	1433057	Algebra.to_smulCommClass
+1feed880	1	74885	10897888	TotallyRealModularity.EllipticConductor.Lev._proof_1
+1feed880	1	74888	10897913	MainClauses.ArithmeticGeometry.IsLevel._proof_1
+1feed880	1	74891	10898002	TotallyRealModularity.EllipticConductor.InRam._proof_1

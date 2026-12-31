@@ -59,6 +59,13 @@ separate=(
     certificates/gaussian-positivity/c99/gaussian_kernel_scalar.c
     certificates/langlands-ramanujan/c99/langlands_bridge_scalar.c
     certificates/ndjson-slicer/c99/export_cone_slicer_kernel.c
+    certificates/qldpc-bounds/c99/qldpc_bounds_scalar.c
+    certificates/qldpc-square-cover/c99/square_cover_scalar.c
+    certificates/qldpc-bilayer/c99/bilayer_scalar.c
+    certificates/qldpc-unrestricted/c99/unrestricted_parity_scalar.c
+    certificates/ftqc-fullstack-system/c99/ftqc_fullstack_scalar.c
+    certificates/heighted-place-marks/c99/heighted_place_mark_scalar.c
+    certificates/gln-rh-spine/c99/mellin_residue_scalar.c
 )
 for source in "${embedded[@]}" "${separate[@]}"; do
     tag=$(basename "$source" .c)

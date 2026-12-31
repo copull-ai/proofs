@@ -16,7 +16,10 @@ while read -r cert src digest; do
           $unit == MolecularBlockEncoding || $unit == ReflectedFactorBounds ||
           $unit == SpinExchange || $unit == HeavyweightQuantumBounds || $unit == KagomeNmrBounds ||
           $unit == GaussianKernelPositivityCore || $unit == LanglandsRamanujanShtukaBridge ||
-          $unit == ExportConeSlicerCore ]]; then
+          $unit == ExportConeSlicerCore || $unit == QldpcWeightFourAndBptBounds ||
+          $unit == SquareCover || $unit == BilayerCodeBounds || $unit == Code300 ||
+          $unit == FtqcFullstackSystemCore || $unit == HeightedPlaceMarkThresholdCore ||
+          $unit == MellinResidueClearanceCore ]]; then
         flags=(-j1 -DElab.async=false)
     fi
     lean "${flags[@]}" --root="${src%/*}" -o "$out/$unit.olean" -c "$out/$unit.c" "$src"

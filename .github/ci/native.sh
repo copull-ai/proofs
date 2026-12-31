@@ -67,6 +67,8 @@ while read -r target; do
             else
                 ./scripts/test_cone.sh
             fi ;;
+        qldpc-bounds|qldpc-square-cover|qldpc-bilayer|qldpc-unrestricted|ftqc-fullstack-system|heighted-place-marks|gln-rh-spine)
+            ./scripts/test_v039_certificates.sh ;;
         *) ./scripts/test_bounds.sh "$target" ;;
     esac
 done < "$PLAN/native"

@@ -1,0 +1,9 @@
+{
+  "lean": "4.36.0",
+  "author": "Natsuki Yamaguchi",
+  "website": "https://copull.ai",
+  "repository": "https://github.com/copull-ai/proofs",
+  "subjects": {
+    "proof/QldpcWeightFourAndBptBounds.lean": "1df4315809d4b6b2e15f3c08b14904ff31fd406acf5456ecf63e664ad1ac0c88"
+  }
+}

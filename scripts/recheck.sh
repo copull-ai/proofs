@@ -33,7 +33,11 @@ if (( $# == 0 )) || [[ $# == 2 && $1 == --jobs ]]; then
         certificates/quantum-kernels certificates/molecular-block-encoding \
         certificates/reflected-factors certificates/heavyweight-quantum \
         certificates/kagome-nmr certificates/gaussian-positivity \
-        certificates/langlands-ramanujan certificates/ndjson-slicer
+        certificates/langlands-ramanujan certificates/ndjson-slicer \
+        certificates/qldpc-bounds certificates/qldpc-square-cover \
+        certificates/qldpc-bilayer certificates/qldpc-unrestricted \
+        certificates/ftqc-fullstack-system certificates/heighted-place-marks \
+        certificates/gln-rh-spine
 fi
 case " $* " in
     *" --jobs "*|*" -j "*) "$work/verify" --nanoda "$@" | LC_ALL=C sort ;;

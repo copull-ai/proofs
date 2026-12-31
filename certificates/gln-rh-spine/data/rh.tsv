@@ -1,0 +1,4538 @@
+graph-v1	1153	3384
+v	1	1	thm	GaussianFoundations.Main.riemann
+v	2	2	thm	GaussianFoundations.Join.weilBound
+v	3	3	thm	GaussianFoundations.WeilBound.zeta
+v	4	4	thm	GaussianFoundations.instFirstChargedBitModelsExist
+v	5	5	thm	GaussianFoundations.Seed.claim
+v	6	6	thm	GaussianFoundations.Cube.initialChargedBitModelsExist_of_seedClaim
+v	7	7	thm	GaussianFoundations.TestsBoundedBy.instChargedBitModelsWithSwapsExistOfFirstChargedBitModelsExist
+v	8	8	thm	GaussianFoundations.TestsBoundedBy.instChargedBitModelsExistOfChargedBitModelsWithSwapsExist
+v	9	9	thm	GaussianFoundations.instHasLimits
+v	10	10	thm	GaussianFoundations.RiemannRochFamily.instRiemannRoch
+v	11	11	thm	GaussianFoundations.codesGiveCurves
+v	12	12	thm	GaussianFoundations.instCurvesHaveGraphs
+v	13	13	thm	GaussianFoundations.codesGiveWeil
+v	14	14	thm	GaussianFoundations.Curve.weilInequality
+v	15	15	thm	GaussianFoundations.Curve.IsBump.weil
+v	16	16	thm	GaussianFoundations.Theta.weilBound
+v	17	17	thm	GaussianFoundations.Theta.independent_primes
+v	18	18	thm	GaussianFoundations.Theta.exists_code_of_level
+v	19	19	thm	GaussianFoundations.Theta.exists_code
+v	20	20	thm	GaussianFoundations.Theta.exists_bubbles
+v	21	21	thm	GaussianFoundations.Theta.exists_faithful
+v	22	22	thm	GaussianFoundations.Theta.weilBound_of_flows
+v	23	23	thm	GaussianFoundations.WeilBound.dirichlet
+v	24	24	thm	GaussianFoundations.HeckeCharacters₂.residue_rat
+v	25	25	thm	GaussianFoundations.WeilBound.residue_eq_zero
+v	26	26	thm	GaussianFoundations.HeckeCharacters₂.Bounds.re_mellin_pos
+v	27	27	thm	GaussianFoundations.HeckeCharacters₂.Residues.eq_zero
+v	28	28	thm	GaussianFoundations.Statement.Hecke.riemannHypothesis_of_residue_eq_zero
+v	29	29	thm	GaussianFoundations.HeckeCharacters₂.zeta
+v	30	30	thm	GaussianFoundations.HeckeCharacters₂.series_rat
+v	31	31	external	Other.31
+v	32	32	external	Other.32
+v	33	33	external	Other.33
+v	34	34	external	Other.34
+v	35	35	external	Other.35
+v	36	36	external	Other.36
+v	37	37	external	Other.37
+v	38	38	external	Other.38
+v	39	39	external	Other.39
+v	40	40	external	Other.40
+v	41	41	external	Other.41
+v	42	42	external	Other.42
+v	43	43	external	Other.43
+v	44	44	external	Other.44
+v	45	45	external	Other.45
+v	46	46	external	Other.46
+v	47	47	external	Other.47
+v	48	48	external	Other.48
+v	49	49	external	Other.49
+v	50	50	external	Other.50
+v	51	51	external	Other.51
+v	52	52	external	Other.52
+v	53	53	external	Other.53
+v	54	54	external	Other.54
+v	55	55	external	Other.55
+v	56	56	external	Other.56
+v	57	57	external	Other.57
+v	58	58	external	Other.58
+v	59	59	external	Other.59
+v	60	60	external	Other.60
+v	61	61	external	Other.61
+v	62	62	external	Other.62
+v	63	63	external	Other.63
+v	64	64	external	Other.64
+v	65	65	external	Other.65
+v	66	66	external	Other.66
+v	67	67	external	Other.67
+v	68	68	external	Other.68
+v	69	69	external	Other.69
+v	70	70	external	Other.70
+v	71	71	external	Other.71
+v	72	72	external	Other.72
+v	73	73	external	Other.73
+v	74	74	external	Other.74
+v	75	75	external	Other.75
+v	76	76	external	Other.76
+v	77	77	external	Other.77
+v	78	78	external	Other.78
+v	79	79	external	Other.79
+v	80	80	external	Other.80
+v	81	81	external	Other.81
+v	82	82	external	Other.82
+v	83	83	external	Other.83
+v	84	84	external	Other.84
+v	85	85	external	Other.85
+v	86	86	external	Other.86
+v	87	87	external	Other.87
+v	88	88	external	Other.88
+v	89	89	external	Other.89
+v	90	90	external	Other.90
+v	91	91	external	Other.91
+v	92	92	external	Other.92
+v	93	93	external	Other.93
+v	94	94	external	Other.94
+v	95	95	external	Other.95
+v	96	96	external	Other.96
+v	97	97	external	Other.97
+v	98	98	external	Other.98
+v	99	99	external	Other.99
+v	100	100	external	Other.100
+v	101	101	ind	Other.101
+v	102	101	ctor	Other.102
+v	103	102	external	Other.103
+v	104	103	external	Other.104
+v	105	104	external	Other.105
+v	106	105	external	Other.106
+v	107	106	external	Other.107
+v	108	107	external	Other.108
+v	109	108	external	Other.109
+v	110	109	external	Other.110
+v	111	110	external	Other.111
+v	112	111	external	Other.112
+v	113	112	external	Other.113
+v	114	113	external	Other.114
+v	115	114	external	Other.115
+v	116	115	external	Other.116
+v	117	116	external	Other.117
+v	118	117	external	Other.118
+v	119	118	external	Other.119
+v	120	119	external	Other.120
+v	121	120	external	Other.121
+v	122	121	external	Other.122
+v	123	122	external	Other.123
+v	124	123	external	Other.124
+v	125	124	external	Other.125
+v	126	125	external	Other.126
+v	127	126	external	Other.127
+v	128	127	external	Other.128
+v	129	128	external	Other.129
+v	130	129	external	Other.130
+v	131	130	external	Other.131
+v	132	131	external	Other.132
+v	133	132	external	Other.133
+v	134	133	external	Other.134
+v	135	134	external	Other.135
+v	136	135	external	Other.136
+v	137	136	external	Other.137
+v	138	137	external	Other.138
+v	139	138	external	Other.139
+v	140	139	external	Other.140
+v	141	140	external	Other.141
+v	142	141	external	Other.142
+v	143	142	external	Other.143
+v	144	143	external	Other.144
+v	145	144	external	Other.145
+v	146	145	external	Other.146
+v	147	146	external	Other.147
+v	148	147	external	Other.148
+v	149	148	external	Other.149
+v	150	149	external	Other.150
+v	151	150	external	Other.151
+v	152	151	external	Other.152
+v	153	152	external	Other.153
+v	154	153	external	Other.154
+v	155	154	external	Other.155
+v	156	155	external	Other.156
+v	157	156	external	Other.157
+v	158	157	external	Other.158
+v	159	158	external	Other.159
+v	160	159	external	Other.160
+v	161	160	external	Other.161
+v	162	161	external	Other.162
+v	163	162	external	Other.163
+v	164	163	external	Other.164
+v	165	164	external	Other.165
+v	166	165	external	Other.166
+v	167	166	external	Other.167
+v	168	167	external	Other.168
+v	169	168	external	Other.169
+v	170	169	external	Other.170
+v	171	170	external	Other.171
+v	172	171	external	Other.172
+v	173	172	external	Other.173
+v	174	173	external	Other.174
+v	175	174	external	Other.175
+v	176	175	external	Other.176
+v	177	176	external	Other.177
+v	178	177	external	Other.178
+v	179	178	external	Other.179
+v	180	179	external	Other.180
+v	181	180	external	Other.181
+v	182	181	external	Other.182
+v	183	182	external	Other.183
+v	184	183	external	Other.184
+v	185	184	external	Other.185
+v	186	185	external	Other.186
+v	187	186	external	Other.187
+v	188	187	external	Other.188
+v	189	188	external	Other.189
+v	190	189	external	Other.190
+v	191	190	external	Other.191
+v	192	191	external	Other.192
+v	193	192	external	Other.193
+v	194	193	external	Other.194
+v	195	194	external	Other.195
+v	196	195	external	Other.196
+v	197	196	external	Other.197
+v	198	197	external	Other.198
+v	199	198	external	Other.199
+v	200	199	external	Other.200
+v	201	200	external	Other.201
+v	202	201	external	Other.202
+v	203	202	external	Other.203
+v	204	203	external	Other.204
+v	205	204	external	Other.205
+v	206	205	external	Other.206
+v	207	206	external	Other.207
+v	208	207	external	Other.208
+v	209	208	external	Other.209
+v	210	209	external	Other.210
+v	211	210	external	Other.211
+v	212	211	external	Other.212
+v	213	212	external	Other.213
+v	214	213	external	Other.214
+v	215	214	external	Other.215
+v	216	215	external	Other.216
+v	217	216	external	Other.217
+v	218	217	external	Other.218
+v	219	218	external	Other.219
+v	220	219	external	Other.220
+v	221	220	external	Other.221
+v	222	221	external	Other.222
+v	223	222	external	Other.223
+v	224	223	external	Other.224
+v	225	224	external	Other.225
+v	226	225	external	Other.226
+v	227	226	external	Other.227
+v	228	227	external	Other.228
+v	229	228	external	Other.229
+v	230	229	external	Other.230
+v	231	230	external	Other.231
+v	232	231	external	Other.232
+v	233	232	external	Other.233
+v	234	233	external	Other.234
+v	235	234	external	Other.235
+v	236	235	external	Other.236
+v	237	236	external	Other.237
+v	238	237	external	Other.238
+v	239	238	external	Other.239
+v	240	239	external	Other.240
+v	241	240	external	Other.241
+v	242	241	external	Other.242
+v	243	242	external	Other.243
+v	244	243	external	Other.244
+v	245	244	external	Other.245
+v	246	245	external	Other.246
+v	247	246	external	Other.247
+v	248	247	external	Other.248
+v	249	248	external	Other.249
+v	250	249	external	Other.250
+v	251	250	external	Other.251
+v	252	251	external	Other.252
+v	253	252	external	Other.253
+v	254	253	external	Other.254
+v	255	254	external	Other.255
+v	256	255	ind	Other.256
+v	257	255	ctor	Other.257
+v	258	256	external	Other.258
+v	259	257	external	Other.259
+v	260	258	external	Other.260
+v	261	259	external	Other.261
+v	262	260	external	Other.262
+v	263	261	external	Other.263
+v	264	262	external	Other.264
+v	265	263	external	Other.265
+v	266	264	external	Other.266
+v	267	265	external	Other.267
+v	268	266	external	Other.268
+v	269	267	external	Other.269
+v	270	268	external	Other.270
+v	271	269	external	Other.271
+v	272	270	external	Other.272
+v	273	271	external	Other.273
+v	274	272	external	Other.274
+v	275	273	external	Other.275
+v	276	274	external	Other.276
+v	277	275	external	Other.277
+v	278	276	external	Other.278
+v	279	277	external	Other.279
+v	280	278	external	Other.280
+v	281	279	external	Other.281
+v	282	280	external	Other.282
+v	283	281	external	Other.283
+v	284	282	external	Other.284
+v	285	283	external	Other.285
+v	286	284	external	Other.286
+v	287	285	external	Other.287
+v	288	286	external	Other.288
+v	289	287	external	Other.289
+v	290	288	external	Other.290
+v	291	289	external	Other.291
+v	292	290	external	Other.292
+v	293	291	external	Other.293
+v	294	292	external	Other.294
+v	295	293	external	Other.295
+v	296	294	external	Other.296
+v	297	295	external	Other.297
+v	298	296	external	Other.298
+v	299	297	external	Other.299
+v	300	298	external	Other.300
+v	301	299	external	Other.301
+v	302	300	external	Other.302
+v	303	301	external	Other.303
+v	304	302	external	Other.304
+v	305	303	external	Other.305
+v	306	304	external	Other.306
+v	307	305	external	Other.307
+v	308	306	external	Other.308
+v	309	307	external	Other.309
+v	310	308	external	Other.310
+v	311	309	external	Other.311
+v	312	310	external	Other.312
+v	313	311	external	Other.313
+v	314	312	external	Other.314
+v	315	313	external	Other.315
+v	316	314	external	Other.316
+v	317	315	external	Other.317
+v	318	316	external	Other.318
+v	319	317	external	Other.319
+v	320	318	external	Other.320
+v	321	319	external	Other.321
+v	322	320	external	Other.322
+v	323	321	external	Other.323
+v	324	322	external	Other.324
+v	325	323	external	Other.325
+v	326	324	external	Other.326
+v	327	325	external	Other.327
+v	328	326	external	Other.328
+v	329	327	external	Other.329
+v	330	328	external	Other.330
+v	331	329	external	Other.331
+v	332	330	external	Other.332
+v	333	331	external	Other.333
+v	334	332	external	Other.334
+v	335	333	external	Other.335
+v	336	334	external	Other.336
+v	337	335	external	Other.337
+v	338	336	external	Other.338
+v	339	337	external	Other.339
+v	340	338	external	Other.340
+v	341	339	external	Other.341
+v	342	340	external	Other.342
+v	343	341	external	Other.343
+v	344	342	external	Other.344
+v	345	343	external	Other.345
+v	346	344	external	Other.346
+v	347	345	external	Other.347
+v	348	346	external	Other.348
+v	349	347	external	Other.349
+v	350	348	external	Other.350
+v	351	349	external	Other.351
+v	352	350	external	Other.352
+v	353	351	external	Other.353
+v	354	352	external	Other.354
+v	355	353	external	Other.355
+v	356	354	external	Other.356
+v	357	355	external	Other.357
+v	358	356	external	Other.358
+v	359	357	external	Other.359
+v	360	358	external	Other.360
+v	361	359	external	Other.361
+v	362	360	external	Other.362
+v	363	361	external	Other.363
+v	364	362	external	Other.364
+v	365	363	external	Other.365
+v	366	364	external	Other.366
+v	367	365	external	Other.367
+v	368	366	external	Other.368
+v	369	367	external	Other.369
+v	370	368	external	Other.370
+v	371	369	external	Other.371
+v	372	370	external	Other.372
+v	373	371	external	Other.373
+v	374	372	external	Other.374
+v	375	373	external	Other.375
+v	376	374	external	Other.376
+v	377	375	external	Other.377
+v	378	376	external	Other.378
+v	379	377	external	Other.379
+v	380	378	external	Other.380
+v	381	379	external	Other.381
+v	382	380	external	Other.382
+v	383	381	external	Other.383
+v	384	382	external	Other.384
+v	385	383	external	Other.385
+v	386	384	external	Other.386
+v	387	385	external	Other.387
+v	388	386	external	Other.388
+v	389	387	external	Other.389
+v	390	388	external	Other.390
+v	391	389	external	Other.391
+v	392	390	external	Other.392
+v	393	391	external	Other.393
+v	394	392	external	Other.394
+v	395	393	external	Other.395
+v	396	394	external	Other.396
+v	397	395	external	Other.397
+v	398	396	external	Other.398
+v	399	397	external	Other.399
+v	400	398	external	Other.400
+v	401	399	external	Other.401
+v	402	400	external	Other.402
+v	403	401	external	Other.403
+v	404	402	external	Other.404
+v	405	403	external	Other.405
+v	406	404	external	Other.406
+v	407	405	external	Other.407
+v	408	406	external	Other.408
+v	409	407	external	Other.409
+v	410	408	external	Other.410
+v	411	409	external	Other.411
+v	412	410	external	Other.412
+v	413	411	external	Other.413
+v	414	412	external	Other.414
+v	415	413	external	Other.415
+v	416	414	external	Other.416
+v	417	415	external	Other.417
+v	418	416	external	Other.418
+v	419	417	external	Other.419
+v	420	418	external	Other.420
+v	421	419	external	Other.421
+v	422	420	external	Other.422
+v	423	421	external	Other.423
+v	424	422	external	Other.424
+v	425	423	external	Other.425
+v	426	424	external	Other.426
+v	427	425	external	Other.427
+v	428	426	external	Other.428
+v	429	427	external	Other.429
+v	430	428	external	Other.430
+v	431	429	external	Other.431
+v	432	430	external	Other.432
+v	433	431	external	Other.433
+v	434	432	external	Other.434
+v	435	433	external	Other.435
+v	436	434	external	Other.436
+v	437	435	external	Other.437
+v	438	436	external	Other.438
+v	439	437	external	Other.439
+v	440	438	external	Other.440
+v	441	439	external	Other.441
+v	442	440	external	Other.442
+v	443	441	external	Other.443
+v	444	442	external	Other.444
+v	445	443	external	Other.445
+v	446	444	external	Other.446
+v	447	445	external	Other.447
+v	448	446	external	Other.448
+v	449	447	external	Other.449
+v	450	448	external	Other.450
+v	451	449	external	Other.451
+v	452	450	external	Other.452
+v	453	451	external	Other.453
+v	454	452	external	Other.454
+v	455	453	external	Other.455
+v	456	454	external	Other.456
+v	457	455	external	Other.457
+v	458	456	external	Other.458
+v	459	457	external	Other.459
+v	460	458	external	Other.460
+v	461	459	external	Other.461
+v	462	460	external	Other.462
+v	463	461	external	Other.463
+v	464	462	external	Other.464
+v	465	463	external	Other.465
+v	466	464	external	Other.466
+v	467	465	external	Other.467
+v	468	466	external	Other.468
+v	469	467	external	Other.469
+v	470	468	external	Other.470
+v	471	469	external	Other.471
+v	472	470	external	Other.472
+v	473	471	external	Other.473
+v	474	472	external	Other.474
+v	475	473	external	Other.475
+v	476	474	external	Other.476
+v	477	475	external	Other.477
+v	478	476	external	Other.478
+v	479	477	external	Other.479
+v	480	478	external	Other.480
+v	481	479	external	Other.481
+v	482	480	external	Other.482
+v	483	481	external	Other.483
+v	484	482	external	Other.484
+v	485	483	external	Other.485
+v	486	484	external	Other.486
+v	487	485	external	Other.487
+v	488	486	external	Other.488
+v	489	487	external	Other.489
+v	490	488	external	Other.490
+v	491	489	external	Other.491
+v	492	490	external	Other.492
+v	493	491	external	Other.493
+v	494	492	external	Other.494
+v	495	493	external	Other.495
+v	496	494	external	Other.496
+v	497	495	external	Other.497
+v	498	496	external	Other.498
+v	499	497	external	Other.499
+v	500	498	external	Other.500
+v	501	499	external	Other.501
+v	502	500	external	Other.502
+v	503	501	external	Other.503
+v	504	502	external	Other.504
+v	505	503	external	Other.505
+v	506	504	external	Other.506
+v	507	505	external	Other.507
+v	508	506	external	Other.508
+v	509	507	external	Other.509
+v	510	508	external	Other.510
+v	511	509	external	Other.511
+v	512	510	external	Other.512
+v	513	511	external	Other.513
+v	514	512	external	Other.514
+v	515	513	external	Other.515
+v	516	514	external	Other.516
+v	517	515	external	Other.517
+v	518	516	external	Other.518
+v	519	517	external	Other.519
+v	520	518	external	Other.520
+v	521	519	external	Other.521
+v	522	520	external	Other.522
+v	523	521	external	Other.523
+v	524	522	external	Other.524
+v	525	523	external	Other.525
+v	526	524	external	Other.526
+v	527	525	external	Other.527
+v	528	526	external	Other.528
+v	529	527	external	Other.529
+v	530	528	external	Other.530
+v	531	529	external	Other.531
+v	532	530	external	Other.532
+v	533	531	external	Other.533
+v	534	532	external	Other.534
+v	535	533	external	Other.535
+v	536	534	external	Other.536
+v	537	535	external	Other.537
+v	538	536	external	Other.538
+v	539	537	external	Other.539
+v	540	538	external	Other.540
+v	541	539	external	Other.541
+v	542	540	external	Other.542
+v	543	541	external	Other.543
+v	544	542	external	Other.544
+v	545	543	external	Other.545
+v	546	544	external	Other.546
+v	547	545	external	Other.547
+v	548	546	external	Other.548
+v	549	547	external	Other.549
+v	550	548	external	Other.550
+v	551	549	external	Other.551
+v	552	550	external	Other.552
+v	553	551	external	Other.553
+v	554	552	external	Other.554
+v	555	553	external	Other.555
+v	556	554	external	Other.556
+v	557	555	external	Other.557
+v	558	556	external	Other.558
+v	559	557	external	Other.559
+v	560	558	external	Other.560
+v	561	559	external	Other.561
+v	562	560	external	Other.562
+v	563	561	external	Other.563
+v	564	562	external	Other.564
+v	565	563	external	Other.565
+v	566	564	external	Other.566
+v	567	565	external	Other.567
+v	568	566	external	Other.568
+v	569	567	external	Other.569
+v	570	568	external	Other.570
+v	571	569	external	Other.571
+v	572	570	external	Other.572
+v	573	571	external	Other.573
+v	574	572	external	Other.574
+v	575	573	external	Other.575
+v	576	574	external	Other.576
+v	577	575	external	Other.577
+v	578	576	external	Other.578
+v	579	577	external	Other.579
+v	580	578	external	Other.580
+v	581	579	external	Other.581
+v	582	580	external	Other.582
+v	583	581	external	Other.583
+v	584	582	external	Other.584
+v	585	583	external	Other.585
+v	586	584	external	Other.586
+v	587	585	external	Other.587
+v	588	586	external	Other.588
+v	589	587	external	Other.589
+v	590	588	external	Other.590
+v	591	589	external	Other.591
+v	592	590	external	Other.592
+v	593	591	external	Other.593
+v	594	592	external	Other.594
+v	595	593	external	Other.595
+v	596	594	external	Other.596
+v	597	595	external	Other.597
+v	598	596	external	Other.598
+v	599	597	external	Other.599
+v	600	598	external	Other.600
+v	601	599	external	Other.601
+v	602	600	external	Other.602
+v	603	601	external	Other.603
+v	604	602	external	Other.604
+v	605	603	external	Other.605
+v	606	604	external	Other.606
+v	607	605	external	Other.607
+v	608	606	external	Other.608
+v	609	607	external	Other.609
+v	610	608	external	Other.610
+v	611	609	external	Other.611
+v	612	610	external	Other.612
+v	613	611	external	Other.613
+v	614	612	external	Other.614
+v	615	613	external	Other.615
+v	616	614	external	Other.616
+v	617	615	external	Other.617
+v	618	616	external	Other.618
+v	619	617	external	Other.619
+v	620	618	external	Other.620
+v	621	619	external	Other.621
+v	622	620	external	Other.622
+v	623	621	external	Other.623
+v	624	622	external	Other.624
+v	625	623	external	Other.625
+v	626	624	external	Other.626
+v	627	625	external	Other.627
+v	628	626	external	Other.628
+v	629	627	external	Other.629
+v	630	628	external	Other.630
+v	631	629	external	Other.631
+v	632	630	external	Other.632
+v	633	631	external	Other.633
+v	634	632	external	Other.634
+v	635	633	external	Other.635
+v	636	634	external	Other.636
+v	637	635	external	Other.637
+v	638	636	external	Other.638
+v	639	637	external	Other.639
+v	640	638	external	Other.640
+v	641	639	external	Other.641
+v	642	640	external	Other.642
+v	643	641	external	Other.643
+v	644	642	external	Other.644
+v	645	643	external	Other.645
+v	646	644	external	Other.646
+v	647	645	external	Other.647
+v	648	646	external	Other.648
+v	649	647	external	Other.649
+v	650	648	external	Other.650
+v	651	649	external	Other.651
+v	652	650	external	Other.652
+v	653	651	external	Other.653
+v	654	652	external	Other.654
+v	655	653	external	Other.655
+v	656	654	external	Other.656
+v	657	655	external	Other.657
+v	658	656	external	Other.658
+v	659	657	external	Other.659
+v	660	658	external	Other.660
+v	661	659	external	Other.661
+v	662	660	external	Other.662
+v	663	661	external	Other.663
+v	664	662	external	Other.664
+v	665	663	external	Other.665
+v	666	664	external	Other.666
+v	667	665	external	Other.667
+v	668	666	external	Other.668
+v	669	667	external	Other.669
+v	670	668	external	Other.670
+v	671	669	external	Other.671
+v	672	670	external	Other.672
+v	673	671	external	Other.673
+v	674	672	external	Other.674
+v	675	673	external	Other.675
+v	676	674	external	Other.676
+v	677	675	external	Other.677
+v	678	676	external	Other.678
+v	679	677	external	Other.679
+v	680	678	external	Other.680
+v	681	679	external	Other.681
+v	682	680	external	Other.682
+v	683	681	external	Other.683
+v	684	682	external	Other.684
+v	685	683	external	Other.685
+v	686	684	external	Other.686
+v	687	685	external	Other.687
+v	688	686	external	Other.688
+v	689	687	external	Other.689
+v	690	688	external	Other.690
+v	691	689	external	Other.691
+v	692	690	external	Other.692
+v	693	691	external	Other.693
+v	694	692	external	Other.694
+v	695	693	external	Other.695
+v	696	694	external	Other.696
+v	697	695	external	Other.697
+v	698	696	external	Other.698
+v	699	697	external	Other.699
+v	700	698	external	Other.700
+v	701	699	external	Other.701
+v	702	700	external	Other.702
+v	703	701	external	Other.703
+v	704	702	external	Other.704
+v	705	703	external	Other.705
+v	706	704	external	Other.706
+v	707	705	external	Other.707
+v	708	706	external	Other.708
+v	709	707	external	Other.709
+v	710	708	external	Other.710
+v	711	709	external	Other.711
+v	712	710	external	Other.712
+v	713	711	external	Other.713
+v	714	712	external	Other.714
+v	715	713	external	Other.715
+v	716	714	external	Other.716
+v	717	715	external	Other.717
+v	718	716	external	Other.718
+v	719	717	external	Other.719
+v	720	718	external	Other.720
+v	721	719	external	Other.721
+v	722	720	external	Other.722
+v	723	721	external	Other.723
+v	724	722	external	Other.724
+v	725	723	external	Other.725
+v	726	724	external	Other.726
+v	727	725	external	Other.727
+v	728	726	external	Other.728
+v	729	727	external	Other.729
+v	730	728	external	Other.730
+v	731	729	external	Other.731
+v	732	730	external	Other.732
+v	733	731	external	Other.733
+v	734	732	external	Other.734
+v	735	733	external	Other.735
+v	736	734	external	Other.736
+v	737	735	external	Other.737
+v	738	736	external	Other.738
+v	739	737	external	Other.739
+v	740	738	external	Other.740
+v	741	739	external	Other.741
+v	742	740	external	Other.742
+v	743	741	external	Other.743
+v	744	742	external	Other.744
+v	745	743	external	Other.745
+v	746	744	external	Other.746
+v	747	745	external	Other.747
+v	748	746	external	Other.748
+v	749	747	external	Other.749
+v	750	748	external	Other.750
+v	751	749	external	Other.751
+v	752	750	external	Other.752
+v	753	751	external	Other.753
+v	754	752	external	Other.754
+v	755	753	external	Other.755
+v	756	754	external	Other.756
+v	757	755	external	Other.757
+v	758	756	external	Other.758
+v	759	757	external	Other.759
+v	760	758	external	Other.760
+v	761	759	external	Other.761
+v	762	760	external	Other.762
+v	763	761	external	Other.763
+v	764	762	external	Other.764
+v	765	763	external	Other.765
+v	766	764	external	Other.766
+v	767	765	external	Other.767
+v	768	766	external	Other.768
+v	769	767	external	Other.769
+v	770	768	external	Other.770
+v	771	769	external	Other.771
+v	772	770	external	Other.772
+v	773	771	external	Other.773
+v	774	772	external	Other.774
+v	775	773	external	Other.775
+v	776	774	external	Other.776
+v	777	775	external	Other.777
+v	778	776	external	Other.778
+v	779	777	external	Other.779
+v	780	778	external	Other.780
+v	781	779	external	Other.781
+v	782	780	external	Other.782
+v	783	781	external	Other.783
+v	784	782	external	Other.784
+v	785	783	external	Other.785
+v	786	784	external	Other.786
+v	787	785	external	Other.787
+v	788	786	external	Other.788
+v	789	787	external	Other.789
+v	790	788	external	Other.790
+v	791	789	external	Other.791
+v	792	790	external	Other.792
+v	793	791	external	Other.793
+v	794	792	external	Other.794
+v	795	793	external	Other.795
+v	796	794	external	Other.796
+v	797	795	external	Other.797
+v	798	796	external	Other.798
+v	799	797	external	Other.799
+v	800	798	external	Other.800
+v	801	799	external	Other.801
+v	802	800	external	Other.802
+v	803	801	external	Other.803
+v	804	802	external	Other.804
+v	805	803	external	Other.805
+v	806	804	external	Other.806
+v	807	805	external	Other.807
+v	808	806	external	Other.808
+v	809	807	external	Other.809
+v	810	808	external	Other.810
+v	811	809	external	Other.811
+v	812	810	external	Other.812
+v	813	811	external	Other.813
+v	814	812	external	Other.814
+v	815	813	ind	Other.815
+v	816	813	ctor	Other.816
+v	817	814	external	Other.817
+v	818	815	external	Other.818
+v	819	816	external	Other.819
+v	820	817	external	Other.820
+v	821	818	external	Other.821
+v	822	819	external	Other.822
+v	823	820	external	Other.823
+v	824	821	external	Other.824
+v	825	822	external	Other.825
+v	826	823	external	Other.826
+v	827	824	external	Other.827
+v	828	825	external	Other.828
+v	829	826	external	Other.829
+v	830	827	external	Other.830
+v	831	828	external	Other.831
+v	832	829	external	Other.832
+v	833	830	external	Other.833
+v	834	831	external	Other.834
+v	835	832	external	Other.835
+v	836	833	external	Other.836
+v	837	834	external	Other.837
+v	838	835	external	Other.838
+v	839	836	external	Other.839
+v	840	837	external	Other.840
+v	841	838	external	Other.841
+v	842	839	external	Other.842
+v	843	840	external	Other.843
+v	844	841	external	Other.844
+v	845	842	external	Other.845
+v	846	843	external	Other.846
+v	847	844	external	Other.847
+v	848	845	external	Other.848
+v	849	846	external	Other.849
+v	850	847	external	Other.850
+v	851	848	external	Other.851
+v	852	849	external	Other.852
+v	853	850	external	Other.853
+v	854	851	external	Other.854
+v	855	852	external	Other.855
+v	856	853	external	Other.856
+v	857	854	external	Other.857
+v	858	855	external	Other.858
+v	859	856	external	Other.859
+v	860	857	external	Other.860
+v	861	858	external	Other.861
+v	862	859	external	Other.862
+v	863	860	external	Other.863
+v	864	861	external	Other.864
+v	865	862	external	Other.865
+v	866	863	external	Other.866
+v	867	864	external	Other.867
+v	868	865	external	Other.868
+v	869	866	external	Other.869
+v	870	867	external	Other.870
+v	871	868	external	Other.871
+v	872	869	external	Other.872
+v	873	870	external	Other.873
+v	874	871	external	Other.874
+v	875	872	external	Other.875
+v	876	873	external	Other.876
+v	877	874	external	Other.877
+v	878	875	external	Other.878
+v	879	876	external	Other.879
+v	880	877	external	Other.880
+v	881	878	external	Other.881
+v	882	879	external	Other.882
+v	883	880	external	Other.883
+v	884	881	external	Other.884
+v	885	882	external	Other.885
+v	886	883	external	Other.886
+v	887	884	external	Other.887
+v	888	885	external	Other.888
+v	889	886	external	Other.889
+v	890	887	external	Other.890
+v	891	888	external	Other.891
+v	892	889	external	Other.892
+v	893	890	external	Other.893
+v	894	891	external	Other.894
+v	895	892	external	Other.895
+v	896	893	external	Other.896
+v	897	894	external	Other.897
+v	898	895	external	Other.898
+v	899	896	external	Other.899
+v	900	897	external	Other.900
+v	901	898	external	Other.901
+v	902	899	external	Other.902
+v	903	900	external	Other.903
+v	904	901	external	Other.904
+v	905	902	external	Other.905
+v	906	903	external	Other.906
+v	907	904	external	Other.907
+v	908	905	external	Other.908
+v	909	906	external	Other.909
+v	910	907	external	Other.910
+v	911	908	external	Other.911
+v	912	909	external	Other.912
+v	913	910	external	Other.913
+v	914	911	external	Other.914
+v	915	912	external	Other.915
+v	916	913	external	Other.916
+v	917	914	external	Other.917
+v	918	915	external	Other.918
+v	919	916	external	Other.919
+v	920	917	external	Other.920
+v	921	918	external	Other.921
+v	922	919	external	Other.922
+v	923	920	external	Other.923
+v	924	921	external	Other.924
+v	925	922	external	Other.925
+v	926	923	external	Other.926
+v	927	924	external	Other.927
+v	928	925	external	Other.928
+v	929	926	external	Other.929
+v	930	927	external	Other.930
+v	931	928	external	Other.931
+v	932	929	external	Other.932
+v	933	930	external	Other.933
+v	934	931	external	Other.934
+v	935	932	external	Other.935
+v	936	933	external	Other.936
+v	937	934	external	Other.937
+v	938	935	external	Other.938
+v	939	936	external	Other.939
+v	940	937	external	Other.940
+v	941	938	external	Other.941
+v	942	939	external	Other.942
+v	943	940	external	Other.943
+v	944	941	external	Other.944
+v	945	942	external	Other.945
+v	946	943	external	Other.946
+v	947	944	external	Other.947
+v	948	945	external	Other.948
+v	949	946	external	Other.949
+v	950	947	external	Other.950
+v	951	948	external	Other.951
+v	952	949	external	Other.952
+v	953	950	external	Other.953
+v	954	951	external	Other.954
+v	955	952	external	Other.955
+v	956	953	external	Other.956
+v	957	954	external	Other.957
+v	958	955	external	Other.958
+v	959	956	external	Other.959
+v	960	957	external	Other.960
+v	961	958	external	Other.961
+v	962	959	external	Other.962
+v	963	960	external	Other.963
+v	964	961	external	Other.964
+v	965	962	external	Other.965
+v	966	963	external	Other.966
+v	967	964	external	Other.967
+v	968	965	external	Other.968
+v	969	966	external	Other.969
+v	970	967	external	Other.970
+v	971	968	external	Other.971
+v	972	969	external	Other.972
+v	973	970	external	Other.973
+v	974	971	external	Other.974
+v	975	972	external	Other.975
+v	976	973	external	Other.976
+v	977	974	external	Other.977
+v	978	975	external	Other.978
+v	979	976	external	Other.979
+v	980	977	external	Other.980
+v	981	978	external	Other.981
+v	982	979	external	Other.982
+v	983	980	external	Other.983
+v	984	981	external	Other.984
+v	985	982	external	Other.985
+v	986	983	external	Other.986
+v	987	984	external	Other.987
+v	988	985	external	Other.988
+v	989	986	external	Other.989
+v	990	987	external	Other.990
+v	991	988	external	Other.991
+v	992	989	external	Other.992
+v	993	990	external	Other.993
+v	994	991	external	Other.994
+v	995	992	external	Other.995
+v	996	993	external	Other.996
+v	997	994	external	Other.997
+v	998	995	external	Other.998
+v	999	996	external	Other.999
+v	1000	997	external	Other.1000
+v	1001	998	external	Other.1001
+v	1002	999	external	Other.1002
+v	1003	1000	external	Other.1003
+v	1004	1001	external	Other.1004
+v	1005	1002	external	Other.1005
+v	1006	1003	external	Other.1006
+v	1007	1004	external	Other.1007
+v	1008	1005	external	Other.1008
+v	1009	1006	external	Other.1009
+v	1010	1007	external	Other.1010
+v	1011	1008	external	Other.1011
+v	1012	1009	external	Other.1012
+v	1013	1010	external	Other.1013
+v	1014	1011	external	Other.1014
+v	1015	1012	external	Other.1015
+v	1016	1013	external	Other.1016
+v	1017	1014	external	Other.1017
+v	1018	1015	external	Other.1018
+v	1019	1016	external	Other.1019
+v	1020	1017	external	Other.1020
+v	1021	1018	external	Other.1021
+v	1022	1019	external	Other.1022
+v	1023	1020	external	Other.1023
+v	1024	1021	external	Other.1024
+v	1025	1022	external	Other.1025
+v	1026	1023	external	Other.1026
+v	1027	1024	external	Other.1027
+v	1028	1025	external	Other.1028
+v	1029	1026	external	Other.1029
+v	1030	1027	external	Other.1030
+v	1031	1028	external	Other.1031
+v	1032	1029	external	Other.1032
+v	1033	1030	external	Other.1033
+v	1034	1031	external	Other.1034
+v	1035	1032	external	Other.1035
+v	1036	1033	external	Other.1036
+v	1037	1034	external	Other.1037
+v	1038	1035	external	Other.1038
+v	1039	1036	external	Other.1039
+v	1040	1037	external	Other.1040
+v	1041	1038	external	Other.1041
+v	1042	1039	external	Other.1042
+v	1043	1040	external	Other.1043
+v	1044	1041	external	Other.1044
+v	1045	1042	external	Other.1045
+v	1046	1043	external	Other.1046
+v	1047	1044	external	Other.1047
+v	1048	1045	external	Other.1048
+v	1049	1046	external	Other.1049
+v	1050	1047	external	Other.1050
+v	1051	1048	external	Other.1051
+v	1052	1049	external	Other.1052
+v	1053	1050	external	Other.1053
+v	1054	1051	external	Other.1054
+v	1055	1052	external	Other.1055
+v	1056	1053	external	Other.1056
+v	1057	1054	external	Other.1057
+v	1058	1055	external	Other.1058
+v	1059	1056	external	Other.1059
+v	1060	1057	external	Other.1060
+v	1061	1058	external	Other.1061
+v	1062	1059	external	Other.1062
+v	1063	1060	external	Other.1063
+v	1064	1061	external	Other.1064
+v	1065	1062	external	Other.1065
+v	1066	1063	external	Other.1066
+v	1067	1064	external	Other.1067
+v	1068	1065	external	Other.1068
+v	1069	1066	external	Other.1069
+v	1070	1067	external	Other.1070
+v	1071	1068	external	Other.1071
+v	1072	1069	external	Other.1072
+v	1073	1070	external	Other.1073
+v	1074	1071	external	Other.1074
+v	1075	1072	external	Other.1075
+v	1076	1073	external	Other.1076
+v	1077	1074	external	Other.1077
+v	1078	1075	external	Other.1078
+v	1079	1076	external	Other.1079
+v	1080	1077	external	Other.1080
+v	1081	1078	external	Other.1081
+v	1082	1079	external	Other.1082
+v	1083	1080	external	Other.1083
+v	1084	1081	external	Other.1084
+v	1085	1082	external	Other.1085
+v	1086	1083	external	Other.1086
+v	1087	1084	external	Other.1087
+v	1088	1085	external	Other.1088
+v	1089	1086	external	Other.1089
+v	1090	1087	external	Other.1090
+v	1091	1088	external	Other.1091
+v	1092	1089	external	Other.1092
+v	1093	1090	external	Other.1093
+v	1094	1091	external	Other.1094
+v	1095	1092	external	Other.1095
+v	1096	1093	external	Other.1096
+v	1097	1094	external	Other.1097
+v	1098	1095	external	Other.1098
+v	1099	1096	external	Other.1099
+v	1100	1097	external	Other.1100
+v	1101	1098	external	Other.1101
+v	1102	1099	external	Other.1102
+v	1103	1100	external	Other.1103
+v	1104	1101	external	Other.1104
+v	1105	1102	external	Other.1105
+v	1106	1103	external	Other.1106
+v	1107	1104	external	Other.1107
+v	1108	1105	external	Other.1108
+v	1109	1106	external	Other.1109
+v	1110	1107	external	Other.1110
+v	1111	1108	external	Other.1111
+v	1112	1109	external	Other.1112
+v	1113	1110	external	Other.1113
+v	1114	1111	external	Other.1114
+v	1115	1112	external	Other.1115
+v	1116	1113	external	Other.1116
+v	1117	1114	external	Other.1117
+v	1118	1115	external	Other.1118
+v	1119	1116	external	Other.1119
+v	1120	1117	external	Other.1120
+v	1121	1118	external	Other.1121
+v	1122	1119	external	Other.1122
+v	1123	1120	external	Other.1123
+v	1124	1121	external	Other.1124
+v	1125	1122	external	Other.1125
+v	1126	1123	external	Other.1126
+v	1127	1124	external	Other.1127
+v	1128	1125	external	Other.1128
+v	1129	1126	external	Other.1129
+v	1130	1127	external	Other.1130
+v	1131	1128	external	Other.1131
+v	1132	1129	external	Other.1132
+v	1133	1130	external	Other.1133
+v	1134	1131	external	Other.1134
+v	1135	1132	external	Other.1135
+v	1136	1133	external	Other.1136
+v	1137	1134	external	Other.1137
+v	1138	1135	external	Other.1138
+v	1139	1136	external	Other.1139
+v	1140	1137	external	Other.1140
+v	1141	1138	external	Other.1141
+v	1142	1139	external	Other.1142
+v	1143	1140	external	Other.1143
+v	1144	1141	external	Other.1144
+v	1145	1142	external	Other.1145
+v	1146	1143	external	Other.1146
+v	1147	1144	external	Other.1147
+v	1148	1145	external	Other.1148
+v	1149	1146	external	Other.1149
+v	1150	1147	external	Other.1150
+v	1151	1148	external	Other.1151
+v	1152	1149	external	Other.1152
+v	1153	1150	external	Other.1153
+e	1	2	value
+e	1	3	value
+e	2	4	value
+e	2	7	value
+e	2	8	value
+e	2	9	value
+e	2	10	value
+e	2	11	value
+e	2	12	value
+e	2	13	value
+e	2	16	value
+e	3	23	value
+e	3	29	value
+e	3	1000	value
+e	3	1007	value
+e	3	1095	value
+e	4	5	value
+e	4	6	value
+e	5	928	value
+e	5	930	value
+e	5	931	value
+e	5	932	value
+e	5	933	value
+e	5	934	value
+e	5	935	value
+e	5	936	value
+e	5	937	value
+e	5	938	value
+e	5	939	value
+e	5	940	value
+e	5	941	value
+e	5	942	value
+e	5	943	value
+e	6	107	value
+e	6	116	value
+e	6	117	value
+e	6	118	value
+e	6	119	value
+e	6	120	value
+e	6	121	value
+e	6	122	value
+e	6	123	value
+e	6	125	value
+e	6	128	value
+e	6	129	value
+e	6	130	value
+e	6	131	value
+e	6	132	value
+e	6	133	value
+e	6	259	value
+e	6	311	value
+e	6	312	value
+e	6	501	value
+e	6	812	value
+e	6	929	value
+e	6	991	value
+e	6	1132	value
+e	7	65	value
+e	7	70	value
+e	7	310	value
+e	7	507	value
+e	7	514	value
+e	7	545	value
+e	7	567	value
+e	7	813	value
+e	7	998	value
+e	7	1017	value
+e	7	1018	value
+e	7	1020	value
+e	7	1022	value
+e	7	1023	value
+e	7	1026	value
+e	7	1029	value
+e	7	1035	value
+e	7	1039	value
+e	7	1050	value
+e	7	1051	value
+e	7	1052	value
+e	7	1053	value
+e	7	1059	value
+e	7	1098	value
+e	7	1140	value
+e	8	63	value
+e	8	64	value
+e	8	66	value
+e	8	67	value
+e	8	68	value
+e	8	69	value
+e	8	70	value
+e	8	260	value
+e	8	261	value
+e	8	457	value
+e	8	501	value
+e	8	506	value
+e	8	991	value
+e	8	998	value
+e	8	1017	value
+e	8	1061	value
+e	8	1098	value
+e	8	1103	value
+e	8	1105	value
+e	9	270	value
+e	9	274	value
+e	9	387	value
+e	9	501	value
+e	9	557	value
+e	9	561	value
+e	9	1017	value
+e	9	1083	value
+e	9	1085	value
+e	9	1098	value
+e	9	1103	value
+e	9	1104	value
+e	9	1105	value
+e	9	1134	value
+e	9	1135	value
+e	10	70	value
+e	10	272	value
+e	10	278	value
+e	10	279	value
+e	10	283	value
+e	10	285	value
+e	10	286	value
+e	10	332	value
+e	10	338	value
+e	10	491	value
+e	10	558	value
+e	10	824	value
+e	10	842	value
+e	10	843	value
+e	10	845	value
+e	10	846	value
+e	10	848	value
+e	10	854	value
+e	10	865	value
+e	10	868	value
+e	10	878	value
+e	10	912	value
+e	10	998	value
+e	10	1017	value
+e	10	1098	value
+e	11	70	value
+e	11	81	value
+e	11	90	value
+e	11	100	value
+e	11	111	value
+e	11	134	value
+e	11	144	value
+e	11	196	value
+e	11	345	value
+e	11	465	value
+e	11	492	value
+e	11	558	value
+e	11	717	value
+e	11	720	value
+e	11	721	value
+e	11	729	value
+e	11	743	value
+e	11	753	value
+e	11	756	value
+e	11	761	value
+e	11	769	value
+e	11	817	value
+e	11	833	value
+e	11	998	value
+e	11	1017	value
+e	12	57	value
+e	12	134	value
+e	12	243	value
+e	12	246	value
+e	12	257	value
+e	12	287	value
+e	12	298	value
+e	12	324	value
+e	12	348	value
+e	12	350	value
+e	12	352	value
+e	12	417	value
+e	12	501	value
+e	12	562	value
+e	12	584	value
+e	12	814	value
+e	12	988	value
+e	12	1098	value
+e	12	1133	value
+e	12	1136	value
+e	13	14	value
+e	13	79	value
+e	13	80	value
+e	13	81	value
+e	13	82	value
+e	13	83	value
+e	13	103	value
+e	13	105	value
+e	13	134	value
+e	13	196	value
+e	13	258	value
+e	13	287	value
+e	13	324	value
+e	13	325	value
+e	13	326	value
+e	13	332	value
+e	13	348	value
+e	13	352	value
+e	13	501	value
+e	13	506	value
+e	13	562	value
+e	13	572	value
+e	13	720	value
+e	13	814	value
+e	13	1098	value
+e	14	15	value
+e	14	134	value
+e	14	189	value
+e	14	190	value
+e	14	191	value
+e	14	193	value
+e	14	196	value
+e	14	325	value
+e	14	326	value
+e	14	329	value
+e	14	332	value
+e	14	336	value
+e	14	338	value
+e	14	352	value
+e	14	456	value
+e	14	562	value
+e	14	572	value
+e	14	716	value
+e	14	720	value
+e	14	721	value
+e	14	722	value
+e	14	814	value
+e	14	998	value
+e	14	1017	value
+e	14	1098	value
+e	15	134	value
+e	15	189	value
+e	15	192	value
+e	15	196	value
+e	15	202	value
+e	15	203	value
+e	15	235	value
+e	15	324	value
+e	15	325	value
+e	15	326	value
+e	15	332	value
+e	15	336	value
+e	15	352	value
+e	15	562	value
+e	15	571	value
+e	15	572	value
+e	15	574	value
+e	15	716	value
+e	15	720	value
+e	15	721	value
+e	15	814	value
+e	15	998	value
+e	15	1017	value
+e	15	1098	value
+e	15	1105	value
+e	16	17	value
+e	16	18	value
+e	16	22	value
+e	16	62	value
+e	16	79	value
+e	16	81	value
+e	16	104	value
+e	16	106	value
+e	16	324	value
+e	16	325	value
+e	16	326	value
+e	16	332	value
+e	16	338	value
+e	16	386	value
+e	16	400	value
+e	16	423	value
+e	16	424	value
+e	16	426	value
+e	16	428	value
+e	16	430	value
+e	16	436	value
+e	16	501	value
+e	16	723	value
+e	16	1082	value
+e	16	1098	value
+e	18	19	value
+e	18	62	value
+e	18	79	value
+e	18	81	value
+e	18	263	value
+e	18	276	value
+e	18	324	value
+e	18	325	value
+e	18	326	value
+e	18	332	value
+e	18	338	value
+e	18	400	value
+e	18	428	value
+e	18	429	value
+e	18	430	value
+e	18	442	value
+e	18	457	value
+e	18	502	value
+e	18	557	value
+e	18	721	value
+e	18	998	value
+e	18	1017	value
+e	18	1082	value
+e	18	1098	value
+e	18	1105	value
+e	19	20	value
+e	19	21	value
+e	19	79	value
+e	19	81	value
+e	19	276	value
+e	19	325	value
+e	19	326	value
+e	19	332	value
+e	19	338	value
+e	19	388	value
+e	19	400	value
+e	19	428	value
+e	19	430	value
+e	19	442	value
+e	19	457	value
+e	19	502	value
+e	19	557	value
+e	19	721	value
+e	19	998	value
+e	19	1017	value
+e	19	1063	value
+e	19	1072	value
+e	19	1076	value
+e	19	1082	value
+e	19	1098	value
+e	21	81	value
+e	21	325	value
+e	21	332	value
+e	21	338	value
+e	21	339	value
+e	21	427	value
+e	21	430	value
+e	21	439	value
+e	21	440	value
+e	21	442	value
+e	21	448	value
+e	21	716	value
+e	21	718	value
+e	21	721	value
+e	21	813	value
+e	21	998	value
+e	21	1017	value
+e	21	1064	value
+e	21	1065	value
+e	21	1066	value
+e	21	1067	value
+e	21	1080	value
+e	21	1081	value
+e	21	1082	value
+e	21	1098	value
+e	23	24	value
+e	23	25	value
+e	23	28	value
+e	23	436	value
+e	23	1000	value
+e	23	1095	value
+e	25	26	value
+e	25	27	value
+e	25	389	value
+e	25	390	value
+e	25	391	value
+e	25	392	value
+e	25	393	value
+e	25	395	value
+e	25	396	value
+e	25	398	value
+e	25	399	value
+e	25	401	value
+e	25	402	value
+e	25	403	value
+e	25	404	value
+e	25	423	value
+e	25	425	value
+e	25	431	value
+e	25	434	value
+e	25	437	value
+e	25	443	value
+e	25	1000	value
+e	25	1007	value
+e	25	1011	value
+e	25	1097	value
+e	29	30	value
+e	29	394	value
+e	29	1000	value
+e	29	1001	value
+e	29	1002	value
+e	29	1003	value
+e	29	1004	value
+e	29	1005	value
+e	29	1006	value
+e	29	1007	value
+e	29	1012	value
+e	44	43	value
+e	44	47	value
+e	44	58	value
+e	44	70	value
+e	44	77	value
+e	44	113	value
+e	44	134	value
+e	44	136	value
+e	44	144	value
+e	44	194	value
+e	44	208	value
+e	44	209	value
+e	44	227	value
+e	44	232	value
+e	44	240	value
+e	44	245	value
+e	44	336	value
+e	44	577	value
+e	44	578	value
+e	44	582	value
+e	44	926	value
+e	44	927	value
+e	44	968	value
+e	44	998	value
+e	44	1141	value
+e	46	32	value
+e	46	35	value
+e	46	39	value
+e	46	42	value
+e	46	47	value
+e	46	48	value
+e	46	134	value
+e	46	207	value
+e	46	220	value
+e	46	225	value
+e	46	324	value
+e	46	352	value
+e	46	355	value
+e	46	377	value
+e	46	383	value
+e	46	384	value
+e	46	501	value
+e	46	562	value
+e	46	566	value
+e	46	584	value
+e	46	814	value
+e	46	988	value
+e	46	1098	value
+e	47	40	value
+e	47	43	value
+e	47	45	value
+e	47	53	value
+e	47	58	value
+e	47	134	value
+e	47	136	value
+e	47	144	value
+e	47	194	value
+e	47	195	value
+e	47	208	value
+e	47	219	value
+e	47	227	value
+e	47	240	value
+e	47	245	value
+e	47	252	value
+e	47	336	value
+e	47	338	value
+e	47	346	value
+e	47	355	value
+e	47	378	value
+e	47	455	value
+e	47	578	value
+e	47	709	value
+e	47	998	value
+e	48	32	value
+e	48	43	value
+e	48	49	value
+e	48	50	value
+e	48	52	value
+e	48	56	value
+e	48	70	value
+e	48	134	value
+e	48	136	value
+e	48	137	value
+e	48	144	value
+e	48	218	value
+e	48	240	value
+e	48	241	value
+e	48	245	value
+e	48	252	value
+e	48	330	value
+e	48	346	value
+e	48	355	value
+e	48	454	value
+e	48	578	value
+e	48	709	value
+e	48	926	value
+e	48	998	value
+e	48	1017	value
+e	55	32	value
+e	55	36	value
+e	55	37	value
+e	55	43	value
+e	55	44	value
+e	55	47	value
+e	55	54	value
+e	55	59	value
+e	55	70	value
+e	55	134	value
+e	55	136	value
+e	55	137	value
+e	55	144	value
+e	55	194	value
+e	55	196	value
+e	55	240	value
+e	55	245	value
+e	55	248	value
+e	55	252	value
+e	55	355	value
+e	55	454	value
+e	55	578	value
+e	55	926	value
+e	55	998	value
+e	55	1017	value
+e	57	55	value
+e	57	134	value
+e	57	324	value
+e	57	348	value
+e	57	352	value
+e	57	501	value
+e	57	562	value
+e	57	584	value
+e	57	814	value
+e	57	988	value
+e	57	1098	value
+e	59	32	value
+e	59	33	value
+e	59	38	value
+e	59	41	value
+e	59	47	value
+e	59	51	value
+e	59	56	value
+e	59	60	value
+e	59	61	value
+e	59	70	value
+e	59	134	value
+e	59	136	value
+e	59	144	value
+e	59	208	value
+e	59	240	value
+e	59	248	value
+e	59	252	value
+e	59	330	value
+e	59	336	value
+e	59	338	value
+e	59	355	value
+e	59	378	value
+e	59	578	value
+e	59	709	value
+e	59	998	value
+e	82	79	value
+e	82	80	value
+e	82	81	value
+e	82	88	value
+e	82	98	value
+e	82	324	value
+e	82	326	value
+e	82	332	value
+e	82	339	value
+e	82	340	value
+e	82	501	value
+e	82	506	value
+e	82	720	value
+e	82	1098	value
+e	86	87	value
+e	86	100	value
+e	86	332	value
+e	86	463	value
+e	86	514	value
+e	86	516	value
+e	86	517	value
+e	86	519	value
+e	86	523	value
+e	86	532	value
+e	86	533	value
+e	86	534	value
+e	86	535	value
+e	86	536	value
+e	86	546	value
+e	86	567	value
+e	86	720	value
+e	86	808	value
+e	86	811	value
+e	86	813	value
+e	86	998	value
+e	86	1017	value
+e	86	1098	value
+e	86	1114	value
+e	86	1145	value
+e	88	79	value
+e	88	80	value
+e	88	86	value
+e	88	324	value
+e	88	326	value
+e	88	332	value
+e	88	501	value
+e	88	506	value
+e	88	514	value
+e	88	515	value
+e	88	720	value
+e	88	808	value
+e	88	813	value
+e	88	998	value
+e	88	1017	value
+e	88	1098	value
+e	88	1105	value
+e	89	70	value
+e	89	79	value
+e	89	80	value
+e	89	84	value
+e	89	86	value
+e	89	324	value
+e	89	326	value
+e	89	329	value
+e	89	332	value
+e	89	338	value
+e	89	514	value
+e	89	515	value
+e	89	568	value
+e	89	720	value
+e	89	765	value
+e	89	766	value
+e	89	774	value
+e	89	775	value
+e	89	808	value
+e	89	813	value
+e	89	991	value
+e	89	998	value
+e	89	1017	value
+e	89	1098	value
+e	89	1105	value
+e	90	91	value
+e	90	328	value
+e	90	329	value
+e	90	331	value
+e	90	332	value
+e	90	338	value
+e	90	339	value
+e	90	720	value
+e	90	721	value
+e	90	725	value
+e	90	726	value
+e	90	729	value
+e	90	730	value
+e	90	766	value
+e	90	776	value
+e	90	780	value
+e	90	787	value
+e	90	792	value
+e	90	795	value
+e	90	804	value
+e	90	998	value
+e	90	1017	value
+e	90	1098	value
+e	90	1112	value
+e	90	1115	value
+e	93	70	value
+e	93	79	value
+e	93	80	value
+e	93	84	value
+e	93	94	value
+e	93	95	value
+e	93	260	value
+e	93	261	value
+e	93	324	value
+e	93	326	value
+e	93	329	value
+e	93	331	value
+e	93	501	value
+e	93	506	value
+e	93	514	value
+e	93	515	value
+e	93	720	value
+e	93	808	value
+e	93	813	value
+e	93	998	value
+e	93	1017	value
+e	93	1098	value
+e	93	1103	value
+e	93	1105	value
+e	95	70	value
+e	95	86	value
+e	95	96	value
+e	95	329	value
+e	95	331	value
+e	95	332	value
+e	95	339	value
+e	95	463	value
+e	95	502	value
+e	95	514	value
+e	95	713	value
+e	95	720	value
+e	95	721	value
+e	95	725	value
+e	95	726	value
+e	95	735	value
+e	95	738	value
+e	95	739	value
+e	95	802	value
+e	95	808	value
+e	95	813	value
+e	95	998	value
+e	95	1017	value
+e	95	1098	value
+e	95	1111	value
+e	97	70	value
+e	97	85	value
+e	97	266	value
+e	97	329	value
+e	97	331	value
+e	97	332	value
+e	97	337	value
+e	97	338	value
+e	97	339	value
+e	97	514	value
+e	97	713	value
+e	97	720	value
+e	97	721	value
+e	97	725	value
+e	97	726	value
+e	97	738	value
+e	97	787	value
+e	97	802	value
+e	97	808	value
+e	97	813	value
+e	97	998	value
+e	97	1017	value
+e	97	1098	value
+e	97	1112	value
+e	97	1152	value
+e	98	79	value
+e	98	80	value
+e	98	86	value
+e	98	92	value
+e	98	93	value
+e	98	261	value
+e	98	324	value
+e	98	326	value
+e	98	329	value
+e	98	332	value
+e	98	501	value
+e	98	506	value
+e	98	720	value
+e	98	803	value
+e	98	998	value
+e	98	1017	value
+e	98	1098	value
+e	98	1103	value
+e	98	1105	value
+e	99	79	value
+e	99	80	value
+e	99	97	value
+e	99	269	value
+e	99	324	value
+e	99	326	value
+e	99	332	value
+e	99	459	value
+e	99	463	value
+e	99	464	value
+e	99	501	value
+e	99	506	value
+e	99	514	value
+e	99	515	value
+e	99	536	value
+e	99	720	value
+e	99	741	value
+e	99	813	value
+e	99	991	value
+e	99	997	value
+e	99	998	value
+e	99	1017	value
+e	99	1098	value
+e	99	1105	value
+e	99	1146	value
+e	100	70	value
+e	100	79	value
+e	100	80	value
+e	100	97	value
+e	100	269	value
+e	100	324	value
+e	100	326	value
+e	100	332	value
+e	100	459	value
+e	100	463	value
+e	100	464	value
+e	100	501	value
+e	100	506	value
+e	100	514	value
+e	100	515	value
+e	100	536	value
+e	100	567	value
+e	100	720	value
+e	100	742	value
+e	100	813	value
+e	100	991	value
+e	100	998	value
+e	100	1017	value
+e	100	1098	value
+e	100	1105	value
+e	101	102	value
+e	102	101	value
+e	103	101	value
+e	125	122	value
+e	125	123	value
+e	125	124	value
+e	125	126	value
+e	125	127	value
+e	125	130	value
+e	125	133	value
+e	125	991	value
+e	125	1083	value
+e	125	1084	value
+e	125	1132	value
+e	125	1138	value
+e	125	1139	value
+e	141	70	value
+e	141	134	value
+e	141	136	value
+e	141	138	value
+e	141	139	value
+e	141	140	value
+e	141	142	value
+e	141	143	value
+e	141	144	value
+e	141	145	value
+e	141	153	value
+e	141	187	value
+e	141	200	value
+e	141	201	value
+e	141	208	value
+e	141	232	value
+e	141	240	value
+e	141	252	value
+e	141	564	value
+e	141	578	value
+e	141	709	value
+e	141	813	value
+e	141	998	value
+e	141	1017	value
+e	141	1098	value
+e	160	134	value
+e	160	145	value
+e	160	146	value
+e	160	147	value
+e	160	148	value
+e	160	161	value
+e	160	162	value
+e	160	207	value
+e	160	219	value
+e	160	223	value
+e	160	224	value
+e	160	324	value
+e	160	326	value
+e	160	332	value
+e	160	333	value
+e	160	338	value
+e	160	501	value
+e	160	562	value
+e	160	566	value
+e	160	584	value
+e	160	657	value
+e	160	709	value
+e	160	814	value
+e	160	988	value
+e	160	1098	value
+e	164	134	value
+e	164	145	value
+e	164	173	value
+e	164	177	value
+e	164	178	value
+e	164	182	value
+e	164	183	value
+e	164	184	value
+e	164	207	value
+e	164	216	value
+e	164	217	value
+e	164	219	value
+e	164	223	value
+e	164	240	value
+e	164	245	value
+e	164	324	value
+e	164	326	value
+e	164	333	value
+e	164	338	value
+e	164	562	value
+e	164	565	value
+e	164	657	value
+e	164	709	value
+e	164	814	value
+e	164	1098	value
+e	165	70	value
+e	165	134	value
+e	165	136	value
+e	165	144	value
+e	165	145	value
+e	165	166	value
+e	165	167	value
+e	165	179	value
+e	165	183	value
+e	165	184	value
+e	165	208	value
+e	165	212	value
+e	165	213	value
+e	165	222	value
+e	165	232	value
+e	165	240	value
+e	165	252	value
+e	165	338	value
+e	165	578	value
+e	165	709	value
+e	165	711	value
+e	165	813	value
+e	165	998	value
+e	165	999	value
+e	165	1017	value
+e	168	70	value
+e	168	134	value
+e	168	136	value
+e	168	144	value
+e	168	145	value
+e	168	156	value
+e	168	163	value
+e	168	165	value
+e	168	171	value
+e	168	174	value
+e	168	175	value
+e	168	177	value
+e	168	180	value
+e	168	231	value
+e	168	249	value
+e	168	252	value
+e	168	255	value
+e	168	332	value
+e	168	338	value
+e	168	578	value
+e	168	813	value
+e	168	998	value
+e	168	1017	value
+e	168	1098	value
+e	168	1122	value
+e	184	134	value
+e	184	136	value
+e	184	145	value
+e	184	149	value
+e	184	160	value
+e	184	182	value
+e	184	199	value
+e	184	207	value
+e	184	221	value
+e	184	242	value
+e	184	324	value
+e	184	326	value
+e	184	335	value
+e	184	501	value
+e	184	504	value
+e	184	562	value
+e	184	566	value
+e	184	584	value
+e	184	657	value
+e	184	709	value
+e	184	814	value
+e	184	988	value
+e	184	1098	value
+e	185	134	value
+e	185	145	value
+e	185	170	value
+e	185	176	value
+e	185	182	value
+e	185	183	value
+e	185	184	value
+e	185	207	value
+e	185	221	value
+e	185	240	value
+e	185	324	value
+e	185	326	value
+e	185	335	value
+e	185	501	value
+e	185	504	value
+e	185	562	value
+e	185	565	value
+e	185	566	value
+e	185	584	value
+e	185	657	value
+e	185	680	value
+e	185	709	value
+e	185	814	value
+e	185	988	value
+e	185	1098	value
+e	186	134	value
+e	186	145	value
+e	186	158	value
+e	186	169	value
+e	186	181	value
+e	186	182	value
+e	186	183	value
+e	186	184	value
+e	186	207	value
+e	186	221	value
+e	186	240	value
+e	186	324	value
+e	186	326	value
+e	186	335	value
+e	186	501	value
+e	186	504	value
+e	186	562	value
+e	186	566	value
+e	186	584	value
+e	186	657	value
+e	186	680	value
+e	186	709	value
+e	186	814	value
+e	186	988	value
+e	186	1098	value
+e	192	70	value
+e	192	134	value
+e	192	189	value
+e	192	194	value
+e	192	196	value
+e	192	202	value
+e	192	203	value
+e	192	205	value
+e	192	230	value
+e	192	329	value
+e	192	330	value
+e	192	332	value
+e	192	334	value
+e	192	336	value
+e	192	338	value
+e	192	339	value
+e	192	346	value
+e	192	347	value
+e	192	355	value
+e	192	454	value
+e	192	574	value
+e	192	575	value
+e	192	998	value
+e	192	1017	value
+e	192	1098	value
+e	196	134	value
+e	196	135	value
+e	196	197	value
+e	196	207	value
+e	196	208	value
+e	196	215	value
+e	196	240	value
+e	196	324	value
+e	196	326	value
+e	196	501	value
+e	196	578	value
+e	196	583	value
+e	196	584	value
+e	196	988	value
+e	196	998	value
+e	196	1017	value
+e	196	1098	value
+e	196	1105	value
+e	210	31	value
+e	210	32	value
+e	210	34	value
+e	210	134	value
+e	210	136	value
+e	210	137	value
+e	210	208	value
+e	210	218	value
+e	210	219	value
+e	210	252	value
+e	210	329	value
+e	210	331	value
+e	210	344	value
+e	210	355	value
+e	210	379	value
+e	210	414	value
+e	210	416	value
+e	210	418	value
+e	210	578	value
+e	210	702	value
+e	210	709	value
+e	210	968	value
+e	210	971	value
+e	210	998	value
+e	210	1017	value
+e	235	134	value
+e	235	202	value
+e	235	203	value
+e	235	204	value
+e	235	205	value
+e	235	206	value
+e	235	287	value
+e	235	324	value
+e	235	325	value
+e	235	326	value
+e	235	332	value
+e	235	339	value
+e	235	501	value
+e	235	562	value
+e	235	572	value
+e	235	573	value
+e	235	576	value
+e	235	716	value
+e	235	720	value
+e	235	721	value
+e	235	724	value
+e	235	998	value
+e	235	1017	value
+e	235	1098	value
+e	235	1105	value
+e	236	134	value
+e	236	145	value
+e	236	151	value
+e	236	152	value
+e	236	156	value
+e	236	158	value
+e	236	171	value
+e	236	183	value
+e	236	184	value
+e	236	208	value
+e	236	212	value
+e	236	214	value
+e	236	238	value
+e	236	239	value
+e	236	240	value
+e	236	332	value
+e	236	338	value
+e	236	578	value
+e	236	709	value
+e	236	711	value
+e	236	813	value
+e	236	998	value
+e	236	999	value
+e	236	1017	value
+e	236	1098	value
+e	243	134	value
+e	243	244	value
+e	243	324	value
+e	243	501	value
+e	243	562	value
+e	243	584	value
+e	243	988	value
+e	243	1098	value
+e	244	134	value
+e	244	141	value
+e	244	324	value
+e	244	501	value
+e	244	584	value
+e	244	988	value
+e	244	1098	value
+e	244	1136	value
+e	246	70	value
+e	246	134	value
+e	246	136	value
+e	246	144	value
+e	246	145	value
+e	246	157	value
+e	246	164	value
+e	246	165	value
+e	246	168	value
+e	246	170	value
+e	246	184	value
+e	246	234	value
+e	246	247	value
+e	246	252	value
+e	246	255	value
+e	246	338	value
+e	246	562	value
+e	246	568	value
+e	246	578	value
+e	246	583	value
+e	246	657	value
+e	246	709	value
+e	246	998	value
+e	246	1017	value
+e	246	1098	value
+e	256	257	value
+e	257	256	value
+e	258	256	value
+e	274	107	value
+e	274	259	value
+e	274	270	value
+e	274	273	value
+e	274	276	value
+e	274	277	value
+e	274	450	value
+e	274	483	value
+e	274	484	value
+e	274	501	value
+e	274	714	value
+e	274	995	value
+e	274	998	value
+e	274	1016	value
+e	274	1017	value
+e	274	1083	value
+e	274	1098	value
+e	274	1103	value
+e	274	1105	value
+e	287	299	value
+e	294	70	value
+e	294	134	value
+e	294	136	value
+e	294	144	value
+e	294	145	value
+e	294	154	value
+e	294	155	value
+e	294	156	value
+e	294	169	value
+e	294	177	value
+e	294	198	value
+e	294	255	value
+e	294	288	value
+e	294	289	value
+e	294	295	value
+e	294	338	value
+e	294	514	value
+e	294	516	value
+e	294	563	value
+e	294	807	value
+e	294	813	value
+e	294	926	value
+e	294	998	value
+e	294	1017	value
+e	294	1098	value
+e	297	70	value
+e	297	76	value
+e	297	109	value
+e	297	110	value
+e	297	134	value
+e	297	136	value
+e	297	144	value
+e	297	145	value
+e	297	156	value
+e	297	188	value
+e	297	208	value
+e	297	227	value
+e	297	232	value
+e	297	240	value
+e	297	266	value
+e	297	293	value
+e	297	338	value
+e	297	570	value
+e	297	579	value
+e	297	580	value
+e	297	709	value
+e	297	813	value
+e	297	998	value
+e	297	1017	value
+e	297	1127	value
+e	298	70	value
+e	298	134	value
+e	298	136	value
+e	298	144	value
+e	298	145	value
+e	298	156	value
+e	298	188	value
+e	298	198	value
+e	298	208	value
+e	298	212	value
+e	298	240	value
+e	298	250	value
+e	298	252	value
+e	298	305	value
+e	298	338	value
+e	298	518	value
+e	298	578	value
+e	298	579	value
+e	298	709	value
+e	298	711	value
+e	298	813	value
+e	298	926	value
+e	298	998	value
+e	298	999	value
+e	298	1017	value
+e	300	70	value
+e	300	134	value
+e	300	136	value
+e	300	144	value
+e	300	145	value
+e	300	188	value
+e	300	228	value
+e	300	231	value
+e	300	249	value
+e	300	251	value
+e	300	252	value
+e	300	255	value
+e	300	290	value
+e	300	291	value
+e	300	338	value
+e	300	514	value
+e	300	578	value
+e	300	579	value
+e	300	581	value
+e	300	813	value
+e	300	926	value
+e	300	998	value
+e	300	1017	value
+e	300	1098	value
+e	300	1108	value
+e	301	70	value
+e	301	134	value
+e	301	136	value
+e	301	144	value
+e	301	145	value
+e	301	154	value
+e	301	170	value
+e	301	188	value
+e	301	198	value
+e	301	226	value
+e	301	228	value
+e	301	252	value
+e	301	255	value
+e	301	296	value
+e	301	338	value
+e	301	514	value
+e	301	568	value
+e	301	578	value
+e	301	579	value
+e	301	807	value
+e	301	813	value
+e	301	926	value
+e	301	998	value
+e	301	1017	value
+e	301	1098	value
+e	302	70	value
+e	302	134	value
+e	302	136	value
+e	302	144	value
+e	302	145	value
+e	302	150	value
+e	302	156	value
+e	302	159	value
+e	302	172	value
+e	302	198	value
+e	302	208	value
+e	302	240	value
+e	302	245	value
+e	302	250	value
+e	302	252	value
+e	302	305	value
+e	302	338	value
+e	302	507	value
+e	302	518	value
+e	302	578	value
+e	302	709	value
+e	302	711	value
+e	302	998	value
+e	302	999	value
+e	302	1017	value
+e	303	70	value
+e	303	78	value
+e	303	134	value
+e	303	136	value
+e	303	144	value
+e	303	145	value
+e	303	156	value
+e	303	159	value
+e	303	198	value
+e	303	208	value
+e	303	212	value
+e	303	232	value
+e	303	240	value
+e	303	245	value
+e	303	250	value
+e	303	252	value
+e	303	304	value
+e	303	305	value
+e	303	338	value
+e	303	464	value
+e	303	507	value
+e	303	578	value
+e	303	709	value
+e	303	998	value
+e	303	999	value
+e	305	70	value
+e	305	134	value
+e	305	136	value
+e	305	144	value
+e	305	145	value
+e	305	156	value
+e	305	208	value
+e	305	240	value
+e	305	252	value
+e	305	253	value
+e	305	254	value
+e	305	306	value
+e	305	307	value
+e	305	308	value
+e	305	309	value
+e	305	332	value
+e	305	338	value
+e	305	517	value
+e	305	578	value
+e	305	709	value
+e	305	711	value
+e	305	998	value
+e	305	999	value
+e	305	1017	value
+e	305	1098	value
+e	309	70	value
+e	309	134	value
+e	309	136	value
+e	309	144	value
+e	309	145	value
+e	309	156	value
+e	309	208	value
+e	309	232	value
+e	309	239	value
+e	309	240	value
+e	309	252	value
+e	309	253	value
+e	309	254	value
+e	309	292	value
+e	309	338	value
+e	309	578	value
+e	309	582	value
+e	309	709	value
+e	309	711	value
+e	309	813	value
+e	309	998	value
+e	309	999	value
+e	309	1017	value
+e	309	1120	value
+e	309	1123	value
+e	348	349	value
+e	350	351	value
+e	352	381	value
+e	364	134	value
+e	364	233	value
+e	364	324	value
+e	364	353	value
+e	364	356	value
+e	364	357	value
+e	364	358	value
+e	364	360	value
+e	364	361	value
+e	364	363	value
+e	364	365	value
+e	364	366	value
+e	364	367	value
+e	364	368	value
+e	364	372	value
+e	364	381	value
+e	364	501	value
+e	364	506	value
+e	364	562	value
+e	364	584	value
+e	364	814	value
+e	364	988	value
+e	364	1098	value
+e	371	70	value
+e	371	134	value
+e	371	136	value
+e	371	208	value
+e	371	217	value
+e	371	219	value
+e	371	232	value
+e	371	240	value
+e	371	252	value
+e	371	331	value
+e	371	336	value
+e	371	359	value
+e	371	362	value
+e	371	369	value
+e	371	373	value
+e	371	374	value
+e	371	375	value
+e	371	376	value
+e	371	578	value
+e	371	709	value
+e	371	711	value
+e	371	813	value
+e	371	998	value
+e	371	999	value
+e	371	1017	value
+e	382	134	value
+e	382	287	value
+e	382	324	value
+e	382	326	value
+e	382	352	value
+e	382	353	value
+e	382	354	value
+e	382	357	value
+e	382	364	value
+e	382	370	value
+e	382	371	value
+e	382	375	value
+e	382	380	value
+e	382	501	value
+e	382	562	value
+e	382	584	value
+e	382	807	value
+e	382	814	value
+e	382	988	value
+e	382	1098	value
+e	400	324	value
+e	400	326	value
+e	400	327	value
+e	400	332	value
+e	400	333	value
+e	400	334	value
+e	400	336	value
+e	400	338	value
+e	400	339	value
+e	400	341	value
+e	400	342	value
+e	400	397	value
+e	400	405	value
+e	400	406	value
+e	400	423	value
+e	400	424	value
+e	400	425	value
+e	400	428	value
+e	400	429	value
+e	400	442	value
+e	400	443	value
+e	400	444	value
+e	400	719	value
+e	400	1128	value
+e	400	1144	value
+e	412	70	value
+e	412	111	value
+e	412	134	value
+e	412	136	value
+e	412	144	value
+e	412	229	value
+e	412	255	value
+e	412	408	value
+e	412	410	value
+e	412	419	value
+e	412	507	value
+e	412	509	value
+e	412	514	value
+e	412	516	value
+e	412	567	value
+e	412	808	value
+e	412	813	value
+e	412	924	value
+e	412	998	value
+e	412	1017	value
+e	412	1098	value
+e	412	1109	value
+e	412	1124	value
+e	412	1131	value
+e	412	1152	value
+e	413	70	value
+e	413	77	value
+e	413	134	value
+e	413	136	value
+e	413	144	value
+e	413	208	value
+e	413	227	value
+e	413	232	value
+e	413	240	value
+e	413	245	value
+e	413	409	value
+e	413	411	value
+e	413	415	value
+e	413	422	value
+e	413	577	value
+e	413	578	value
+e	413	582	value
+e	413	702	value
+e	413	709	value
+e	413	926	value
+e	413	968	value
+e	413	970	value
+e	413	979	value
+e	413	998	value
+e	413	1123	value
+e	417	32	value
+e	417	70	value
+e	417	134	value
+e	417	136	value
+e	417	137	value
+e	417	144	value
+e	417	188	value
+e	417	194	value
+e	417	211	value
+e	417	252	value
+e	417	329	value
+e	417	331	value
+e	417	332	value
+e	417	334	value
+e	417	336	value
+e	417	338	value
+e	417	346	value
+e	417	355	value
+e	417	379	value
+e	417	416	value
+e	417	418	value
+e	417	454	value
+e	417	578	value
+e	417	998	value
+e	417	1017	value
+e	472	70	value
+e	472	283	value
+e	472	385	value
+e	472	453	value
+e	472	463	value
+e	472	466	value
+e	472	467	value
+e	472	468	value
+e	472	469	value
+e	472	471	value
+e	472	473	value
+e	472	474	value
+e	472	475	value
+e	472	502	value
+e	472	514	value
+e	472	516	value
+e	472	540	value
+e	472	567	value
+e	472	568	value
+e	472	715	value
+e	472	813	value
+e	472	998	value
+e	472	1017	value
+e	472	1098	value
+e	472	1099	value
+e	477	70	value
+e	477	264	value
+e	477	265	value
+e	477	272	value
+e	477	283	value
+e	477	420	value
+e	477	464	value
+e	477	470	value
+e	477	471	value
+e	477	472	value
+e	477	475	value
+e	477	478	value
+e	477	479	value
+e	477	480	value
+e	477	481	value
+e	477	482	value
+e	477	486	value
+e	477	487	value
+e	477	488	value
+e	477	489	value
+e	477	490	value
+e	477	496	value
+e	477	998	value
+e	477	1013	value
+e	477	1015	value
+e	562	564	value
+e	619	460	value
+e	619	585	value
+e	619	592	value
+e	619	593	value
+e	619	594	value
+e	619	600	value
+e	619	602	value
+e	619	603	value
+e	619	608	value
+e	619	609	value
+e	619	611	value
+e	619	617	value
+e	619	618	value
+e	619	620	value
+e	619	631	value
+e	619	636	value
+e	619	649	value
+e	619	655	value
+e	619	658	value
+e	619	679	value
+e	619	702	value
+e	619	946	value
+e	619	950	value
+e	619	975	value
+e	619	998	value
+e	623	514	value
+e	623	516	value
+e	623	594	value
+e	623	598	value
+e	623	599	value
+e	623	601	value
+e	623	602	value
+e	623	605	value
+e	623	622	value
+e	623	658	value
+e	623	660	value
+e	623	667	value
+e	623	675	value
+e	623	679	value
+e	623	681	value
+e	623	695	value
+e	623	696	value
+e	623	702	value
+e	623	813	value
+e	623	968	value
+e	623	977	value
+e	623	978	value
+e	623	998	value
+e	623	1017	value
+e	623	1098	value
+e	624	421	value
+e	624	422	value
+e	624	463	value
+e	624	501	value
+e	624	506	value
+e	624	515	value
+e	624	516	value
+e	624	604	value
+e	624	625	value
+e	624	630	value
+e	624	631	value
+e	624	638	value
+e	624	656	value
+e	624	657	value
+e	624	663	value
+e	624	666	value
+e	624	671	value
+e	624	680	value
+e	624	697	value
+e	624	957	value
+e	624	958	value
+e	624	959	value
+e	624	969	value
+e	624	972	value
+e	624	1098	value
+e	626	422	value
+e	626	460	value
+e	626	461	value
+e	626	462	value
+e	626	464	value
+e	626	514	value
+e	626	516	value
+e	626	538	value
+e	626	631	value
+e	626	640	value
+e	626	654	value
+e	626	655	value
+e	626	659	value
+e	626	672	value
+e	626	702	value
+e	626	703	value
+e	626	706	value
+e	626	813	value
+e	626	948	value
+e	626	998	value
+e	626	1017	value
+e	626	1098	value
+e	626	1107	value
+e	626	1147	value
+e	626	1148	value
+e	627	460	value
+e	627	516	value
+e	627	538	value
+e	627	611	value
+e	627	624	value
+e	627	631	value
+e	627	640	value
+e	627	654	value
+e	627	655	value
+e	627	659	value
+e	627	672	value
+e	627	673	value
+e	627	702	value
+e	627	706	value
+e	627	813	value
+e	627	946	value
+e	627	975	value
+e	627	981	value
+e	627	987	value
+e	627	989	value
+e	627	998	value
+e	627	1017	value
+e	627	1098	value
+e	627	1147	value
+e	627	1148	value
+e	628	514	value
+e	628	516	value
+e	628	594	value
+e	628	607	value
+e	628	611	value
+e	628	616	value
+e	628	631	value
+e	628	636	value
+e	628	647	value
+e	628	651	value
+e	628	658	value
+e	628	661	value
+e	628	664	value
+e	628	670	value
+e	628	675	value
+e	628	679	value
+e	628	696	value
+e	628	706	value
+e	628	710	value
+e	628	712	value
+e	628	945	value
+e	628	947	value
+e	628	950	value
+e	628	975	value
+e	628	1098	value
+e	634	463	value
+e	634	513	value
+e	634	514	value
+e	634	516	value
+e	634	517	value
+e	634	611	value
+e	634	631	value
+e	634	645	value
+e	634	648	value
+e	634	672	value
+e	634	699	value
+e	634	702	value
+e	634	705	value
+e	634	706	value
+e	634	707	value
+e	634	813	value
+e	634	950	value
+e	634	951	value
+e	634	952	value
+e	634	953	value
+e	634	959	value
+e	634	975	value
+e	634	998	value
+e	634	1017	value
+e	634	1098	value
+e	635	463	value
+e	635	514	value
+e	635	516	value
+e	635	595	value
+e	635	596	value
+e	635	611	value
+e	635	631	value
+e	635	634	value
+e	635	648	value
+e	635	669	value
+e	635	677	value
+e	635	699	value
+e	635	702	value
+e	635	706	value
+e	635	813	value
+e	635	949	value
+e	635	950	value
+e	635	951	value
+e	635	952	value
+e	635	959	value
+e	635	976	value
+e	635	989	value
+e	635	998	value
+e	635	1017	value
+e	635	1098	value
+e	636	463	value
+e	636	514	value
+e	636	610	value
+e	636	611	value
+e	636	631	value
+e	636	638	value
+e	636	646	value
+e	636	650	value
+e	636	652	value
+e	636	670	value
+e	636	675	value
+e	636	678	value
+e	636	679	value
+e	636	698	value
+e	636	700	value
+e	636	701	value
+e	636	702	value
+e	636	710	value
+e	636	813	value
+e	636	959	value
+e	636	969	value
+e	636	998	value
+e	636	1017	value
+e	636	1098	value
+e	636	1105	value
+e	639	70	value
+e	639	77	value
+e	639	463	value
+e	639	507	value
+e	639	514	value
+e	639	516	value
+e	639	523	value
+e	639	613	value
+e	639	614	value
+e	639	615	value
+e	639	621	value
+e	639	631	value
+e	639	643	value
+e	639	662	value
+e	639	665	value
+e	639	676	value
+e	639	679	value
+e	639	706	value
+e	639	813	value
+e	639	959	value
+e	639	960	value
+e	639	998	value
+e	639	1017	value
+e	639	1098	value
+e	639	1119	value
+e	640	463	value
+e	640	514	value
+e	640	515	value
+e	640	516	value
+e	640	611	value
+e	640	631	value
+e	640	634	value
+e	640	638	value
+e	640	648	value
+e	640	657	value
+e	640	671	value
+e	640	672	value
+e	640	674	value
+e	640	702	value
+e	640	706	value
+e	640	707	value
+e	640	813	value
+e	640	944	value
+e	640	959	value
+e	640	969	value
+e	640	976	value
+e	640	998	value
+e	640	1017	value
+e	640	1098	value
+e	640	1105	value
+e	642	70	value
+e	642	449	value
+e	642	460	value
+e	642	507	value
+e	642	586	value
+e	642	587	value
+e	642	597	value
+e	642	607	value
+e	642	611	value
+e	642	631	value
+e	642	632	value
+e	642	637	value
+e	642	665	value
+e	642	668	value
+e	642	676	value
+e	642	679	value
+e	642	695	value
+e	642	702	value
+e	642	704	value
+e	642	813	value
+e	642	948	value
+e	642	975	value
+e	642	983	value
+e	642	998	value
+e	642	1017	value
+e	644	463	value
+e	644	514	value
+e	644	538	value
+e	644	631	value
+e	644	638	value
+e	644	640	value
+e	644	653	value
+e	644	654	value
+e	644	655	value
+e	644	659	value
+e	644	702	value
+e	644	706	value
+e	644	707	value
+e	644	813	value
+e	644	959	value
+e	644	969	value
+e	644	998	value
+e	644	1017	value
+e	644	1098	value
+e	644	1105	value
+e	644	1107	value
+e	644	1147	value
+e	644	1148	value
+e	644	1149	value
+e	644	1150	value
+e	682	463	value
+e	682	502	value
+e	682	514	value
+e	682	590	value
+e	682	591	value
+e	682	623	value
+e	682	628	value
+e	682	629	value
+e	682	633	value
+e	682	644	value
+e	682	653	value
+e	682	657	value
+e	682	679	value
+e	682	683	value
+e	682	684	value
+e	682	685	value
+e	682	687	value
+e	682	690	value
+e	682	692	value
+e	682	693	value
+e	682	813	value
+e	682	959	value
+e	682	998	value
+e	682	1017	value
+e	682	1098	value
+e	683	501	value
+e	683	504	value
+e	683	505	value
+e	683	515	value
+e	683	520	value
+e	683	539	value
+e	683	611	value
+e	683	631	value
+e	683	635	value
+e	683	638	value
+e	683	657	value
+e	683	706	value
+e	683	944	value
+e	683	958	value
+e	683	969	value
+e	683	988	value
+e	683	989	value
+e	683	990	value
+e	683	1098	value
+e	685	463	value
+e	685	514	value
+e	685	515	value
+e	685	589	value
+e	685	590	value
+e	685	591	value
+e	685	606	value
+e	685	610	value
+e	685	623	value
+e	685	633	value
+e	685	638	value
+e	685	646	value
+e	685	657	value
+e	685	658	value
+e	685	675	value
+e	685	679	value
+e	685	700	value
+e	685	708	value
+e	685	813	value
+e	685	959	value
+e	685	969	value
+e	685	998	value
+e	685	1017	value
+e	685	1098	value
+e	685	1105	value
+e	686	463	value
+e	686	514	value
+e	686	589	value
+e	686	590	value
+e	686	591	value
+e	686	623	value
+e	686	631	value
+e	686	633	value
+e	686	638	value
+e	686	641	value
+e	686	657	value
+e	686	658	value
+e	686	675	value
+e	686	679	value
+e	686	700	value
+e	686	702	value
+e	686	706	value
+e	686	708	value
+e	686	813	value
+e	686	959	value
+e	686	969	value
+e	686	998	value
+e	686	1017	value
+e	686	1098	value
+e	686	1105	value
+e	688	501	value
+e	688	504	value
+e	688	505	value
+e	688	515	value
+e	688	520	value
+e	688	539	value
+e	688	611	value
+e	688	631	value
+e	688	635	value
+e	688	638	value
+e	688	657	value
+e	688	706	value
+e	688	944	value
+e	688	958	value
+e	688	969	value
+e	688	988	value
+e	688	989	value
+e	688	990	value
+e	688	1098	value
+e	689	70	value
+e	689	463	value
+e	689	501	value
+e	689	506	value
+e	689	514	value
+e	689	515	value
+e	689	516	value
+e	689	537	value
+e	689	631	value
+e	689	640	value
+e	689	671	value
+e	689	702	value
+e	689	706	value
+e	689	809	value
+e	689	813	value
+e	689	958	value
+e	689	959	value
+e	689	965	value
+e	689	966	value
+e	689	969	value
+e	689	991	value
+e	689	998	value
+e	689	1017	value
+e	689	1098	value
+e	689	1105	value
+e	690	501	value
+e	690	504	value
+e	690	505	value
+e	690	515	value
+e	690	537	value
+e	690	611	value
+e	690	631	value
+e	690	634	value
+e	690	638	value
+e	690	648	value
+e	690	671	value
+e	690	702	value
+e	690	706	value
+e	690	944	value
+e	690	958	value
+e	690	969	value
+e	690	976	value
+e	690	988	value
+e	690	990	value
+e	690	1098	value
+e	691	463	value
+e	691	501	value
+e	691	505	value
+e	691	506	value
+e	691	514	value
+e	691	515	value
+e	691	626	value
+e	691	631	value
+e	691	638	value
+e	691	653	value
+e	691	657	value
+e	691	671	value
+e	691	809	value
+e	691	813	value
+e	691	958	value
+e	691	959	value
+e	691	969	value
+e	691	988	value
+e	691	990	value
+e	691	998	value
+e	691	1017	value
+e	691	1098	value
+e	691	1105	value
+e	691	1106	value
+e	691	1147	value
+e	694	501	value
+e	694	504	value
+e	694	612	value
+e	694	638	value
+e	694	657	value
+e	694	988	value
+e	694	1098	value
+e	736	70	value
+e	736	260	value
+e	736	324	value
+e	736	326	value
+e	736	329	value
+e	736	332	value
+e	736	339	value
+e	736	501	value
+e	736	506	value
+e	736	514	value
+e	736	515	value
+e	736	567	value
+e	736	716	value
+e	736	720	value
+e	736	721	value
+e	736	733	value
+e	736	739	value
+e	736	793	value
+e	736	808	value
+e	736	813	value
+e	736	998	value
+e	736	1017	value
+e	736	1098	value
+e	736	1103	value
+e	736	1105	value
+e	739	70	value
+e	739	262	value
+e	739	329	value
+e	739	331	value
+e	739	332	value
+e	739	337	value
+e	739	338	value
+e	739	339	value
+e	739	341	value
+e	739	716	value
+e	739	720	value
+e	739	721	value
+e	739	725	value
+e	739	726	value
+e	739	734	value
+e	739	737	value
+e	739	740	value
+e	739	763	value
+e	739	795	value
+e	739	799	value
+e	739	813	value
+e	739	998	value
+e	739	1017	value
+e	739	1098	value
+e	739	1115	value
+e	741	71	value
+e	741	324	value
+e	741	326	value
+e	741	501	value
+e	741	506	value
+e	741	514	value
+e	741	515	value
+e	741	516	value
+e	741	567	value
+e	741	716	value
+e	741	720	value
+e	741	721	value
+e	741	733	value
+e	741	736	value
+e	741	808	value
+e	741	809	value
+e	741	810	value
+e	741	813	value
+e	741	998	value
+e	741	1017	value
+e	741	1098	value
+e	741	1103	value
+e	741	1105	value
+e	741	1113	value
+e	742	70	value
+e	742	324	value
+e	742	326	value
+e	742	501	value
+e	742	506	value
+e	742	514	value
+e	742	515	value
+e	742	567	value
+e	742	716	value
+e	742	720	value
+e	742	721	value
+e	742	733	value
+e	742	736	value
+e	742	741	value
+e	742	808	value
+e	742	809	value
+e	742	813	value
+e	742	998	value
+e	742	1017	value
+e	742	1098	value
+e	742	1103	value
+e	742	1105	value
+e	742	1114	value
+e	742	1118	value
+e	742	1121	value
+e	745	70	value
+e	745	108	value
+e	745	269	value
+e	745	324	value
+e	745	326	value
+e	745	332	value
+e	745	463	value
+e	745	501	value
+e	745	514	value
+e	745	515	value
+e	745	568	value
+e	745	743	value
+e	745	746	value
+e	745	747	value
+e	745	748	value
+e	745	749	value
+e	745	750	value
+e	745	813	value
+e	745	922	value
+e	745	925	value
+e	745	991	value
+e	745	998	value
+e	745	1017	value
+e	745	1098	value
+e	745	1105	value
+e	750	70	value
+e	750	74	value
+e	750	111	value
+e	750	324	value
+e	750	326	value
+e	750	332	value
+e	750	452	value
+e	750	463	value
+e	750	588	value
+e	750	657	value
+e	750	709	value
+e	750	711	value
+e	750	727	value
+e	750	729	value
+e	750	732	value
+e	750	743	value
+e	750	751	value
+e	750	754	value
+e	750	762	value
+e	750	785	value
+e	750	790	value
+e	750	998	value
+e	750	999	value
+e	750	1017	value
+e	750	1098	value
+e	752	70	value
+e	752	73	value
+e	752	269	value
+e	752	276	value
+e	752	278	value
+e	752	279	value
+e	752	283	value
+e	752	324	value
+e	752	326	value
+e	752	332	value
+e	752	463	value
+e	752	491	value
+e	752	557	value
+e	752	567	value
+e	752	743	value
+e	752	755	value
+e	752	758	value
+e	752	759	value
+e	752	819	value
+e	752	821	value
+e	752	823	value
+e	752	838	value
+e	752	998	value
+e	752	1017	value
+e	752	1105	value
+e	753	70	value
+e	753	134	value
+e	753	144	value
+e	753	196	value
+e	753	269	value
+e	753	324	value
+e	753	326	value
+e	753	332	value
+e	753	463	value
+e	753	514	value
+e	753	569	value
+e	753	729	value
+e	753	732	value
+e	753	743	value
+e	753	745	value
+e	753	762	value
+e	753	771	value
+e	753	773	value
+e	753	813	value
+e	753	922	value
+e	753	925	value
+e	753	998	value
+e	753	1017	value
+e	753	1098	value
+e	753	1105	value
+e	754	70	value
+e	754	332	value
+e	754	452	value
+e	754	463	value
+e	754	514	value
+e	754	567	value
+e	754	729	value
+e	754	731	value
+e	754	743	value
+e	754	762	value
+e	754	763	value
+e	754	778	value
+e	754	780	value
+e	754	785	value
+e	754	788	value
+e	754	791	value
+e	754	794	value
+e	754	806	value
+e	754	808	value
+e	754	813	value
+e	754	998	value
+e	754	1017	value
+e	754	1098	value
+e	754	1114	value
+e	754	1146	value
+e	755	70	value
+e	755	276	value
+e	755	329	value
+e	755	331	value
+e	755	332	value
+e	755	344	value
+e	755	491	value
+e	755	502	value
+e	755	557	value
+e	755	729	value
+e	755	731	value
+e	755	743	value
+e	755	760	value
+e	755	762	value
+e	755	763	value
+e	755	764	value
+e	755	766	value
+e	755	780	value
+e	755	785	value
+e	755	786	value
+e	755	806	value
+e	755	998	value
+e	755	1017	value
+e	755	1098	value
+e	755	1110	value
+e	756	70	value
+e	756	329	value
+e	756	330	value
+e	756	332	value
+e	756	463	value
+e	756	514	value
+e	756	516	value
+e	756	567	value
+e	756	568	value
+e	756	729	value
+e	756	743	value
+e	756	744	value
+e	756	762	value
+e	756	767	value
+e	756	768	value
+e	756	771	value
+e	756	772	value
+e	756	773	value
+e	756	808	value
+e	756	813	value
+e	756	823	value
+e	756	825	value
+e	756	838	value
+e	756	998	value
+e	756	1017	value
+e	757	70	value
+e	757	111	value
+e	757	144	value
+e	757	237	value
+e	757	332	value
+e	757	452	value
+e	757	463	value
+e	757	514	value
+e	757	568	value
+e	757	588	value
+e	757	657	value
+e	757	709	value
+e	757	711	value
+e	757	729	value
+e	757	743	value
+e	757	751	value
+e	757	754	value
+e	757	762	value
+e	757	785	value
+e	757	813	value
+e	757	922	value
+e	757	998	value
+e	757	999	value
+e	757	1017	value
+e	757	1098	value
+e	761	324	value
+e	761	567	value
+e	761	728	value
+e	761	743	value
+e	761	752	value
+e	761	755	value
+e	761	819	value
+e	761	820	value
+e	761	823	value
+e	761	829	value
+e	761	831	value
+e	761	833	value
+e	761	834	value
+e	761	835	value
+e	761	836	value
+e	761	837	value
+e	761	838	value
+e	761	998	value
+e	761	1017	value
+e	761	1103	value
+e	761	1105	value
+e	784	70	value
+e	784	276	value
+e	784	329	value
+e	784	332	value
+e	784	491	value
+e	784	502	value
+e	784	557	value
+e	784	560	value
+e	784	567	value
+e	784	729	value
+e	784	731	value
+e	784	743	value
+e	784	763	value
+e	784	766	value
+e	784	770	value
+e	784	780	value
+e	784	781	value
+e	784	782	value
+e	784	783	value
+e	784	785	value
+e	784	806	value
+e	784	998	value
+e	784	1017	value
+e	784	1098	value
+e	784	1110	value
+e	789	276	value
+e	789	329	value
+e	789	331	value
+e	789	332	value
+e	789	491	value
+e	789	499	value
+e	789	502	value
+e	789	514	value
+e	789	557	value
+e	789	766	value
+e	789	776	value
+e	789	777	value
+e	789	779	value
+e	789	780	value
+e	789	785	value
+e	789	792	value
+e	789	795	value
+e	789	796	value
+e	789	801	value
+e	789	806	value
+e	789	808	value
+e	789	813	value
+e	789	998	value
+e	789	1017	value
+e	789	1098	value
+e	805	263	value
+e	805	276	value
+e	805	491	value
+e	805	493	value
+e	805	494	value
+e	805	498	value
+e	805	499	value
+e	805	500	value
+e	805	501	value
+e	805	502	value
+e	805	506	value
+e	805	514	value
+e	805	515	value
+e	805	557	value
+e	805	795	value
+e	805	797	value
+e	805	798	value
+e	805	800	value
+e	805	808	value
+e	805	813	value
+e	805	998	value
+e	805	1017	value
+e	805	1098	value
+e	805	1105	value
+e	805	1110	value
+e	815	816	value
+e	816	815	value
+e	817	815	value
+e	830	324	value
+e	830	819	value
+e	830	822	value
+e	830	829	value
+e	830	831	value
+e	830	833	value
+e	830	834	value
+e	830	835	value
+e	830	836	value
+e	830	837	value
+e	832	324	value
+e	832	819	value
+e	832	829	value
+e	836	324	value
+e	836	819	value
+e	836	829	value
+e	854	70	value
+e	854	75	value
+e	854	506	value
+e	854	507	value
+e	854	514	value
+e	854	515	value
+e	854	516	value
+e	854	523	value
+e	854	541	value
+e	854	568	value
+e	854	809	value
+e	854	813	value
+e	854	847	value
+e	854	855	value
+e	854	856	value
+e	854	857	value
+e	854	858	value
+e	854	859	value
+e	854	860	value
+e	854	861	value
+e	854	878	value
+e	854	991	value
+e	854	998	value
+e	854	1017	value
+e	854	1105	value
+e	868	70	value
+e	868	266	value
+e	868	278	value
+e	868	283	value
+e	868	329	value
+e	868	332	value
+e	868	338	value
+e	868	491	value
+e	868	493	value
+e	868	514	value
+e	868	559	value
+e	868	567	value
+e	868	808	value
+e	868	813	value
+e	868	824	value
+e	868	848	value
+e	868	853	value
+e	868	854	value
+e	868	865	value
+e	868	866	value
+e	868	878	value
+e	868	912	value
+e	868	921	value
+e	868	998	value
+e	868	1017	value
+e	871	70	value
+e	871	460	value
+e	871	463	value
+e	871	507	value
+e	871	514	value
+e	871	516	value
+e	871	519	value
+e	871	523	value
+e	871	552	value
+e	871	568	value
+e	871	813	value
+e	871	854	value
+e	871	862	value
+e	871	863	value
+e	871	867	value
+e	871	878	value
+e	871	894	value
+e	871	898	value
+e	871	957	value
+e	871	959	value
+e	871	964	value
+e	871	973	value
+e	871	998	value
+e	871	1017	value
+e	871	1145	value
+e	872	70	value
+e	872	506	value
+e	872	514	value
+e	872	515	value
+e	872	568	value
+e	872	808	value
+e	872	813	value
+e	872	847	value
+e	872	854	value
+e	872	861	value
+e	872	870	value
+e	872	878	value
+e	872	884	value
+e	872	907	value
+e	872	991	value
+e	872	998	value
+e	872	1017	value
+e	872	1102	value
+e	872	1104	value
+e	872	1105	value
+e	872	1129	value
+e	872	1130	value
+e	872	1142	value
+e	872	1151	value
+e	872	1153	value
+e	873	70	value
+e	873	72	value
+e	873	507	value
+e	873	508	value
+e	873	517	value
+e	873	519	value
+e	873	544	value
+e	873	553	value
+e	873	813	value
+e	873	848	value
+e	873	850	value
+e	873	865	value
+e	873	874	value
+e	873	875	value
+e	873	878	value
+e	873	883	value
+e	873	893	value
+e	873	894	value
+e	873	914	value
+e	873	983	value
+e	873	984	value
+e	873	985	value
+e	873	998	value
+e	873	1017	value
+e	873	1137	value
+e	876	70	value
+e	876	260	value
+e	876	271	value
+e	876	506	value
+e	876	516	value
+e	876	523	value
+e	876	541	value
+e	876	839	value
+e	876	847	value
+e	876	848	value
+e	876	850	value
+e	876	851	value
+e	876	854	value
+e	876	865	value
+e	876	878	value
+e	876	883	value
+e	876	888	value
+e	876	912	value
+e	876	917	value
+e	876	958	value
+e	876	960	value
+e	876	969	value
+e	876	998	value
+e	876	1017	value
+e	876	1105	value
+e	879	70	value
+e	879	260	value
+e	879	271	value
+e	879	507	value
+e	879	516	value
+e	879	523	value
+e	879	543	value
+e	879	548	value
+e	879	552	value
+e	879	554	value
+e	879	840	value
+e	879	848	value
+e	879	850	value
+e	879	854	value
+e	879	865	value
+e	879	876	value
+e	879	878	value
+e	879	883	value
+e	879	888	value
+e	879	894	value
+e	879	912	value
+e	879	960	value
+e	879	969	value
+e	879	998	value
+e	879	1017	value
+e	882	70	value
+e	882	275	value
+e	882	462	value
+e	882	514	value
+e	882	516	value
+e	882	524	value
+e	882	552	value
+e	882	808	value
+e	882	813	value
+e	882	848	value
+e	882	850	value
+e	882	854	value
+e	882	865	value
+e	882	878	value
+e	882	881	value
+e	882	883	value
+e	882	885	value
+e	882	893	value
+e	882	894	value
+e	882	912	value
+e	882	914	value
+e	882	968	value
+e	882	998	value
+e	882	1017	value
+e	882	1152	value
+e	888	70	value
+e	888	72	value
+e	888	77	value
+e	888	524	value
+e	888	525	value
+e	888	526	value
+e	888	527	value
+e	888	544	value
+e	888	545	value
+e	888	549	value
+e	888	550	value
+e	888	551	value
+e	888	556	value
+e	888	813	value
+e	888	848	value
+e	888	850	value
+e	888	852	value
+e	888	854	value
+e	888	865	value
+e	888	878	value
+e	888	883	value
+e	888	982	value
+e	888	985	value
+e	888	998	value
+e	888	1017	value
+e	892	70	value
+e	892	385	value
+e	892	507	value
+e	892	519	value
+e	892	552	value
+e	892	813	value
+e	892	848	value
+e	892	850	value
+e	892	854	value
+e	892	862	value
+e	892	865	value
+e	892	869	value
+e	892	877	value
+e	892	878	value
+e	892	883	value
+e	892	890	value
+e	892	891	value
+e	892	894	value
+e	892	907	value
+e	892	962	value
+e	892	963	value
+e	892	998	value
+e	892	1017	value
+e	892	1109	value
+e	892	1137	value
+e	896	505	value
+e	896	506	value
+e	896	507	value
+e	896	514	value
+e	896	515	value
+e	896	516	value
+e	896	523	value
+e	896	528	value
+e	896	541	value
+e	896	552	value
+e	896	847	value
+e	896	849	value
+e	896	873	value
+e	896	878	value
+e	896	879	value
+e	896	894	value
+e	896	895	value
+e	896	903	value
+e	896	958	value
+e	896	969	value
+e	896	988	value
+e	896	990	value
+e	897	503	value
+e	897	505	value
+e	897	506	value
+e	897	507	value
+e	897	510	value
+e	897	515	value
+e	897	516	value
+e	897	517	value
+e	897	530	value
+e	897	531	value
+e	897	541	value
+e	897	542	value
+e	897	547	value
+e	897	549	value
+e	897	552	value
+e	897	847	value
+e	897	849	value
+e	897	873	value
+e	897	878	value
+e	897	894	value
+e	897	895	value
+e	897	899	value
+e	897	958	value
+e	897	969	value
+e	897	990	value
+e	899	70	value
+e	899	260	value
+e	899	271	value
+e	899	516	value
+e	899	523	value
+e	899	840	value
+e	899	847	value
+e	899	848	value
+e	899	850	value
+e	899	851	value
+e	899	854	value
+e	899	865	value
+e	899	876	value
+e	899	878	value
+e	899	883	value
+e	899	888	value
+e	899	894	value
+e	899	900	value
+e	899	912	value
+e	899	917	value
+e	899	960	value
+e	899	969	value
+e	899	998	value
+e	899	1017	value
+e	899	1105	value
+e	901	267	value
+e	901	269	value
+e	901	463	value
+e	901	505	value
+e	901	506	value
+e	901	516	value
+e	901	847	value
+e	901	849	value
+e	901	861	value
+e	901	878	value
+e	901	882	value
+e	901	894	value
+e	901	895	value
+e	901	958	value
+e	901	968	value
+e	901	969	value
+e	901	980	value
+e	901	988	value
+e	901	990	value
+e	901	991	value
+e	901	996	value
+e	901	998	value
+e	901	1017	value
+e	901	1105	value
+e	901	1143	value
+e	902	70	value
+e	902	514	value
+e	902	516	value
+e	902	521	value
+e	902	522	value
+e	902	567	value
+e	902	568	value
+e	902	813	value
+e	902	848	value
+e	902	854	value
+e	902	862	value
+e	902	864	value
+e	902	865	value
+e	902	878	value
+e	902	886	value
+e	902	887	value
+e	902	894	value
+e	902	912	value
+e	902	915	value
+e	902	960	value
+e	902	961	value
+e	902	998	value
+e	902	1017	value
+e	902	1116	value
+e	902	1129	value
+e	903	68	value
+e	903	78	value
+e	903	260	value
+e	903	506	value
+e	903	514	value
+e	903	516	value
+e	903	847	value
+e	903	849	value
+e	903	854	value
+e	903	878	value
+e	903	894	value
+e	903	895	value
+e	903	913	value
+e	903	915	value
+e	903	916	value
+e	903	958	value
+e	903	960	value
+e	903	969	value
+e	903	986	value
+e	903	988	value
+e	903	990	value
+e	903	998	value
+e	903	1017	value
+e	903	1103	value
+e	903	1105	value
+e	904	70	value
+e	904	507	value
+e	904	511	value
+e	904	514	value
+e	904	516	value
+e	904	523	value
+e	904	552	value
+e	904	554	value
+e	904	808	value
+e	904	813	value
+e	904	840	value
+e	904	848	value
+e	904	850	value
+e	904	854	value
+e	904	865	value
+e	904	876	value
+e	904	878	value
+e	904	880	value
+e	904	883	value
+e	904	888	value
+e	904	894	value
+e	904	912	value
+e	904	960	value
+e	904	998	value
+e	904	1017	value
+e	906	70	value
+e	906	260	value
+e	906	271	value
+e	906	276	value
+e	906	497	value
+e	906	506	value
+e	906	516	value
+e	906	523	value
+e	906	847	value
+e	906	848	value
+e	906	850	value
+e	906	851	value
+e	906	854	value
+e	906	865	value
+e	906	878	value
+e	906	883	value
+e	906	888	value
+e	906	912	value
+e	906	917	value
+e	906	958	value
+e	906	960	value
+e	906	969	value
+e	906	998	value
+e	906	1017	value
+e	906	1105	value
+e	908	70	value
+e	908	114	value
+e	908	269	value
+e	908	463	value
+e	908	558	value
+e	908	848	value
+e	908	854	value
+e	908	862	value
+e	908	863	value
+e	908	865	value
+e	908	878	value
+e	908	889	value
+e	908	894	value
+e	908	896	value
+e	908	901	value
+e	908	904	value
+e	908	905	value
+e	908	906	value
+e	908	909	value
+e	908	910	value
+e	908	912	value
+e	908	969	value
+e	908	973	value
+e	908	998	value
+e	908	1017	value
+e	909	70	value
+e	909	73	value
+e	909	74	value
+e	909	112	value
+e	909	114	value
+e	909	115	value
+e	909	269	value
+e	909	463	value
+e	909	514	value
+e	909	558	value
+e	909	568	value
+e	909	813	value
+e	909	848	value
+e	909	854	value
+e	909	865	value
+e	909	866	value
+e	909	878	value
+e	909	885	value
+e	909	886	value
+e	909	912	value
+e	909	969	value
+e	909	973	value
+e	909	974	value
+e	909	998	value
+e	909	1017	value
+e	910	68	value
+e	910	70	value
+e	910	74	value
+e	910	114	value
+e	910	505	value
+e	910	506	value
+e	910	558	value
+e	910	847	value
+e	910	848	value
+e	910	849	value
+e	910	854	value
+e	910	861	value
+e	910	865	value
+e	910	878	value
+e	910	892	value
+e	910	912	value
+e	910	917	value
+e	910	958	value
+e	910	969	value
+e	910	973	value
+e	910	988	value
+e	910	990	value
+e	911	68	value
+e	911	70	value
+e	911	74	value
+e	911	114	value
+e	911	505	value
+e	911	506	value
+e	911	541	value
+e	911	558	value
+e	911	847	value
+e	911	848	value
+e	911	849	value
+e	911	854	value
+e	911	861	value
+e	911	865	value
+e	911	871	value
+e	911	878	value
+e	911	912	value
+e	911	917	value
+e	911	958	value
+e	911	969	value
+e	911	973	value
+e	911	988	value
+e	911	990	value
+e	915	70	value
+e	915	260	value
+e	915	514	value
+e	915	516	value
+e	915	523	value
+e	915	529	value
+e	915	547	value
+e	915	548	value
+e	915	549	value
+e	915	552	value
+e	915	554	value
+e	915	555	value
+e	915	568	value
+e	915	813	value
+e	915	854	value
+e	915	861	value
+e	915	876	value
+e	915	877	value
+e	915	878	value
+e	915	960	value
+e	915	969	value
+e	915	991	value
+e	915	998	value
+e	915	1017	value
+e	915	1105	value
+e	920	69	value
+e	920	324	value
+e	920	326	value
+e	920	332	value
+e	920	343	value
+e	920	386	value
+e	920	567	value
+e	920	818	value
+e	920	819	value
+e	920	820	value
+e	920	821	value
+e	920	823	value
+e	920	824	value
+e	920	826	value
+e	920	827	value
+e	920	828	value
+e	920	838	value
+e	920	841	value
+e	920	844	value
+e	920	918	value
+e	920	919	value
+e	920	998	value
+e	920	1017	value
+e	920	1103	value
+e	920	1105	value
+e	1000	1009	value
+e	1007	1000	value
+e	1007	1008	value
+e	1007	1010	value
+e	1018	70	value
+e	1018	321	value
+e	1018	323	value
+e	1018	451	value
+e	1018	998	value
+e	1018	1017	value
+e	1018	1019	value
+e	1018	1021	value
+e	1018	1022	value
+e	1018	1024	value
+e	1018	1025	value
+e	1018	1031	value
+e	1018	1032	value
+e	1018	1033	value
+e	1018	1034	value
+e	1018	1039	value
+e	1018	1047	value
+e	1018	1049	value
+e	1018	1052	value
+e	1018	1053	value
+e	1018	1054	value
+e	1018	1055	value
+e	1018	1056	value
+e	1018	1057	value
+e	1018	1060	value
+e	1058	70	value
+e	1058	313	value
+e	1058	314	value
+e	1058	315	value
+e	1058	316	value
+e	1058	317	value
+e	1058	318	value
+e	1058	319	value
+e	1058	320	value
+e	1058	322	value
+e	1058	451	value
+e	1058	507	value
+e	1058	512	value
+e	1058	998	value
+e	1058	1026	value
+e	1058	1027	value
+e	1058	1035	value
+e	1058	1037	value
+e	1058	1038	value
+e	1058	1039	value
+e	1058	1049	value
+e	1058	1051	value
+e	1058	1052	value
+e	1058	1057	value
+e	1058	1062	value
+e	1059	507	value
+e	1059	514	value
+e	1059	545	value
+e	1059	813	value
+e	1059	998	value
+e	1059	1017	value
+e	1059	1022	value
+e	1059	1026	value
+e	1059	1028	value
+e	1059	1029	value
+e	1059	1030	value
+e	1059	1035	value
+e	1059	1036	value
+e	1059	1040	value
+e	1059	1041	value
+e	1059	1042	value
+e	1059	1043	value
+e	1059	1044	value
+e	1059	1045	value
+e	1059	1046	value
+e	1059	1048	value
+e	1059	1050	value
+e	1059	1051	value
+e	1059	1052	value
+e	1059	1098	value
+e	1072	70	value
+e	1072	432	value
+e	1072	433	value
+e	1072	441	value
+e	1072	446	value
+e	1072	447	value
+e	1072	458	value
+e	1072	516	value
+e	1072	718	value
+e	1072	813	value
+e	1072	998	value
+e	1072	1017	value
+e	1072	1067	value
+e	1072	1068	value
+e	1072	1069	value
+e	1072	1070	value
+e	1072	1071	value
+e	1072	1073	value
+e	1072	1074	value
+e	1072	1075	value
+e	1072	1076	value
+e	1072	1077	value
+e	1072	1078	value
+e	1072	1079	value
+e	1072	1098	value
+e	1095	407	value
+e	1095	423	value
+e	1095	424	value
+e	1095	429	value
+e	1095	435	value
+e	1095	438	value
+e	1095	442	value
+e	1095	443	value
+e	1095	445	value
+e	1095	1096	value
+e	1100	501	value
+e	1100	954	value
+e	1100	955	value
+e	1100	956	value
+e	1100	967	value
+e	1100	988	value
+e	1100	1098	value
+e	1100	1101	value
+e	1125	69	value
+e	1125	70	value
+e	1125	269	value
+e	1125	278	value
+e	1125	279	value
+e	1125	282	value
+e	1125	283	value
+e	1125	284	value
+e	1125	463	value
+e	1125	495	value
+e	1125	501	value
+e	1125	506	value
+e	1125	516	value
+e	1125	567	value
+e	1125	568	value
+e	1125	991	value
+e	1125	992	value
+e	1125	993	value
+e	1125	994	value
+e	1125	998	value
+e	1125	1017	value
+e	1125	1098	value
+e	1125	1105	value
+e	1125	1117	value
+e	1125	1126	value
+e	1126	70	value
+e	1126	268	value
+e	1126	272	value
+e	1126	278	value
+e	1126	279	value
+e	1126	280	value
+e	1126	281	value
+e	1126	283	value
+e	1126	470	value
+e	1126	471	value
+e	1126	472	value
+e	1126	475	value
+e	1126	476	value
+e	1126	477	value
+e	1126	485	value
+e	1126	488	value
+e	1126	489	value
+e	1126	490	value
+e	1126	516	value
+e	1126	998	value
+e	1126	1014	value
+e	1126	1015	value
+e	1126	1017	value
+e	1126	1098	value
+e	1126	1102	value
+e	1133	134	value
+e	1133	287	value
+e	1133	324	value
+e	1133	352	value
+e	1133	382	value
+e	1133	501	value
+e	1133	562	value
+e	1133	584	value
+e	1133	807	value
+e	1133	814	value
+e	1133	988	value
+e	1133	1098	value
+e	1136	70	value
+e	1136	463	value
+e	1136	514	value
+e	1136	516	value
+e	1136	653	value
+e	1136	657	value
+e	1136	702	value
+e	1136	709	value
+e	1136	813	value
+e	1136	922	value
+e	1136	923	value
+e	1136	968	value
+e	1136	998	value
+e	1136	1017	value
+e	1136	1086	value
+e	1136	1087	value
+e	1136	1088	value
+e	1136	1089	value
+e	1136	1090	value
+e	1136	1091	value
+e	1136	1092	value
+e	1136	1093	value
+e	1136	1094	value
+e	1136	1098	value
+e	1136	1147	value

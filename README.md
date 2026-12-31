@@ -1,12 +1,14 @@
 # Lean 4.36.0 proofs with empty axiom ledgers and exact C99 certificates
 
-**Version 0.38 · 2026-12-31** · [Catalogue](CATALOGUE_MANIFEST.json) · [Contributions](CONTRIBUTIONS.json) · [Verification workflow](.github/workflows/verify-zero-axiom.yml) · [Licenses](LICENSE)
+**Version 0.39 · 2026-12-31** · [Catalogue](CATALOGUE_MANIFEST.json) · [Contributions](CONTRIBUTIONS.json) · [Verification workflow](.github/workflows/verify-zero-axiom.yml) · [Licenses](LICENSE)
 
-This release adds [five certificates](#new-in-038), including a
-[reader for a 99.74 GB proof export](#slicing-a-proof-export) and two
-[quantum resource calculations](#quantum-circuits-and-resource-bounds).
+This release adds [seven certificates](#new-in-039) (ten zero-axiom Lean 4.36.0
+files and matching ISO C99 checkers) covering quantum LDPC tradeoffs,
+single-layer weight-four non-CSS codes, two-layer planar stabilizer codes,
+cyclic weight-eight CSS codes, fault-tolerant syndrome schedules,
+heighted place-mark thresholds and a thirty-theorem proof-spine extractor.
 The [external contributions](#merged-external-contributions) include
-four bounds and 33 circuit entries at the linked revisions.
+four bounds and 36 merged circuit entries across 19 tasks.
 
 Every Lean file states its own definitions and assumptions. The proofs
 use Lean's implicit `Init` prelude with no explicit imports. The module
@@ -29,7 +31,38 @@ a width limit of 20,000. The [Lean proof](certificates/heavyweight-quantum/proof
 bounds every allowed layout. The [C99 replay](certificates/heavyweight-quantum/)
 enumerates all 45,912 layouts and checks the running minimum after each offer.
 
-## New in 0.38
+## New in 0.39
+
+* [Stabilizer tradeoff and planar bounds](certificates/qldpc-bounds/)
+  proves planar spatial tradeoffs, weight-four structural bounds and
+  quaternary dual identities, paired with `qldpc_bounds_cert.c`.
+* [Single-layer weight-four square-cover codes](certificates/qldpc-square-cover/)
+  certifies sixteen connected non-CSS weight-four codes (`38-2-7` through
+  `384-6-13`, including `170-2-15` and `368-8-11`) with local three-axis
+  CSS obstructions.
+* [Two-layer folded planar stabilizer codes](certificates/qldpc-bilayer/)
+  certifies sixteen weight-six and weight-eight bilayer codes (`200-25-11`
+  through `802-80-16`) with pure C99 orbit expansion and quaternary dual checks.
+* [Unrestricted cyclic weight-eight CSS codes](certificates/qldpc-unrestricted/)
+  certifies cyclic seed tables, orthogonality and distance bounds at lengths
+  300, 324, 520 and 576 (`Code300.lean`, `Code324.lean`, `Code520.lean`,
+  `Code576.lean` and `css_cert.c`).
+* [Fault-tolerant syndrome schedules and worksheets](certificates/ftqc-fullstack-system/)
+  proves conflict-free parallel gate scheduling, flag-hook bounds and
+  exact rational resource accounting (`ftqc_fullstack_cert.c`).
+* [Heighted place-mark thresholds](certificates/heighted-place-marks/)
+  proves exclusion for one or two neutral marks and reduces three pairwise
+  complementary half-rank marks to the single breakpoint $u_* = 3d/2$
+  (`2H < 3dR`), with an exhaustive C99 finite-section checker.
+* [Thirty-theorem RH dependency spine and Mellin residue clearance](certificates/gln-rh-spine/)
+  pairs an MIT-licensed ISO C99 Steiner-arborescence extractor and 8-query
+  root-separation verifier (`ndjson_spine_extractor.c`, [`RH30.md`](certificates/gln-rh-spine/RH30.md))
+  with a conditional zero-axiom Mellin residue clearance core (`MellinResidueClearanceCore.lean`).
+
+Run `./scripts/test_v039_certificates.sh` to execute all seven C99 checkers
+and companion tests under standard and UndefinedBehaviorSanitizer builds.
+
+## Earlier in 0.38
 
 ### Quantum circuits and resource bounds
 
@@ -684,8 +717,8 @@ Both endpoints are included. Run `./scripts/test_acorr.sh` to check all 71 Berns
 
 ## Pure Mathematics, Physics, and Reference Editions
 
-The 132 Lean files have 130 distinct file digests. The 63 active files include
-34 in `certificates/` and 29 in `pure-math/`. The 63 archived editions contain
+The 142 Lean files have 140 distinct file digests. The 73 active files include
+44 in `certificates/` and 29 in `pure-math/`. The 63 archived editions contain
 69 Lean files across `selected/` (36), `physics/` (30) and `industrial-classic/` (3).
 See the [edition guide](docs/editions.md) for a description of the examples,
 their tests and their limits.
@@ -730,7 +763,8 @@ opens the current copy of a file first added in that release.
 
 | Version | Date (UTC) | Results | Selected Lean sources and C99 programs |
 | --- | --- | --- | --- |
-| v0.38 | 2026-12-31 | Proof export slices, square-level characters, Gaussian positivity, spectrum and lookup bounds, and two spin networks. | [ExportConeSlicerCore.lean](certificates/ndjson-slicer/proof/ExportConeSlicerCore.lean) · [export_cone_slicer_cert.c](certificates/ndjson-slicer/c99/export_cone_slicer_cert.c)<br>[LanglandsRamanujanShtukaBridge.lean](certificates/langlands-ramanujan/proof/LanglandsRamanujanShtukaBridge.lean) · [langlands_bridge_cert.c](certificates/langlands-ramanujan/c99/langlands_bridge_cert.c)<br>[GaussianKernelPositivityCore.lean](certificates/gaussian-positivity/proof/GaussianKernelPositivityCore.lean) · [gaussian_kernel_cert.c](certificates/gaussian-positivity/c99/gaussian_kernel_cert.c)<br>[HeavyweightQuantumBounds.lean](certificates/heavyweight-quantum/proof/HeavyweightQuantumBounds.lean) · [heavyweight_quantum_cert.c](certificates/heavyweight-quantum/c99/heavyweight_quantum_cert.c)<br>[KagomeNmrBounds.lean](certificates/kagome-nmr/proof/KagomeNmrBounds.lean) · [kagome_nmr_cert.c](certificates/kagome-nmr/c99/kagome_nmr_cert.c) |
+| v0.39 | 2026-12-31 | Quantum LDPC bounds, single-layer weight-four non-CSS codes, folded bilayer codes, cyclic weight-eight CSS codes, fault-tolerant schedules, heighted place-mark thresholds and a thirty-theorem proof-spine extractor. | [QldpcWeightFourAndBptBounds.lean](certificates/qldpc-bounds/proof/QldpcWeightFourAndBptBounds.lean) · [qldpc_bounds_cert.c](certificates/qldpc-bounds/c99/qldpc_bounds_cert.c)<br>[SquareCover.lean](certificates/qldpc-square-cover/proof/SquareCover.lean) · [square_cover_cert.c](certificates/qldpc-square-cover/c99/square_cover_cert.c)<br>[BilayerCodeBounds.lean](certificates/qldpc-bilayer/proof/BilayerCodeBounds.lean) · [bilayer_cert.c](certificates/qldpc-bilayer/c99/bilayer_cert.c)<br>[Code300.lean](certificates/qldpc-unrestricted/proof/Code300.lean) · [Code324.lean](certificates/qldpc-unrestricted/proof/Code324.lean) · [Code520.lean](certificates/qldpc-unrestricted/proof/Code520.lean) · [Code576.lean](certificates/qldpc-unrestricted/proof/Code576.lean) · [css_cert.c](certificates/qldpc-unrestricted/c99/css_cert.c)<br>[FtqcFullstackSystemCore.lean](certificates/ftqc-fullstack-system/proof/FtqcFullstackSystemCore.lean) · [ftqc_fullstack_cert.c](certificates/ftqc-fullstack-system/c99/ftqc_fullstack_cert.c)<br>[HeightedPlaceMarkThresholdCore.lean](certificates/heighted-place-marks/proof/HeightedPlaceMarkThresholdCore.lean) · [heighted_place_mark_cert.c](certificates/heighted-place-marks/c99/heighted_place_mark_cert.c)<br>[MellinResidueClearanceCore.lean](certificates/gln-rh-spine/proof/MellinResidueClearanceCore.lean) · [mellin_residue_cert.c](certificates/gln-rh-spine/c99/mellin_residue_cert.c) · [ndjson_spine_extractor.c](certificates/gln-rh-spine/c99/ndjson_spine_extractor.c) |
+| v0.38 | [2026-12-31](https://github.com/copull-ai/proofs/commit/3794c58b929210669f9facacd3867e7830288494) | Proof export slices, square-level characters, Gaussian positivity, spectrum and lookup bounds, and two spin networks. | [ExportConeSlicerCore.lean](certificates/ndjson-slicer/proof/ExportConeSlicerCore.lean) · [export_cone_slicer_cert.c](certificates/ndjson-slicer/c99/export_cone_slicer_cert.c)<br>[LanglandsRamanujanShtukaBridge.lean](certificates/langlands-ramanujan/proof/LanglandsRamanujanShtukaBridge.lean) · [langlands_bridge_cert.c](certificates/langlands-ramanujan/c99/langlands_bridge_cert.c)<br>[GaussianKernelPositivityCore.lean](certificates/gaussian-positivity/proof/GaussianKernelPositivityCore.lean) · [gaussian_kernel_cert.c](certificates/gaussian-positivity/c99/gaussian_kernel_cert.c)<br>[HeavyweightQuantumBounds.lean](certificates/heavyweight-quantum/proof/HeavyweightQuantumBounds.lean) · [heavyweight_quantum_cert.c](certificates/heavyweight-quantum/c99/heavyweight_quantum_cert.c)<br>[KagomeNmrBounds.lean](certificates/kagome-nmr/proof/KagomeNmrBounds.lean) · [kagome_nmr_cert.c](certificates/kagome-nmr/c99/kagome_nmr_cert.c) |
 | v0.37 | [2026-12-29](https://github.com/copull-ai/proofs/commit/630c1c4320202f2bc55de98368ee5420284cdb68) | SelectSwap lookup with measurement feedback and block encoding of a two-electron molecular Hamiltonian. | [MolecularBlockEncoding.lean](certificates/molecular-block-encoding/proof/MolecularBlockEncoding.lean) · [molecular_block_cert.c](certificates/molecular-block-encoding/c99/molecular_block_cert.c) |
 | v0.36 | [2026-12-29](https://github.com/copull-ai/proofs/commit/d259f5f6559ee3c3d094f243cd442639eeca72f8) | Exact quantum kernels, compensated rounding of reflected factors and a lower bound of $1.5861010844$ for three-sunflower-free capacity. | [QuantumKernels.lean](certificates/quantum-kernels/proof/QuantumKernels.lean) · [quantum_kernels_cert.c](certificates/quantum-kernels/c99/quantum_kernels_cert.c)<br>[ReflectedFactorBounds.lean](certificates/reflected-factors/proof/ReflectedFactorBounds.lean) · [reflected_factors_cert.c](certificates/reflected-factors/c99/reflected_factors_cert.c) |
 | v0.35 | [2026-12-29](https://github.com/copull-ai/proofs/commit/9a291e56413eb563bf17cc64ad5cde314a2d8ee5) | Number-sector shifts, lattice phases and two-site hopping. | [BlockEncodingShift.lean](certificates/block-encoding/proof/BlockEncodingShift.lean) · [block_shift_cert.c](certificates/block-encoding/c99/block_shift_cert.c)<br>[LatticeCohomology.lean](certificates/lattice-cohomology/proof/LatticeCohomology.lean) · [lattice_cohomology_cert.c](certificates/lattice-cohomology/c99/lattice_cohomology_cert.c)<br>[FermionHopping.lean](certificates/fermion-hopping/proof/FermionHopping.lean) · [fermion_hopping_cert.c](certificates/fermion-hopping/c99/fermion_hopping_cert.c) |
@@ -780,7 +814,7 @@ For larger runs, choose the relevant collection.
 
 | Selection | Command |
 | --- | --- |
-| All 34 files in `certificates/` | `./scripts/recheck.sh` |
+| All 44 files in `certificates/` | `./scripts/recheck.sh` |
 | All 29 files in `pure-math/` | `./scripts/recheck.sh --strict-lexical --elegance pure-math` |
 | Both collections and the 63 archived editions | `./scripts/recheck.sh --all` |
 
@@ -795,7 +829,7 @@ The [driver](scripts/verify_zero_axiom.c) runs `leanchecker` before exporting
 the transitive closure of the public theorems. The
 [export script](scripts/check_export.sh) checks tool versions and the axiom
 policy. The [full CI run](.github/workflows/verify-zero-axiom.yml) applies
-these checks to all 63 active files. For the archived editions it runs
+these checks to all 73 active files. For the archived editions it runs
 the module audit and `leanchecker`. The optional `--all` command extends
 external replay to the archive.
 
@@ -816,6 +850,7 @@ bash certificates/autocorrelation/test_complete.sh
 ./scripts/test_bounds.sh
 ./scripts/test_quantum.sh
 ./scripts/test_gaussian.sh
+./scripts/test_v039_certificates.sh
 ./scripts/test_bridge.sh
 SANITIZE=1 ./scripts/test_bridge.sh --quick
 ./scripts/test_cone.sh
@@ -831,8 +866,8 @@ The two cross-language checks require `rustc` and GNU binutils for
 object inspection. Use `./scripts/test_cone.sh --zstd` with the Zstandard
 headers, library and command-line tool to cover compressed input.
 With the Lean toolchain installed, `./scripts/check_quantum_slices.sh`
-and `./scripts/check_companion_slices.sh` compare all 15 designated
-definitions from the [twelve entries](CONTRIBUTIONS.json) with fresh C
+and `./scripts/check_companion_slices.sh` compare all 32 designated
+definitions from the [nineteen entries](CONTRIBUTIONS.json) with fresh C
 output. The [edition verifier](scripts/verify_edition.c) checks metadata
 and file digests. Authenticate the root manifest independently before
 relying on a digest comparison.
@@ -888,7 +923,7 @@ Six quantum proofs from versions 0.35 through 0.37 carry the
 [academic and evaluation terms](LICENSES/LicenseRef-NatsukiYamaguchi-Academic-NC-1.0.txt).
 Their C99 programs use MIT. The same academic terms cover ten source files
 introduced in 0.38, including the four new mathematical certificates
-outside the [MIT-licensed export slicer](certificates/ndjson-slicer/).
+outside the [MIT-licensed export slicer](certificates/ndjson-slicer/), and eighteen source files introduced in 0.39 outside the [MIT-licensed proof-spine extractor](certificates/gln-rh-spine/).
 Consult [the per-file notices](REUSE.toml) and the [contribution ledger](CONTRIBUTIONS.json).
 The EPFL references retain the [upstream MIT notice](certificates/epfl/LICENSE.epfl)
 and [source credits](certificates/epfl/#license-and-credits).

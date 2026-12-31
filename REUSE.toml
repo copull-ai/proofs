@@ -221,3 +221,84 @@ path = [
 precedence = "override"
 SPDX-FileCopyrightText = "2026 Natsuki Yamaguchi <https://copull.ai>"
 SPDX-License-Identifier = "LicenseRef-NatsukiYamaguchi-Academic-NC-1.0"
+
+# Version 0.39 documentation, scalar slices, fixtures and MIT spine extractor.
+[[annotations]]
+path = [
+  "certificates/qldpc-bounds/README.md",
+  "certificates/qldpc-bounds/SHA256SUMS",
+  "certificates/qldpc-bounds/proof/scope.json",
+  "certificates/qldpc-bounds/receipts/**",
+  "certificates/qldpc-bounds/c99/qldpc_bounds_scalar.c",
+  "certificates/qldpc-square-cover/README.md",
+  "certificates/qldpc-square-cover/SHA256SUMS",
+  "certificates/qldpc-square-cover/proof/scope.json",
+  "certificates/qldpc-square-cover/receipts/**",
+  "certificates/qldpc-square-cover/c99/**",
+  "certificates/qldpc-square-cover/examples/**",
+  "certificates/qldpc-bilayer/README.md",
+  "certificates/qldpc-bilayer/SHA256SUMS",
+  "certificates/qldpc-bilayer/proof/scope.json",
+  "certificates/qldpc-bilayer/receipts/**",
+  "certificates/qldpc-bilayer/c99/bilayer_scalar.c",
+  "certificates/qldpc-bilayer/examples/**",
+  "certificates/qldpc-unrestricted/README.md",
+  "certificates/qldpc-unrestricted/SHA256SUMS",
+  "certificates/qldpc-unrestricted/proof/scope.json",
+  "certificates/qldpc-unrestricted/receipts/**",
+  "certificates/qldpc-unrestricted/c99/unrestricted_parity_scalar.c",
+  "certificates/qldpc-unrestricted/examples/**",
+  "certificates/ftqc-fullstack-system/README.md",
+  "certificates/ftqc-fullstack-system/SHA256SUMS",
+  "certificates/ftqc-fullstack-system/proof/scope.json",
+  "certificates/ftqc-fullstack-system/receipts/**",
+  "certificates/ftqc-fullstack-system/c99/ftqc_fullstack_scalar.c",
+  "certificates/ftqc-fullstack-system/examples/**",
+  "certificates/heighted-place-marks/README.md",
+  "certificates/heighted-place-marks/FINITE_MODEL.md",
+  "certificates/heighted-place-marks/PROOF_GUIDE.md",
+  "certificates/heighted-place-marks/SHA256SUMS",
+  "certificates/heighted-place-marks/proof/scope.json",
+  "certificates/heighted-place-marks/receipts/**",
+  "certificates/heighted-place-marks/c99/heighted_place_mark_scalar.c",
+  "certificates/gln-rh-spine/README.md",
+  "certificates/gln-rh-spine/RH30.md",
+  "certificates/gln-rh-spine/FORMAT.md",
+  "certificates/gln-rh-spine/SHA256SUMS",
+  "certificates/gln-rh-spine/proof/scope.json",
+  "certificates/gln-rh-spine/receipts/**",
+  "certificates/gln-rh-spine/c99/mellin_residue_scalar.c",
+  "certificates/gln-rh-spine/c99/ndjson_spine_extractor.c",
+  "certificates/gln-rh-spine/c99/tests/test_spine.c",
+  "certificates/gln-rh-spine/examples/**",
+  "certificates/gln-rh-spine/data/**",
+  "certificates/gln-rh-spine/tests/**"
+]
+precedence = "closest"
+SPDX-FileCopyrightText = "2026 Natsuki Yamaguchi <https://copull.ai>"
+SPDX-License-Identifier = "MIT"
+
+[[annotations]]
+path = [
+  "certificates/qldpc-bounds/c99/qldpc_bounds_cert.c",
+  "certificates/qldpc-bounds/proof/QldpcWeightFourAndBptBounds.lean",
+  "certificates/qldpc-square-cover/proof/SquareCover.lean",
+  "certificates/qldpc-bilayer/c99/bilayer_cert.c",
+  "certificates/qldpc-bilayer/c99/bilayer_generate.c",
+  "certificates/qldpc-bilayer/proof/BilayerCodeBounds.lean",
+  "certificates/qldpc-unrestricted/c99/css_cert.c",
+  "certificates/qldpc-unrestricted/c99/parity_test.c",
+  "certificates/qldpc-unrestricted/proof/Code300.lean",
+  "certificates/qldpc-unrestricted/proof/Code324.lean",
+  "certificates/qldpc-unrestricted/proof/Code520.lean",
+  "certificates/qldpc-unrestricted/proof/Code576.lean",
+  "certificates/ftqc-fullstack-system/c99/ftqc_fullstack_cert.c",
+  "certificates/ftqc-fullstack-system/proof/FtqcFullstackSystemCore.lean",
+  "certificates/heighted-place-marks/c99/heighted_place_mark_cert.c",
+  "certificates/heighted-place-marks/proof/HeightedPlaceMarkThresholdCore.lean",
+  "certificates/gln-rh-spine/c99/mellin_residue_cert.c",
+  "certificates/gln-rh-spine/proof/MellinResidueClearanceCore.lean"
+]
+precedence = "override"
+SPDX-FileCopyrightText = "2026 Natsuki Yamaguchi <https://copull.ai>"
+SPDX-License-Identifier = "LicenseRef-NatsukiYamaguchi-Academic-NC-1.0"

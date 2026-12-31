@@ -9,6 +9,26 @@ and documentation in this revision, with the following exceptions.
 * certificates/hadamard/proof/Hadamard2396.lean is distributed under
   CC BY 4.0. Matrix data by Robert Hanson (2026), adapted by Natsuki
   Yamaguchi (2026). See LICENSES/CC-BY-4.0.txt.
+* Files added in version 0.39 under LicenseRef-NatsukiYamaguchi-Academic-NC-1.0
+  - certificates/ftqc-fullstack-system/c99/ftqc_fullstack_cert.c
+  - certificates/ftqc-fullstack-system/proof/FtqcFullstackSystemCore.lean
+  - certificates/gln-rh-spine/c99/mellin_residue_cert.c
+  - certificates/gln-rh-spine/proof/MellinResidueClearanceCore.lean
+  - certificates/heighted-place-marks/c99/heighted_place_mark_cert.c
+  - certificates/heighted-place-marks/proof/HeightedPlaceMarkThresholdCore.lean
+  - certificates/qldpc-bilayer/c99/bilayer_cert.c
+  - certificates/qldpc-bilayer/c99/bilayer_generate.c
+  - certificates/qldpc-bilayer/proof/BilayerCodeBounds.lean
+  - certificates/qldpc-bounds/c99/qldpc_bounds_cert.c
+  - certificates/qldpc-bounds/proof/QldpcWeightFourAndBptBounds.lean
+  - certificates/qldpc-square-cover/proof/SquareCover.lean
+  - certificates/qldpc-unrestricted/c99/css_cert.c
+  - certificates/qldpc-unrestricted/c99/parity_test.c
+  - certificates/qldpc-unrestricted/proof/Code300.lean
+  - certificates/qldpc-unrestricted/proof/Code324.lean
+  - certificates/qldpc-unrestricted/proof/Code520.lean
+  - certificates/qldpc-unrestricted/proof/Code576.lean
+  See LICENSES/LicenseRef-NatsukiYamaguchi-Academic-NC-1.0.txt.
 * Files added in version 0.38 under LicenseRef-NatsukiYamaguchi-Academic-NC-1.0
   - certificates/gaussian-positivity/c99/gaussian_kernel_cert.c
   - certificates/gaussian-positivity/proof/GaussianKernelPositivityCore.lean

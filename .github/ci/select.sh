@@ -35,7 +35,10 @@ while IFS= read -r -d '' path; do
         certificates/quantum-kernels/*|certificates/molecular-block-encoding/*|certificates/reflected-factors/*)
             IFS=/ read -r shelf edition rest <<< "$path"
             echo "$edition" >> "$PLAN/native" ;;
-        certificates/gaussian-positivity/*|certificates/langlands-ramanujan/*|certificates/ndjson-slicer/*)
+        certificates/gaussian-positivity/*|certificates/langlands-ramanujan/*|certificates/ndjson-slicer/*|\
+        certificates/qldpc-bounds/*|certificates/qldpc-square-cover/*|certificates/qldpc-bilayer/*|\
+        certificates/qldpc-unrestricted/*|certificates/ftqc-fullstack-system/*|\
+        certificates/heighted-place-marks/*|certificates/gln-rh-spine/*)
             IFS=/ read -r shelf edition rest <<< "$path"
             echo "$edition" >> "$PLAN/native" ;;
         certificates/heavyweight-quantum/*|certificates/kagome-nmr/*)
@@ -79,6 +82,13 @@ while read -r dir source module; do
         gaussian-positivity) host=certificates/$dir/c99/gaussian_kernel_cert.c ;;
         langlands-ramanujan) host=certificates/$dir/c99/langlands_bridge_cert.c ;;
         ndjson-slicer) host=certificates/$dir/c99/export_cone_slicer_cert.c ;;
+        qldpc-bounds) host=certificates/$dir/c99/qldpc_bounds_cert.c ;;
+        qldpc-square-cover) host=certificates/$dir/c99/square_cover_cert.c ;;
+        qldpc-bilayer) host=certificates/$dir/c99/bilayer_cert.c ;;
+        qldpc-unrestricted) host=certificates/$dir/c99/css_cert.c ;;
+        ftqc-fullstack-system) host=certificates/$dir/c99/ftqc_fullstack_cert.c ;;
+        heighted-place-marks) host=certificates/$dir/c99/heighted_place_mark_cert.c ;;
+        gln-rh-spine) host=certificates/$dir/c99/mellin_residue_cert.c ;;
     esac
     if [[ -v changed[$src] || -v changed[$c] || -v changed[$host] ]]; then
         [[ -f $host && -f $c && -f $src ]]
@@ -104,6 +114,13 @@ kagome-nmr c99/kagome_nmr_cert KagomeNmrBounds
 gaussian-positivity c99/gaussian_kernel_scalar GaussianKernelPositivityCore
 langlands-ramanujan c99/langlands_bridge_scalar LanglandsRamanujanShtukaBridge
 ndjson-slicer c99/export_cone_slicer_kernel ExportConeSlicerCore
+qldpc-bounds c99/qldpc_bounds_scalar QldpcWeightFourAndBptBounds
+qldpc-square-cover c99/square_cover_scalar SquareCover
+qldpc-bilayer c99/bilayer_scalar BilayerCodeBounds
+qldpc-unrestricted c99/unrestricted_parity_scalar Code300
+ftqc-fullstack-system c99/ftqc_fullstack_scalar FtqcFullstackSystemCore
+heighted-place-marks c99/heighted_place_mark_scalar HeightedPlaceMarkThresholdCore
+gln-rh-spine c99/mellin_residue_scalar MellinResidueClearanceCore
 PAIRS
 for list in lean native pairs; do
     sort -u -o "$PLAN/$list" "$PLAN/$list"

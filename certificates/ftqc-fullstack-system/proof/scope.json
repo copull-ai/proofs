@@ -1,0 +1,9 @@
+{
+  "lean": "4.36.0",
+  "author": "Natsuki Yamaguchi",
+  "website": "https://copull.ai",
+  "repository": "https://github.com/copull-ai/proofs",
+  "subjects": {
+    "proof/FtqcFullstackSystemCore.lean": "0f5cab9675b618b8fecff8513dcefb4f9143614f769f2db430cd81bf28094240"
+  }
+}

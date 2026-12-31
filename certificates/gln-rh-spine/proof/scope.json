@@ -1,0 +1,9 @@
+{
+  "lean": "4.36.0",
+  "author": "Natsuki Yamaguchi",
+  "website": "https://copull.ai",
+  "repository": "https://github.com/copull-ai/proofs",
+  "subjects": {
+    "proof/MellinResidueClearanceCore.lean": "23160bdf11d4f167ba8c64f9d11a9c5e6e1e997969ebbc3636ccaa599e45153f"
+  }
+}
