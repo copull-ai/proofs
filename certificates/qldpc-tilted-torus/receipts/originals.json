@@ -1,0 +1,53 @@
+{
+  "lean": "4.36.0",
+  "author": "Natsuki Yamaguchi",
+  "website": "https://copull.ai",
+  "repository": "https://github.com/copull-ai/proofs",
+  "constants_elaboration": "lean -j1 -D Elab.async=false",
+  "basis": "The module audit covers all constants, including generated declarations. The external replay covers the dependency closure of the exported public theorems, including dependencies from Init. The roots are the entry points for the structural check.",
+  "images": [
+    {
+      "name": "proof/Tilted.lean",
+      "sha256": "b9cb0ce07c3ef5e9b374970239495cf7554a48de7eae426a07ab6ed642869ed7",
+      "bytes": 111237,
+      "lines": 2566,
+      "explicit_imports": 0,
+      "constants": 311,
+      "axioms": [],
+      "elaborated_public_theorems": 187,
+      "leanchecker": "pass",
+      "nanoda_declarations": 784,
+      "permitted_axioms": [],
+      "elegance": "pass",
+      "roots": [
+        "QldpcCongruentProof.Tilted.scan_map",
+        "QldpcCongruentProof.Tilted.degree_bound",
+        "QldpcCongruentProof.Tilted.dimension_limit",
+        "QldpcCongruentProof.Tilted.trajectory",
+        "QldpcCongruentProof.Tilted.normal_form",
+        "QldpcCongruentProof.Tilted.flag_reversed",
+        "QldpcCongruentProof.Tilted.lost_input",
+        "QldpcCongruentProof.Tilted.conservation",
+        "QldpcCongruentProof.Tilted.prices_from_length",
+        "QldpcCongruentProof.Tilted.enough_truth",
+        "QldpcCongruentProof.Tilted.range_failure",
+        "QldpcCongruentProof.Tilted.first_weight",
+        "QldpcCongruentProof.Tilted.ten_types",
+        "QldpcCongruentProof.Tilted.winding_threshold",
+        "QldpcCongruentProof.Tilted.prices_from_components",
+        "QldpcCongruentProof.Tilted.replay_82_2_9",
+        "QldpcCongruentProof.Tilted.replay_122_2_11",
+        "QldpcCongruentProof.Tilted.replay_170_2_13",
+        "QldpcCongruentProof.Tilted.replay_226_2_15",
+        "QldpcCongruentProof.Tilted.replay_290_2_17",
+        "QldpcCongruentProof.Tilted.replay_362_2_19",
+        "QldpcCongruentProof.Tilted.replay_442_2_21",
+        "QldpcCongruentProof.Tilted.replay_530_2_23",
+        "QldpcCongruentProof.Tilted.replay_626_2_25",
+        "QldpcCongruentProof.Tilted.replay_730_2_27",
+        "QldpcCongruentProof.Tilted.replay_842_2_29",
+        "QldpcCongruentProof.Tilted.replay_962_2_31"
+      ]
+    }
+  ]
+}

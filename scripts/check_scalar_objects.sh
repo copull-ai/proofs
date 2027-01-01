@@ -66,6 +66,10 @@ separate=(
     certificates/ftqc-fullstack-system/c99/ftqc_fullstack_scalar.c
     certificates/heighted-place-marks/c99/heighted_place_mark_scalar.c
     certificates/gln-rh-spine/c99/mellin_residue_scalar.c
+    certificates/qldpc-tilted-torus/c99/tilted_scalar.c
+    certificates/qldpc-folded-ribbon/c99/ribbon_scalar.c
+    certificates/qldpc-bilayer-plates/c99/plates_scalar.c
+    certificates/qldpc-paired-presentations/c99/paired_presentations_scalar.c
 )
 for source in "${embedded[@]}" "${separate[@]}"; do
     tag=$(basename "$source" .c)

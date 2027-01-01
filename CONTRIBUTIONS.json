@@ -1,9 +1,9 @@
 {
   "author": "Natsuki Yamaguchi",
-  "base_commit": "3794c58b929210669f9facacd3867e7830288494",
+  "base_commit": "3d77d6ae9ec990ba7bae237e851003c703267c3d",
   "changes": [
-    "Added seven zero-axiom Lean 4.36.0 certificate packages (ten Lean modules) covering stabilizer tradeoff bounds, single-layer weight-four non-CSS codes, two-layer planar stabilizer codes, cyclic weight-eight CSS codes, fault-tolerant syndrome schedules, heighted place-mark thresholds and a thirty-theorem proof-spine extractor.",
-    "Added seven verbatim Lean 4.36.0 scalar C99 companion slices and standalone ISO C99 verification programs with UndefinedBehaviorSanitizer tests."
+    "Added four zero-axiom Lean 4.36.0 certificate packages covering twelve single-layer tilted toric weight-four CSS instances, two-strip single-layer stabilizer placements, rectangular ribbon panel-sharing obstructions, folded bilayer stabilizer plate records and pair-partition weight-eight presentations at lengths 144, 306, 378 and 624.",
+    "Added four verbatim Lean 4.36.0 scalar C99 companion slices (27 functions) and standalone ISO C99 verification programs with UndefinedBehaviorSanitizer tests."
   ],
   "credits": [
     {
@@ -434,6 +434,29 @@
     },
     {
       "author": "Natsuki Yamaguchi",
+      "checker": "certificates/qldpc-bilayer-plates/c99/plates_bilayer_cert.c",
+      "checker_license": "LicenseRef-NatsukiYamaguchi-Academic-NC-1.0",
+      "checker_sha256": "ab8eb5b9a7998dbf66196906fbc973dd031074e89346afd29ae8a79489b9ef3c",
+      "guide": "certificates/qldpc-bilayer-plates/README.md",
+      "guide_sha256": "daff89bac0fa31ac0a2987e95a7d063a3a081268bff6f464d7b2aec33fe041fe",
+      "id": "qldpc-bilayer-plates",
+      "introduced": "0.40",
+      "kernel": "certificates/qldpc-bilayer-plates/c99/plates_scalar.c",
+      "kernel_license": "MIT",
+      "kernel_sha256": "f3742fbf0f4ad11e212023d6fb69a5a195a034eec6eb8d23d2b0bc59d25fa77e",
+      "license": "LicenseRef-NatsukiYamaguchi-Academic-NC-1.0",
+      "source": "certificates/qldpc-bilayer-plates/proof/Plates.lean",
+      "source_sha256": "a39c086ac3eaa247654017f7ea206a234aa0840965e7d0aef5e14e5fab4d5c8d",
+      "summary": "Logical pairs, one-site exclusions, symplectic sheet criteria, rational plate coordinates and reversible readout pulses.",
+      "symbols": [
+        "l_QldpcCongruentProof_Grid_squared",
+        "l_QldpcCongruentProof_Pulse_step",
+        "l_QldpcCongruentProof_Pulse_bitStep"
+      ],
+      "title": "Folded two-layer stabilizer plate records for lengths 195, 234 and 300"
+    },
+    {
+      "author": "Natsuki Yamaguchi",
       "checker": "certificates/qldpc-bounds/c99/qldpc_bounds_cert.c",
       "checker_license": "LicenseRef-NatsukiYamaguchi-Academic-NC-1.0",
       "checker_sha256": "555d5e0d9a0d80a38b79e3232888e33ac6c736324e988dbd862244f85efd2a2f",
@@ -452,6 +475,53 @@
         "l_QuantumBounds_wordStep"
       ],
       "title": "Weight-four and planar tradeoff bounds for qubit stabilizer codes"
+    },
+    {
+      "author": "Natsuki Yamaguchi",
+      "checker": "certificates/qldpc-folded-ribbon/c99/diagonal_cover_cert.c",
+      "checker_license": "LicenseRef-NatsukiYamaguchi-Academic-NC-1.0",
+      "checker_sha256": "909b66a4ed0f8e31b513791540f2f2f3f6a79e8f707f0aaad6a9b0852570bf45",
+      "guide": "certificates/qldpc-folded-ribbon/README.md",
+      "guide_sha256": "535165cf45e0b6819f87b43b2b90cd32d9f6e0f7b5956c733e87fdb2db92391d",
+      "id": "qldpc-folded-ribbon",
+      "introduced": "0.40",
+      "kernel": "certificates/qldpc-folded-ribbon/c99/ribbon_scalar.c",
+      "kernel_license": "MIT",
+      "kernel_sha256": "070734174053005f52d9fbc6c756c0f7e04946983406d11351e1bd6905b38e42",
+      "license": "LicenseRef-NatsukiYamaguchi-Academic-NC-1.0",
+      "source": "certificates/qldpc-folded-ribbon/proof/Ribbon.lean",
+      "source_sha256": "6615ea1ebc416e1a87c983578c62e880fe4f66e652b3d50b4e8e027d828ba8fc",
+      "summary": "Admissibility inequalities, panel-sharing obstructions, saturating word transitions and rectangular diagonal-cover checks.",
+      "symbols": [
+        "l_QldpcCongruentProof_Ribbon_reverseCost",
+        "l_QldpcCongruentProof_Ribbon_accept",
+        "l_QldpcCongruentProof_Ribbon_select"
+      ],
+      "title": "Panel-sharing obstructions and diagonal covers on rectangular ribbons"
+    },
+    {
+      "author": "Natsuki Yamaguchi",
+      "checker": "certificates/qldpc-paired-presentations/c99/paired_gaps_cert.c",
+      "checker_license": "LicenseRef-NatsukiYamaguchi-Academic-NC-1.0",
+      "checker_sha256": "b96b9cb6f427f14cb746d7f827afa224acf600c3aa6aa97685b01183b1f1cd70",
+      "guide": "certificates/qldpc-paired-presentations/README.md",
+      "guide_sha256": "e930fdc86538bca6c996e5e5fc10185f38fc8c077f8219eaababb00358e3abd5",
+      "id": "qldpc-paired-presentations",
+      "introduced": "0.40",
+      "kernel": "certificates/qldpc-paired-presentations/c99/paired_presentations_scalar.c",
+      "kernel_license": "MIT",
+      "kernel_sha256": "e9040ffc6f3b4e891b7aec8c46f1e8a8d332e85dcd90c41e8cc38993e2153c29",
+      "license": "LicenseRef-NatsukiYamaguchi-Academic-NC-1.0",
+      "source": "certificates/qldpc-paired-presentations/proof/PairedPresentations.lean",
+      "source_sha256": "c563dc2b7a02bd6cd0dfb09464520703621ac4efc7c8658077528e01f4e9f471",
+      "summary": "Row weight eight, sector-exchange involutions, logical witnesses, erased-sector kernel gaps and a four-function parity slice.",
+      "symbols": [
+        "l_QldpcCongruentProof_active",
+        "l_QldpcCongruentProof_encode",
+        "l_QldpcCongruentProof_pulse",
+        "l_QldpcCongruentProof_crossed"
+      ],
+      "title": "Pair-partition and reflected cyclic weight-eight presentations at lengths 144, 306, 378 and 624"
     },
     {
       "author": "Natsuki Yamaguchi",
@@ -475,6 +545,43 @@
         "l_QldpcCongruentProof_flag"
       ],
       "title": "Sixteen single-layer weight-four non-CSS square-cover stabilizer codes"
+    },
+    {
+      "author": "Natsuki Yamaguchi",
+      "checker": "certificates/qldpc-tilted-torus/c99/tilted_torus_cert.c",
+      "checker_license": "MIT",
+      "checker_sha256": "bd5aca80807e9f5b45ba0a5e1864a3cfbe8eb76215b194700342c329ef2f0817",
+      "guide": "certificates/qldpc-tilted-torus/README.md",
+      "guide_sha256": "5fa2db55e6855c559292cb88ce5e28469a865fa4c609eb5ce53133b4a2fae84e",
+      "id": "qldpc-tilted-torus",
+      "introduced": "0.40",
+      "kernel": "certificates/qldpc-tilted-torus/c99/tilted_scalar.c",
+      "kernel_license": "MIT",
+      "kernel_sha256": "5eb0469869fbea2f645af21a541b739d5fc376bbc4a6123d599bc2e0e92ae5ac",
+      "license": "LicenseRef-NatsukiYamaguchi-Academic-NC-1.0",
+      "source": "certificates/qldpc-tilted-torus/proof/Tilted.lean",
+      "source_sha256": "b9cb0ce07c3ef5e9b374970239495cf7554a48de7eae426a07ab6ed642869ed7",
+      "summary": "Twelve tilted toric weight-four CSS instances, winding thresholds, seventeen word functions and two-strip planar checks.",
+      "symbols": [
+        "l_QldpcCongruentProof_Tilted_areaWord",
+        "l_QldpcCongruentProof_Tilted_countWord",
+        "l_QldpcCongruentProof_Tilted_gapWord",
+        "l_QldpcCongruentProof_Tilted_distanceWord",
+        "l_QldpcCongruentProof_Tilted_encodedScore",
+        "l_QldpcCongruentProof_Tilted_enoughWord",
+        "l_QldpcCongruentProof_Tilted_flag",
+        "l_QldpcCongruentProof_Tilted_bit",
+        "l_QldpcCongruentProof_Tilted_hitBit",
+        "l_QldpcCongruentProof_Tilted_indexWord",
+        "l_QldpcCongruentProof_Tilted_mix",
+        "l_QldpcCongruentProof_Tilted_overWord",
+        "l_QldpcCongruentProof_Tilted_productWord",
+        "l_QldpcCongruentProof_Tilted_reachedWord",
+        "l_QldpcCongruentProof_Tilted_siteWord",
+        "l_QldpcCongruentProof_Tilted_stepCount",
+        "l_QldpcCongruentProof_Tilted_stepWord"
+      ],
+      "title": "Tilted toric weight-four CSS codes and two-strip planar stabilizer packets"
     },
     {
       "author": "Natsuki Yamaguchi",
@@ -568,7 +675,7 @@
   ],
   "repository": "https://github.com/copull-ai/proofs",
   "schema": "copull-contributions/1",
-  "scope": "Seven additions in version 0.39 and twelve certificates first published in versions 0.34 through 0.38. Each entry identifies its first release. The catalogue lists all 44 active certificate sources.",
-  "version": "0.39",
+  "scope": "Four additions in version 0.40 and nineteen certificates first published in versions 0.34 through 0.39. Each entry identifies its first release. The catalogue lists all 48 active certificate sources.",
+  "version": "0.40",
   "website": "https://copull.ai"
 }

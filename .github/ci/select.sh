@@ -38,7 +38,9 @@ while IFS= read -r -d '' path; do
         certificates/gaussian-positivity/*|certificates/langlands-ramanujan/*|certificates/ndjson-slicer/*|\
         certificates/qldpc-bounds/*|certificates/qldpc-square-cover/*|certificates/qldpc-bilayer/*|\
         certificates/qldpc-unrestricted/*|certificates/ftqc-fullstack-system/*|\
-        certificates/heighted-place-marks/*|certificates/gln-rh-spine/*)
+        certificates/heighted-place-marks/*|certificates/gln-rh-spine/*|\
+        certificates/qldpc-tilted-torus/*|certificates/qldpc-folded-ribbon/*|\
+        certificates/qldpc-bilayer-plates/*|certificates/qldpc-paired-presentations/*)
             IFS=/ read -r shelf edition rest <<< "$path"
             echo "$edition" >> "$PLAN/native" ;;
         certificates/heavyweight-quantum/*|certificates/kagome-nmr/*)
@@ -89,6 +91,10 @@ while read -r dir source module; do
         ftqc-fullstack-system) host=certificates/$dir/c99/ftqc_fullstack_cert.c ;;
         heighted-place-marks) host=certificates/$dir/c99/heighted_place_mark_cert.c ;;
         gln-rh-spine) host=certificates/$dir/c99/mellin_residue_cert.c ;;
+        qldpc-tilted-torus) host=certificates/$dir/c99/tilted_torus_cert.c ;;
+        qldpc-folded-ribbon) host=certificates/$dir/c99/diagonal_cover_cert.c ;;
+        qldpc-bilayer-plates) host=certificates/$dir/c99/plates_bilayer_cert.c ;;
+        qldpc-paired-presentations) host=certificates/$dir/c99/paired_gaps_cert.c ;;
     esac
     if [[ -v changed[$src] || -v changed[$c] || -v changed[$host] ]]; then
         [[ -f $host && -f $c && -f $src ]]
@@ -121,6 +127,10 @@ qldpc-unrestricted c99/unrestricted_parity_scalar Code300
 ftqc-fullstack-system c99/ftqc_fullstack_scalar FtqcFullstackSystemCore
 heighted-place-marks c99/heighted_place_mark_scalar HeightedPlaceMarkThresholdCore
 gln-rh-spine c99/mellin_residue_scalar MellinResidueClearanceCore
+qldpc-tilted-torus c99/tilted_scalar Tilted
+qldpc-folded-ribbon c99/ribbon_scalar Ribbon
+qldpc-bilayer-plates c99/plates_scalar Plates
+qldpc-paired-presentations c99/paired_presentations_scalar PairedPresentations
 PAIRS
 for list in lean native pairs; do
     sort -u -o "$PLAN/$list" "$PLAN/$list"

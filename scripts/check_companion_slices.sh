@@ -35,6 +35,10 @@ compare qldpc-unrestricted Code300 unrestricted_parity_scalar
 compare ftqc-fullstack-system FtqcFullstackSystemCore ftqc_fullstack_scalar
 compare heighted-place-marks HeightedPlaceMarkThresholdCore heighted_place_mark_scalar
 compare gln-rh-spine MellinResidueClearanceCore mellin_residue_scalar
+compare qldpc-tilted-torus Tilted tilted_scalar
+compare qldpc-folded-ribbon Ribbon ribbon_scalar
+compare qldpc-bilayer-plates Plates plates_scalar
+compare qldpc-paired-presentations PairedPresentations paired_presentations_scalar
 
 # A numerically identical but differently spelled limit changes the bytes.
 # This checks that the comparison really uses the compiler's spelling.

@@ -302,3 +302,53 @@ path = [
 precedence = "override"
 SPDX-FileCopyrightText = "2026 Natsuki Yamaguchi <https://copull.ai>"
 SPDX-License-Identifier = "LicenseRef-NatsukiYamaguchi-Academic-NC-1.0"
+
+# Version 0.40 documentation, scalar slices, MIT checkers and fixtures.
+[[annotations]]
+path = [
+  "certificates/qldpc-tilted-torus/README.md",
+  "certificates/qldpc-tilted-torus/SHA256SUMS",
+  "certificates/qldpc-tilted-torus/proof/scope.json",
+  "certificates/qldpc-tilted-torus/receipts/**",
+  "certificates/qldpc-tilted-torus/c99/**",
+  "certificates/qldpc-tilted-torus/examples/**",
+  "certificates/qldpc-folded-ribbon/README.md",
+  "certificates/qldpc-folded-ribbon/SHA256SUMS",
+  "certificates/qldpc-folded-ribbon/proof/scope.json",
+  "certificates/qldpc-folded-ribbon/receipts/**",
+  "certificates/qldpc-folded-ribbon/c99/ribbon_scalar.c",
+  "certificates/qldpc-folded-ribbon/c99/ribbon_scalar_test.c",
+  "certificates/qldpc-bilayer-plates/README.md",
+  "certificates/qldpc-bilayer-plates/SHA256SUMS",
+  "certificates/qldpc-bilayer-plates/proof/scope.json",
+  "certificates/qldpc-bilayer-plates/receipts/**",
+  "certificates/qldpc-bilayer-plates/c99/plates_scalar.c",
+  "certificates/qldpc-bilayer-plates/c99/plates_scalar_test.c",
+  "certificates/qldpc-bilayer-plates/examples/**",
+  "certificates/qldpc-paired-presentations/README.md",
+  "certificates/qldpc-paired-presentations/SHA256SUMS",
+  "certificates/qldpc-paired-presentations/proof/scope.json",
+  "certificates/qldpc-paired-presentations/receipts/**",
+  "certificates/qldpc-paired-presentations/c99/paired_presentations_scalar.c",
+  "certificates/qldpc-paired-presentations/examples/**"
+]
+precedence = "closest"
+SPDX-FileCopyrightText = "2027 Natsuki Yamaguchi <https://copull.ai>"
+SPDX-License-Identifier = "MIT"
+
+[[annotations]]
+path = [
+  "certificates/qldpc-tilted-torus/proof/Tilted.lean",
+  "certificates/qldpc-folded-ribbon/c99/diagonal_cover_cert.c",
+  "certificates/qldpc-folded-ribbon/proof/Ribbon.lean",
+  "certificates/qldpc-bilayer-plates/c99/plates_bilayer_cert.c",
+  "certificates/qldpc-bilayer-plates/c99/plates_bilayer_generate.c",
+  "certificates/qldpc-bilayer-plates/proof/Plates.lean",
+  "certificates/qldpc-paired-presentations/c99/paired_gaps_cert.c",
+  "certificates/qldpc-paired-presentations/c99/paired_parity_test.c",
+  "certificates/qldpc-paired-presentations/c99/period_wide_cert.c",
+  "certificates/qldpc-paired-presentations/proof/PairedPresentations.lean"
+]
+precedence = "override"
+SPDX-FileCopyrightText = "2027 Natsuki Yamaguchi <https://copull.ai>"
+SPDX-License-Identifier = "LicenseRef-NatsukiYamaguchi-Academic-NC-1.0"

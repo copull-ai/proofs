@@ -19,7 +19,8 @@ while read -r cert src digest; do
           $unit == ExportConeSlicerCore || $unit == QldpcWeightFourAndBptBounds ||
           $unit == SquareCover || $unit == BilayerCodeBounds || $unit == Code300 ||
           $unit == FtqcFullstackSystemCore || $unit == HeightedPlaceMarkThresholdCore ||
-          $unit == MellinResidueClearanceCore ]]; then
+          $unit == MellinResidueClearanceCore || $unit == Tilted || $unit == Ribbon ||
+          $unit == Plates || $unit == PairedPresentations ]]; then
         flags=(-j1 -DElab.async=false)
     fi
     lean "${flags[@]}" --root="${src%/*}" -o "$out/$unit.olean" -c "$out/$unit.c" "$src"

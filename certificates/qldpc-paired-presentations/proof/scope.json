@@ -1,0 +1,9 @@
+{
+  "lean": "4.36.0",
+  "author": "Natsuki Yamaguchi",
+  "website": "https://copull.ai",
+  "repository": "https://github.com/copull-ai/proofs",
+  "subjects": {
+    "proof/PairedPresentations.lean": "c563dc2b7a02bd6cd0dfb09464520703621ac4efc7c8658077528e01f4e9f471"
+  }
+}

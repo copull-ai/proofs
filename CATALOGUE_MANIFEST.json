@@ -1,6 +1,6 @@
 {
   "author": "Natsuki Yamaguchi",
-  "base_commit": "3794c58b929210669f9facacd3867e7830288494",
+  "base_commit": "3d77d6ae9ec990ba7bae237e851003c703267c3d",
   "certificates": [
     {
       "lean_path": "certificates/autocorrelation/proof/BarnardSteinerbergerComplete.lean",
@@ -666,6 +666,37 @@
       ]
     },
     {
+      "lean_path": "certificates/qldpc-bilayer-plates/proof/Plates.lean",
+      "license": "LicenseRef-NatsukiYamaguchi-Academic-NC-1.0",
+      "source_sha256": "a39c086ac3eaa247654017f7ea206a234aa0840965e7d0aef5e14e5fab4d5c8d",
+      "theorems": [
+        "QldpcCongruentProof.Q234K27D14.record",
+        "QldpcCongruentProof.Q234K27D14.rate",
+        "QldpcCongruentProof.Q234K27D14.measured",
+        "QldpcCongruentProof.Receiver.decision",
+        "QldpcCongruentProof.Pulse.distinct",
+        "QldpcCongruentProof.Receiver.lanes",
+        "QldpcCongruentProof.Grid.rational",
+        "QldpcCongruentProof.Q300K50D16.record",
+        "QldpcCongruentProof.Q300K50D16.rate",
+        "QldpcCongruentProof.Q300K50D16.measured",
+        "QldpcCongruentProof.Q300K50D16.fromParity",
+        "QldpcCongruentProof.Q195K40D14.record",
+        "QldpcCongruentProof.Q195K40D14.rate",
+        "QldpcCongruentProof.Q195K40D14.measured",
+        "QldpcCongruentProof.Q234K27D14.scored",
+        "QldpcCongruentProof.Q300K50D16.observer",
+        "QldpcCongruentProof.Q195K40D14.observer",
+        "QldpcCongruentProof.Receiver.exactTest",
+        "QldpcCongruentProof.Receiver.decoded",
+        "QldpcCongruentProof.Pulse.naturality",
+        "QldpcCongruentProof.Pulse.wordTruth",
+        "QldpcCongruentProof.Pulse.bitTruth",
+        "QldpcCongruentProof.Cyclic.orbit",
+        "QldpcCongruentProof.Cyclic.dense"
+      ]
+    },
+    {
       "lean_path": "certificates/qldpc-bilayer/proof/BilayerCodeBounds.lean",
       "license": "LicenseRef-NatsukiYamaguchi-Academic-NC-1.0",
       "source_sha256": "e299c86b5edacec53ffdfaf21acfd2293bf11733ba774a3d0134a75810584ced",
@@ -728,6 +759,55 @@
       ]
     },
     {
+      "lean_path": "certificates/qldpc-folded-ribbon/proof/Ribbon.lean",
+      "license": "LicenseRef-NatsukiYamaguchi-Academic-NC-1.0",
+      "source_sha256": "6615ea1ebc416e1a87c983578c62e880fe4f66e652b3d50b4e8e027d828ba8fc",
+      "theorems": [
+        "QldpcCongruentProof.Ribbon.sharing",
+        "QldpcCongruentProof.Ribbon.lowSide",
+        "QldpcCongruentProof.Ribbon.obstruction",
+        "QldpcCongruentProof.Ribbon.exactStep",
+        "QldpcCongruentProof.Ribbon.allTime",
+        "QldpcCongruentProof.Ribbon.lowReading",
+        "QldpcCongruentProof.Ribbon.projection",
+        "QldpcCongruentProof.Ribbon.limit",
+        "QldpcCongruentProof.Ribbon.threshold",
+        "QldpcCongruentProof.Ribbon.shortPanel",
+        "QldpcCongruentProof.Ribbon.longPanel"
+      ]
+    },
+    {
+      "lean_path": "certificates/qldpc-paired-presentations/proof/PairedPresentations.lean",
+      "license": "LicenseRef-NatsukiYamaguchi-Academic-NC-1.0",
+      "source_sha256": "c563dc2b7a02bd6cd0dfb09464520703621ac4efc7c8658077528e01f4e9f471",
+      "theorems": [
+        "QldpcCongruentProof.Code378Certified",
+        "QldpcCongruentProof.Code624Certified",
+        "QldpcCongruentProof.Code144Certified",
+        "QldpcCongruentProof.Code306Certified",
+        "QldpcCongruentProof.commutation",
+        "QldpcCongruentProof.sumOfLengths",
+        "QldpcCongruentProof.lengthOnSites",
+        "QldpcCongruentProof.expandedLength",
+        "QldpcCongruentProof.recordedEntry",
+        "QldpcCongruentProof.listedCover",
+        "QldpcCongruentProof.coverFromTest",
+        "QldpcCongruentProof.swapBackRows",
+        "QldpcCongruentProof.physicalPauli",
+        "QldpcCongruentProof.inJoined",
+        "QldpcCongruentProof.imageIn",
+        "QldpcCongruentProof.coverSites",
+        "QldpcCongruentProof.siteLimitSound",
+        "QldpcCongruentProof.wideSound",
+        "QldpcCongruentProof.reflectionTest",
+        "QldpcCongruentProof.reflectionRow",
+        "QldpcCongruentProof.rootImage",
+        "QldpcCongruentProof.reflectedRows",
+        "QldpcCongruentProof.checkDimension",
+        "QldpcCongruentProof.observationLaw"
+      ]
+    },
+    {
       "lean_path": "certificates/qldpc-square-cover/proof/SquareCover.lean",
       "license": "LicenseRef-NatsukiYamaguchi-Academic-NC-1.0",
       "source_sha256": "b0fda5c82273f860b10c3b304b1aef005f629e9d476d094087217c6f3e8bcdce",
@@ -758,6 +838,40 @@
         "QldpcCongruentProof.code_372_12_9",
         "QldpcCongruentProof.code_384_6_13",
         "QldpcCongruentProof.threshold"
+      ]
+    },
+    {
+      "lean_path": "certificates/qldpc-tilted-torus/proof/Tilted.lean",
+      "license": "LicenseRef-NatsukiYamaguchi-Academic-NC-1.0",
+      "source_sha256": "b9cb0ce07c3ef5e9b374970239495cf7554a48de7eae426a07ab6ed642869ed7",
+      "theorems": [
+        "QldpcCongruentProof.Tilted.scan_map",
+        "QldpcCongruentProof.Tilted.degree_bound",
+        "QldpcCongruentProof.Tilted.dimension_limit",
+        "QldpcCongruentProof.Tilted.trajectory",
+        "QldpcCongruentProof.Tilted.normal_form",
+        "QldpcCongruentProof.Tilted.flag_reversed",
+        "QldpcCongruentProof.Tilted.lost_input",
+        "QldpcCongruentProof.Tilted.conservation",
+        "QldpcCongruentProof.Tilted.prices_from_length",
+        "QldpcCongruentProof.Tilted.enough_truth",
+        "QldpcCongruentProof.Tilted.range_failure",
+        "QldpcCongruentProof.Tilted.first_weight",
+        "QldpcCongruentProof.Tilted.ten_types",
+        "QldpcCongruentProof.Tilted.winding_threshold",
+        "QldpcCongruentProof.Tilted.prices_from_components",
+        "QldpcCongruentProof.Tilted.replay_82_2_9",
+        "QldpcCongruentProof.Tilted.replay_122_2_11",
+        "QldpcCongruentProof.Tilted.replay_170_2_13",
+        "QldpcCongruentProof.Tilted.replay_226_2_15",
+        "QldpcCongruentProof.Tilted.replay_290_2_17",
+        "QldpcCongruentProof.Tilted.replay_362_2_19",
+        "QldpcCongruentProof.Tilted.replay_442_2_21",
+        "QldpcCongruentProof.Tilted.replay_530_2_23",
+        "QldpcCongruentProof.Tilted.replay_626_2_25",
+        "QldpcCongruentProof.Tilted.replay_730_2_27",
+        "QldpcCongruentProof.Tilted.replay_842_2_29",
+        "QldpcCongruentProof.Tilted.replay_962_2_31"
       ]
     },
     {
@@ -2499,6 +2613,6 @@
       "title": "IMO 2001 \u00b7 P6"
     }
   ],
-  "version": "0.39",
+  "version": "0.40",
   "website": "https://copull.ai"
 }

@@ -37,7 +37,9 @@ if (( $# == 0 )) || [[ $# == 2 && $1 == --jobs ]]; then
         certificates/qldpc-bounds certificates/qldpc-square-cover \
         certificates/qldpc-bilayer certificates/qldpc-unrestricted \
         certificates/ftqc-fullstack-system certificates/heighted-place-marks \
-        certificates/gln-rh-spine
+        certificates/gln-rh-spine \
+        certificates/qldpc-tilted-torus certificates/qldpc-folded-ribbon \
+        certificates/qldpc-bilayer-plates certificates/qldpc-paired-presentations
 fi
 case " $* " in
     *" --jobs "*|*" -j "*) "$work/verify" --nanoda "$@" | LC_ALL=C sort ;;
