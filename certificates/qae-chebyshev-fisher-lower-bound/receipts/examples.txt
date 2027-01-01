@@ -1,0 +1,5 @@
+M=125  18 bounds, 108 tail thresholds, 2 dyadic tests, 15 words
+M=260  18 bounds, 108 tail thresholds, 2 dyadic tests, 15 words
+M=540  18 bounds, 108 tail thresholds, 2 dyadic tests, 15 words
+M=1000  18 bounds, 108 tail thresholds, 2 dyadic tests, 15 words
+PASS 72 information bounds, 144 prior averages, 432 thresholds, 8 binary overlaps, 60 scalar round trips

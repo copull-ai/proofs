@@ -1,0 +1,12 @@
+{
+  "source": "cfff819bf02a4f94914257c9b751eecc3432bbd7ecdfd03cea83dc6bfb44b196",
+  "versions": {
+    "4.36.0": {
+      "axioms": [],
+      "declarations": 284,
+      "depending": 0,
+      "entry_points": 0,
+      "findings": {}
+    }
+  }
+}

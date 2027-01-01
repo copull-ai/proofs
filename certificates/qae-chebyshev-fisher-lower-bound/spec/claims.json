@@ -1,0 +1,124 @@
+{
+  "time": {
+    "advance": "Every natural prefix adds the full multiplicity of one depth, possibly zero. A stopped branch adds nothing.",
+    "change": "Bill and weight increase weakly. Under the cap so does the slack. Issuance requires a bill below 65536.",
+    "reverse": "A known final batch can be subtracted from a genuine trajectory. Neither a word nor a total determines the ordered schedule.",
+    "recover": "For fixed cap and two public depths, a nonzero key determines the full bill, weight, slack and both coefficients. A separately known active depth zero resolves the independent signs."
+  },
+  "criteria": {
+    "M1": [
+      "Qae.Circle.chebyshev",
+      "Qae.Circle.tangent",
+      "Qae.Circle.fisher_identity",
+      "Qae.Circle.fisher_sum",
+      "Qae.Circle.cramer_rao",
+      "Qae.Circle.adaptive_fisher"
+    ],
+    "M2": [
+      "Qae.efficiency_iff",
+      "Qae.cap_iff",
+      "Qae.outside",
+      "Qae.mixed_boundary",
+      "Qae.translation_iff",
+      "Qae.shared_shift",
+      "Qae.folded_pair_iff",
+      "Qae.folded_triple_iff",
+      "Qae.folded_family_iff"
+    ],
+    "M3": [
+      "Qae.Circle.accumulated",
+      "Qae.binary_optimum",
+      "Qae.two_point",
+      "Qae.shifted_bound",
+      "Qae.envelope_iff",
+      "Qae.valley_monotone"
+    ],
+    "M4": [
+      "Qae.trajectory",
+      "Qae.ziv_zakai",
+      "Qae.overlap_ticks",
+      "Qae.certified_tail",
+      "Qae.shot_extrema"
+    ],
+    "M5": [
+      "Qae.stamp"
+    ],
+    "M6": [
+      "Qae.stamp_exact"
+    ],
+    "M7": [
+      "Qae.recorded_information"
+    ]
+  },
+  "routes": {
+    "M1": [
+      "Qae.recorded_information",
+      "Qae.reading",
+      "Qae.Circle.fisher_sum"
+    ],
+    "M4": [
+      "Qae.recorded_information",
+      "Qae.live_stamp",
+      "Qae.limit",
+      "Qae.trajectory"
+    ],
+    "M5": [
+      "Qae.recorded_information",
+      "Qae.stamp"
+    ],
+    "M6": [
+      "Qae.recorded_information",
+      "Qae.reading",
+      "Qae.accepted_iff",
+      "Qae.stamp_exact"
+    ]
+  },
+  "signature": {
+    "Qae.stamp": [
+      [
+        "m",
+        "UInt64"
+      ],
+      [
+        "q",
+        "UInt64"
+      ],
+      [
+        "b",
+        "UInt64"
+      ],
+      [
+        "h",
+        "UInt64"
+      ],
+      [
+        "c",
+        "UInt64"
+      ],
+      [
+        "gap",
+        "UInt64"
+      ],
+      [
+        "i",
+        "UInt64"
+      ],
+      [
+        "j",
+        "UInt64"
+      ],
+      [
+        "u",
+        "UInt64"
+      ],
+      [
+        "v",
+        "UInt64"
+      ],
+      [
+        "result",
+        "UInt64"
+      ]
+    ]
+  }
+}

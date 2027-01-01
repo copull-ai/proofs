@@ -1,0 +1,9 @@
+{
+  "author": "Natsuki Yamaguchi",
+  "lean": "4.36.0",
+  "repository": "https://github.com/copull-ai/proofs",
+  "website": "https://copull.ai",
+  "subjects": {
+    "proof/QaeChebyshevFisherLowerBound.lean": "cfff819bf02a4f94914257c9b751eecc3432bbd7ecdfd03cea83dc6bfb44b196"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "source_sha256": "cfff819bf02a4f94914257c9b751eecc3432bbd7ecdfd03cea83dc6bfb44b196",
+  "modules_before": 27,
+  "modules_after": 1,
+  "constants_before": 286,
+  "constants_after": 284,
+  "roots": 51,
+  "roots_missing_or_changed": [],
+  "declarations_compared": 262,
+  "declarations_missing_or_changed": [],
+  "fingerprint": "Recursive type fingerprint for theorems, type and value for definitions, full inductive block for inductives. Local universe parameters are positional."
+}

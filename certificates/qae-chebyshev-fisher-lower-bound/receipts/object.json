@@ -1,0 +1,118 @@
+{
+  "source": "d15e23d6388b95f9d3561811c57162522aee255c1b8a77f1426d28ef1d3d0d89",
+  "generated": "748b07e8ea51cfa3ac3afadf91a1425888a0f83d97069ecc8bb9ca105a24d723",
+  "entry": "l_Qae_stamp",
+  "flags": "-std=c99 -ffreestanding -fno-stack-protector -fno-builtin -fstack-usage",
+  "native": {
+    "target": "x86-64 ELF relocatable",
+    "compiler": "cc (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+    "opt": "-O2",
+    "sha256": "8bf6986fbe5832d9f95105cf8d45a9638f49870af5b20b8f43f9c0631e3652cb",
+    "bytes": 1488,
+    "text_bytes": 244,
+    "data_bytes": 0,
+    "bss_bytes": 0,
+    "stack_bytes": 16,
+    "undefined_symbols": []
+  },
+  "cross": {
+    "compiler": "arm-none-eabi-gcc (15:13.2.rel1-2) 13.2.1 20231009",
+    "mode": "-mthumb",
+    "objects": [
+      {
+        "cpu": "cortex-m4",
+        "opt": "-Os",
+        "sha256": "6b96bb219c2b6b1ea4dfcd404882d8b19ee58c3269ce0863180e50caf8dc66ae",
+        "bytes": 1196,
+        "text_bytes": 438,
+        "data_bytes": 0,
+        "bss_bytes": 0,
+        "stack_bytes": 80,
+        "undefined_symbols": [],
+        "linked_undefined_symbols": []
+      },
+      {
+        "cpu": "cortex-m4",
+        "opt": "-O2",
+        "sha256": "f30b53621d15549ce1ef79a1b2826c9be9722f9816cc4bbadd53e70d752fac83",
+        "bytes": 1272,
+        "text_bytes": 512,
+        "data_bytes": 0,
+        "bss_bytes": 0,
+        "stack_bytes": 80,
+        "undefined_symbols": [],
+        "linked_undefined_symbols": []
+      },
+      {
+        "cpu": "cortex-m4",
+        "opt": "-O3",
+        "sha256": "f30b53621d15549ce1ef79a1b2826c9be9722f9816cc4bbadd53e70d752fac83",
+        "bytes": 1272,
+        "text_bytes": 512,
+        "data_bytes": 0,
+        "bss_bytes": 0,
+        "stack_bytes": 80,
+        "undefined_symbols": [],
+        "linked_undefined_symbols": []
+      },
+      {
+        "cpu": "cortex-m0",
+        "opt": "-Os",
+        "sha256": "5a0c2399aa921b8fcdc3b6fac0cbeaba56eba2de5426980039a92d48b75dbee4",
+        "bytes": 1312,
+        "text_bytes": 430,
+        "data_bytes": 0,
+        "bss_bytes": 0,
+        "stack_bytes": 56,
+        "undefined_symbols": [
+          "__aeabi_lmul"
+        ],
+        "linked_undefined_symbols": []
+      },
+      {
+        "cpu": "cortex-m0",
+        "opt": "-O2",
+        "sha256": "e3c7a5a44a601abe8b72223a26eab438cb1df32b11dcba725aded16260e034af",
+        "bytes": 1336,
+        "text_bytes": 456,
+        "data_bytes": 0,
+        "bss_bytes": 0,
+        "stack_bytes": 56,
+        "undefined_symbols": [
+          "__aeabi_lmul"
+        ],
+        "linked_undefined_symbols": []
+      },
+      {
+        "cpu": "cortex-m0",
+        "opt": "-O3",
+        "sha256": "e3c7a5a44a601abe8b72223a26eab438cb1df32b11dcba725aded16260e034af",
+        "bytes": 1336,
+        "text_bytes": 456,
+        "data_bytes": 0,
+        "bss_bytes": 0,
+        "stack_bytes": 56,
+        "undefined_symbols": [
+          "__aeabi_lmul"
+        ],
+        "linked_undefined_symbols": []
+      }
+    ],
+    "basis": "Static stack figures are compiler estimates per function. The M0 object needs a multiply helper. All six freestanding test harnesses linked with the compiler support library.",
+    "execution": {
+      "emulator": "qemu-arm 8.2.2, user mode, Cortex-A7 instruction execution",
+      "hardware": false,
+      "cases": 280,
+      "valid": 40,
+      "invalid": 240,
+      "correct_vector_exit": 0,
+      "one_bit_wrong_answer_exit": 23
+    }
+  },
+  "independent_slice_test": "ok  qae_chebyshev_fisher_scalar.c  1 slice(s), 1 definitions (190 lines) verbatim, 0 forward declarations",
+  "tests": [
+    "GCC 13.3.0 and Clang 23.1.1 at -O2",
+    "GCC 13.3.0 with undefined behavior checks",
+    "GCC 13.3.0 with address and undefined behavior checks"
+  ]
+}

@@ -1,9 +1,9 @@
 {
   "author": "Natsuki Yamaguchi",
-  "base_commit": "91ea409ddaf486306d98c7c034bfe899e6a852df",
+  "base_commit": "f05cbda35cb4fe36b57d6e908aa7b0447ea32719",
   "changes": [
-    "Added four zero-axiom Lean 4.36.0 certificate packages covering twelve single-layer tilted toric weight-four CSS instances, two-strip single-layer stabilizer placements, rectangular ribbon panel-sharing obstructions, folded bilayer stabilizer plate records and pair-partition weight-eight presentations at lengths 144, 306, 378 and 624.",
-    "Added four verbatim Lean 4.36.0 scalar C99 companion slices (27 functions) and standalone ISO C99 verification programs with UndefinedBehaviorSanitizer tests."
+    "Added one zero-axiom Lean 4.36.0 certificate package proving Chebyshev-Fisher query efficiency inequalities, coprime Grover phase-reflection identifiability criteria, valley-filled Ziv-Zakai quantile lower bounds and adaptive tree stopping identities across the four quantum amplitude estimation benchmark scales.",
+    "Added one verbatim Lean 4.36.0 freestanding scalar C99 word function (l_Qae_stamp) and standalone ISO C99 certifiers checking 72 information bounds, 144 uniform-prior risk floors, 432 quantile witnesses and 47 malformed-input rejection controls under standard and UndefinedBehaviorSanitizer builds."
   ],
   "credits": [
     {
@@ -474,6 +474,27 @@
     },
     {
       "author": "Natsuki Yamaguchi",
+      "checker": "certificates/qae-chebyshev-fisher-lower-bound/c99/qae_chebyshev_fisher_cert.c",
+      "checker_license": "LicenseRef-NatsukiYamaguchi-Academic-NC-1.0",
+      "checker_sha256": "df30149a65a3cf694b5a87b2f7bbdb24444ba998518efc7ac00d1ef320a23742",
+      "guide": "certificates/qae-chebyshev-fisher-lower-bound/README.md",
+      "guide_sha256": "e35af4ecfba08b66ba4ae7ccdb2f3936ca9e16513636847bd713bc30d463f8fe",
+      "id": "qae-chebyshev-fisher-lower-bound",
+      "introduced": "0.42",
+      "kernel": "certificates/qae-chebyshev-fisher-lower-bound/c99/qae_chebyshev_fisher_scalar.c",
+      "kernel_license": "LicenseRef-NatsukiYamaguchi-Academic-NC-1.0",
+      "kernel_sha256": "d15e23d6388b95f9d3561811c57162522aee255c1b8a77f1426d28ef1d3d0d89",
+      "license": "LicenseRef-NatsukiYamaguchi-Academic-NC-1.0",
+      "source": "certificates/qae-chebyshev-fisher-lower-bound/proof/QaeChebyshevFisherLowerBound.lean",
+      "source_sha256": "cfff819bf02a4f94914257c9b751eecc3432bbd7ecdfd03cea83dc6bfb44b196",
+      "summary": "Chebyshev-Fisher query efficiency bounds, coprime odd-degree mirror-fold identifiability, valley-filled Ziv-Zakai quantile lower bounds and a base-65536 accounting stamp kernel.",
+      "symbols": [
+        "l_Qae_stamp"
+      ],
+      "title": "Chebyshev-Fisher query efficiency and Ziv-Zakai lower bounds for quantum amplitude estimation"
+    },
+    {
+      "author": "Natsuki Yamaguchi",
       "checker": "certificates/qldpc-bilayer/c99/bilayer_cert.c",
       "checker_license": "LicenseRef-NatsukiYamaguchi-Academic-NC-1.0",
       "checker_sha256": "ab8eb5b9a7998dbf66196906fbc973dd031074e89346afd29ae8a79489b9ef3c",
@@ -843,7 +864,7 @@
   ],
   "repository": "https://github.com/copull-ai/proofs",
   "schema": "copull-contributions/1",
-  "scope": "Eight additions in version 0.41 and twenty-three certificates first published in versions 0.34 through 0.40. Each entry identifies its first release. The catalogue lists all 56 active certificate sources.",
-  "version": "0.41",
+  "scope": "One addition in version 0.42 and thirty-one certificates first published in versions 0.34 through 0.41. Each entry identifies its first release. The catalogue lists all 57 active certificate sources.",
+  "version": "0.42",
   "website": "https://copull.ai"
 }

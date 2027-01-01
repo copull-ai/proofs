@@ -1,0 +1,24 @@
+{
+  "generated": "748b07e8ea51cfa3ac3afadf91a1425888a0f83d97069ecc8bb9ca105a24d723",
+  "body": "85769e493d7d495ddae2b66c1e2e34ea75ef3b9fb03a7b605fe50c1dc053d5b1",
+  "offset": 24257,
+  "length": 4553,
+  "prefix": 826,
+  "standalone": "d15e23d6388b95f9d3561811c57162522aee255c1b8a77f1426d28ef1d3d0d89",
+  "entry": "l_Qae_stamp",
+  "module": "Pruned",
+  "edited_body_lines": 0,
+  "includes_trailing_lf": true,
+  "reachable_functions": 1,
+  "operations": [
+    "lean_uint64_dec_lt",
+    "lean_uint64_shift_left",
+    "lean_uint64_add",
+    "lean_uint64_mul"
+  ],
+  "strict_scalar": true,
+  "no_div": true,
+  "obj_checked": true,
+  "undefined_symbols": 0,
+  "text_bytes": 244
+}

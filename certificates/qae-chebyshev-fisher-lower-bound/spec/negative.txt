@@ -1,0 +1,43 @@
+1 1 QAC QAE
+1 3 126 scale
+1 6 65535 radix
+1 7 129 cell count
+2 2 01 leading zero
+2 4 -1 unsigned decimal
+2 5 18446744073709551616 number out of range
+2 6 33646075 Fisher margin
+2 7 1088543 angular information
+3 3 1073 batch query count
+3 4 272135 batch Fisher weight
+3 6 0 multiplicity or order
+3 7 0 multiplicity or order
+3 5 126 number out of range
+4 2 1 number of blocks
+5 2 2 fixed round count
+6 2 123 absent probe
+6 4 27 coprime witness
+6 5 30 coprime witness
+7 3 7318367229183027 scalar mismatch
+8 2 18 deterministic shots
+8 3 46 ordinary shots
+8 4 89 dyadic exponent
+8 5 2309359792481605422137 binary overlap
+8 6 2475880078570760549798248447 binary prior denominator
+8 5 99999999999999999999999999999999999999999999999999999999999999999999999999999999 wide arithmetic overflow
+8 5 888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888 invalid token
+9 3 1000001 lower endpoint
+9 5 210 mean risk numerator
+9 6 326563199 mean risk denominator
+10 3 0 gap
+11 3 23969 tail threshold
+11 3 23967 next gap still certified
+11 4 3355771895425 tail mass
+11 5 67108864000001 tail normalizer
+11 6 25741631 scaled numerator
+11 7 10000000 radius denominator
+34 4 699 budget convention
+36 3 120 concentrated budget or weight
+37 2 5 four-round path
+37 3 216225 worked trajectory
+38 4 23858 batch Fisher weight
+42 4 844429687390909 scalar mismatch

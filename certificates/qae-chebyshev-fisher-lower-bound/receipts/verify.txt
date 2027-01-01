@@ -1,0 +1,1 @@
+VERIFY_OK file=QaeChebyshevFisherLowerBound.lean consts=284 pub=199 axioms=0 elegance=PASS leanchecker=PASS nanoda=727 sha256=cfff819bf02a4f94914257c9b751eecc3432bbd7ecdfd03cea83dc6bfb44b196

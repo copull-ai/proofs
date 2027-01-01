@@ -1,0 +1,640 @@
+{
+  "lean": "4.36.0",
+  "source": "cfff819bf02a4f94914257c9b751eecc3432bbd7ecdfd03cea83dc6bfb44b196",
+  "image": "c549b1cbcc5fe28c728aa5a8f0f28698b18be923bae67f2222f7e6fc50a1f28a",
+  "ledger": {
+    "olean_sha256": "c549b1cbcc5fe28c728aa5a8f0f28698b18be923bae67f2222f7e6fc50a1f28a",
+    "private": 0,
+    "public": 184,
+    "reader_sha256": "116d6337ce15275683b4a795f879cc88e297e3597552922705d2f83e8f6de7ca",
+    "stdout_sha256": "61c2bbc25b58623ad27e384154b8190992b873281184648b56f8f25b44d9c531",
+    "total": 284,
+    "with_axioms": 0
+  },
+  "basis": "Inspect proposition components of the retained proof term. Both means that paths from this component use the trajectory theorem and the all-word theorem. Data leaves are counted separately.",
+  "marks": {
+    "M1": [
+      "Qae.Circle.fisher_sum"
+    ],
+    "M4": [
+      "Qae.trajectory"
+    ],
+    "M5": [
+      "Qae.stamp"
+    ],
+    "M6": [
+      "Qae.stamp_exact"
+    ]
+  },
+  "pair": [
+    "M4",
+    "M6"
+  ],
+  "root": {
+    "name": "Qae.recorded_information",
+    "verdict": "joint",
+    "closure": [
+      "M1",
+      "M4",
+      "M5",
+      "M6"
+    ],
+    "counts": {
+      "both": 7,
+      "data": 8,
+      "first": 0,
+      "neither": 0,
+      "second": 0
+    },
+    "links": [
+      {
+        "components": 5,
+        "declaration": "Qae.recorded_information",
+        "place": "root"
+      },
+      {
+        "components": 2,
+        "declaration": "Qae.live_stamp",
+        "place": "new"
+      }
+    ],
+    "leaves": [
+      {
+        "cites": [
+          "Qae.live_stamp",
+          "Qae.enter",
+          "Qae.small_mod",
+          "Qae.prepare",
+          "Qae.accepted_iff",
+          "Qae.stamp_exact"
+        ],
+        "cols": [
+          "M4",
+          "M5",
+          "M6"
+        ],
+        "hyps": [
+          "budget",
+          "pos",
+          "ceiling",
+          "cap",
+          "b",
+          "coprime",
+          "a"
+        ],
+        "link": "Qae.live_stamp",
+        "path": [
+          "∃",
+          "∃",
+          "∃",
+          "∃",
+          "∃",
+          "∃",
+          "∃",
+          "∧1"
+        ],
+        "reach": {
+          "M4": [
+            "Qae.live_stamp",
+            "Qae.limit",
+            "Qae.trajectory"
+          ],
+          "M5": [
+            "Qae.live_stamp",
+            "Qae.enter",
+            "Qae.accepted_iff",
+            "Qae.stamp_exact",
+            "Qae.stamp_code",
+            "Qae.stamp"
+          ],
+          "M6": [
+            "Qae.live_stamp",
+            "Qae.enter",
+            "Qae.accepted_iff",
+            "Qae.stamp_exact"
+          ]
+        },
+        "reach2": {}
+      },
+      {
+        "cites": [
+          "Qae.reading",
+          "Qae.decode_word",
+          "Qae.live_stamp"
+        ],
+        "cols": [
+          "M4",
+          "M5",
+          "M6"
+        ],
+        "hyps": [
+          "budget",
+          "pos",
+          "ceiling",
+          "cap",
+          "b",
+          "coprime",
+          "a"
+        ],
+        "link": "Qae.recorded_information",
+        "path": [
+          "∃",
+          "∃",
+          "∃",
+          "∃",
+          "∃",
+          "∃",
+          "∃",
+          "∧2"
+        ],
+        "reach": {
+          "M4": [
+            "Qae.live_stamp",
+            "Qae.limit",
+            "Qae.trajectory"
+          ],
+          "M5": [
+            "Qae.reading",
+            "Qae.decode_word",
+            "Qae.read_key",
+            "Qae.stamp_exact",
+            "Qae.stamp_code",
+            "Qae.stamp"
+          ],
+          "M6": [
+            "Qae.reading",
+            "Qae.decode_word",
+            "Qae.read_key",
+            "Qae.stamp_exact"
+          ]
+        },
+        "reach2": {
+          "M5": [
+            "Qae.live_stamp",
+            "Qae.enter",
+            "Qae.accepted_iff",
+            "Qae.stamp_exact",
+            "Qae.stamp_code",
+            "Qae.stamp"
+          ],
+          "M6": [
+            "Qae.live_stamp",
+            "Qae.enter",
+            "Qae.accepted_iff",
+            "Qae.stamp_exact"
+          ]
+        }
+      },
+      {
+        "cites": [
+          "Qae.reading",
+          "Qae.decode_word",
+          "Qae.live_stamp"
+        ],
+        "cols": [
+          "M4",
+          "M5",
+          "M6"
+        ],
+        "hyps": [
+          "budget",
+          "pos",
+          "ceiling",
+          "cap",
+          "b",
+          "coprime",
+          "a"
+        ],
+        "link": "Qae.recorded_information",
+        "path": [
+          "∃",
+          "∃",
+          "∃",
+          "∃",
+          "∃",
+          "∃",
+          "∃",
+          "∧3"
+        ],
+        "reach": {
+          "M4": [
+            "Qae.live_stamp",
+            "Qae.limit",
+            "Qae.trajectory"
+          ],
+          "M5": [
+            "Qae.reading",
+            "Qae.decode_word",
+            "Qae.read_key",
+            "Qae.stamp_exact",
+            "Qae.stamp_code",
+            "Qae.stamp"
+          ],
+          "M6": [
+            "Qae.reading",
+            "Qae.decode_word",
+            "Qae.read_key",
+            "Qae.stamp_exact"
+          ]
+        },
+        "reach2": {
+          "M5": [
+            "Qae.live_stamp",
+            "Qae.enter",
+            "Qae.accepted_iff",
+            "Qae.stamp_exact",
+            "Qae.stamp_code",
+            "Qae.stamp"
+          ],
+          "M6": [
+            "Qae.live_stamp",
+            "Qae.enter",
+            "Qae.accepted_iff",
+            "Qae.stamp_exact"
+          ]
+        }
+      },
+      {
+        "cites": [
+          "Qae.reading",
+          "Qae.decode_word",
+          "Qae.live_stamp"
+        ],
+        "cols": [
+          "M4",
+          "M5",
+          "M6"
+        ],
+        "hyps": [
+          "pos",
+          "budget",
+          "ceiling",
+          "cap",
+          "b",
+          "coprime",
+          "a"
+        ],
+        "link": "Qae.recorded_information",
+        "path": [
+          "∃",
+          "∃",
+          "∃",
+          "∃",
+          "∃",
+          "∃",
+          "∃",
+          "∧4"
+        ],
+        "reach": {
+          "M4": [
+            "Qae.live_stamp",
+            "Qae.limit",
+            "Qae.trajectory"
+          ],
+          "M5": [
+            "Qae.reading",
+            "Qae.decode_word",
+            "Qae.read_key",
+            "Qae.stamp_exact",
+            "Qae.stamp_code",
+            "Qae.stamp"
+          ],
+          "M6": [
+            "Qae.reading",
+            "Qae.decode_word",
+            "Qae.read_key",
+            "Qae.stamp_exact"
+          ]
+        },
+        "reach2": {
+          "M5": [
+            "Qae.live_stamp",
+            "Qae.enter",
+            "Qae.accepted_iff",
+            "Qae.stamp_exact",
+            "Qae.stamp_code",
+            "Qae.stamp"
+          ],
+          "M6": [
+            "Qae.live_stamp",
+            "Qae.enter",
+            "Qae.accepted_iff",
+            "Qae.stamp_exact"
+          ]
+        }
+      },
+      {
+        "cites": [
+          "Qae.reading",
+          "Qae.live_stamp",
+          "Qae.accepted_iff",
+          "Qae.stamp_exact"
+        ],
+        "cols": [
+          "M4",
+          "M5",
+          "M6"
+        ],
+        "hyps": [
+          "budget",
+          "pos",
+          "ceiling",
+          "cap",
+          "b",
+          "coprime",
+          "a"
+        ],
+        "link": "Qae.live_stamp",
+        "path": [
+          "∃",
+          "∃",
+          "∃",
+          "∃",
+          "∃",
+          "∃",
+          "∃",
+          "∧5"
+        ],
+        "reach": {
+          "M4": [
+            "Qae.live_stamp",
+            "Qae.limit",
+            "Qae.trajectory"
+          ],
+          "M5": [
+            "Qae.live_stamp",
+            "Qae.enter",
+            "Qae.accepted_iff",
+            "Qae.stamp_exact",
+            "Qae.stamp_code",
+            "Qae.stamp"
+          ],
+          "M6": [
+            "Qae.live_stamp",
+            "Qae.enter",
+            "Qae.accepted_iff",
+            "Qae.stamp_exact"
+          ]
+        },
+        "reach2": {
+          "M5": [
+            "Qae.reading",
+            "Qae.decode_word",
+            "Qae.read_key",
+            "Qae.stamp_exact",
+            "Qae.stamp_code",
+            "Qae.stamp"
+          ],
+          "M6": [
+            "Qae.reading",
+            "Qae.decode_word",
+            "Qae.read_key",
+            "Qae.stamp_exact"
+          ]
+        }
+      },
+      {
+        "cites": [
+          "Qae.reading",
+          "Qae.recover",
+          "Qae.period_drop",
+          "Qae.group",
+          "Qae.period_scale",
+          "Qae.dist"
+        ],
+        "cols": [
+          "M4",
+          "M5",
+          "M6"
+        ],
+        "hyps": [
+          "budget",
+          "pos",
+          "ceiling",
+          "cap",
+          "b",
+          "coprime",
+          "a"
+        ],
+        "link": "Qae.recorded_information",
+        "path": [
+          "∃",
+          "∃",
+          "∃",
+          "∃",
+          "∃",
+          "∃",
+          "∃",
+          "∧6",
+          "∃"
+        ],
+        "reach": {
+          "M4": [
+            "Qae.live_stamp",
+            "Qae.limit",
+            "Qae.trajectory"
+          ],
+          "M5": [
+            "Qae.reading",
+            "Qae.decode_word",
+            "Qae.read_key",
+            "Qae.stamp_exact",
+            "Qae.stamp_code",
+            "Qae.stamp"
+          ],
+          "M6": [
+            "Qae.reading",
+            "Qae.decode_word",
+            "Qae.read_key",
+            "Qae.stamp_exact"
+          ]
+        },
+        "reach2": {
+          "M5": [
+            "Qae.live_stamp",
+            "Qae.enter",
+            "Qae.accepted_iff",
+            "Qae.stamp_exact",
+            "Qae.stamp_code",
+            "Qae.stamp"
+          ],
+          "M6": [
+            "Qae.live_stamp",
+            "Qae.enter",
+            "Qae.accepted_iff",
+            "Qae.stamp_exact"
+          ]
+        }
+      },
+      {
+        "cites": [
+          "Qae.reading",
+          "Qae.decode_word",
+          "Qae.live_stamp",
+          "Qae.Circle.fisher_sum",
+          "Qae.Circle.one_mul",
+          "Qae.Laws.unit"
+        ],
+        "cols": [
+          "M1",
+          "M4",
+          "M5",
+          "M6"
+        ],
+        "hyps": [
+          "budget",
+          "pos",
+          "ceiling",
+          "cap",
+          "b",
+          "coprime",
+          "a"
+        ],
+        "link": "Qae.recorded_information",
+        "path": [
+          "∃",
+          "∃",
+          "∃",
+          "∃",
+          "∃",
+          "∃",
+          "∃",
+          "∧7"
+        ],
+        "reach": {
+          "M1": [
+            "Qae.reading",
+            "Qae.Circle.fisher_sum"
+          ],
+          "M4": [
+            "Qae.live_stamp",
+            "Qae.limit",
+            "Qae.trajectory"
+          ],
+          "M5": [
+            "Qae.reading",
+            "Qae.decode_word",
+            "Qae.read_key",
+            "Qae.stamp_exact",
+            "Qae.stamp_code",
+            "Qae.stamp"
+          ],
+          "M6": [
+            "Qae.reading",
+            "Qae.decode_word",
+            "Qae.read_key",
+            "Qae.stamp_exact"
+          ]
+        },
+        "reach2": {
+          "M5": [
+            "Qae.live_stamp",
+            "Qae.enter",
+            "Qae.accepted_iff",
+            "Qae.stamp_exact",
+            "Qae.stamp_code",
+            "Qae.stamp"
+          ],
+          "M6": [
+            "Qae.live_stamp",
+            "Qae.enter",
+            "Qae.accepted_iff",
+            "Qae.stamp_exact"
+          ]
+        }
+      }
+    ],
+    "hypotheses": [
+      "pos",
+      "ceiling",
+      "cap",
+      "budget",
+      "a",
+      "b",
+      "coprime"
+    ],
+    "coarse": false,
+    "omitted": 0,
+    "route_only": false
+  },
+  "secondary_check": {
+    "all_criteria_match": true,
+    "checks": [
+      {
+        "how": "restored",
+        "key": "image",
+        "ok": true,
+        "reasons": []
+      },
+      {
+        "key": "source",
+        "ok": true,
+        "reasons": []
+      },
+      {
+        "key": "declarations",
+        "ok": true,
+        "reasons": [],
+        "recomputed": 281,
+        "recorded": 281,
+        "theorems": 199
+      },
+      {
+        "alone": "b2c95feaec03076669781d5c0be0d1ad8b76cf4b5070de30d07ad459ee900ae1",
+        "how": "alone",
+        "key": "graph_digest",
+        "ok": true,
+        "reasons": [],
+        "recorded": "b2c95feaec03076669781d5c0be0d1ad8b76cf4b5070de30d07ad459ee900ae1"
+      },
+      {
+        "alone": "f905dc27ae8dad287fa9d459eec300cbc30192e58e055b3c18d91a62a0e66165",
+        "how": "alone",
+        "key": "ports_digest",
+        "ok": true,
+        "reasons": [],
+        "recorded": "f905dc27ae8dad287fa9d459eec300cbc30192e58e055b3c18d91a62a0e66165"
+      },
+      {
+        "allowed": [
+          "UInt64"
+        ],
+        "changed": [],
+        "count": 1,
+        "key": "own_ports",
+        "missing": [],
+        "ok": true,
+        "reasons": [],
+        "recomputed": 1,
+        "recorded": 1,
+        "unrecorded_allowed": [],
+        "unrecorded_other": {}
+      },
+      {
+        "findings": [],
+        "key": "columns",
+        "names": 29,
+        "ok": true,
+        "reasons": []
+      },
+      {
+        "findings": [],
+        "key": "routes",
+        "ok": true,
+        "reasons": [],
+        "recorded": 4,
+        "roots": 1,
+        "same": 4
+      },
+      {
+        "key": "new_m1",
+        "ok": true,
+        "reasons": [],
+        "recorded": true,
+        "theorems": 1,
+        "unreached": []
+      }
+    ],
+    "strict_issues": []
+  }
+}

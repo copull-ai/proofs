@@ -43,7 +43,8 @@ if (( $# == 0 )) || [[ $# == 2 && $1 == --jobs ]]; then
         certificates/gln-ramanujan-selberg-witnesses certificates/gln-hecke-landau-radical \
         certificates/stabilizer-renyi-rank3-floor certificates/stabilizer-short-shells \
         certificates/stabilizer-four-lines certificates/stabilizer-inverse-cost \
-        certificates/qldpc-coset-realtime-decoder certificates/magic-state-stabilizer-rank
+        certificates/qldpc-coset-realtime-decoder certificates/magic-state-stabilizer-rank \
+        certificates/qae-chebyshev-fisher-lower-bound
 fi
 case " $* " in
     *" --jobs "*|*" -j "*) "$work/verify" --nanoda "$@" | LC_ALL=C sort ;;

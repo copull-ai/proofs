@@ -1,0 +1,408 @@
+{
+  "mutations": [
+    {
+      "test": "unmodified",
+      "expected": "accept",
+      "observed": "accept"
+    },
+    {
+      "test": "125 line 1 field 1 from QAE to QAC",
+      "expected": "QAE",
+      "observed": "QAE"
+    },
+    {
+      "test": "125 line 1 field 3 from 125 to 126",
+      "expected": "scale",
+      "observed": "scale"
+    },
+    {
+      "test": "125 line 1 field 6 from 65536 to 65535",
+      "expected": "radix",
+      "observed": "radix"
+    },
+    {
+      "test": "125 line 1 field 7 from 128 to 129",
+      "expected": "cell count",
+      "observed": "cell count"
+    },
+    {
+      "test": "125 line 2 field 2 from 1 to 01",
+      "expected": "leading zero",
+      "observed": "leading zero"
+    },
+    {
+      "test": "125 line 2 field 4 from 1074 to -1",
+      "expected": "unsigned decimal",
+      "observed": "unsigned decimal"
+    },
+    {
+      "test": "125 line 2 field 5 from 272136 to 18446744073709551616",
+      "expected": "number out of range",
+      "observed": "number out of range"
+    },
+    {
+      "test": "125 line 2 field 6 from 33646074 to 33646075",
+      "expected": "Fisher margin",
+      "observed": "Fisher margin"
+    },
+    {
+      "test": "125 line 2 field 7 from 1088544 to 1088543",
+      "expected": "angular information",
+      "observed": "angular information"
+    },
+    {
+      "test": "125 line 3 field 3 from 1074 to 1073",
+      "expected": "batch query count",
+      "observed": "batch query count"
+    },
+    {
+      "test": "125 line 3 field 4 from 272136 to 272135",
+      "expected": "batch Fisher weight",
+      "observed": "batch Fisher weight"
+    },
+    {
+      "test": "125 line 3 field 6 from 11 to 0",
+      "expected": "multiplicity or order",
+      "observed": "multiplicity or order"
+    },
+    {
+      "test": "125 line 3 field 7 from 1 to 0",
+      "expected": "multiplicity or order",
+      "observed": "multiplicity or order"
+    },
+    {
+      "test": "125 line 3 field 5 from 0 to 126",
+      "expected": "number out of range",
+      "observed": "number out of range"
+    },
+    {
+      "test": "125 line 4 field 2 from 0 to 1",
+      "expected": "number of blocks",
+      "observed": "number of blocks"
+    },
+    {
+      "test": "125 line 5 field 2 from 1 to 2",
+      "expected": "fixed round count",
+      "observed": "fixed round count"
+    },
+    {
+      "test": "125 line 6 field 2 from 125 to 123",
+      "expected": "absent probe",
+      "observed": "absent probe"
+    },
+    {
+      "test": "125 line 6 field 4 from 26 to 27",
+      "expected": "coprime witness",
+      "observed": "coprime witness"
+    },
+    {
+      "test": "125 line 6 field 5 from 29 to 30",
+      "expected": "coprime witness",
+      "observed": "coprime witness"
+    },
+    {
+      "test": "125 line 7 field 3 from 7318367229183026 to 7318367229183027",
+      "expected": "scalar mismatch",
+      "observed": "scalar mismatch"
+    },
+    {
+      "test": "125 line 8 field 2 from 19 to 18",
+      "expected": "deterministic shots",
+      "observed": "deterministic shots"
+    },
+    {
+      "test": "125 line 8 field 3 from 45 to 46",
+      "expected": "ordinary shots",
+      "observed": "ordinary shots"
+    },
+    {
+      "test": "125 line 8 field 4 from 90 to 89",
+      "expected": "dyadic exponent",
+      "observed": "dyadic exponent"
+    },
+    {
+      "test": "125 line 8 field 5 from 2309359792481605422138 to 2309359792481605422137",
+      "expected": "binary overlap",
+      "observed": "binary overlap"
+    },
+    {
+      "test": "125 line 8 field 6 from 2475880078570760549798248448 to 2475880078570760549798248447",
+      "expected": "binary prior denominator",
+      "observed": "binary prior denominator"
+    },
+    {
+      "test": "125 line 8 field 5 from 2309359792481605422138 to 99999999999999999999999999999999999999999999999999999999999999999999999999999999",
+      "expected": "wide arithmetic overflow",
+      "observed": "wide arithmetic overflow"
+    },
+    {
+      "test": "125 line 8 field 5 from 2309359792481605422138 to 888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888",
+      "expected": "invalid token",
+      "observed": "invalid token"
+    },
+    {
+      "test": "125 line 9 field 3 from 1000000 to 1000001",
+      "expected": "lower endpoint",
+      "observed": "lower endpoint"
+    },
+    {
+      "test": "125 line 9 field 5 from 209 to 210",
+      "expected": "mean risk numerator",
+      "observed": "mean risk numerator"
+    },
+    {
+      "test": "125 line 9 field 6 from 326563200 to 326563199",
+      "expected": "mean risk denominator",
+      "observed": "mean risk denominator"
+    },
+    {
+      "test": "125 line 10 field 3 from 11981 to 0",
+      "expected": "gap",
+      "observed": "gap"
+    },
+    {
+      "test": "125 line 11 field 3 from 23968 to 23969",
+      "expected": "tail threshold",
+      "observed": "tail threshold"
+    },
+    {
+      "test": "125 line 11 field 3 from 23968 to 23967",
+      "expected": "next gap still certified",
+      "observed": "next gap still certified"
+    },
+    {
+      "test": "125 line 11 field 4 from 3355771895424 to 3355771895425",
+      "expected": "tail mass",
+      "observed": "tail mass"
+    },
+    {
+      "test": "125 line 11 field 5 from 67108864000000 to 67108864000001",
+      "expected": "tail normalizer",
+      "observed": "tail normalizer"
+    },
+    {
+      "test": "125 line 11 field 6 from 25741632 to 25741631",
+      "expected": "scaled numerator",
+      "observed": "scaled numerator"
+    },
+    {
+      "test": "125 line 11 field 7 from 20000000 to 10000000",
+      "expected": "radius denominator",
+      "observed": "radius denominator"
+    },
+    {
+      "test": "125 line 34 field 4 from 700 to 699",
+      "expected": "budget convention",
+      "observed": "budget convention"
+    },
+    {
+      "test": "125 line 36 field 3 from 119 to 120",
+      "expected": "concentrated budget or weight",
+      "observed": "concentrated budget or weight"
+    },
+    {
+      "test": "125 line 37 field 2 from 4 to 5",
+      "expected": "four-round path",
+      "observed": "four-round path"
+    },
+    {
+      "test": "125 line 37 field 3 from 216226 to 216225",
+      "expected": "worked trajectory",
+      "observed": "worked trajectory"
+    },
+    {
+      "test": "125 line 38 field 4 from 23859 to 23858",
+      "expected": "batch Fisher weight",
+      "observed": "batch Fisher weight"
+    },
+    {
+      "test": "125 line 42 field 4 from 844429687390908 to 844429687390909",
+      "expected": "scalar mismatch",
+      "observed": "scalar mismatch"
+    },
+    {
+      "test": "trailing token",
+      "expected": "extra data",
+      "observed": "extra data"
+    },
+    {
+      "test": "truncation",
+      "expected": "unexpected end",
+      "observed": "unexpected end"
+    },
+    {
+      "test": "embedded zero",
+      "expected": "invalid token",
+      "observed": "invalid token"
+    },
+    {
+      "test": "non-ASCII token",
+      "expected": "invalid token",
+      "observed": "invalid token"
+    }
+  ],
+  "example_sweep": {
+    "rule": "Change exactly one whitespace-delimited token at a time in each file. Increment decimal tokens. Append X to other tokens. Require a parser rejection with an explicit diagnostic.",
+    "rejections": 6916,
+    "unexpected": 0
+  },
+  "lean_basis": "Each control imports the retained Pruned module, opens Qae, and checks the supplied example. Replace the unique indicated substring to obtain its rejected companion.",
+  "lean_controls": [
+    {
+      "name": "slope",
+      "correct": "4*weight",
+      "replacement": "5*weight",
+      "control": "accepted",
+      "mutant": "rejected",
+      "reason": "type mismatch",
+      "example": [
+        "open Qae.Circle",
+        "example {R : Type} [Add R] [Mul R] [Neg R] [OfNat R 0] [OfNat R 1] [Laws R] {x y : R}",
+        "    (h : x*x+y*y=1) (n : Nat) :",
+        "    slope x y n * slope x y n = number R (4*weight n) * noise (hit x y n) :=",
+        "  fisher_identity h n"
+      ]
+    },
+    {
+      "name": "efficiency",
+      "correct": "n ≤ m",
+      "replacement": "n < m",
+      "control": "accepted",
+      "mutant": "rejected",
+      "reason": "type mismatch",
+      "example": [
+        "example (m n : Nat) (p : 0 < m) :",
+        "  m * weight n ≤ weight m * cost n ↔ n ≤ m := efficiency_iff p n"
+      ]
+    },
+    {
+      "name": "shared",
+      "correct": "¬ Separates",
+      "replacement": "Separates",
+      "control": "accepted",
+      "mutant": "rejected",
+      "reason": "type mismatch",
+      "example": [
+        "example (d e p : Nat) (a : Period p d) (b : Period p e) (l : 1 < p) :",
+        "    ¬ Separates d e := shared_shift l a b"
+      ]
+    },
+    {
+      "name": "folded",
+      "correct": "1=0",
+      "replacement": "1=1",
+      "control": "accepted",
+      "mutant": "rejected",
+      "reason": "type mismatch",
+      "example": [
+        "example : Identifies 3 5 ↔ 1=0 ∨ 2=0 := folded_pair_iff 1 2"
+      ]
+    },
+    {
+      "name": "shift",
+      "correct": "X N r :=",
+      "replacement": "X N (r+1) :=",
+      "control": "accepted",
+      "mutant": "rejected",
+      "reason": "type mismatch",
+      "example": [
+        "example (p : Nat → Nat → Nat) (e : Nat → Nat) (X N r k : Nat) (pos : 0 < r) :",
+        "  valley (pairs p X N) r k ≤ tail p e X N r := ziv_zakai p e X N r k pos"
+      ]
+    },
+    {
+      "name": "distance",
+      "correct": "H*H ≤ x*x+v*v",
+      "replacement": "x*x+v*v ≤ H*H",
+      "control": "accepted",
+      "mutant": "rejected",
+      "reason": "type mismatch",
+      "example": [
+        "example (p q f : Nat → Nat) (k n x u v H : Nat)",
+        "    (hp : total p k = n) (hq : total q k = n)",
+        "    (a : ∀ i, i < k → f i*f i ≤ p i*q i)",
+        "    (l : x*n ≤ H*total f k) (b : H*H ≤ x*x+v*v) (c : u+v=H) :",
+        "    u*n ≤ H*total (fun i => overlap (p i) (q i)) k :=",
+        "  overlap_ticks p q f k n x u v H hp hq a l b c"
+      ]
+    },
+    {
+      "name": "entry",
+      "correct": "33646074",
+      "replacement": "33646075",
+      "control": "accepted",
+      "mutant": "rejected",
+      "reason": "false closed computation",
+      "example": [
+        "example : stamp 125 1074 9992 4 4 33646074 125 112 26 29 = 7318367229183026 := by decide"
+      ]
+    },
+    {
+      "name": "alias",
+      "correct": "26 29",
+      "replacement": "26 30",
+      "control": "accepted",
+      "mutant": "rejected",
+      "reason": "false closed computation",
+      "example": [
+        "example : stamp 125 1074 9992 4 4 33646074 125 112 26 29 = 7318367229183026 := by decide"
+      ]
+    },
+    {
+      "name": "range",
+      "correct": "65536 0 9",
+      "replacement": "0 0 0",
+      "control": "accepted",
+      "mutant": "rejected",
+      "reason": "false closed computation",
+      "example": [
+        "example : stamp 1 65536 0 9 0 0 0 0 1 0 = 0 := by decide"
+      ]
+    },
+    {
+      "name": "readout",
+      "correct": "c.toNat g.toNat",
+      "replacement": "h.toNat g.toNat",
+      "control": "accepted",
+      "mutant": "rejected",
+      "reason": "type mismatch",
+      "example": [
+        "example (m q b h c g i j u v : UInt64) :",
+        "  0 < (stamp m q b h c g i j u v).toNat ↔",
+        "  Valid m.toNat q.toNat b.toNat h.toNat c.toNat g.toNat i.toNat j.toNat u.toNat v.toNat :=",
+        "  accepted_iff m q b h c g i j u v"
+      ]
+    },
+    {
+      "name": "deadline",
+      "correct": "t < 65536",
+      "replacement": "t ≤ 65536",
+      "control": "accepted",
+      "mutant": "rejected",
+      "reason": "type mismatch",
+      "example": [
+        "example (m i j : UInt64) (d s : Nat → Nat) (t : Nat)",
+        "    (lo : 0 < m.toNat) (hi : m.toNat < 1001) (cap : Within m.toNat d s t)",
+        "    (a : Active d s t i.toNat) (b : Active d s t j.toNat) :",
+        "    (∃ Q B H C G U V : UInt64,",
+        "      0 < (stamp m Q B H C G i j U V).toNat ∧",
+        "      Q.toNat = bill d s t ∧ B.toNat+65536*H.toNat = power d s t ∧",
+        "      G.toNat = margin m.toNat (bill d s t) (power d s t)) ↔",
+        "    bill d s t < 65536 ∧ Primitive (degree i.toNat) (degree j.toNat) :=",
+        "    issuable_iff m i j d s t lo hi cap a b"
+      ]
+    }
+  ],
+  "independent_census": [
+    "PASS 727727 odd rotations in residue rings of orders 1 through 32",
+    "PASS 32767 nonempty supports on 285 grids, 426 ambiguous",
+    "PASS 203433 equal-mass pairs, all eight decision rules",
+    "PASS 49 two-outcome estimates, raw 0 2 0, envelope and minimum tail 2 2 0",
+    "M=125 i=125 j=112 pairs=1082332456170 witnesses=261 valid=282488771060370 bits=49 unused=18446461584938491245 extensions=17088502 extension_bits=25",
+    "M=260 i=260 j=226 pairs=2241947011048 witnesses=126 valid=282485323392048 bits=49 unused=18446461588386159567 extensions=8170050 extension_bits=23",
+    "M=540 i=540 j=465 pairs=4647087713972 witnesses=61 valid=283472350552292 bits=49 unused=18446460601358999323 extensions=3888120 extension_bits=22",
+    "M=1000 i=1000 j=639 pairs=8598395503896 witnesses=32 valid=275148656124672 bits=48 unused=18446468925053426943 extensions=2073408 extension_bits=21",
+    "PASS 1374825 positive-depth redistributions"
+  ],
+  "scalar": "PASS 3291856 scalar tests, 169230 valid, 3122626 rejected"
+}

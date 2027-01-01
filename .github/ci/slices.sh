@@ -24,7 +24,8 @@ while read -r cert src digest; do
           $unit == RamanujanSelbergWitnesses || $unit == HeckeLandauRadical ||
           $unit == RenyiFloor || $unit == WalshShells || $unit == FourLines ||
           $unit == InverseCost || $unit == QldpcCosetRealtimeDecoder ||
-          $unit == MagicStateStabilizerRank ]]; then
+          $unit == MagicStateStabilizerRank ||
+          $unit == QaeChebyshevFisherLowerBound ]]; then
         flags=(-j1 -DElab.async=false)
     fi
     lean "${flags[@]}" --root="${src%/*}" -o "$out/$unit.olean" -c "$out/$unit.c" "$src"

@@ -1,6 +1,6 @@
 {
   "author": "Natsuki Yamaguchi",
-  "base_commit": "91ea409ddaf486306d98c7c034bfe899e6a852df",
+  "base_commit": "f05cbda35cb4fe36b57d6e908aa7b0447ea32719",
   "certificates": [
     {
       "lean_path": "certificates/autocorrelation/proof/BarnardSteinerbergerComplete.lean",
@@ -829,6 +829,64 @@
         "ConeReplay.verified_stream_cover",
         "ConeReplay.accepted_reference",
         "ConeReplay.typed_lookup"
+      ]
+    },
+    {
+      "lean_path": "certificates/qae-chebyshev-fisher-lower-bound/proof/QaeChebyshevFisherLowerBound.lean",
+      "license": "LicenseRef-NatsukiYamaguchi-Academic-NC-1.0",
+      "source_sha256": "cfff819bf02a4f94914257c9b751eecc3432bbd7ecdfd03cea83dc6bfb44b196",
+      "theorems": [
+        "Qae.Circle.chebyshev",
+        "Qae.Circle.tangent",
+        "Qae.Circle.fisher_identity",
+        "Qae.Circle.fisher_sum",
+        "Qae.Circle.cramer_rao",
+        "Qae.efficiency_iff",
+        "Qae.outside",
+        "Qae.trajectory",
+        "Qae.cap_iff",
+        "Qae.mixed_boundary",
+        "Qae.translation_iff",
+        "Qae.shared_shift",
+        "Qae.folded_pair_iff",
+        "Qae.three_probes",
+        "Qae.binary_optimum",
+        "Qae.two_point",
+        "Qae.envelope_iff",
+        "Qae.valley_monotone",
+        "Qae.ziv_zakai",
+        "Qae.affinity",
+        "Qae.overlap_ticks",
+        "Qae.certified_tail",
+        "Qae.stamp_exact",
+        "Qae.accepted_iff",
+        "Qae.decode_iff",
+        "Qae.quotient_read",
+        "Qae.decode_word",
+        "Qae.live_stamp",
+        "Qae.issuable_iff",
+        "Qae.recorded_information",
+        "Qae.period_class",
+        "Qae.folded_family_iff",
+        "Qae.folded_triple_iff",
+        "Qae.Circle.norm",
+        "Qae.Circle.mean_square",
+        "Qae.Circle.accumulated",
+        "Qae.Circle.determinant",
+        "Qae.block",
+        "Qae.cofactors",
+        "Qae.recover",
+        "Qae.shifted_bound",
+        "Qae.arithmetic",
+        "Qae.pack_read",
+        "Qae.stamp_code",
+        "Qae.prepare",
+        "Qae.enter",
+        "Qae.Circle.adaptive_fisher",
+        "Qae.merge",
+        "Qae.push",
+        "Qae.concentrate",
+        "Qae.shot_extrema"
       ]
     },
     {
@@ -2882,6 +2940,6 @@
       "title": "IMO 2001 \u00b7 P6"
     }
   ],
-  "version": "0.41",
+  "version": "0.42",
   "website": "https://copull.ai"
 }

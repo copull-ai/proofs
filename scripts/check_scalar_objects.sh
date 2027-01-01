@@ -78,6 +78,7 @@ separate=(
     certificates/stabilizer-inverse-cost/c99/inverse_cost_scalar.c
     certificates/qldpc-coset-realtime-decoder/c99/qldpc_coset_realtime_scalar.c
     certificates/magic-state-stabilizer-rank/c99/magic_state_stabilizer_rank_scalar.c
+    certificates/qae-chebyshev-fisher-lower-bound/c99/qae_chebyshev_fisher_scalar.c
 )
 for source in "${embedded[@]}" "${separate[@]}"; do
     tag=$(basename "$source" .c)

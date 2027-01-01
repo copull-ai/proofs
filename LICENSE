@@ -9,6 +9,14 @@ and documentation in this revision, with the following exceptions.
 * certificates/hadamard/proof/Hadamard2396.lean is distributed under
   CC BY 4.0. Matrix data by Robert Hanson (2026), adapted by Natsuki
   Yamaguchi (2026). See LICENSES/CC-BY-4.0.txt.
+* Files added in version 0.42 under LicenseRef-NatsukiYamaguchi-Academic-NC-1.0
+  - certificates/qae-chebyshev-fisher-lower-bound/Makefile
+  - certificates/qae-chebyshev-fisher-lower-bound/c99/finite_checks.c
+  - certificates/qae-chebyshev-fisher-lower-bound/c99/qae_chebyshev_fisher_cert.c
+  - certificates/qae-chebyshev-fisher-lower-bound/c99/qae_chebyshev_fisher_scalar.c
+  - certificates/qae-chebyshev-fisher-lower-bound/c99/stamp_tests.c
+  - certificates/qae-chebyshev-fisher-lower-bound/proof/QaeChebyshevFisherLowerBound.lean
+  See LICENSES/LicenseRef-NatsukiYamaguchi-Academic-NC-1.0.txt.
 * Files added in version 0.41 under LicenseRef-NatsukiYamaguchi-Academic-NC-1.0
   - certificates/gln-hecke-landau-radical/proof/HeckeLandauRadical.lean
   - certificates/gln-ramanujan-selberg-witnesses/proof/RamanujanSelbergWitnesses.lean

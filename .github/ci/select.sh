@@ -44,7 +44,8 @@ while IFS= read -r -d '' path; do
         certificates/gln-ramanujan-selberg-witnesses/*|certificates/gln-hecke-landau-radical/*|\
         certificates/stabilizer-renyi-rank3-floor/*|certificates/stabilizer-short-shells/*|\
         certificates/stabilizer-four-lines/*|certificates/stabilizer-inverse-cost/*|\
-        certificates/qldpc-coset-realtime-decoder/*|certificates/magic-state-stabilizer-rank/*)
+        certificates/qldpc-coset-realtime-decoder/*|certificates/magic-state-stabilizer-rank/*|\
+        certificates/qae-chebyshev-fisher-lower-bound/*)
             IFS=/ read -r shelf edition rest <<< "$path"
             echo "$edition" >> "$PLAN/native" ;;
         certificates/heavyweight-quantum/*|certificates/kagome-nmr/*)
@@ -107,6 +108,7 @@ while read -r dir source module; do
         stabilizer-inverse-cost) host=certificates/$dir/c99/inverse_cost_cert.c ;;
         qldpc-coset-realtime-decoder) host=certificates/$dir/c99/qldpc_coset_realtime_decoder_cert.c ;;
         magic-state-stabilizer-rank) host=certificates/$dir/c99/magic_state_stabilizer_rank_cert.c ;;
+        qae-chebyshev-fisher-lower-bound) host=certificates/$dir/c99/qae_chebyshev_fisher_cert.c ;;
     esac
     if [[ -v changed[$src] || -v changed[$c] || -v changed[$host] ]]; then
         [[ -f $host && -f $c && -f $src ]]
@@ -151,6 +153,7 @@ stabilizer-four-lines c99/four_lines_scalar FourLines
 stabilizer-inverse-cost c99/inverse_cost_scalar InverseCost
 qldpc-coset-realtime-decoder c99/qldpc_coset_realtime_scalar QldpcCosetRealtimeDecoder
 magic-state-stabilizer-rank c99/magic_state_stabilizer_rank_scalar MagicStateStabilizerRank
+qae-chebyshev-fisher-lower-bound c99/qae_chebyshev_fisher_scalar QaeChebyshevFisherLowerBound
 PAIRS
 for list in lean native pairs; do
     sort -u -o "$PLAN/$list" "$PLAN/$list"

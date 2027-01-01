@@ -1,0 +1,25 @@
+{
+  "sha256": "cfff819bf02a4f94914257c9b751eecc3432bbd7ecdfd03cea83dc6bfb44b196",
+  "image": "c549b1cbcc5fe28c728aa5a8f0f28698b18be923bae67f2222f7e6fc50a1f28a",
+  "module": "Pruned",
+  "source_file": "QaeChebyshevFisherLowerBound.lean",
+  "tools": {
+    "lean": "db7f559d05795e7af52e42bc966c90240a39dcb9712161c54c97afa546e20c00",
+    "leanchecker": "2b2ff08805ace61c935b023f8114ac3f7f1d3bc79cb4e8c47ef7801a5af58798",
+    "leanexport": "8298d4412a1f8986b5dbfd1d9925211778d8d320fc47b72040c8fdfdd5b603d5",
+    "nanoda_bin": "8241c5e6baa29490aa118d382f97961b208ae730fdb96545c2abed74c9ece5a8"
+  },
+  "declared_theorems": 184,
+  "constants": 284,
+  "other_axioms": 0,
+  "permitted_axioms": [],
+  "generated_c": "748b07e8ea51cfa3ac3afadf91a1425888a0f83d97069ecc8bb9ca105a24d723",
+  "checks": {
+    "leanchecker": true,
+    "ledger": true,
+    "nanoda": true
+  },
+  "ledger": "116d6337ce15275683b4a795f879cc88e297e3597552922705d2f83e8f6de7ca",
+  "nanoda_declarations": 724,
+  "role": "Additional checks on the retained build. See verify.txt for the final source check."
+}

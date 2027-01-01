@@ -1,0 +1,9 @@
+PASS 727727 odd rotations in residue rings of orders 1 through 32
+PASS 32767 nonempty supports on 285 grids, 426 ambiguous
+PASS 203433 equal-mass pairs, all eight decision rules
+PASS 49 two-outcome estimates, raw 0 2 0, envelope and minimum tail 2 2 0
+M=125 i=125 j=112 pairs=1082332456170 witnesses=261 valid=282488771060370 bits=49 unused=18446461584938491245 extensions=17088502 extension_bits=25
+M=260 i=260 j=226 pairs=2241947011048 witnesses=126 valid=282485323392048 bits=49 unused=18446461588386159567 extensions=8170050 extension_bits=23
+M=540 i=540 j=465 pairs=4647087713972 witnesses=61 valid=283472350552292 bits=49 unused=18446460601358999323 extensions=3888120 extension_bits=22
+M=1000 i=1000 j=639 pairs=8598395503896 witnesses=32 valid=275148656124672 bits=48 unused=18446468925053426943 extensions=2073408 extension_bits=21
+PASS 1374825 positive-depth redistributions

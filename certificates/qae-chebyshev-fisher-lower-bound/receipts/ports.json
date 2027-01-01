@@ -1,0 +1,65 @@
+{
+  "agree": true,
+  "roles": {
+    "input": {
+      "agree": 10,
+      "differ": 0,
+      "entries": 10,
+      "positions": 10,
+      "unbound": 0
+    },
+    "intermediate": {
+      "agree": 0,
+      "differ": 0,
+      "entries": 2,
+      "positions": 0,
+      "unbound": 2
+    },
+    "output": {
+      "agree": 1,
+      "differ": 0,
+      "entries": 1,
+      "positions": 1,
+      "unbound": 0
+    },
+    "state": {
+      "agree": 0,
+      "differ": 0,
+      "entries": 1,
+      "positions": 0,
+      "unbound": 1
+    },
+    "total": {
+      "agree": 11,
+      "differ": 0,
+      "entries": 14,
+      "positions": 11,
+      "unbound": 3
+    }
+  },
+  "source": "748b07e8ea51cfa3ac3afadf91a1425888a0f83d97069ecc8bb9ca105a24d723",
+  "ports": {
+    "l_Qae_stamp": {
+      "args": [
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64
+      ],
+      "result": 64
+    }
+  },
+  "body_widths": [
+    8,
+    64
+  ],
+  "carry_bits": 0,
+  "stored_result_bits": 64,
+  "implementation": "Stateless. Ten input words, one output word. Local temporaries and optional external record storage have no ABI ports."
+}
