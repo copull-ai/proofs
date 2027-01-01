@@ -1,0 +1,9 @@
+{
+  "author": "Natsuki Yamaguchi",
+  "lean": "4.36.0",
+  "repository": "https://github.com/copull-ai/proofs",
+  "subjects": {
+    "proof/QldpcCosetRealtimeDecoder.lean": "37dad2790c21bbd199b228ac8de832394217a5867ef56ab84ba46dd3523a0730"
+  },
+  "website": "https://copull.ai"
+}

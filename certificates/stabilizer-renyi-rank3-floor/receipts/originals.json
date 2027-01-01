@@ -1,0 +1,39 @@
+{
+  "lean": "4.36.0",
+  "author": "Natsuki Yamaguchi",
+  "website": "https://copull.ai",
+  "repository": "https://github.com/copull-ai/proofs",
+  "constants_elaboration": "lean -j1 -D Elab.async=false",
+  "basis": "The module audit covers all constants, including generated declarations. The external replay covers the dependency closure of the exported public theorems, including dependencies from Init. The roots are the entry points for the structural check.",
+  "images": [
+    {
+      "name": "proof/RenyiFloor.lean",
+      "sha256": "4ffda2b7c8ac943424e3cbd6cfed82d22474531f904af0fc50c7f47b4483f083",
+      "bytes": 15944,
+      "lines": 395,
+      "explicit_imports": 0,
+      "constants": 116,
+      "axioms": [],
+      "elaborated_public_theorems": 52,
+      "leanchecker": "pass",
+      "nanoda_declarations": 526,
+      "permitted_axioms": [],
+      "elegance": "pass",
+      "roots": [
+        "Three.transfer",
+        "Three.frameLower",
+        "Three.certified",
+        "Three.threshold",
+        "Three.uniform",
+        "Three.sharpUniform",
+        "Three.allCases",
+        "Three.decode",
+        "Three.optimal",
+        "Three.combine",
+        "Three.bounded",
+        "Three.recorded",
+        "Three.appendMoment"
+      ]
+    }
+  ]
+}

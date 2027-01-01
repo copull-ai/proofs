@@ -9,6 +9,33 @@ and documentation in this revision, with the following exceptions.
 * certificates/hadamard/proof/Hadamard2396.lean is distributed under
   CC BY 4.0. Matrix data by Robert Hanson (2026), adapted by Natsuki
   Yamaguchi (2026). See LICENSES/CC-BY-4.0.txt.
+* Files added in version 0.41 under LicenseRef-NatsukiYamaguchi-Academic-NC-1.0
+  - certificates/gln-hecke-landau-radical/proof/HeckeLandauRadical.lean
+  - certificates/gln-ramanujan-selberg-witnesses/proof/RamanujanSelbergWitnesses.lean
+  - certificates/magic-state-stabilizer-rank/c99/magic_state_stabilizer_rank_cert.c
+  - certificates/magic-state-stabilizer-rank/c99/magic_state_stabilizer_rank_scalar.c
+  - certificates/magic-state-stabilizer-rank/c99/test_scalar.c
+  - certificates/magic-state-stabilizer-rank/proof/MagicStateStabilizerRank.lean
+  - certificates/qldpc-coset-realtime-decoder/c99/qldpc_coset_realtime_decoder_cert.c
+  - certificates/qldpc-coset-realtime-decoder/c99/qldpc_coset_realtime_scalar.c
+  - certificates/qldpc-coset-realtime-decoder/c99/readout_bound.c
+  - certificates/qldpc-coset-realtime-decoder/c99/syndrome_census.c
+  - certificates/qldpc-coset-realtime-decoder/c99/vote_tests.c
+  - certificates/qldpc-coset-realtime-decoder/proof/QldpcCosetRealtimeDecoder.lean
+  - certificates/stabilizer-four-lines/c99/four_lines_cert.c
+  - certificates/stabilizer-four-lines/c99/four_lines_scalar.c
+  - certificates/stabilizer-four-lines/proof/FourLines.lean
+  - certificates/stabilizer-inverse-cost/c99/inverse_cost_cert.c
+  - certificates/stabilizer-inverse-cost/c99/inverse_cost_scalar.c
+  - certificates/stabilizer-inverse-cost/c99/stream_cert.c
+  - certificates/stabilizer-inverse-cost/proof/InverseCost.lean
+  - certificates/stabilizer-renyi-rank3-floor/c99/renyi_floor_cert.c
+  - certificates/stabilizer-renyi-rank3-floor/c99/renyi_floor_scalar.c
+  - certificates/stabilizer-renyi-rank3-floor/proof/RenyiFloor.lean
+  - certificates/stabilizer-short-shells/c99/walsh_shells_cert.c
+  - certificates/stabilizer-short-shells/c99/walsh_shells_scalar.c
+  - certificates/stabilizer-short-shells/proof/WalshShells.lean
+  See LICENSES/LicenseRef-NatsukiYamaguchi-Academic-NC-1.0.txt.
 * Files added in version 0.40 under LicenseRef-NatsukiYamaguchi-Academic-NC-1.0
   - certificates/qldpc-bilayer-plates/c99/plates_bilayer_cert.c
   - certificates/qldpc-bilayer-plates/c99/plates_bilayer_generate.c

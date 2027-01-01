@@ -1,0 +1,18 @@
+{
+  "file": "QldpcCosetRealtimeDecoder.lean",
+  "lines": 545,
+  "score": 95.36,
+  "rank": "SSS [Diamond Crystal]",
+  "p1": 25.0,
+  "p2": 25.0,
+  "p3": 20.0,
+  "p4": 10.36,
+  "p5": 15.0,
+  "dead": 0,
+  "unused_hyps": 0,
+  "dups": 0,
+  "dirty_ax": 0,
+  "scalar_clean": 1,
+  "scalar_total": 1,
+  "compile_sec": 135.48
+}

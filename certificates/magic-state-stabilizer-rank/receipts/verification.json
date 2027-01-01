@@ -1,0 +1,26 @@
+{
+  "source": "proof/MagicStateStabilizerRank.lean",
+  "sha256": "83900f816abeef583782d9b6e48448de3511826356abca5e4c822717a63e8d77",
+  "toolchain": "Lean 4.36.0",
+  "selected_theorems": 62,
+  "ledger_theorems": 97,
+  "module_constants": 207,
+  "permitted_axioms": [],
+  "public_constants": 116,
+  "external_declarations": 694,
+  "ledger_scope": "every module constant, including definitions and generated declarations",
+  "kernel_scope": "transitive closure of public theorems",
+  "verification": "verify.log",
+  "score": "elegance.json",
+  "retained_files": {
+    "Pruned.c": "f0b2f185555751a4b67dad9db035d29a467b3d5118190bf0fb6c79251607b8b4",
+    "Pruned.lean": "83900f816abeef583782d9b6e48448de3511826356abca5e4c822717a63e8d77",
+    "Pruned.olean": "70080b3b4f169d9fd119d9ac0c601c5cc58cf63501828fa7913a25243df9fbdc"
+  },
+  "tools": {
+    "lean": "db7f559d05795e7af52e42bc966c90240a39dcb9712161c54c97afa546e20c00",
+    "leanchecker": "2b2ff08805ace61c935b023f8114ac3f7f1d3bc79cb4e8c47ef7801a5af58798",
+    "leanexport": "8298d4412a1f8986b5dbfd1d9925211778d8d320fc47b72040c8fdfdd5b603d5",
+    "nanoda_bin": "8241c5e6baa29490aa118d382f97961b208ae730fdb96545c2abed74c9ece5a8"
+  }
+}

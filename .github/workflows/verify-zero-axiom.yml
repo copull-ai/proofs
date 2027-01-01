@@ -117,6 +117,7 @@ jobs:
           ./scripts/test_gaussian.sh
           ./scripts/test_v039_certificates.sh
           ./scripts/test_v040_certificates.sh
+          ./scripts/test_v041_certificates.sh
           ./scripts/test_bridge.sh
           SANITIZE=1 ./scripts/test_bridge.sh --quick
           if command -v zstd >/dev/null && pkg-config --exists libzstd; then

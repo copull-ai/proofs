@@ -352,3 +352,51 @@ path = [
 precedence = "override"
 SPDX-FileCopyrightText = "2027 Natsuki Yamaguchi <https://copull.ai>"
 SPDX-License-Identifier = "LicenseRef-NatsukiYamaguchi-Academic-NC-1.0"
+
+# Version 0.41 documentation, scalar slices, MIT checkers and fixtures.
+[[annotations]]
+path = [
+  "certificates/gln-ramanujan-selberg-witnesses/**",
+  "certificates/gln-hecke-landau-radical/**",
+  "certificates/stabilizer-renyi-rank3-floor/**",
+  "certificates/stabilizer-short-shells/**",
+  "certificates/stabilizer-four-lines/**",
+  "certificates/stabilizer-inverse-cost/**",
+  "certificates/qldpc-coset-realtime-decoder/**",
+  "certificates/magic-state-stabilizer-rank/**"
+]
+precedence = "closest"
+SPDX-FileCopyrightText = "2027 Natsuki Yamaguchi <https://copull.ai>"
+SPDX-License-Identifier = "MIT"
+
+[[annotations]]
+path = [
+  "certificates/gln-hecke-landau-radical/proof/HeckeLandauRadical.lean",
+  "certificates/gln-ramanujan-selberg-witnesses/proof/RamanujanSelbergWitnesses.lean",
+  "certificates/magic-state-stabilizer-rank/c99/magic_state_stabilizer_rank_cert.c",
+  "certificates/magic-state-stabilizer-rank/c99/magic_state_stabilizer_rank_scalar.c",
+  "certificates/magic-state-stabilizer-rank/c99/test_scalar.c",
+  "certificates/magic-state-stabilizer-rank/proof/MagicStateStabilizerRank.lean",
+  "certificates/qldpc-coset-realtime-decoder/c99/qldpc_coset_realtime_decoder_cert.c",
+  "certificates/qldpc-coset-realtime-decoder/c99/qldpc_coset_realtime_scalar.c",
+  "certificates/qldpc-coset-realtime-decoder/c99/readout_bound.c",
+  "certificates/qldpc-coset-realtime-decoder/c99/syndrome_census.c",
+  "certificates/qldpc-coset-realtime-decoder/c99/vote_tests.c",
+  "certificates/qldpc-coset-realtime-decoder/proof/QldpcCosetRealtimeDecoder.lean",
+  "certificates/stabilizer-four-lines/c99/four_lines_cert.c",
+  "certificates/stabilizer-four-lines/c99/four_lines_scalar.c",
+  "certificates/stabilizer-four-lines/proof/FourLines.lean",
+  "certificates/stabilizer-inverse-cost/c99/inverse_cost_cert.c",
+  "certificates/stabilizer-inverse-cost/c99/inverse_cost_scalar.c",
+  "certificates/stabilizer-inverse-cost/c99/stream_cert.c",
+  "certificates/stabilizer-inverse-cost/proof/InverseCost.lean",
+  "certificates/stabilizer-renyi-rank3-floor/c99/renyi_floor_cert.c",
+  "certificates/stabilizer-renyi-rank3-floor/c99/renyi_floor_scalar.c",
+  "certificates/stabilizer-renyi-rank3-floor/proof/RenyiFloor.lean",
+  "certificates/stabilizer-short-shells/c99/walsh_shells_cert.c",
+  "certificates/stabilizer-short-shells/c99/walsh_shells_scalar.c",
+  "certificates/stabilizer-short-shells/proof/WalshShells.lean"
+]
+precedence = "override"
+SPDX-FileCopyrightText = "2027 Natsuki Yamaguchi <https://copull.ai>"
+SPDX-License-Identifier = "LicenseRef-NatsukiYamaguchi-Academic-NC-1.0"

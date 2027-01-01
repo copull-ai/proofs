@@ -1,0 +1,2 @@
+forward 2322, reverse 2321, blocks 10457134
+multiple interior outputs by length 1 8 64 512 4096 32768 109344 257888 554976 1149152 2337504 626100

@@ -1,0 +1,61 @@
+{
+  "lean": "4.36.0",
+  "author": "Natsuki Yamaguchi",
+  "brand": "Copull",
+  "website": "https://copull.ai",
+  "repository": "https://github.com/copull-ai/proofs",
+  "source_sha256": "d83e346a9c8383ff55e98327856a41711a19f334ca2f51adc082b17fd711c66a",
+  "compiler_output_sha256": "dfee2a912ea24211b49e851aea02ed09d661dc40e46edaecf5e1d283be2a1656",
+  "compiler_module": "Pruned",
+  "exported_symbol": "l_Budget_step",
+  "scalar_source_sha256": "7befd85e065d3694e6351d12ef29e25bbd7962f786905f2ca5a6b80aeed82f67",
+  "scalar_function_sha256": "a9a6be118706aa2887157614712d4fb81b6349e9d15e7be49475678c3f75551e",
+  "function_bytes": 2044,
+  "function_byte_offset": 1197,
+  "edited_body_lines": 0,
+  "reachable_functions": 1,
+  "operations": [
+    "lean_uint64_dec_lt",
+    "lean_uint64_add",
+    "lean_uint64_sub"
+  ],
+  "widths": [
+    {
+      "fn": "l_Budget_step",
+      "arg_count": 4,
+      "in_max_bits": 64,
+      "mid_max_bits": 64,
+      "out_bits": 64
+    }
+  ],
+  "compiler_dependencies": 0,
+  "objects": [
+    {
+      "arch": "x86_64",
+      "path": "c99/inverse_cost_scalar.o",
+      "sha256": "5b316173722523f6ca7778ca7df67df257b3f03edf569f4fa271c35095b06b4a",
+      "text_bytes": 105,
+      "undefined_symbols": 0
+    },
+    {
+      "arch": "aarch64-none-elf",
+      "path": "c99/aarch64/inverse_cost_scalar.o",
+      "sha256": "c8a446ad0071391530cb23061b366fce37c6028d76fefcf7d20dfaa0ca1fb24f",
+      "text_bytes": 96,
+      "undefined_symbols": 0
+    }
+  ],
+  "checker_sha256": "8f102bd45f04b186b9dd3d003f131daccc7f43108fe54adfa334e3b211b52bed",
+  "tested_abi": "x86_64",
+  "scalar_checks": 5392000,
+  "subspaces": 200822,
+  "nondegenerate": 91412,
+  "block_counts": [
+    384,
+    4608,
+    6528
+  ],
+  "substitutions_rejected": 10,
+  "checker_controls_rejected": 5,
+  "benchmark": "calls=37152000 sum=43114896000 cpu_seconds=0.189050"
+}

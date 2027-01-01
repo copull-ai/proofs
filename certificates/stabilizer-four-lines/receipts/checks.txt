@@ -1,0 +1,6 @@
+triangle-free graphs 41 of 64, four edges 3
+Gaussian phase strings 21936
+ordered level pairs 25, minimum row margin 15
+comparison matrices 15, minimum determinant 263500
+PASS projections, support, dominance and fourth moment
+PASS scalar comparisons 371108

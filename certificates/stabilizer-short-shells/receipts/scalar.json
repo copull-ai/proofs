@@ -1,0 +1,68 @@
+{
+  "lean": "4.36.0",
+  "author": "Natsuki Yamaguchi",
+  "brand": "Copull",
+  "website": "https://copull.ai",
+  "repository": "https://github.com/copull-ai/proofs",
+  "source_sha256": "9dbd64472dc3cb96962816c2592eb50215b76317dddd404949b42e9837fc5a72",
+  "compiler_output_sha256": "1219e7acc665f394723e176fd6208e27f4b7b744b5144047bb97c563fc3bde35",
+  "compiler_module": "Pruned",
+  "exported_symbol": "l_Shell_step",
+  "scalar_source_sha256": "a930911915b9ed123658417135cb7c6741cbe7f703a27409686c6616848674d8",
+  "scalar_function_sha256": "a9d71cb9f81690a3b7d716175a1cbf67360caf69828fc4f89fbc2c8b1b967fdd",
+  "function_bytes": 1814,
+  "function_byte_offset": 4824,
+  "edited_body_lines": 0,
+  "reachable_functions": 1,
+  "operations": [
+    "lean_uint64_dec_lt"
+  ],
+  "widths": [
+    {
+      "fn": "l_Shell_step",
+      "arg_count": 2,
+      "in_max_bits": 64,
+      "mid_max_bits": 64,
+      "out_bits": 64
+    }
+  ],
+  "compiler_dependencies": 0,
+  "objects": [
+    {
+      "arch": "x86_64",
+      "path": "c99/walsh_shells_scalar.o",
+      "sha256": "2c1c555fa35daac6ced2b772caabc36f9fae5739e8dbe32425d920674a949c7f",
+      "text_bytes": 135,
+      "undefined_symbols": 0
+    },
+    {
+      "arch": "aarch64-none-elf",
+      "path": "c99/aarch64/walsh_shells_scalar.o",
+      "sha256": "5b78ed255a7b210298b60a2d8d8857bebee80023089487bfb61ba8d14288ed65",
+      "text_bytes": 108,
+      "undefined_symbols": 0
+    }
+  ],
+  "checker_sha256": "dee05a3d0ac687953eca127ccec63ddbe7e0b51dce55aff1f6662a22edb4f4ec",
+  "tested_abi": "x86_64",
+  "scalar_checks": 68121,
+  "excluded_cleared_identities": 6324,
+  "spectral_controls": 12,
+  "weight_histograms": [
+    120,
+    54264
+  ],
+  "signed_row_choices": [
+    29120,
+    512512
+  ],
+  "substitutions_rejected": 11,
+  "initial_sixteen_state_count": {
+    "forward": 8,
+    "reverse": 8,
+    "parallel": 8,
+    "reserved": 0,
+    "unassigned_three_bit_patterns": 0
+  },
+  "benchmark": "calls=32000000 sum=77500000 cpu_seconds=0.141484"
+}

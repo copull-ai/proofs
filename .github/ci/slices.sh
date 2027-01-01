@@ -20,7 +20,11 @@ while read -r cert src digest; do
           $unit == SquareCover || $unit == BilayerCodeBounds || $unit == Code300 ||
           $unit == FtqcFullstackSystemCore || $unit == HeightedPlaceMarkThresholdCore ||
           $unit == MellinResidueClearanceCore || $unit == Tilted || $unit == Ribbon ||
-          $unit == Plates || $unit == PairedPresentations ]]; then
+          $unit == Plates || $unit == PairedPresentations ||
+          $unit == RamanujanSelbergWitnesses || $unit == HeckeLandauRadical ||
+          $unit == RenyiFloor || $unit == WalshShells || $unit == FourLines ||
+          $unit == InverseCost || $unit == QldpcCosetRealtimeDecoder ||
+          $unit == MagicStateStabilizerRank ]]; then
         flags=(-j1 -DElab.async=false)
     fi
     lean "${flags[@]}" --root="${src%/*}" -o "$out/$unit.olean" -c "$out/$unit.c" "$src"

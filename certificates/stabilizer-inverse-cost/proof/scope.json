@@ -1,0 +1,146 @@
+{
+  "lean": "4.36.0",
+  "author": "Natsuki Yamaguchi",
+  "brand": "Copull",
+  "website": "https://copull.ai",
+  "repository": "https://github.com/copull-ai/proofs",
+  "subjects": {
+    "proof/InverseCost.lean": "d83e346a9c8383ff55e98327856a41711a19f334ca2f51adc082b17fd711c66a"
+  },
+  "criteria": {
+    "M1": [
+      "Budget.volume",
+      "Budget.strict",
+      "Budget.price"
+    ],
+    "M2": [
+      "Budget.boundary",
+      "Budget.exactPrice"
+    ],
+    "M3": [
+      "Budget.history",
+      "Budget.combine",
+      "Budget.every"
+    ],
+    "M4": [
+      "Budget.tariff"
+    ],
+    "M5": [
+      "Budget.step"
+    ],
+    "M6": [
+      "Budget.decode",
+      "Budget.stream",
+      "Budget.exactPrice",
+      "Budget.every"
+    ],
+    "M7": [
+      "Budget.certificate",
+      "Budget.clean",
+      "Budget.exclude"
+    ]
+  },
+  "time": {
+    "advance": "Process one triple of equally aligned binary digits of size, success loss and gate count per step. Any finite history is allowed.",
+    "change": "Double the retained difference, add the signed digit contribution and clip it to the interval from -945 to 1376.",
+    "reverse": "At an interior output y and known digit cost k, the previous state was (y+k)/2. At either endpoint only an interval is identified.",
+    "recover": "A final state below 945 gives exactly the strict cost inequality. Saturation can hide the magnitude of the signed difference and the full history."
+  },
+  "compiled_paths": [
+    [
+      "Budget.certificate",
+      {
+        "M1": [
+          "Budget.certificate",
+          "Budget.tariff",
+          "Budget.volume"
+        ],
+        "M4": [
+          "Budget.certificate",
+          "Budget.tariff"
+        ],
+        "M5": [
+          "Budget.certificate",
+          "Budget.exactPrice",
+          "Budget.stream",
+          "Budget.paired",
+          "Budget.decode",
+          "Budget.step"
+        ],
+        "M6": [
+          "Budget.certificate",
+          "Budget.exactPrice",
+          "Budget.stream",
+          "Budget.paired",
+          "Budget.decode"
+        ]
+      }
+    ],
+    [
+      "Budget.clean",
+      {
+        "M1": [
+          "Budget.clean",
+          "Budget.certificate",
+          "Budget.tariff",
+          "Budget.volume"
+        ],
+        "M4": [
+          "Budget.clean",
+          "Budget.certificate",
+          "Budget.tariff"
+        ],
+        "M5": [
+          "Budget.clean",
+          "Budget.certificate",
+          "Budget.exactPrice",
+          "Budget.stream",
+          "Budget.paired",
+          "Budget.decode",
+          "Budget.step"
+        ],
+        "M6": [
+          "Budget.clean",
+          "Budget.certificate",
+          "Budget.exactPrice",
+          "Budget.stream",
+          "Budget.paired",
+          "Budget.decode"
+        ]
+      }
+    ],
+    [
+      "Budget.exclude",
+      {
+        "M1": [
+          "Budget.exclude",
+          "Budget.certificate",
+          "Budget.tariff",
+          "Budget.volume"
+        ],
+        "M4": [
+          "Budget.exclude",
+          "Budget.certificate",
+          "Budget.tariff"
+        ],
+        "M5": [
+          "Budget.exclude",
+          "Budget.certificate",
+          "Budget.exactPrice",
+          "Budget.stream",
+          "Budget.paired",
+          "Budget.decode",
+          "Budget.step"
+        ],
+        "M6": [
+          "Budget.exclude",
+          "Budget.certificate",
+          "Budget.exactPrice",
+          "Budget.stream",
+          "Budget.paired",
+          "Budget.decode"
+        ]
+      }
+    ]
+  ]
+}

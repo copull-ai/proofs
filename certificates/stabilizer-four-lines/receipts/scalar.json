@@ -1,0 +1,66 @@
+{
+  "lean": "4.36.0",
+  "author": "Natsuki Yamaguchi",
+  "brand": "Copull",
+  "website": "https://copull.ai",
+  "repository": "https://github.com/copull-ai/proofs",
+  "source_sha256": "97990835d5a5c0c0e624be7b0014981ee8e0e1909ae998e609ed741d048167a1",
+  "compiler_output_sha256": "8f11d8bfc3acf719c70e06fd475c07e4fe3d984616e8faff278c9fb7fbedab33",
+  "compiler_module": "Pruned",
+  "exported_symbol": "l_Spokes_step",
+  "scalar_source_sha256": "a361b0ddf9a2b966d75e3aea53a89d198a136dfa2f707a5ae333faf2007b67bb",
+  "scalar_function_sha256": "65712e30f00bc15fdcb73228b4b43f355f8167afe307edfb37ed2656e414b844",
+  "function_bytes": 1477,
+  "function_byte_offset": 9530,
+  "edited_body_lines": 0,
+  "reachable_functions": 1,
+  "operations": [
+    "lean_uint64_dec_lt"
+  ],
+  "widths": [
+    {
+      "fn": "l_Spokes_step",
+      "arg_count": 3,
+      "in_max_bits": 64,
+      "mid_max_bits": 64,
+      "out_bits": 64
+    }
+  ],
+  "compiler_dependencies": 0,
+  "objects": [
+    {
+      "arch": "x86_64",
+      "path": "c99/four_lines_scalar.o",
+      "sha256": "a4c90c072b9382f2cbfa05feb76d10d2baac3c07ce74b59ab2d5df01a5a5a2f2",
+      "text_bytes": 69,
+      "undefined_symbols": 0
+    },
+    {
+      "arch": "aarch64-none-elf",
+      "path": "c99/aarch64/four_lines_scalar.o",
+      "sha256": "64c8fce305c3cfac3767fdb65463cc28278bda32938a2005b1c1c3f75b720b9c",
+      "text_bytes": 84,
+      "undefined_symbols": 0
+    }
+  ],
+  "checker_sha256": "91b3f6a525d09bad3ac0699f7def251fa7ac11912ca82003774c439a39207699",
+  "tested_abi": "x86_64",
+  "scalar_checks": 371108,
+  "all_graphs": 64,
+  "triangle_free": 41,
+  "extremal": 3,
+  "phase_strings": 21936,
+  "ordered_pairs": 25,
+  "matrices": 15,
+  "minimum_margin": 15,
+  "minimum_determinant": 263500,
+  "substitutions_rejected": 10,
+  "initial_138_state_count": {
+    "forward": 6,
+    "reverse": 6,
+    "parallel": 6,
+    "reserved": 0,
+    "unassigned_three_bit_patterns": 2
+  },
+  "benchmark": "calls=36000000 sum=3863000000 cpu_seconds=0.147856"
+}

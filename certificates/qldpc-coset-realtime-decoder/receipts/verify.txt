@@ -1,0 +1,1 @@
+VERIFY_OK file=QldpcCosetRealtimeDecoder.lean consts=62 pub=37 axioms=0 elegance=PASS leanchecker=PASS nanoda=484 sha256=37dad2790c21bbd199b228ac8de832394217a5867ef56ab84ba46dd3523a0730

@@ -1,0 +1,60 @@
+{
+  "lean": "4.36.0",
+  "author": "Natsuki Yamaguchi",
+  "brand": "Copull",
+  "website": "https://copull.ai",
+  "repository": "https://github.com/copull-ai/proofs",
+  "source_sha256": "4ffda2b7c8ac943424e3cbd6cfed82d22474531f904af0fc50c7f47b4483f083",
+  "compiler_output_sha256": "ea9b9566477104e0d3cd0a9bbf65400a32d4fc93dc147e4b7dabc6ca46872d7c",
+  "compiler_module": "Pruned",
+  "exported_symbol": "l_Three_step",
+  "scalar_source_sha256": "18d5687346d77d76c2fe5d8a1d018bd4ed00efc99ff467ff6d0949c5407ff05d",
+  "scalar_function_sha256": "fbc9b3ee39a995c3806f571c2e5ad40df9381d4558f23600ce73fbb12b5b1b8c",
+  "function_bytes": 1087,
+  "function_byte_offset": 9558,
+  "edited_body_lines": 0,
+  "reachable_functions": 1,
+  "operations": [
+    "lean_uint64_dec_lt"
+  ],
+  "widths": [
+    {
+      "fn": "l_Three_step",
+      "arg_count": 4,
+      "in_max_bits": 64,
+      "mid_max_bits": 64,
+      "out_bits": 64
+    }
+  ],
+  "compiler_dependencies": 0,
+  "objects": [
+    {
+      "arch": "x86_64",
+      "path": "c99/renyi_floor_scalar.o",
+      "sha256": "0fc29ff895165592977a5adc45cef717702c20e15db1d7fc99a8953ae29da52b",
+      "text_bytes": 51,
+      "undefined_symbols": 0
+    },
+    {
+      "arch": "aarch64-none-elf",
+      "path": "c99/aarch64/renyi_floor_scalar.o",
+      "sha256": "955f44fc3ad509fbc9df8f46673d235081445bb8294f1ec57f1157ddfd8b3672",
+      "text_bytes": 52,
+      "undefined_symbols": 0
+    }
+  ],
+  "checker_sha256": "14bda5c94f656e34844f0818ce25030e94ddd11ce172706113fa5b2f5c2eefa9",
+  "tested_abi": "x86_64",
+  "denominator_checks": 1064960,
+  "ordered_triples": 6256,
+  "pauli_bell_sums": 16,
+  "substitutions_rejected": 7,
+  "zero_prior_state_count": {
+    "forward": 5,
+    "reverse": 5,
+    "parallel": 5,
+    "reserved": 0,
+    "unassigned_three_bit_patterns": 3
+  },
+  "benchmark": "calls=20000000 sum=2952000000 cpu_seconds=0.055549"
+}

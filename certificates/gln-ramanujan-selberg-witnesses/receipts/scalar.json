@@ -1,0 +1,48 @@
+{
+  "author": "Natsuki Yamaguchi",
+  "brand": "Copull",
+  "website": "https://copull.ai",
+  "repository": "https://github.com/copull-ai/proofs",
+  "source_sha256": "670fac7805c0604a536139bc847c65813d745bde83243adb7f5143098834190c",
+  "lean": "4.36.0",
+  "symbol": "l_Evidence_update",
+  "compiler_output_sha256": "93c000f6c1c97e7a486e168899aafb559a119440e0796b0f90cfc6dcdb22a6bd",
+  "scalar_file": "c99/ramanujan_selberg_scalar.c",
+  "scalar_sha256": "21485c46cc45af1cba4f0979a1c12dd902adb1dfa5c5500ac257e1f975303760",
+  "checker_sha256": "2061bd990fb085309e9e1ffd6110518654aa7bd15c469bd9cbc4cbb258ce4c8f",
+  "checker_score": 100,
+  "scalar_score": 100,
+  "comparison": "verbatim",
+  "edited_body_lines": 0,
+  "arguments_bits": [
+    64,
+    64,
+    64,
+    64,
+    64,
+    64
+  ],
+  "result_bits": 64,
+  "carried_values": 3,
+  "minimum_bits": 2,
+  "objects": [
+    {
+      "file": "c99/ramanujan_selberg_scalar.o",
+      "target": "x86-64",
+      "compiler": "GCC 13.3.0",
+      "sha256": "220e81688d3a3bc3e79718b74e4bb66ac83e01cbc9f4611a0a0cf2838314fd19",
+      "text_bytes": 195,
+      "writable_bytes": 0,
+      "undefined_symbols": []
+    },
+    {
+      "file": "c99/armv7em/ramanujan_selberg_scalar.o",
+      "target": "Arm Cortex-M4 Thumb",
+      "compiler": "GCC 13.2.1",
+      "sha256": "4a2d2b810a815f6dbe9263746dd8bf112dab671f51bd13c4885a2cc8f6334366",
+      "text_bytes": 224,
+      "writable_bytes": 0,
+      "undefined_symbols": []
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "author": "Natsuki Yamaguchi",
+  "brand": "Copull",
+  "website": "https://copull.ai",
+  "repository": "https://github.com/copull-ai/proofs",
+  "source_sha256": "2b6d655f965304bd1e364b2d62aa56a8c9d9992b2a7950b1a228726c5ce01916",
+  "lean": "4.36.0",
+  "symbol": "l_Report_update",
+  "compiler_output_sha256": "5bccced8b4ded99f424eaf4f8804c57fdb19977fc42c72fd3666dce8bdd79b76",
+  "scalar_file": "c99/hecke_landau_scalar.c",
+  "scalar_sha256": "d40889f9a01154cdd11da9c47ec934e34799717ad76bee4e19c01127d22f574e",
+  "checker_sha256": "1b05b53db2bd936e6aa20dcf58f9a67462680b79f304f3c81e9ba217641d0cd3",
+  "checker_score": 100,
+  "scalar_score": 100,
+  "comparison": "verbatim",
+  "edited_body_lines": 0,
+  "arguments_bits": [
+    64,
+    64,
+    64,
+    64,
+    64,
+    64,
+    64
+  ],
+  "result_bits": 64,
+  "carried_values": 3,
+  "minimum_bits": 2,
+  "objects": [
+    {
+      "file": "c99/hecke_landau_scalar.o",
+      "target": "x86-64",
+      "compiler": "GCC 13.3.0",
+      "sha256": "968ce7bde5560c49e02175fe2808a20b4d6f931f459cc45597cc61f987a2c0d9",
+      "text_bytes": 226,
+      "writable_bytes": 0,
+      "undefined_symbols": []
+    },
+    {
+      "file": "c99/armv7em/hecke_landau_scalar.o",
+      "target": "Arm Cortex-M4 Thumb",
+      "compiler": "GCC 13.2.1",
+      "sha256": "5123a093ca86ad9d006927498afbecde90eb35b5ba7ebebf79d8d8b990e7ce4b",
+      "text_bytes": 252,
+      "writable_bytes": 0,
+      "undefined_symbols": []
+    }
+  ]
+}

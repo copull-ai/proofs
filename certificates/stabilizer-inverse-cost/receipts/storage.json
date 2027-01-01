@@ -1,0 +1,50 @@
+{
+  "lean": "4.36.0",
+  "author": "Natsuki Yamaguchi",
+  "brand": "Copull",
+  "website": "https://copull.ai",
+  "repository": "https://github.com/copull-ai/proofs",
+  "checker_sha256": "bb62b80a4246120abd0492090db47018bb1919206c6d323ebc098bafaaa33ccd",
+  "problem": "Fixed initial score 945, unrestricted digit triples, final query score below 945. The empty string is allowed.",
+  "forward": {
+    "states": 2322,
+    "bits": 12,
+    "reserved": 0,
+    "unassigned": 1774
+  },
+  "reverse": {
+    "states": 2321,
+    "bits": 12,
+    "reserved": 0,
+    "unassigned": 1775
+  },
+  "parallel": {
+    "states": 10457134,
+    "bits": 24,
+    "reserved": 0,
+    "unassigned": 6320082,
+    "multiple_interior_outputs": [
+      1,
+      8,
+      64,
+      512,
+      4096,
+      32768,
+      109344,
+      257888,
+      554976,
+      1149152,
+      2337504,
+      626100
+    ],
+    "zero_or_one_interior_output": 5384721
+  },
+  "code": {
+    "inputs": 4,
+    "port_bits": 64,
+    "addition_bits": 13,
+    "carry_bits": 12,
+    "readout_bits": 1
+  },
+  "measurements": "Forward and reverse independently minimized from the compiled scalar table. Short blocks checked separately by three bounded sums with sliding windows."
+}

@@ -1,0 +1,6 @@
+C99_SCORE 100.0 / 100.0  SSS [Diamond C99]  qldpc_coset_realtime_decoder_cert.c (P1=30 P2=25 P3=20 P4=15.0 P5=10 maxFn=55L mutGlob=0 warns=0)
+C99_SCORE 100.0 / 100.0  SSS [Diamond C99]  qldpc_coset_realtime_scalar.c (P1=30 P2=25 P3=20 P4=15.0 P5=10 maxFn=116L mutGlob=0 warns=0)
+C99_SCORE 100.0 / 100.0  SSS [Diamond C99]  readout_bound.c (P1=30 P2=25 P3=20 P4=15.0 P5=10 maxFn=39L mutGlob=0 warns=0)
+C99_SCORE 100.0 / 100.0  SSS [Diamond C99]  syndrome_census.c (P1=30 P2=25 P3=20 P4=15.0 P5=10 maxFn=32L mutGlob=0 warns=0)
+C99_SCORE 100.0 / 100.0  SSS [Diamond C99]  vote_tests.c (P1=30 P2=25 P3=20 P4=15.0 P5=10 maxFn=20L mutGlob=0 warns=0)
+C99 COHORT SUMMARY: Avg 100.0 / 100.0 across 5 files (SSS Diamond: 5, Gate-Fail: 0)

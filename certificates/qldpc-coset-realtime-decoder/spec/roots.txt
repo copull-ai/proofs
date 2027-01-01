@@ -1,0 +1,11 @@
+CosetMemory.fiber
+CosetMemory.single_fault_iff
+CosetMemory.history_iff
+CosetMemory.aggregate
+CosetMemory.odds_iff
+CosetMemory.hidden_pair_bound
+CosetMemory.sharp_pair
+CosetMemory.weighted_floor
+CosetMemory.pack_injective
+CosetMemory.vote_exact
+CosetMemory.live_vote

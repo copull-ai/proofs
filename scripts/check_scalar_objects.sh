@@ -70,6 +70,14 @@ separate=(
     certificates/qldpc-folded-ribbon/c99/ribbon_scalar.c
     certificates/qldpc-bilayer-plates/c99/plates_scalar.c
     certificates/qldpc-paired-presentations/c99/paired_presentations_scalar.c
+    certificates/gln-ramanujan-selberg-witnesses/c99/ramanujan_selberg_scalar.c
+    certificates/gln-hecke-landau-radical/c99/hecke_landau_scalar.c
+    certificates/stabilizer-renyi-rank3-floor/c99/renyi_floor_scalar.c
+    certificates/stabilizer-short-shells/c99/walsh_shells_scalar.c
+    certificates/stabilizer-four-lines/c99/four_lines_scalar.c
+    certificates/stabilizer-inverse-cost/c99/inverse_cost_scalar.c
+    certificates/qldpc-coset-realtime-decoder/c99/qldpc_coset_realtime_scalar.c
+    certificates/magic-state-stabilizer-rank/c99/magic_state_stabilizer_rank_scalar.c
 )
 for source in "${embedded[@]}" "${separate[@]}"; do
     tag=$(basename "$source" .c)

@@ -1,0 +1,10 @@
+{
+  "lean": "4.36.0",
+  "author": "Natsuki Yamaguchi",
+  "brand": "Copull",
+  "website": "https://copull.ai",
+  "repository": "https://github.com/copull-ai/proofs",
+  "subjects": {
+    "proof/RamanujanSelbergWitnesses.lean": "670fac7805c0604a536139bc847c65813d745bde83243adb7f5143098834190c"
+  }
+}

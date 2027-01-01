@@ -1,0 +1,4 @@
+C99_SCORE 100.0 / 100.0  SSS [Diamond C99]  c99//magic_state_stabilizer_rank_cert.c (P1=30 P2=25 P3=20 P4=15.0 P5=10 maxFn=39L mutGlob=0 warns=0)
+C99_SCORE 100.0 / 100.0  SSS [Diamond C99]  c99//magic_state_stabilizer_rank_scalar.c (P1=30 P2=25 P3=20 P4=15.0 P5=10 maxFn=55L mutGlob=0 warns=0)
+C99_SCORE 100.0 / 100.0  SSS [Diamond C99]  c99//test_scalar.c (P1=30 P2=25 P3=20 P4=15.0 P5=10 maxFn=27L mutGlob=0 warns=0)
+C99 COHORT SUMMARY: Avg 100.0 / 100.0 across 3 files (SSS Diamond: 3, Gate-Fail: 0)

@@ -1,0 +1,12 @@
+{
+  "good_examples": 7,
+  "wrong_equalities": [
+    "rowStatus 96 6 256 = 1",
+    "rowStatus 65536 1 1 = 1",
+    "cs (true, true) = gauss 0 (-1)",
+    "ccz (true, true, true) = gauss 1 0",
+    "rayCount 3 = 1079",
+    "sheets light = sheets heavy"
+  ],
+  "all_rejected_by": "rfl type mismatch"
+}

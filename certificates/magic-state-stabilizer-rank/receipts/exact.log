@@ -1,0 +1,16 @@
+1 sites, 6 distinct rays
+2 sites, 60 distinct rays
+Quotient on 2 sites: 15 pairs, 3 halves, 8 spikes, 6 dark
+At width 2 checked one, two and four blocks on 4, 16 and 256 rows
+Block 2: 6 dark, 12 active probes, 15 translations, 0 tight fidelities
+CS fourth power: 12 obstructions, 16 refinements, squared margin 1584
+3 sites, 1080 distinct rays
+Quotient on 3 sites: 15 pairs, 7 halves, 8 spikes, 154 dark
+At width 3 checked one, two and four blocks on 8, 64 and 4096 rows
+Block 3: 154 dark, 28 active probes, 63 translations, 8 tight fidelities
+CCZ fourth power: row margin 56 in units of 1/512
+4 sites, 36720 distinct rays
+CS pair: 510 outcomes, 474 with one label and 36 with two
+CCZ pair: 7840 cross outcomes, rejected in dimensions 6..10 6076 196 784 672 112
+Six-site conditional check: purity floor 15, disconnected cap 10, unequal rows
+All exact checks passed

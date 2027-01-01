@@ -1,0 +1,63 @@
+{
+  "agree": true,
+  "roles": {
+    "input": {
+      "agree": 8,
+      "differ": 0,
+      "entries": 8,
+      "positions": 8,
+      "unbound": 0
+    },
+    "intermediate": {
+      "agree": 0,
+      "differ": 0,
+      "entries": 2,
+      "positions": 0,
+      "unbound": 2
+    },
+    "output": {
+      "agree": 1,
+      "differ": 0,
+      "entries": 1,
+      "positions": 1,
+      "unbound": 0
+    },
+    "state": {
+      "agree": 0,
+      "differ": 0,
+      "entries": 0,
+      "positions": 0,
+      "unbound": 0
+    },
+    "total": {
+      "agree": 9,
+      "differ": 0,
+      "entries": 11,
+      "positions": 9,
+      "unbound": 2
+    }
+  },
+  "source": "ca7b8df52c9c8938e672aa8cf6f9491440c8d801cbc853f75f13b53b139159f4",
+  "ports": {
+    "l_CosetMemory_vote": {
+      "args": [
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64
+      ],
+      "result": 64
+    }
+  },
+  "body_widths": [
+    8,
+    64
+  ],
+  "status_bits": 2,
+  "carry_bits": 0,
+  "implementation": "Combinational call with eight input words. Intermediates are local variables."
+}

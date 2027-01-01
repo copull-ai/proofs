@@ -1,0 +1,25 @@
+{
+  "proof_sha256": "83900f816abeef583782d9b6e48448de3511826356abca5e4c822717a63e8d77",
+  "source_module": "Pruned",
+  "compiler": "Lean 4.36.0",
+  "generated_c_sha256": "f0b2f185555751a4b67dad9db035d29a467b3d5118190bf0fb6c79251607b8b4",
+  "generated_c_bytes": 3019,
+  "function": "l_MagicRank_rowStatus",
+  "declared_export": "LEAN_EXPORT",
+  "definition_sha256": "b9f29c2d029031bfbb0ad1780c4f9c8c10427b2d258f65fbd251ef0f67f49567",
+  "definition_bytes": 1033,
+  "verbatim": true,
+  "edited_lines": 0,
+  "body_cross_check": true,
+  "public_source_sha256": "6da52167ac9823d7e5fe0e417f8deeb28f239dbc7f6235086bb93b63426078bd",
+  "operations": [
+    "lean_uint64_dec_lt",
+    "lean_uint64_mul"
+  ],
+  "bits": [
+    64,
+    64,
+    64
+  ],
+  "output_bits": 64
+}

@@ -1,0 +1,6 @@
+binary subspaces 200822, nondegenerate 91412
+larger matrices 8192, maximum pivots in small cases 6
+projective Clifford counts 24 and 11520
+block ranks 0, 1, 2 with counts 384, 4608, 6528
+PASS directed products 7, minimum slack 588
+PASS scalar steps 5392000

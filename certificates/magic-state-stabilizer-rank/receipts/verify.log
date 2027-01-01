@@ -1,0 +1,1 @@
+VERIFY_OK file=MagicStateStabilizerRank.lean consts=207 pub=116 axioms=0 elegance=PASS leanchecker=PASS nanoda=694 sha256=83900f816abeef583782d9b6e48448de3511826356abca5e4c822717a63e8d77

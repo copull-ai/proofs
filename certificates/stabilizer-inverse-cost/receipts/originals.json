@@ -1,0 +1,41 @@
+{
+  "lean": "4.36.0",
+  "author": "Natsuki Yamaguchi",
+  "website": "https://copull.ai",
+  "repository": "https://github.com/copull-ai/proofs",
+  "constants_elaboration": "lean -j1 -D Elab.async=false",
+  "basis": "The module audit covers all constants, including generated declarations. The external replay covers the dependency closure of the exported public theorems, including dependencies from Init. The roots are the entry points for the structural check.",
+  "images": [
+    {
+      "name": "proof/InverseCost.lean",
+      "sha256": "d83e346a9c8383ff55e98327856a41711a19f334ca2f51adc082b17fd711c66a",
+      "bytes": 23530,
+      "lines": 616,
+      "explicit_imports": 0,
+      "constants": 111,
+      "axioms": [],
+      "elaborated_public_theorems": 68,
+      "leanchecker": "pass",
+      "nanoda_declarations": 552,
+      "permitted_axioms": [],
+      "elegance": "pass",
+      "roots": [
+        "Budget.price",
+        "Budget.volume",
+        "Budget.strict",
+        "Budget.tariff",
+        "Budget.decode",
+        "Budget.move",
+        "Budget.single",
+        "Budget.combine",
+        "Budget.every",
+        "Budget.stream",
+        "Budget.exactPrice",
+        "Budget.boundary",
+        "Budget.certificate",
+        "Budget.clean",
+        "Budget.exclude"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,103 @@
+{
+  "lean": "4.36.0",
+  "author": "Natsuki Yamaguchi",
+  "brand": "Copull",
+  "website": "https://copull.ai",
+  "repository": "https://github.com/copull-ai/proofs",
+  "subjects": {
+    "proof/RenyiFloor.lean": "4ffda2b7c8ac943424e3cbd6cfed82d22474531f904af0fc50c7f47b4483f083"
+  },
+  "criteria": {
+    "M1": [
+      "Three.transfer",
+      "Three.frameLower"
+    ],
+    "M2": [
+      "Three.threshold",
+      "Three.allCases"
+    ],
+    "M3": [
+      "Three.combine",
+      "Three.optimal"
+    ],
+    "M4": [
+      "Three.certified",
+      "Three.uniform",
+      "Three.sharpUniform"
+    ],
+    "M5": [
+      "Three.step"
+    ],
+    "M6": [
+      "Three.decode",
+      "Three.bounded",
+      "Three.optimal"
+    ],
+    "M7": [
+      "Three.recorded",
+      "Three.appendMoment"
+    ]
+  },
+  "time": {
+    "advance": "Append one record. The unbounded list length is not stored in the word.",
+    "change": "Maximum of the previous threshold and one of four exact branch thresholds.",
+    "reverse": "A strictly larger output only places an upper bound on the old state. At a known branch cost below the output the state was unchanged.",
+    "recover": "The result is the least common integral denominator bound allowed by all tests and the prior. Ties and histories are not recoverable."
+  },
+  "compiled_paths": [
+    [
+      "Three.recorded",
+      {
+        "M1": [
+          "Three.recorded",
+          "Three.certified",
+          "Three.frameLower"
+        ],
+        "M4": [
+          "Three.recorded",
+          "Three.certified"
+        ],
+        "M5": [
+          "Three.recorded",
+          "Three.optimal",
+          "Three.decode",
+          "Three.single",
+          "Three.step"
+        ],
+        "M6": [
+          "Three.recorded",
+          "Three.optimal"
+        ]
+      }
+    ],
+    [
+      "Three.appendMoment",
+      {
+        "M1": [
+          "Three.appendMoment",
+          "Three.recorded",
+          "Three.certified",
+          "Three.frameLower"
+        ],
+        "M4": [
+          "Three.appendMoment",
+          "Three.recorded",
+          "Three.certified"
+        ],
+        "M5": [
+          "Three.appendMoment",
+          "Three.recorded",
+          "Three.optimal",
+          "Three.decode",
+          "Three.single",
+          "Three.step"
+        ],
+        "M6": [
+          "Three.appendMoment",
+          "Three.recorded",
+          "Three.optimal"
+        ]
+      }
+    ]
+  ]
+}

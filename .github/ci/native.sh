@@ -71,6 +71,8 @@ while read -r target; do
             ./scripts/test_v039_certificates.sh ;;
         qldpc-tilted-torus|qldpc-folded-ribbon|qldpc-bilayer-plates|qldpc-paired-presentations)
             ./scripts/test_v040_certificates.sh ;;
+        gln-ramanujan-selberg-witnesses|gln-hecke-landau-radical|stabilizer-renyi-rank3-floor|stabilizer-short-shells|stabilizer-four-lines|stabilizer-inverse-cost|qldpc-coset-realtime-decoder|magic-state-stabilizer-rank)
+            ./scripts/test_v041_certificates.sh ;;
         *) ./scripts/test_bounds.sh "$target" ;;
     esac
 done < "$PLAN/native"

@@ -1,0 +1,123 @@
+{
+  "mutations": [
+    {
+      "test": "unmodified",
+      "expected": "accept",
+      "observed": "accept"
+    },
+    {
+      "test": "extra matrix field",
+      "expected": "reject",
+      "observed": "Rejected extra data or read error"
+    },
+    {
+      "test": "extra witness field",
+      "expected": "reject",
+      "observed": "Rejected extra data or read error"
+    },
+    {
+      "test": "truncated denominator",
+      "expected": "reject",
+      "observed": "Rejected global denominator"
+    },
+    {
+      "test": "excess digits",
+      "expected": "reject",
+      "observed": "Rejected prior precision"
+    },
+    {
+      "test": "zero prior",
+      "expected": "reject",
+      "observed": "Rejected prior"
+    },
+    {
+      "test": "invalid detector",
+      "expected": "reject",
+      "observed": "Rejected number out of range"
+    },
+    {
+      "test": "duplicate detector",
+      "expected": "reject",
+      "observed": "Rejected detector order"
+    },
+    {
+      "test": "conflicting effect",
+      "expected": "reject",
+      "observed": "Rejected incompatible single faults"
+    },
+    {
+      "test": "silent logical",
+      "expected": "reject",
+      "observed": "Rejected silent logical fault"
+    },
+    {
+      "test": "cut width",
+      "expected": "reject",
+      "observed": "Rejected rank or width"
+    },
+    {
+      "test": "logical label",
+      "expected": "reject",
+      "observed": "Rejected logical witness"
+    },
+    {
+      "test": "rank",
+      "expected": "reject",
+      "observed": "Rejected restricted kernel"
+    },
+    {
+      "test": "local denominator",
+      "expected": "reject",
+      "observed": "Rejected denominator"
+    },
+    {
+      "test": "orbit count",
+      "expected": "reject",
+      "observed": "Rejected observation counts"
+    },
+    {
+      "test": "loss",
+      "expected": "reject",
+      "observed": "Rejected optimal loss"
+    },
+    {
+      "test": "point loss",
+      "expected": "reject",
+      "observed": "Rejected point loss"
+    },
+    {
+      "test": "disagreement",
+      "expected": "reject",
+      "observed": "Rejected disagreement"
+    },
+    {
+      "test": "panel label",
+      "expected": "reject",
+      "observed": "Rejected panel syndrome or logical effect"
+    },
+    {
+      "test": "posterior sum",
+      "expected": "reject",
+      "observed": "Rejected panel total"
+    },
+    {
+      "test": "point score",
+      "expected": "reject",
+      "observed": "Rejected panel point"
+    },
+    {
+      "test": "joint risk",
+      "expected": "reject",
+      "observed": "Rejected global loss"
+    },
+    {
+      "test": "reused column",
+      "expected": "reject",
+      "observed": "Rejected shared column"
+    }
+  ],
+  "independent_census": {
+    "patterns": 367854,
+    "matrices": 90
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "author": "Natsuki Yamaguchi",
+  "lean": "4.36.0",
+  "repository": "https://github.com/copull-ai/proofs",
+  "subjects": {
+    "proof/MagicStateStabilizerRank.lean": "83900f816abeef583782d9b6e48448de3511826356abca5e4c822717a63e8d77"
+  },
+  "website": "https://copull.ai"
+}

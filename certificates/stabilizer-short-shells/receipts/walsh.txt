@@ -1,0 +1,7 @@
+Scalar checks=68121 cap at six=2
+Cleared identities excluded=6324 controls=12
+D=8 histograms=120 feasible=0
+D=16 histograms=54264 feasible=448
+Rows=4 signed choices=29120 maximum columns=4
+Rows=6 signed choices=512512 maximum columns=2
+PASS endpoint obstruction and positive control

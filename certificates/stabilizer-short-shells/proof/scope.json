@@ -1,0 +1,102 @@
+{
+  "lean": "4.36.0",
+  "author": "Natsuki Yamaguchi",
+  "brand": "Copull",
+  "website": "https://copull.ai",
+  "repository": "https://github.com/copull-ai/proofs",
+  "subjects": {
+    "proof/WalshShells.lean": "9dbd64472dc3cb96962816c2592eb50215b76317dddd404949b42e9837fc5a72"
+  },
+  "criteria": {
+    "M1": [
+      "Shell.layer",
+      "Shell.total"
+    ],
+    "M2": [
+      "Shell.shortObstruction",
+      "Shell.endpointCap",
+      "Shell.diagonalSize"
+    ],
+    "M3": [
+      "Shell.combine",
+      "Shell.optimal"
+    ],
+    "M4": [
+      "Shell.rectangle",
+      "Shell.feasible"
+    ],
+    "M5": [
+      "Shell.step"
+    ],
+    "M6": [
+      "Shell.decode",
+      "Shell.optimal"
+    ],
+    "M7": [
+      "Shell.survives",
+      "Shell.nextBound"
+    ]
+  },
+  "time": {
+    "advance": "Process one row count per step with unbounded list length.",
+    "change": "Keep the smaller of the previous bound and the new maximum allowed column count.",
+    "reverse": "A strict decrease loses information. A result below a known local ceiling exposes the previous bound.",
+    "recover": "The result is the greatest count satisfying the initial bound and every cleared energy test. Equal minima need not reveal the history."
+  },
+  "compiled_paths": [
+    [
+      "Shell.survives",
+      {
+        "M1": [
+          "Shell.survives",
+          "Shell.feasible",
+          "Shell.rectangle",
+          "Shell.total",
+          "Shell.layer"
+        ],
+        "M4": [
+          "Shell.survives",
+          "Shell.feasible",
+          "Shell.rectangle"
+        ],
+        "M5": [
+          "Shell.survives",
+          "Shell.optimal",
+          "Shell.decode",
+          "Shell.step"
+        ],
+        "M6": [
+          "Shell.survives",
+          "Shell.optimal",
+          "Shell.decode"
+        ]
+      }
+    ],
+    [
+      "Shell.nextBound",
+      {
+        "M1": [
+          "Shell.nextBound",
+          "Shell.feasible",
+          "Shell.rectangle",
+          "Shell.total",
+          "Shell.layer"
+        ],
+        "M4": [
+          "Shell.nextBound",
+          "Shell.feasible",
+          "Shell.rectangle"
+        ],
+        "M5": [
+          "Shell.nextBound",
+          "Shell.decode",
+          "Shell.step"
+        ],
+        "M6": [
+          "Shell.nextBound",
+          "Shell.decode"
+        ]
+      }
+    ]
+  ]
+}

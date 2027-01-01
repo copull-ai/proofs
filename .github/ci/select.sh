@@ -40,7 +40,11 @@ while IFS= read -r -d '' path; do
         certificates/qldpc-unrestricted/*|certificates/ftqc-fullstack-system/*|\
         certificates/heighted-place-marks/*|certificates/gln-rh-spine/*|\
         certificates/qldpc-tilted-torus/*|certificates/qldpc-folded-ribbon/*|\
-        certificates/qldpc-bilayer-plates/*|certificates/qldpc-paired-presentations/*)
+        certificates/qldpc-bilayer-plates/*|certificates/qldpc-paired-presentations/*|\
+        certificates/gln-ramanujan-selberg-witnesses/*|certificates/gln-hecke-landau-radical/*|\
+        certificates/stabilizer-renyi-rank3-floor/*|certificates/stabilizer-short-shells/*|\
+        certificates/stabilizer-four-lines/*|certificates/stabilizer-inverse-cost/*|\
+        certificates/qldpc-coset-realtime-decoder/*|certificates/magic-state-stabilizer-rank/*)
             IFS=/ read -r shelf edition rest <<< "$path"
             echo "$edition" >> "$PLAN/native" ;;
         certificates/heavyweight-quantum/*|certificates/kagome-nmr/*)
@@ -95,6 +99,14 @@ while read -r dir source module; do
         qldpc-folded-ribbon) host=certificates/$dir/c99/diagonal_cover_cert.c ;;
         qldpc-bilayer-plates) host=certificates/$dir/c99/plates_bilayer_cert.c ;;
         qldpc-paired-presentations) host=certificates/$dir/c99/paired_gaps_cert.c ;;
+        gln-ramanujan-selberg-witnesses) host=certificates/$dir/c99/ramanujan_selberg_cert.c ;;
+        gln-hecke-landau-radical) host=certificates/$dir/c99/hecke_landau_cert.c ;;
+        stabilizer-renyi-rank3-floor) host=certificates/$dir/c99/renyi_floor_cert.c ;;
+        stabilizer-short-shells) host=certificates/$dir/c99/walsh_shells_cert.c ;;
+        stabilizer-four-lines) host=certificates/$dir/c99/four_lines_cert.c ;;
+        stabilizer-inverse-cost) host=certificates/$dir/c99/inverse_cost_cert.c ;;
+        qldpc-coset-realtime-decoder) host=certificates/$dir/c99/qldpc_coset_realtime_decoder_cert.c ;;
+        magic-state-stabilizer-rank) host=certificates/$dir/c99/magic_state_stabilizer_rank_cert.c ;;
     esac
     if [[ -v changed[$src] || -v changed[$c] || -v changed[$host] ]]; then
         [[ -f $host && -f $c && -f $src ]]
@@ -131,6 +143,14 @@ qldpc-tilted-torus c99/tilted_scalar Tilted
 qldpc-folded-ribbon c99/ribbon_scalar Ribbon
 qldpc-bilayer-plates c99/plates_scalar Plates
 qldpc-paired-presentations c99/paired_presentations_scalar PairedPresentations
+gln-ramanujan-selberg-witnesses c99/ramanujan_selberg_scalar RamanujanSelbergWitnesses
+gln-hecke-landau-radical c99/hecke_landau_scalar HeckeLandauRadical
+stabilizer-renyi-rank3-floor c99/renyi_floor_scalar RenyiFloor
+stabilizer-short-shells c99/walsh_shells_scalar WalshShells
+stabilizer-four-lines c99/four_lines_scalar FourLines
+stabilizer-inverse-cost c99/inverse_cost_scalar InverseCost
+qldpc-coset-realtime-decoder c99/qldpc_coset_realtime_scalar QldpcCosetRealtimeDecoder
+magic-state-stabilizer-rank c99/magic_state_stabilizer_rank_scalar MagicStateStabilizerRank
 PAIRS
 for list in lean native pairs; do
     sort -u -o "$PLAN/$list" "$PLAN/$list"

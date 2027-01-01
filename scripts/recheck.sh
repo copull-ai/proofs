@@ -39,7 +39,11 @@ if (( $# == 0 )) || [[ $# == 2 && $1 == --jobs ]]; then
         certificates/ftqc-fullstack-system certificates/heighted-place-marks \
         certificates/gln-rh-spine \
         certificates/qldpc-tilted-torus certificates/qldpc-folded-ribbon \
-        certificates/qldpc-bilayer-plates certificates/qldpc-paired-presentations
+        certificates/qldpc-bilayer-plates certificates/qldpc-paired-presentations \
+        certificates/gln-ramanujan-selberg-witnesses certificates/gln-hecke-landau-radical \
+        certificates/stabilizer-renyi-rank3-floor certificates/stabilizer-short-shells \
+        certificates/stabilizer-four-lines certificates/stabilizer-inverse-cost \
+        certificates/qldpc-coset-realtime-decoder certificates/magic-state-stabilizer-rank
 fi
 case " $* " in
     *" --jobs "*|*" -j "*) "$work/verify" --nanoda "$@" | LC_ALL=C sort ;;

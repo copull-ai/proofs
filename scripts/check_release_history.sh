@@ -33,7 +33,7 @@ for row in "${rows[@]}"; do
     fi
     git merge-base --is-ancestor "$revision" "$newer" || fail "$version is outside this history"
     subject=$(git show -s --format=%s "$revision")
-    [[ " $subject " == *" $version "* || " $subject " == *" $version: "* ]] || fail "$version commit"
+    [[ " $subject " == *" $version "* || " $subject " == *" $version: "* || " $subject " == *" ${version#v}: "* ]] || fail "$version commit"
     newer=$revision^
     [[ $(git show -s --date=format-local:%F --format=%cd "$revision") == "$date" ]] || fail "$version date"
     additions=$(git diff --find-renames --name-status --diff-filter=A "$revision^" "$revision" --)

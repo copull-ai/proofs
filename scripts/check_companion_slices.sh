@@ -39,6 +39,14 @@ compare qldpc-tilted-torus Tilted tilted_scalar
 compare qldpc-folded-ribbon Ribbon ribbon_scalar
 compare qldpc-bilayer-plates Plates plates_scalar
 compare qldpc-paired-presentations PairedPresentations paired_presentations_scalar
+compare gln-ramanujan-selberg-witnesses RamanujanSelbergWitnesses ramanujan_selberg_scalar
+compare gln-hecke-landau-radical HeckeLandauRadical hecke_landau_scalar
+compare stabilizer-renyi-rank3-floor RenyiFloor renyi_floor_scalar
+compare stabilizer-short-shells WalshShells walsh_shells_scalar
+compare stabilizer-four-lines FourLines four_lines_scalar
+compare stabilizer-inverse-cost InverseCost inverse_cost_scalar
+compare qldpc-coset-realtime-decoder QldpcCosetRealtimeDecoder qldpc_coset_realtime_scalar
+compare magic-state-stabilizer-rank MagicStateStabilizerRank magic_state_stabilizer_rank_scalar
 
 # A numerically identical but differently spelled limit changes the bytes.
 # This checks that the comparison really uses the compiler's spelling.

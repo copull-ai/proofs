@@ -1,6 +1,6 @@
 {
   "author": "Natsuki Yamaguchi",
-  "base_commit": "3d77d6ae9ec990ba7bae237e851003c703267c3d",
+  "base_commit": "91ea409ddaf486306d98c7c034bfe899e6a852df",
   "changes": [
     "Added four zero-axiom Lean 4.36.0 certificate packages covering twelve single-layer tilted toric weight-four CSS instances, two-strip single-layer stabilizer placements, rectangular ribbon panel-sharing obstructions, folded bilayer stabilizer plate records and pair-partition weight-eight presentations at lengths 144, 306, 378 and 624.",
     "Added four verbatim Lean 4.36.0 scalar C99 companion slices (27 functions) and standalone ISO C99 verification programs with UndefinedBehaviorSanitizer tests."
@@ -109,6 +109,48 @@
         "l_GaussianKernel_observe"
       ],
       "title": "Finite Gaussian moment matrices and a bounded energy observer"
+    },
+    {
+      "author": "Natsuki Yamaguchi",
+      "checker": "certificates/gln-hecke-landau-radical/c99/hecke_landau_cert.c",
+      "checker_license": "MIT",
+      "checker_sha256": "1b05b53db2bd936e6aa20dcf58f9a67462680b79f304f3c81e9ba217641d0cd3",
+      "guide": "certificates/gln-hecke-landau-radical/README.md",
+      "guide_sha256": "676a63997bed0fa44a83880639782e273ff94d6444ad123162cccbf2e58b2283",
+      "id": "gln-hecke-landau-radical",
+      "introduced": "0.41",
+      "kernel": "certificates/gln-hecke-landau-radical/c99/hecke_landau_scalar.c",
+      "kernel_license": "MIT",
+      "kernel_sha256": "d40889f9a01154cdd11da9c47ec934e34799717ad76bee4e19c01127d22f574e",
+      "license": "LicenseRef-NatsukiYamaguchi-Academic-NC-1.0",
+      "source": "certificates/gln-hecke-landau-radical/proof/HeckeLandauRadical.lean",
+      "source_sha256": "2b6d655f965304bd1e364b2d62aa56a8c9d9992b2a7950b1a228726c5ce01916",
+      "summary": "Radical quotient characters for cyclic Frobenius generators, subgroup image averages and single-abscissa residue vanishing under strictly positive weights.",
+      "symbols": [
+        "l_Report_update"
+      ],
+      "title": "Cyclic generator masks and simultaneous residue clearance"
+    },
+    {
+      "author": "Natsuki Yamaguchi",
+      "checker": "certificates/gln-ramanujan-selberg-witnesses/c99/ramanujan_selberg_cert.c",
+      "checker_license": "MIT",
+      "checker_sha256": "2061bd990fb085309e9e1ffd6110518654aa7bd15c469bd9cbc4cbb258ce4c8f",
+      "guide": "certificates/gln-ramanujan-selberg-witnesses/README.md",
+      "guide_sha256": "0b5e095e55f94679699ffe8f0e5d07b27bac9239e5e3411583a3d78367621445",
+      "id": "gln-ramanujan-selberg-witnesses",
+      "introduced": "0.41",
+      "kernel": "certificates/gln-ramanujan-selberg-witnesses/c99/ramanujan_selberg_scalar.c",
+      "kernel_license": "MIT",
+      "kernel_sha256": "21485c46cc45af1cba4f0979a1c12dd902adb1dfa5c5500ac257e1f975303760",
+      "license": "LicenseRef-NatsukiYamaguchi-Academic-NC-1.0",
+      "source": "certificates/gln-ramanujan-selberg-witnesses/proof/RamanujanSelbergWitnesses.lean",
+      "source_sha256": "670fac7805c0604a536139bc847c65813d745bde83243adb7f5143098834190c",
+      "summary": "Determinant-sheet reflections, Capelli and Laplacian parity invariance, rank-two unipotent constant terms and exact Ramanujan tau bounds.",
+      "symbols": [
+        "l_Evidence_update"
+      ],
+      "title": "Reflections, constant terms and local factors of the discriminant"
     },
     {
       "author": "Natsuki Yamaguchi",
@@ -243,6 +285,27 @@
         "l_Lattice_plaquetteWord"
       ],
       "title": "Lattice phases"
+    },
+    {
+      "author": "Natsuki Yamaguchi",
+      "checker": "certificates/magic-state-stabilizer-rank/c99/magic_state_stabilizer_rank_cert.c",
+      "checker_license": "LicenseRef-NatsukiYamaguchi-Academic-NC-1.0",
+      "checker_sha256": "caf7398d0e832c4eda01b4a746e2c3240a2fd05a21bc6d9577371169a9efdeaa",
+      "guide": "certificates/magic-state-stabilizer-rank/README.md",
+      "guide_sha256": "b85d6975079a182df73585e61cbef3768d2b64453d2655c00666ce0c5e93cdfe",
+      "id": "magic-state-stabilizer-rank",
+      "introduced": "0.41",
+      "kernel": "certificates/magic-state-stabilizer-rank/c99/magic_state_stabilizer_rank_scalar.c",
+      "kernel_license": "LicenseRef-NatsukiYamaguchi-Academic-NC-1.0",
+      "kernel_sha256": "c588cd3b7a8a33ae76923aee7e9524017d170b7cc72294ae94a18d4ea1eba573",
+      "license": "LicenseRef-NatsukiYamaguchi-Academic-NC-1.0",
+      "source": "certificates/magic-state-stabilizer-rank/proof/MagicStateStabilizerRank.lean",
+      "source_sha256": "83900f816abeef583782d9b6e48448de3511826356abca5e4c822717a63e8d77",
+      "summary": "Positive-pivot Gram exclusions, Weyl postselection recurrences and exact stabilizer-rank lower bounds for controlled-S, CCZ, sqrt-T and ququint phase states.",
+      "symbols": [
+        "l_MagicRank_rowStatus"
+      ],
+      "title": "Exact-arithmetic lower bounds for multi-copy magic-state stabilizer rank"
     },
     {
       "author": "Natsuki Yamaguchi",
@@ -478,6 +541,27 @@
     },
     {
       "author": "Natsuki Yamaguchi",
+      "checker": "certificates/qldpc-coset-realtime-decoder/c99/qldpc_coset_realtime_decoder_cert.c",
+      "checker_license": "LicenseRef-NatsukiYamaguchi-Academic-NC-1.0",
+      "checker_sha256": "c784290b4e0b6de17f84f495fe66d395f195627348bfa042024f6a64b1cb0191",
+      "guide": "certificates/qldpc-coset-realtime-decoder/README.md",
+      "guide_sha256": "ca45a360add98605c577b6370c2f99a9a215559b59a0d70b805c0adb0b6cf054",
+      "id": "qldpc-coset-realtime-decoder",
+      "introduced": "0.41",
+      "kernel": "certificates/qldpc-coset-realtime-decoder/c99/qldpc_coset_realtime_scalar.c",
+      "kernel_license": "LicenseRef-NatsukiYamaguchi-Academic-NC-1.0",
+      "kernel_sha256": "1387a0a51a89bac2019707bb1400ed6c4d3e5a4447a5bcfa690fc3da7d940f93",
+      "license": "LicenseRef-NatsukiYamaguchi-Academic-NC-1.0",
+      "source": "certificates/qldpc-coset-realtime-decoder/proof/QldpcCosetRealtimeDecoder.lean",
+      "source_sha256": "37dad2790c21bbd199b228ac8de832394217a5867ef56ab84ba46dd3523a0730",
+      "summary": "Syndrome fiber equivalences, single-fault recovery criteria, two-path coset likelihood reversals, Bayes risk floors and a packed 64-bit vote kernel.",
+      "symbols": [
+        "l_CosetMemory_vote"
+      ],
+      "title": "Syndrome coset likelihood aggregation and real-time decision bounds"
+    },
+    {
+      "author": "Natsuki Yamaguchi",
       "checker": "certificates/qldpc-folded-ribbon/c99/diagonal_cover_cert.c",
       "checker_license": "LicenseRef-NatsukiYamaguchi-Academic-NC-1.0",
       "checker_sha256": "909b66a4ed0f8e31b513791540f2f2f3f6a79e8f707f0aaad6a9b0852570bf45",
@@ -671,11 +755,95 @@
         "l_Exchange_second"
       ],
       "title": "Spin exchange"
+    },
+    {
+      "author": "Natsuki Yamaguchi",
+      "checker": "certificates/stabilizer-four-lines/c99/four_lines_cert.c",
+      "checker_license": "LicenseRef-NatsukiYamaguchi-Academic-NC-1.0",
+      "checker_sha256": "91b3f6a525d09bad3ac0699f7def251fa7ac11912ca82003774c439a39207699",
+      "guide": "certificates/stabilizer-four-lines/README.md",
+      "guide_sha256": "4a6815cde454dadc6a6e98eee2342ac147d60d0eb6132b6d1bd1088ddca50e7c",
+      "id": "stabilizer-four-lines",
+      "introduced": "0.41",
+      "kernel": "certificates/stabilizer-four-lines/c99/four_lines_scalar.c",
+      "kernel_license": "LicenseRef-NatsukiYamaguchi-Academic-NC-1.0",
+      "kernel_sha256": "a361b0ddf9a2b966d75e3aea53a89d198a136dfa2f707a5ae333faf2007b67bb",
+      "license": "LicenseRef-NatsukiYamaguchi-Academic-NC-1.0",
+      "source": "certificates/stabilizer-four-lines/proof/FourLines.lean",
+      "source_sha256": "97990835d5a5c0c0e624be7b0014981ee8e0e1909ae998e609ed741d048167a1",
+      "summary": "Weighted Gram dominance and an all-dimensions strict 1/1024 second stabilizer Renyi moment lower bound at stabilizer rank four.",
+      "symbols": [
+        "l_Spokes_step"
+      ],
+      "title": "Second stabilizer Renyi moment bound for four stabilizer lines"
+    },
+    {
+      "author": "Natsuki Yamaguchi",
+      "checker": "certificates/stabilizer-inverse-cost/c99/inverse_cost_cert.c",
+      "checker_license": "LicenseRef-NatsukiYamaguchi-Academic-NC-1.0",
+      "checker_sha256": "8f102bd45f04b186b9dd3d003f131daccc7f43108fe54adfa334e3b211b52bed",
+      "guide": "certificates/stabilizer-inverse-cost/README.md",
+      "guide_sha256": "bc4505d609b2a4d534abad0580d5218058e16e53f2b337a51a855b227e4bae2e",
+      "id": "stabilizer-inverse-cost",
+      "introduced": "0.41",
+      "kernel": "certificates/stabilizer-inverse-cost/c99/inverse_cost_scalar.c",
+      "kernel_license": "LicenseRef-NatsukiYamaguchi-Academic-NC-1.0",
+      "kernel_sha256": "7befd85e065d3694e6351d12ef29e25bbd7962f786905f2ca5a6b80aeed82f67",
+      "license": "LicenseRef-NatsukiYamaguchi-Academic-NC-1.0",
+      "source": "certificates/stabilizer-inverse-cost/proof/InverseCost.lean",
+      "source_sha256": "d83e346a9c8383ff55e98327856a41711a19f334ca2f51adc082b17fd711c66a",
+      "summary": "Inverse coefficient lower bounds in translated Pauli bases and quantitative 945P/256 T-gate thresholds for configuration degenerations.",
+      "symbols": [
+        "l_Budget_step"
+      ],
+      "title": "Translated Pauli support and T-gate bounds for configuration inverses"
+    },
+    {
+      "author": "Natsuki Yamaguchi",
+      "checker": "certificates/stabilizer-renyi-rank3-floor/c99/renyi_floor_cert.c",
+      "checker_license": "LicenseRef-NatsukiYamaguchi-Academic-NC-1.0",
+      "checker_sha256": "14bda5c94f656e34844f0818ce25030e94ddd11ce172706113fa5b2f5c2eefa9",
+      "guide": "certificates/stabilizer-renyi-rank3-floor/README.md",
+      "guide_sha256": "2c0cace10315c5387471ba47fc907d6250a850beab7bec521eca5783946dd37f",
+      "id": "stabilizer-renyi-rank3-floor",
+      "introduced": "0.41",
+      "kernel": "certificates/stabilizer-renyi-rank3-floor/c99/renyi_floor_scalar.c",
+      "kernel_license": "LicenseRef-NatsukiYamaguchi-Academic-NC-1.0",
+      "kernel_sha256": "18d5687346d77d76c2fe5d8a1d018bd4ed00efc99ff467ff6d0949c5407ff05d",
+      "license": "LicenseRef-NatsukiYamaguchi-Academic-NC-1.0",
+      "source": "certificates/stabilizer-renyi-rank3-floor/proof/RenyiFloor.lean",
+      "source_sha256": "4ffda2b7c8ac943424e3cbd6cfed82d22474531f904af0fc50c7f47b4483f083",
+      "summary": "Frame transfer inequalities, uniform 1/180 second stabilizer Renyi moment lower bound across all qubit counts and an exact threshold kernel.",
+      "symbols": [
+        "l_Three_step"
+      ],
+      "title": "A dimension-independent fourth-moment floor at stabilizer rank three"
+    },
+    {
+      "author": "Natsuki Yamaguchi",
+      "checker": "certificates/stabilizer-short-shells/c99/walsh_shells_cert.c",
+      "checker_license": "LicenseRef-NatsukiYamaguchi-Academic-NC-1.0",
+      "checker_sha256": "dee05a3d0ac687953eca127ccec63ddbe7e0b51dce55aff1f6662a22edb4f4ec",
+      "guide": "certificates/stabilizer-short-shells/README.md",
+      "guide_sha256": "402005098d7cd5eec62a042d2c62e7f811700ac5fb396b3283725f691de47712",
+      "id": "stabilizer-short-shells",
+      "introduced": "0.41",
+      "kernel": "certificates/stabilizer-short-shells/c99/walsh_shells_scalar.c",
+      "kernel_license": "LicenseRef-NatsukiYamaguchi-Academic-NC-1.0",
+      "kernel_sha256": "a930911915b9ed123658417135cb7c6741cbe7f703a27409686c6616848674d8",
+      "license": "LicenseRef-NatsukiYamaguchi-Academic-NC-1.0",
+      "source": "certificates/stabilizer-short-shells/proof/WalshShells.lean",
+      "source_sha256": "9dbd64472dc3cb96962816c2592eb50215b76317dddd404949b42e9837fc5a72",
+      "summary": "Short-vector decomposition bounds for complex Barnes-Wall lattices, Walsh fourth-moment obstructions and tensor-product stabilizer extent floors.",
+      "symbols": [
+        "l_Shell_step"
+      ],
+      "title": "Short complex Barnes-Wall shells and Walsh energy"
     }
   ],
   "repository": "https://github.com/copull-ai/proofs",
   "schema": "copull-contributions/1",
-  "scope": "Four additions in version 0.40 and nineteen certificates first published in versions 0.34 through 0.39. Each entry identifies its first release. The catalogue lists all 48 active certificate sources.",
-  "version": "0.40",
+  "scope": "Eight additions in version 0.41 and twenty-three certificates first published in versions 0.34 through 0.40. Each entry identifies its first release. The catalogue lists all 56 active certificate sources.",
+  "version": "0.41",
   "website": "https://copull.ai"
 }

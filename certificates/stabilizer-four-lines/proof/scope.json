@@ -1,0 +1,103 @@
+{
+  "lean": "4.36.0",
+  "author": "Natsuki Yamaguchi",
+  "brand": "Copull",
+  "website": "https://copull.ai",
+  "repository": "https://github.com/copull-ai/proofs",
+  "subjects": {
+    "proof/FourLines.lean": "97990835d5a5c0c0e624be7b0014981ee8e0e1909ae998e609ed741d048167a1"
+  },
+  "criteria": {
+    "M1": [
+      "Spokes.dominance",
+      "Spokes.peak"
+    ],
+    "M2": [
+      "Spokes.threshold",
+      "Spokes.rowTest"
+    ],
+    "M3": [
+      "Spokes.combine",
+      "Spokes.optimal"
+    ],
+    "M4": [
+      "Spokes.pressure",
+      "Spokes.nonsingular"
+    ],
+    "M5": [
+      "Spokes.step"
+    ],
+    "M6": [
+      "Spokes.decode",
+      "Spokes.optimal"
+    ],
+    "M7": [
+      "Spokes.fromHistory",
+      "Spokes.certificate"
+    ]
+  },
+  "time": {
+    "advance": "Process one ordered pair of levels per comparison. The history is any finite list.",
+    "change": "Keep the smaller of the previous ceiling and the largest mutual entry satisfying strict dominance in this row.",
+    "reverse": "If the output is strictly below a known local ceiling, the previous ceiling equals the output. Equality can hide any larger prior.",
+    "recover": "The final word answers every threshold query on all processed rows. It need not identify the original sequence."
+  },
+  "compiled_paths": [
+    [
+      "Spokes.fromHistory",
+      {
+        "M1": [
+          "Spokes.fromHistory",
+          "Spokes.nonsingular",
+          "Spokes.dominance",
+          "Spokes.peak"
+        ],
+        "M4": [
+          "Spokes.fromHistory",
+          "Spokes.nonsingular"
+        ],
+        "M5": [
+          "Spokes.fromHistory",
+          "Spokes.optimal",
+          "Spokes.decode",
+          "Spokes.step"
+        ],
+        "M6": [
+          "Spokes.fromHistory",
+          "Spokes.optimal",
+          "Spokes.decode"
+        ]
+      }
+    ],
+    [
+      "Spokes.certificate",
+      {
+        "M1": [
+          "Spokes.certificate",
+          "Spokes.fromHistory",
+          "Spokes.nonsingular",
+          "Spokes.dominance",
+          "Spokes.peak"
+        ],
+        "M4": [
+          "Spokes.certificate",
+          "Spokes.fromHistory",
+          "Spokes.nonsingular"
+        ],
+        "M5": [
+          "Spokes.certificate",
+          "Spokes.fromHistory",
+          "Spokes.optimal",
+          "Spokes.decode",
+          "Spokes.step"
+        ],
+        "M6": [
+          "Spokes.certificate",
+          "Spokes.fromHistory",
+          "Spokes.optimal",
+          "Spokes.decode"
+        ]
+      }
+    ]
+  ]
+}

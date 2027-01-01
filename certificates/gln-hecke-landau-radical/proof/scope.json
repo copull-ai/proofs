@@ -1,0 +1,10 @@
+{
+  "lean": "4.36.0",
+  "author": "Natsuki Yamaguchi",
+  "brand": "Copull",
+  "website": "https://copull.ai",
+  "repository": "https://github.com/copull-ai/proofs",
+  "subjects": {
+    "proof/HeckeLandauRadical.lean": "2b6d655f965304bd1e364b2d62aa56a8c9d9992b2a7950b1a228726c5ce01916"
+  }
+}

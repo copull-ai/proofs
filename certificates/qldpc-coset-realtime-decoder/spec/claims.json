@@ -1,0 +1,97 @@
+{
+  "time": {
+    "advance": "Each natural step adds one update by exclusive or.",
+    "change": "Kernel updates preserve the detector and logical readings. Mass can change at each step.",
+    "reverse": "A known update is its own inverse. A vote does not determine the input masses.",
+    "recover": "A matching key gives the four valid lanes. On the empty and single-fault domain the observable is determined exactly under separability."
+  },
+  "criteria": {
+    "M1": [
+      "CosetMemory.fiber",
+      "CosetMemory.fixed"
+    ],
+    "M2": [
+      "CosetMemory.single_fault_iff",
+      "CosetMemory.sharp_pair"
+    ],
+    "M3": [
+      "CosetMemory.history_iff"
+    ],
+    "M4": [
+      "CosetMemory.aggregate",
+      "CosetMemory.odds_iff",
+      "CosetMemory.hidden_pair_bound",
+      "CosetMemory.weighted_floor"
+    ],
+    "M5": [
+      "CosetMemory.vote"
+    ],
+    "M6": [
+      "CosetMemory.vote_exact"
+    ],
+    "M7": [
+      "CosetMemory.live_vote"
+    ]
+  },
+  "routes": {
+    "M1": [
+      "CosetMemory.live_vote",
+      "CosetMemory.aggregate",
+      "CosetMemory.history_iff",
+      "CosetMemory.fixed"
+    ],
+    "M4": [
+      "CosetMemory.live_vote",
+      "CosetMemory.aggregate"
+    ],
+    "M5": [
+      "CosetMemory.live_vote",
+      "CosetMemory.vote_exact",
+      "CosetMemory.vote"
+    ],
+    "M6": [
+      "CosetMemory.live_vote",
+      "CosetMemory.vote_exact"
+    ]
+  },
+  "signature": {
+    "CosetMemory.vote": [
+      [
+        "a",
+        "UInt64"
+      ],
+      [
+        "b",
+        "UInt64"
+      ],
+      [
+        "c",
+        "UInt64"
+      ],
+      [
+        "d",
+        "UInt64"
+      ],
+      [
+        "target",
+        "UInt64"
+      ],
+      [
+        "p",
+        "UInt64"
+      ],
+      [
+        "q",
+        "UInt64"
+      ],
+      [
+        "rival",
+        "UInt64"
+      ],
+      [
+        "result",
+        "UInt64"
+      ]
+    ]
+  }
+}
