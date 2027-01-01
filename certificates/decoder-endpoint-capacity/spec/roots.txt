@@ -1,0 +1,13 @@
+EndpointCapacity.proportional
+EndpointCapacity.plane_sum
+EndpointCapacity.line
+EndpointCapacity.curve
+EndpointCapacity.line_iff
+EndpointCapacity.curve_iff
+EndpointCapacity.initial
+EndpointCapacity.insert_bit
+EndpointCapacity.paired
+EndpointCapacity.screen_exact
+EndpointCapacity.live
+EndpointCapacity.sharp_screen
+EndpointCapacity.simultaneous

@@ -1,0 +1,163 @@
+{
+  "ledger": {
+    "olean_sha256": "bf8bef03d438134eab8ba486bf41e1653de6127f961724bfcb8866a107d873c6",
+    "private": 0,
+    "public": 48,
+    "reader_sha256": "116d6337ce15275683b4a795f879cc88e297e3597552922705d2f83e8f6de7ca",
+    "stdout_sha256": "73da251f81414be3c28ef0aad8c0841a70ac2334e5dd4c0aa4940d4b6dc857af",
+    "total": 66,
+    "with_axioms": 0
+  },
+  "version": "4.36.0",
+  "pair": [
+    "M4",
+    "M6"
+  ],
+  "reader_sha256": "cf8057bac15fac8c723751c2bb27baa45019d372c2d94ef1ac9bf8974de6a46e",
+  "roots": [
+    {
+      "closure": [
+        "M1",
+        "M3",
+        "M4",
+        "M5",
+        "M6",
+        "M7"
+      ],
+      "coarse": false,
+      "counts": {
+        "both": 1,
+        "data": 0,
+        "first": 0,
+        "neither": 0,
+        "second": 0
+      },
+      "found": true,
+      "hypotheses": [
+        "law",
+        "pos",
+        "ok",
+        "other",
+        "first",
+        "second",
+        "hf",
+        "hg",
+        "lf",
+        "lg",
+        "worst"
+      ],
+      "leaves": [
+        {
+          "cites": [
+            "EndpointCapacity.normalize",
+            "EndpointCapacity.scale_order",
+            "EndpointCapacity.group",
+            "EndpointCapacity.exchange",
+            "EndpointCapacity.paired",
+            "EndpointCapacity.side"
+          ],
+          "cols": [
+            "M1",
+            "M3",
+            "M4",
+            "M5",
+            "M6",
+            "M7"
+          ],
+          "hyps": [
+            "pos",
+            "worst",
+            "lg",
+            "lf",
+            "law",
+            "hf",
+            "hg",
+            "second",
+            "other",
+            "first",
+            "ok"
+          ],
+          "link": "EndpointCapacity.simultaneous",
+          "path": [],
+          "reach": {
+            "M1": [
+              "EndpointCapacity.paired"
+            ],
+            "M3": [
+              "EndpointCapacity.side",
+              "EndpointCapacity.live",
+              "EndpointCapacity.approved",
+              "EndpointCapacity.line",
+              "EndpointCapacity.under_budget",
+              "EndpointCapacity.plane_sum"
+            ],
+            "M4": [
+              "EndpointCapacity.side",
+              "EndpointCapacity.live",
+              "EndpointCapacity.approved",
+              "EndpointCapacity.line"
+            ],
+            "M5": [
+              "EndpointCapacity.side",
+              "EndpointCapacity.live",
+              "EndpointCapacity.screen"
+            ],
+            "M6": [
+              "EndpointCapacity.side",
+              "EndpointCapacity.live",
+              "EndpointCapacity.screen_exact"
+            ],
+            "M7": [
+              "EndpointCapacity.simultaneous"
+            ]
+          },
+          "reach2": {}
+        }
+      ],
+      "linked": true,
+      "links": [
+        {
+          "components": 1,
+          "declaration": "EndpointCapacity.simultaneous",
+          "place": "root"
+        }
+      ],
+      "name": "EndpointCapacity.simultaneous",
+      "omitted": 0,
+      "params": [
+        "X",
+        "before",
+        "mass",
+        "law",
+        "pos",
+        "f",
+        "g",
+        "w",
+        "z",
+        "c",
+        "t",
+        "u",
+        "r",
+        "a",
+        "d",
+        "v",
+        "s",
+        "ok",
+        "other",
+        "first",
+        "second",
+        "hf",
+        "hg",
+        "lf",
+        "lg",
+        "worst"
+      ],
+      "route_only": false,
+      "row": "root",
+      "theorem": true,
+      "verdict": "joint"
+    }
+  ],
+  "same_image_as_scope": true,
+  "source": "c1bc8006fb9adc8904ff6812d00c400904ea883fe59004e01e7b2aa1ddcad2e6"
+}

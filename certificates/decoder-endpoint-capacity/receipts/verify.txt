@@ -1,0 +1,1 @@
+VERIFY_OK file=DecoderEndpointCapacity.lean consts=66 pub=50 axioms=0 elegance=PASS leanchecker=PASS nanoda=470 sha256=c1bc8006fb9adc8904ff6812d00c400904ea883fe59004e01e7b2aa1ddcad2e6

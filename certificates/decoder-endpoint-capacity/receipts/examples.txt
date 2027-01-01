@@ -1,0 +1,1 @@
+rows=3783 quotes=3783 checks=7566 sharp=0 pairs=0

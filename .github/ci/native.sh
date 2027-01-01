@@ -75,6 +75,8 @@ while read -r target; do
             ./scripts/test_v041_certificates.sh ;;
         qae-chebyshev-fisher-lower-bound)
             ./scripts/test_v042_certificates.sh ;;
+        decoder-endpoint-capacity|qldpc-parity|qldpc-strip-routes)
+            ./scripts/test_v043_certificates.sh ;;
         *) ./scripts/test_bounds.sh "$target" ;;
     esac
 done < "$PLAN/native"

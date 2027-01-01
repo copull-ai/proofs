@@ -1,0 +1,38 @@
+{
+  "author": "Natsuki Yamaguchi",
+  "basis": "The module audit covers all constants, including generated declarations. The external replay covers the dependency closure of the exported public theorems, including dependencies from Init. The roots are the entry points for the structural check.",
+  "constants_elaboration": "lean -j1 -D Elab.async=false",
+  "images": [
+    {
+      "axioms": [],
+      "bytes": 44037,
+      "constants": 202,
+      "elaborated_public_theorems": 92,
+      "elegance": "pass",
+      "explicit_imports": 0,
+      "leanchecker": "pass",
+      "lines": 1153,
+      "name": "proof/Parity.lean",
+      "nanoda_declarations": 613,
+      "permitted_axioms": [],
+      "roots": [
+        "CopullParity.sharp",
+        "CopullParity.word_trace",
+        "CopullParity.meter_trace",
+        "CopullParity.read_meter",
+        "CopullParity.recover",
+        "CopullParity.natural_rate",
+        "CopullParity.measured_rate",
+        "CopullParity.raw_step",
+        "CopullParity.raw_exact",
+        "CopullParity.check_step",
+        "CopullParity.review_truth",
+        "CopullParity.reviewed_rate"
+      ],
+      "sha256": "1b3c0d97aea0636ecb91f07a2ba9ec29d49178167677f79b9e0172673fa969b9"
+    }
+  ],
+  "lean": "4.36.0",
+  "repository": "https://github.com/copull-ai/proofs",
+  "website": "https://copull.ai"
+}

@@ -1,0 +1,82 @@
+{
+  "time": {
+    "advance": "Each step adds one row to a finite sum. An independent binary input can extend the ordered space by one factor.",
+    "change": "The affine loss estimate holds at every prefix. To infer a retained fraction, the bound on average exposure must hold at the chosen prefix.",
+    "reverse": "A known last row can be subtracted from the exact integer totals. The result code does not identify that row.",
+    "recover": "A successful sign certifies the retained fraction subject to the budget. The converse needs one of the explicit contact hypotheses."
+  },
+  "criteria": {
+    "M1": [
+      "EndpointCapacity.paired"
+    ],
+    "M2": [
+      "EndpointCapacity.line_iff",
+      "EndpointCapacity.curve_iff",
+      "EndpointCapacity.sharp_screen"
+    ],
+    "M3": [
+      "EndpointCapacity.plane_sum",
+      "EndpointCapacity.insert_bit"
+    ],
+    "M4": [
+      "EndpointCapacity.line",
+      "EndpointCapacity.curve"
+    ],
+    "M5": [
+      "EndpointCapacity.screen"
+    ],
+    "M6": [
+      "EndpointCapacity.screen_exact"
+    ],
+    "M7": [
+      "EndpointCapacity.simultaneous"
+    ]
+  },
+  "routes": {
+    "M1": [
+      "EndpointCapacity.simultaneous",
+      "EndpointCapacity.paired"
+    ],
+    "M4": [
+      "EndpointCapacity.simultaneous",
+      "EndpointCapacity.side",
+      "EndpointCapacity.live",
+      "EndpointCapacity.approved",
+      "EndpointCapacity.line"
+    ],
+    "M5": [
+      "EndpointCapacity.simultaneous",
+      "EndpointCapacity.screen"
+    ],
+    "M6": [
+      "EndpointCapacity.simultaneous",
+      "EndpointCapacity.side",
+      "EndpointCapacity.live",
+      "EndpointCapacity.screen_exact"
+    ]
+  },
+  "signature": {
+    "EndpointCapacity.screen": [
+      [
+        "c",
+        "UInt64"
+      ],
+      [
+        "t",
+        "UInt64"
+      ],
+      [
+        "u",
+        "UInt64"
+      ],
+      [
+        "r",
+        "UInt64"
+      ],
+      [
+        "result",
+        "UInt64"
+      ]
+    ]
+  }
+}

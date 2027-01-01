@@ -1,9 +1,9 @@
 {
   "author": "Natsuki Yamaguchi",
-  "base_commit": "f05cbda35cb4fe36b57d6e908aa7b0447ea32719",
+  "base_commit": "da712ac6400df9f794ca969e9173963012bf34e9",
   "changes": [
-    "Added one zero-axiom Lean 4.36.0 certificate package proving Chebyshev-Fisher query efficiency inequalities, coprime Grover phase-reflection identifiability criteria, valley-filled Ziv-Zakai quantile lower bounds and adaptive tree stopping identities across the four quantum amplitude estimation benchmark scales.",
-    "Added one verbatim Lean 4.36.0 freestanding scalar C99 word function (l_Qae_stamp) and standalone ISO C99 certifiers checking 72 information bounds, 144 uniform-prior risk floors, 432 quantile witnesses and 47 malformed-input rejection controls under standard and UndefinedBehaviorSanitizer builds."
+    "Added three zero-axiom Lean 4.36.0 certificate packages proving capacity-constrained endpoint mass retention and FKG two-endpoint association bounds for syndrome decoding, distinguished-site parity accounting for the conditional 18k <= n planar weight-four CSS rate bound, and two-arrival tagged-cycle obstructions for single-layer weight-four two-strip non-CSS stabilizer codes through [[332,2,21]] and [[398,2,23]].",
+    "Added thirty-six verbatim Lean 4.36.0 freestanding scalar C99 word functions across three companion slices and standalone ISO C99 certifiers checking rational retention sharpness, 4,194,304 parity prefixes, 34,992 group-charge tuples, 98,991 two-strip word inputs and tagged-cycle site bounds under standard and UndefinedBehaviorSanitizer builds."
   ],
   "credits": [
     {
@@ -43,6 +43,27 @@
         "l_Encoding_pulse"
       ],
       "title": "Block encoding on a number sector"
+    },
+    {
+      "author": "Natsuki Yamaguchi",
+      "checker": "certificates/decoder-endpoint-capacity/c99/decoder_endpoint_capacity_cert.c",
+      "checker_license": "LicenseRef-NatsukiYamaguchi-Academic-NC-1.0",
+      "checker_sha256": "9c75dba397eafa0dbe7448befa32c035ca522d11c2221437aeeb888413617b83",
+      "guide": "certificates/decoder-endpoint-capacity/README.md",
+      "guide_sha256": "697d7b96a4fae1aa253ccce81d453be60cc798a2b012da125368d7b130d010de",
+      "id": "decoder-endpoint-capacity",
+      "introduced": "0.43",
+      "kernel": "certificates/decoder-endpoint-capacity/c99/decoder_endpoint_capacity_scalar.c",
+      "kernel_license": "LicenseRef-NatsukiYamaguchi-Academic-NC-1.0",
+      "kernel_sha256": "1a324cbd2e3de77dbc3b5e5665ddf1631f2285e73e18d0c5a82493fd860bb2cf",
+      "license": "LicenseRef-NatsukiYamaguchi-Academic-NC-1.0",
+      "source": "certificates/decoder-endpoint-capacity/proof/DecoderEndpointCapacity.lean",
+      "source_sha256": "c1bc8006fb9adc8904ff6812d00c400904ea883fe59004e01e7b2aa1ddcad2e6",
+      "summary": "Capacity-constrained endpoint mass retention, sharp linear-to-hyperbolic contact regimes, positive-association two-endpoint bounds and a 64-bit word screening kernel.",
+      "symbols": [
+        "l_EndpointCapacity_screen"
+      ],
+      "title": "Retained mass under endpoint capacity constraints for logical-class decoding"
     },
     {
       "author": "Natsuki Yamaguchi",
@@ -630,6 +651,44 @@
     },
     {
       "author": "Natsuki Yamaguchi",
+      "checker": "certificates/qldpc-parity/c99/parity_cert.c",
+      "checker_license": "MIT",
+      "checker_sha256": "af68279d4577d727f17a518e4cf8842972812aeafb00d94b0587110336430b78",
+      "guide": "certificates/qldpc-parity/README.md",
+      "guide_sha256": "e77503037bfe6f6f93a754b2a6af350a103fe5c8d21107fb69e2ba791d1bcf93",
+      "id": "qldpc-parity",
+      "introduced": "0.43",
+      "kernel": "certificates/qldpc-parity/c99/parity_scalar.c",
+      "kernel_license": "MIT",
+      "kernel_sha256": "834c3158914266459a738f8662659d6bd25cd57b88aa52f336af4c4d7866373d",
+      "license": "LicenseRef-NatsukiYamaguchi-Academic-NC-1.0",
+      "source": "certificates/qldpc-parity/proof/Parity.lean",
+      "source_sha256": "1b3c0d97aea0636ecb91f07a2ba9ec29d49178167677f79b9e0172673fa969b9",
+      "summary": "Distinguished-site charge accounting, prefix reserve tracking and the conditional 18k <= n rate bound for planar weight-four CSS codes.",
+      "symbols": [
+        "l_QldpcCongruentProof_flag",
+        "l_QldpcCongruentProof_bit",
+        "l_CopullParity_rareSite",
+        "l_CopullParity_countStep",
+        "l_QldpcCongruentProof_toggle",
+        "l_CopullParity_one",
+        "l_CopullParity_two",
+        "l_CopullParity_readEvent",
+        "l_CopullParity_rawStep",
+        "l_CopullParity_mark",
+        "l_CopullParity_fitsWord",
+        "l_CopullParity_outsideWord",
+        "l_CopullParity_shapeWord",
+        "l_CopullParity_capacityWord",
+        "l_CopullParity_insideWord",
+        "l_CopullParity_groupWord",
+        "l_CopullParity_rejectWord",
+        "l_CopullParity_nextFailure"
+      ],
+      "title": "Distinguished-site parity accounting and planar weight-four CSS rate bounds"
+    },
+    {
+      "author": "Natsuki Yamaguchi",
       "checker": "certificates/qldpc-square-cover/c99/square_cover_cert.c",
       "checker_license": "MIT",
       "checker_sha256": "21f3c1c004848baf774ebcb154fe76f34fff9c52b260b22d0d668f95c6b6256e",
@@ -650,6 +709,43 @@
         "l_QldpcCongruentProof_flag"
       ],
       "title": "Sixteen single-layer weight-four non-CSS square-cover stabilizer codes"
+    },
+    {
+      "author": "Natsuki Yamaguchi",
+      "checker": "certificates/qldpc-strip-routes/c99/routes_cert.c",
+      "checker_license": "MIT",
+      "checker_sha256": "a066662147fd06c16e0ae8d71729e242f92f480644d261184984a8f1960cc734",
+      "guide": "certificates/qldpc-strip-routes/README.md",
+      "guide_sha256": "207e8515ebf4532ba41fcbf1388ee2544f591a35bd432aa8ecde206f1b0a1c23",
+      "id": "qldpc-strip-routes",
+      "introduced": "0.43",
+      "kernel": "certificates/qldpc-strip-routes/c99/routes_scalar.c",
+      "kernel_license": "MIT",
+      "kernel_sha256": "1cfa504e937ec447fc8112c378845210ddbab86c709302a2dac917d6a9b698cd",
+      "license": "LicenseRef-NatsukiYamaguchi-Academic-NC-1.0",
+      "source": "certificates/qldpc-strip-routes/proof/Routes.lean",
+      "source_sha256": "4021047d9238dbb156b4669a1ec2349a8bbe723a440103645fd919fde53cf22d",
+      "summary": "Two-arrival tagged-cycle obstructions, charged-union site billing and conditional single-layer weight-four two-strip stabilizer codes through [[332,2,21]] and [[398,2,23]].",
+      "symbols": [
+        "l_QldpcCongruentProof_flag",
+        "l_QldpcCongruentProof_bit",
+        "l_QldpcCongruentProof_Strips_absentSite",
+        "l_QldpcCongruentProof_Strips_addedSite",
+        "l_QldpcCongruentProof_Strips_bothSite",
+        "l_QldpcCongruentProof_hitBit",
+        "l_QldpcCongruentProof_Strips_axisClash",
+        "l_QldpcCongruentProof_Strips_duplicateCost",
+        "l_QldpcCongruentProof_mix",
+        "l_QldpcCongruentProof_Strips_forkSite",
+        "l_QldpcCongruentProof_Strips_freshCost",
+        "l_QldpcCongruentProof_Strips_reducedCost",
+        "l_QldpcCongruentProof_Strips_unionCost",
+        "l_QldpcCongruentProof_gapWord",
+        "l_QldpcCongruentProof_distanceWord",
+        "l_QldpcCongruentProof_stepCount",
+        "l_QldpcCongruentProof_stepWord"
+      ],
+      "title": "Two-arrival tagged-cycle obstructions and two-strip planar weight-four stabilizer codes"
     },
     {
       "author": "Natsuki Yamaguchi",
@@ -864,7 +960,7 @@
   ],
   "repository": "https://github.com/copull-ai/proofs",
   "schema": "copull-contributions/1",
-  "scope": "One addition in version 0.42 and thirty-one certificates first published in versions 0.34 through 0.41. Each entry identifies its first release. The catalogue lists all 57 active certificate sources.",
-  "version": "0.42",
+  "scope": "Three additions in version 0.43 and thirty-two certificates first published in versions 0.34 through 0.42. Each entry identifies its first release. The catalogue lists all 60 active certificate sources.",
+  "version": "0.43",
   "website": "https://copull.ai"
 }

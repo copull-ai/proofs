@@ -1,0 +1,1 @@
+TRACE file=DecoderEndpointCapacity.lean probe=native gate3=sealed-init init_seal=d90362c98b6de58f4bea7532fb1be87e5a2e574c88d97395bc94898e02b1abe3 compile=48.38s probe=13.21s leanchecker=10.97s nanoda=14.23s total=76.07s

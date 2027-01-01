@@ -3,7 +3,7 @@
 /* Repository & Zero-Axiom Lean 4.36.0 Proofs: https://github.com/copull-ai/proofs */
 /*
  * Verify an edition and its bundled test, or pass --release to check a
- * complete version 0.42 source tree without executing any of its programs.
+ * complete version 0.43 source tree without executing any of its programs.
  * First authenticate the manifest SHA-256 via an independent channel.
  * Language level: ISO C99 + POSIX.1-2008. The scratch directory for the bundled test is
  * created under $TMPDIR (default /tmp).
@@ -1358,7 +1358,7 @@ static int is_relative_to(const char *child, const char *parent) {
 
 /* Repository verification is read-only. The root inventory authenticates
    bytes only when its digest or the enclosing commit is trusted separately. */
-#define RELEASE_PARENT "f05cbda35cb4fe36b57d6e908aa7b0447ea32719"
+#define RELEASE_PARENT "da712ac6400df9f794ca969e9173963012bf34e9"
 #define RELEASE_AUTHOR "Natsuki Yamaguchi"
 #define RELEASE_NC "LicenseRef-NatsukiYamaguchi-Academic-NC-1.0"
 #define RELEASE_PATH (PATH_MAX + 512)
@@ -1488,7 +1488,7 @@ static const char *release_digest(const FileIndex *files, const char *rel) {
 
 static void release_header(const JVal *obj, const char *schema) {
     release_equal(obj, "schema", schema);
-    release_equal(obj, "version", "0.42");
+    release_equal(obj, "version", "0.43");
     release_equal(obj, "author", RELEASE_AUTHOR);
     release_equal(obj, "base_commit", RELEASE_PARENT);
     release_equal(obj, "repository", "https://github.com/copull-ai/proofs");
@@ -1510,7 +1510,7 @@ static void release_banner(const char *root) {
     char *intro = release_text(root, "README.md");
     char *toolchain = release_text(root, "lean-toolchain");
     const char *line = strstr(citation, "\nversion: ");
-    check(line && !strncmp(line, "\nversion: \"0.42\"\n", strlen("\nversion: \"0.42\"\n")) &&
+    check(line && !strncmp(line, "\nversion: \"0.43\"\n", strlen("\nversion: \"0.43\"\n")) &&
           !strstr(line + 1, "\nversion: "), "citation version");
     {
         const char *heading = strstr(citation, "\ntitle: \"");
@@ -1524,7 +1524,7 @@ static void release_banner(const char *root) {
     }
     check(strstr(citation, "family-names: \"Yamaguchi\"") && strstr(citation, "given-names: \"Natsuki\"") &&
           strstr(citation, "repository-code: \"https://github.com/copull-ai/proofs\""), "citation provenance");
-    check(strstr(intro, "**Version 0.42 ") && strstr(intro, "](CONTRIBUTIONS.json)") &&
+    check(strstr(intro, "**Version 0.43 ") && strstr(intro, "](CONTRIBUTIONS.json)") &&
           strstr(intro, "](CATALOGUE_MANIFEST.json)"), "release introduction");
     check(!strcmp(toolchain, "leanprover/lean4:v4.36.0\n"), "Lean toolchain");
     free(citation);
@@ -3075,7 +3075,8 @@ static int verify_release(const char *root, const char *wanted) {
         "stabilizer-renyi-rank3-floor", "stabilizer-short-shells",
         "stabilizer-four-lines", "stabilizer-inverse-cost",
         "qldpc-coset-realtime-decoder", "magic-state-stabilizer-rank",
-        "qae-chebyshev-fisher-lower-bound"
+        "qae-chebyshev-fisher-lower-bound",
+        "decoder-endpoint-capacity", "qldpc-parity", "qldpc-strip-routes"
     };
     static const char *const first_release[] = {
         "0.34", "0.35", "0.35", "0.35", "0.36", "0.36", "0.37",
@@ -3083,7 +3084,8 @@ static int verify_release(const char *root, const char *wanted) {
         "0.39", "0.39", "0.39", "0.39", "0.39", "0.39", "0.39",
         "0.40", "0.40", "0.40", "0.40",
         "0.41", "0.41", "0.41", "0.41", "0.41", "0.41", "0.41", "0.41",
-        "0.42"
+        "0.42",
+        "0.43", "0.43", "0.43"
     };
     FileIndex files;
     const JVal *entries, *rows;
@@ -3104,14 +3106,14 @@ static int verify_release(const char *root, const char *wanted) {
     entries = release_array(book, "entries");
     check(entries->len == sizeof(contributions)/sizeof(contributions[0]) &&
           entries->len == sizeof(first_release)/sizeof(first_release[0]), "contribution count");
-    check(rows->len == 57u, "certificate count");
+    check(rows->len == 60u, "certificate count");
     for (i = 0; i < entries->len; ++i) {
         const char *id = contributions[i];
         const JVal *item = release_lookup(entries, "id", id);
         release_equal(item, "introduced", first_release[i]);
         release_contribution(root, &files, rows, item, id);
     }
-    printf("ok  release 0.42  %zu inventory entries, %zu certificates, %zu contributions\n",
+    printf("ok  release 0.43  %zu inventory entries, %zu certificates, %zu contributions\n",
            files.len, rows->len, entries->len);
     jfree(book);
     jfree(cat);

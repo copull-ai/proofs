@@ -422,3 +422,28 @@ path = [
 precedence = "override"
 SPDX-FileCopyrightText = "2027 Natsuki Yamaguchi <https://copull.ai>"
 SPDX-License-Identifier = "LicenseRef-NatsukiYamaguchi-Academic-NC-1.0"
+
+# Version 0.43 documentation, MIT checkers, scalar slices and academic certificate sources.
+[[annotations]]
+path = [
+  "certificates/decoder-endpoint-capacity/**",
+  "certificates/qldpc-parity/**",
+  "certificates/qldpc-strip-routes/**"
+]
+precedence = "closest"
+SPDX-FileCopyrightText = "2027 Natsuki Yamaguchi <https://copull.ai>"
+SPDX-License-Identifier = "MIT"
+
+[[annotations]]
+path = [
+  "certificates/decoder-endpoint-capacity/Makefile",
+  "certificates/decoder-endpoint-capacity/c99/decoder_endpoint_capacity_cert.c",
+  "certificates/decoder-endpoint-capacity/c99/decoder_endpoint_capacity_scalar.c",
+  "certificates/decoder-endpoint-capacity/c99/retention.h",
+  "certificates/decoder-endpoint-capacity/proof/DecoderEndpointCapacity.lean",
+  "certificates/qldpc-parity/proof/Parity.lean",
+  "certificates/qldpc-strip-routes/proof/Routes.lean"
+]
+precedence = "override"
+SPDX-FileCopyrightText = "2027 Natsuki Yamaguchi <https://copull.ai>"
+SPDX-License-Identifier = "LicenseRef-NatsukiYamaguchi-Academic-NC-1.0"

@@ -1,0 +1,9 @@
+{
+  "author": "Natsuki Yamaguchi",
+  "lean": "4.36.0",
+  "repository": "https://github.com/copull-ai/proofs",
+  "subjects": {
+    "proof/DecoderEndpointCapacity.lean": "c1bc8006fb9adc8904ff6812d00c400904ea883fe59004e01e7b2aa1ddcad2e6"
+  },
+  "website": "https://copull.ai"
+}

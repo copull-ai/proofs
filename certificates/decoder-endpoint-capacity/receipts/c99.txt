@@ -1,0 +1,4 @@
+C99_SCORE 100.0 / 100.0  SSS [Diamond C99]  decoder_endpoint_capacity_cert.c (P1=30 P2=25 P3=20 P4=15.0 P5=10 maxFn=17L mutGlob=0 warns=0)
+C99_SCORE 100.0 / 100.0  SSS [Diamond C99]  decoder_endpoint_capacity_scalar.c (P1=30 P2=25 P3=20 P4=15.0 P5=10 maxFn=100L mutGlob=0 warns=0)
+C99_SCORE 100.0 / 100.0  SSS [Diamond C99]  retention.h (P1=30 P2=25 P3=20 P4=15.0 P5=10 maxFn=14L mutGlob=0 warns=0)
+C99 COHORT SUMMARY: Avg 100.0 / 100.0 across 3 files (SSS Diamond: 3, Gate-Fail: 0)

@@ -1,6 +1,6 @@
 {
   "author": "Natsuki Yamaguchi",
-  "base_commit": "f05cbda35cb4fe36b57d6e908aa7b0447ea32719",
+  "base_commit": "da712ac6400df9f794ca969e9173963012bf34e9",
   "certificates": [
     {
       "lean_path": "certificates/autocorrelation/proof/BarnardSteinerbergerComplete.lean",
@@ -78,6 +78,26 @@
         "ClassRank.sim_imul",
         "ClassRank.squarefree",
         "PrattPrime.certify"
+      ]
+    },
+    {
+      "lean_path": "certificates/decoder-endpoint-capacity/proof/DecoderEndpointCapacity.lean",
+      "license": "LicenseRef-NatsukiYamaguchi-Academic-NC-1.0",
+      "source_sha256": "c1bc8006fb9adc8904ff6812d00c400904ea883fe59004e01e7b2aa1ddcad2e6",
+      "theorems": [
+        "EndpointCapacity.proportional",
+        "EndpointCapacity.plane_sum",
+        "EndpointCapacity.line",
+        "EndpointCapacity.curve",
+        "EndpointCapacity.line_iff",
+        "EndpointCapacity.curve_iff",
+        "EndpointCapacity.initial",
+        "EndpointCapacity.insert_bit",
+        "EndpointCapacity.paired",
+        "EndpointCapacity.screen_exact",
+        "EndpointCapacity.live",
+        "EndpointCapacity.sharp_screen",
+        "EndpointCapacity.simultaneous"
       ]
     },
     {
@@ -1051,6 +1071,25 @@
       ]
     },
     {
+      "lean_path": "certificates/qldpc-parity/proof/Parity.lean",
+      "license": "LicenseRef-NatsukiYamaguchi-Academic-NC-1.0",
+      "source_sha256": "1b3c0d97aea0636ecb91f07a2ba9ec29d49178167677f79b9e0172673fa969b9",
+      "theorems": [
+        "CopullParity.sharp",
+        "CopullParity.word_trace",
+        "CopullParity.meter_trace",
+        "CopullParity.read_meter",
+        "CopullParity.recover",
+        "CopullParity.natural_rate",
+        "CopullParity.measured_rate",
+        "CopullParity.raw_step",
+        "CopullParity.raw_exact",
+        "CopullParity.check_step",
+        "CopullParity.review_truth",
+        "CopullParity.reviewed_rate"
+      ]
+    },
+    {
       "lean_path": "certificates/qldpc-square-cover/proof/SquareCover.lean",
       "license": "LicenseRef-NatsukiYamaguchi-Academic-NC-1.0",
       "source_sha256": "b0fda5c82273f860b10c3b304b1aef005f629e9d476d094087217c6f3e8bcdce",
@@ -1081,6 +1120,48 @@
         "QldpcCongruentProof.code_372_12_9",
         "QldpcCongruentProof.code_384_6_13",
         "QldpcCongruentProof.threshold"
+      ]
+    },
+    {
+      "lean_path": "certificates/qldpc-strip-routes/proof/Routes.lean",
+      "license": "LicenseRef-NatsukiYamaguchi-Academic-NC-1.0",
+      "source_sha256": "4021047d9238dbb156b4669a1ec2349a8bbe723a440103645fd919fde53cf22d",
+      "theorems": [
+        "QldpcCongruentProof.scan_map",
+        "QldpcCongruentProof.degree_bound",
+        "QldpcCongruentProof.dimension_limit",
+        "QldpcCongruentProof.tests_iff",
+        "QldpcCongruentProof.trajectory",
+        "QldpcCongruentProof.normal_form",
+        "QldpcCongruentProof.flag_reversed",
+        "QldpcCongruentProof.lost_input",
+        "QldpcCongruentProof.conservation",
+        "QldpcCongruentProof.Strips.threshold",
+        "QldpcCongruentProof.Strips.labelled_iff",
+        "QldpcCongruentProof.Strips.code_218_2_17",
+        "QldpcCongruentProof.Strips.code_272_2_19",
+        "QldpcCongruentProof.Strips.code_332_2_21",
+        "QldpcCongruentProof.Strips.code_398_2_23",
+        "QldpcCongruentProof.Strips.charged_union",
+        "QldpcCongruentProof.Strips.two_arrivals",
+        "QldpcCongruentProof.Strips.one_fails",
+        "QldpcCongruentProof.Strips.screened_join",
+        "QldpcCongruentProof.Strips.code_38_2_7",
+        "QldpcCongruentProof.Strips.code_62_2_9",
+        "QldpcCongruentProof.Strips.code_92_2_11",
+        "QldpcCongruentProof.Strips.code_114_6_7",
+        "QldpcCongruentProof.Strips.code_128_2_13",
+        "QldpcCongruentProof.Strips.code_152_8_7",
+        "QldpcCongruentProof.Strips.code_170_2_15",
+        "QldpcCongruentProof.Strips.code_186_6_9",
+        "QldpcCongruentProof.Strips.code_190_10_7",
+        "QldpcCongruentProof.Strips.code_228_12_7",
+        "QldpcCongruentProof.Strips.code_248_8_9",
+        "QldpcCongruentProof.Strips.code_276_6_11",
+        "QldpcCongruentProof.Strips.code_310_10_9",
+        "QldpcCongruentProof.Strips.code_368_8_11",
+        "QldpcCongruentProof.Strips.code_372_12_9",
+        "QldpcCongruentProof.Strips.code_384_6_13"
       ]
     },
     {
@@ -2940,6 +3021,6 @@
       "title": "IMO 2001 \u00b7 P6"
     }
   ],
-  "version": "0.42",
+  "version": "0.43",
   "website": "https://copull.ai"
 }

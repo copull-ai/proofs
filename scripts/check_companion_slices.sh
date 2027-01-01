@@ -48,6 +48,9 @@ compare stabilizer-inverse-cost InverseCost inverse_cost_scalar
 compare qldpc-coset-realtime-decoder QldpcCosetRealtimeDecoder qldpc_coset_realtime_scalar
 compare magic-state-stabilizer-rank MagicStateStabilizerRank magic_state_stabilizer_rank_scalar
 compare qae-chebyshev-fisher-lower-bound QaeChebyshevFisherLowerBound qae_chebyshev_fisher_scalar
+compare decoder-endpoint-capacity DecoderEndpointCapacity decoder_endpoint_capacity_scalar
+compare qldpc-parity Parity parity_scalar
+compare qldpc-strip-routes Routes routes_scalar
 
 # A numerically identical but differently spelled limit changes the bytes.
 # This checks that the comparison really uses the compiler's spelling.

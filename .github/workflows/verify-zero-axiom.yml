@@ -119,6 +119,7 @@ jobs:
           ./scripts/test_v040_certificates.sh
           ./scripts/test_v041_certificates.sh
           ./scripts/test_v042_certificates.sh
+          ./scripts/test_v043_certificates.sh
           ./scripts/test_bridge.sh
           SANITIZE=1 ./scripts/test_bridge.sh --quick
           if command -v zstd >/dev/null && pkg-config --exists libzstd; then

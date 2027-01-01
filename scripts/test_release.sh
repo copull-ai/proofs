@@ -80,9 +80,9 @@ substitute() {
     mv "$work/original" "$file"
     cp "$work/clean" SHA256SUMS
 }
-substitute CITATION.cff 's/^version: "0.42"/version: "0.41"/' 'citation version'
+substitute CITATION.cff 's/^version: "0.43"/version: "0.42"/' 'citation version'
 substitute CITATION.cff 's/^title: "/title: "Other /' 'citation title'
-substitute CONTRIBUTIONS.json 's/"introduced": "0.42"/"introduced": "0.41"/' 'introduced'
+substitute CONTRIBUTIONS.json 's/"introduced": "0.43"/"introduced": "0.42"/' 'introduced'
 substitute CATALOGUE_MANIFEST.json 's/ AND CC-BY-NC-4.0//' 'licence suffix'
 substitute lean-toolchain 's/4\.36\.0/4.35.0/' 'Lean toolchain'
 substitute CONTRIBUTIONS.json 's/l_Bridge_UnitProduct_step/l_Bridge_UnitProduct_other/' 'generated definition missing'

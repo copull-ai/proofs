@@ -1,16 +1,18 @@
 # Lean 4.36.0 proofs with empty axiom ledgers and exact C99 certificates
 
-**Version 0.42 · 2027-01-01** · [Catalogue](CATALOGUE_MANIFEST.json) · [Contributions](CONTRIBUTIONS.json) · [Verification workflow](.github/workflows/verify-zero-axiom.yml) · [Licenses](LICENSE)
+**Version 0.43 · 2027-01-01** · [Catalogue](CATALOGUE_MANIFEST.json) · [Contributions](CONTRIBUTIONS.json) · [Verification workflow](.github/workflows/verify-zero-axiom.yml) · [Licenses](LICENSE)
 
-This release adds [one certificate](#new-in-042) (one zero-axiom Lean 4.36.0
-file, one freestanding scalar C99 word function and three companion ISO C99
-verification programs) covering Chebyshev-Fisher query efficiency inequalities,
-coprime Grover phase-reflection identifiability, valley-filled Ziv-Zakai
-quantile lower bounds and adaptive stopping-tree identities for quantum
-amplitude estimation. The
+This release adds [three certificates](#new-in-043) (three zero-axiom Lean 4.36.0
+files, thirty-six freestanding scalar C99 word functions and eight companion ISO
+C99 verification programs) covering capacity-constrained endpoint mass retention
+and two-endpoint association bounds for logical-class syndrome decoding,
+distinguished-site parity accounting for the conditional $18k \le n$ planar
+weight-four CSS rate bound, and two-arrival tagged-cycle obstructions for
+single-layer weight-four two-strip stabilizer codes through `[[332,2,21]]` and
+`[[398,2,23]]`. The
 [external contributions](#merged-external-contributions) include quantum LDPC
-bounds, 53 merged stabilizer code and fault-tolerant memory entries and 37
-merged circuit synthesis entries.
+bounds, 53 merged stabilizer code and fault-tolerant memory entries, two merged
+real-time and ten-times decoder entries and 37 merged circuit synthesis entries.
 
 Every Lean file states its own definitions and assumptions. The proofs
 use Lean's implicit `Init` prelude with no explicit imports. The module
@@ -33,7 +35,27 @@ a width limit of 20,000. The [Lean proof](certificates/heavyweight-quantum/proof
 bounds every allowed layout. The [C99 replay](certificates/heavyweight-quantum/)
 enumerates all 45,912 layouts and checks the running minimum after each offer.
 
-## New in 0.42
+## New in 0.43
+
+* [Retained mass under endpoint capacity constraints for logical-class decoding](certificates/decoder-endpoint-capacity/)
+  proves exact linear-to-hyperbolic contact inequalities (`EndpointCapacity.line_iff`,
+  `curve_iff`), positive-association two-endpoint bounds (`simultaneous`) and a
+  four-word screening kernel (`DecoderEndpointCapacity.lean`,
+  `decoder_endpoint_capacity_cert.c`).
+* [Distinguished-site parity accounting and planar weight-four CSS rate bounds](certificates/qldpc-parity/)
+  certifies distinguished-site event accounting, prefix reserve invariants and
+  the conditional $18k \le n$ planar weight-four CSS rate inequality
+  (`Parity.lean`, `parity_cert.c`, `parity_groups.c`, `parity_grid.c`).
+* [Two-arrival tagged-cycle obstructions and two-strip planar weight-four stabilizer codes](certificates/qldpc-strip-routes/)
+  proves two-arrival tagged suffix bounds, union-billing site costs and
+  conditional code presentations through `[[332,2,21]]` and `[[398,2,23]]`
+  (`Routes.lean`, `routes_cert.c`, `crossings.c`, `span.c`, `strip_structure.c`).
+
+Run `./scripts/test_v043_certificates.sh` to execute all C99 certifiers,
+endpoint limit checks, parity prefix sweeps and tagged-route controls under
+standard and UndefinedBehaviorSanitizer builds.
+
+## Earlier in 0.42
 
 * [Chebyshev-Fisher query efficiency and Ziv-Zakai lower bounds for quantum amplitude estimation](certificates/qae-chebyshev-fisher-lower-bound/)
   proves cleared Bernoulli Fisher identities, adaptive finite-tree Cramér-Rao
@@ -843,7 +865,8 @@ opens the current copy of a file first added in that release.
 
 | Version | Date (UTC) | Results | Selected Lean sources and C99 programs |
 | --- | --- | --- | --- |
-| v0.42 | 2027-01-01 | Chebyshev-Fisher query efficiency bounds, coprime Grover phase-reflection identifiability, valley-filled Ziv-Zakai quantile lower bounds and adaptive stopping-tree identities for quantum amplitude estimation. | [QaeChebyshevFisherLowerBound.lean](certificates/qae-chebyshev-fisher-lower-bound/proof/QaeChebyshevFisherLowerBound.lean) · [qae_chebyshev_fisher_cert.c](certificates/qae-chebyshev-fisher-lower-bound/c99/qae_chebyshev_fisher_cert.c) · [finite_checks.c](certificates/qae-chebyshev-fisher-lower-bound/c99/finite_checks.c) · [stamp_tests.c](certificates/qae-chebyshev-fisher-lower-bound/c99/stamp_tests.c) |
+| v0.43 | 2027-01-01 | Capacity-constrained endpoint mass retention bounds for syndrome decoding, distinguished-site parity accounting for planar weight-four CSS codes, and two-arrival tagged-cycle obstructions for two-strip weight-four stabilizer codes (`[[332,2,21]]` and `[[398,2,23]]`). | [DecoderEndpointCapacity.lean](certificates/decoder-endpoint-capacity/proof/DecoderEndpointCapacity.lean) · [decoder_endpoint_capacity_cert.c](certificates/decoder-endpoint-capacity/c99/decoder_endpoint_capacity_cert.c)<br>[Parity.lean](certificates/qldpc-parity/proof/Parity.lean) · [parity_cert.c](certificates/qldpc-parity/c99/parity_cert.c) · [parity_groups.c](certificates/qldpc-parity/c99/parity_groups.c) · [parity_grid.c](certificates/qldpc-parity/c99/parity_grid.c)<br>[Routes.lean](certificates/qldpc-strip-routes/proof/Routes.lean) · [routes_cert.c](certificates/qldpc-strip-routes/c99/routes_cert.c) · [crossings.c](certificates/qldpc-strip-routes/c99/crossings.c) · [span.c](certificates/qldpc-strip-routes/c99/span.c) · [strip_structure.c](certificates/qldpc-strip-routes/c99/strip_structure.c) |
+| v0.42 | [2027-01-01](https://github.com/copull-ai/proofs/commit/da712ac6400df9f794ca969e9173963012bf34e9) | Chebyshev-Fisher query efficiency bounds, coprime Grover phase-reflection identifiability, valley-filled Ziv-Zakai quantile lower bounds and adaptive stopping-tree identities for quantum amplitude estimation. | [QaeChebyshevFisherLowerBound.lean](certificates/qae-chebyshev-fisher-lower-bound/proof/QaeChebyshevFisherLowerBound.lean) · [qae_chebyshev_fisher_cert.c](certificates/qae-chebyshev-fisher-lower-bound/c99/qae_chebyshev_fisher_cert.c) · [finite_checks.c](certificates/qae-chebyshev-fisher-lower-bound/c99/finite_checks.c) · [stamp_tests.c](certificates/qae-chebyshev-fisher-lower-bound/c99/stamp_tests.c) |
 | v0.41 | [2027-01-01](https://github.com/copull-ai/proofs/commit/f05cbda35cb4fe36b57d6e908aa7b0447ea32719) | Automorphic determinant-sheet reflections, radical Frobenius masks, stabilizer Renyi and Barnes-Wall floors, configuration inverse T-gate bounds, syndrome coset likelihood decisions and multi-copy magic-state stabilizer rank bounds. | [RamanujanSelbergWitnesses.lean](certificates/gln-ramanujan-selberg-witnesses/proof/RamanujanSelbergWitnesses.lean) · [ramanujan_selberg_cert.c](certificates/gln-ramanujan-selberg-witnesses/c99/ramanujan_selberg_cert.c)<br>[HeckeLandauRadical.lean](certificates/gln-hecke-landau-radical/proof/HeckeLandauRadical.lean) · [hecke_landau_cert.c](certificates/gln-hecke-landau-radical/c99/hecke_landau_cert.c)<br>[RenyiFloor.lean](certificates/stabilizer-renyi-rank3-floor/proof/RenyiFloor.lean) · [renyi_floor_cert.c](certificates/stabilizer-renyi-rank3-floor/c99/renyi_floor_cert.c)<br>[WalshShells.lean](certificates/stabilizer-short-shells/proof/WalshShells.lean) · [walsh_shells_cert.c](certificates/stabilizer-short-shells/c99/walsh_shells_cert.c)<br>[FourLines.lean](certificates/stabilizer-four-lines/proof/FourLines.lean) · [four_lines_cert.c](certificates/stabilizer-four-lines/c99/four_lines_cert.c)<br>[InverseCost.lean](certificates/stabilizer-inverse-cost/proof/InverseCost.lean) · [inverse_cost_cert.c](certificates/stabilizer-inverse-cost/c99/inverse_cost_cert.c) · [stream_cert.c](certificates/stabilizer-inverse-cost/c99/stream_cert.c)<br>[QldpcCosetRealtimeDecoder.lean](certificates/qldpc-coset-realtime-decoder/proof/QldpcCosetRealtimeDecoder.lean) · [qldpc_coset_realtime_decoder_cert.c](certificates/qldpc-coset-realtime-decoder/c99/qldpc_coset_realtime_decoder_cert.c) · [readout_bound.c](certificates/qldpc-coset-realtime-decoder/c99/readout_bound.c) · [syndrome_census.c](certificates/qldpc-coset-realtime-decoder/c99/syndrome_census.c)<br>[MagicStateStabilizerRank.lean](certificates/magic-state-stabilizer-rank/proof/MagicStateStabilizerRank.lean) · [magic_state_stabilizer_rank_cert.c](certificates/magic-state-stabilizer-rank/c99/magic_state_stabilizer_rank_cert.c) |
 | v0.40 | [2027-01-01](https://github.com/copull-ai/proofs/commit/91ea409ddaf486306d98c7c034bfe899e6a852df) | Tilted toric weight-four CSS codes, two-strip planar stabilizer placements, rectangular ribbon obstructions, folded bilayer stabilizer plates and pair-partition weight-eight presentations. | [Tilted.lean](certificates/qldpc-tilted-torus/proof/Tilted.lean) · [tilted_torus_cert.c](certificates/qldpc-tilted-torus/c99/tilted_torus_cert.c) · [strip_structure.c](certificates/qldpc-tilted-torus/c99/strip_structure.c)<br>[Ribbon.lean](certificates/qldpc-folded-ribbon/proof/Ribbon.lean) · [diagonal_cover_cert.c](certificates/qldpc-folded-ribbon/c99/diagonal_cover_cert.c)<br>[Plates.lean](certificates/qldpc-bilayer-plates/proof/Plates.lean) · [plates_bilayer_cert.c](certificates/qldpc-bilayer-plates/c99/plates_bilayer_cert.c)<br>[PairedPresentations.lean](certificates/qldpc-paired-presentations/proof/PairedPresentations.lean) · [paired_gaps_cert.c](certificates/qldpc-paired-presentations/c99/paired_gaps_cert.c) · [period_wide_cert.c](certificates/qldpc-paired-presentations/c99/period_wide_cert.c) |
 | v0.39 | [2026-12-31](https://github.com/copull-ai/proofs/commit/3d77d6ae9ec990ba7bae237e851003c703267c3d) | Quantum LDPC bounds, single-layer weight-four non-CSS codes, folded bilayer codes, cyclic weight-eight CSS codes, fault-tolerant schedules, heighted place-mark thresholds and a thirty-theorem proof-spine extractor. | [QldpcWeightFourAndBptBounds.lean](certificates/qldpc-bounds/proof/QldpcWeightFourAndBptBounds.lean) · [qldpc_bounds_cert.c](certificates/qldpc-bounds/c99/qldpc_bounds_cert.c)<br>[SquareCover.lean](certificates/qldpc-square-cover/proof/SquareCover.lean) · [square_cover_cert.c](certificates/qldpc-square-cover/c99/square_cover_cert.c)<br>[BilayerCodeBounds.lean](certificates/qldpc-bilayer/proof/BilayerCodeBounds.lean) · [bilayer_cert.c](certificates/qldpc-bilayer/c99/bilayer_cert.c)<br>[Code300.lean](certificates/qldpc-unrestricted/proof/Code300.lean) · [Code324.lean](certificates/qldpc-unrestricted/proof/Code324.lean) · [Code520.lean](certificates/qldpc-unrestricted/proof/Code520.lean) · [Code576.lean](certificates/qldpc-unrestricted/proof/Code576.lean) · [css_cert.c](certificates/qldpc-unrestricted/c99/css_cert.c)<br>[FtqcFullstackSystemCore.lean](certificates/ftqc-fullstack-system/proof/FtqcFullstackSystemCore.lean) · [ftqc_fullstack_cert.c](certificates/ftqc-fullstack-system/c99/ftqc_fullstack_cert.c)<br>[HeightedPlaceMarkThresholdCore.lean](certificates/heighted-place-marks/proof/HeightedPlaceMarkThresholdCore.lean) · [heighted_place_mark_cert.c](certificates/heighted-place-marks/c99/heighted_place_mark_cert.c)<br>[MellinResidueClearanceCore.lean](certificates/gln-rh-spine/proof/MellinResidueClearanceCore.lean) · [mellin_residue_cert.c](certificates/gln-rh-spine/c99/mellin_residue_cert.c) · [ndjson_spine_extractor.c](certificates/gln-rh-spine/c99/ndjson_spine_extractor.c) |
@@ -897,7 +920,7 @@ For larger runs, choose the relevant collection.
 
 | Selection | Command |
 | --- | --- |
-| All 57 files in `certificates/` | `./scripts/recheck.sh` |
+| All 60 files in `certificates/` | `./scripts/recheck.sh` |
 | All 29 files in `pure-math/` | `./scripts/recheck.sh --strict-lexical --elegance pure-math` |
 | Both collections and the 63 archived editions | `./scripts/recheck.sh --all` |
 
@@ -912,7 +935,7 @@ The [driver](scripts/verify_zero_axiom.c) runs `leanchecker` before exporting
 the transitive closure of the public theorems. The
 [export script](scripts/check_export.sh) checks tool versions and the axiom
 policy. The [full CI run](.github/workflows/verify-zero-axiom.yml) applies
-these checks to all 86 active files. For the archived editions it runs
+these checks to all 89 active files. For the archived editions it runs
 the module audit and `leanchecker`. The optional `--all` command extends
 external replay to the archive.
 
@@ -937,6 +960,7 @@ bash certificates/autocorrelation/test_complete.sh
 ./scripts/test_v040_certificates.sh
 ./scripts/test_v041_certificates.sh
 ./scripts/test_v042_certificates.sh
+./scripts/test_v043_certificates.sh
 ./scripts/test_bridge.sh
 SANITIZE=1 ./scripts/test_bridge.sh --quick
 ./scripts/test_cone.sh
@@ -952,8 +976,8 @@ The two cross-language checks require `rustc` and GNU binutils for
 object inspection. Use `./scripts/test_cone.sh --zstd` with the Zstandard
 headers, library and command-line tool to cover compressed input.
 With the Lean toolchain installed, `./scripts/check_quantum_slices.sh`
-and `./scripts/check_companion_slices.sh` compare all 68 designated
-definitions from the [thirty-two entries](CONTRIBUTIONS.json) with fresh C
+and `./scripts/check_companion_slices.sh` compare all 104 designated
+definitions from the [thirty-five entries](CONTRIBUTIONS.json) with fresh C
 output. The [edition verifier](scripts/verify_edition.c) checks metadata
 and file digests. Authenticate the root manifest independently before
 relying on a digest comparison.
@@ -1009,7 +1033,7 @@ Six quantum proofs from versions 0.35 through 0.37 carry the
 [academic and evaluation terms](LICENSES/LicenseRef-NatsukiYamaguchi-Academic-NC-1.0.txt).
 Their C99 programs use MIT. The same academic terms cover ten source files
 introduced in 0.38, including the four new mathematical certificates
-outside the [MIT-licensed export slicer](certificates/ndjson-slicer/), eighteen source files introduced in 0.39 outside the [MIT-licensed proof-spine extractor](certificates/gln-rh-spine/), ten source files introduced in 0.40 outside the [MIT-licensed tilted-torus checkers](certificates/qldpc-tilted-torus/), twenty-five source files introduced in 0.41 outside the MIT-licensed automorphic checkers and scalar adapters, and five source files plus one build file introduced in 0.42.
+outside the [MIT-licensed export slicer](certificates/ndjson-slicer/), eighteen source files introduced in 0.39 outside the [MIT-licensed proof-spine extractor](certificates/gln-rh-spine/), ten source files introduced in 0.40 outside the [MIT-licensed tilted-torus checkers](certificates/qldpc-tilted-torus/), twenty-five source files introduced in 0.41 outside the MIT-licensed automorphic checkers and scalar adapters, five source files plus one build file introduced in 0.42, and six source files plus one build file introduced in 0.43 outside the MIT-licensed parity and two-strip checkers.
 Consult [the per-file notices](REUSE.toml) and the [contribution ledger](CONTRIBUTIONS.json).
 The EPFL references retain the [upstream MIT notice](certificates/epfl/LICENSE.epfl)
 and [source credits](certificates/epfl/#license-and-credits).

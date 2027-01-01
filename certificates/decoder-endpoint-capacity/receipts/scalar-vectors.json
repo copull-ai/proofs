@@ -1,0 +1,19 @@
+{
+  "ok": true,
+  "python_direct": [
+    79994,
+    71686,
+    226881
+  ],
+  "test": {
+    "rows": 0,
+    "quotes": 196686,
+    "checks": 487469,
+    "sharp": 1948,
+    "pairs": 2837016
+  },
+  "parser_rejects": 12,
+  "parser_accepts": 3,
+  "scalar_object": "260e42c94bdaef1dc45847f8975ecac299295630f2f89160256b096ae0913765",
+  "verifier_source": "9c75dba397eafa0dbe7448befa32c035ca522d11c2221437aeeb888413617b83"
+}

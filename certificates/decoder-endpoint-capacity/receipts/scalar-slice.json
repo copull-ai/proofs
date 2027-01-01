@@ -1,0 +1,37 @@
+{
+  "generated": "0b52c31121e5c6f0f19a45ff98856a6d0434bebbf5bf9d8cfa1ee62225a07f54",
+  "body": "fea0cfe95ca56fd9d9fb013e4ac326113b65e4e27133e46c7fed3a19674f4ff5",
+  "offset": 3394,
+  "length": 2361,
+  "prefix": 884,
+  "standalone": "1a324cbd2e3de77dbc3b5e5665ddf1631f2285e73e18d0c5a82493fd860bb2cf",
+  "source_bytes": 10318,
+  "reachable_functions": 1,
+  "edited_body_lines": 0,
+  "strict_scalar": true,
+  "no_div": true,
+  "obj_checked": true,
+  "undefined_symbols": 0,
+  "text_bytes": 159,
+  "roots": [
+    "l_EndpointCapacity_screen"
+  ],
+  "operations": [
+    "lean_uint64_dec_lt",
+    "lean_uint64_add",
+    "lean_uint64_shift_left",
+    "lean_uint64_mul"
+  ],
+  "byte_roles": [
+    {
+      "fn": "l_EndpointCapacity_screen",
+      "arg_count": 4,
+      "in_max_bits": 64,
+      "mid_max_bits": 64,
+      "out_bits": 64
+    }
+  ],
+  "object_sha256": "260e42c94bdaef1dc45847f8975ecac299295630f2f89160256b096ae0913765",
+  "text_sha256": "742bc964e04db68974c51e5fa540c5ae134f1d73573377ce5bfac152eb4d2614",
+  "x86_text_equal": true
+}

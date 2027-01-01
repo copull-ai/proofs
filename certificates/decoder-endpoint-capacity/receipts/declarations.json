@@ -1,0 +1,10 @@
+{
+  "axioms": [],
+  "declarations": 66,
+  "depending": 0,
+  "entry_points": 0,
+  "findings": {},
+  "source": "c1bc8006fb9adc8904ff6812d00c400904ea883fe59004e01e7b2aa1ddcad2e6",
+  "image": "bf8bef03d438134eab8ba486bf41e1653de6127f961724bfcb8866a107d873c6",
+  "version": "4.36.0"
+}

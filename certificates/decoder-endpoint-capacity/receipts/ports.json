@@ -1,0 +1,59 @@
+{
+  "agree": true,
+  "roles": {
+    "input": {
+      "agree": 4,
+      "differ": 0,
+      "entries": 4,
+      "positions": 4,
+      "unbound": 0
+    },
+    "intermediate": {
+      "agree": 0,
+      "differ": 0,
+      "entries": 2,
+      "positions": 0,
+      "unbound": 2
+    },
+    "output": {
+      "agree": 1,
+      "differ": 0,
+      "entries": 1,
+      "positions": 1,
+      "unbound": 0
+    },
+    "state": {
+      "agree": 0,
+      "differ": 0,
+      "entries": 0,
+      "positions": 0,
+      "unbound": 0
+    },
+    "total": {
+      "agree": 5,
+      "differ": 0,
+      "entries": 7,
+      "positions": 5,
+      "unbound": 2
+    }
+  },
+  "source": "0b52c31121e5c6f0f19a45ff98856a6d0434bebbf5bf9d8cfa1ee62225a07f54",
+  "ports": {
+    "l_EndpointCapacity_screen": {
+      "args": [
+        64,
+        64,
+        64,
+        64
+      ],
+      "result": 64
+    }
+  },
+  "body_widths": [
+    8,
+    64
+  ],
+  "status_bits": 2,
+  "carry_bits": 0,
+  "implementation": "Combinational call with four input words. Intermediates are local variables."
+}
